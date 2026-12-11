@@ -63,8 +63,9 @@ const detail = (extra = {}) => ({
       added: [{ student_id: 's9', student_name: '신입', class_name: null, unassigned: true, ops_class_names: ['중1 신규반'] }, { student_id: 's7', student_name: '카', class_name: '중2 A반', unassigned: false }],
       removed: [{ student_id: 's2', student_name: '퇴원생', class_name: '중2 A반' }],
       moved: [],
+      ended_enrollments: [{ student_id: 's6', student_name: '바', class_name: 'B반' }],
       added_classes: [{ class_id: 'vc5', name: '중2 신규반' }],
-      changed: 4
+      changed: 5
     },
     roster_multi_class: [{ student_id: 's6', student_name: '바', class_names: ['A반', 'B반'] }]
   });
@@ -85,7 +86,9 @@ const detail = (extra = {}) => ({
   assert.match(banner, /신입 → 미배정/);
   assert.match(banner, /카 → 중2 A반/);
   assert.match(banner, /퇴원 1명 제외\(퇴원생\)/);
-  assert.match(banner, /두 반 수강 1명은 한 반만 들어갑니다/);
+  assert.match(banner, /복수 수강 1명/);
+  assert.match(banner, /수강 종료 1건 반영/);
+  assert.doesNotMatch(banner, /한 반만 들어갑니다/);
   assert.match(banner, /미배정 1명/);
   assert.match(banner, /삭제한 반 1개/);
   assert.doesNotMatch(banner, /display:none/, '미배정 줄은 항상 보인다');
@@ -93,6 +96,8 @@ const detail = (extra = {}) => ({
   const detailHtml = (() => { let shown = ''; context.showModalStep = (t, b) => { shown = b; }; context.openTimetableDraftRosterDetailModal(); return shown; })();
   assert.match(detailHtml, /신입 추가 2명/);
   assert.match(detailHtml, /현재 운영 반: 중1 신규반/);
+  assert.match(detailHtml, /수강 종료 반영 1건/);
+  assert.match(detailHtml, /바 · B반/);
   assert.match(detailHtml, /카: ?|바: A반, B반/);
 
   // 같은 응답이 다시 와도(차이 없음) 닫기 전 알림은 그대로, 닫으면 사라진다

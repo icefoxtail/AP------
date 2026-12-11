@@ -38,3 +38,7 @@
 ## 7. 작업 후 업데이트 문서
 
 `TIMETABLE_DOMAIN.md`, `CURRENT_DB_MAP.md`, `CURRENT_WORKER_ROUTE_MAP.md`, `CURRENT_FRONTEND_MAP.md`, `CURRENT_REGRESSION_RISK_MAP.md`
+
+## 예약 적용과 월별 보관 회귀 검사
+
+예약 변경과 적용 배치가 겹치는 경우, 복수 수강 종료가 반별로 반영되는 경우, 보관본 교체 실패 후 이전 판본 조회를 검사한다. 공동 담당 이력 마이그레이션은 운영 반영 전에 확인한다.

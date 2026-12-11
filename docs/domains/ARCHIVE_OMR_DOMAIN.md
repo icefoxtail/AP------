@@ -3,7 +3,7 @@
 ## A. 정책
 
 - 학생 시험지 직접 열기 금지.
-- 일반 OMR 제출 완료 후 수정/재입력/재제출 금지.
+- 레거시 OMR은 제출을 한 번만 확정한다. 실점수 OMR은 채점 상태가 허용하는 1회 수정·철회 규칙을 따른다.
 - `MIXED:{key}` 처리와 archive 원문/assets 태그 흐름을 보존한다.
 
 ## B. 현재 구현 구조
@@ -15,7 +15,7 @@
 
 ## C. 데이터/API 흐름
 
-archive engine은 시험 배정과 blueprint API를 호출한다. check는 `check-init`, `check-pin`, `exam-sessions/new`로 OMR 제출을 처리한다. QR/OMR은 session과 wrong_answers를 생성/갱신한다.
+Archive 엔진은 시험 배정과 blueprint API를 호출한다. 인쇄된 구 QR의 `check/` 주소는 학생포털의 OMR 목록으로 이동한다. 학생포털에서 제출하며 이전 응시·오답 기록은 같은 저장소에서 조회한다. 배정 ID가 없는 응시는 반·시험 정보로 배정을 하나로 특정할 수 있을 때만 연결한다. 여러 후보가 있으면 제출 상태 확인을 안내한다. 구 `check-pin`은 학생포털 로그인을 안내하고, `check-init` 조회는 담당반 권한이 있는 교직원에게만 제공한다.
 
 리포트 통계에서는 `exam_sessions.archive_file`과 시험 연도를 같은 아카이브 시험지 cohort 식별의 최우선 기준으로 사용한다. `archive_file`이 없는 과거/수기 기록은 제목, 날짜, 문항 수 조합으로만 fallback하며, 제목만 같은 다른 날짜 시험은 섞지 않는다.
 

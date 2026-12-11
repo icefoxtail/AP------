@@ -13,7 +13,7 @@ const scriptStart = html.lastIndexOf('<script>');
 const source = html.slice(scriptStart + '<script>'.length, html.indexOf('</script>', scriptStart));
 const program = source.slice(0, source.lastIndexOf('    boot();'));
 
-function makePortal() {
+function makePortal(send = async () => { throw new Error('no network in this test'); }) {
   const store = new Map();
   const storage = { getItem: key => (store.has(key) ? store.get(key) : null), setItem: (key, value) => store.set(key, String(value)), removeItem: key => store.delete(key) };
   const element = () => ({ innerHTML: '', textContent: '', hidden: false, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, contains: () => false });
@@ -27,7 +27,8 @@ function makePortal() {
     navigator: { userAgent: 'test' },
     localStorage: storage,
     sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
-    fetch: async () => { throw new Error('no network in this test'); },
+    fetch: send,
+    StudentSelfStudyRecord: { parseAggregate: data => new Map(data.sets) },
   });
   vm.runInContext(program, context, { filename: 'apmath/student/index.html', timeout: 2500 });
   return code => vm.runInContext(code, context);
@@ -41,15 +42,20 @@ const DIRTY = `
   wrongClinicData = {}; wrongClinicLoadError = 'x'; wrongClinicView = 'all'; wrongClinicStatusFilter = 'done';
   latestWrongClinicRefresh = {}; pendingWrongClinicOpen = {}; wrongClinicDraft = {};
   selfStudyTypeExhausted.add('a1');
+  selfStudyRemoteOff = true; selfStudyAggregate = new Map([['a1|wrong', 2]]);
+  selfStudyAggregatePromise = Promise.resolve(); selfStudyAggregateTriedAt = 500;
+  selfStudyRecorder = { stop() {} };
 `;
 const CLEAN = `JSON.stringify({ homeData, homeIndex, omrData, omrIndex, omrLoadedAssignmentId, omrDraft, omrListFilter, omrResultAssignmentId,
   materialShowAll, studentHistoryReady, materialWrongData, materialWrongDraft, materialWrongTargetId, wrongClinicData, wrongClinicLoadError,
   wrongClinicView, wrongClinicStatusFilter, latestWrongClinicRefresh, pendingWrongClinicOpen, wrongClinicDraft,
-  exhausted: selfStudyTypeExhausted.size })`;
+  exhausted: selfStudyTypeExhausted.size, selfStudyRemoteOff, selfStudyAggregate, selfStudyAggregatePromise,
+  selfStudyAggregateTriedAt, selfStudyRecorder })`;
 const EXPECTED = { homeData: null, homeIndex: null, omrData: null, omrIndex: null, omrLoadedAssignmentId: null, omrDraft: null, omrListFilter: 'all',
   omrResultAssignmentId: '', materialShowAll: false, studentHistoryReady: false, materialWrongData: null, materialWrongDraft: null, materialWrongTargetId: '',
   wrongClinicData: null, wrongClinicLoadError: '', wrongClinicView: 'recent', wrongClinicStatusFilter: 'all', latestWrongClinicRefresh: null,
-  pendingWrongClinicOpen: null, wrongClinicDraft: null, exhausted: 0 };
+  pendingWrongClinicOpen: null, wrongClinicDraft: null, exhausted: 0, selfStudyRemoteOff: false,
+  selfStudyAggregate: null, selfStudyAggregatePromise: null, selfStudyAggregateTriedAt: 0, selfStudyRecorder: null };
 
 test('로그아웃(clearSession)하면 학생별 상태가 모두 비워진다', () => {
   const run = makePortal();
@@ -81,4 +87,27 @@ test('두 함수 모두 resetStudentState 한 곳을 부른다(목록을 다시 
   for (const name of ['saveSession', 'clearSession']) {
     assert.doesNotMatch(body(name), /wrongClinicDraft = null|omrData = null/, `${name}에 학생별 상태 목록이 다시 생기지 않았다`);
   }
+});
+
+test('이전 학생의 자습 응답이 새 학생의 다운로드나 저장을 중단시키지 않는다', async () => {
+  const requests = [];
+  const run = makePortal((url, init) => new Promise(resolve => { requests.push({ url, init, resolve }); }));
+  run("saveSession({ student_id: 's1', student_token: 't1' });");
+  run("selfStudyRecorder = { stop() { window.stoppedFor = session.student_id; } };");
+  const oldRequest = run('ensureSelfStudyAggregate()');
+  run("saveSession({ student_id: 's2', student_token: 't2' });");
+  assert.equal(run('window.stoppedFor'), 's1', '마지막 저장은 이전 학생 인증으로 끝낸다');
+  const newRequest = run('ensureSelfStudyAggregate()');
+  assert.equal(requests.length, 2);
+  assert.match(requests[0].url, /student_id=s1/);
+  assert.match(requests[1].url, /student_id=s2/);
+  requests[0].resolve({ status: 200, ok: true, json: async () => ({ code: 'FEATURE_UNAVAILABLE' }) });
+  await oldRequest;
+  assert.equal(run('selfStudyRemoteOff'), false);
+  assert.equal(run('ensureSelfStudyAggregate()'), newRequest, '이전 요청의 종료가 새 요청을 지우지 않는다');
+  requests[1].resolve({ status: 200, ok: true, json: async () => ({ sets: [['paper|wrong', 2]] }) });
+  await newRequest;
+  assert.equal(run("selfStudyAggregate.get('paper|wrong')"), 2);
+  assert.equal(run('selfStudyAggregatePromise'), null);
+  assert.equal(run('makeSelfStudyRemote().enabled()'), true);
 });

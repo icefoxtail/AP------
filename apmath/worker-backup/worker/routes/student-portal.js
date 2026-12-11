@@ -32,6 +32,7 @@ import {
 } from '../helpers/student-self-study.js';
 
 const columnCacheByEnv = new WeakMap();
+const STUDENT_EXAM_LIST_LIMIT = 150;
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -120,7 +121,7 @@ async function teacherPreviewAllowedClassIds(env, teacher, accessMode) {
 // The assignment row only when it is this student's own: a recipient (or class
 // member before the recipient snapshot existed), not excluded, not cancelled.
 // Shared by omr-submit and self-study so both accept exactly the same papers.
-async function findStudentOwnAssignment(env, studentId, assignmentId) {
+async function studentOwnAssignmentQuery(env, studentId, assignmentId) {
   const hasExclusions = await hasClassExamAssignmentExclusions(env);
   const recipientSnapshotExists = await hasClassExamAssignmentRecipients(env);
   const cancellationFilter = await hasClassExamAssignmentCancellationAt(env)
@@ -134,7 +135,7 @@ async function findStudentOwnAssignment(env, studentId, assignmentId) {
           AND ex.student_id = ?
       )`
     : '';
-  return await env.DB.prepare(`
+  const sql = `
     SELECT cea.*, c.name AS class_name
     FROM class_exam_assignments cea
     ${recipientSnapshotExists
@@ -145,7 +146,14 @@ async function findStudentOwnAssignment(env, studentId, assignmentId) {
       ${exclusionFilter}
       ${cancellationFilter}
     LIMIT 1
-  `).bind(...(hasExclusions ? [studentId, assignmentId, studentId] : [studentId, assignmentId])).first();
+  `;
+  const binds = hasExclusions ? [studentId, assignmentId, studentId] : [studentId, assignmentId];
+  return { sql, binds, recipientSnapshotExists };
+}
+
+async function findStudentOwnAssignment(env, studentId, assignmentId) {
+  const { sql, binds } = await studentOwnAssignmentQuery(env, studentId, assignmentId);
+  return env.DB.prepare(sql).bind(...binds).first();
 }
 
 async function getTableColumnSet(env, tableName) {
@@ -193,13 +201,23 @@ function normalizeWrongIds(values, questionCount) {
     .sort((a, b) => a - b);
 }
 
-function buildOmrSessionKey(row = {}) {
-  return [
-    String(row.exam_title || '').trim(),
-    String(row.exam_date || '').trim(),
-    String(Number(row.question_count || 0) || ''),
-    String(row.archive_file || '').trim()
-  ].join('|');
+// Count candidates across the student's assignments before filtering a page.
+function legacyOmrCandidates(examTables, recipientSnapshotExists) {
+  const recipients = recipientSnapshotExists
+    ? 'JOIN class_exam_assignment_recipients r ON r.student_id = s.student_id JOIN class_exam_assignments a ON a.id = r.assignment_id'
+    : 'JOIN class_students r ON r.student_id = s.student_id JOIN class_exam_assignments a ON a.class_id = r.class_id';
+  return `
+    SELECT s.id AS session_id, a.id AS assignment_id
+    FROM exam_sessions s
+    ${recipients}
+    WHERE s.student_id = ? AND NULLIF(s.assignment_id, '') IS NULL
+      AND (NULLIF(s.class_id, '') IS NULL OR s.class_id = a.class_id)
+      AND TRIM(COALESCE(s.exam_title, '')) = TRIM(COALESCE(a.exam_title, ''))
+      AND TRIM(COALESCE(s.exam_date, '')) = TRIM(COALESCE(a.exam_date, ''))
+      AND TRIM(COALESCE(s.archive_file, '')) = TRIM(COALESCE(a.archive_file, ''))
+      AND COALESCE(s.question_count, 0) = COALESCE(a.question_count, 0)
+      ${examTables.ready ? `AND s.grade_staged = 0 AND s.grade_active IS NULL
+        AND NOT EXISTS (SELECT 1 FROM exam_grade_case c WHERE c.sid = s.id AND c.owned = 1)` : ''}`;
 }
 
 function buildAssignmentDedupeKey(row = {}) {
@@ -290,7 +308,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     JOIN ${examTables.sessions} es ON es.id = wa.session_id AND es.student_id = wa.student_id
     WHERE es.student_id = ?
       AND wa.student_id = ?
-      ${exactAssignmentId ? `AND es.${examTables.assignment} = ?` : ''}
+      ${exactAssignmentId ? `AND (es.${examTables.assignment} = ? OR NULLIF(es.${examTables.assignment}, '') IS NULL)` : ''}
   `).bind(...(exactAssignmentId ? [studentId, studentId, exactAssignmentId] : [studentId, studentId])).all()
     .then(result => result.results || [], () => null);
   const [assignments, sessions, wrongRows] = await Promise.all([
@@ -337,10 +355,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
         FROM scoped_assignments
         WHERE (is_cancelled = 0 AND is_excluded = 0) OR has_historical_session = 1 OR has_live_session = 1
       )
-      SELECT *${notebook ? `, COUNT(*) OVER (
-        PARTITION BY TRIM(COALESCE(exam_title, '')), TRIM(COALESCE(exam_date, '')),
-          COALESCE(question_count, 0), TRIM(COALESCE(archive_file, ''))
-      ) AS legacy_session_match_count` : ''}
+      SELECT *
       FROM visible_assignments
       ORDER BY exam_date DESC, updated_at DESC, created_at DESC${notebook ? ', id DESC' : ''}
       ${exactAssignmentId ? 'LIMIT 1' : notebook ? 'LIMIT ? OFFSET ?' : 'LIMIT ?'}
@@ -349,9 +364,8 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       SELECT *
       FROM ${examTables.sessions}
       WHERE student_id = ?
-        ${exactAssignmentId ? `AND ${examTables.assignment} = ?` : ''}
+        ${exactAssignmentId ? `AND (${examTables.assignment} = ? OR NULLIF(${examTables.assignment}, '') IS NULL)` : ''}
       ORDER BY exam_date DESC, updated_at DESC, id DESC
-      ${exactAssignmentId ? 'LIMIT 1' : ''}
     `).bind(...(exactAssignmentId ? [studentId, exactAssignmentId] : [studentId])).all(),
     wrongRowsPromise
   ]);
@@ -363,39 +377,40 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
   });
 
   const sessionByAssignment = new Map();
-  const sessionByExam = new Map();
+  const unlinkedSessions = new Map();
   const assignmentRows = assignments.results || [];
   const scopedAssignmentRows = notebook ? assignmentRows.slice(0, safeLimit) : assignmentRows;
-  const assignmentsByExamKey = new Map();
-  scopedAssignmentRows.forEach(row => {
-    const key = buildOmrSessionKey(row);
-    assignmentsByExamKey.set(key, notebook ? Number(row.legacy_session_match_count) : (assignmentsByExamKey.get(key) || 0) + 1);
-  });
-  let sessionRows = sessions.results || [];
-  if (classScope !== null) {
-    const scopedAssignmentIds = new Set(scopedAssignmentRows.map(row => String(row.id || '')));
-    const scopedClassIds = new Set(classScope);
-    sessionRows = sessionRows.filter(row => {
-      if (row.grade_assignment_id || row.assignment_id) return scopedAssignmentIds.has(String(row.grade_assignment_id || row.assignment_id));
-      const sessionClassId = String(row.class_id || '');
-      const key = buildOmrSessionKey(row);
-      return Boolean(sessionClassId && scopedClassIds.has(sessionClassId) && assignmentsByExamKey.get(key) === 1);
-    });
-  }
-  const legacySessionsByExam = new Map();
-  sessionRows.forEach(row => {
+  for (const row of sessions.results || []) {
     const linked = row.grade_assignment_id || row.assignment_id;
     if (linked) {
       if (!sessionByAssignment.has(String(linked))) sessionByAssignment.set(String(linked), row);
-      return;
+    } else if (classScope === null || classScope.includes(String(row.class_id || ''))) {
+      unlinkedSessions.set(row.id, row);
     }
-    const key = buildOmrSessionKey(row);
-    const matches = legacySessionsByExam.get(key) || [];
-    matches.push(row);
-    legacySessionsByExam.set(key, matches);
-  });
-  for (const [key, matches] of legacySessionsByExam) {
-    if (assignmentsByExamKey.get(key) === 1 && matches.length === 1) sessionByExam.set(key, matches[0]);
+  }
+  const legacyByAssignment = new Map();
+  const ambiguousLegacyAssignments = new Set();
+  const legacyAssignmentIds = scopedAssignmentRows.filter(row => !row.grading_mode && !row.is_review_only &&
+    !sessionByAssignment.has(String(row.id))).map(row => row.id);
+  if (unlinkedSessions.size && legacyAssignmentIds.length) {
+    const { results } = await env.DB.prepare(`
+      WITH matches AS (${legacyOmrCandidates(examTables, recipientSnapshotExists)}),
+      counted AS (
+        SELECT *, COUNT(*) OVER (PARTITION BY session_id) AS assignment_count,
+                  COUNT(*) OVER (PARTITION BY assignment_id) AS session_count
+        FROM matches
+      )
+      SELECT * FROM counted WHERE assignment_id IN (SELECT value FROM json_each(?))
+    `).bind(studentId, JSON.stringify(legacyAssignmentIds)).all();
+    for (const match of results || []) {
+      const session = unlinkedSessions.get(match.session_id);
+      if (!session) continue;
+      if (match.assignment_count === 1 && match.session_count === 1) {
+        legacyByAssignment.set(match.assignment_id, session);
+      } else {
+        ambiguousLegacyAssignments.add(match.assignment_id);
+      }
+    }
   }
 
   const historicalByAssignment = new Map();
@@ -429,7 +444,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
   const exams = dedupeClassExamAssignments(scopedAssignmentRows, sessionByAssignment).map(row => {
     const linked = sessionByAssignment.get(String(row.id)) || null;
     const historical = historicalByAssignment.get(String(row.id)) || null;
-    const legacy = !row.grading_mode && !row.is_review_only ? sessionByExam.get(buildOmrSessionKey(row)) : null;
+    const legacy = legacyByAssignment.get(row.id);
     const session = linked || historical || legacy;
     const canEdit = row.grading_mode === 'actual100' && session?.id === row.head_sid && !row.is_review_only && !row.replaced_by_assignment_id &&
       !row.locked_at && !row.edits_used && !row.legacy_edit_unknown;
@@ -470,7 +485,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       updated_at: row.updated_at || '',
       has_live_session: Boolean(row.has_live_session || legacy),
       has_historical_session: Boolean(row.has_historical_session),
-      is_submitted: row.has_live_session || legacy ? 1 : 0,
+      is_submitted: row.has_live_session || legacy ? 1 : ambiguousLegacyAssignments.has(row.id) ? null : 0,
       is_review_only: Number(row.is_review_only) === 1,
       is_cancelled: Number(row.is_cancelled) === 1,
       is_excluded: Number(row.is_excluded) === 1,
@@ -516,6 +531,102 @@ function toWrongNotebookExam(exam) {
   }
   return { assignment_id, exam_title, exam_date, archive_file, grade_label, grade_mode: exam.grade_mode,
     is_submitted, is_review_only, has_historical_session, wrong_ids, wrong_sources, has_snapshot };
+}
+
+async function hasAllLegacyOmrItems(env, sessionId, studentId) {
+  try {
+    const row = await env.DB.prepare(`
+      SELECT s.question_count AS expected,
+        (SELECT COUNT(*) FROM assessment_result_items i
+          WHERE i.session_id = s.id AND i.order_no BETWEEN 1 AND s.question_count) AS n
+      FROM exam_sessions s WHERE s.id = ? AND s.student_id = ?
+    `).bind(sessionId, studentId).first();
+    return Number.isInteger(row?.expected) && row.expected > 0 && row.n === row.expected;
+  } catch (error) {
+    console.warn('[student-portal] legacy OMR item count unavailable:', error);
+    return false;
+  }
+}
+
+// Repair only a linked legacy submission whose saved aggregate and answer rows agree.
+async function legacyOmrItemsPending(env, exam, studentId, wrongIds) {
+  const sessionId = exam.session_id;
+  const count = Number(exam.question_count);
+  if (!Number.isInteger(count) || count < 1 || count > 80) return true;
+  try {
+    if (await hasAllLegacyOmrItems(env, sessionId, studentId)) return false;
+    const session = await env.DB.prepare(`
+      SELECT class_id, question_count, score FROM exam_sessions
+      WHERE id = ? AND student_id = ? AND assignment_id = ?
+    `).bind(sessionId, studentId, exam.assignment_id).first();
+    const score = Math.round(((count - wrongIds.length) / count) * 100);
+    if (!session || !session.class_id || session.class_id !== exam.class_id ||
+        session.question_count !== count || session.score !== score) return true;
+    const examTables = await examReadTables(env.DB);
+    const result = await saveAssessmentResultItems(env, {
+      session_id: sessionId,
+      assignment_id: exam.assignment_id,
+      pack_id: exam.pack_id || null,
+      student_id: studentId,
+      class_id: session.class_id,
+      question_count: count,
+      wrong_ids: wrongIds
+    }, {
+      requireSession: true,
+      strictResults: true,
+      insertMissing: true,
+      sessionGuard: {
+        sql: `student_id = ? AND assignment_id = ? AND class_id = ? AND question_count = ? AND score = ?
+          ${examTables.ready ? 'AND grade_staged = 0 AND grade_active IS NULL AND NOT EXISTS (SELECT 1 FROM exam_grade_paper WHERE a = exam_sessions.assignment_id)' : ''}
+          AND (SELECT json_group_array(question_id) FROM (
+            SELECT w.question_id FROM wrong_answers w
+            WHERE w.session_id = exam_sessions.id AND w.student_id = exam_sessions.student_id
+            ORDER BY CAST(w.question_id AS INTEGER), w.question_id
+          )) = ?`,
+        binds: [studentId, exam.assignment_id, session.class_id, count, score, JSON.stringify(wrongIds.map(String))]
+      }
+    });
+    return result.saved !== count || !(await hasAllLegacyOmrItems(env, sessionId, studentId));
+  } catch (error) {
+    console.warn('[student-portal] legacy OMR item check failed:', error);
+    return true;
+  }
+}
+
+async function legacyOmrReceipt(env, exam, studentId, wrongIds) {
+  if (!exam) return jsonResponse({ success: false, message: '시험지를 찾을 수 없습니다.' }, 404);
+  if (exam.is_review_only || exam.is_cancelled || exam.is_replaced || exam.grading_mode) {
+    return jsonResponse({ success: false, code: 'OMR_ASSIGNMENT_CHANGED', message: '시험지의 제출 상태를 다시 확인해 주세요.' }, 409);
+  }
+  if (exam.is_submitted === null) {
+    return jsonResponse({ success: false, code: 'OMR_HISTORY_AMBIGUOUS', message: '기존 응시 기록을 선생님에게 확인해 주세요.' }, 409);
+  }
+  if (exam.is_submitted !== 1) return null;
+  if (!exam.session_id || !Array.isArray(exam.wrong_ids)) {
+    return jsonResponse({ success: false, message: '기존 제출 결과를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.' }, 503);
+  }
+  if (JSON.stringify(exam.wrong_ids) !== JSON.stringify(wrongIds)) {
+    return jsonResponse({
+      success: false,
+      code: 'OMR_ALREADY_SUBMITTED',
+      message: '이미 제출한 OMR은 수정할 수 없습니다. 새 시험 배정에서 다시 응시해 주세요.'
+    }, 409);
+  }
+  return jsonResponse({
+    success: true,
+    already_submitted: true,
+    result_items_pending: await legacyOmrItemsPending(env, exam, studentId, wrongIds),
+    session: {
+      id: exam.session_id,
+      student_id: studentId,
+      assignment_id: exam.assignment_id,
+      exam_title: exam.exam_title,
+      exam_date: exam.exam_date,
+      question_count: exam.question_count,
+      score: exam.score,
+      wrong_ids: exam.wrong_ids
+    }
+  });
 }
 
 export async function handleStudentPortal(request, env, teacher, path, url) {
@@ -651,7 +762,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
         hpa.created_at DESC
       LIMIT 30
       `).bind(studentId, ...(allowedClassIds || [])).all(),
-      loadStudentClassExamAssignments(env, studentId, 100, '', allowedClassIds)
+      loadStudentClassExamAssignments(env, studentId, STUDENT_EXAM_LIST_LIMIT, '', allowedClassIds)
     ]);
 
     return jsonResponse({
@@ -711,12 +822,15 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     const exams = await loadStudentClassExamAssignments(
       env,
       verified.student.id,
-      150,
+      STUDENT_EXAM_LIST_LIMIT,
       exactAssignmentId,
       allowedClassIds,
     );
     if (exactAssignmentId && exams.length) {
       const exam = exams[0];
+      if (exam.is_submitted === 1 && !exam.grading_mode && exam.session_id) {
+        exam.result_items_pending = !(await hasAllLegacyOmrItems(env, exam.session_id, verified.student.id));
+      }
       const paper = await gradingPaper(env, { id: exam.assignment_id, mixed_payload_json: exam.mixed_payload_json });
       if (paper?.schemaRequired) exam.grading = { code: 'GRADE_SCHEMA_REQUIRED' };
       else if (paper) {
@@ -904,6 +1018,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
         SELECT CASE WHEN ${predicate} THEN 1 ELSE 0 END`).bind(...binds);
       try {
         const saved = await upsertSelfStudySet(env, setInput, { guard, roundNo: d.round_no, sessionId: d.session_id, inputHash: d.input_hash });
+        if (saved.retry) gradeError('STUDY_SAVE_RETRY', 503, { message: '잠시 뒤 자습 기록 저장을 다시 시도해 주세요.' });
         if (saved.error) gradeError('INVALID_STUDY_ITEMS', 400, { message: saved.error });
         return { ok: true, success: true, set: saved.set };
       } catch (error) {
@@ -914,6 +1029,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       }
     });
     const saved = await upsertSelfStudySet(env, setInput);
+    if (saved.retry) return jsonResponse({ ok: false, success: false, code: 'STUDY_SAVE_RETRY', message: '잠시 뒤 자습 기록 저장을 다시 시도해 주세요.' }, 503);
     if (saved.error) return jsonResponse({ ok: false, success: false, message: saved.error }, 400);
     return jsonResponse({ ok: true, success: true, set: saved.set });
   }
@@ -955,7 +1071,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       return jsonResponse({ success: false, message: 'assignment_id required' }, 400);
     }
 
-    const assignment = await findStudentOwnAssignment(env, verified.student.id, assignmentId);
+    const ownQuery = await studentOwnAssignmentQuery(env, verified.student.id, assignmentId);
+    const assignment = await env.DB.prepare(ownQuery.sql).bind(...ownQuery.binds).first();
 
     if (!assignment) {
       return jsonResponse({ success: false, message: '시험지를 찾을 수 없습니다.' }, 404);
@@ -974,90 +1091,44 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     const wrongIds = normalizeWrongIds(d.wrong_ids, questionCount);
     const score = Math.round(((questionCount - wrongIds.length) / questionCount) * 100);
 
-    const sessionColumns = await getTableColumnSet(env, 'exam_sessions');
-    const existing = sessionColumns.has('assignment_id')
-      ? await env.DB.prepare(`
-          SELECT *
-          FROM exam_sessions
-          WHERE assignment_id = ?
-            AND student_id = ?
-            AND exam_title = ?
-            AND exam_date = ?
-            AND COALESCE(archive_file, '') = COALESCE(?, '')
-          ORDER BY updated_at DESC
-          LIMIT 1
-        `).bind(assignmentId, verified.student.id, assignment.exam_title || '', assignment.exam_date || '', assignment.archive_file || '').first()
-      : await env.DB.prepare(`
-          SELECT *
-          FROM exam_sessions
-          WHERE student_id = ?
-            AND exam_title = ?
-            AND exam_date = ?
-            AND COALESCE(archive_file, '') = COALESCE(?, '')
-          ORDER BY updated_at DESC
-          LIMIT 1
-        `).bind(verified.student.id, assignment.exam_title || '', assignment.exam_date || '', assignment.archive_file || '').first();
+    const readAssignment = async () => (await loadStudentClassExamAssignments(env, verified.student.id, 1, assignmentId))[0];
+    const receipt = await legacyOmrReceipt(env, await readAssignment(), verified.student.id, wrongIds);
+    if (receipt) return receipt;
 
-    if (existing?.id) {
-      const previousWrongRows = await env.DB.prepare(
-        'SELECT question_id FROM wrong_answers WHERE session_id = ? ORDER BY id'
-      ).bind(existing.id).all();
-      const previousWrongIds = normalizeWrongIds((previousWrongRows.results || []).map(row => row.question_id), Math.max(1, Number(existing.question_count || questionCount)));
-      if (JSON.stringify(previousWrongIds) !== JSON.stringify(wrongIds)) {
-        return jsonResponse({
-          success: false,
-          code: 'OMR_ALREADY_SUBMITTED',
-          message: '이미 제출한 OMR은 수정할 수 없습니다. 새 시험 배정에서 다시 응시해 주세요.'
-        }, 409);
-      }
-      return jsonResponse({
-        success: true,
-        already_submitted: true,
-        session: {
-          id: existing.id,
-          student_id: verified.student.id,
-          assignment_id: assignmentId,
-          exam_title: existing.exam_title || assignment.exam_title || '',
-          exam_date: existing.exam_date || assignment.exam_date || '',
-          question_count: Number(existing.question_count || questionCount),
-          score: existing.score ?? null,
-          wrong_ids: previousWrongIds
-        }
-      });
-    }
-
-    const sessionId = `ex_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    await env.DB.batch([
+    const examTables = await examReadTables(env.DB);
+    const sessionId = `ex_${crypto.randomUUID()}`;
+    const comparePack = Object.hasOwn(assignment, 'pack_id');
+    const statements = [
       env.DB.prepare(`
         INSERT INTO exam_sessions (
           id, student_id, exam_title, score, exam_date, question_count,
           class_id, archive_file, assignment_id, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, DATETIME('now'))
-        ON CONFLICT(id) DO UPDATE SET
-          score = excluded.score,
-          question_count = excluded.question_count,
-          class_id = excluded.class_id,
-          archive_file = excluded.archive_file,
-          assignment_id = excluded.assignment_id,
-          updated_at = DATETIME('now')
+        ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, DATETIME('now')
+        WHERE EXISTS (SELECT 1 FROM (${ownQuery.sql}) AS assigned
+          WHERE assigned.class_id IS ? AND assigned.exam_date IS ? AND assigned.exam_title IS ?
+            AND assigned.question_count IS ? AND assigned.archive_file IS ?
+            ${comparePack ? 'AND assigned.pack_id IS ?' : ''})
+          ${examTables.ready ? 'AND NOT EXISTS (SELECT 1 FROM exam_grade_paper WHERE a = ?)' : ''}
+          AND NOT EXISTS (SELECT 1 FROM exam_sessions WHERE assignment_id = ? AND student_id = ?)
+          AND NOT EXISTS (
+            SELECT 1 FROM (${legacyOmrCandidates(examTables, ownQuery.recipientSnapshotExists)}) AS candidate
+            WHERE candidate.assignment_id = ?
+          )
       `).bind(
-        sessionId,
-        verified.student.id,
-        assignment.exam_title || '',
-        score,
-        assignment.exam_date || '',
-        questionCount,
-        assignment.class_id || '',
-        assignment.archive_file || '',
-        assignmentId
+        sessionId, verified.student.id, assignment.exam_title || '', score, assignment.exam_date || '',
+        questionCount, assignment.class_id || '', assignment.archive_file || '', assignmentId,
+        ...ownQuery.binds, assignment.class_id, assignment.exam_date, assignment.exam_title,
+        assignment.question_count, assignment.archive_file, ...(comparePack ? [assignment.pack_id] : []),
+        ...(examTables.ready ? [assignmentId] : []),
+        assignmentId, verified.student.id, verified.student.id, assignmentId,
       ),
-      env.DB.prepare('DELETE FROM wrong_answers WHERE session_id = ?').bind(sessionId),
-      ...wrongIds.map(qId => env.DB.prepare(
-        'INSERT INTO wrong_answers (session_id, question_id, student_id) VALUES (?, ?, ?)'
-      ).bind(sessionId, String(qId), verified.student.id))
-    ]);
-
-    await saveAssessmentResultItems(env, {
+      env.DB.prepare(`
+        INSERT INTO wrong_answers (session_id, question_id, student_id)
+        SELECT ?, CAST(value AS TEXT), ? FROM json_each(?)
+        WHERE EXISTS (SELECT 1 FROM exam_sessions WHERE id = ?)
+      `).bind(sessionId, verified.student.id, JSON.stringify(wrongIds), sessionId),
+    ];
+    const items = await saveAssessmentResultItems(env, {
       session_id: sessionId,
       assignment_id: assignmentId,
       pack_id: assignment.pack_id || null,
@@ -1065,7 +1136,19 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       class_id: assignment.class_id || null,
       question_count: questionCount,
       wrong_ids: wrongIds
-    });
+    }, { batchStatements: statements, requireSession: true, strictResults: true });
+    if (items.saved !== questionCount) {
+      return jsonResponse({
+        success: false, code: 'OMR_RESULT_ITEMS_UNAVAILABLE',
+        message: '문항별 결과를 저장할 수 없습니다. 잠시 뒤 다시 제출해 주세요.'
+      }, 503);
+    }
+    const [inserted] = await env.DB.batch(statements);
+    if (inserted.meta.changes === 0) {
+      return await legacyOmrReceipt(env, await readAssignment(), verified.student.id, wrongIds) || jsonResponse({
+        success: false, code: 'OMR_ASSIGNMENT_CHANGED', message: '시험지의 제출 상태가 바뀌었습니다. 시험 목록에서 다시 확인해 주세요.'
+      }, 409);
+    }
 
     return jsonResponse({
       success: true,

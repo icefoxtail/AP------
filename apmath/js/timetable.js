@@ -1092,6 +1092,7 @@ function mergeTimetableRosterNotice(sync) {
     ui.timetableRosterNotice = {
         added: prev.added.concat(Array.isArray(sync.added) ? sync.added : []),
         removed: prev.removed.concat(Array.isArray(sync.removed) ? sync.removed : []),
+        ended: (prev.ended || []).concat(Array.isArray(sync.ended_enrollments) ? sync.ended_enrollments : []),
         moved: prev.moved.concat(Array.isArray(sync.moved) ? sync.moved : []),
         addedClasses: (prev.addedClasses || []).concat(Array.isArray(sync.added_classes) ? sync.added_classes : []),
         closedClasses: (prev.closedClasses || []).concat(Array.isArray(sync.closed_classes) ? sync.closed_classes : [])
@@ -1491,12 +1492,12 @@ function buildTimetableDraftApplySummaryHtml() {
     var warnStyle = 'padding:10px 12px; border:1px solid rgba(255,149,0,0.24); background:rgba(255,149,0,0.08); border-radius:8px; font-size:12px; font-weight:700; line-height:1.5;';
     var classCount = getTimetableClassList().length;
     var assigned = getTimetableDraftAssignmentRows();
-    var studentCount = assigned.filter(function(row) { return !row.temp_student_id; }).length;
-    var newCount = assigned.length - studentCount;
+    var studentCount = new Set(assigned.filter(function(row) { return !row.temp_student_id; }).map(function(row) { return row.student_id; }).filter(Boolean)).size;
+    var newCount = new Set(assigned.map(function(row) { return row.temp_student_id; }).filter(Boolean)).size;
     var unassigned = ui.selectedTimetableVersionUnassigned || [];
     var removed = ui.selectedTimetableVersionRemovedClasses || [];
     var rosterNotice = ui.timetableRosterNotice;
-    var rosterNoticeHtml = rosterNotice && (rosterNotice.added.length || rosterNotice.removed.length || rosterNotice.moved.length || (rosterNotice.addedClasses || []).length || (rosterNotice.closedClasses || []).length)
+    var rosterNoticeHtml = rosterNotice && (rosterNotice.added.length || rosterNotice.removed.length || (rosterNotice.ended || []).length || rosterNotice.moved.length || (rosterNotice.addedClasses || []).length || (rosterNotice.closedClasses || []).length)
         ? '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">방금 현재 명단으로 갱신했습니다. 상단의 갱신 알림에서 바뀐 내용을 확인할 수 있습니다.</div>'
         : '';
     // 개편안에서 새로 등록한 학생(temp)은 반이 없으면 적용 때 학생으로 등록되지 않으므로 일반 미배정과 따로 경고한다.
@@ -2222,6 +2223,7 @@ function buildTimetableRosterSummaryParts(notice) {
     var parts = [];
     var added = notice.added || [];
     var removed = notice.removed || [];
+    var ended = notice.ended || [];
     var moved = notice.moved || [];
     var addedClasses = notice.addedClasses || [];
     var closedClasses = notice.closedClasses || [];
@@ -2238,6 +2240,9 @@ function buildTimetableRosterSummaryParts(notice) {
     }
     if (removed.length) {
         parts.push('퇴원 ' + removed.length + '명 제외(' + formatTimetableNameList(removed.map(function(row) { return row.student_name; }), 3) + ')');
+    }
+    if (ended.length) {
+        parts.push('수강 종료 ' + ended.length + '건 반영');
     }
     if (moved.length) {
         parts.push('운영에서 반을 옮긴 ' + moved.length + '명 반영(' + formatTimetableNameList(moved.map(function(row) { return row.student_name; }), 3) + ')');
@@ -2258,7 +2263,7 @@ function buildTimetableDraftRosterBannerHtml() {
     if (noticeParts.length || multi.length) {
         html += '<div id="tt-roster-notice" class="tt-draft-bar">';
         if (noticeParts.length) html += '<span>현재 명단으로 갱신했습니다: ' + apEscapeHtml(noticeParts.join(' · ')) + '</span>';
-        if (multi.length) html += '<span style="color:var(--secondary);">두 반 수강 ' + multi.length + '명은 한 반만 들어갑니다.</span>';
+        if (multi.length) html += '<span style="color:var(--secondary);">복수 수강 ' + multi.length + '명</span>';
         html += '<span class="tt-draft-bar-actions">' +
             '<button class="btn" style="' + btnStyle + '" onclick="window.ttOpenRosterDetail()">자세히</button>' +
             (noticeParts.length ? '<button class="btn" style="' + btnStyle + '" onclick="window.ttCloseRosterNotice()">닫기</button>' : '') +
@@ -2309,7 +2314,8 @@ function openTimetableDraftRosterDetailModal() {
         })) +
         section('퇴원·제적 제외', (notice.removed || []).map(function(row) { return row.student_name + ' (' + (row.class_name || '미배정') + '에서 제외)'; })) +
         section('운영에서 반을 옮겨 따라감', (notice.moved || []).map(function(row) { return row.student_name + ': ' + row.from_class_name + ' → ' + row.to_class_name; })) +
-        section('두 반 수강(한 반만 들어갑니다)', multi.map(function(row) { return row.student_name + ': ' + (row.class_names || []).join(', '); })) +
+        section('수강 종료 반영', (notice.ended || []).map(function(row) { return row.student_name + ' · ' + row.class_name; }), '건') +
+        section('복수 수강 중인 운영 반', multi.map(function(row) { return row.student_name + ': ' + (row.class_names || []).join(', '); })) +
         '<div style="font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">원장님이 개편안에서 직접 옮기거나 미배정으로 뺀 학생, 삭제한 반은 갱신해도 되돌리지 않습니다.</div>' +
         '</div>';
     if (typeof showModalStep === 'function') showModalStep('현재 명단 갱신 내용', html); else showModal('현재 명단 갱신 내용', html);
@@ -2421,16 +2427,17 @@ async function openRolloverPreview() {
     const base = 'timetable-versions/' + encodeURIComponent(version);
     try {
         const data = await api.get(base + '/rollover-preview');
+        const showFees = data.fees_included === true;
         const grades = ['중1', '중2', '중3', '고1', '고2', '고3'];
         const rows = data.students
             .map(
                 (s, i) =>
-                    `<tr><td>${apEscapeHtml(s.name)}</td><td>${apEscapeHtml(s.grade || '')}</td><td>${apEscapeHtml(s.classes.join(', ') || (s.graduate ? '졸업' : '미배정'))}${!s.classes.length && !s.graduate ? '<select data-place="' + i + '"><option value="">반 배정</option>' + data.classes.map((c) => '<option value="' + apEscapeHtml(c.id) + '">' + apEscapeHtml([c.name, c.teacher].filter(Boolean).join(' · ')) + '</option>').join('') + '</select>' : ''}</td><td>${Number(s.fee_before).toLocaleString()} → ${Number(s.fee_after).toLocaleString()}원</td><td><select data-index="${i}"><option value="">기본값 · ${apEscapeHtml(s.graduate ? '졸업' : s.next_grade || '확인 필요')}</option>${grades.map((g) => '<option ' + (s.target_grade === g ? 'selected' : '') + '>' + g + '</option>').join('')}</select></td></tr>`
+                    `<tr><td>${apEscapeHtml(s.name)}</td><td>${apEscapeHtml(s.grade || '')}</td><td>${apEscapeHtml(s.classes.join(', ') || (s.graduate ? '졸업' : '미배정'))}${!s.classes.length && !s.graduate ? '<select data-place="' + i + '"><option value="">반 배정</option>' + data.classes.map((c) => '<option value="' + apEscapeHtml(c.id) + '">' + apEscapeHtml([c.name, c.teacher].filter(Boolean).join(' · ')) + '</option>').join('') + '</select>' : ''}</td>${showFees ? `<td>${Number(s.fee_before).toLocaleString()} → ${Number(s.fee_after).toLocaleString()}원</td>` : ''}<td><select data-index="${i}"><option value="">기본값 · ${apEscapeHtml(s.graduate ? '졸업' : s.next_grade || '확인 필요')}</option>${grades.map((g) => '<option ' + (s.target_grade === g ? 'selected' : '') + '>' + g + '</option>').join('')}</select></td></tr>`
             )
             .join('');
         showModal(
             '학년·수강 전환 미리보기',
-            `<p>${apEscapeHtml(data.issues.join(' / '))}</p><p>${apEscapeHtml([data.summary, ...(data.scheduleNotes || [])].join(' / '))}</p><table id="rollover-preview"><thead><tr><th>학생</th><th>현재</th><th>새 반</th><th>수강료·부가항목</th><th>적용 학년</th></tr></thead><tbody>${rows}</tbody></table>`
+            `<p>${apEscapeHtml(data.issues.join(' / '))}</p><p>${apEscapeHtml([data.summary, ...(data.scheduleNotes || [])].join(' / '))}</p><table id="rollover-preview"><thead><tr><th>학생</th><th>현재</th><th>새 반</th>${showFees ? '<th>수강료·부가항목</th>' : ''}<th>적용 학년</th></tr></thead><tbody>${rows}</tbody></table>`
         );
         document.getElementById('rollover-preview').onchange = async (e) => {
             const s = data.students[e.target.dataset.index];

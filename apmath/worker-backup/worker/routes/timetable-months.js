@@ -224,28 +224,31 @@ async function listSnapshots(env) {
 }
 
 async function loadSnapshot(env, monthKey) {
-  const snapshot = await env.DB.prepare(`
-    SELECT *
+  const selection = `
     FROM ap_timetable_month_snapshots
     WHERE month_key = ?
-    ORDER BY snapshot_date DESC, created_at DESC
+    ORDER BY snapshot_date DESC, created_at DESC, id DESC
     LIMIT 1
-  `).bind(monthKey).first();
-  if (!snapshot) return null;
-  const [cellsRes, studentsRes] = await Promise.all([
+  `;
+  // The header and both child reads see the same revision during a replacement.
+  const [header, cellsRes, studentsRes] = await env.DB.batch([
+    env.DB.prepare(`SELECT * ${selection}`).bind(monthKey),
     env.DB.prepare(`
-      SELECT *
-      FROM ap_timetable_month_snapshot_cells
-      WHERE snapshot_id = ?
+      SELECT * FROM ap_timetable_month_snapshot_cells
+      WHERE snapshot_id = (SELECT id ${selection})
       ORDER BY sort_order ASC, day_label ASC, period_order ASC, class_name ASC
-    `).bind(snapshot.id).all(),
+    `).bind(monthKey),
     env.DB.prepare(`
-      SELECT *
+      SELECT id, snapshot_id, snapshot_cell_id, source_student_id, source_class_id,
+             display_name, grade, school_name, student_status, enrollment_date,
+             discharged_at, sort_order, created_at
       FROM ap_timetable_month_snapshot_students
-      WHERE snapshot_id = ?
+      WHERE snapshot_id = (SELECT id ${selection})
       ORDER BY sort_order ASC, display_name ASC
-    `).bind(snapshot.id).all()
+    `).bind(monthKey),
   ]);
+  const snapshot = header.results?.[0];
+  if (!snapshot) return null;
   const cells = cellsRes.results || [];
   const students = studentsRes.results || [];
   const byCell = new Map();
@@ -262,21 +265,28 @@ async function loadSnapshot(env, monthKey) {
 }
 
 async function buildCurrentSnapshotRows(env) {
-  const [classRes, slotRes, mapRes, studentRes, statusHistoryRes] = await Promise.all([
+  // Some older imports have optional school and withdrawal date columns.
+  const { results } = await env.DB.prepare('PRAGMA table_info(students)').all();
+  const available = new Set((results || []).map(column => column.name));
+  const studentFields = ['id', 'name', 'grade', 'school_name', 'status', 'onboarding_started_at',
+    'school', 'student_status', 'withdrawn_at', 'withdrawal_date', 'left_at', 'left_date',
+    'inactive_at', 'archived_at', 'status_changed_at', 'student_status_changed_at', 'end_date']
+    .filter(field => available.has(field));
+  const [classRes, slotRes, mapRes, studentRes, statusHistoryRes] = await env.DB.batch([
     env.DB.prepare(`
       SELECT id, name, grade, subject, teacher_name, schedule_days, day_group, time_label, textbook, is_active
       FROM classes
       WHERE is_active != 0 OR is_active IS NULL
       ORDER BY grade ASC, name ASC
-    `).all(),
+    `),
     env.DB.prepare(`
       SELECT *
       FROM class_time_slots
       ORDER BY day_of_week ASC, start_time ASC, class_id ASC
-    `).all().catch(() => ({ results: [] })),
-    env.DB.prepare('SELECT * FROM class_students ORDER BY class_id ASC, student_id ASC').all(),
-    env.DB.prepare('SELECT * FROM students').all(),
-    env.DB.prepare('SELECT student_id, new_status, changed_at FROM student_status_history ORDER BY changed_at ASC').all().catch(() => ({ results: [] }))
+    `),
+    env.DB.prepare('SELECT * FROM class_students ORDER BY class_id ASC, student_id ASC'),
+    env.DB.prepare(`SELECT ${studentFields.join(', ')} FROM students`),
+    env.DB.prepare('SELECT student_id, new_status, changed_at FROM student_status_history ORDER BY changed_at ASC')
   ]);
   const classes = classRes.results || [];
   const slots = slotRes.results || [];
@@ -355,7 +365,7 @@ async function buildCurrentSnapshotRows(env) {
           student_status: student.status || '',
           enrollment_date: student.onboarding_started_at || '',
           discharged_at: withdrawalDate(student, withdrawalDateByStudent.get(String(map.student_id)) || ''),
-          raw_meta_json: jsonText({ class_student: map, student }),
+          raw_meta_json: null,
           sort_order: order * 1000 + studentIndex
         });
       });
@@ -369,21 +379,18 @@ async function saveCurrentSnapshot(env, options = {}) {
   const snapshotDate = normalizeSnapshotDate(options.snapshot_date || options.snapshotDate, monthKey);
   const mode = options.mode === 'upsert' ? 'upsert' : 'insert';
   const sourceType = options.source_type || options.sourceType || 'manual';
-  const existing = await env.DB.prepare(`
+  const findExisting = () => env.DB.prepare(`
     SELECT id FROM ap_timetable_month_snapshots
     WHERE month_key = ? AND snapshot_date = ?
     LIMIT 1
   `).bind(monthKey, snapshotDate).first();
+  const existing = await findExisting();
   if (existing && mode !== 'upsert') {
     return { success: true, created: false, skipped: 'already_exists', month_key: monthKey, snapshot_date: snapshotDate, id: existing.id };
   }
-  if (existing) {
-    await env.DB.prepare('DELETE FROM ap_timetable_month_snapshots WHERE id = ?').bind(existing.id).run();
-  }
-
   const snapshotId = makeId('ap_tmsnap');
   const rows = await buildCurrentSnapshotRows(env);
-  await env.DB.prepare(`
+  const header = env.DB.prepare(`
     INSERT INTO ap_timetable_month_snapshots
       (id, month_key, snapshot_date, title, status, source_type, source_hash, memo, created_by, created_at, updated_at)
     VALUES (?, ?, ?, ?, 'active', ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
@@ -396,9 +403,13 @@ async function saveCurrentSnapshot(env, options = {}) {
     await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(rows))).then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('')),
     options.memo || '',
     options.created_by || options.createdBy || null
-  ).run();
+  );
 
   const stmts = [];
+  if (existing) {
+    stmts.push(env.DB.prepare('DELETE FROM ap_timetable_month_snapshots WHERE id = ?').bind(existing.id));
+  }
+  stmts.push(header);
   for (const cell of rows.cells) {
     stmts.push(env.DB.prepare(`
       INSERT INTO ap_timetable_month_snapshot_cells
@@ -423,7 +434,19 @@ async function saveCurrentSnapshot(env, options = {}) {
       student.discharged_at, student.raw_meta_json, student.sort_order
     ));
   }
-  if (stmts.length) await env.DB.batch(stmts);
+  try {
+    // The month/date key is unique. Delete the previous snapshot and publish
+    // the complete replacement in the same transaction as its children.
+    await env.DB.batch(stmts);
+  } catch (error) {
+    if (String(error?.message).includes('UNIQUE constraint failed: ap_timetable_month_snapshots.month_key, ap_timetable_month_snapshots.snapshot_date')) {
+      const committed = await findExisting();
+      if (committed) return {
+        success: true, created: false, skipped: 'already_exists', month_key: monthKey, snapshot_date: snapshotDate, id: committed.id,
+      };
+    }
+    throw error;
+  }
   const loaded = await loadSnapshot(env, monthKey);
   return { success: true, created: true, ...loaded, data: loaded };
 }

@@ -1123,7 +1123,7 @@ async function handleApiRequest(request, env) {
           resource === 'check-init' ||
           resource === 'qr-classes'
         ) {
-          const teacher = resource === 'qr-classes' ? await verifyAuth(request, env) : null;
+          const teacher = resource === 'check-pin' ? null : await verifyAuth(request, env);
           const routed = await handleCheckOmr(request, env, teacher, path, url);
           if (routed) return routed;
         }

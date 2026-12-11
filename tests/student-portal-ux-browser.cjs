@@ -129,9 +129,17 @@ async function instrument(context, options = {}) {
       if(plan)Object.assign(plan,body);
       return json({success:true,plan});
     }
-    if (endpoint === 'homework-photo/assignment') return json({ success:true, assignment:data.assignments[0], student:data.student, submission:null });
-    if (endpoint === 'homework-photo/auth') return state.rejectHomeworkPin ? json({success:false,error:'PIN mismatch'},401) : json({ success:true });
-    if (endpoint === 'homework-photo/upload') return state.failUpload ? json({success:false,error:'upload_failed'},503) : json({success:true,submitted_at:'합성 검수 완료 시각'});
+    if (endpoint === 'homework-photo/auth') return state.rejectHomeworkPin
+      ? json({ success:false, error:'PIN mismatch' }, 401)
+      : json({ success:true, assignment:{...data.assignments[0], id:data.assignments[0].assignment_id}, student:data.student,
+        submission:state.homeworkReceipt || { is_submitted:0, submitted_at:null } });
+    if (endpoint === 'homework-photo/upload') {
+      if (state.failUpload) return json({success:false,error:'upload_failed'},503);
+      if (state.incompleteUpload) return json({success:true, submitted:true});
+      state.homeworkReceipt = { is_submitted:1, submitted_at:'2026-12-10T08:30:00.000Z' };
+      if (state.loseUploadReply) return route.abort('failed');
+      return json({ success:true, submitted:true, submitted_at:state.homeworkReceipt.submitted_at });
+    }
     report.unhandledApi.push(endpoint);
     return json({ success:false, message:'Unhandled QA fixture endpoint' }, 501);
   });
@@ -640,9 +648,14 @@ async function behaviorSuite(browser, base, check) {
     await page.locator('.top-nav .universe-portal-link').click();
     await page.locator('#student-portal-omr-home-section').waitFor();
   }));
-  await check('homework PIN, photo selection, failure recovery and completion use the real UI', () => withStudent({name:'homework'}, async (page,state) => {
+  await check('homework PIN, photo selection, failure recovery and completion use the real UI', () => withStudent({loggedIn:false,name:'homework'}, async (page,state) => {
+    await page.locator('#student-name').fill('테스트 학생');
+    await page.locator('#student-pin').fill('0000');
+    await page.locator('#login-btn').click();
+    await page.locator('#student-portal-omr-home-section').waitFor();
     await openRetainedFeature(page,'renderAssignments');
     await capture(page,'assignments-390');
+    await page.evaluate(() => localStorage.removeItem('APMATH_STUDENT_PORTAL_SESSION'));
     await page.goto(base+'/apmath/homework/?assignment_id=qa-homework&student_id=qa-student');
     await page.locator('#pin-input').waitFor();
     await capture(page,'homework-pin-390');
@@ -673,13 +686,72 @@ async function behaviorSuite(browser, base, check) {
     assert.equal(await page.locator('.selected-file').count(),1);
     await capture(page,'homework-upload-error-390');
     state.failUpload=false;
+    state.incompleteUpload=true;
+    await page.getByRole('button',{name:'제출하기',exact:true}).click();
+    await page.getByText('제출 결과를 확인하지 못했습니다. 선택한 사진을 보관했습니다.',{exact:true}).waitFor();
+    assert.ok(await page.getByRole('button',{name:'제출하기',exact:true}).isEnabled());
+    assert.equal(await page.locator('.selected-file').count(),1);
+    assert.equal(await page.getByRole('heading',{name:'제출했어요',exact:true}).count(),0);
+    state.incompleteUpload=false;
     await page.getByRole('button',{name:'제출하기',exact:true}).click();
     await page.getByRole('heading',{name:'제출했어요',exact:true}).waitFor();
     await capture(page,'homework-complete-390');
-    assert.equal(state.requests.filter(r=>r.endpoint==='homework-photo/upload'&&r.method==='POST').length,2);
+    assert.equal(state.requests.filter(r=>r.endpoint==='homework-photo/upload'&&r.method==='POST').length,3);
     await page.goto(base+'/apmath/homework/');
     await page.getByRole('heading',{name:'과제를 열 수 없어요',exact:true}).waitFor();
     await capture(page,'homework-invalid-link-390');
+  }));
+  await check('homework opens the saved receipt after the upload response is lost', () => withStudent({loggedIn:false,name:'homework-receipt'}, async (page,state) => {
+    await page.goto(base+'/apmath/homework/?assignment_id=qa-homework&student_id=qa-student');
+    await page.locator('#pin-input').waitFor();
+    assert.equal(await page.locator('#student-chip').textContent(), '');
+    assert.ok(!state.requests.some(r => r.endpoint.startsWith('homework-photo/')));
+    await page.locator('#pin-input').fill('1234');
+    await clickCall(page,'verifyPin');
+    const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQ1sAAAAASUVORK5CYII=','base64');
+    await page.getByLabel('사진 선택',{exact:true}).setInputFiles({name:'합성 영수증 검수.png',mimeType:'image/png',buffer:image});
+    await page.locator('.selected-file').waitFor();
+    state.loseUploadReply = true;
+    await page.getByRole('button',{name:'제출하기',exact:true}).click();
+    await page.getByRole('heading',{name:'제출했어요',exact:true}).waitFor();
+    assert.equal(await page.getByText(state.homeworkReceipt.submitted_at,{exact:true}).count(),1);
+    const posts = state.requests.filter(r => r.method === 'POST' && r.endpoint.startsWith('homework-photo/'));
+    assert.deepEqual(posts.map(r => r.endpoint), ['homework-photo/auth','homework-photo/upload','homework-photo/auth']);
+    assert.equal(await page.locator('.selected-file').count(),0);
+  }));
+  await check('homework clears the previous student when the portal account changes', () => withStudent({loggedIn:false,name:'homework-account-change'}, async (page,state,context) => {
+    const portalKey = 'APMATH_STUDENT_PORTAL_SESSION';
+    const oldPinKey = 'homework_photo_pin_qa-homework_qa-student';
+    const link = base+'/apmath/homework/?assignment_id=qa-homework&student_id=qa-student';
+    await page.evaluate(({portalKey,oldPinKey,session})=>{
+      localStorage.setItem(portalKey,JSON.stringify(session));
+      localStorage.setItem(oldPinKey,'0000');
+    }, {portalKey,oldPinKey,session:state.data.session});
+    await page.goto(link);
+    await page.locator('#photo-input').waitFor();
+    assert.equal(await page.locator('#student-chip').textContent(),state.data.student.name);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldPinKey),null);
+    const authRequests=()=>state.requests.filter(r=>r.method==='POST'&&r.endpoint==='homework-photo/auth');
+    assert.equal(authRequests().length,1);
+    assert.equal(authRequests()[0].headers['x-student-token'],state.data.session.student_token);
+    assert.equal(Object.hasOwn(authRequests()[0].body,'pin'),false);
+    const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQ1sAAAAASUVORK5CYII=','base64');
+    await page.getByLabel('사진 선택',{exact:true}).setInputFiles({name:'계정검수.png',mimeType:'image/png',buffer:image});
+    await page.locator('.selected-file').waitFor();
+
+    const peer=await context.newPage();
+    await peer.goto(base+'/apmath/student/');
+    await peer.locator('#logout-btn').click();
+    await page.locator('#pin-input').waitFor();
+    assert.equal(await page.locator('#student-chip').textContent(),'');
+    assert.equal(await page.locator('.selected-file').count(),0);
+    await peer.evaluate(key=>localStorage.setItem(key,JSON.stringify({student_id:'qa-second',student_token:'qa-second-token'})),portalKey);
+    await page.getByRole('heading',{name:'과제를 열 수 없어요',exact:true}).waitFor();
+    assert.equal(await page.locator('#photo-input').count(),0);
+    assert.equal(await page.locator('#pin-input').count(),0);
+    await page.reload();
+    await page.getByRole('heading',{name:'과제를 열 수 없어요',exact:true}).waitFor();
+    assert.equal(authRequests().length,1);
   }));
   await check('planner entry states gate editing and PC drafts survive resizing and cancelled navigation',async()=>{
     for(const [width,height] of [[390,844],[1440,900]]) {

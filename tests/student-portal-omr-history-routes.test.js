@@ -23,19 +23,18 @@ assert(
   'student portal should preserve each issued assignment by assignment_id without collapsing same-day reissues'
 );
 
-assert(
-  source.includes("method === 'GET' && id === 'exams'") &&
-    /loadStudentClassExamAssignments\(\s*env,\s*verified\.student\.id,\s*150,/.test(source),
-  'student portal should expose a student-token protected historical OMR exam list'
-);
+const examsRoute = source.slice(source.indexOf("if (method === 'GET' && id === 'exams')"));
+assert.match(source, /const STUDENT_EXAM_LIST_LIMIT = 150;/);
+assert.match(examsRoute, /const studentToken = pickStudentPortalToken\(url, request\);[\s\S]*verifyStudentPortalReadAccess\(env, teacher, studentId, studentToken\)/,
+  'the historical OMR route verifies the student token');
+assert.match(examsRoute, /loadStudentClassExamAssignments\(\s*env,\s*verified\.student\.id,\s*STUDENT_EXAM_LIST_LIMIT,/,
+  'the historical OMR route uses the full list limit with the verified identity');
 
-assert(
-  source.includes("method === 'POST' && id === 'omr-submit'") &&
-    source.includes('INSERT INTO exam_sessions') &&
-    source.includes('DELETE FROM wrong_answers WHERE session_id = ?') &&
-    source.includes('INSERT INTO wrong_answers'),
-  'student portal should allow student-token OMR submission into exam_sessions and wrong_answers'
-);
+const legacySubmit = source.slice(source.indexOf("if (method !== 'POST' || id !== 'omr-submit')"));
+assert.match(legacySubmit, /legacyOmrReceipt[\s\S]*INSERT INTO exam_sessions[\s\S]*INSERT INTO wrong_answers[\s\S]*saveAssessmentResultItems[\s\S]*env\.DB\.batch\(statements\)/,
+  'a legacy submission checks for an existing receipt before saving the exam and all results together');
+assert.match(legacySubmit, /NOT EXISTS \(SELECT 1 FROM exam_sessions WHERE assignment_id = \? AND student_id = \?\)/,
+  'a concurrent submission cannot overwrite the previously saved answers');
 
 assert(
   source.includes('class_exam_assignments: classExamAssignments') &&
@@ -50,10 +49,9 @@ assert(
 );
 
 assert(
-  studentPortal.includes('if (Array.isArray(omrData?.exams)) return omrData.exams.slice();') &&
-    studentPortal.includes('await loadOmrExams(true);') &&
+  studentPortal.includes('getStudentPortalHomeIndex().classExamAssignments.slice()') &&
     !studentPortal.includes(".filter(row => String(row?.class_id || '') === String(classId))"),
-  'student home should use the same server-filtered exam list as the full OMR page'
+  'student home uses the server-filtered home snapshot without narrowing to the current class'
 );
 
 assert(
@@ -82,7 +80,8 @@ const homeContext = {
   omrData: { exams: allExams },
   exactOmrAssignmentId: '',
   isTeacherPreview: false,
-  getStudentPortalHomeIndex: () => { throw new Error('canonical server list must take precedence over home fallback'); },
+  homeData: {class_exam_assignments: allExams.slice(0, 2)},
+  getStudentPortalHomeIndex: () => ({classExamAssignments: homeContext.homeData.class_exam_assignments}),
   escapeHtml: value => String(value ?? ''),
   studentExamTitle: (exam, fallback) => exam.exam_title || fallback
 };
@@ -95,7 +94,7 @@ assert.match(homeMarkup, /<button[^>]+onclick="renderOmrExams\(\)"[^>]*>전체 �
 assert.strictEqual(homeContext.getVisibleOmrExams().length, 7, 'the full exam page must retain every server-filtered canonical exam');
 assert.strictEqual(homeContext.findOmrExam('issued-7').assignment_id, 'issued-7', 'an assignment outside the home preview must remain resolvable for review/input');
 assert.strictEqual(allExams.length, 7, 'rendering a compact preview must not truncate the cached canonical list');
-homeContext.omrData.exams = [];
+homeContext.homeData = {class_exam_assignments: []};
 assert(homeContext.renderOmrHomeSection().includes('시험지를 배정하면'), 'an empty canonical list should show an honest empty state');
 
 console.log('student portal OMR history route checks passed');

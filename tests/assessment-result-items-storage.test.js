@@ -115,6 +115,8 @@ require('node:test')('legacy re-save preserves stored partial marks, decimals, a
   const sqlite = new DatabaseSync(':memory:');
   try {
     sqlite.exec(fs.readFileSync(path.join(root, 'apmath/worker-backup/worker/schema.sql'), 'utf8'));
+    sqlite.prepare(`INSERT INTO exam_sessions (id, student_id, exam_title, exam_date, question_count)
+      VALUES ('legacy', 'synthetic-student', '부분점수 검증 시험', '2026-12-08', 1)`).run();
     sqlite.prepare(`INSERT INTO assessment_result_items
       (session_id,order_no,result_status,score,max_score,earned_x100,input_role,input_actor,input_at)
       VALUES ('legacy',1,'partial',4,6,400,'legacy_unknown',NULL,'2026-12-08T01:00:00.000Z')`).run();

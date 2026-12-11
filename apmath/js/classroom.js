@@ -113,14 +113,12 @@ function isClassroomHoliday(dateStr) {
     return isApmsAcademyDayOff(dateStr);
 }
 
-function isClassScheduledOnDate(clsId, dateStr) {
+function isClassScheduledOnDate(clsId, dateStr, rosterDays) {
     if (isClassroomHoliday(dateStr)) return false;
-    const cls = state.db.classes.find(c => String(c.id) === String(clsId));
-    if (!cls) return true;
-
-    if (!cls.schedule_days) return true;
+    const days = rosterDays || state.db.classes.find(cls => String(cls.id) === String(clsId))?.schedule_days;
+    if (!days) return true;
     const dayIdx = String(new Date(dateStr + 'T00:00:00').getDay());
-    return cls.schedule_days.split(',').includes(dayIdx);
+    return String(days).split(',').some(day => day.trim() === dayIdx);
 }
 
 // ── 출석 상태 헬퍼 ──────────────────────────────────────────────
@@ -763,73 +761,114 @@ function formatHomeworkPhotoFileSize(value) {
 }
 
 function isHomeworkPhotoImage(file = {}) {
-    const kind = String(file.kind || '').trim().toLowerCase();
-    if (kind === 'image') return true;
-    const fileType = String(file.file_type || '').trim().toLowerCase();
-    if (fileType.startsWith('image/')) return true;
-    return /\.(png|jpe?g|gif|webp|bmp|svg|heic|heif)$/i.test(String(file.file_name || '').trim().toLowerCase());
+    return ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/heic', 'image/heif']
+        .includes(String(file.file_type || '').trim().toLowerCase());
 }
 
 async function openHomeworkPhotoSubmissionFilesModal(submissionId) {
     if (!submissionId) return toast('제출 정보를 찾을 수 없습니다.', 'warn');
-    showModal('숙제 사진', `<div id="hw-photo-files" style="padding:28px 12px; text-align:center; color:var(--secondary); font-size:13px; font-weight:500;">불러오는 중...</div>`);
+    const auth = getAuthHeader();
+    showModal('숙제 사진', `<div id="hw-photo-files" style="padding:28px 12px; color:var(--secondary); font-size:13px;">불러오는 중...</div>`);
+    const root = document.getElementById('hw-photo-files');
+    if (!root) return;
+    const isCurrent = () => root.isConnected && auth.Authorization === getAuthHeader().Authorization;
     try {
         const data = await api.get(`homework-photo/files?submission_id=${encodeURIComponent(submissionId)}`);
-        const root = document.getElementById('hw-photo-files');
-        if (!root) return;
-        if (!data?.success) {
-            root.innerHTML = `<div style="padding:28px 12px; text-align:center; color:var(--error); font-size:13px; font-weight:500;">숙제 사진을 불러오지 못했습니다.</div>`;
-            return toast(data?.message || data?.error || '숙제 사진 조회 실패', 'warn');
-        }
+        if (!isCurrent()) return;
+        if (!data?.success) throw new Error(data?.message || data?.error || '숙제 사진 조회 실패');
         const files = Array.isArray(data.files) ? data.files : [];
         const submission = data.submission || {};
         root.innerHTML = `
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <div style="background:var(--surface-2); border-radius:14px; padding:12px; text-align:left;">
-                    <div style="font-size:15px; font-weight:500; color:var(--text);">${apEscapeHtml(submission.student_name || '학생')}</div>
-                    <div style="font-size:12px; font-weight:500; color:var(--secondary); margin-top:4px;">${apEscapeHtml(submission.title || '숙제')} · ${submission.submitted_at ? `제출 ${apEscapeHtml(submission.submitted_at)}` : '제출 시각 없음'}</div>
+                    <div style="font-size:15px; color:var(--text);">${apEscapeHtml(submission.student_name || '학생')}</div>
+                    <div style="font-size:12px; color:var(--secondary); margin-top:4px;">${apEscapeHtml(submission.title || '숙제')} · ${submission.submitted_at ? `제출 ${apEscapeHtml(submission.submitted_at)}` : '제출 시각 없음'}</div>
                 </div>
-                ${files.length ? files.map((file, index) => {
-                    const image = isHomeworkPhotoImage(file);
-                    const safeUrl = apJsArg(file.url || '');
-                    const safeTitle = apJsArg(file.file_name || `파일 ${index + 1}`);
-                    return `
-                        <div style="border:1px solid var(--border); border-radius:14px; padding:12px; background:var(--surface);">
-                            ${image ? `
-                                <button type="button" style="display:block; width:100%; padding:0; border:none; background:transparent; cursor:pointer;" onclick="openHomeworkPhotoImageViewer(${safeUrl}, ${safeTitle})">
-                                    <img src="${apEscapeHtml(file.url || '')}" alt="${apEscapeHtml(file.file_name || `숙제 사진 ${index + 1}`)}" style="width:100%; max-height:240px; object-fit:contain; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
-                                </button>
-                            ` : `
-                                <div style="display:flex; align-items:center; justify-content:center; min-height:120px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); color:var(--secondary); font-size:13px; font-weight:500;">이미지 미리보기를 지원하지 않는 파일</div>
-                            `}
-                            <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; margin-top:10px;">
-                                <div style="min-width:0;">
-                                    <div style="font-size:13px; font-weight:500; color:var(--text); line-height:1.4; overflow-wrap:anywhere;">${apEscapeHtml(file.file_name || `파일 ${index + 1}`)}</div>
-                                    <div style="font-size:11px; font-weight:500; color:var(--secondary); margin-top:4px;">${apEscapeHtml(file.file_type || '타입 미기록')} · ${apEscapeHtml(formatHomeworkPhotoFileSize(file.file_size))}</div>
-                                </div>
-                                <button class="btn apms-button apms-button--quiet" style="flex:0 0 auto; min-height:36px; width:auto; padding:8px 10px; font-size:11px; font-weight:500; border-radius:12px; background:var(--primary-soft); color:var(--primary); border:none;" onclick="window.open(${safeUrl}, '_blank', 'noopener')">열기</button>
+                ${files.length ? files.map((file, index) => `
+                    <div style="border:1px solid var(--border); border-radius:14px; padding:12px; background:var(--surface);">
+                        <div data-hw-preview="${index}" aria-live="polite">사진을 불러오는 중...</div>
+                        <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; margin-top:10px;">
+                            <div style="min-width:0;">
+                                <div style="font-size:13px; overflow-wrap:anywhere;">${apEscapeHtml(file.file_name || `파일 ${index + 1}`)}</div>
+                                <div style="font-size:11px; color:var(--secondary); margin-top:4px;">${apEscapeHtml(file.file_type || '타입 미기록')} · ${apEscapeHtml(formatHomeworkPhotoFileSize(file.file_size))}</div>
                             </div>
+                            <a data-hw-open="${index}" class="btn apms-button apms-button--quiet" target="_blank" rel="noopener" hidden>열기</a>
                         </div>
-                    `;
-                }).join('') : `<div style="padding:28px 12px; text-align:center; color:var(--secondary); font-size:13px; font-weight:500;">등록된 사진 파일이 없습니다.</div>`}
-            </div>
-        `;
-    } catch (e) {
-        console.error('[openHomeworkPhotoSubmissionFilesModal] failed:', e);
-        toast('숙제 사진 조회 중 오류가 발생했습니다.', 'error');
+                    </div>`).join('') : '<p>등록된 사진 파일이 없습니다.</p>'}
+            </div>`;
+        if (!files.length) return;
+
+        const controller = new AbortController();
+        const objectUrls = [];
+        const observer = new MutationObserver(() => {
+            if (isCurrent()) return;
+            observer.disconnect();
+            controller.abort();
+            for (const url of objectUrls) URL.revokeObjectURL(url);
+            if (root.isConnected) root.replaceChildren();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        await Promise.all(files.map(async (file, index) => {
+            const preview = root.querySelector(`[data-hw-preview="${index}"]`);
+            const link = root.querySelector(`[data-hw-open="${index}"]`);
+            const title = file.file_name || `숙제 사진 ${index + 1}`;
+            try {
+                if (!file.id) throw new Error('파일 식별자 없음');
+                const response = await fetch(`${CONFIG.API_BASE}/homework-photo/file?file_id=${encodeURIComponent(file.id)}`, {
+                    headers: auth, cache: 'no-store', signal: controller.signal
+                });
+                if (!response.ok) throw new Error('사진 조회 실패');
+                const blob = await response.blob();
+                if (!isCurrent()) return;
+                const blobUrl = URL.createObjectURL(blob);
+                objectUrls.push(blobUrl);
+                link.href = blobUrl;
+                link.hidden = false;
+                if (!isHomeworkPhotoImage({ file_type: blob.type })) {
+                    link.download = title;
+                    preview.textContent = '이미지 미리보기를 지원하지 않는 파일';
+                    return;
+                }
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.style.cssText = 'display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer';
+                button.onclick = () => openHomeworkPhotoImageViewer(blobUrl, title);
+                const image = document.createElement('img');
+                image.alt = title;
+                image.style.cssText = 'width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:var(--surface-2)';
+                image.onerror = () => { preview.textContent = '사진 미리보기를 열 수 없습니다.'; };
+                image.src = blobUrl;
+                button.append(image);
+                preview.replaceChildren(button);
+            } catch {
+                if (isCurrent()) preview.textContent = '사진을 불러오지 못했습니다.';
+            }
+        }));
+    } catch {
+        if (isCurrent()) root.textContent = '숙제 사진을 불러오지 못했습니다.';
     }
 }
 
 function openHomeworkPhotoImageViewer(url, title = '') {
-    if (!url) return toast('이미지 주소를 찾을 수 없습니다.', 'warn');
-    showModal(title || '숙제 사진', `
-        <div style="display:flex; flex-direction:column; gap:10px;">
-            <div style="width:100%; min-height:240px; max-height:72vh; display:flex; align-items:center; justify-content:center; background:var(--surface-2); border:1px solid var(--border); border-radius:16px; overflow:hidden;">
-                <img src="${apEscapeHtml(url)}" alt="${apEscapeHtml(title || '숙제 사진')}" style="max-width:100%; max-height:72vh; object-fit:contain; background:#fff;">
-            </div>
-            <button class="btn apms-button apms-button--quiet" style="min-height:42px; font-size:12px; font-weight:500; background:var(--surface-2); border:1px solid var(--border);" onclick="window.open(${apJsArg(url)}, '_blank', 'noopener')">새 창에서 열기</button>
-        </div>
-    `);
+    const root = document.getElementById('hw-photo-files');
+    if (!root || !String(url).startsWith('blob:')) return;
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('aria-label', title || '숙제 사진');
+    dialog.style.cssText = 'max-width:95vw;max-height:94vh;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text)';
+    dialog.innerHTML = `
+        <img src="${apEscapeHtml(url)}" alt="${apEscapeHtml(title || '숙제 사진')}" style="display:block;max-width:88vw;max-height:72vh;object-fit:contain;">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;">
+            <a class="btn apms-button apms-button--quiet" href="${apEscapeHtml(url)}" target="_blank" rel="noopener">새 창에서 열기</a>
+            <button type="button" class="btn apms-button apms-button--quiet" autofocus>닫기</button>
+        </div>`;
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') event.stopPropagation();
+    });
+    root.append(dialog);
+    dialog.showModal();
 }
 
 function openHomeworkPhotoAssignmentModal(classId) {

@@ -62,8 +62,7 @@ function encodeBasicAuthUnicodeSafe(value) {
     }
 }
 
-function getAuthHeader() {
-    const s = getSession();
+function getAuthHeader(s = getSession()) {
     if (!s) return {};
 
     if (s.session_token) {
@@ -88,10 +87,10 @@ function handleUnauthorizedResponse() {
     if (typeof renderLogin === 'function') renderLogin();
 }
 
-async function parseApiResponse(r) {
+async function parseApiResponse(r, writeSession) {
     const data = await r.json().catch(() => ({}));
     if (r.status === 401) {
-        handleUnauthorizedResponse();
+        if (!writeSession || isCurrentWriteSession(writeSession)) handleUnauthorizedResponse();
         return { success: false, error: 'unauthorized', status: 401 };
     }
     return data;
@@ -534,10 +533,19 @@ const api = {
     }
 };
 
-function currentQueueAccountId() {
-    const session = getSession();
+function currentQueueAccountId(session = getSession()) {
     const id = session?.id ?? session?.login_id;
     return id == null || id === '' ? '' : String(id);
+}
+
+function captureWriteSession() {
+    const session = getSession();
+    return { accountId: currentQueueAccountId(session), headers: getAuthHeader(session) };
+}
+
+function isCurrentWriteSession(writeSession) {
+    const current = captureWriteSession();
+    return current.accountId === writeSession.accountId && current.headers.Authorization === writeSession.headers.Authorization;
 }
 
 function isManagedGradeWrite(resource, data) {
@@ -554,21 +562,25 @@ function holdGradeConflict(task, status) {
 }
 
 async function requestWrite(method, resource, data) {
+    const writeSession = captureWriteSession();
     const managed = isManagedGradeWrite(resource, data);
     try {
-        const options = { method, headers: { 'Content-Type': 'application/json', ...getAuthHeader() } };
+        const options = { method, headers: { 'Content-Type': 'application/json', ...writeSession.headers } };
         if (method !== 'DELETE') options.body = JSON.stringify(data);
         const response = await fetch(`${CONFIG.API_BASE}/${resource}`, options);
-        const result = await parseApiResponse(response);
+        const result = await parseApiResponse(response, writeSession);
         if (managed && response.status === 503) {
-            return { ...result, status: response.status, ...addToSyncQueue(method, resource, data) };
+            return { ...result, status: response.status, ...addToSyncQueue(method, resource, data, writeSession) };
+        }
+        if (response.ok && !isCurrentWriteSession(writeSession)) {
+            return { success: false, error: 'session_changed', status: response.status };
         }
         return result && typeof result === 'object' ? { ...result, status: result.status ?? response.status } : result;
     } catch (error) {
         // A POST with no server-recognized idempotency key may have committed before
         // the connection failed. Keep the user's form intact and require explicit retry.
         const idempotentPost = method !== 'POST' || Boolean(data?.clientRequestId || data?.client_request_id || (managed && data?.client_mutation_id));
-        if (idempotentPost) return addToSyncQueue(method, resource, data);
+        if (idempotentPost) return addToSyncQueue(method, resource, data, writeSession);
         notifyApiFailure(resource, error);
         throw error;
     }
@@ -1991,8 +2003,8 @@ function findQuestionInBank(questionBank, questionNo, fromExamData = false) {
     return null;
 }
 
-function addToSyncQueue(method, resource, data) {
-    const accountId = currentQueueAccountId();
+function addToSyncQueue(method, resource, data, writeSession = captureWriteSession()) {
+    const { accountId } = writeSession;
     if (!accountId) return { success: false, offline: true, queued: false, error: 'account_required' };
     const requestId = data?.clientRequestId || data?.client_request_id || data?.client_mutation_id;
     const existing = requestId && syncQueue.find(task => task.accountId === accountId && task.resource === resource &&
@@ -2001,29 +2013,30 @@ function addToSyncQueue(method, resource, data) {
     const task = { id: `sync_${Date.now()}_${Math.random().toString(36).slice(2)}`, accountId, method, resource, data };
     syncQueue.push(task);
     persistSyncQueue();
-    toast('오프라인: 대기열 저장', 'warn');
+    if (isCurrentWriteSession(writeSession)) toast('오프라인: 대기열 저장', 'warn');
     return { success: false, offline: true, queued: true, queueId: task.id };
 }
 
 async function processSyncQueue() {
     if (syncQueueInFlight || syncQueue.length === 0) return { synced: 0, pending: syncQueue.length, skipped: true };
+    const writeSession = captureWriteSession();
+    const { accountId, headers } = writeSession;
+    if (!accountId || !headers.Authorization) return { synced: 0, pending: syncQueue.length, reason: 'account_required' };
     syncQueueInFlight = true;
 
     let syncedCount = 0;
     let failedCount = 0;
     let heldGradeCount = 0;
     let authFailure = false;
-    const accountId = currentQueueAccountId();
-    if (!accountId) { syncQueueInFlight = false; return { synced: 0, pending: syncQueue.length, reason: 'account_required' }; }
-
     try { for (const task of [...syncQueue]) {
+        if (!isCurrentWriteSession(writeSession)) break;
         // Legacy rows without an owner and rows owned by another account are held
         // untouched; never silently assign or send them under the current session.
         if (!task.accountId || task.accountId !== accountId) continue;
         try {
             const options = {
                 method: task.method,
-                headers: { 'Content-Type': 'application/json', ...getAuthHeader() }
+                headers: { 'Content-Type': 'application/json', ...headers }
             };
             if (task.method !== 'DELETE') {
                 const queuedAt=Number(/^sync_(\d+)_/.exec(task.id)?.[1] || 0);
@@ -2034,6 +2047,7 @@ async function processSyncQueue() {
             const data = await r.json().catch(() => ({}));
 
             if (!r.ok || data?.success === false) {
+                if (!isCurrentWriteSession(writeSession)) break;
                 failedCount += 1;
                 const oldGradeDraft = data?.code === 'GRADE_CLIENT_UPGRADE_REQUIRED' || data?.code === 'GRADE_RUBRIC_BLOCKED';
                 if (r.status !== 503 && (oldGradeDraft || isManagedGradeWrite(task.resource, task.data))) {
@@ -2059,6 +2073,9 @@ async function processSyncQueue() {
         }
     } } finally { syncQueueInFlight = false; }
 
+    if (!isCurrentWriteSession(writeSession)) {
+        return { synced: syncedCount, failed: failedCount, pending: syncQueue.length, authFailure, reason: 'session_changed' };
+    }
     if (heldGradeCount) {
         toast(`저장할 수 없는 성적 초안 ${heldGradeCount}건을 보관했습니다. 최신 기록을 확인해 주세요.`, 'warn');
         if (syncedCount) await loadData();

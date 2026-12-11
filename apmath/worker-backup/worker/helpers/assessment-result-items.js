@@ -36,13 +36,11 @@ async function getTableColumnSet(env, tableName) {
   try {
     const result = await env.DB.prepare(`PRAGMA table_info(${tableName})`).all();
     const columns = new Set((result.results || []).map(row => row.name).filter(Boolean));
-    cache.set(tableName, columns);
+    if (columns.size) cache.set(tableName, columns);
     return columns;
   } catch (error) {
     console.warn('[assessment-result-items] column check failed:', tableName, error);
-    const columns = new Set();
-    cache.set(tableName, columns);
-    return columns;
+    return new Set();
   }
 }
 
@@ -390,7 +388,9 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
   if (!questionCount) return { skipped: true, reason: 'question_count_empty' };
 
   const resultColumns = await getTableColumnSet(env, 'assessment_result_items');
-  if (!resultColumns.has('session_id') || !resultColumns.has('order_no')) {
+  const requiredColumns = ['session_id', 'order_no'];
+  if (internalOptions.strictResults) requiredColumns.push('student_id', 'assignment_id', 'result_status', 'is_correct');
+  if (requiredColumns.some(column => !resultColumns.has(column))) {
     return { skipped: true, reason: 'assessment_result_items_unavailable' };
   }
 
@@ -464,12 +464,18 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
     const timestampValues = timestampColumns.map(() => 'CURRENT_TIMESTAMP');
     const insertColumns = [...columns, ...timestampColumns];
     const insertValues = [...values, ...timestampValues];
-    const conflictAction = updates.length
+    const conflictAction = !internalOptions.insertMissing && updates.length
       ? `DO UPDATE SET ${updates.join(',\n        ')}`
       : 'DO NOTHING';
+    const placeholders = insertValues.map(value => value === 'CURRENT_TIMESTAMP' ? value : '?').join(', ');
+    const guard = internalOptions.sessionGuard;
+    const insert = internalOptions.requireSession
+      ? `SELECT ${placeholders} WHERE EXISTS (SELECT 1 FROM exam_sessions WHERE id = ?${guard ? ' AND ' + guard.sql : ''})`
+      : `VALUES (${placeholders})`;
+    if (internalOptions.requireSession) values.push(input.session_id, ...(guard?.binds || []));
     statements.push(env.DB.prepare(`
       INSERT INTO assessment_result_items (${insertColumns.join(', ')})
-      VALUES (${insertValues.map(value => value === 'CURRENT_TIMESTAMP' ? value : '?').join(', ')})
+      ${insert}
       ON CONFLICT(session_id, order_no) ${conflictAction}
     `).bind(...values));
   }

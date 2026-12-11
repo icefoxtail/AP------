@@ -11,12 +11,12 @@ archive engine, mixed engine, check OMR, QR OMR, exam blueprint/assignment route
 ## 3. 절대 금지/보류
 
 - 학생 시험지 직접 열기 금지
-- 일반 OMR 제출 완료 후 수정 금지
+- 레거시 OMR의 확정 제출은 잠근다. 실점수 OMR의 1회 수정·철회는 채점 계약을 따른다.
 - archive 원본 path 학생 노출 금지
 
 ## 4. Phase 구조
 
-1. check/QR OMR 현행 흐름 잠금
+1. 학생 포털 OMR에서 이전 응시 조회와 한 번의 제출 확정을 유지한다. 기존 QR 주소는 학생 포털로 연결한다.
 2. MIXED mapping 검수
 3. wrong print/clinic print 검수
 4. material OMR과 일반 OMR 정책 분리 문서화

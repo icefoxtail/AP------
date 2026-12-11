@@ -64,8 +64,7 @@ function renderLedgerTable() {
     const recordMap = {}; records.forEach(r => { if (!r.date || r.date === ledgerState.date) recordMap[r.student_id] = r.status; });
 
     const rows = stds.map(s => {
-        const sCid = cid || state.db.class_students.find(m => String(m.student_id) === String(s.id))?.class_id;
-        const isScheduled = isClassScheduledOnDate(sCid, ledgerState.date);
+        const isScheduled = isLedgerStudentScheduled(s.id, ledgerState.date, true);
         const recStatus = recordMap[s.id];
         const label = isAtt ? getAttendanceStatusLabel(recStatus, isScheduled) : getHomeworkStatusLabel(recStatus, isScheduled);
         const style = isAtt ? getAttendanceStatusStyle(recStatus, isScheduled) : getHomeworkStatusStyle(recStatus, isScheduled);
@@ -73,7 +72,7 @@ function renderLedgerTable() {
             <td style="padding: 14px 12px; font-weight:500; color: var(--text); font-size: 14px; line-height: 1.4; text-align: left;">${apEscapeHtml(s.name)}</td>
             <td style="padding: 14px 4px; color: var(--secondary); font-size: 12px; font-weight: 400; line-height: 1.5; text-align: center;">${apEscapeHtml(s.school_name)}</td>
             <td style="padding: 14px 12px; text-align: center; vertical-align: middle;">
-                <button class="btn apms-button apms-button--quiet" style="padding: 4px 10px; font-size: 12px; min-width: ${isAtt ? '76px' : '60px'}; font-weight:500; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center; ${style}" ${ledgerState.roster ? 'disabled' : ''} onclick="${isAtt ? `toggleAtt('${s.id}','${ledgerState.date}')` : `toggleHw('${s.id}','${ledgerState.date}')`}">${label}</button>
+                <button class="btn apms-button apms-button--quiet" style="padding: 4px 10px; font-size: 12px; min-width: ${isAtt ? '76px' : '60px'}; font-weight:500; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center; ${style}" onclick="${isAtt ? `toggleAtt('${s.id}','${ledgerState.date}')` : `toggleHw('${s.id}','${ledgerState.date}')`}">${label}</button>
             </td>
         </tr>`;
     }).join('');
@@ -99,6 +98,15 @@ function renderLedgerTable() {
     }
 }
 
+function isLedgerStudentScheduled(studentId, date, isLedger) {
+    const requestedClass = isLedger ? ledgerState.classId : '';
+    const member = isLedger && ledgerState.roster?.find(row =>
+        String(row.id) === String(studentId) && (!requestedClass || row.class_id === requestedClass));
+    const classId = member?.class_id || requestedClass ||
+        state.db.class_students.find(row => String(row.student_id) === String(studentId))?.class_id;
+    return isClassScheduledOnDate(classId, date, member?.schedule_days);
+}
+
 // ★ 낙관적 업데이트 및 월간 캐시 동기화 적용
 async function toggleAtt(sid, date) {
     const today = normalizeClassroomDate(date) || getClassroomOperationDate();
@@ -106,8 +114,7 @@ async function toggleAtt(sid, date) {
     const list = isLedger ? ledgerState.attendance : state.db.attendance;
     const cur = list.find(a => String(a.student_id) === String(sid) && a.date === today);
     const hadRecord = !!cur;
-    const sCid = state.db.class_students.find(m => String(m.student_id) === String(sid))?.class_id;
-    const isScheduled = isClassScheduledOnDate(sCid, today);
+    const isScheduled = isLedgerStudentScheduled(sid, today, isLedger);
     const next = getNextAttendanceStatus(cur?.status, isScheduled);
     const prevStatus = cur ? cur.status : undefined;
 
@@ -153,8 +160,7 @@ async function toggleHw(sid, date) {
     const list = isLedger ? ledgerState.homework : state.db.homework;
     const cur = list.find(h => String(h.student_id) === String(sid) && h.date === today);
     const hadRecord = !!cur;
-    const sCid = state.db.class_students.find(m => String(m.student_id) === String(sid))?.class_id;
-    const isScheduled = isClassScheduledOnDate(sCid, today);
+    const isScheduled = isLedgerStudentScheduled(sid, today, isLedger);
     const next = getNextHomeworkStatus(cur?.status, isScheduled);
     const prevStatus = cur ? cur.status : undefined;
 
