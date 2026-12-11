@@ -1,16 +1,17 @@
 {
   "counts": {
-    "functionDeclarations": 210,
-    "asyncFunctionDeclarations": 40,
+    "functionDeclarations": 213,
+    "asyncFunctionDeclarations": 41,
     "windowAssignments": 8,
-    "functionExpressions": 6,
-    "allDefinitions": 264
+    "functionExpressions": 8,
+    "allDefinitions": 270
   },
   "functionDeclarations": [
     "_getClassGradeKey",
     "addClassPlannerDays",
     "addClassroomMonthlyIssue",
     "applyClassProgressCourseAndTextbooks",
+    "beginDailyRecordWrite",
     "buildClassPlannerMonthCacheKey",
     "buildClassPlannerWeekCacheKey",
     "buildClassProgressSnapshotItems",
@@ -23,6 +24,7 @@
     "cancelClassProgressTextbookInlineAction",
     "classProgressJsArg",
     "computeClassTodaySummary",
+    "discardDailyStudentRecord",
     "ensureClassPlannerState",
     "expandClassPlannerModalForPc",
     "formatClassPlannerDayLabel",
@@ -116,6 +118,7 @@
     "isClassroomStatusSessionForAssignment",
     "isClassScheduledOnDate",
     "isHomeworkPhotoImage",
+    "isLedgerStudentScheduled",
     "isPlannerTargetClass",
     "makeClassroomStatusExamKey",
     "makeExamDetailKey",
@@ -226,6 +229,7 @@
     "closeHomeworkPhotoAssignment",
     "copyHomeworkPhotoText",
     "copyPlannerStudentLink",
+    "deleteDailyStudentRecord",
     "deleteExamByClass",
     "deleteExamSession",
     "deleteHomeworkPhotoAssignment",
@@ -273,6 +277,8 @@
   "functionExpressions": [
     "fmt",
     "goBackToClass",
+    "isCurrent",
+    "keep",
     "mergeClassroomMonthlyRows",
     "mergeRows",
     "replace",
