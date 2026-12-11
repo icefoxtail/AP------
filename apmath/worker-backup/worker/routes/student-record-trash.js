@@ -1,7 +1,6 @@
 import { assertSqlIdentifiers, isAdminUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
-
-const RESTORE_PERMISSION = 'apms.student_records.restore';
+import { hasApmathPermission, STUDENT_RECORD_RESTORE_PERMISSION } from '../helpers/apmath-permissions.js';
 
 const recordTypes = {
   attendance: { table: 'attendance', date: 'date', detail: 'status', sameDay: true },
@@ -11,12 +10,8 @@ const recordTypes = {
   student_report: { table: 'student_report_archives', date: 'range_end', detail: 'title' }
 };
 
-export async function hasStudentRecordRestoreGrant(env, teacherId) {
-  return !!await env.DB.prepare(`
-    SELECT 1 FROM staff_permissions
-    WHERE teacher_id = ? AND branch = 'apmath' AND permission_key = ? AND allowed = 1
-    LIMIT 1
-  `).bind(teacherId, RESTORE_PERMISSION).first();
+export function hasStudentRecordRestoreGrant(env, teacherId) {
+  return hasApmathPermission(env, teacherId, STUDENT_RECORD_RESTORE_PERMISSION);
 }
 
 function trashConflict() {

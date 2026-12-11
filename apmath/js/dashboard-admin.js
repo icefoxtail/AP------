@@ -1666,7 +1666,10 @@ function renderAdminControlCenter() {
     const adminOverviewData = adminBuildOverviewData(todayStr, todayTime);
     const adminGlobalSearchPanel = typeof renderAdminGlobalSearchPanel === 'function' ? renderAdminGlobalSearchPanel() : '';
 
-    const adminSystemGateHtml = `
+    const delegatedOperations = state.auth.accountRole === 'teacher';
+    const adminSystemGateHtml = delegatedOperations ? `
+        <a class="btn apms-button apms-button--quiet" href="./">내 수업으로</a>
+    ` : `
         <div id="ap-system-gate" class="ap-owner-sysgate" data-ap-system-gate="true" role="navigation" aria-label="시스템 전환">
             <button class="ap-owner-sysgate__tab is-current" type="button" aria-current="page" onclick="void(0)">AP MATH</button>
             <a class="ap-owner-sysgate__tab" href="../eie/index.html#dashboard" aria-label="EIE 대시보드로 이동">EIE</a>

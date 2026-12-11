@@ -2,6 +2,7 @@ import { jsonResponse } from '../helpers/response.js';
 import { isAdminUser } from '../helpers/foundation-db.js';
 import { sha256hex } from '../helpers/admin-db.js';
 import { hasStudentRecordRestoreGrant } from './student-record-trash.js';
+import { APMS_OPERATIONS_PERMISSION, hasApmathPermission } from '../helpers/apmath-permissions.js';
 
 export async function handleTeachers(request, env, teacher, path, url, body = {}) {
   const method = request.method;
@@ -53,6 +54,9 @@ export async function handleTeachers(request, env, teacher, path, url, body = {}
     const name = String(body.name || '').trim();
     if (!name) return jsonResponse({ error: 'name required' }, 400);
     const role = body.role === 'admin' ? 'admin' : 'teacher';
+    if (role === 'admin' && await hasApmathPermission(env, id, APMS_OPERATIONS_PERMISSION)) {
+      return jsonResponse({ error: '운영 대시보드 권한을 가진 교사 계정은 교사 역할을 사용합니다.' }, 409);
+    }
     await env.DB.prepare('UPDATE teachers SET name = ?, role = ? WHERE id = ?').bind(name, role, id).run();
     return jsonResponse({ success: true });
   }
