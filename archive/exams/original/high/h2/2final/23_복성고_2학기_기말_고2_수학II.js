@@ -319,6 +319,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "image": "assets/images/23_복성고_2학기_기말_고2_수학II/q10.png",
+    "imageAlt": "도함수 y=f′(x)의 그래프. 왼쪽의 x=-8인 열린 끝점은 x축 아래에, 오른쪽의 x=8인 열린 끝점은 x축 위에 있다. 곡선은 왼쪽부터 x=-7, -3, -2, 2, 7에서 x축을 지난다. x=-5와 x=-1에서 봉우리가 있고, x=-3과 -2 사이 및 x=4와 5 사이에서 골을 이룬다.",
     "solutionImage": "assets/images/23_복성고_2학기_기말_고2_수학II/q10-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 수직선 위에 극대가 되는 x의 값 -3, 2와 극소가 되는 x의 값 -7, -2, 7이 두 줄로 나뉘어 표시되어 있다.",
     "solutionImageCaption": "도함수의 부호가 양에서 음으로 바뀌면 극대, 음에서 양으로 바뀌면 극소이다. 정답은 -3이다.",
