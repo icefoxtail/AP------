@@ -35,7 +35,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "category": "집합 핵심 개념",
-    "questionUid": "qid_v1_6863a45ce6d99e0c775c625329a6ad63666c50bc38b6e021babff0b4f1343a16"
+    "questionUid": "qid_v1_6863a45ce6d99e0c775c625329a6ad63666c50bc38b6e021babff0b4f1343a16",
+    "primaryMethod": "공통 부분 A∩B와 B 전용 부분 B−A를 합집합으로 결합하여 B를 복원한다.",
+    "decisiveStep": "B=(A∩B)∪(B−A)이므로 B={2,3,6,8}을 얻어 합한다."
   },
   {
     "id": 2,
@@ -71,7 +73,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "category": "명제 핵심 개념",
-    "questionUid": "qid_v1_090d7c742e6b256799e1122f78caf19c01dd4e655346d2b43e6826562a88fbe5"
+    "questionUid": "qid_v1_090d7c742e6b256799e1122f78caf19c01dd4e655346d2b43e6826562a88fbe5",
+    "primaryMethod": "u=x+1, v=y−2로 치환하여 원의 조건 u²+v²=13에 코시 부등식을 적용하고 목표식의 상수항 −8을 반영한다.",
+    "decisiveStep": "2x−3y=2u−3v−8≤13−8=5이고 (u,v)=(2,−3), 즉 (x,y)=(1,−1)에서 등호가 성립한다."
   },
   {
     "id": 3,
@@ -112,7 +116,9 @@ window.questionBank = [
     "image": "assets/images/26_순천고_2학기_기말_고1_유사2/q03-problem.svg",
     "imageAlt": "함수 f와 직선 y=x의 그래프. 문자 눈금 사이의 대응이 점선으로 표시되어 있다.",
     "imageSizeOverride": "full",
-    "questionUid": "qid_v1_a4b2e47ecd2e4cd7ff77843688c8fb85ad8ac98f7e9bb5212457f4d5e66fd8b6"
+    "questionUid": "qid_v1_a4b2e47ecd2e4cd7ff77843688c8fb85ad8ac98f7e9bb5212457f4d5e66fd8b6",
+    "primaryMethod": "점선에서 f(b)=a와 f(c)=b를 읽고 증가함수의 일대일성으로 입력을 두 번 역추적한다.",
+    "decisiveStep": "f(f(k))=f(b)에서 f(k)=b, f(k)=f(c)에서 k=c를 얻는다."
   },
   {
     "id": 4,
@@ -148,7 +154,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "category": "명제 핵심 개념",
-    "questionUid": "qid_v1_1d15562f8f453e171dec64a1332f7fa295a33d9d21e1ebcf2db2700c82edaf76"
+    "questionUid": "qid_v1_1d15562f8f453e171dec64a1332f7fa295a33d9d21e1ebcf2db2700c82edaf76",
+    "primaryMethod": "명제의 부정이 거짓이라는 조건을 원명제가 참이라는 조건으로 바꾸고 예와 반례로 판정한다.",
+    "decisiveStep": "존재명제 ②는 x=0 또는 x=−2라는 예가 있으므로 참이다."
   },
   {
     "id": 5,
@@ -186,7 +194,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "category": "함수의 뜻과 그래프",
-    "questionUid": "qid_v1_2bbda364de0965a66058d47c79330345d70c7a3506d226b6aff6b3edb4fe0453"
+    "questionUid": "qid_v1_2bbda364de0965a66058d47c79330345d70c7a3506d226b6aff6b3edb4fe0453",
+    "primaryMethod": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+    "decisiveStep": "k>0에서 치역은 {1,k+1,4k+1}이므로 원소 합 5k+3=23에서 k=4를 얻는다."
   },
   {
     "id": 6,
@@ -222,7 +232,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "category": "명제 핵심 개념",
-    "questionUid": "qid_v1_179275569cf982a94a906e01c39f6b2dc93271944037d05bf5e4dd5d2cccf9c2"
+    "questionUid": "qid_v1_179275569cf982a94a906e01c39f6b2dc93271944037d05bf5e4dd5d2cccf9c2",
+    "primaryMethod": "p가 q의 필요조건만 되려면 q⇒p가 성립하고 p⇒q에는 반례가 있어야 함을 각 보기에서 확인한다.",
+    "decisiveStep": "①에서 x≥2이면 x²≥4이지만 x=−2는 x²≥4이면서 x≥2가 아니므로 필요조건만 성립한다."
   },
   {
     "id": 7,
@@ -258,7 +270,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "category": "함수의 뜻과 그래프",
-    "questionUid": "qid_v1_964e22499723b9bc263f2db654b8d68863ce4e60fe5b954a23fb3fbd5d083e5e"
+    "questionUid": "qid_v1_964e22499723b9bc263f2db654b8d68863ce4e60fe5b954a23fb3fbd5d083e5e",
+    "primaryMethod": "유리함수를 상수와 진분수의 합으로 바꾸고 주어진 가로·세로 이동을 적용한다.",
+    "decisiveStep": "F(x)=2+4/(x+3)에 대해 오른쪽 3, 아래쪽 2의 평행이동은 F(x−3)−2=4/x이므로 k=4이다."
   },
   {
     "id": 8,
@@ -299,7 +313,9 @@ window.questionBank = [
     "category": "합성함수",
     "image": "assets/images/26_순천고_2학기_기말_고1_유사2/q08-problem.svg",
     "imageAlt": "두 집합의 원소 사이의 함수 대응을 나타낸 화살표 그림.",
-    "questionUid": "qid_v1_69ae6eabf90cdffc46aaecf317d535842ea1ded113ad2bf1bb030041e5aba3d4"
+    "questionUid": "qid_v1_69ae6eabf90cdffc46aaecf317d535842ea1ded113ad2bf1bb030041e5aba3d4",
+    "primaryMethod": "(g∘f)⁻¹의 화살표를 정방향 합성 대응으로 되돌린 뒤 f와 g의 일대일대응 조건으로 필요한 역함숫값을 정한다.",
+    "decisiveStep": "g(f(1))=3=g(4)에서 f⁻¹(4)=1이고, f(0)=2와 g(f(0))=7에서 g⁻¹(7)=2이므로 합은 3이다."
   },
   {
     "id": 9,
@@ -335,7 +351,9 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "category": "합성함수",
-    "questionUid": "qid_v1_f3506b811d633c524f2364b91216987df1bd30f37ffb650fbd4beea38c0435c0"
+    "questionUid": "qid_v1_f3506b811d633c524f2364b91216987df1bd30f37ffb650fbd4beea38c0435c0",
+    "primaryMethod": "합성함수의 역함숫값을 h(t)=31로 바꾸어 바깥 함수 f부터 차례로 푼다.",
+    "decisiveStep": "f(g(t))=31에서 g(t)=11, 이어 −2t+5=11에서 t=−3을 얻는다."
   },
   {
     "id": 10,
@@ -375,7 +393,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "집합 핵심 개념",
-    "questionUid": "qid_v1_ce9b7789d497d31807962608a3675d85d1f4bbf50ac9c6e2c95446bb46a6bdc8"
+    "questionUid": "qid_v1_ce9b7789d497d31807962608a3675d85d1f4bbf50ac9c6e2c95446bb46a6bdc8",
+    "primaryMethod": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+    "decisiveStep": "A=[2,6], B=(4−a,4+a)이고 A⊆B에서 양 끝점도 B 안에 있어야 하므로 a>2, 자연수 최솟값은 3이다."
   },
   {
     "id": 11,
@@ -414,7 +434,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "category": "함수의 뜻과 그래프",
-    "questionUid": "qid_v1_1ced67677c32eb21b81cc781594ed82acb828cae861dc8ea2dca3c5bbcec28a3"
+    "questionUid": "qid_v1_1ced67677c32eb21b81cc781594ed82acb828cae861dc8ea2dca3c5bbcec28a3",
+    "primaryMethod": "x(x−2)f(x)가 상수라는 조건에서 계수 x(x−2)가 0인 입력으로 상수를 먼저 정하고 나머지 함숫값을 제한한다.",
+    "decisiveStep": "x=0에서 상수는 0이므로 f(1)=f(3)=0이고 f(0), f(2)는 각각 5개 중 자유롭게 골라 5²=25개이다."
   },
   {
     "id": 12,
@@ -454,7 +476,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "두 직선의 관계",
-    "questionUid": "qid_v1_6fbfe9ea4de8281fdb082b7efea0c98ab89563763da5fc0c5d7f8fd6ccd3112e"
+    "questionUid": "qid_v1_6fbfe9ea4de8281fdb082b7efea0c98ab89563763da5fc0c5d7f8fd6ccd3112e",
+    "primaryMethod": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+    "decisiveStep": "a,b>0이므로 거리 조건에서 a+b=5√2이고 그래프에서 ab=6이어서 (a−b)²=(a+b)²−4ab=26이다."
   },
   {
     "id": 13,
@@ -493,7 +517,9 @@ window.questionBank = [
     "image": "assets/images/26_순천고_2학기_기말_고1_유사2/q13-problem.svg",
     "imageAlt": "함수 f와 그 역함수 및 직선 y=x에 대하여 대칭인 점 A, B, C, D.",
     "imageSizeOverride": "full",
-    "questionUid": "qid_v1_46933357686477273e30cf66a97a769e3dd90fd21904ad806946fc61613572c4"
+    "questionUid": "qid_v1_46933357686477273e30cf66a97a769e3dd90fd21904ad806946fc61613572c4",
+    "primaryMethod": "A의 y좌표 a와 y=x에 대한 대칭으로 B의 x좌표를 정한 뒤 BC가 수직이라는 조건과 다시 한 번의 대칭을 사용한다.",
+    "decisiveStep": "A=(f⁻¹(a),a), B=(a,f⁻¹(a))이므로 C=(a,f(a))이고 이를 y=x에 대칭시켜 D=(f(a),a)를 얻는다."
   },
   {
     "id": 14,
@@ -534,7 +560,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "명제 핵심 개념",
-    "questionUid": "qid_v1_3b99a84247042dbca884a92d7a344f4bc2ce75d74f9a699d648dd9a852c71ecf"
+    "questionUid": "qid_v1_3b99a84247042dbca884a92d7a344f4bc2ce75d74f9a699d648dd9a852c71ecf",
+    "primaryMethod": "p가 모든 실수에서 참이고 p⇒q이므로 q도 모든 실수에서 참임을 쓰고 완전제곱식으로 정수 계수 범위를 구한다.",
+    "decisiveStep": "4−a²≥0과 9−b²>0에서 각 정수5개를 얻어 25쌍을 센다."
   },
   {
     "id": 15,
@@ -575,7 +603,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "역함수",
-    "questionUid": "qid_v1_ac38775b20626695280ea09f8c5afcd40c28c5c39baa3c074aad727e6424c565"
+    "questionUid": "qid_v1_ac38775b20626695280ea09f8c5afcd40c28c5c39baa3c074aad727e6424c565",
+    "primaryMethod": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+    "decisiveStep": "g(2)=0, g(5)=1, g(17)=3을 f의 세 점으로 바꾸면 f(x)=x²+2x+2이고 f(t)=10의 근 2,−4 중 t>−1인 2를 택한다."
   },
   {
     "id": 16,
@@ -615,7 +645,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "category": "집합 핵심 개념",
-    "questionUid": "qid_v1_7a9956b16c7a73f4216e25bfe5a4dbfc64b10d6b569e31a4753b29d708d5b446"
+    "questionUid": "qid_v1_7a9956b16c7a73f4216e25bfe5a4dbfc64b10d6b569e31a4753b29d708d5b446",
+    "primaryMethod": "2,3,5 중 정확히 두 수로 나누어지는 k를 열거한 뒤 각 양의 약수집합 B의 원소 합 홀짝을 확인한다.",
+    "decisiveStep": "후보6,10,12,15,18,20의 약수합 중 39인 k=18만 홀수이다."
   },
   {
     "id": 17,
@@ -660,7 +692,9 @@ window.questionBank = [
     "imageAlt": "함수 f와 함수 g의 구간별 그래프.",
     "imageSizeOverride": "tall",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고1_유사2/q17-solution.svg",
-    "questionUid": "qid_v1_c695ea2ae35730653d0cdb3a34d0ae89128eb9b92d5c688bab28aadecc50cadf"
+    "questionUid": "qid_v1_c695ea2ae35730653d0cdb3a34d0ae89128eb9b92d5c688bab28aadecc50cadf",
+    "primaryMethod": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+    "decisiveStep": "f(x)=3인 x=3/2,6에서 합성 그래프를 나누면 높이 4, 밑변 3/2,3/2,3,3인 네 삼각형이 되어 넓이는 (1/2)×4×9=18이다."
   },
   {
     "id": 18,
@@ -692,7 +726,9 @@ window.questionBank = [
     "category": "함수의 뜻과 그래프",
     "image": "assets/images/26_순천고_2학기_기말_고1_유사2/q18-problem.svg",
     "imageAlt": "무리함수의 끝점과 그래프 위에 주어진 점의 좌표를 표시한 그림.",
-    "questionUid": "qid_v1_741d25ad8ea93a0e466c88ef0214a510a8b293e4d7fc0232e1f4167245a2ed7a"
+    "questionUid": "qid_v1_741d25ad8ea93a0e466c88ef0214a510a8b293e4d7fc0232e1f4167245a2ed7a",
+    "primaryMethod": "무리함수의 끝점과 그래프 위의 점을 대입하여 계수를 결정한다.",
+    "decisiveStep": "끝점 (−3,2)에서 −3a+b=0, c=2를 얻고 (1,0)에서 a+b=4를 얻어 a=1, b=3, c=2를 결정한다."
   },
   {
     "id": 19,
@@ -727,7 +763,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "함수의 뜻과 그래프",
-    "questionUid": "qid_v1_89280dcd92e49f18d78c78411ba0605ed78d48de0b1b185cc57c9cb24a3cf11c"
+    "questionUid": "qid_v1_89280dcd92e49f18d78c78411ba0605ed78d48de0b1b185cc57c9cb24a3cf11c",
+    "primaryMethod": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+    "decisiveStep": "3/(x−1)−3/(x−4)=−9/(x²−5x+4)이므로 항등식의 계수를 비교하면 a=−5, b=4, c=−9이고 a+b−c=8이다."
   },
   {
     "id": 20,
@@ -761,7 +799,9 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "category": "함수의 뜻과 그래프",
-    "questionUid": "qid_v1_dc36c8fb28697d4e2f258713ec6705033b8be7225d0322cb16e862ff542985f7"
+    "questionUid": "qid_v1_dc36c8fb28697d4e2f258713ec6705033b8be7225d0322cb16e862ff542985f7",
+    "primaryMethod": "치역의 최솟값 3과 최댓값 8을 고정하여 나머지 두 원소를 고른 뒤 f(a)<f(b)에 맞게 대응을 배치한다.",
+    "decisiveStep": "{4,5,6,7}에서 치역 두 원소를 고르는 6가지에 a,b의 값 두 개를 고르는 6가지와 나머지 배치 2가지를 곱하여 72개를 얻는다."
   },
   {
     "id": 21,
@@ -796,7 +836,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "명제 핵심 개념",
-    "questionUid": "qid_v1_e1233e3b78f4c17bb1a7bf42496bad904752c8c97a4c16caa5db16c843735aba"
+    "questionUid": "qid_v1_e1233e3b78f4c17bb1a7bf42496bad904752c8c97a4c16caa5db16c843735aba",
+    "primaryMethod": "k−1의 영·양·음에 따라 경우를 나누고 음수인 경우 부등호를 뒤집어 완전제곱식 최솟값 조건을 적용한다.",
+    "decisiveStep": "k<1이면 (x+k)²+4−k²≥0에서 −2≤k<1이고, 별도 k=1을 포함한다."
   },
   {
     "id": 22,
@@ -830,7 +872,9 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "명제 핵심 개념",
-    "questionUid": "qid_v1_db1be452bfd7562ea548305720338079ff099bb3f6578d12b7ea37a147597292"
+    "questionUid": "qid_v1_db1be452bfd7562ea548305720338079ff099bb3f6578d12b7ea37a147597292",
+    "primaryMethod": "정비례와 반비례 비용을 식으로 나타낸 뒤 산술·기하평균의 등호 조건으로 최소비용을 정한다.",
+    "decisiveStep": "총비용 x+3600/x+20은 산술·기하평균으로 120+20=140 이상이며 x=3600/x, 즉 x=60에서 등호가 성립한다."
   },
   {
     "id": 23,
@@ -865,6 +909,8 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "category": "함수의 뜻과 그래프",
-    "questionUid": "qid_v1_ae0b591089c01daac81e0941b2e5257d0415470175c9ed3df20f62622bc699c1"
+    "questionUid": "qid_v1_ae0b591089c01daac81e0941b2e5257d0415470175c9ed3df20f62622bc699c1",
+    "primaryMethod": "증가함수와 역함수의 교점을 y=x에서 구하고 교점 사이 거리 2√2를 두 x좌표의 차 2로 바꾸어 매개변수를 정한다.",
+    "decisiveStep": "교점의 x좌표는 x²−(2k+4)x+k²+7=0의 두 근이므로 근 차의 제곱 16k−12=4에서 k=1을 얻고 근 2,4가 x≥k를 만족함을 확인한다."
   }
 ];

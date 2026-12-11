@@ -1,0 +1,2337 @@
+{
+  "schemaVersion": "archive-targeted-metadata-review-v1",
+  "reviewId": "suncheon-h1-2026-2final-meta-q23-20261212",
+  "reviewedDate": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "baseCommit": "a9634f22d59112c747ef7077dad14d5fceb83c25",
+  "scope": "2026 순천고 고1 2학기 기말 공통수학2 기출·유사1·유사2·유사3 92문항",
+  "reviewers": [
+    {
+      "agent": "ChatGPT /root/today_exam_inventory",
+      "scope": "기출 23문항 메타 근거 대조, 기출23 최소 수정 독립 계산, 유사23 조건 확인"
+    },
+    {
+      "agent": "ChatGPT /root/deployment_audit",
+      "scope": "유사1·유사2 46문항 메타 근거 대조 및 그림10개 실물 확인"
+    },
+    {
+      "agent": "ChatGPT /root",
+      "scope": "유사3 23문항 메타 근거 대조 및 그림5개 실물 확인, 수정 통합"
+    },
+    {
+      "agent": "ChatGPT /root/metadata_scope_audit",
+      "scope": "정식 메타 계약 확인, 기존4slot 검증, 기출23 현재 본문4slot 재판정"
+    }
+  ],
+  "reviewPolicy": "변경하지 않은 91문항의 기존 수학 검수는 승계하며 이번에는 실제 발문·보기·답·해설과 문항별 분류 근거를 대조했다. 새 전수 독립풀이 92건으로 주장하지 않는다. 기출23만 조건을 최소 수정하고 독립 계산·대입 검산 및 유형·난도·조건 재판정을 수행했다. 기존 candidate와 source-adjacent v0 4slot의 승인·해시 이력은 보존한다.",
+  "registrationPolicy": "소스에 primaryMethod/decisiveStep을 추가하고 공식 FINAL_QA v2 등록 요청을 만든다. 기출23의 변경은 새 source/content fingerprint 및 현행 identityBefore를 갖는 전체23 UID 요청으로 처리하며 unchanged-content rebind로 처리하지 않는다. 등록 및 배포 상태는 이 검토 기록과 별도로 실제 실행 결과로 확인한다.",
+  "counts": {
+    "exams": 4,
+    "questions": 92,
+    "studentPayloadCorrections": 1,
+    "metadataRationaleReviewed": 92,
+    "newRegistryKeys": 0
+  },
+  "exams": [
+    {
+      "sourceArchiveFile": "original/high/h1/2final/26_순천고_2학기_기말_고1_기출.js",
+      "priorSourceBlobSha1": "192ad15e4e8b59a0d59a8f65b497e35eac63df83",
+      "reviewedSourceBlobSha1": "ec130ffec68521c288701c8dce4f651021fe1e6e",
+      "reviewedSourceSha256": "45d72fbf86736ea8d4e6bcaeeda846c1b0f7e790672fcb4753c8b50d52a3f691",
+      "priorCandidateEvidence": {
+        "path": "archive/exams/original/high/h1/2final/26_순천고_2학기_기말_고1_기출.meta-q01-q23.json",
+        "sha256": "cb8466cd926a36a1ea8c492b94e07e466942e392bdcccd90800c26e5af08f96e"
+      },
+      "questionCount": 23,
+      "visualReview": "기존 검토·담당 문항 근거 대조 기록 참조",
+      "items": [
+        {
+          "sourceOrdinal": 1,
+          "questionUid": "qid_v1_7be6b2e9f3fed006c9a1bb30bcd2774d2d593360ba9beec6a88b7377fe86dbf4",
+          "primaryMethod": "공통 원소와 합집합의 추가 원소를 구별하여 집합을 복원한다.",
+          "decisiveStep": "교집합에서 3, 5, 7은 B에 속하고 2는 제외되며, 합집합에서 A에 없는 1, 9를 B에 넣어 B={1,3,5,7,9}로 결정한다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "교집합에서 3, 5, 7은 B에 속하고 2는 제외되며, 합집합에서 A에 없는 1, 9를 B에 넣어 B={1,3,5,7,9}로 결정한다.",
+          "difficultyReason": "공통 원소와 합집합의 추가 원소를 구별하여 집합을 복원한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 2,
+          "questionUid": "qid_v1_7907d844f6d56eaad4503935177c5a1de4bd37b8cd3b994f09dbc3af3a94cd2e",
+          "primaryMethod": "이차식 조건과 일차식의 계수를 맞추어 코시 부등식과 등호 조건을 적용한다.",
+          "decisiveStep": "(8x+5y)²≤(4²+5²)(4x²+y²)=410을 얻고, (2x,y)=-t(4,5), t>0인 등호 조건으로 최솟값 -√410을 실제로 달성한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_CAUCHY_PROOF",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "(8x+5y)²≤(4²+5²)(4x²+y²)=410을 얻고, (2x,y)=-t(4,5), t>0인 등호 조건으로 최솟값 -√410을 실제로 달성한다.",
+          "difficultyReason": "이차식 조건과 일차식의 계수를 맞추어 코시 부등식과 등호 조건을 적용한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 3,
+          "questionUid": "qid_v1_b7afc8f529c2dd6a278bb1de0dca5ee106a42bb383e303d62f72d38b988071ca",
+          "primaryMethod": "그래프의 대응을 두 번 차례로 읽어 합성함숫값을 결정한다.",
+          "decisiveStep": "그래프에서 읽은 f(c)=d와 f(d)=e를 이어서 f(f(c))=e로 바꾼다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "그래프에서 읽은 f(c)=d와 f(d)=e를 이어서 f(f(c))=e로 바꾼다.",
+          "difficultyReason": "그래프의 대응을 두 번 차례로 읽어 합성함숫값을 결정한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 4,
+          "questionUid": "qid_v1_a26af36da8fd05fbfc1dc296b59acd7af1fb3d77aa257184cdd50ef2ec23827f",
+          "primaryMethod": "명제의 부정이 참인지 판단하려고 원래 명제의 참과 거짓을 확인한다.",
+          "decisiveStep": "x²+x+1=(x+1/2)²+3/4>0이므로 ①의 'x²+x+1≤0인 실수가 존재한다'는 명제가 거짓이고 그 부정은 참이다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-244",
+          "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+          "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "x²+x+1=(x+1/2)²+3/4>0이므로 ①의 'x²+x+1≤0인 실수가 존재한다'는 명제가 거짓이고 그 부정은 참이다.",
+          "difficultyReason": "명제의 부정이 참인지 판단하려고 원래 명제의 참과 거짓을 확인한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 5,
+          "questionUid": "qid_v1_894c0f89bf7227369fd6639c0956fca6bb3115a81240d13642ce9e37bc50bb43",
+          "primaryMethod": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+          "decisiveStep": "x²의 서로 다른 값이 0,1,4이므로 치역을 {k,k+1,k+4}로 세고 3k+5=5를 세운다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-252",
+          "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+          "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "x²의 서로 다른 값이 0,1,4이므로 치역을 {k,k+1,k+4}로 세고 3k+5=5를 세운다.",
+          "difficultyReason": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 6,
+          "questionUid": "qid_v1_ee46cad62ace106a704aaf955af51270d7a1dc93f4510c0cc42042301f6fa27e",
+          "primaryMethod": "정방향 명제와 역방향 명제를 반례와 함께 구분한다.",
+          "decisiveStep": "x²+y²=0이면 x=y=0이어서 xy=0이지만, 역방향은 x=1, y=0에서 성립하지 않는다는 반례를 든다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-247",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "x²+y²=0이면 x=y=0이어서 xy=0이지만, 역방향은 x=1, y=0에서 성립하지 않는다는 반례를 든다.",
+          "difficultyReason": "정방향 명제와 역방향 명제를 반례와 함께 구분한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 7,
+          "questionUid": "qid_v1_af1539874992b0f9b5bb575c0d0bb55ccdf32d225edff31cb7d0c4f48490ddda",
+          "primaryMethod": "유리함수를 기본형으로 변형하여 가로 이동량과 세로 이동량을 읽는다.",
+          "decisiveStep": "(3-2x)/(x-2)=-1/(x-2)-2로 바꾸어 k=-1, a=2, b=-2를 읽는다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-260",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+          "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "(3-2x)/(x-2)=-1/(x-2)-2로 바꾸어 k=-1, a=2, b=-2를 읽는다.",
+          "difficultyReason": "유리함수를 기본형으로 변형하여 가로 이동량과 세로 이동량을 읽는다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 8,
+          "questionUid": "qid_v1_b2b79c00a481a8c3729eae4d11b7d0a3b4171499e9cb575c7f9bea293119b975",
+          "primaryMethod": "역합성 대응과 일대일대응 조건을 연결하여 빠진 함수값을 복원한다.",
+          "decisiveStep": "역합성 화살표에서 g(f(3))=8과 g(f(1))=9를 읽어 g(4)=8, f(1)=5를 정하고 일대일대응의 남은 값 f(2)=6을 찾는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "역합성 화살표에서 g(f(3))=8과 g(f(1))=9를 읽어 g(4)=8, f(1)=5를 정하고 일대일대응의 남은 값 f(2)=6을 찾는다.",
+          "difficultyReason": "역합성 대응과 일대일대응 조건을 연결하여 빠진 함수값을 복원한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 9,
+          "questionUid": "qid_v1_d5ca3f05815fa3aece39951de5bfb78aa98b7b82c985ff4f62ccddee7b6fdcea",
+          "primaryMethod": "합성의 순서를 따라 역함숫값을 차례로 계산한다.",
+          "decisiveStep": "3t-1=-4에서 g⁻¹(-4)=-1을 구한 뒤 -2s+5=-1에서 f⁻¹(-1)=3을 구한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "3t-1=-4에서 g⁻¹(-4)=-1을 구한 뒤 -2s+5=-1에서 f⁻¹(-1)=3을 구한다.",
+          "difficultyReason": "합성의 순서를 따라 역함숫값을 차례로 계산한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 10,
+          "questionUid": "qid_v1_e8ab10316ff6bc529218f44772daa9acf7f3a91e0da60df00304ae83b6376795",
+          "primaryMethod": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "decisiveStep": "A=[6,7], B=(1,a)로 나타낸 뒤 A⊆B에서 닫힌 끝점 7도 B 안에 들어가야 하므로 7<a를 얻는다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-236",
+          "problemTypeKey": "PT_SET_INCLUSION",
+          "templateKey": "TPL_INCLUSION_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_INEQUALITY_QUADRATIC"
+          ],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "A=[6,7], B=(1,a)로 나타낸 뒤 A⊆B에서 닫힌 끝점 7도 B 안에 들어가야 하므로 7<a를 얻는다.",
+          "difficultyReason": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 11,
+          "questionUid": "qid_v1_22b16da666faea27bd6bebc6d4768c8f51312b9b98738c57e423d57ab5974622",
+          "primaryMethod": "상수함수 조건이 고정하는 함수값과 자유롭게 고르는 함수값을 구분한다.",
+          "decisiveStep": "x=0을 대입하여 xf(x)의 상수값을 0으로 확정하고 f(-1)=f(1)=0으로 고정하면 f(0)만 Y의 7개 값 중에서 자유롭게 고른다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-258",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "x=0을 대입하여 xf(x)의 상수값을 0으로 확정하고 f(-1)=f(1)=0으로 고정하면 f(0)만 Y의 7개 값 중에서 자유롭게 고른다.",
+          "difficultyReason": "상수함수 조건이 고정하는 함수값과 자유롭게 고르는 함수값을 구분한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 12,
+          "questionUid": "qid_v1_85e254d12ffc145f0e032ea43b9d822fd84a7ec8263d9d8ad95f17bc15c1072e",
+          "primaryMethod": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "decisiveStep": "그래프 조건에서 ab=3과 a,b<0을 얻고, |a+b|/√2=4의 절댓값을 a+b=-4√2로 해석한다.",
+          "standardUnitKey": "H22-C2-02",
+          "subUnitKey": "H22-C2-02-RELATION",
+          "rpmPrimaryRecordId": "H1-RPM-215",
+          "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+          "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "그래프 조건에서 ab=3과 a,b<0을 얻고, |a+b|/√2=4의 절댓값을 a+b=-4√2로 해석한다.",
+          "difficultyReason": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 13,
+          "questionUid": "qid_v1_142f48930834f23949d31e2a3e86794691ba331491c42f0337cd13ea5154ff1a",
+          "primaryMethod": "직선 y=x에 대한 대칭과 점선의 평행 관계로 좌표를 교환한다.",
+          "decisiveStep": "A=(a,f(a))의 대칭점 B=(f(a),a)와 수평선 BC에서 C=(f⁻¹(a),a)를 얻은 뒤 다시 대칭시켜 D=(a,f⁻¹(a))로 바꾼다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-256",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_GRAPH_MAPPING",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "A=(a,f(a))의 대칭점 B=(f(a),a)와 수평선 BC에서 C=(f⁻¹(a),a)를 얻은 뒤 다시 대칭시켜 D=(a,f⁻¹(a))로 바꾼다.",
+          "difficultyReason": "직선 y=x에 대한 대칭과 점선의 평행 관계로 좌표를 교환한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 14,
+          "questionUid": "qid_v1_246c5015a8ea1ead10845dd8693583579a1af7a2b3fdd721a0559e49196e0565",
+          "primaryMethod": "명제의 진리집합이 공집합인 경우를 판별식과 포함 관계로 해석한다.",
+          "decisiveStep": "(가)로 p의 진리집합이 공집합이므로 (나)의 ~q⇒p를 만족하려면 ~q도 공집합이어야 한다. 두 판별식 조건에서 -1≤a≤1, -4<b<4를 얻는다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-248",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_SET_RELATION",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_DISCRIMINANT"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "(가)로 p의 진리집합이 공집합이므로 (나)의 ~q⇒p를 만족하려면 ~q도 공집합이어야 한다. 두 판별식 조건에서 -1≤a≤1, -4<b<4를 얻는다.",
+          "difficultyReason": "명제의 진리집합이 공집합인 경우를 판별식과 포함 관계로 해석한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 15,
+          "questionUid": "qid_v1_984be9ba54d75ab54c8bcbd80e82b2a568ff68f256e0166ecb5c6f3840871aaf",
+          "primaryMethod": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "decisiveStep": "g(13)=3을 f(g(13))=13에 넣어 f(3)=13을 얻고 f(x)=x²+x+1로 복원한 뒤 f(t)=7의 두 근 2,-3 중 t>-1/2에 맞는 2를 고른다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "g(13)=3을 f(g(13))=13에 넣어 f(3)=13을 얻고 f(x)=x²+x+1로 복원한 뒤 f(t)=7의 두 근 2,-3 중 t>-1/2에 맞는 2를 고른다.",
+          "difficultyReason": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 16,
+          "questionUid": "qid_v1_fb2977af78f547a116642c0ae2b9815c9b75803ea5cb6559db5fcdb626ea6978",
+          "primaryMethod": "소수와 약수로 정의된 집합의 공통 원소와 합집합을 직접 확인한다.",
+          "decisiveStep": "2,3,5 중 정확히 두 수로 나누어떨어지는 18 이하의 후보 6,10,12,15,18을 정하고, 합집합 원소 합이 짝수인 15와 18만 남긴다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_OPERATION_NUMBER_SET",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "2,3,5 중 정확히 두 수로 나누어떨어지는 18 이하의 후보 6,10,12,15,18을 정하고, 합집합 원소 합이 짝수인 15와 18만 남긴다.",
+          "difficultyReason": "소수와 약수로 정의된 집합의 공통 원소와 합집합을 직접 확인한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 17,
+          "questionUid": "qid_v1_2e916709d23bf38fe7abac061ab8082b90e621109a2ef6c4553e9934985a99ad",
+          "primaryMethod": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "decisiveStep": "바깥 함수 g의 꺾임값인 입력 6을 f(x)가 지나는 x=2,7에서 나누어 합성 그래프의 꼭짓점을 (0,0),(2,8),(4,0),(7,8),(8,0)로 정한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITE_FUNCTION_ANALYSIS",
+          "templateKey": "TPL_COMPOSITE_PIECEWISE_GRAPH_ANALYSIS",
+          "difficultyBucket": 4,
+          "crossConceptKeys": [
+            "CC_TRIANGLE_AREA"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "바깥 함수 g의 꺾임값인 입력 6을 f(x)가 지나는 x=2,7에서 나누어 합성 그래프의 꼭짓점을 (0,0),(2,8),(4,0),(7,8),(8,0)로 정한다.",
+          "difficultyReason": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 18,
+          "questionUid": "qid_v1_b9d670299b13a953fe38e623fdc54100a235342f325d167cc7b1f770930f0021",
+          "primaryMethod": "무리함수의 끝점과 그래프 위의 점을 대입하여 계수를 결정한다.",
+          "decisiveStep": "끝점 (-2,-1)에서 b=2a, c=-1을 얻고 점 (-1,0)의 조건 -a+b=1을 결합하여 a=1을 정한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-270",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "끝점 (-2,-1)에서 b=2a, c=-1을 얻고 점 (-1,0)의 조건 -a+b=1을 결합하여 a=1을 정한다.",
+          "difficultyReason": "무리함수의 끝점과 그래프 위의 점을 대입하여 계수를 결정한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 19,
+          "questionUid": "qid_v1_1b79ea54c65ce35b0807f12b3f13e2d0d9f9fdd2fbf77dd0007918559de94c64",
+          "primaryMethod": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "decisiveStep": "통분한 항등식의 계수 비교로 c(b-a)=6, a+b=4, ab=3을 얻고 c>0에 따른 b>a로 (a,b)=(1,3)을 선택한다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-140",
+          "problemTypeKey": "PT_RATIONAL_EXPRESSION",
+          "templateKey": "TPL_RATIONAL_PARTIAL_FRACTION",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_IDENTITY_PARAMETER_MATCHING"
+          ],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "통분한 항등식의 계수 비교로 c(b-a)=6, a+b=4, ab=3을 얻고 c>0에 따른 b>a로 (a,b)=(1,3)을 선택한다.",
+          "difficultyReason": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 20,
+          "questionUid": "qid_v1_74e494278079857f881282fe9d2242ad95d5caea942d2e93b6715f5d16253288",
+          "primaryMethod": "치역의 필수 원소와 선택 원소를 정한 뒤 함수의 대응 배치를 센다.",
+          "decisiveStep": "치역에 2와 8을 고정하고 3,4,5,6,7 중 두 원소를 고르는 10가지에 네 입력과 일대일로 대응시키는 24가지를 곱한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-257",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "치역에 2와 8을 고정하고 3,4,5,6,7 중 두 원소를 고르는 10가지에 네 입력과 일대일로 대응시키는 24가지를 곱한다.",
+          "difficultyReason": "치역의 필수 원소와 선택 원소를 정한 뒤 함수의 대응 배치를 센다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 21,
+          "questionUid": "qid_v1_cf194c0d4e4ba0585c049032acfb8f63220fa948f602c0c65cd654884a54142d",
+          "primaryMethod": "앞의 계수 부호와 영인 경우를 나누고 이차식의 판별식 조건을 결합한다.",
+          "decisiveStep": "k=0을 따로 포함하고 k<0일 때 이차식이 항상 0 이상이어야 하므로 (k-1)(k+4)≤0과 k<0을 결합한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_DISCRIMINANT"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "k=0을 따로 포함하고 k<0일 때 이차식이 항상 0 이상이어야 하므로 (k-1)(k+4)≤0과 k<0을 결합한다.",
+          "difficultyReason": "앞의 계수 부호와 영인 경우를 나누고 이차식의 판별식 조건을 결합한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 22,
+          "questionUid": "qid_v1_965496c563aa5e592db415165f6fea4f91e7f88e25fd43db5c827084d65a77ca",
+          "primaryMethod": "정비례와 반비례 비용을 식으로 나타낸 뒤 산술·기하평균의 등호 조건으로 최소비용을 정한다.",
+          "decisiveStep": "총비용을 2500/x+4x로 나타내어 산술·기하평균으로 하한 200을 얻고, 등호 조건 2500/x=4x와 x>0에서 거리 25를 정한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_AMGM_PROOF",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "총비용을 2500/x+4x로 나타내어 산술·기하평균으로 하한 200을 얻고, 등호 조건 2500/x=4x와 x>0에서 거리 25를 정한다.",
+          "difficultyReason": "정비례와 반비례 비용을 식으로 나타낸 뒤 산술·기하평균의 등호 조건으로 최소비용을 정한다.",
+          "reviewDisposition": "REUSE_PRIMARY_REFINE_DECISIVE",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 23,
+          "questionUid": "qid_v1_a1251e6bc16cadda36b665576a963daab0b8193691175a1480f5eba81a13fb86",
+          "primaryMethod": "증가함수와 역함수의 교점을 y=x 위에서 구하고, 두 근의 합과 거리 조건으로 교점을 정한 뒤 제곱 전 부호 조건을 확인한다.",
+          "decisiveStep": "두 교점의 x좌표 α<β에 대해 α+β=4, √2(β-α)=2√2를 결합해 α=1, β=3을 얻고 αβ=1-k에서 k=-2를 정한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-272",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+          "templateKey": "TPL_FUNCTION_INTERSECTION_DISTANCE_RATIO",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE",
+            "COND_EXACT_INTERSECTION_COUNT"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "두 교점의 x좌표 α<β에 대해 α+β=4, √2(β-α)=2√2를 결합해 α=1, β=3을 얻고 αβ=1-k에서 k=-2를 정한다.",
+          "difficultyReason": "증가함수와 역함수의 교점을 y=x로 환원하고, 근과 계수의 관계·거리·근호식의 부호 조건을 순서대로 결합하는 정형적인 여러 단계 문제다. 조건의 모순을 찾아내는 이전 판본을 4로 보았던 이유는 사라지므로 3으로 새로 판정한다.",
+          "reviewDisposition": "CORRECTION_REJUDGED",
+          "studentPayload": "MINIMUM_CONDITION_CORRECTION_RECALCULATED"
+        }
+      ]
+    },
+    {
+      "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사.js",
+      "priorSourceBlobSha1": "a00fed6e3f5e678c6339f8b53eade34417baf472",
+      "reviewedSourceBlobSha1": "9a1445f993e71708c8d4e51d8efe3eee09a5e50f",
+      "reviewedSourceSha256": "eb5d18c79d7c9fb41e32627fccb5537aa89b2b518b94b2895386bc8402b57ba6",
+      "priorCandidateEvidence": {
+        "path": "archive/exams/similar/high/h1/2final/26_순천고_2학기_기말_고1_유사.meta-q01-q23.json",
+        "sha256": "12aef39b9b335e46973cc18024551cdcf3867fbefcd91a818489207ff993645b"
+      },
+      "questionCount": 23,
+      "visualReview": "기존 검토·담당 문항 근거 대조 기록 참조",
+      "items": [
+        {
+          "sourceOrdinal": 1,
+          "questionUid": "qid_v1_662d952d193e93ecae6405ae47a9ccbdf57cee6371b251e79ad6f97dc029d2af",
+          "primaryMethod": "집합의 연산: 차집합에서 제외된 원소와 합집합에서 새로 나타난 원소로 B를 구성한다.",
+          "decisiveStep": "A∩B={4,8}이고 B−A={1,9}이므로 B={1,4,8,9}을 복원하여 원소의 합 22를 구한다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "A∩B={4,8}이고 B−A={1,9}이므로 B={1,4,8,9}을 복원하여 원소의 합 22를 구한다.",
+          "difficultyReason": "공통 원소와 합집합의 추가 원소를 구별하여 집합을 복원한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 2,
+          "questionUid": "qid_v1_dda60401c36d6bbc91cb1690cfdab596520558b0845ddf2475702ca35cacaa4c",
+          "primaryMethod": "코시-슈바르츠 부등식: 제곱합 조건에 맞춰 3x와 y를 묶고 등호 성립점을 확인한다.",
+          "decisiveStep": "(6x−3y)²≤(2²+3²)(9x²+y²)=169이고 (x,y)=(2/3,−3)에서 등호가 성립하므로 최댓값은 13이다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_CAUCHY_PROOF",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "(6x−3y)²≤(2²+3²)(9x²+y²)=169이고 (x,y)=(2/3,−3)에서 등호가 성립하므로 최댓값은 13이다.",
+          "difficultyReason": "이차식 조건과 일차식의 계수를 맞추어 코시 부등식과 등호 조건을 적용한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 3,
+          "questionUid": "qid_v1_4e8b8d8a4f3a412dd8bb5865b34f0a90e1438531bebb51d4635b9af3f12ff0da",
+          "primaryMethod": "합성함수: 그래프에서 f(a)=b를 읽고 그 값을 다시 입력하여 f(b)를 읽는다.",
+          "decisiveStep": "점선과 y=x에서 f(a)=b, f(b)=d를 차례로 읽어 f(f(a))=d를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "점선과 y=x에서 f(a)=b, f(b)=d를 차례로 읽어 f(f(a))=d를 얻는다.",
+          "difficultyReason": "그래프의 대응을 두 번 차례로 읽어 합성함숫값을 결정한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 4,
+          "questionUid": "qid_v1_398d882775c6d26b2a03e52c73a23c2bd9223bd7bc84585f738bd00ffb7dd404",
+          "primaryMethod": "명제의 부정: 부정이 거짓이라는 조건을 원래 명제가 참이라는 조건으로 바꾼다.",
+          "decisiveStep": "⑤의 x²−4x+5=(x−2)²+1은 모든 실수에서 양수이므로 원명제가 참이고 그 부정은 거짓이다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-244",
+          "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+          "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "⑤의 x²−4x+5=(x−2)²+1은 모든 실수에서 양수이므로 원명제가 참이고 그 부정은 거짓이다.",
+          "difficultyReason": "부정이 거짓이라는 조건을 원래 명제가 참이라는 조건으로 바꾸고 보기별 진위를 확인한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 5,
+          "questionUid": "qid_v1_f8a6ff1c941e24b847c782f33eff5cb9e54bb725faabe5c5c3dc282057c05980",
+          "primaryMethod": "치역: 중복되는 함숫값을 제거한 뒤 합의 조건으로 상수를 구한다.",
+          "decisiveStep": "치역은 중복을 제거한 {k,k+1,k+2}이므로 3k+3=12에서 k=3, f(1)=3을 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-252",
+          "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+          "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "치역은 중복을 제거한 {k,k+1,k+2}이므로 3k+3=12에서 k=3, f(1)=3을 얻는다.",
+          "difficultyReason": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 6,
+          "questionUid": "qid_v1_111fa4a48eefca1134d9bcd60f36c12b2e8c9ec90b0069b1e3cd539b040617a9",
+          "primaryMethod": "필요조건: q에서 p로의 성립과 p에서 q로의 반례를 각각 확인한다.",
+          "decisiveStep": "③에서 x≥0이고 y≥0이면 xy≥0이지만 x=y=−1은 역방향의 반례이므로 p는 q의 필요조건만 된다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-247",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "③에서 x≥0이고 y≥0이면 xy≥0이지만 x=y=−1은 역방향의 반례이므로 p는 q의 필요조건만 된다.",
+          "difficultyReason": "정방향 명제와 역방향 명제를 반례와 함께 구분한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 7,
+          "questionUid": "qid_v1_5fc705f52d63aac24c46ece494a46b245d54dae11422f7deea1a314066eeec8e",
+          "primaryMethod": "평행이동: 분수식을 표준형으로 고친 뒤 평행이동을 반대 방향으로 적용한다.",
+          "decisiveStep": "(5x+7)/(x+1)=5+2/(x+1)이므로 오른쪽으로 1, 아래로 5만큼 옮겨 2/x가 되어 a−b=6이다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-260",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+          "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "(5x+7)/(x+1)=5+2/(x+1)이므로 오른쪽으로 1, 아래로 5만큼 옮겨 2/x가 되어 a−b=6이다.",
+          "difficultyReason": "유리함수를 기본형으로 변형하여 가로 이동량과 세로 이동량을 읽는다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 8,
+          "questionUid": "qid_v1_9e1086851662ee2a9a126d93d1a205c0755a7c44e7d5dcaee46245930066b138",
+          "primaryMethod": "일대일대응: 합성의 입출력과 주어진 중간 함숫값을 이용하여 남은 대응을 정한다.",
+          "decisiveStep": "정방향 합성 대응 g∘f와 주어진 중간 함숫값을 연결하고 일대일대응으로 남은 함수값을 복원한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_VALUE_MAPPING",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "정방향 합성 대응 g∘f와 주어진 중간 함숫값을 연결하고 일대일대응으로 남은 함수값을 복원한다.",
+          "difficultyReason": "정방향 합성 대응 g∘f와 주어진 중간 함숫값을 연결하고 일대일대응으로 남은 함수값을 복원한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 9,
+          "questionUid": "qid_v1_1609d8d9fcc9c2a233340c9023f0bd38fafa8910a188af209c32c8b04647fd49",
+          "primaryMethod": "역함수: f의 역함수를 먼저 되돌리고 g의 역함수를 되돌려 k를 구한다.",
+          "decisiveStep": "f⁻¹(g⁻¹(k))=2에서 g⁻¹(k)=f(2)=2를 얻고 k=g(2)=0으로 되돌린다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "f⁻¹(g⁻¹(k))=2에서 g⁻¹(k)=f(2)=2를 얻고 k=g(2)=0으로 되돌린다.",
+          "difficultyReason": "합성의 순서를 따라 역함숫값을 차례로 계산한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 10,
+          "questionUid": "qid_v1_50aba9e9032ee508903112faac0ff3fcc4f964c2b2abc7979a55eb620400f3c0",
+          "primaryMethod": "포함관계: 두 이차부등식의 해집합을 구간으로 바꾼 뒤 B가 A에 포함되는 왼쪽 끝값을 찾는다.",
+          "decisiveStep": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-236",
+          "problemTypeKey": "PT_SET_INCLUSION",
+          "templateKey": "TPL_INCLUSION_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_INEQUALITY_QUADRATIC"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "difficultyReason": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 11,
+          "questionUid": "qid_v1_a2a5266f8981ddf0988721478d8ebd7e6b8aa39f80c5dd94903cbc849a2d55b1",
+          "primaryMethod": "경우의 수: 계수가 0인 입력과 0이 아닌 입력을 나누어 자유로운 함숫값만 센다.",
+          "decisiveStep": "계수 x−1이 0인 입력과 0이 아닌 입력을 구분하여 고정되는 함숫값과 자유롭게 고르는 함숫값을 센다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-251",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "계수 x−1이 0인 입력과 0이 아닌 입력을 구분하여 고정되는 함숫값과 자유롭게 고르는 함숫값을 센다.",
+          "difficultyReason": "계수 x−1이 0인 입력과 0이 아닌 입력을 구분하여 고정되는 함숫값과 자유롭게 고르는 함숫값을 센다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 12,
+          "questionUid": "qid_v1_e669f95c86084d5cb246603d1ad661ae28b40478fc172da06225b43d837fe2f7",
+          "primaryMethod": "점과 직선 사이의 거리: 그래프에서 곱을 얻고 거리 식에서 부호가 정해진 선형합을 얻는다.",
+          "decisiveStep": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "standardUnitKey": "H22-C2-02",
+          "subUnitKey": "H22-C2-02-RELATION",
+          "rpmPrimaryRecordId": "H1-RPM-215",
+          "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+          "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "difficultyReason": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 13,
+          "questionUid": "qid_v1_e3c70b5d29919915587a6ab473ddea9358beb20f2e349968687bcec8c8494477",
+          "primaryMethod": "대칭: y=x 대칭에서 좌표를 교환하고 수직선에서 같은 x좌표를 이용한다.",
+          "decisiveStep": "B=(f(a),a)와 BC의 수직 관계에서 C=(f(a),f(f(a)))를 얻고 y=x 대칭으로 D=(f(f(a)),f(a))를 정한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-256",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_GRAPH_MAPPING",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "B=(f(a),a)와 BC의 수직 관계에서 C=(f(a),f(f(a)))를 얻고 y=x 대칭으로 D=(f(f(a)),f(a))를 정한다.",
+          "difficultyReason": "직선 y=x에 대한 대칭과 점선의 평행 관계로 좌표를 교환한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 14,
+          "questionUid": "qid_v1_e94e156e7c8629caf41580e148cf2eeea93c2d2db9def1c30d2af371262c2c1a",
+          "primaryMethod": "충분조건: 항상 참인 p의 부정은 공집합임을 이용하여 q도 공집합이 되어야 함을 판정하고, 판별식으로 두 정수의 범위를 센다.",
+          "decisiveStep": "명제의 진리집합이 공집합인 경우를 판별식과 포함 관계로 해석한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-248",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_SET_RELATION",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_DISCRIMINANT"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "명제의 진리집합이 공집합인 경우를 판별식과 포함 관계로 해석한다.",
+          "difficultyReason": "명제의 진리집합이 공집합인 경우를 판별식과 포함 관계로 해석한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 15,
+          "questionUid": "qid_v1_d88e14e7b91b2ed8854763afb66adfd513baa8ee277d62feda8b688a4b002df9",
+          "primaryMethod": "역함수: 역함숫값을 원함수의 점으로 바꿔 이차식을 정한 뒤 정의역에 맞는 근을 고른다.",
+          "decisiveStep": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "difficultyReason": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 16,
+          "questionUid": "qid_v1_4d985835b0ccdbd11c76513f9f58261695c70f1babc2c52981381fdee5df5c0a",
+          "primaryMethod": "집합의 연산: 교집합의 원소 수로 후보를 제한하고 합집합의 중복을 제거하여 조건을 검사한다.",
+          "decisiveStep": "교집합 원소가 두 개인 k는 6,10,12,14,15,18이고, 합집합 원소 합이 3의 배수인 k=6,15,18만 남아 그 합은 39이다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_OPERATION_NUMBER_SET",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "교집합 원소가 두 개인 k는 6,10,12,14,15,18이고, 합집합 원소 합이 3의 배수인 k=6,15,18만 남아 그 합은 39이다.",
+          "difficultyReason": "소수와 약수로 정의된 집합의 공통 원소와 합집합을 직접 확인한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 17,
+          "questionUid": "qid_v1_f9f86b593a4c10687b50171de0b8e8aae7e1baa026bd97382631c5615d628664",
+          "primaryMethod": "합성함수: f의 값이 g의 꺾이는 입력에 도달하는 위치를 나눠 합성 그래프의 꼭짓점을 구한다.",
+          "decisiveStep": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITE_FUNCTION_ANALYSIS",
+          "templateKey": "TPL_COMPOSITE_PIECEWISE_GRAPH_ANALYSIS",
+          "difficultyBucket": 4,
+          "crossConceptKeys": [
+            "CC_TRIANGLE_AREA"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "difficultyReason": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 18,
+          "questionUid": "qid_v1_828b4b99f29ccbea45fd531e110bf76bf7594a50be8a755e71a7f3a3c65069ac",
+          "primaryMethod": "대입: 끝점에서 근호 안이 0임을 이용하고 그래프 위의 한 점을 대입한다.",
+          "decisiveStep": "끝점 (2,4)에서 2a+b=0, c=4를 얻고 (6,2)에서 6a+b=4를 얻어 a=1, b=−2, c=4를 결정한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-270",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "끝점 (2,4)에서 2a+b=0, c=4를 얻고 (6,2)에서 6a+b=4를 얻어 a=1, b=−2, c=4를 결정한다.",
+          "difficultyReason": "무리함수의 끝점과 그래프 위의 점을 대입하여 계수를 결정한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 19,
+          "questionUid": "qid_v1_dfc9ba50eeacbcf18c01804ee38fc2e2ab8641933acc162d49ea0347bffd8877",
+          "primaryMethod": "계수비교: 분모를 통분하여 일차식의 계수 두 개를 비교하고 연립한다.",
+          "decisiveStep": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-140",
+          "problemTypeKey": "PT_RATIONAL_EXPRESSION",
+          "templateKey": "TPL_RATIONAL_PARTIAL_FRACTION",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_IDENTITY_PARAMETER_MATCHING"
+          ],
+          "conditionKeys": [],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "difficultyReason": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 20,
+          "questionUid": "qid_v1_326076fab7ee0c2081b92d09cd2a867ddaa9c46c899af564304815f03048e2fc",
+          "primaryMethod": "경우의 수: 치역의 내부 원소를 먼저 선택하고 고정된 대응을 제외한 나머지를 배치한다.",
+          "decisiveStep": "치역의 필수 원소 3,8 외에 {4,5,6,7}에서 두 수를 고르고 f(a)=3을 고정한 나머지를 배치하므로 6×3!=36이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-257",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "치역의 필수 원소 3,8 외에 {4,5,6,7}에서 두 수를 고르고 f(a)=3을 고정한 나머지를 배치하므로 6×3!=36이다.",
+          "difficultyReason": "치역의 필수 원소와 선택 원소를 정한 뒤 함수의 대응 배치를 센다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 21,
+          "questionUid": "qid_v1_de2d61540bec7206e4dc874c1b249e1a0eed2482e338cdb5ad8a4af8657c2a10",
+          "primaryMethod": "판별식: 최고차항의 부호를 세 경우로 나누고 양수인 경우에 이차식의 판별식을 적용한다.",
+          "decisiveStep": "앞의 계수 부호와 영인 경우를 나누고 이차식의 판별식 조건을 결합한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_DISCRIMINANT"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "앞의 계수 부호와 영인 경우를 나누고 이차식의 판별식 조건을 결합한다.",
+          "difficultyReason": "앞의 계수 부호와 영인 경우를 나누고 이차식의 판별식 조건을 결합한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 22,
+          "questionUid": "qid_v1_2e31630938178a401cbc436f999de930b6eee57d8f074007c393f8c954079911",
+          "primaryMethod": "산술평균과 기하평균: 비례상수를 구한 뒤 양수인 두 비용의 곱이 일정함을 이용한다.",
+          "decisiveStep": "정비례와 반비례 비용을 식으로 나타내고 산술·기하평균의 등호 조건으로 최소비용과 처리량을 정한 뒤 기존 비용과의 차를 구한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_AMGM_PROOF",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "정비례와 반비례 비용을 식으로 나타내고 산술·기하평균의 등호 조건으로 최소비용과 처리량을 정한 뒤 기존 비용과의 차를 구한다.",
+          "difficultyReason": "정비례와 반비례 비용을 식으로 나타내고 산술·기하평균의 등호 조건으로 최소비용과 처리량을 정한 뒤 기존 비용과의 차를 구한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 23,
+          "questionUid": "qid_v1_cba93e18fceff7bb65d7f1fa8bc58ab5f04c99c2d8a8874f803fff05f15ba929",
+          "primaryMethod": "역함수: 증가함수의 교점을 y=x에서 구하고 두 근의 차를 정사각형의 넓이에 연결한다.",
+          "decisiveStep": "교점은 y=x 위의 두 근 3±√(k+8)이므로 정사각형 넓이 (β−α)²=4에서 4(k+8)=4, k=−7을 얻고 두 근 2,4가 x≥1을 만족함을 확인한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-272",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+          "templateKey": "TPL_FUNCTION_INTERSECTION_DISTANCE_RATIO",
+          "difficultyBucket": 4,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "교점은 y=x 위의 두 근 3±√(k+8)이므로 정사각형 넓이 (β−α)²=4에서 4(k+8)=4, k=−7을 얻고 두 근 2,4가 x≥1을 만족함을 확인한다.",
+          "difficultyReason": "증가함수와 역함수의 교점을 y=x 위에서 구하고 제곱 전 부호 조건으로 두 근을 확인한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        }
+      ]
+    },
+    {
+      "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사2.js",
+      "priorSourceBlobSha1": "e3e8c282dcd180021ec1b56cb9aed4eda9e056a0",
+      "reviewedSourceBlobSha1": "84a1b5018631deb46f10d1797ba74d80fbc2ac51",
+      "reviewedSourceSha256": "a39bbdc620826588893b78f7639304e5f4072f9bf1b02e9f4d3c343998ac5586",
+      "priorCandidateEvidence": {
+        "path": "archive/exams/similar/high/h1/2final/26_순천고_2학기_기말_고1_유사2.meta-q01-q23.json",
+        "sha256": "bdc5dbec1c8d24ce62955443c4a50015377f66d2db0cd3619b3d810e769c92e5"
+      },
+      "questionCount": 23,
+      "visualReview": "기존 검토·담당 문항 근거 대조 기록 참조",
+      "items": [
+        {
+          "sourceOrdinal": 1,
+          "questionUid": "qid_v1_6863a45ce6d99e0c775c625329a6ad63666c50bc38b6e021babff0b4f1343a16",
+          "primaryMethod": "공통 부분 A∩B와 B 전용 부분 B−A를 합집합으로 결합하여 B를 복원한다.",
+          "decisiveStep": "B=(A∩B)∪(B−A)이므로 B={2,3,6,8}을 얻어 합한다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "B=(A∩B)∪(B−A)이므로 B={2,3,6,8}을 얻어 합한다.",
+          "difficultyReason": "B=(A∩B)∪(B−A)이므로 B={2,3,6,8}을 얻어 합한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 2,
+          "questionUid": "qid_v1_090d7c742e6b256799e1122f78caf19c01dd4e655346d2b43e6826562a88fbe5",
+          "primaryMethod": "u=x+1, v=y−2로 치환하여 원의 조건 u²+v²=13에 코시 부등식을 적용하고 목표식의 상수항 −8을 반영한다.",
+          "decisiveStep": "2x−3y=2u−3v−8≤13−8=5이고 (u,v)=(2,−3), 즉 (x,y)=(1,−1)에서 등호가 성립한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_CAUCHY_PROOF",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "2x−3y=2u−3v−8≤13−8=5이고 (u,v)=(2,−3), 즉 (x,y)=(1,−1)에서 등호가 성립한다.",
+          "difficultyReason": "이차식 조건과 일차식의 계수를 맞추어 코시 부등식과 등호 조건을 적용한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 3,
+          "questionUid": "qid_v1_a4b2e47ecd2e4cd7ff77843688c8fb85ad8ac98f7e9bb5212457f4d5e66fd8b6",
+          "primaryMethod": "점선에서 f(b)=a와 f(c)=b를 읽고 증가함수의 일대일성으로 입력을 두 번 역추적한다.",
+          "decisiveStep": "f(f(k))=f(b)에서 f(k)=b, f(k)=f(c)에서 k=c를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_STRICT_MONOTONE_VALUES"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "f(f(k))=f(b)에서 f(k)=b, f(k)=f(c)에서 k=c를 얻는다.",
+          "difficultyReason": "f(f(k))=f(b)에서 f(k)=b, f(k)=f(c)에서 k=c를 얻는다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 4,
+          "questionUid": "qid_v1_1d15562f8f453e171dec64a1332f7fa295a33d9d21e1ebcf2db2700c82edaf76",
+          "primaryMethod": "명제의 부정이 거짓이라는 조건을 원명제가 참이라는 조건으로 바꾸고 예와 반례로 판정한다.",
+          "decisiveStep": "존재명제 ②는 x=0 또는 x=−2라는 예가 있으므로 참이다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-244",
+          "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+          "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "존재명제 ②는 x=0 또는 x=−2라는 예가 있으므로 참이다.",
+          "difficultyReason": "존재명제 ②는 x=0 또는 x=−2라는 예가 있으므로 참이다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 5,
+          "questionUid": "qid_v1_2bbda364de0965a66058d47c79330345d70c7a3506d226b6aff6b3edb4fe0453",
+          "primaryMethod": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+          "decisiveStep": "k>0에서 치역은 {1,k+1,4k+1}이므로 원소 합 5k+3=23에서 k=4를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-252",
+          "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+          "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "k>0에서 치역은 {1,k+1,4k+1}이므로 원소 합 5k+3=23에서 k=4를 얻는다.",
+          "difficultyReason": "중복된 함수값을 한 번씩만 모아 치역의 원소 합 조건을 세운다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 6,
+          "questionUid": "qid_v1_179275569cf982a94a906e01c39f6b2dc93271944037d05bf5e4dd5d2cccf9c2",
+          "primaryMethod": "p가 q의 필요조건만 되려면 q⇒p가 성립하고 p⇒q에는 반례가 있어야 함을 각 보기에서 확인한다.",
+          "decisiveStep": "①에서 x≥2이면 x²≥4이지만 x=−2는 x²≥4이면서 x≥2가 아니므로 필요조건만 성립한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-247",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "①에서 x≥2이면 x²≥4이지만 x=−2는 x²≥4이면서 x≥2가 아니므로 필요조건만 성립한다.",
+          "difficultyReason": "정방향 명제와 역방향 명제를 반례와 함께 구분한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 7,
+          "questionUid": "qid_v1_964e22499723b9bc263f2db654b8d68863ce4e60fe5b954a23fb3fbd5d083e5e",
+          "primaryMethod": "유리함수를 상수와 진분수의 합으로 바꾸고 주어진 가로·세로 이동을 적용한다.",
+          "decisiveStep": "F(x)=2+4/(x+3)에 대해 오른쪽 3, 아래쪽 2의 평행이동은 F(x−3)−2=4/x이므로 k=4이다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-260",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+          "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "F(x)=2+4/(x+3)에 대해 오른쪽 3, 아래쪽 2의 평행이동은 F(x−3)−2=4/x이므로 k=4이다.",
+          "difficultyReason": "2+4/(x+3)에 x→x−3과 y→y−2를 적용하여 y=4/x를 얻는다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 8,
+          "questionUid": "qid_v1_69ae6eabf90cdffc46aaecf317d535842ea1ded113ad2bf1bb030041e5aba3d4",
+          "primaryMethod": "(g∘f)⁻¹의 화살표를 정방향 합성 대응으로 되돌린 뒤 f와 g의 일대일대응 조건으로 필요한 역함숫값을 정한다.",
+          "decisiveStep": "g(f(1))=3=g(4)에서 f⁻¹(4)=1이고, f(0)=2와 g(f(0))=7에서 g⁻¹(7)=2이므로 합은 3이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_FUNCTION_BIJECTION",
+            "COND_FUNCTION_VALUE_CONSTRAINT"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "g(f(1))=3=g(4)에서 f⁻¹(4)=1이고, f(0)=2와 g(f(0))=7에서 g⁻¹(7)=2이므로 합은 3이다.",
+          "difficultyReason": "역합성 대응과 일대일대응 조건을 연결하여 빠진 함수값을 복원한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 9,
+          "questionUid": "qid_v1_f3506b811d633c524f2364b91216987df1bd30f37ffb650fbd4beea38c0435c0",
+          "primaryMethod": "합성함수의 역함숫값을 h(t)=31로 바꾸어 바깥 함수 f부터 차례로 푼다.",
+          "decisiveStep": "f(g(t))=31에서 g(t)=11, 이어 −2t+5=11에서 t=−3을 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "f(g(t))=31에서 g(t)=11, 이어 −2t+5=11에서 t=−3을 얻는다.",
+          "difficultyReason": "f(g(t))=31에서 g(t)=11, 이어 −2t+5=11에서 t=−3을 얻는다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 10,
+          "questionUid": "qid_v1_ce9b7789d497d31807962608a3675d85d1f4bbf50ac9c6e2c95446bb46a6bdc8",
+          "primaryMethod": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "decisiveStep": "A=[2,6], B=(4−a,4+a)이고 A⊆B에서 양 끝점도 B 안에 있어야 하므로 a>2, 자연수 최솟값은 3이다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-236",
+          "problemTypeKey": "PT_SET_INCLUSION",
+          "templateKey": "TPL_INCLUSION_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_INEQUALITY_QUADRATIC"
+          ],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "A=[2,6], B=(4−a,4+a)이고 A⊆B에서 양 끝점도 B 안에 있어야 하므로 a>2, 자연수 최솟값은 3이다.",
+          "difficultyReason": "이차부등식의 해를 구간으로 나타내고 끝점 포함 여부로 집합 포함 조건을 정한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 11,
+          "questionUid": "qid_v1_1ced67677c32eb21b81cc781594ed82acb828cae861dc8ea2dca3c5bbcec28a3",
+          "primaryMethod": "x(x−2)f(x)가 상수라는 조건에서 계수 x(x−2)가 0인 입력으로 상수를 먼저 정하고 나머지 함숫값을 제한한다.",
+          "decisiveStep": "x=0에서 상수는 0이므로 f(1)=f(3)=0이고 f(0), f(2)는 각각 5개 중 자유롭게 골라 5²=25개이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-258",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_FUNCTION_TYPE_RESTRICTION",
+            "COND_UNIVERSAL_INPUTS"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "x=0에서 상수는 0이므로 f(1)=f(3)=0이고 f(0), f(2)는 각각 5개 중 자유롭게 골라 5²=25개이다.",
+          "difficultyReason": "상수함수 조건이 고정하는 함수값과 자유롭게 고르는 함수값을 구분한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 12,
+          "questionUid": "qid_v1_6fbfe9ea4de8281fdb082b7efea0c98ab89563763da5fc0c5d7f8fd6ccd3112e",
+          "primaryMethod": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "decisiveStep": "a,b>0이므로 거리 조건에서 a+b=5√2이고 그래프에서 ab=6이어서 (a−b)²=(a+b)²−4ab=26이다.",
+          "standardUnitKey": "H22-C2-02",
+          "subUnitKey": "H22-C2-02-RELATION",
+          "rpmPrimaryRecordId": "H1-RPM-215",
+          "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+          "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "a,b>0이므로 거리 조건에서 a+b=5√2이고 그래프에서 ab=6이어서 (a−b)²=(a+b)²−4ab=26이다.",
+          "difficultyReason": "점과 직선 사이의 거리에서 절댓값의 부호를 정하고 유리함수의 곱 조건을 결합한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 13,
+          "questionUid": "qid_v1_46933357686477273e30cf66a97a769e3dd90fd21904ad806946fc61613572c4",
+          "primaryMethod": "A의 y좌표 a와 y=x에 대한 대칭으로 B의 x좌표를 정한 뒤 BC가 수직이라는 조건과 다시 한 번의 대칭을 사용한다.",
+          "decisiveStep": "A=(f⁻¹(a),a), B=(a,f⁻¹(a))이므로 C=(a,f(a))이고 이를 y=x에 대칭시켜 D=(f(a),a)를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-256",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_GRAPH_MAPPING",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "A=(f⁻¹(a),a), B=(a,f⁻¹(a))이므로 C=(a,f(a))이고 이를 y=x에 대칭시켜 D=(f(a),a)를 얻는다.",
+          "difficultyReason": "직선 y=x에 대한 대칭과 점선의 평행 관계로 좌표를 교환한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 14,
+          "questionUid": "qid_v1_3b99a84247042dbca884a92d7a344f4bc2ce75d74f9a699d648dd9a852c71ecf",
+          "primaryMethod": "p가 모든 실수에서 참이고 p⇒q이므로 q도 모든 실수에서 참임을 쓰고 완전제곱식으로 정수 계수 범위를 구한다.",
+          "decisiveStep": "4−a²≥0과 9−b²>0에서 각 정수5개를 얻어 25쌍을 센다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-248",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_SET_RELATION",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_COMPLETE_SQUARE"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER",
+            "COND_UNIVERSAL_INPUTS"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "4−a²≥0과 9−b²>0에서 각 정수5개를 얻어 25쌍을 센다.",
+          "difficultyReason": "4−a²≥0과 9−b²>0에서 각 정수5개를 얻어 25쌍을 센다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 15,
+          "questionUid": "qid_v1_ac38775b20626695280ea09f8c5afcd40c28c5c39baa3c074aad727e6424c565",
+          "primaryMethod": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "decisiveStep": "g(2)=0, g(5)=1, g(17)=3을 f의 세 점으로 바꾸면 f(x)=x²+2x+2이고 f(t)=10의 근 2,−4 중 t>−1인 2를 택한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE",
+            "COND_FUNCTION_VALUE_CONSTRAINT"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "g(2)=0, g(5)=1, g(17)=3을 f의 세 점으로 바꾸면 f(x)=x²+2x+2이고 f(t)=10의 근 2,−4 중 t>−1인 2를 택한다.",
+          "difficultyReason": "함숫값 조건으로 이차식을 복원하고 역함숫값 후보 중 정의역에 맞는 근을 선택한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 16,
+          "questionUid": "qid_v1_7a9956b16c7a73f4216e25bfe5a4dbfc64b10d6b569e31a4753b29d708d5b446",
+          "primaryMethod": "2,3,5 중 정확히 두 수로 나누어지는 k를 열거한 뒤 각 양의 약수집합 B의 원소 합 홀짝을 확인한다.",
+          "decisiveStep": "후보6,10,12,15,18,20의 약수합 중 39인 k=18만 홀수이다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_OPERATION_NUMBER_SET",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE",
+            "COND_ODD"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "후보6,10,12,15,18,20의 약수합 중 39인 k=18만 홀수이다.",
+          "difficultyReason": "후보6,10,12,15,18,20의 약수합 중 39인 k=18만 홀수이다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 17,
+          "questionUid": "qid_v1_c695ea2ae35730653d0cdb3a34d0ae89128eb9b92d5c688bab28aadecc50cadf",
+          "primaryMethod": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "decisiveStep": "f(x)=3인 x=3/2,6에서 합성 그래프를 나누면 높이 4, 밑변 3/2,3/2,3,3인 네 삼각형이 되어 넓이는 (1/2)×4×9=18이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITE_FUNCTION_ANALYSIS",
+          "templateKey": "TPL_COMPOSITE_PIECEWISE_GRAPH_ANALYSIS",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_TRIANGLE_AREA"
+          ],
+          "conditionKeys": [
+            "COND_RANGE",
+            "COND_PIECEWISE_DOMAIN_PARTITION"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "f(x)=3인 x=3/2,6에서 합성 그래프를 나누면 높이 4, 밑변 3/2,3/2,3,3인 네 삼각형이 되어 넓이는 (1/2)×4×9=18이다.",
+          "difficultyReason": "안쪽 함수가 바깥 함수의 꺾임값을 지나는 지점에서 합성 그래프를 나누고 넓이를 더한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 18,
+          "questionUid": "qid_v1_741d25ad8ea93a0e466c88ef0214a510a8b293e4d7fc0232e1f4167245a2ed7a",
+          "primaryMethod": "무리함수의 끝점과 그래프 위의 점을 대입하여 계수를 결정한다.",
+          "decisiveStep": "끝점 (−3,2)에서 −3a+b=0, c=2를 얻고 (1,0)에서 a+b=4를 얻어 a=1, b=3, c=2를 결정한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-270",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "끝점 (−3,2)에서 −3a+b=0, c=2를 얻고 (1,0)에서 a+b=4를 얻어 a=1, b=3, c=2를 결정한다.",
+          "difficultyReason": "무리함수의 끝점과 그래프 위의 점을 대입하여 계수를 결정한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 19,
+          "questionUid": "qid_v1_89280dcd92e49f18d78c78411ba0605ed78d48de0b1b185cc57c9cb24a3cf11c",
+          "primaryMethod": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "decisiveStep": "3/(x−1)−3/(x−4)=−9/(x²−5x+4)이므로 항등식의 계수를 비교하면 a=−5, b=4, c=−9이고 a+b−c=8이다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-140",
+          "problemTypeKey": "PT_RATIONAL_EXPRESSION",
+          "templateKey": "TPL_RATIONAL_PARTIAL_FRACTION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [
+            "CC_IDENTITY_PARAMETER_MATCHING"
+          ],
+          "conditionKeys": [
+            "COND_NONZERO",
+            "COND_UNIVERSAL_INPUTS"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "3/(x−1)−3/(x−4)=−9/(x²−5x+4)이므로 항등식의 계수를 비교하면 a=−5, b=4, c=−9이고 a+b−c=8이다.",
+          "difficultyReason": "부분분수를 통분한 항등식에서 계수를 비교하여 미정계수를 구한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 20,
+          "questionUid": "qid_v1_dc36c8fb28697d4e2f258713ec6705033b8be7225d0322cb16e862ff542985f7",
+          "primaryMethod": "치역의 최솟값 3과 최댓값 8을 고정하여 나머지 두 원소를 고른 뒤 f(a)<f(b)에 맞게 대응을 배치한다.",
+          "decisiveStep": "{4,5,6,7}에서 치역 두 원소를 고르는 6가지에 a,b의 값 두 개를 고르는 6가지와 나머지 배치 2가지를 곱하여 72개를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-257",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_FUNCTION_INJECTIVE",
+            "COND_RANGE",
+            "COND_FUNCTION_VALUE_CONSTRAINT"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "{4,5,6,7}에서 치역 두 원소를 고르는 6가지에 a,b의 값 두 개를 고르는 6가지와 나머지 배치 2가지를 곱하여 72개를 얻는다.",
+          "difficultyReason": "치역의 필수 원소와 선택 원소를 정한 뒤 함수의 대응 배치를 센다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 21,
+          "questionUid": "qid_v1_e1233e3b78f4c17bb1a7bf42496bad904752c8c97a4c16caa5db16c843735aba",
+          "primaryMethod": "k−1의 영·양·음에 따라 경우를 나누고 음수인 경우 부등호를 뒤집어 완전제곱식 최솟값 조건을 적용한다.",
+          "decisiveStep": "k<1이면 (x+k)²+4−k²≥0에서 −2≤k<1이고, 별도 k=1을 포함한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_COMPLETE_SQUARE"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER",
+            "COND_UNIVERSAL_INPUTS"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "k<1이면 (x+k)²+4−k²≥0에서 −2≤k<1이고, 별도 k=1을 포함한다.",
+          "difficultyReason": "k<1이면 (x+k)²+4−k²≥0에서 −2≤k<1이고, 별도 k=1을 포함한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 22,
+          "questionUid": "qid_v1_db1be452bfd7562ea548305720338079ff099bb3f6578d12b7ea37a147597292",
+          "primaryMethod": "정비례와 반비례 비용을 식으로 나타낸 뒤 산술·기하평균의 등호 조건으로 최소비용을 정한다.",
+          "decisiveStep": "총비용 x+3600/x+20은 산술·기하평균으로 120+20=140 이상이며 x=3600/x, 즉 x=60에서 등호가 성립한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_AMGM_PROOF",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "총비용 x+3600/x+20은 산술·기하평균으로 120+20=140 이상이며 x=3600/x, 즉 x=60에서 등호가 성립한다.",
+          "difficultyReason": "정비례와 반비례 비용을 식으로 나타낸 뒤 산술·기하평균의 등호 조건으로 최소비용을 정한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 23,
+          "questionUid": "qid_v1_ae0b591089c01daac81e0941b2e5257d0415470175c9ed3df20f62622bc699c1",
+          "primaryMethod": "증가함수와 역함수의 교점을 y=x에서 구하고 교점 사이 거리 2√2를 두 x좌표의 차 2로 바꾸어 매개변수를 정한다.",
+          "decisiveStep": "교점의 x좌표는 x²−(2k+4)x+k²+7=0의 두 근이므로 근 차의 제곱 16k−12=4에서 k=1을 얻고 근 2,4가 x≥k를 만족함을 확인한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-272",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+          "templateKey": "TPL_FUNCTION_INTERSECTION_DISTANCE_RATIO",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE",
+            "COND_EXACT_INTERSECTION_COUNT"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "교점의 x좌표는 x²−(2k+4)x+k²+7=0의 두 근이므로 근 차의 제곱 16k−12=4에서 k=1을 얻고 근 2,4가 x≥k를 만족함을 확인한다.",
+          "difficultyReason": "증가함수와 역함수의 교점을 y=x 위에서 구하고 제곱 전 부호 조건으로 두 근을 확인한다.",
+          "reviewDisposition": "RATIONALE_REVIEWED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        }
+      ]
+    },
+    {
+      "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사3.js",
+      "priorSourceBlobSha1": "6c8577232cfc163cb10b76b22516888decdf65cb",
+      "reviewedSourceBlobSha1": "c1ed0b133aaa7fe341bf95fb77958f63f4f4f974",
+      "reviewedSourceSha256": "455c72249c74d260b32844c0b4731ae0e1b9e25d177ec3a6e67ca91337695bb2",
+      "priorCandidateEvidence": {
+        "path": "archive/exams/similar/high/h1/2final/26_순천고_2학기_기말_고1_유사3.meta-q01-q23.json",
+        "sha256": "bff3a13684e15111abfafab97a8432ab303f0edc601f448b959d3798d11c2df4"
+      },
+      "questionCount": 23,
+      "visualReview": [
+        {
+          "q": 3,
+          "finding": "f(b)=e, f(e)=c와 감소그래프 확인"
+        },
+        {
+          "q": 8,
+          "finding": "역대응7→1,5→2,9→3 확인"
+        },
+        {
+          "q": 13,
+          "finding": "A/C는f, B/D는역함수, AB/CD 대칭과 BC수평 확인"
+        },
+        {
+          "q": 17,
+          "finding": "f의(0,6),(3,0),(6,6),(9,0), g의(0,0),(2,4),(6,0) 확인"
+        },
+        {
+          "q": 18,
+          "finding": "끝점(3,-2), x절편(-1,0) 확인"
+        }
+      ],
+      "items": [
+        {
+          "sourceOrdinal": 1,
+          "questionUid": "qid_v1_d0eea53e20c629a1051f33f27f64096066c83fc699987f2245475b2115e9efb0",
+          "primaryMethod": "두 집합 중 한 곳에만 속하는 원소를 A-B와 B-A로 나누어 구한다.",
+          "decisiveStep": "A-B={1,5}, B-A={2,8}을 합쳐 공통 원소를 제외한 원소합 16을 구한다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "A-B={1,5}, B-A={2,8}을 합쳐 공통 원소를 제외한 원소합 16을 구한다.",
+          "difficultyReason": "집합 B 전체를 복원하는 대신 한 집합에만 속하는 원소를 조건의 말뜻으로 구하게 했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 2,
+          "questionUid": "qid_v1_bced966f6e45f96fbd62c242bf735b310c3c9892a7f4d3df0e7baf8319f65056",
+          "primaryMethod": "변수를 치환해 제곱합을 만들고 코시·슈바르츠 부등식의 등호를 확인한다.",
+          "decisiveStep": "2u+3v의 최솟값 -√65를 원래 식으로 되돌려 -2를 더한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_CAUCHY_PROOF",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "2u+3v의 최솟값 -√65를 원래 식으로 되돌려 -2를 더한다.",
+          "difficultyReason": "최솟값 직접 질문을 모든 점에서 성립하는 하한의 최댓값으로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 3,
+          "questionUid": "qid_v1_fbb7d898fdd3883189468120a49f068b6b796279db0ce6c12ac3b78faddb0818",
+          "primaryMethod": "함숫값을 두 번 이어 읽고 단조성을 이용해 입력의 유일성을 확인한다.",
+          "decisiveStep": "f(b)=e, f(e)=c이므로 합성의 입력은 b이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+          "templateKey": "TPL_COMPOSITION_GRAPH_TRACE_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "f(b)=e, f(e)=c이므로 합성의 입력은 b이다.",
+          "difficultyReason": "증가 S자곡선을 구간선형 감소함수로 바꾸고 출력 위치를 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 4,
+          "questionUid": "qid_v1_4311fa342b3018f6503be1095eaa1b793f7ec7b19256220d5d6ed044c3f95be7",
+          "primaryMethod": "전칭을 존재로 바꾸고 부등식의 등호와 방향을 함께 부정한다.",
+          "decisiveStep": "모든을 어떤으로 바꾸고 ≥0을 <0으로 바꾸어야 한다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-244",
+          "problemTypeKey": "PT_QUANTIFIER_NEGATION",
+          "templateKey": "TPL_QUANTIFIER_NEGATION_NEGATE",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "모든을 어떤으로 바꾸고 ≥0을 <0으로 바꾸어야 한다.",
+          "difficultyReason": "명제 다섯 개의 참거짓 판정 대신 하나의 전칭명제를 정확한 부정 문장으로 전환하게 했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 5,
+          "questionUid": "qid_v1_aaa191840746dacdc9920cd811b859baa01eec0bcccda30bce399d7fc5b63ff9",
+          "primaryMethod": "주어진 함숫값으로 상수를 정하고 중복을 없애 치역을 만든다.",
+          "decisiveStep": "제곱값이 0,1,4 세 종류이므로 치역은 3,4,7이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-252",
+          "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+          "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "제곱값이 0,1,4 세 종류이므로 치역은 3,4,7이다.",
+          "difficultyReason": "치역의 합에서 상수를 구하는 방향을 한 함숫값에서 치역의 합을 구하는 방향으로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 6,
+          "questionUid": "qid_v1_5f02697d9af182b3d28a5aa2c4c518f1f1f1843750b3c9afed3a8c6dc0db0596",
+          "primaryMethod": "함의의 방향을 먼저 정하고 반대 방향의 반례를 찾는다.",
+          "decisiveStep": "x=y=0이면 xy=0이지만 xy=0에서 두 수가 모두 0이라는 결론은 나오지 않는다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-247",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "x=y=0이면 xy=0이지만 xy=0에서 두 수가 모두 0이라는 결론은 나오지 않는다.",
+          "difficultyReason": "충분조건 찾기에서 필요조건 찾기로 질문 방향을 뒤집었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 7,
+          "questionUid": "qid_v1_61bdaaf39cee30171e342484caa561b7c45aa47d0ca13f4a63a540989a3e2825",
+          "primaryMethod": "분자를 분모의 배수와 나머지로 나누어 중심과 계수를 읽는다.",
+          "decisiveStep": "4−7/(x+2)에서 점근선 교점은 (−2,4), 이동 후 계수는 −7이다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-260",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+          "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "4−7/(x+2)에서 점근선 교점은 (−2,4), 이동 후 계수는 −7이다.",
+          "difficultyReason": "이동량을 직접 주는 표현을 점근선의 교점을 원점으로 이동시키는 표현으로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 8,
+          "questionUid": "qid_v1_df6622fd682e67b148dcda9e779bfda54e1230915f1d26fd7a2bd2da2b5d66a9",
+          "primaryMethod": "역대응을 원래 합성으로 되돌리고 일대일대응의 남은 값을 결정한다.",
+          "decisiveStep": "g(f(3))=g(2)에서 f(3)=2, 나머지 f(1)=4로부터 g^{-1}(7)=4를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "g(f(3))=g(2)에서 f(3)=2, 나머지 f(1)=4로부터 g^{-1}(7)=4를 얻는다.",
+          "difficultyReason": "직접 함숫값 두 개의 합을 역함숫값과 함숫값의 합으로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 9,
+          "questionUid": "qid_v1_52b9cd8f62cc8fd30bb8fde83a2035feee5cbb291ab32fd68a82457cc6d528cc",
+          "primaryMethod": "역함수의 대응을 원래 함수로 되돌려 계수 방정식을 세운다.",
+          "decisiveStep": "g^{-1}(17)=7=f(2)이므로 2a−1=7에서 a=4이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_COMPOSITION",
+          "templateKey": "TPL_INVERSE_COMPOSITION_VALUE",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "g^{-1}(17)=7=f(2)이므로 2a−1=7에서 a=4이다.",
+          "difficultyReason": "합성에 넣는 입력을 구하던 문제를 일차함수 자체의 미정계수를 구하는 문제로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 10,
+          "questionUid": "qid_v1_c86d3763cc4742cd9e9d95e47bbbcf70f62aa9ae866b965bfe57b8441809e69e",
+          "primaryMethod": "이차부등식의 해집합을 구간으로 바꾸고 양 끝점의 포함을 검사한다.",
+          "decisiveStep": "A의 끝점 4도 열린 구간 B에 들어가야 하므로 a>4이다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-236",
+          "problemTypeKey": "PT_SET_INCLUSION",
+          "templateKey": "TPL_INCLUSION_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_INEQUALITY_QUADRATIC"
+          ],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "A의 끝점 4도 열린 구간 B에 들어가야 하므로 a>4이다.",
+          "difficultyReason": "차집합이 공집합이라는 조건을 교집합이 A라는 조건으로, B를 대칭구간으로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 11,
+          "questionUid": "qid_v1_6bd253db2b45fe26dc6d13b71950f413621ec535c15211d4213cd444d87254fb",
+          "primaryMethod": "계수가 0인 입력에서 상수를 정하고 자유로운 함숫값의 수를 센다.",
+          "decisiveStep": "상수는 0이고 f(0)만 0으로 고정되며 f(−1),f(1)은 각각 네 가지이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-258",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "상수는 0이고 f(0)만 0으로 고정되며 f(−1),f(1)은 각각 네 가지이다.",
+          "difficultyReason": "곱의 계수가 0이 되는 입력을 두 곳으로 만들어 고정값과 자유값의 역할을 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 12,
+          "questionUid": "qid_v1_85ed85de07c363fc593346e54443ef55f2f3967bceb7c200e81b470efb7e6c88",
+          "primaryMethod": "함수식에서 이동된 좌표의 곱을, 거리에서 원래 좌표의 합을 구해 결합한다.",
+          "decisiveStep": "(a−1)(b−1)=6과 a+b=10에서 ab=15이다.",
+          "standardUnitKey": "H22-C2-02",
+          "subUnitKey": "H22-C2-02-RELATION",
+          "rpmPrimaryRecordId": "H1-RPM-215",
+          "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+          "templateKey": "TPL_DISTANCE_CONDITION_PARAMETER",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "(a−1)(b−1)=6과 a+b=10에서 ab=15이다.",
+          "difficultyReason": "원점 기준 유리함수의 좌표차제곱 대신 이동된 함수의 두 좌표의 곱을 복원하도록 조건과 목표를 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 13,
+          "questionUid": "qid_v1_23b0d91ecc242884835b4406889ba9d9f8985218e59d887fe43ac3b8f5eb2a8c",
+          "primaryMethod": "역함수 위의 점과 대칭이동을 차례로 적용하여 좌표를 추적한다.",
+          "decisiveStep": "D=(f(a),a)에서 C,B를 거쳐 A=(f(a),f(f(a)))를 얻는다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-256",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_GRAPH_MAPPING",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "D=(f(a),a)에서 C,B를 거쳐 A=(f(a),f(f(a)))를 얻는다.",
+          "difficultyReason": "증가곡선을 감소직선으로 바꾸고 A의 x좌표에서 D를 찾던 방향을 D의 y좌표에서 A를 찾는 방향으로 역전했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 14,
+          "questionUid": "qid_v1_90b3adf28d4cfe4e2ec4dc81849d83140ddabc831a205eb8f94a1d789d28149e",
+          "primaryMethod": "부정의 참인 범위를 먼저 정한 뒤 함의를 모든 실수에서의 부등식으로 바꾼다.",
+          "decisiveStep": "p가 항상 거짓이므로 ~p⇒q는 q가 항상 참이어야 하며 두 판별식의 등호 포함이 다르다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-248",
+          "problemTypeKey": "PT_NEC_SUFF_RELATION",
+          "templateKey": "TPL_NEC_SUFF_SET_RELATION",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_DISCRIMINANT"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "p가 항상 거짓이므로 ~p⇒q는 q가 항상 참이어야 하며 두 판별식의 등호 포함이 다르다.",
+          "difficultyReason": "공집합으로 가는 함의에서 전체집합에서 출발하는 함의로 조건구조를 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 15,
+          "questionUid": "qid_v1_26f3de8ecd57b589add6e5596a0461b0c84d5a831f211a8ba16433758378b0d5",
+          "primaryMethod": "역함숫값을 원래 함수의 점으로 바꾸어 남은 계수를 정하고 정의역 안의 근을 고른다.",
+          "decisiveStep": "최고차항 −1과 f(0)=4,f(−1)=1로 f를 정한 뒤 t<1에 따라 −4를 선택한다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+          "rpmPrimaryRecordId": "H1-RPM-255",
+          "problemTypeKey": "PT_INVERSE_VALUE",
+          "templateKey": "TPL_INVERSE_VALUE_DIRECT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "최고차항 −1과 f(0)=4,f(−1)=1로 f를 정한 뒤 t<1에 따라 −4를 선택한다.",
+          "difficultyReason": "세 함수값으로 모든 계수를 정하던 구조를 음의 최고차항이 주어지고 두 역함숫값으로 나머지를 복원하는 구조로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 16,
+          "questionUid": "qid_v1_4fc1e0a9354beefa455c45e4e7af96463f96917270687b906bb12c5c8c4b908d",
+          "primaryMethod": "정확히 두 소수로 나누어떨어지는 후보만 남긴 뒤 합집합의 합을 검사한다.",
+          "decisiveStep": "후보 6,12,14,18,21 중 합집합의 합이 홀수인 6,12,14를 골라 더한다.",
+          "standardUnitKey": "H22-C2-05",
+          "subUnitKey": "H22-C2-05-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-237",
+          "problemTypeKey": "PT_SET_OPERATION",
+          "templateKey": "TPL_OPERATION_NUMBER_SET",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [],
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "integrationPattern": "NONE",
+          "reason": "후보 6,12,14,18,21 중 합집합의 합이 홀수인 6,12,14를 골라 더한다.",
+          "difficultyReason": "연속된 작은 소수집합 대신 비연속 소수집합을 주고 합집합 합의 홀짝 조건을 뒤집었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 17,
+          "questionUid": "qid_v1_404b3c805c16f340814c3a52bd240cb8a49b76370a328adef8424e5b43333f28",
+          "primaryMethod": "f가 g의 꺾이는 입력 2를 통과하는 위치를 구해 합성그래프를 나눈다.",
+          "decisiveStep": "f(x)=2의 해 2,4,8에서 높이가 4가 되어 밑변 3인 세 삼각형으로 분할된다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+          "rpmPrimaryRecordId": "H1-RPM-253",
+          "problemTypeKey": "PT_COMPOSITE_FUNCTION_ANALYSIS",
+          "templateKey": "TPL_COMPOSITE_PIECEWISE_GRAPH_ANALYSIS",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_TRIANGLE_AREA"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "f(x)=2의 해 2,4,8에서 높이가 4가 되어 밑변 3인 세 삼각형으로 분할된다.",
+          "difficultyReason": "두 봉우리 합성을 세 번의 왕복 합성으로 바꾸고 f,g의 정의역을 구분했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 18,
+          "questionUid": "qid_v1_11b33fede9ab6de168b0172da5f5f044076bdd5e4c80bbc0c94e4d0d58daa8b8",
+          "primaryMethod": "끝점에서 근호 내부가 0인 조건과 절편 대입으로 계수를 정한다.",
+          "decisiveStep": "끝점 (3,−2)와 절편 (−1,0)에서 a=−1,b=3,c=−2를 얻는다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-270",
+          "problemTypeKey": "PT_FUNCTION_RECOVERY",
+          "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+          "difficultyBucket": 1,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "끝점 (3,−2)와 절편 (−1,0)에서 a=−1,b=3,c=−2를 얻는다.",
+          "difficultyReason": "양의 x계수로 오른쪽 진행하던 그래프를 음의 x계수로 왼쪽 진행하도록 바꾸고 질문을 곱으로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 19,
+          "questionUid": "qid_v1_6e415df0e30e25a2f0005bf7e614d3d988001a9d652a7461fd3f74a9f3a8f532",
+          "primaryMethod": "분모를 인수분해하고 통분 후 항등식의 계수를 비교한다.",
+          "decisiveStep": "15=(a+b)x−3a+2b에서 a=−3,b=3을 얻는다.",
+          "standardUnitKey": "H22-C2-08",
+          "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-140",
+          "problemTypeKey": "PT_RATIONAL_EXPRESSION",
+          "templateKey": "TPL_RATIONAL_PARTIAL_FRACTION",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_IDENTITY_PARAMETER_MATCHING"
+          ],
+          "conditionKeys": [],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "15=(a+b)x−3a+2b에서 a=−3,b=3을 얻는다.",
+          "difficultyReason": "분모 속 미정계수를 찾는 문제를 부분분수의 두 분자를 찾는 문제로 바꾸었다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 20,
+          "questionUid": "qid_v1_549b242451cace0972687b3b365b460e59dda87403320a135878fd0e6530e80b",
+          "primaryMethod": "두 함숫값의 합을 만드는 서로 다른 값의 쌍으로 경우를 나누고 치역의 양 끝값을 채운다.",
+          "decisiveStep": "f(a),f(b)가 2,6이면 12개, 3,5이면 4개이므로 합은16이다.",
+          "standardUnitKey": "H22-C2-07",
+          "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-257",
+          "problemTypeKey": "PT_FUNCTION_COUNTING",
+          "templateKey": "TPL_CONSTRAINED_FUNCTION_COUNT",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "reason": "f(a),f(b)가 2,6이면 12개, 3,5이면 4개이므로 합은16이다.",
+          "difficultyReason": "특정 함숫값 고정이나 상대 순서 대신 함숫값의 합을 주어 양 끝값인 경우와 내부 두 값인 경우를 구분하게 했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 21,
+          "questionUid": "qid_v1_a5542212adcb548582167d1e28c4f6d4d7048ee8b7a4223b0c6915a6e7c682b5",
+          "primaryMethod": "바깥 계수의 부호와 0을 나눈 뒤 이차식의 판별식을 적용한다.",
+          "decisiveStep": "k=1을 별도로 포함하고 k>1에서 (k−2)(k−8)≤0을 풀어 2≤k≤8을 얻는다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_ABSOLUTE_INEQUALITY_TRUTH_PROOF",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_DISCRIMINANT"
+          ],
+          "conditionKeys": [
+            "COND_INTEGER"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "k=1을 별도로 포함하고 k>1에서 (k−2)(k−8)≤0을 풀어 2≤k≤8을 얻는다.",
+          "difficultyReason": "부등호 방향과 계수가 0이 되는 경계를 함께 바꾸어 기계적인 나눗셈을 막았다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 22,
+          "questionUid": "qid_v1_96f3a7060be4d003b28768f2186856490e1b18627a2e9a85942bf52d504e42c2",
+          "primaryMethod": "비례상수를 결정하여 양수 두 항의 합에 산술·기하평균을 적용한다.",
+          "decisiveStep": "360/x=(2/5)x의 등호조건에서 x=30이고 하한 24만원을 이룬다.",
+          "standardUnitKey": "H22-C2-06",
+          "subUnitKey": "H22-C2-06-CORE",
+          "rpmPrimaryRecordId": "H1-RPM-250",
+          "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+          "templateKey": "TPL_AMGM_PROOF",
+          "difficultyBucket": 2,
+          "crossConceptKeys": [
+            "CC_RATIONAL_FUNCTION"
+          ],
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "360/x=(2/5)x의 등호조건에서 x=30이고 하한 24만원을 이룬다.",
+          "difficultyReason": "거리와 토지사용료의 상황을 주문량과 처리·보관비의 균형 상황으로 바꾸고 비용 단위를 명시했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        },
+        {
+          "sourceOrdinal": 23,
+          "questionUid": "qid_v1_4a10ecf60574eaea9d4f24fbc9d078c17924a837f58d6a0c6c24ae9e6a9e7a4e",
+          "primaryMethod": "교점을 y=x 위의 근호방정식으로 환원하고 근의 차를 거리로 바꾼다.",
+          "decisiveStep": "두 근의 차가 4이므로 k=7이며 -1,3이 제곱 전 조건 x≥−2를 모두 만족한다.",
+          "standardUnitKey": "H22-C2-09",
+          "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+          "rpmPrimaryRecordId": "H1-RPM-272",
+          "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+          "templateKey": "TPL_FUNCTION_INTERSECTION_DISTANCE_RATIO",
+          "difficultyBucket": 3,
+          "crossConceptKeys": [
+            "CC_QUADRATIC_EQUATION"
+          ],
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "integrationPattern": "SEQUENTIAL",
+          "reason": "두 근의 차가 4이므로 k=7이며 -1,3이 제곱 전 조건 x≥−2를 모두 만족한다.",
+          "difficultyReason": "원문의 불가능한 길이 조건을 답으로 사용하지 않고 두 근이 실제 정의역을 만족하는 새 계수와 길이로 독립 구성했다.",
+          "reviewDisposition": "REUSE_CONFIRMED",
+          "studentPayload": "UNCHANGED_EXISTING_REVIEW_INHERITED"
+        }
+      ]
+    }
+  ],
+  "correction": {
+    "sourceOrdinal": 23,
+    "questionUid": "qid_v1_a1251e6bc16cadda36b665576a963daab0b8193691175a1480f5eba81a13fb86",
+    "change": {
+      "field": "content",
+      "from": "$\\overline{PQ}$의 길이가 $4$",
+      "to": "$\\overline{PQ}$의 길이가 $2\\sqrt2$"
+    },
+    "content": "함수 $f(x)=\\sqrt{2x+k}+1$의 그래프와 함수 $y=f(x)$의 역함수 $y=f^{-1}(x)$의 그래프는 서로 다른 두 점 $P$, $Q$에서 만난다. $\\overline{PQ}$의 길이가 $2\\sqrt2$일 때, 실수 $k$의 값을 구하는 과정과 정답을 바르게 서술하시오. (단, $k$는 실수) [7점]",
+    "choices": [],
+    "answer": "$-2$",
+    "solution": "$f$는 정의역에서 증가함수이므로 $f$와 역함수의 교점은 직선 $y=x$ 위에 있다.\n두 교점의 $x$좌표를 $\\alpha<\\beta$라 하면\n$P=(\\alpha,\\alpha)$, $Q=(\\beta,\\beta)$이다.\n교점의 $x$좌표는 $\\sqrt{2x+k}+1=x$를 만족한다.\n$\\sqrt{2x+k}=x-1$이므로 $x\\geq1$이어야 한다.\n양변을 제곱하여 정리하면\n$2x+k=(x-1)^2$\n$x^2-4x+1-k=0$이다.\n근과 계수의 관계에 의하여\n$\\alpha+\\beta=4$, $\\alpha\\beta=1-k$이다.\n두 점 사이의 거리 조건을 적용하면\n$\\overline{PQ}=\\sqrt{(\\beta-\\alpha)^2+(\\beta-\\alpha)^2}$\n$=\\sqrt2(\\beta-\\alpha)=2\\sqrt2$이다.\n따라서 $\\beta-\\alpha=2$이다.\n$\\alpha+\\beta=4$, $\\beta-\\alpha=2$를 연립하면\n$\\alpha=1$, $\\beta=3$이다.\n$\\alpha\\beta=1-k$에 대입하면 $3=1-k$이므로 $k=-2$이다.\n이때 두 근 $1,3$은 모두 $x\\geq1$을 만족하고\n$f(1)=\\sqrt0+1=1$, $f(3)=\\sqrt4+1=3$이다.\n따라서 서로 다른 두 교점이 실제로 존재하며, 구하는 값은 $k=-2$이다.",
+    "primaryMethod": "증가함수와 역함수의 교점을 y=x 위에서 구하고, 두 근의 합과 거리 조건으로 교점을 정한 뒤 제곱 전 부호 조건을 확인한다.",
+    "decisiveStep": "두 교점의 x좌표 α<β에 대해 α+β=4, √2(β-α)=2√2를 결합해 α=1, β=3을 얻고 αβ=1-k에서 k=-2를 정한다.",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+    "templateKey": "TPL_FUNCTION_INTERSECTION_DISTANCE_RATIO",
+    "difficultyBucket": 3,
+    "difficultyReason": "증가함수와 역함수의 교점을 y=x로 환원하고, 근과 계수의 관계·거리·근호식의 부호 조건을 순서대로 결합하는 정형적인 여러 단계 문제다. 조건의 모순을 찾아내는 이전 판본을 4로 보았던 이유는 사라지므로 3으로 새로 판정한다.",
+    "crossConceptKeys": [
+      "CC_QUADRATIC_EQUATION"
+    ],
+    "conditionKeys": [
+      "COND_RANGE",
+      "COND_EXACT_INTERSECTION_COUNT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "uidPolicy": "기존 questionUid 및 sourceQid=23, id=23, 배열 위치를 보존. 같은 문항의 최소 조건 교정임.",
+    "correctionReason": "기존 거리 4는 두 교점 존재 범위 -3<k≤-2에서 가능한 최대거리 2√2보다 크다. 함수·질문·배점은 유지하고 거리 조건 한 곳만 성립 가능한 2√2로 교정.",
+    "alternativeReview": [
+      {
+        "change": "거리 4→2",
+        "result": "k=-5/2",
+        "decision": "가능하나 두 교점 좌표가 2±√2/2가 되어 소수·분수 근호 계산이 추가됨."
+      },
+      {
+        "change": "근호 안 2x→4x, 거리4유지",
+        "result": "k=-6",
+        "decision": "가능하나 함수 자체를 바꿈. 같은 거리 조건 한 항 교정으로 함수 구조를 모두 보존할 수 있으므로 선택하지 않음."
+      }
+    ],
+    "independentMath": [
+      "교점(u,v)는 v=f(u), u=f(v)를 만족. f가 엄격히 증가하므로 u<v이면 v=f(u)<f(v)=u 모순, u>v도 모순. 따라서 u=v.",
+      "원래 근호식에서 x≥1이며, 제곱하면 x²−4x+1−k=0. 두 근 α<β의 합은4.",
+      "교정 거리 조건 √2(β−α)=2√2이므로 β−α=2. 합4와 차2는 α=1,β=3을 유일하게 결정한다.",
+      "곱 αβ=3=1−k이므로 k=−2. 이때 f(x)=√(2x−2)+1, f(1)=1,f(3)=3, 두 근 모두 정의역과 제곱전 조건 만족.",
+      "독립 형태: 교점 x=2±√(k+3), 거리=2√(2(k+3)). 거리2√2에서 k+3=1, k=−2이며 두 교점은1,3."
+    ],
+    "relatedVariants": [
+      {
+        "variant": "유사1",
+        "questionUid": "qid_v1_cba93e18fceff7bb65d7f1fa8bc58ab5f04c99c2d8a8874f803fff05f15ba929",
+        "answer": "-7",
+        "reason": "f=√(4x+k)+1, 대각선PQ인 정사각형 넓이4→두 근 차2→k=-7, 두 근2,4. 조건 모순 없음.",
+        "action": "KEEP"
+      },
+      {
+        "variant": "유사2",
+        "questionUid": "qid_v1_ae0b591089c01daac81e0941b2e5257d0415470175c9ed3df20f62622bc699c1",
+        "answer": "1",
+        "reason": "f=√(4x−7)+k, 거리2√2→근의 차2→16k−12=4→k=1, 두 근2,4. 조건 모순 없음.",
+        "action": "KEEP"
+      },
+      {
+        "variant": "유사3",
+        "questionUid": "qid_v1_4a10ecf60574eaea9d4f24fbc9d078c17924a837f58d6a0c6c24ae9e6a9e7a4e",
+        "answer": "7",
+        "reason": "f=√(6x+k)−2, 거리4√2→근의 차4→k=7, 두 근−1,3 모두 x≥−2. 조건 모순 없음.",
+        "action": "KEEP"
+      }
+    ],
+    "sidecarImpact": [
+      "정식 FINAL_QA 등록 요청의 q23 sourceFingerprint/contentFingerprint 및 expectedSourceBlobSha1은 새 현재 문항에서 공식 함수로 계산.",
+      "q23 유형·난도·조건·primaryMethod·decisiveStep을 새 요청에 명시하고 before는 현재 운영 row를 그대로 인용.",
+      "q23 기존4slot의 거리4 quote, 불가능 scenarioNote, 옛 해설인용은 새 판본에 사용할 수 없음. 옛 검토 기록은 보존하고 새 q23 current4slot 판본을 추가.",
+      "검수안내.md의 현재 원문확인 설명과 전체정답표 q23을 교정 이력 및 현행 정답−2로 동기화하되 이전 판단은 당시기록으로 남김.",
+      "기존 수치·답을 기준으로 만든 생성문항·테스트 고정값이 있으면 변경 전 root가 확인. 이번 제안은 과거 승인 영수증 해시를 강제로 바꾸지 않음."
+    ],
+    "visualAssessment": {
+      "problem": "EXEMPT — 수치 조건이 모두 발문에 있고 그래프를 학생이 직접 분석하는 문제이며 기존 필수 문제 그림이 없음.",
+      "solution": "기존 해설 이미지 없음. 이번 최소수정은 두 좌표와 거리의 본문 수식으로 결정 과정이 완결되므로 그림 생성은 제안 범위에 포함하지 않음.",
+      "renderStatus": "NOT_RUN"
+    }
+  },
+  "fourSlotCorrection": {
+    "sourceArchiveFile": "original/high/h1/2final/26_순천고_2학기_기말_고1_기출.js",
+    "sourceGitBlobSha": "ec130ffec68521c288701c8dce4f651021fe1e6e",
+    "sourceSha256": "45d72fbf86736ea8d4e6bcaeeda846c1b0f7e790672fcb4753c8b50d52a3f691",
+    "baselineEvidence": "archive/exams/original/high/h1/2final/26_순천고_2학기_기말_고1_기출.4slot.json",
+    "q23": {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_a1251e6bc16cadda36b665576a963daab0b8193691175a1480f5eba81a13fb86",
+      "sourceFingerprint": "4782e10012231de974e64d4fa93ddd9d51b2dcc7af2297262447020d73546645",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8ef53b2162fe1b42bfafc85c7a2491438e3c47d7b5836652d32fe5ff577cdf5d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4782e10012231de974e64d4fa93ddd9d51b2dcc7af2297262447020d73546645"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "termId": 93,
+            "src": "stem",
+            "quote": "함수 $f(x)=\\sqrt{2x+k}+1$"
+          },
+          {
+            "term": "역함수",
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수 $y=f^{-1}(x)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$의 값을"
+          },
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "$k$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "증가감소",
+            "termId": 111,
+            "src": "solution",
+            "quote": "$f$는 정의역에서 증가함수이므로",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "고정점",
+            "termId": 398,
+            "src": "solution",
+            "quote": "$\\sqrt{2x+k}+1=x$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "근과계수의관계",
+            "termId": 54,
+            "src": "solution",
+            "quote": "근과 계수의 관계에 의하여",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "solution",
+            "quote": "두 점 사이의 거리 조건을 적용하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "$\\alpha+\\beta=4$, $\\beta-\\alpha=2$를 연립하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무연근",
+            "termId": 573,
+            "src": "solution",
+            "quote": "이때 두 근 $1,3$은 모두 $x\\geq1$을 만족하고",
+            "evidenceType": "IMPLIED",
+            "justification": "제곱 전 근호식의 우변이 음수가 아닌 조건과 원함수 대입을 확인하여 두 후보가 모두 실제 교점임을 검산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구별가능",
+            "termId": 373,
+            "src": "stem",
+            "quote": "서로 다른 두 점 $P$, $Q$에서 만난다."
+          },
+          {
+            "term": "교점",
+            "termId": 181,
+            "src": "stem",
+            "quote": "서로 다른 두 점 $P$, $Q$에서 만난다."
+          },
+          {
+            "term": "거리",
+            "termId": 216,
+            "src": "stem",
+            "quote": "$\\overline{PQ}$의 길이가 $2\\sqrt2$"
+          },
+          {
+            "term": "실수",
+            "termId": 5,
+            "src": "stem",
+            "quote": "(단, $k$는 실수)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "증가함수의 역함수 교점을 y=x로 환원하고 두 근의 합4와 차2를 연립하여 1,3을 구한다. 두 근의 곱3=1-k에서 k=-2를 얻고 제곱 전 조건과 원함수 대입을 확인한다.",
+      "reasons": {
+        "given": "무리함수와 그 역함수의 그래프가 주어져 있다.",
+        "goal": "두 교점의 거리 조건을 만족하는 실수 매개변수 k의 값을 정한다.",
+        "method": "증가성·고정점 환원, 근과 계수의 관계, 거리, 합차 연립, 무연근 배제를 실제 해설 순서로 포착했다.",
+        "condition": "서로 다른 두 교점, 정확한 거리2√2, k의 실수 범위를 본문에서 기록했다."
+      },
+      "judgedBy": {
+        "agent": "metadata_scope_audit",
+        "at": "2026-12-12"
+      },
+      "review": {
+        "status": "SCOPED_REVIEWED",
+        "reviewer": "metadata_scope_audit",
+        "at": "2026-12-12",
+        "strictBlind": false,
+        "scope": "corrected q23 current student text, solution, four-slot concepts and direct quotes",
+        "sourceFileSha256": "45d72fbf86736ea8d4e6bcaeeda846c1b0f7e790672fcb4753c8b50d52a3f691",
+        "priorReviewRef": {
+          "path": "archive/exams/original/high/h1/2final/26_순천고_2학기_기말_고1_기출.4slot.json",
+          "baseCommit": "a9634f22d59112c747ef7077dad14d5fceb83c25"
+        },
+        "basis": "현재 발문·해설을 직접 읽음. 증가성으로 교점이 y=x임을 확인하고, 합4·차2로 두 좌표1,3,곱3으로 k=-2를 독립 계산한 후 f(1)=1,f(3)=3을 확인."
+      }
+    },
+    "compactItem": {
+      "ordinal": 23,
+      "format": "서술",
+      "given": [
+        93,
+        86
+      ],
+      "goal": [
+        308,
+        131
+      ],
+      "method": [
+        111,
+        398,
+        54,
+        216,
+        67,
+        573
+      ],
+      "condition": [
+        373,
+        181,
+        216,
+        5
+      ],
+      "candidates": []
+    },
+    "validation": {
+      "fail": [],
+      "warn": [],
+      "stats": {
+        "items": 23,
+        "examItems": 23,
+        "quotes": 204
+      }
+    },
+    "reviewedSamples": [
+      1,
+      14,
+      23
+    ],
+    "scope": "Only q23 was reauthored. q1 and q14 were sampled for transport; q1-q22 existing original evidence retained unchanged."
+  },
+  "fourSlotImportReview": {
+    "reviewer": "ChatGPT /root/metadata_scope_audit",
+    "samples": {
+      "original": [
+        1,
+        14,
+        23
+      ],
+      "similar1": [
+        1,
+        14,
+        23
+      ],
+      "similar2": [
+        2,
+        17,
+        23
+      ],
+      "similar3": [
+        3,
+        15,
+        23
+      ]
+    },
+    "findings": "12문항의 실제 발문·해설과4slot을 대조했다. 유사2 q17과 유사3 q3의 실제SVG도 렌더 확인했다. 기출23 외91벡터는 기존 검토를 승계한다. 유사1 q1의 용어4개 경고는 차집합·합집합 복원 방법을 충분히 표현하여 수용한다. 새92문항 독립4slot 검수라고 주장하지 않는다."
+  }
+}
