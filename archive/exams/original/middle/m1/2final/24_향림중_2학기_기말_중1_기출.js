@@ -730,6 +730,7 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "image": "assets/images/24_향림중_2학기_기말_중1_기출/q15.png",
+    "imageAlt": "가로 직선 l 위에 부채꼴 AOB의 처음 위치와 마지막 위치가 그려져 있다. 두 위치 모두 A와 O가 직선 l 위에 있고, A는 O의 왼쪽, B는 O의 바로 위에 있다. 처음 AO에는 8 cm가 표시되어 있다. 두 위치 사이에는 왼쪽 O에서 위로 굽어 올라가다가 오른쪽으로 수평하게 이어지고 다시 오른쪽 O까지 굽어 내려가는 실선이 있다. 점선은 중간 위치들을 나타낸다.",
     "curriculum": "2015",
     "conceptClusterKey": "M1-06-PLANE_FIGURE_MEASURE",
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
