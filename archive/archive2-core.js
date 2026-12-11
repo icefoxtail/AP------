@@ -525,18 +525,29 @@
     if (identity.curriculumKeys?.size && !identity.curriculumKeys.has(textbook.curriculum)) return null;
     return textbook;
   }
-  // Original-exam Finder only. This 2023 고1 기출's H22-C course range is
-  // an unapproved modern display label, not its historical exam course.
-  // Education Ministry notice 2022-33 first applies the 2022 revision to 고1
-  // in 2025. Keep Unified topic coverage and question authority independent.
-  const FINDER_HISTORICAL_MAESANYEO_FILE =
-    "original/high/h1/1mid/23_매산여고_1학기_중간_고1_기출.js";
+  // Original-exam Finder only. These reviewed pre-2025 고1 editions have
+  // unapproved H22-C display ranges, not original 2022 course authority.
+  // Education Ministry notice 2022-33 starts that curriculum for 고1 in 2025.
+  // Keep Unified topic coverage and question authority independent.
+  const FINDER_REVIEWED_ORIGINAL_EXAMS = new Map([
+    ["original/high/h1/1mid/23_매산여고_1학기_중간_고1_기출.js", Object.freeze({
+      identityTitle: "23_매산여고_1학기_중간_고1_기출",
+      school: "매산여고", year: 2023, qCount: 23, rangeEndUnitKey: "H22-C-05",
+    })],
+    ["original/high/h1/1mid/24_금당고_1학기_중간_고1_기출.js", Object.freeze({
+      identityTitle: "24_금당고_1학기_중간_고1_기출",
+      school: "금당고", year: 2024, qCount: 19, rangeEndUnitKey: "H22-C-06",
+    })],
+  ]);
   function finderOriginalExamIdentity(exam, indexed) {
-    if (!indexed || normalizeFile(exam?.file) !== FINDER_HISTORICAL_MAESANYEO_FILE ||
-        exam.identityTitle !== "23_매산여고_1학기_중간_고1_기출" ||
-        exam.school !== "매산여고" || exam.grade !== "고1" || Number(exam.year) !== 2023 ||
+    const reviewed = FINDER_REVIEWED_ORIGINAL_EXAMS.get(normalizeFile(exam?.file));
+    if (!indexed || !reviewed ||
+        exam.identityTitle !== reviewed.identityTitle ||
+        exam.school !== reviewed.school || exam.grade !== "고1" ||
+        Number(exam.year) !== reviewed.year ||
         exam.semester !== "1" || exam.examType !== "mid" || exam.contentType !== "기출" ||
-        Number(exam.qCount) !== 23 || exam.curriculums?.length || exam.courseRanges?.length !== 1 ||
+        Number(exam.qCount) !== reviewed.qCount ||
+        exam.curriculums?.length || exam.courseRanges?.length !== 1 ||
         indexed.sourceGrades.size !== 1 || !indexed.sourceGrades.has("고1") ||
         indexed.courseKeys.size !== 1 || !indexed.courseKeys.has("공통수학1") ||
         indexed.curriculumKeys.size !== 1 || !indexed.curriculumKeys.has("2022") ||
@@ -544,7 +555,7 @@
       return indexed;
     const [range] = exam.courseRanges;
     if (range.courseCode !== "H22-C" || normalizeCourseIdentity(range.standardCourse) !== "공통수학1" ||
-        range.rangeStartUnitKey !== "H22-C-01" || range.rangeEndUnitKey !== "H22-C-05")
+        range.rangeStartUnitKey !== "H22-C-01" || range.rangeEndUnitKey !== reviewed.rangeEndUnitKey)
       return indexed;
     return {
       ...indexed,
