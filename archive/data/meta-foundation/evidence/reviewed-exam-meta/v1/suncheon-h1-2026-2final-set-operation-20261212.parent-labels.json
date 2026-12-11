@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "archive-meta-pipeline-parent-label-evidence-v1",
+  "sourcePath": "archive/data/basic-scope-parent-links.json",
+  "sourceSha256": "88056d751a0bff9aa9c6b582a153ab82aefb01ee0eae20b657b86fc9f67fa033",
+  "records": [
+    {
+      "grade": "고1",
+      "curriculumKey": "2022",
+      "courseKey": "공통수학2",
+      "standardUnitKey": "H22-C2-05",
+      "subUnitKey": "H22-C2-05-CORE",
+      "L1": "집합과 명제",
+      "L2": "집합의 연산"
+    }
+  ],
+  "availableParents": [
+    {
+      "grade": "고1",
+      "curriculumKey": "2022",
+      "courseKey": "공통수학2",
+      "standardUnitKey": "H22-C2-05",
+      "subUnitKey": "H22-C2-05-CORE",
+      "L1": "집합과 명제",
+      "L2": "집합의 뜻과 포함 관계"
+    },
+    {
+      "grade": "고1",
+      "curriculumKey": "2022",
+      "courseKey": "공통수학2",
+      "standardUnitKey": "H22-C2-05",
+      "subUnitKey": "H22-C2-05-CORE",
+      "L1": "집합과 명제",
+      "L2": "집합의 연산"
+    }
+  ],
+  "selectionReason": {
+    "sourceCommit": "a15032699d4709cff1eeeccaed9e55366baf43d5",
+    "scope": "순천고 고1 2026년 2학기 기말 기출·유사1·유사2·유사3의 16번, 4문항",
+    "rationale": "현재 기본 부모 자료에는 같은 교육과정·과목·단원·소단원에 두 부모가 있다. 네 16번의 승인된 분류는 PT_SET_OPERATION / TPL_OPERATION_NUMBER_SET이며, 약수 집합과 소수 집합의 교집합·합집합을 계산하는 결정 단계에 따라 집합의 연산 부모를 선택한다. 집합의 뜻과 포함 관계 후보는 그대로 공개하며 이 근거의 선택 행에 포함하지 않는다. H1-RPM-237의 다른 TPL인 TPL_DIRECT_MIXED_OPERATION으로 문항을 바꾸거나 그 crosswalk를 exact 분류 근거로 사용하지 않는다.",
+    "reviewEvidence": {
+      "path": "archive/exams/original/high/h1/2final/26_순천고_2학기_기말_고1.metadata-review-20261212.json",
+      "sha256": "ded3f6181012440715849f93dee587e0902ae90320a588fc805814d08a7c3dd5"
+    },
+    "selectedItems": [
+      {
+        "sourceArchiveFile": "original/high/h1/2final/26_순천고_2학기_기말_고1_기출.js",
+        "questionUid": "qid_v1_fb2977af78f547a116642c0ae2b9815c9b75803ea5cb6559db5fcdb626ea6978",
+        "sourceOrdinal": 16,
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_OPERATION_NUMBER_SET",
+        "decisiveStep": "2,3,5 중 정확히 두 수로 나누어떨어지는 18 이하의 후보 6,10,12,15,18을 정하고, 합집합 원소 합이 짝수인 15와 18만 남긴다."
+      },
+      {
+        "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사.js",
+        "questionUid": "qid_v1_4d985835b0ccdbd11c76513f9f58261695c70f1babc2c52981381fdee5df5c0a",
+        "sourceOrdinal": 16,
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_OPERATION_NUMBER_SET",
+        "decisiveStep": "교집합 원소가 두 개인 k는 6,10,12,14,15,18이고, 합집합 원소 합이 3의 배수인 k=6,15,18만 남아 그 합은 39이다."
+      },
+      {
+        "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사2.js",
+        "questionUid": "qid_v1_7a9956b16c7a73f4216e25bfe5a4dbfc64b10d6b569e31a4753b29d708d5b446",
+        "sourceOrdinal": 16,
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_OPERATION_NUMBER_SET",
+        "decisiveStep": "후보6,10,12,15,18,20의 약수합 중 39인 k=18만 홀수이다."
+      },
+      {
+        "sourceArchiveFile": "similar/high/h1/2final/26_순천고_2학기_기말_고1_유사3.js",
+        "questionUid": "qid_v1_4fc1e0a9354beefa455c45e4e7af96463f96917270687b906bb12c5c8c4b908d",
+        "sourceOrdinal": 16,
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_OPERATION_NUMBER_SET",
+        "decisiveStep": "후보 6,12,14,18,21 중 합집합의 합이 홀수인 6,12,14를 골라 더한다."
+      }
+    ]
+  }
+}
