@@ -9,6 +9,96 @@ function apTeacherRemoveSystemGate() {
     document.querySelectorAll('#ap-system-gate, .ap-system-gate, .ap-admin-app-gate, [data-ap-system-gate="true"]').forEach(el => el.remove());
 }
 
+let apTeacherExamVisibility = null;
+
+function apTeacherExamModel() {
+    const teacherId = state?.auth?.id;
+    if (!apTeacherExamVisibility || apTeacherExamVisibility.teacherId !== teacherId) {
+        apTeacherExamVisibility = { teacherId, rows: [], kept: new Set(), revision: 0, startedAt: 0, pending: false };
+    }
+    return apTeacherExamVisibility;
+}
+
+function apTeacherExamRowsHtml(rows) {
+    const control = globalThis.AssignmentStudentVisibility;
+    if (!rows.length || !control) return '';
+    const item = row => {
+        const title = typeof getClassroomExamDisplayTitle === 'function'
+            ? getClassroomExamDisplayTitle(row) : row.exam_title || '시험지';
+        return `<div class="ap-teacher-exam-row">
+            <button class="btn ap-teacher-exam-title" type="button"
+                onclick="openExamWorkspace(${apJsArg(row.class_id)}, { select: { assignmentId: ${apJsArg(row.id)} } })">${apEscapeHtml(title)}</button>
+            ${control.markup(row, { buttonClass: 'btn apms-unified-quiet', name: title })}
+        </div>`;
+    };
+    const first = rows.slice(0, 3).map(item).join('');
+    return rows.length <= 3 ? first : `${first}<details><summary>더 보기 · ${rows.length - 3}건</summary>
+        ${rows.slice(3).map(item).join('')}</details>`;
+}
+
+function apTeacherPaintExams(model) {
+    const byClass = new Map();
+    for (const row of model.rows) {
+        const rows = byClass.get(String(row.class_id)) || [];
+        rows.push(row);
+        byClass.set(String(row.class_id), rows);
+    }
+    for (const el of document.querySelectorAll('[data-ap-teacher-exams]')) {
+        const html = apTeacherExamRowsHtml(byClass.get(el.dataset.apTeacherExams) || []);
+        if (el.dataset.lastHtml === html) continue;
+        const expanded = el.querySelector('details')?.open;
+        el.innerHTML = html;
+        el.dataset.lastHtml = html;
+        if (expanded && el.querySelector('details')) el.querySelector('details').open = true;
+    }
+}
+
+async function apTeacherRefreshExamVisibility() {
+    if (!document.querySelector?.('[data-ap-teacher-exams]') || document.visibilityState === 'hidden') return;
+    const model = apTeacherExamModel();
+    if (!model.teacherId || model.pending || Date.now() - model.startedAt < 300) return;
+    model.pending = true;
+    model.startedAt = Date.now();
+    const revision = model.revision;
+    try {
+        const response = await api.get('class-exam-assignments/student-visibility');
+        if (apTeacherExamModel() !== model || model.revision !== revision || !Array.isArray(response?.assignments)) return;
+        const fromServer = response.assignments;
+        const found = new Set(fromServer.map(row => row.id));
+        model.rows = fromServer.concat(model.rows.filter(row => model.kept.has(row.id) && !found.has(row.id)));
+        apTeacherPaintExams(model);
+    } finally {
+        model.pending = false;
+    }
+}
+
+if (typeof document !== 'undefined') {
+    document.addEventListener?.('click', event => {
+        const control = globalThis.AssignmentStudentVisibility;
+        const button = control && event.target?.closest?.(control.selector);
+        if (!button) return;
+        void control.activate(button, (id, hidden) =>
+            requestWrite('PATCH', `class-exam-assignments/${encodeURIComponent(id)}/student-visibility`,
+                { student_hidden: hidden }, { onlineOnly: true }));
+    }, true); // The exam workspace stops bubbling at the modal content.
+    document.addEventListener?.('assignment-student-visibility', ({ detail: saved }) => {
+        const model = apTeacherExamModel();
+        const row = model.rows.find(item => item.id === saved.id);
+        if (row) {
+            model.kept.add(row.id);
+            row.student_hidden = saved.student_hidden;
+        }
+        model.revision++;
+        if (typeof wsx !== 'undefined' && wsx?.source) {
+            const assignment = wsx.source.assignments.find(item => item.id === saved.id);
+            if (assignment) assignment.student_hidden = saved.student_hidden;
+            if (wsx.gradeStatus?.assignment?.id === saved.id) wsx.gradeStatus.assignment.student_hidden = saved.student_hidden;
+        }
+    });
+    document.addEventListener?.('visibilitychange', apTeacherRefreshExamVisibility);
+    if (typeof window !== 'undefined') window.addEventListener?.('focus', apTeacherRefreshExamVisibility);
+}
+
 function renderTeacherDashboardView() {
     if (!state) return;
 
@@ -77,7 +167,10 @@ function renderTeacherDashboardView() {
         <section class="ap-dash-card">
             <h3 class="ap-dash-card__title">반 관리</h3>
             ${tabHtml}
-            <div class="ap-dashboard-class-list" style="display:flex; flex-direction:column; gap:8px;">${filteredClasses.map(c => renderClassSummaryCard(c, data)).join('')}</div>
+            <div class="ap-dashboard-class-list" style="display:flex; flex-direction:column; gap:8px;">${filteredClasses.map(c => `<div>
+                ${renderClassSummaryCard(c, data)}
+                <div class="ap-teacher-exam-list" data-ap-teacher-exams="${apEscapeHtml(String(c.id))}"></div>
+            </div>`).join('')}</div>
         </section>
     `;
 
@@ -94,6 +187,11 @@ function renderTeacherDashboardView() {
             </div>
         </div>
     </div>`;
+
+    if (root.querySelector?.('[data-ap-teacher-exams]')) {
+        apTeacherPaintExams(apTeacherExamModel());
+        void apTeacherRefreshExamVisibility();
+    }
 
     if (typeof queueDashboardOnboardingTasksLoad === 'function') {
         queueDashboardOnboardingTasksLoad();

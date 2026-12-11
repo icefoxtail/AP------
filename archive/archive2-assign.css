@@ -565,6 +565,11 @@ dialog.assign-panel .assign-link:hover { color: var(--brand-hover); }
   min-height: 52px;
   font-size: 16px;
 }
+.assign-foot-actions.assign-issue-actions > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+}
 .assign-foot:empty {
   display: none;
 }
@@ -625,6 +630,12 @@ dialog.assign-panel .assign-link:hover { color: var(--brand-hover); }
   color: var(--ink-2);
   font-size: 14px;
 }
+.assign-result-state-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
 .assign-result-state {
   margin: 2px 0 0;
   font-weight: 700;
@@ -632,8 +643,7 @@ dialog.assign-panel .assign-link:hover { color: var(--brand-hover); }
 .assign-result.is-ok .assign-result-state { color: var(--good); }
 .assign-result.is-failed .assign-result-state { color: var(--danger); }
 .assign-result.is-ok-pdf .assign-result-state,
-.assign-result.is-unknown .assign-result-state,
-.assign-result.is-exclude-failed .assign-result-state { color: var(--warn); }
+.assign-result.is-unknown .assign-result-state { color: var(--warn); }
 .assign-result-detail {
   margin: 2px 0 0;
   color: var(--ink-2);

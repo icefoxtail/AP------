@@ -100,7 +100,8 @@ test("본문과 헤더가 옛 모달의 저장본 출제와 같다", async () =>
   const [call] = api.posts();
   assert.equal(call.route, "/class-exam-assignments");
   assert.deepEqual(call.headers, { "X-Archive2-Contract": "archive2-v1" });
-  assert.deepEqual(Object.keys(call.body), ["contract_version", "saved_paper_id", "assignment_batch_id", "class_id", "student_ids", "exam_date"]);
+  assert.deepEqual(Object.keys(call.body), ["contract_version", "saved_paper_id", "assignment_batch_id", "class_id", "student_ids", "student_hidden", "exam_date"]);
+  assert.equal(call.body.student_hidden, false);
   assert.equal(call.body.contract_version, "archive2-v1");
   assert.equal(call.body.saved_paper_id, P1);
   assert.equal(call.body.class_id, "c1");
@@ -111,7 +112,7 @@ test("본문과 헤더가 옛 모달의 저장본 출제와 같다", async () =>
   const legacy = read("archive", "index.html");
   const block = legacy.slice(legacy.indexOf("const payload = item?.savedPaperId ? {"), legacy.indexOf("} : {", legacy.indexOf("const payload = item?.savedPaperId ? {")));
   const legacyKeys = [...block.matchAll(/^\s+([a-z_]+):/gm)].map((m) => m[1]);
-  assert.deepEqual(legacyKeys, Object.keys(call.body));
+  assert.deepEqual(legacyKeys, Object.keys(call.body).filter(key => key !== "student_hidden"));
   assert.match(legacy, /'X-Archive2-Contract':payload\.contract_version/);
   assert.match(legacy, /\/class-exam-assignments`, \{\s*method: 'POST'/);
 });
@@ -144,7 +145,7 @@ test("출제 내역에서는 선택한 반과 학생만 원래 출제 번호로 
     assert.deepEqual(call.body, {
       contract_version: Assign.CONTRACT, source_assignment_id: P1, assignment_batch_id: call.body.assignment_batch_id,
       class_id: call.body.class_id, student_ids: call.body.class_id === "c1" ? ["s3"] : ["s4", "s5"],
-      exam_date: "2026-11-11",
+      student_hidden: false, exam_date: "2026-11-11",
     });
     assert.match(call.body.assignment_batch_id, /^[a-f0-9-]{36}$/i);
   }

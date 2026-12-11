@@ -2,7 +2,7 @@ import { sha256hex } from '../helpers/admin-db.js';
 import { gradeSourceFile } from '../helpers/exam-grading-rubric.js';
 import { archiveDataFetcher } from '../helpers/archive-data-fetch.js';
 import { canAccessClass, canAccessStudent, canAccessStudentsBatch, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
-import { jsonResponse } from '../helpers/response.js';
+import { jsonResponse, readJsonBody } from '../helpers/response.js';
 import { loadSelfStudyForAssignment, loadSelfStudyStudentCountsForClass } from '../helpers/student-self-study.js';
 import { extractArchiveQuestionsFromText, resolveArchiveQuestionNo } from '../helpers/archive-question-bank.js';
 import { createAssignmentPdfDownloadResponse, ensureAssignmentPdf, refreshAssignmentPdfIfStale } from './exam-pdf.js';
@@ -797,7 +797,8 @@ async function snapshotClassExamAssignmentRecipients(env, assignment) {
     SELECT ?, cs.student_id
     FROM class_students cs
     WHERE cs.class_id = ?
-  `).bind(assignment.id, assignment.class_id).run();
+      AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_recipients WHERE assignment_id = ?)
+  `).bind(assignment.id, assignment.class_id, assignment.id).run();
 }
 
 async function isStudentExcludedFromAssignment(env, assignmentId, studentId) {
@@ -1860,6 +1861,65 @@ export async function handleExams(request, env, teacher, path, url) {
   }
 
   if (resource === 'class-exam-assignments') {
+    if (method === 'PATCH' && id && path[3] === 'student-visibility' && path.length === 4) {
+      if (!isStaffUser(teacher)) return jsonResponse({ success: false, error: 'Forbidden' }, 403);
+      const input = await readJsonBody(request);
+      if (typeof input?.student_hidden !== 'boolean')
+        return jsonResponse({ success: false, error: '학생 공개 상태를 확인해 주세요.' }, 400);
+      const assignment = await env.DB.prepare(
+        'SELECT class_id FROM class_exam_assignments WHERE id = ?',
+      ).bind(id).first();
+      if (!assignment) return jsonResponse({ success: false, error: '출제 내역을 찾을 수 없습니다.' }, 404);
+      if (!(await canAccessClass(teacher, assignment.class_id, env)))
+        return jsonResponse({ success: false, error: 'Forbidden' }, 403);
+      const columns = await getTableColumnSet(env, 'class_exam_assignments');
+      if (!columns.has('student_hidden') || !columns.has('cancelled_at') ||
+          !(await hasClassExamAssignmentRecipients(env))) {
+        return jsonResponse({ success: false, error: '학생 공개 설정을 준비 중입니다.' }, 503);
+      }
+
+      const updated = await env.DB.prepare(`
+        UPDATE class_exam_assignments
+        SET student_hidden = ?
+        WHERE id = ? AND class_id = ? AND cancelled_at IS NULL
+          AND EXISTS (SELECT 1 FROM class_exam_assignment_recipients WHERE assignment_id = ?)
+          ${isAdminUser(teacher) ? '' : 'AND EXISTS (SELECT 1 FROM teacher_classes WHERE class_id = ? AND teacher_id = ?)'}
+        RETURNING id, class_id, student_hidden
+      `).bind(Number(input.student_hidden), id, assignment.class_id, id,
+        ...(isAdminUser(teacher) ? [] : [assignment.class_id, teacher.id])).first();
+      if (!updated)
+        return jsonResponse({ success: false, error: '취소됐거나 출제 대상이 확인되지 않은 시험입니다.' }, 409);
+      return jsonResponse({ success: true, assignment: updated });
+    }
+
+    if (method === 'GET' && id === 'student-visibility' && path.length === 3) {
+      if (!isStaffUser(teacher)) return jsonResponse({ success: false, error: 'Forbidden' }, 403);
+      const columns = await getTableColumnSet(env, 'class_exam_assignments');
+      if (!columns.has('student_hidden') || !columns.has('cancelled_at') || !(await hasClassExamAssignmentRecipients(env)))
+        return jsonResponse({ success: true, assignments: [] });
+      const scope = isAdminUser(teacher)
+        ? 'SELECT id FROM classes WHERE is_active <> 0'
+        : 'SELECT c.id FROM teacher_classes tc JOIN classes c ON c.id=tc.class_id WHERE tc.teacher_id=? AND c.is_active <> 0';
+      const binds = isAdminUser(teacher) ? [] : [teacher.id];
+      const { results } = await env.DB.prepare(`
+        WITH allowed AS MATERIALIZED (${scope}), candidates AS (
+          SELECT id, class_id, exam_title, created_at, student_hidden
+          FROM class_exam_assignments
+          WHERE class_id IN (SELECT id FROM allowed) AND cancelled_at IS NULL AND student_hidden = 1
+          UNION ALL
+          SELECT id, class_id, exam_title, created_at, student_hidden
+          FROM class_exam_assignments
+          WHERE class_id IN (SELECT id FROM allowed) AND cancelled_at IS NULL AND student_hidden = 0
+            AND created_at >= datetime('now','+9 hours','start of day','-9 hours')
+            AND datetime(created_at) >= datetime('now','+9 hours','start of day','-9 hours')
+        )
+        SELECT id, class_id, exam_title, created_at, student_hidden FROM candidates
+        WHERE EXISTS (SELECT 1 FROM class_exam_assignment_recipients r WHERE r.assignment_id=candidates.id)
+        ORDER BY datetime(created_at) DESC, id DESC
+      `).bind(...binds).all();
+      return jsonResponse({ success: true, assignments: results || [] });
+    }
+
     if(method==='POST'&&!id){
       if(request.headers.get('X-Archive2-Contract')==='archive2-v1'){
         const currentTeacher=await requireTeacher(request,env,teacher);
@@ -2294,6 +2354,14 @@ export async function handleExams(request, env, teacher, path, url) {
         return jsonResponse({ success: false, error: 'class_id, exam_title, exam_date required' }, 400);
       }
 
+      const targeted = Object.hasOwn(d, 'student_hidden');
+      const selected = targeted && Array.isArray(d.student_ids)
+        ? [...new Set(d.student_ids.filter(id => typeof id === 'string').map(id => id.trim()).filter(Boolean))]
+        : [];
+      if (targeted && (typeof d.student_hidden !== 'boolean' || !selected.length ||
+          selected.length !== d.student_ids.length))
+        return jsonResponse({ success: false, error: '출제 대상과 학생 공개 상태를 확인해 주세요.' }, 400);
+
       const cls = await env.DB.prepare('SELECT id FROM classes WHERE id = ? LIMIT 1').bind(d.class_id).first();
       if (!cls) {
         return jsonResponse({ success: false, error: 'class not found' }, 404);
@@ -2306,6 +2374,10 @@ export async function handleExams(request, env, teacher, path, url) {
       const source_type = d.source_type || 'archive';
       const aid = crypto.randomUUID();
       const assignmentColumns = await getTableColumnSet(env, 'class_exam_assignments');
+      if (targeted && (!assignmentColumns.has('student_hidden') || !assignmentColumns.has('cancelled_at') ||
+          !(await hasClassExamAssignmentRecipients(env)) || !(await hasClassExamAssignmentExclusions(env)))) {
+        return jsonResponse({ success: false, error: '학생 공개 설정을 준비 중입니다.' }, 503);
+      }
       const assignmentMetaColumns = pickExistingColumns(assignmentColumns, ASSIGNMENT_META_COLUMNS);
       const hasMixedPayloadColumn = assignmentColumns.has(ASSIGNMENT_MIXED_PAYLOAD_COLUMN);
       const mixedPayload = normalizeMixedAssignmentPayload(d.mixed_payload_json, archive_file);
@@ -2381,7 +2453,41 @@ export async function handleExams(request, env, teacher, path, url) {
         `).bind(d.class_id, d.exam_title, d.exam_date).first();
       }
 
+      async function finishTargeted(assignment) {
+        if (!assignment) return jsonResponse({ success: false, error: '대상 학생의 반 소속 또는 재원 상태가 변경되었습니다.' }, 409);
+        if (assignment.cancelled_at)
+          return jsonResponse({ success: false, assignment, error: '이미 취소된 출제입니다.' }, 409);
+        const rosterMatches = await env.DB.prepare(`
+          WITH target AS (SELECT value AS student_id FROM json_each(?)), roster AS (
+            SELECT r.student_id FROM class_exam_assignment_recipients r
+            WHERE r.assignment_id=? AND NOT EXISTS (
+              SELECT 1 FROM class_exam_assignment_exclusions x
+              WHERE x.assignment_id=r.assignment_id AND x.student_id=r.student_id AND x.reason='archive2_target'
+            )
+          )
+          SELECT (SELECT COUNT(*) FROM roster) = (SELECT COUNT(*) FROM target)
+            AND NOT EXISTS (SELECT student_id FROM target EXCEPT SELECT student_id FROM roster) AS matches
+        `).bind(JSON.stringify(selected), assignment.id).first('matches');
+        if (!rosterMatches)
+          return jsonResponse({ success: false, error: '이미 출제된 시험의 대상과 다릅니다. 출제 내역을 확인해 주세요.' }, 409);
+
+        try {
+          if (archive_file) {
+            await syncExamBlueprintsFromArchive(env, archive_file);
+            if (assignment.id === aid) await snapshotLegacyAssignmentQuestions(env, assignment);
+            assignment = await ensureAssignmentPdf(env, assignment);
+          }
+        } catch {
+          assignment = { ...assignment, pdf_status: 'failed', pdf_error: 'PDF 준비가 완료되지 않았습니다.' };
+        }
+        const ready = !archive_file || assignment.pdf_status === 'ready';
+        return jsonResponse({ success: ready, saved: true, assignment,
+          ...(ready ? {} : { error: assignment.pdf_error || '시험지 PDF 생성 실패' })
+        }, ready ? 200 : 502);
+      }
+
       if (existing?.id) {
+        if (targeted) return finishTargeted(existing);
         if (existing.archive2_write_key) {
           return jsonResponse({ success: false, error: 'Archive 2.0의 확정 배부는 원본을 변경할 수 없습니다. 새 문제지로 출제하세요.', assignment_id: existing.id }, 409);
         }
@@ -2414,11 +2520,13 @@ export async function handleExams(request, env, teacher, path, url) {
         'id', 'class_id', 'exam_title', 'exam_date', 'question_count', 'archive_file', 'source_type',
         ...(hasMixedPayloadColumn ? [ASSIGNMENT_MIXED_PAYLOAD_COLUMN] : []),
         ...assignmentMetaColumns,
+        ...(targeted ? ['student_hidden'] : []),
         'created_at', 'updated_at'
       ];
       const insertValues = [aid, d.class_id, d.exam_title, d.exam_date, d.question_count || 0, archive_file, source_type];
       if (hasMixedPayloadColumn) insertValues.push(mixedPayload);
       for (const col of assignmentMetaColumns) insertValues.push(assignmentMeta[col]);
+      if (targeted) insertValues.push(Number(d.student_hidden));
       const conflictUpdateSets = [
         'question_count = excluded.question_count',
         'source_type = excluded.source_type',
@@ -2427,12 +2535,33 @@ export async function handleExams(request, env, teacher, path, url) {
         "updated_at = DATETIME('now')"
       ];
 
-      await env.DB.prepare(`
-        INSERT INTO class_exam_assignments (${insertColumns.join(', ')})
-        VALUES (${insertValues.map(() => '?').join(', ')}, DATETIME('now'), DATETIME('now'))
-        ON CONFLICT(class_id, exam_title, exam_date, archive_file) DO UPDATE SET
-          ${conflictUpdateSets.join(',\n          ')}
-      `).bind(...insertValues).run();
+      const values = `${insertValues.map(() => '?').join(', ')}, DATETIME('now'), DATETIME('now')`;
+      if (targeted) {
+        // Freeze the selected roster in the same transaction as the assignment and its visibility.
+        const roster = JSON.stringify(selected);
+        await env.DB.batch([
+          env.DB.prepare(`
+            INSERT INTO class_exam_assignments (${insertColumns.join(', ')})
+            SELECT ${values} WHERE NOT EXISTS (
+              SELECT value FROM json_each(?) EXCEPT
+              SELECT cs.student_id FROM class_students cs JOIN students s ON s.id=cs.student_id
+              WHERE cs.class_id=? AND s.status IN ('재원','active')
+            )
+            ON CONFLICT(class_id, exam_title, exam_date, archive_file) DO NOTHING
+          `).bind(...insertValues, roster, d.class_id),
+          env.DB.prepare(`
+            INSERT INTO class_exam_assignment_recipients(assignment_id,student_id)
+            SELECT ?, value FROM json_each(?) WHERE EXISTS (SELECT 1 FROM class_exam_assignments WHERE id=?)
+          `).bind(aid, roster, aid),
+        ]);
+      } else {
+        await env.DB.prepare(`
+          INSERT INTO class_exam_assignments (${insertColumns.join(', ')})
+          VALUES (${values})
+          ON CONFLICT(class_id, exam_title, exam_date, archive_file) DO UPDATE SET
+            ${conflictUpdateSets.join(',\n          ')}
+        `).bind(...insertValues).run();
+      }
 
       let assignment = await env.DB.prepare('SELECT * FROM class_exam_assignments WHERE id = ? LIMIT 1')
         .bind(aid).first();
@@ -2481,6 +2610,7 @@ export async function handleExams(request, env, teacher, path, url) {
         `).bind(d.class_id, d.exam_title, d.exam_date, archive_file).first();
       }
 
+      if (targeted) return finishTargeted(assignment);
       await snapshotClassExamAssignmentRecipients(env, assignment);
       if (archive_file) await syncExamBlueprintsFromArchive(env, archive_file);
       if (assignment?.id === aid) await snapshotLegacyAssignmentQuestions(env, assignment);
@@ -2666,6 +2796,7 @@ export async function handleExams(request, env, teacher, path, url) {
           assignmentColumns.has('saved_paper_id') ? 'a.saved_paper_id' : 'NULL AS saved_paper_id',
           includeSavedPaperGrade ? 'sp.grade AS content_grade' : 'NULL AS content_grade',
           assignmentColumns.has('cancelled_at') ? 'a.cancelled_at' : 'NULL AS cancelled_at',
+          assignmentColumns.has('student_hidden') ? 'a.student_hidden' : 'NULL AS student_hidden',
           `${recipientCount} AS recipient_count`, `${replacementId} AS replacement_assignment_id`,
           `${replacesId} AS replaces_assignment_id`,
           'c.name AS class_name', classColumns.has('grade') ? 'c.grade AS class_grade' : "'' AS class_grade",

@@ -356,10 +356,14 @@ CREATE TABLE IF NOT EXISTS class_exam_assignments (
   pdf_page_count INTEGER DEFAULT 0,
   pdf_generated_at TEXT,
   pdf_error TEXT,
+  student_hidden INTEGER NOT NULL DEFAULT 0 CHECK (student_hidden IN (0,1)),
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(class_id, exam_title, exam_date, archive_file)
 );
+
+CREATE INDEX IF NOT EXISTS idx_class_exam_assignments_student_visibility
+  ON class_exam_assignments(student_hidden, class_id, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS idx_class_exam_assignments_source_identity
 ON class_exam_assignments (class_id, exam_date, archive_file);
