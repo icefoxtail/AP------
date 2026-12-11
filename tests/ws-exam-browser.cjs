@@ -8,7 +8,7 @@
 //   AP_PLAYWRIGHT_MODULE=/경로/playwright WSX_MODE=after WSX_SHOT_DIR=/경로 node tests/ws-exam-browser.cjs
 //   WSX_MODE=before APMS_ROOT=/옛_저장소_복사본 ...   (통합 전 화면: 시험 이력 → 시험 상세 → 성적 직접 입력)
 //   WSX_CHECK=flow   저장 흐름 검사(모달 유지·다음 미제출 학생·재조회 횟수·payload)만 한다.
-//   WSX_CHECK=visibility   선생님 홈·원내평가·아카이브의 반별 공개 버튼을 Chrome에서 확인한다.
+//   WSX_CHECK=visibility   반 도구·원내평가·아카이브의 공개 버튼을 확인한다.
 //   WSX_PAYLOAD_OUT=파일.json   같은 입력을 넣어 저장한 payload를 기록한다(before/after 비교용).
 //   WSX_COMPARE_WITH=파일.json  (flow) 위에서 기록한 통합 전 payload와 한 글자도 다르지 않은지 비교한다.
 // 필요: playwright 모듈과 크롬. tools/run-tests.js가 돌리는 파일이 아니다.
@@ -382,33 +382,36 @@ async function visibilityFlow(browser, base) {
         const { context, page, errors, calls, data } = await openApp(browser, base, device, 'light', 'teacher', STATES[1]);
         try {
             const id = data.class_exam_assignments[0].id;
-            const first = page.locator('[data-ap-teacher-exams="c1"]');
-            const second = page.locator('[data-ap-teacher-exams="c2"]');
-            const firstEntry = page.locator('[data-ap-teacher-exam-toggle="c1"]');
-            const secondEntry = page.locator('[data-ap-teacher-exam-toggle="c2"]');
+            assert.equal(countCalls(calls, 'GET', 'class-exam-assignments/student-visibility'), 0);
+            const classList = page.locator('.ap-dashboard-class-list');
+            assert.equal(await classList.getByRole('button', { name: '시험 공개', exact: true }).count(), 0);
+            await classList.locator('.ap-class-row').filter({ hasText: data.classes[0].name }).first().click();
+            const toolbar = page.locator('.cls-v4-tools');
+            const entry = toolbar.getByRole('button', { name: '시험 공개', exact: true });
+            await entry.waitFor();
+            assert.equal(await toolbar.locator('button').last().innerText(), '시험 공개');
+            assert.equal(await page.getByRole('button', { name: 'QR 생성기', exact: true }).count(), 0);
+            assert.equal(await page.locator('.ap-classroom-history').count(), 0);
+            const first = page.locator('#classroom-exam-visibility');
             const homeButton = first.locator(`[data-student-visibility="${id}"]`);
             assert.equal(countCalls(calls, 'GET', 'class-exam-assignments/student-visibility'), 0);
-            assert.equal(await firstEntry.getAttribute('aria-expanded'), 'false');
+            assert.equal(await entry.getAttribute('aria-expanded'), 'false');
             assert.equal(await first.locator('.ap-teacher-exam-row').count(), 0);
             if (shotDir) {
                 fs.mkdirSync(shotDir, { recursive: true });
-                await page.screenshot({ path: path.join(shotDir, 'teacher-home-exam-entry-' + device.id + '.png') });
+                await entry.scrollIntoViewIfNeeded();
+                await page.screenshot({ path: path.join(shotDir, 'teacher-class-exam-entry-' + device.id + '.png') });
             }
-            await secondEntry.click();
-            await second.locator('[data-student-visibility="other-class-paper"]').waitFor();
-            assert.equal(await second.locator('[data-student-visibility]').innerText(), '학생에게 숨김');
-            await firstEntry.press('Enter');
+            await entry.press('Enter');
             await homeButton.waitFor();
-            assert.equal(await secondEntry.getAttribute('aria-expanded'), 'false');
-            assert.equal(await second.locator('.ap-teacher-exam-row').count(), 0);
             assert.equal(await first.locator('.ap-teacher-exam-row').count(), 3);
-            const issueTimes = await first.locator('.ap-teacher-exam-time').allTextContents();
+            const issueTimes = await first.locator('.classroom-exam-time').allTextContents();
             assert.equal(issueTimes.length, 3);
             assert.ok(new Set(issueTimes).size > 1, 'dates distinguish repeated copies of the same paper');
             assert.equal(await first.getByRole('button', { name: '전체 시험 보기' }).isVisible(), true);
             assert.deepEqual(calls.filter(c => c.method === 'GET' && c.path === 'class-exam-assignments/student-visibility')
-                .map(c => new URLSearchParams(c.query).get('class')), ['c2', 'c1']);
-            if (shotDir) await page.screenshot({ path: path.join(shotDir, 'teacher-home-exam-panel-' + device.id + '.png') });
+                .map(c => new URLSearchParams(c.query).get('class')), ['c1']);
+            if (shotDir) await page.screenshot({ path: path.join(shotDir, 'teacher-class-exam-panel-' + device.id + '.png') });
             const initialReads = countCalls(calls, 'GET', 'class-exam-assignments/student-visibility');
             assert.equal(await homeButton.innerText(), '학생 공개');
             await homeButton.focus();
@@ -437,7 +440,7 @@ async function visibilityFlow(browser, base) {
                 await page.screenshot({ path: path.join(shotDir, 'exam-visibility-' + device.id + '.png') });
             }
             assert.deepEqual(errors, []);
-            console.log('teacher home and 원내평가 visibility:', device.id);
+            console.log('class toolbar and 원내평가 visibility:', device.id);
 
             await page.goto(`${base}/archive/workspace.html?view=home`, { waitUntil: 'domcontentloaded' });
             await page.waitForFunction(() => Boolean(window.Archive2Assign?.open && window.AssignmentStudentVisibility));

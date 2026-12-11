@@ -636,7 +636,7 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     await teacher.locator('#report-center-wide-body').getByText(/94\.4/).first().waitFor();
   });
 
-  await step('7 · 수동 제외와 복원, QR 도구를 접힌 영역에서 열기', async () => {
+  await step('7 · 수동 제외와 복원, 반 화면의 시험 공개 진입점', async () => {
     await teacher.goto(base + '/apmath/index.html?' + new URLSearchParams({ gradingClass: 'c', gradingAssignment: assignment }));
     const submission = await getGrade('s01');
     await click(row(teacher, 's01'), '수정');
@@ -648,11 +648,15 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     await row(teacher, 's01').waitFor();
     assert.equal((await getGrade('s01')).sid, submission.sid);
     await teacher.evaluate(() => { closeModal(true); renderClass('c'); });
-    const legacy = teacher.locator('.ap-classroom-history');
-    assert.equal(await legacy.getAttribute('open'), null);
-    assert.equal(await legacy.getByRole('button', { name: 'QR 생성기' }).count(), 0);
-    await legacy.locator('summary').click();
-    await click(legacy, 'QR 생성기');
+    const toolbar = teacher.locator('.cls-v4-tools');
+    const visibility = toolbar.getByRole('button', { name: '시험 공개', exact: true });
+    await visibility.waitFor();
+    assert.equal(await toolbar.locator('button').last().innerText(), '시험 공개');
+    assert.equal(await teacher.getByRole('button', { name: 'QR 생성기', exact: true }).count(), 0);
+    await visibility.click();
+    await teacher.locator('#classroom-exam-visibility').getByRole('button', { name: '전체 시험 보기' }).waitFor();
+    // The retained legacy handler remains callable for integrations without a visible toolbar entry.
+    assert.equal(await teacher.evaluate(() => openClassroomFeature('c', 'qr')), true);
     await teacher.getByText(/QR 생성기|학생용 QR/).first().waitFor();
   });
 
