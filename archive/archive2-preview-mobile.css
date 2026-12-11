@@ -78,7 +78,8 @@
 
   /* The page number is inline-positioned at the print footer in makePage().
      On a flowing mobile page, put it after the body so it cannot cover content. */
-  html[data-archive2-context="archive2"][data-ap-render-ready="true"] .page > div[style*="bottom: 15mm"] {
+  html[data-archive2-context="archive2"][data-ap-render-ready="true"] .page > div[style*="bottom: 15mm"],
+  html:not([data-archive2-context]):has(#qpp-display)[data-ap-render-ready="true"] .page:has(.q-box.sol-box) > div[style*="bottom: 15mm"] {
     position: static !important;
     flex: 0 0 auto !important;
     align-self: center;
