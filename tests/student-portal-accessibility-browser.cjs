@@ -28,6 +28,8 @@ const labels = ['홈', '시험지', '실험실', '플래너', '더보기'];
 // The public verifier can be newer than the release named in the live receipt.
 // Select that release's layout from its checked-out source, never from the UI under test.
 const compactHome = !arg('base-url') || fs.readFileSync(path.join(root, 'apmath/student/index.html'), 'utf8').includes('data-portal-feature="history"');
+const portalPhotoToken = !arg('base-url') || fs.readFileSync(path.join(root, 'apmath/homework/index.html'), 'utf8')
+  .includes('function capturePhotoAuth(');
 const homeFeatures = [
   ['exams', '내 시험지'],
   ['wrong-notebook', '내 오답노트'],
@@ -262,7 +264,7 @@ async function run() {
       await page.getByRole('button', { name: /수업자료 오답/ }).click(); await assertNav(page, 'more');
       await capture(page, 'student-materials-390');
     }));
-    await check('planner and homework preserve shared five-destination navigation after real PIN authentication', () => withPage({ name: 'student-tools' }, async page => {
+    await check('planner and homework preserve shared five-destination navigation after real PIN authentication', () => withPage({ name: 'student-tools' }, async (page, requests) => {
       await page.locator(selectors.feature('planner')).click();
       await page.waitForURL(url => url.pathname.includes('/apmath/planner/'));
       await page.getByText('오늘의 합성 복습 계획', { exact: true }).waitFor(); await assertNav(page, 'planner');
@@ -273,9 +275,28 @@ async function run() {
       await page.getByRole('button', { name: /^과제 / }).click(); await assertNav(page, 'more');
       await page.getByRole('button', { name: '제출하기', exact: true }).click();
       await page.waitForURL(url => url.pathname.includes('/apmath/homework/'));
+      let portalSession = null;
+      if (portalPhotoToken) {
+        await page.getByLabel('사진 선택', { exact: true }).waitFor();
+        assert.equal(await page.locator('#pin-input').count(), 0);
+        assert.ok(requests.some(r => r.endpoint === 'homework-photo/auth' && r.method === 'POST' &&
+          r.studentAuthorization && r.status === 200), 'the matching portal session opens the assignment with real Worker token authentication');
+        portalSession = await page.evaluate(() => {
+          const value = localStorage.getItem('APMATH_STUDENT_PORTAL_SESSION');
+          localStorage.removeItem('APMATH_STUDENT_PORTAL_SESSION');
+          return value;
+        });
+        assert.ok(portalSession, 'preserve the session issued by the real login for navigation after the standalone check');
+        await page.reload();
+      }
       await page.locator('#pin-input').fill(worker.identity.pin);
       await page.getByRole('button', { name: /확인|시작/ }).click();
       await page.getByLabel('사진 선택', { exact: true }).waitFor(); await assertNav(page, 'more');
+      if (portalPhotoToken) {
+        assert.ok(requests.some(r => r.endpoint === 'homework-photo/auth' && r.method === 'POST' &&
+          !r.studentAuthorization && r.status === 200), 'the standalone link requires a fresh Worker PIN check');
+        await page.evaluate(session => localStorage.setItem('APMATH_STUDENT_PORTAL_SESSION', session), portalSession);
+      }
       await capture(page, 'student-homework-390');
       await page.locator(selectors.navItem('exams')).click(); await page.locator('#omr-panel-all').waitFor(); await assertNav(page, 'exams');
     }));
