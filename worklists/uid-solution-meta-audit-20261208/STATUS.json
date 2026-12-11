@@ -47,8 +47,8 @@
     "IMPROVEMENT_OPTIONAL": 564
   },
   "independentConfirmationCount": 84339,
-  "previousVerifiedCommit": "030da92616856dbf514eb21b252fcfbdde05322c",
-  "updatedAt": "2026-12-11T04:51:33.750729+00:00",
+  "previousVerifiedCommit": "e11b8fdf087c08adc7d8c927ff9a3a2de0385249",
+  "updatedAt": "2026-12-11T04:53:28.510459+00:00",
   "observedMainDelta": {
     "observedMainSha": "a149e9e4b5a9373c4897d6be780383476d3bb980",
     "differentPaths": 48,
@@ -1795,8 +1795,8 @@
     },
     "manifestPath": "cutoff-baseline-w2-historical-manifest.json",
     "initialScopePath": "cutoff-baseline-w2-initial-scope.tsv",
-    "status": "FIRST_23478_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
-    "pairedScopeRowsRecorded": 23478,
+    "status": "FIRST_23550_PAIRED_RECORDS__MIDDLE_SCHOOL_TITLE_EDITION_AND_TOPIC_ROUTING",
+    "pairedScopeRowsRecorded": 23550,
     "evidencePaths": [
       "cutoff-baseline-w2-current-evidence-001.jsonl",
       "cutoff-baseline-w2-current-evidence-002.jsonl",
@@ -2832,7 +2832,10 @@
       "cutoff-baseline-w2-current-evidence-1032.jsonl",
       "cutoff-baseline-w2-current-evidence-1033.jsonl",
       "cutoff-baseline-w2-current-evidence-1034.jsonl",
-      "cutoff-baseline-w2-current-evidence-1035.jsonl"
+      "cutoff-baseline-w2-current-evidence-1035.jsonl",
+      "cutoff-baseline-w2-current-evidence-1036.jsonl",
+      "cutoff-baseline-w2-current-evidence-1037.jsonl",
+      "cutoff-baseline-w2-current-evidence-1038.jsonl"
     ],
     "firstPassReproducedActualUnclassifiedUnitCoverageRows": [
       "50–72"
@@ -14054,6 +14057,12 @@
         "row": 22949,
         "decision": "NAMED_QUICK_RELATION_COVERAGE_GAP",
         "evidence": "The exact full Quick item is present under the linear-function parent with child __none__/중단원 미지정, while Q10/Q17 hit relations child m2790cf51. Ordinary vertical-line type is correct. The observed Quick gap is not the same as a wrong named assignment, and typed P DIRECT is empty."
+      },
+      "1035-Q20-quick": {
+        "evidenceCommit": "e11b8fdf087c08adc7d8c927ff9a3a2de0385249",
+        "row": 23477,
+        "decision": "NAMED_QUICK_POLYNOMIAL_COVERAGE_GAP_NOT_ORDINARY_TYPE_ERROR",
+        "evidence": "Primary and independent agree Q20 needs multiple polynomial quotients and subtraction. Quick shows only monomial; polynomial sibling missing. Actual monomial division supports method connection, excluded from ordinary hard count."
       }
     },
     "threeHundredThirdPackAxesReviewed": {
@@ -14505,6 +14514,15 @@
       23434,
       23458,
       23477
+    ],
+    "threeHundredFortySixthPackAxesReviewed": {
+      "metadataMeaning": 72,
+      "fourSlot": 0
+    },
+    "threeHundredFortySixthPackSubstantiveAnchors": [
+      23479,
+      23503,
+      23527
     ]
   }
 }
