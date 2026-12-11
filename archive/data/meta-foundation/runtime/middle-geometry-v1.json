@@ -207,19 +207,19 @@
     "reviewedExam_m2s2-e021-q8-current-native-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e021-q8-current-native-20261116.json"
   },
   "counts": {
-    "records": 1899,
+    "records": 1901,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1411,
+    "defaultSelectable": 1415,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1319,
-    "catalogUidDirectJoin": 1899,
+    "automaticEligibleExpected": 1323,
+    "catalogUidDirectJoin": 1901,
     "catalogSourceIdentityRepairJoin": 0,
-    "taxonomyRows": 211
+    "taxonomyRows": 212
   },
   "ownedScopes": [
     {
@@ -2368,6 +2368,19 @@
       "L1": "원의 성질",
       "L2": "원과 직선",
       "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 2
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "원의 성질",
+      "L2": "원과 직선",
+      "L3": "원주각·중심각과 원의 각 관계",
       "L4": "접선과 현이 이루는 각",
       "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "templateKey": "TPL_CIRCLE_ANGLE_TANGENT_CHORD",
@@ -2425,7 +2438,7 @@
       "templateKey": "TM_TANGENT_LENGTH",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": false,
-      "supportingItemCount": 27
+      "supportingItemCount": 26
     },
     {
       "curriculumKey": "2015",
@@ -2490,7 +2503,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 26
+      "supportingItemCount": 27
     },
     {
       "curriculumKey": "2015",
@@ -2503,7 +2516,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 38
+      "supportingItemCount": 37
     },
     {
       "curriculumKey": "2015",
@@ -2542,7 +2555,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 2
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2015",
@@ -37287,7 +37300,7 @@
         "template": "approved_direct_judgment",
         "difficulty": "manual_review_pending"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-3e2a62d8a649cdde-d29653a309eb20f1725b7352",
+      "metadataRevision": "archive-main-merge-meta-v1:main-3e2a62d8a649cdde-3d57f74a15c3c659d4a639d0",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
@@ -37356,7 +37369,8 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-3e2a62d8a649cdde-d29653a309eb20f1725b7352.json"
+        ".archive-meta-register/auto/receipts/main-3e2a62d8a649cdde-d29653a309eb20f1725b7352.json",
+        ".archive-meta-register/auto/receipts/main-3e2a62d8a649cdde-3d57f74a15c3c659d4a639d0.json"
       ],
       "sourceIdentity": "original/middle/m3/2final/15_신흥중_2학기_기말_중3_수학.js#17",
       "approvedSourceFingerprint": "03548140feab54344fcfd55abe00e3501ca42afdf644bf9d61bc58633b13ab4b",
@@ -42879,6 +42893,69 @@
       "sourceIdentity": "original/middle/m3/2mid/20_연향중_2학기_중간_중3_수학.js#12",
       "approvedSourceFingerprint": "c11c87763023a5c04c3ea0c3ceaf950cfa3f958f83a0df94eb77ebb2655c6a19",
       "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_480c8caf4f3d7fc543e4f3ce064cf0a692a0f8b41ccfc814e7f734e740ac4fc0",
+      "sourceArchiveFile": "original/middle/m3/2final/19_이수중_2학기_기말_중3_기출.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "0e5be8c7f77bc58bd7505f7259e7f3d13844e23bc188672a9be5c42d5a03bf2d",
+      "contentFingerprint": "8a3e87650fcf8d3f2f2017d5d0ebf6c038c3cdee452abffec6c79e4204434b1f",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-06",
+      "standardUnit": "원의 성질",
+      "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "subUnit": "원주각",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
+      "difficultyBucket": 2,
+      "tagConfidence": "registration_only",
+      "tagStatus": "registration_only_pending_review",
+      "metadataStatus": "registration_only_pending_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_source",
+        "template": "approved_source",
+        "difficulty": "approved_source"
+      },
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "primaryMethod": "현재 그림의 x가 보는 호와110°가 보는 호는 다르며 지름에 따른 보각을 먼저 구해야 한다. 기존 해설은 같은 호라고 잘못 대응한다.",
+      "decisiveStep": "현재 그림의 x가 보는 호와110°가 보는 호는 다르며 지름에 따른 보각을 먼저 구해야 한다. 기존 해설은 같은 호라고 잘못 대응한다.",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "원의 성질",
+      "L2": "원주각",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "원주각과 중심각",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataRevision": "archive-main-merge-meta-v1:main-480c8caf4f3d7fc5-f696775c73881edbb176e08e",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-480c8caf4f3d7fc5-f696775c73881edbb176e08e.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/19_이수중_2학기_기말_중3_기출.js#13",
+      "approvedSourceFingerprint": "0e5be8c7f77bc58bd7505f7259e7f3d13844e23bc188672a9be5c42d5a03bf2d",
+      "legacyLevel": "중",
       "runtimeSelectable": true
     },
     {
@@ -103316,6 +103393,113 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_a81b8dbe5457e310bbfc64dab22aaef40019f34cf42186b936f9fcfb0033d593",
+      "sourceArchiveFile": "original/middle/m3/2final/24_풍덕중_2학기_기말_중3_수학.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "011f50902be1a308e93cdc6c3b9f3340a9378169dd5dec5efa631daadf5fa31a",
+      "contentFingerprint": "2c047fc2312d9451ad05edc7ed630c2afbf9888ae063bcaa290b57843e4b512b",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-06",
+      "standardUnit": "원의 성질",
+      "subUnitKey": "M3-06-CIRCLE_LINE",
+      "subUnit": "원과 직선",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "manual_review_pending"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-a81b8dbe5457e310-ffb2279c5b464669a4dbfdb7",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-60f498d60466-2e73e867",
+        "judge": "dots",
+        "rationale": "반지름10인 로봇의 접점과 벽 모서리로 이루어진 정사각형 넓이100에서 사분원 넓이25π를 빼100-25π를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "011f50902be1a308e93cdc6c3b9f3340a9378169dd5dec5efa631daadf5fa31a",
+        "judgedContentFingerprint": "4312ec16ffa647a3b197a113590f2cdfdb0553347cf2c637241f9160928398aa",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "fd0d43535035e42ac2c9041ff4ecd9cfc7ac63cec64bec19ba0fe0ffc0c4e118",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-60f498d60466-2e73e867.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "level": "중",
+      "primaryMethod": "직각 구석의 반지름 길이 정사각형에서 사분원의 넓이를 빼 청소되지 않는 영역을 구한다.",
+      "decisiveStep": "직각 구석의 반지름 길이 정사각형에서 사분원의 넓이를 빼 청소되지 않는 영역을 구한다.",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "원의 성질",
+      "L2": "원과 직선",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-a81b8dbe5457e310-ffb2279c5b464669a4dbfdb7.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/24_풍덕중_2학기_기말_중3_수학.js#10",
+      "approvedSourceFingerprint": "011f50902be1a308e93cdc6c3b9f3340a9378169dd5dec5efa631daadf5fa31a",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_a83bbc879b96b0d817c83fd1ec71503266ffd0d68946df50eec1b52100e7cb7c",
       "sourceArchiveFile": "original/middle/m3/2final/21_팔마중_2학기_기말_중3_기출.js",
       "sourceOrdinal": 22,
@@ -127538,45 +127722,184 @@
       "sourceOrdinal": 16,
       "sourceQuestionNo": "16",
       "sourceFingerprint": "63e546d4094267dc1d30cea296dd9bca726b843c10a9040020ba29dfc7475e80",
-      "rawQuestionHash": "356e85942935c8877236dfa669095e09d09ac62910f28c4851c79eca31663c93",
-      "approvedSourceFingerprint": "63e546d4094267dc1d30cea296dd9bca726b843c10a9040020ba29dfc7475e80",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "9b98411d955f5fbee841c0b7af1db5c39d42ac85bc1cecbb3815fd43e0f81766",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_LINE",
       "subUnit": "원과 직선",
+      "conceptClusterKey": "CIRCLE_LINE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "difficultyBucket": 3,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-cf508756ee75298f-56c9649d4737600374349e6c",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원과 직선",
-      "L3": "원의 접선",
-      "L4": "접선의 길이",
-      "problemTypeKey": "PT_CIRCLE_TANGENT",
-      "templateKey": "TM_TANGENT_LENGTH",
-      "crossConceptKeys": [],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "e702ac1f5c23daa6cd4a850c242efeff97450566e234b19bb9b0621b7e646fdd",
-      "solutionHash": "c1fc5fa0ac6c194a4cc486dac3a997d85b9e1b5222aef9b433a8420e767e6178",
-      "inputBundleSha": "acbc6d30e49ef137890d841015a237391fae605adac1a4b80736874528149ae3",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "중",
-      "legacyLevelCompatibility": "NORMAL",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "secondaryConceptKeys": [],
       "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B45",
+      "legacyLevel": "중",
+      "legacyLevelCompatibility": "STRONG_CONFLICT",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_LINE",
+      "legacySubUnit": "원과 직선",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "접점의 반지름과 접선의 수직 조건으로 중심각을 구하고 보이는 부채꼴의 넓이를 계산한다.",
+        "primaryConcept": "접선 조건으로 각 구하기",
+        "primaryConceptReason": "색칠한 넓이를 결정하는 핵심은 두 접선이 만드는 중심각 관계이며, 부채꼴 넓이는 후속 계산이다.",
+        "rejectedAlternativeConcepts": [
+          "접점의 반지름과 접선: 수직 조건만으로는 중심각과 넓이까지 설명하지 못한다.",
+          "다각형의 길이·넓이: 색칠 부분은 부채꼴이고 접선 조건이 결정적이다."
+        ],
+        "difficultyReason": "직접 읽은 조건과 풀이의 단계 수·구조화 정도를 기준으로 3으로 판정했다.",
+        "finalMotherAdjudication": "Mother read source content/choices/answer/solution and the required visual asset; selected 접선 조건으로 각 구하기 from the decisive source-solving strategy.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_cf508756ee75298ff7a497d8fab531106eca4845540fce0b75cfb04534ecf7ea",
+        "sourceArchiveFile": "original/middle/m3/2mid/24_연향중_2학기_중간_중3_수학.js",
+        "sourceOrdinal": 16,
+        "sourceFingerprint": "63e546d4094267dc1d30cea296dd9bca726b843c10a9040020ba29dfc7475e80",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.1",
+          "L3": "L3-2.1.2",
+          "L4": "L4-2.1.2.4"
+        },
+        "status": "B_DIRECT_FROZEN",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "독립 source-only 재계산: OA⊥PA, OB⊥PB로 ∠AOB=140°, 색칠한 부채꼴 중심각=220°, 넓이=(220/360)π·6²=22π이므로 ⑤. 원문 answer ⑤ 및 solution 결론과 일치.",
+        "evidence": {
+          "sourceFieldsRead": {
+            "content": true,
+            "choices": true,
+            "answer": true,
+            "solution": true,
+            "requiredImageSvgTable": true
+          },
+          "answerSolutionConsistency": "PASS",
+          "visualEvidence": "PASS",
+          "visualSummary": "외부점 P에서 원 O에 그은 두 접선 PA, PB, 접점 A/B, ∠P=40°, OA=6cm 및 색칠된 큰 부채꼴을 확인했다.",
+          "independentSolve": {
+            "calculation": "OA⊥PA, OB⊥PB로 ∠AOB=140°, 색칠한 부채꼴 중심각=220°, 넓이=(220/360)π·6²=22π이므로 ⑤.",
+            "choiceCheck": "원문 answer ⑤와 재계산 결과가 일치.",
+            "recomputedAnswer": "OA⊥PA, OB⊥PB로 ∠AOB=140°, 색칠한 부채꼴 중심각=220°, 넓이=(220/360)π·6²=22π이므로 ⑤."
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_029.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_029.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_029_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2mid/24_연향중_2학기_중간_중3_수학.js#16",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_029_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_029_MOTHER_DECISIONS.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.1",
+      "L3Key": "L3-2.1.2",
+      "L4Key": "L4-2.1.2.4",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-cab0164deaf9-93469d60",
+        "judge": "dots",
+        "rationale": "접선과 반지름의 수직으로 작은 중심각140도를 구하고 큰 부채꼴220도 넓이를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "d0a270f1ffa2d9c36ecae4902d8e222710cc19659a3cae483e846d57d462a8f5",
+        "judgedContentFingerprint": "9b98411d955f5fbee841c0b7af1db5c39d42ac85bc1cecbb3815fd43e0f81766",
+        "rowBinding": "content",
+        "textBindingFingerprint": "afdfb0af48fd0c10d5352c146417e310abf05dcc0c635b1c55b79d80c2207e3e",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cab0164deaf9-93469d60.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [
+        "CC_CIRCLE_TANGENT_PROPERTY"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "level": "중",
+      "primaryMethod": "접점 두 직각과 사각형 내각합으로 작은 중심각140도를 정하고 색칠한 큰 부채꼴220도를 선택하여 넓이를 구한다.",
+      "decisiveStep": "접점 두 직각과 사각형 내각합으로 작은 중심각140도를 정하고 색칠한 큰 부채꼴220도를 선택하여 넓이를 구한다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-cf508756ee75298f-56c9649d4737600374349e6c.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2mid/24_연향중_2학기_중간_중3_수학.js#16",
+      "approvedSourceFingerprint": "63e546d4094267dc1d30cea296dd9bca726b843c10a9040020ba29dfc7475e80",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_cfa270d0b9d1fa25a07ffc7ee1471b1cffe70a6d8f6cb0524a0e5cc260065499",
@@ -129171,47 +129494,187 @@
       "sourceOrdinal": 12,
       "sourceQuestionNo": "12",
       "sourceFingerprint": "5fd89993155b9fb847e45533a82b701295157255b31e0ad317b81462592de12d",
-      "rawQuestionHash": "6eb4f230c51850b0acf8ae82efe112f4cb7da5dd6ba1a9eb09a4a60eb4adf300",
-      "approvedSourceFingerprint": "5fd89993155b9fb847e45533a82b701295157255b31e0ad317b81462592de12d",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "2a053f894daef5064dbc16152adf99225b9de735546e709a2efb87670c0725bd",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
+      "difficultyBucket": 3,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-d25432f163f75c5d-7d029c28517631d573e3d58e",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
-      "L4": "복합 원의 각 관계",
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
-      "crossConceptKeys": [
-        "CC_RIGHT_TRIANGLE"
+      "L4": "공원점 판별",
+      "secondaryConceptKeys": [
+        "L4-2.2.2.1"
       ],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevel": "상",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "AFHE·FBCE·EHDC·EABD는 두 직각으로 내접하고 FDCE는 조건을 만족하지 않는다.",
+        "primaryConcept": "네 점이 한 원 위에 있을 조건",
+        "primaryConceptReason": "수심에서 생긴 직각들의 맞은각 합 180° 여부로 각 사각형의 원주성을 판정한다.",
+        "rejectedAlternativeConcepts": [
+          "내접사각형의 각: 각을 계산하는 것이 아니라 내접 가능 조건을 판정한다."
+        ],
+        "difficultyReason": "그림의 여러 직각을 각 사각형의 맞은각 조건에 대조한다.",
+        "finalMotherAdjudication": "A/B의 path와 난도는 일치했다.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd",
+        "sourceArchiveFile": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 12,
+        "sourceFingerprint": "5fd89993155b9fb847e45533a82b701295157255b31e0ad317b81462592de12d",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.2",
+          "L3": "L3-2.2.2",
+          "L4": "L4-2.2.2.2"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.2",
+            "L3": "L3-2.2.2",
+            "L4": "L4-2.2.2.2",
+            "primary": "L4-2.2.2.2",
+            "secondary": "L4-2.2.2.1",
+            "decisiveStep": "Four quadrilaterals have opposite right angles summing to 180° and are cyclic; FDCE lacks that right-angle opposite-pair condition.",
+            "reason": "The item tests the converse cyclic-quadrilateral condition using right angles from the triangle altitudes.",
+            "difficulty": "MEDIUM",
+            "status": "TAGGED",
+            "HOLD": false,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": false,
+              "type": null,
+              "note": null
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_002.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_002.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#12",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.2",
+      "L4Key": "L4-2.2.2.2",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-ac341dab171e-bbb2c5fd",
+        "judge": "dots",
+        "rationale": "수선의 발에서 생기는 직각 두 개가 마주 보는지 확인하면 FDCE만 대각의 합 180도를 보장하지 못한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "0b5379783eb15c2b44ccda2992227f90af34fc765a3a6cb9cf6f82bac0152c99",
+        "judgedContentFingerprint": "e16b8978b04f090991d0587c6d20710f064dc70e7cd78e4660600af195b74250",
+        "rowBinding": "content",
+        "textBindingFingerprint": "a986dd70be54783a97fd2b824fcb740cbe09b5c4f609e72cf45bc9f2c301fcff",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-ac341dab171e-bbb2c5fd.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [],
       "conditionKeys": [],
       "integrationPattern": "NONE",
-      "contentHash": "1b851fa81b3292d3f502867838ec23ad7ba02be4ef570a2fdedffecac5b7a64d",
-      "solutionHash": "b0a747b1d88c3992a73cc02e5e282e613443e255346d7a62e46b3ff1af243078",
-      "inputBundleSha": "e420262e79661b27d1500f17fa29ff3779471397380076db7fc159c0e99f2ede",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "상",
-      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "level": "상",
+      "primaryMethod": "수심과 수선의 발이 만드는 직각을 각 사각형의 맞은각으로 대응시켜 합이180이 되는지 확인한다. FDCE는 필요한 맞은 직각 쌍이 형성되지 않는다.",
+      "decisiveStep": "수심과 수선의 발이 만드는 직각을 각 사각형의 맞은각으로 대응시켜 합이180이 되는지 확인한다. FDCE는 필요한 맞은 직각 쌍이 형성되지 않는다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.20",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-d25432f163f75c5d-7d029c28517631d573e3d58e.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#12",
+      "approvedSourceFingerprint": "5fd89993155b9fb847e45533a82b701295157255b31e0ad317b81462592de12d",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_d260452eb4b9eeab948cf46d6861aba3e37da755dc333f670f589ca34c912220",
@@ -156670,11 +157133,11 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1899,
+    "records": 1901,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
-        "count": 419,
+        "count": 422,
         "questionUids": [
           "qid_v1_00087892a62266c1b4b27f5c1484e3ffde2462af32dfc88523f6b53fd79ab619",
           "qid_v1_006d3d7fb3c9f11a0355c15b8df9cc7ec43e9de53da5b4e7d3171318ff7e23d3",
@@ -156781,6 +157244,7 @@
           "qid_v1_424218ffee853da4991dccf7c6c6ffa7f2e8e77b7930b8899fe89d590495699b",
           "qid_v1_432fcb29b948a9b5fb7ccbea25f620f2f6d2c50cf89088bf27102f34ed939532",
           "qid_v1_43bc3524ffbcfc274eb2f58ddeec14b3dbd76422c10a3aa8e00decccfbad5b5f",
+          "qid_v1_480c8caf4f3d7fc543e4f3ce064cf0a692a0f8b41ccfc814e7f734e740ac4fc0",
           "qid_v1_480e6f418f6d32c2d79b0006ee06c20fde4727228a7c87c1c36211964eca76f5",
           "qid_v1_48365468fd32e058d2e048d722f8e2a3ed3ffe2fa1c697b4304ec65dff6b866c",
           "qid_v1_49067aad683ff48adac6fe8bd88efbf7b65be3a891609728f552dc00f937b450",
@@ -156951,6 +157415,7 @@
           "qid_v1_a622f8673be35fc134dfc3e5a08e313f2b4ac33af220c10cfc147df16693667f",
           "qid_v1_a648a0c72f64d65cb15fd9efb6c9c417d994a13d895a7097a3acc57dbbfdd5fc",
           "qid_v1_a6aad8410d4054414cf17875be93409f2ede79d1aa4041636d84389eb9ed1cd2",
+          "qid_v1_a81b8dbe5457e310bbfc64dab22aaef40019f34cf42186b936f9fcfb0033d593",
           "qid_v1_a83bbc879b96b0d817c83fd1ec71503266ffd0d68946df50eec1b52100e7cb7c",
           "qid_v1_a8ad4c7211a65f4a54580c30fc5468f9aa10fd0677a367d24b426d13115fc848",
           "qid_v1_a92dafdced86b9668937baaf4d9ae5d4b89abe7bbaccc4cdca36c37b2d163065",
@@ -157012,6 +157477,7 @@
           "qid_v1_cc8ea1e449102b1d6fe55a08670c620f63d792f0b3405c334a960d0bbdc8785a",
           "qid_v1_ce390ee1b42fe0d487820fa375cb4ddd30301fea6aead4d960b51e52317f3e83",
           "qid_v1_ce534d4969fba6a905ffd5509873a53f7125a7c4bc699ddf8eb6f24df46bdc7d",
+          "qid_v1_cf508756ee75298ff7a497d8fab531106eca4845540fce0b75cfb04534ecf7ea",
           "qid_v1_cfa270d0b9d1fa25a07ffc7ee1471b1cffe70a6d8f6cb0524a0e5cc260065499",
           "qid_v1_d0a852791e20751ea7e0793a297cca822681d6be48d30a51284b1958d79e5670",
           "qid_v1_d0f13bd8543fdafbae919916b56c59fb9d1adea669e334aff42d5e79636575cb",
@@ -157248,7 +157714,7 @@
       },
       {
         "key": "PT_CIRCLE_TANGENT",
-        "count": 111,
+        "count": 110,
         "questionUids": [
           "qid_v1_004f95b83d8a907318fa03a26121c00bda6f5e014c977cb2e0a6d4a494064e4f",
           "qid_v1_038028d96dde87fe254b6489e8b6d672d3cf13fd72cae2f6b105f9a6499f1556",
@@ -157346,7 +157812,6 @@
           "qid_v1_c78ea2d9256ce591b9677d1d40f0bc92533d3da1c02f610aee4d57a390c7076c",
           "qid_v1_c99ef3e8bf8f4d256bb6d8e94fdbecd130d862358868ea6ea4fc9405acc3fae8",
           "qid_v1_cb39a8a36a936e17d17f2d5affa33cfc08beb4b54e820ca0aea40138b4fbe460",
-          "qid_v1_cf508756ee75298ff7a497d8fab531106eca4845540fce0b75cfb04534ecf7ea",
           "qid_v1_d20e5fb44065d096b9131a559220b2bb48e1cfc62ea67c162a04b132df167149",
           "qid_v1_d7fec583bac81e84c5727580bcf4e401d8dba87bfee8ebcb2fea77391ee23890",
           "qid_v1_e17d5c99a9e89d34be31bed204ed768d957141e2d5a54334009576e8dab12a7f",
@@ -158926,7 +159391,7 @@
       },
       {
         "key": "TM_TANGENT_LENGTH",
-        "count": 107,
+        "count": 106,
         "questionUids": [
           "qid_v1_004f95b83d8a907318fa03a26121c00bda6f5e014c977cb2e0a6d4a494064e4f",
           "qid_v1_038028d96dde87fe254b6489e8b6d672d3cf13fd72cae2f6b105f9a6499f1556",
@@ -159020,7 +159485,6 @@
           "qid_v1_c78ea2d9256ce591b9677d1d40f0bc92533d3da1c02f610aee4d57a390c7076c",
           "qid_v1_c99ef3e8bf8f4d256bb6d8e94fdbecd130d862358868ea6ea4fc9405acc3fae8",
           "qid_v1_cb39a8a36a936e17d17f2d5affa33cfc08beb4b54e820ca0aea40138b4fbe460",
-          "qid_v1_cf508756ee75298ff7a497d8fab531106eca4845540fce0b75cfb04534ecf7ea",
           "qid_v1_d20e5fb44065d096b9131a559220b2bb48e1cfc62ea67c162a04b132df167149",
           "qid_v1_d7fec583bac81e84c5727580bcf4e401d8dba87bfee8ebcb2fea77391ee23890",
           "qid_v1_e17d5c99a9e89d34be31bed204ed768d957141e2d5a54334009576e8dab12a7f",
@@ -159095,7 +159559,7 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_CENTER_ARC",
-        "count": 109,
+        "count": 110,
         "questionUids": [
           "qid_v1_006d3d7fb3c9f11a0355c15b8df9cc7ec43e9de53da5b4e7d3171318ff7e23d3",
           "qid_v1_05c5655d9bcb7c415f4f0ca6af6fa512ac12ff8c654ba868ded6b219acfb3cca",
@@ -159121,6 +159585,7 @@
           "qid_v1_3a9073f91f5ef8450cafaf089988a42ab860c4cfca9abf8e62d700b993439e9e",
           "qid_v1_3e34a906bcd2b1361b6b3dfc22a919cf4611a1a66085c75579968c39ad4b85ed",
           "qid_v1_4149331dd1f0ccd9e5d3053c9ef1f9635bbec1666023a2beda98e9801e7261a8",
+          "qid_v1_480c8caf4f3d7fc543e4f3ce064cf0a692a0f8b41ccfc814e7f734e740ac4fc0",
           "qid_v1_49fe6f43168ceb5e690744b48aea25eb5f8b8b3b2c5e7adb290ae7a7446a9b91",
           "qid_v1_4c448984f5649cfa8a322344ad6bc032b77f77d592daf720e26bac0c798ffd8c",
           "qid_v1_4ca2e3a1d86a3c47ddcf7fb1e91a948f0275e65622c5735a60803308279afbbb",
@@ -159210,7 +159675,7 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_COMPOSITE",
-        "count": 167,
+        "count": 166,
         "questionUids": [
           "qid_v1_0583e4498c7b8f091dd890bccedb102d44c29b2acb3041dcd9c1a585fad27410",
           "qid_v1_05cdc371949f1210d05a6bacc81251ff1c0f6f72a271bb046c86b2a899acd0c9",
@@ -159342,7 +159807,6 @@
           "qid_v1_cc7a02e5b43abdc08090ae419119967056e57fec90398ddf3114be3355370ee1",
           "qid_v1_cfa270d0b9d1fa25a07ffc7ee1471b1cffe70a6d8f6cb0524a0e5cc260065499",
           "qid_v1_d0a852791e20751ea7e0793a297cca822681d6be48d30a51284b1958d79e5670",
-          "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd",
           "qid_v1_d42099d8b6c96e18c97ca25c1ae7bf7bd18e967426f80e33a027f3286d3dfef0",
           "qid_v1_d70e7da2d0710229b2088cd33dc560e298bff4ea14447f7d32a4af3d0ac262d5",
           "qid_v1_d76610b7bad3d17364b838920cbf4ee6a16c492ede5944247a044a188cad87c7",
@@ -159414,15 +159878,16 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
-        "count": 2,
+        "count": 3,
         "questionUids": [
           "qid_v1_387ffe604b7ef71f88f4edb5c177f7f5e30a163b91ec8bead9cb236a58d55100",
-          "qid_v1_b1be8d6f7368365dc3c28bb8adcee35f9da0417245a20f6aed01295e4971616e"
+          "qid_v1_b1be8d6f7368365dc3c28bb8adcee35f9da0417245a20f6aed01295e4971616e",
+          "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd"
         ]
       },
       {
         "key": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
-        "count": 46,
+        "count": 48,
         "questionUids": [
           "qid_v1_04adc05ee4d1761f8a35b62c1f5ff1e2680fe04518010a4f48fe323b371153dc",
           "qid_v1_14299ec635ce1deee5e78ce781b44a1e1e541cbab337d6dc7d0cfdd5e283a27a",
@@ -159451,12 +159916,14 @@
           "qid_v1_98066b7d73ae20b7df2d231c5ff3962979c05460a1e0f02206a41ba56701ae0e",
           "qid_v1_9f8f6da4c40a9060d74ada140f41a2443b7ec302e9dd2bfd2ba08ec9a26b64e7",
           "qid_v1_a622f8673be35fc134dfc3e5a08e313f2b4ac33af220c10cfc147df16693667f",
+          "qid_v1_a81b8dbe5457e310bbfc64dab22aaef40019f34cf42186b936f9fcfb0033d593",
           "qid_v1_bb1da8a6b76f71b0cbf4106c09f5e1adac063ac6ed235e3386ab96a85d060466",
           "qid_v1_bf96f1e1a94e3d1d870f8dcadcfb1b43e00f25468d52ec16892851e7d7902017",
           "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
           "qid_v1_c5aa950724f2c699d296d7bc30bddff4aea1273106313739b15e2c1fc4aa51c7",
           "qid_v1_c5b0ede91d3bf1498031eccd21db2426f79ddc8d6d9896ac3a6436ea94116d84",
           "qid_v1_c7e5d37effec38dafc5a9f4c1cc24fc969d5d04059bb629972e00276e2c7f3a2",
+          "qid_v1_cf508756ee75298ff7a497d8fab531106eca4845540fce0b75cfb04534ecf7ea",
           "qid_v1_d11635db12fb5af061b629ac4bdc8097487399ce52b203e64fefa6c00ab72c7a",
           "qid_v1_d20f2319c48a90a3df188d1ddbe1d07757cfa74c3f6f65fb36e834a179a5fa0b",
           "qid_v1_d2cbc30d9662df1b4c91db360ec96239648c4658ac184c83ebe9d4cca29134f9",
@@ -161324,7 +161791,7 @@
       },
       {
         "key": "CC_CIRCLE_TANGENT_PROPERTY",
-        "count": 18,
+        "count": 19,
         "questionUids": [
           "qid_v1_0a194189dbc9b3a75044897909418f355a1bd4c0abddd39e56398e5c35cc3dd1",
           "qid_v1_1d671c29dc156e64d9d0efdcf811126dc7eba85ec60963db440c31f48dc94ef8",
@@ -161340,6 +161807,7 @@
           "qid_v1_98c1533342130614eb1cc426f8298f77bbb285e6383d3edf97c823b41dcc096c",
           "qid_v1_9f7e424073229cfd5bde3020e156baa42a9e0d014aa7d3740b5b1c93f3c9e0de",
           "qid_v1_a2f1a03cd4f81c3ee3d3dcdff678cee5f47b574e3301c902048786b927e22e56",
+          "qid_v1_cf508756ee75298ff7a497d8fab531106eca4845540fce0b75cfb04534ecf7ea",
           "qid_v1_d7ce3475089d18b48ccbd53fa0d1caae84b7b52a823178a5803750ae14cfac31",
           "qid_v1_e0879785596d4546903e64f8b93577645ae4350d983805937dc66d18787d74c2",
           "qid_v1_e726aebb44233c3f7ffdbbac637aad529999d4b77c215762a12672132d3f34e7",
@@ -162391,7 +162859,7 @@
       },
       {
         "key": "CC_RIGHT_TRIANGLE",
-        "count": 17,
+        "count": 16,
         "questionUids": [
           "qid_v1_01c9e1fcaa88d87e7a0c78378f5165bfbc4a38bd1b6200779c08bdfe4dcf4b93",
           "qid_v1_5eb43a7628af75cee63c1bd9bc16bfd89d40b6bb9287ec1e8e8b93ddf6b3db7f",
@@ -162406,7 +162874,6 @@
           "qid_v1_aa77f623cd7caa6d1e19702067514b11758500967131707da1595cf83b8417f2",
           "qid_v1_c65ceee2dc7db7eee862dde3f60c5ceff036bc70cfc63fa2489319e9873af8a7",
           "qid_v1_d15e2f251f616d1900315f837229a25b467315b1fc282f8adc8987ee89d86746",
-          "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd",
           "qid_v1_d5e906b23aa077fede0e4b9abcaa7213f414074bc96fb2c037ac548258660759",
           "qid_v1_dfd4e2dca76b1977f471d71cf2397d1e2cce19cad3679cdf85ddf8b01c585410",
           "qid_v1_f05b1959c0bb2ddbdd7f6a886aa8376108276c86bf237b7eed34d25c26bf6797"
