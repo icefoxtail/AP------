@@ -97,7 +97,7 @@ window.questionBank = [
       "$27$"
     ],
     "answer": "①",
-    "solution": "$\\lim_{n\\to\\infty}a_n=A$로 놓는다 (수렴하는 수열의 극한).\n$a_n\\ne 2$이므로 극한의 사칙연산 성질에 의해 $$\\frac{2A+5}{A-2}=5$$이다.\n분모를 곱하면 $2A+5=5(A-2)=5A-10$이다.\n이항하면 $3A=15$이므로 $A=5$이다.\n구하는 극한은 극한의 성질에 의해 $4A-1=4\\cdot 5-1=19$이다.\n따라서 정답은 ①이다.",
+    "solution": "$b_n=\\frac{2a_n+5}{a_n-2}$라 놓으면 $b_n\\to5$이다.\n분자에서 $2(a_n-2)$를 빼면 $9$가 남으므로\n$b_n-2=\\frac{9}{a_n-2}$이다.\n따라서 $a_n=2+\\frac{9}{b_n-2}$이다.\n$b_n-2\\to3$이고 $3\\ne0$이므로\n$\\lim_{n\\to\\infty}a_n=2+\\frac93=5$이다.\n따라서 $\\lim_{n\\to\\infty}(4a_n-1)=4\\cdot5-1=19$이다.\n정답은 ①이다.",
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
