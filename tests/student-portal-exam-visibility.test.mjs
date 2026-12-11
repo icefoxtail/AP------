@@ -60,7 +60,9 @@ test('a stored unit assignment releases only the selected class and roster', asy
   for (let attempt = 0; attempt < 2; attempt++) {
     assert.equal(check(await api('PATCH', visibility(a), { student_hidden: false }), 200).assignment.student_hidden, 0);
   }
-  assert.equal((await list('s01'))[0].assignment_id, a);
+  const publishedExam = (await list('s01'))[0];
+  assert.equal(publishedExam.assignment_id, a);
+  assert.deepEqual(JSON.parse(publishedExam.mixed_payload_json).questions, [{ qid: 1, question: 'Fixture' }]);
   assert.deepEqual(await list('s02'), []);
   const replay = await issue('c', ['s01'], true);
   assert.ok([200, 502].includes(replay.status));
