@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "apmath-cutoff-w3-evidence-queue-v1",
+  "baselineLedger": "ee134879dc1ac90a5d65b5cb15bbd1b16d43dc0e",
+  "cutoff": "0bc5db707dd5650818c90972c7e0845ea7b34600",
+  "historicalEvidenceOnlyUidCount": 2009,
+  "ordering": "Coverage B0001 through B1746 numeric batch order, then original JSONL source order.",
+  "includedWhen": "finalDisposition === NEEDS_EVIDENCE and finalization.axes contains no NEEDS_REVIEW/NOT_RUN.",
+  "join": "By exact questionUid within each original batch, join same-batch findings and confirmations; independently look up referenced supplemental/errata not duplicated in coverage.",
+  "notADefectCount": true,
+  "doNotReopenVerifiedAxesAutomatically": true,
+  "notes": [
+    "W0, W1 and W2 scoped record completion does not close their distinct holds or the global 64,954 frozen cutoff roster.",
+    "Numbered current-evidence JSONL files are the resume source; count exact paired rows by queueRow/UID, do not use creation time or a stale count.",
+    "Observe latest main only to supersede old findings and exclude already fixed fields; retain cutoff provenance.",
+    "Maintain branches separately: evidence-only audit branch and work/w2-confirmed-ops-fixes-20261212 for approved scoped repairs. No merge or publication of live site."
+  ]
+}
