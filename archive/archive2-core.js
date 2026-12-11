@@ -525,8 +525,37 @@
     if (identity.curriculumKeys?.size && !identity.curriculumKeys.has(textbook.curriculum)) return null;
     return textbook;
   }
+  // Original-exam Finder only. This 2023 고1 기출's H22-C course range is
+  // an unapproved modern display label, not its historical exam course.
+  // Education Ministry notice 2022-33 first applies the 2022 revision to 고1
+  // in 2025. Keep Unified topic coverage and question authority independent.
+  const FINDER_HISTORICAL_MAESANYEO_FILE =
+    "original/high/h1/1mid/23_매산여고_1학기_중간_고1_기출.js";
+  function finderOriginalExamIdentity(exam, indexed) {
+    if (!indexed || normalizeFile(exam?.file) !== FINDER_HISTORICAL_MAESANYEO_FILE ||
+        exam.identityTitle !== "23_매산여고_1학기_중간_고1_기출" ||
+        exam.school !== "매산여고" || exam.grade !== "고1" || Number(exam.year) !== 2023 ||
+        exam.semester !== "1" || exam.examType !== "mid" || exam.contentType !== "기출" ||
+        Number(exam.qCount) !== 23 || exam.curriculums?.length || exam.courseRanges?.length !== 1 ||
+        indexed.sourceGrades.size !== 1 || !indexed.sourceGrades.has("고1") ||
+        indexed.courseKeys.size !== 1 || !indexed.courseKeys.has("공통수학1") ||
+        indexed.curriculumKeys.size !== 1 || !indexed.curriculumKeys.has("2022") ||
+        indexed.subjectProjections.size || indexed.subjectCurriculumPairs.size)
+      return indexed;
+    const [range] = exam.courseRanges;
+    if (range.courseCode !== "H22-C" || normalizeCourseIdentity(range.standardCourse) !== "공통수학1" ||
+        range.rangeStartUnitKey !== "H22-C-01" || range.rangeEndUnitKey !== "H22-C-05")
+      return indexed;
+    return {
+      ...indexed,
+      courseKeys: new Set(["수학(상)"]),
+      curriculumKeys: new Set(["2015"]),
+      subjectProjections: new Set(["H1_2015_MATH_UP"]),
+      subjectCurriculumPairs: new Set(["H1_2015_MATH_UP|2015"]),
+    };
+  }
   function finderMatches(exam, filters = {}, index = new Map()) {
-    const identity = index.get(normalizeFile(exam?.file)),
+    const identity = finderOriginalExamIdentity(exam, index.get(normalizeFile(exam?.file))),
       sourceGrades = identity?.sourceGrades || new Set(
         [text(exam?.sourceGrade || exam?.grade)].filter(Boolean),
       ),
