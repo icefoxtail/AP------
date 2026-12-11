@@ -746,6 +746,13 @@
     return state.catalog?.exams || state.light?.exams || [];
   }
   function finderIdentityMatch(exam, filters) {
+    // These are the original 2015 courses, not unified modern subjects.
+    // The unified exam coverage set deliberately has no H1_2015_MATH_* keys.
+    if (filters.semanticSubject === "H1_2015_MATH_UP" ||
+        filters.semanticSubject === "H1_2015_MATH_DOWN") {
+      const finderIndex = listMode() ? state.finderTable?.finderIndex : state.finderIndex;
+      if (finderIndex) return C.finderMatches(exam, filters, finderIndex);
+    }
     // 목록 모드: 표가 있으면 아래 전체 규칙과 같은 규칙을 표로 판정하고(교육과정·과목·계열도), 아직 없으면 학년만 시험지 줄 값으로 가린다.
     if (listMode()) {
       const table = state.finderTable;

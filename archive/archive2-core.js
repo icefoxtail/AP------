@@ -113,6 +113,40 @@
     if (hasText(record.courseKey) && textbookCourseIdentity(record.courseKey) !== course) return null;
     return source;
   }
+  // Verified edition identity is independent of question metadata approval.
+  // These editions' H15-SA course ranges and source records agree. Do not infer
+  // other school editions, patch RPM paths, or mark provisional metadata ready.
+  const REVIEWED_HISTORICAL_EXAMS = new Set([
+    "original/high/h1/1final/20_금당고_1학기_기말_고1_기출.js",
+    "original/high/h1/1final/20_매산고_1학기_기말_고1_기출.js",
+  ]);
+  const HISTORICAL_MATH_UP = Object.freeze({
+    grade: "고1", curriculum: "2015", course: "수학(상)", subject: "H1_2015_MATH_UP",
+  });
+  function reviewedHistoricalQuestionIdentity(record) {
+    if (!REVIEWED_HISTORICAL_EXAMS.has(normalizeFile(record.sourceFile)) ||
+        record.sourceGrade !== HISTORICAL_MATH_UP.grade || Number(record.year) !== 2020 ||
+        record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
+        record.identityStatus !== "VERIFIED" || record.sourceIssueHold === true ||
+        !/^H15-SA-\d{2}$/.test(text(record.legacyStandardUnitKey)) ||
+        normalizeCourseIdentity(record.standardCourse) !== HISTORICAL_MATH_UP.course ||
+        (hasText(record.curriculumKey) && record.curriculumKey !== HISTORICAL_MATH_UP.curriculum) ||
+        (hasText(record.courseKey) && normalizeCourseIdentity(record.courseKey) !== HISTORICAL_MATH_UP.course))
+      return null;
+    return HISTORICAL_MATH_UP;
+  }
+  function reviewedHistoricalExamIdentity(exam, sourceGrades, courseKeys, curriculumKeys) {
+    if (!REVIEWED_HISTORICAL_EXAMS.has(normalizeFile(exam.file)) ||
+        sourceGrades.size !== 1 || !sourceGrades.has(HISTORICAL_MATH_UP.grade) ||
+        Number(exam.year) !== 2020 ||
+        [...curriculumKeys].some(key => key !== HISTORICAL_MATH_UP.curriculum) ||
+        [...courseKeys].some(key => normalizeCourseIdentity(key) !== HISTORICAL_MATH_UP.course) ||
+        exam.courseRanges?.length !== 1) return null;
+    const [range] = exam.courseRanges;
+    return range.courseCode === "H15-SA" &&
+      normalizeCourseIdentity(range.standardCourse) === HISTORICAL_MATH_UP.course
+      ? HISTORICAL_MATH_UP : null;
+  }
   const HIGH_SEMANTIC_SUBJECTS = Object.freeze([
     Object.freeze({ value: "ALGEBRA", label: "대수", courseKeys: Object.freeze(["대수", "수학I"]) }),
     Object.freeze({ value: "CALCULUS", label: "미적분Ⅰ", courseKeys: Object.freeze(["미적분I", "수학II"]) }),
@@ -208,6 +242,8 @@
       projectionPolicy || record.projectionPolicy || null,
     );
     if (projection) return projection;
+    const historical = reviewedHistoricalQuestionIdentity(record);
+    if (historical) return historical.subject;
     const course = textbookCourseIdentity(registeredTextbookIdentity(record)?.questionStandardCourse);
     return textbookSubjectForCourse(course);
   }
@@ -405,6 +441,7 @@
         subjectCurriculumPairs = new Set();
       for (const record of recordsByFile.get(file) || []) {
         if (text(record.sourceGrade)) sourceGrades.add(text(record.sourceGrade));
+        const historical = reviewedHistoricalQuestionIdentity(record);
         if (record.courseKey) courseKeys.add(record.courseKey);
         if (record.curriculumKey) {
           curriculumKeys.add(record.curriculumKey);
@@ -413,9 +450,10 @@
         const subjectProjection = subjectProjectionForRecord(record, "", catalog.projectionPolicy);
         if (subjectProjection) {
           subjectProjections.add(subjectProjection);
-          if (record.curriculumKey)
+          const subjectCurriculum = record.curriculumKey || historical?.curriculum;
+          if (subjectCurriculum)
             subjectCurriculumPairs.add(
-              `${subjectProjection}|${record.curriculumKey}`,
+              `${subjectProjection}|${subjectCurriculum}`,
             );
         }
       }
@@ -461,6 +499,13 @@
         const registeredGrade = text(exam.sourceGrade || exam.grade);
         if (registeredGrade) sourceGrades.add(registeredGrade);
       }
+      const historicalExam = reviewedHistoricalExamIdentity(exam, sourceGrades, courseKeys, curriculumKeys);
+      if (historicalExam) {
+        courseKeys.add(historicalExam.course);
+        curriculumKeys.add(historicalExam.curriculum);
+        subjectProjections.add(historicalExam.subject);
+        subjectCurriculumPairs.add(`${historicalExam.subject}|${historicalExam.curriculum}`);
+      }
       byFile.set(file, {
         courseKeys,
         curriculumKeys,
@@ -493,6 +538,9 @@
         isHighSemanticSubjectGrade([...sourceGrades][0]) &&
         Boolean(identity?.subjectProjections?.size),
       indexedSubjectProjections = identity?.subjectProjections,
+      historicalExam = identity && reviewedHistoricalExamIdentity(exam, sourceGrades,
+        identity.courseKeys, identity.curriculumKeys),
+      historicalSemanticMatch = Boolean(historicalExam && historicalExam.subject === filters.semanticSubject),
       textbook = (filters.courseKey || filters.curriculumKey || filters.semanticSubject)
         ? finderTextbookIdentity(exam, identity)
         : null,
@@ -503,7 +551,7 @@
       textbookSemanticMatch = Boolean(textbookSubject && textbookSubject === filters.semanticSubject &&
         (!indexedSubjectProjections?.size || indexedSubjectProjections.has(textbookSubject))),
       semanticMatch =
-        !filters.semanticSubject ||
+        !filters.semanticSubject || historicalSemanticMatch ||
         (indexedSubjectProjections?.size
           ? indexedSubjectProjections.has(filters.semanticSubject)
           : textbookSemanticMatch || (Array.isArray(exam?.courseFamilies) &&
@@ -511,6 +559,7 @@
       semanticCurriculumMatch =
         !filters.semanticSubject ||
         !filters.curriculumKey ||
+        (historicalSemanticMatch && filters.curriculumKey === historicalExam.curriculum) ||
         identity?.subjectCurriculumPairs?.has(
           `${filters.semanticSubject}|${filters.curriculumKey}`,
         ) ||
@@ -520,9 +569,11 @@
       (exactGradeMatch || sharedHighGradeMatch) &&
       (!filters.curriculumKey ||
         identity?.curriculumKeys?.has(filters.curriculumKey) ||
+        (historicalExam && filters.curriculumKey === historicalExam.curriculum) ||
         (textbookCourseMatchesIndex && !identity.curriculumKeys?.size &&
           filters.curriculumKey === textbook.curriculum)) &&
       (!filters.courseKey || identity?.courseKeys?.has(filters.courseKey) ||
+        (historicalExam && normalizeCourseIdentity(filters.courseKey) === historicalExam.course) ||
         (textbookCourseMatchesIndex && textbookCourseIdentity(filters.courseKey) === textbookCourse)) &&
       semanticMatch &&
       semanticCurriculumMatch
@@ -854,7 +905,9 @@
         return false;
     }
     if (hasMetaFacetFilter(filters) && !metaFacetMatches(record, filters)) return false;
-    const textbook = ((filters.curriculumKey && !hasText(filterRecord.curriculumKey)) ||
+    const historical = (filters.curriculumKey || filters.courseKey)
+      ? reviewedHistoricalQuestionIdentity(filterRecord) : null;
+    const textbook = !historical && ((filters.curriculumKey && !hasText(filterRecord.curriculumKey)) ||
       (filters.courseKey && !hasText(filterRecord.courseKey)))
       ? registeredTextbookIdentity(filterRecord)
       : null;
@@ -868,6 +921,10 @@
         continue;
       if (!filters[field]) continue;
       let actual = filterRecord[field];
+      if (historical && !hasText(actual)) {
+        if (field === "curriculumKey") actual = historical.curriculum;
+        if (field === "courseKey") actual = historical.course;
+      }
       if (textbook && !hasText(actual)) {
         if (field === "curriculumKey") actual = textbook.curriculum;
         if (field === "courseKey") actual = textbookCourseIdentity(textbook.questionStandardCourse);
