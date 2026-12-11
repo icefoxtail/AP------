@@ -175,17 +175,20 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
   const point = (page, no, label) => click(page.getByRole('group', { name: `${no}번 빠른 입력` }), label);
   const gradeQuery = id => '?' + new URLSearchParams({ gradingClass: 'c', gradingAssignment: id });
   let historicalReportUrl;
-  async function issueFromPanel(date) {
+  async function issueFromPanel(date, { hidden = false } = {}) {
     const panel = archive.locator('dialog.assign-panel');
     const classCheckbox = panel.locator('[data-assign-action="class"][data-class-id="c"]');
     await classCheckbox.waitFor();
     await panel.locator('#assign-date-input').fill(date);
     await classCheckbox.check();
-    const response = archive.waitForResponse(res => res.request().method() === 'POST' &&
-      new URL(res.url()).pathname === '/api/class-exam-assignments');
-    await click(panel, '출제하기');
-    const result = await (await response).json();
+    const [response] = await Promise.all([
+      archive.waitForResponse(res => res.request().method() === 'POST' &&
+        new URL(res.url()).pathname === '/api/class-exam-assignments'),
+      click(panel, hidden ? '숨긴 채 출제' : '공개하며 출제'),
+    ]);
+    const result = await response.json();
     assert.ok(result.assignment?.id, JSON.stringify(result));
+    assert.equal(result.assignment.student_hidden, Number(hidden));
     await panel.getByRole('heading', { name: '출제 결과' }).waitFor();
     await panel.locator('[data-focus="done-close"]').click();
     return result.assignment.id;
@@ -209,7 +212,7 @@ test('Wave 4 · student 390px and teacher desktop use real Chrome with the local
     await archive.evaluate(() => window.Archive2Workspace.api.loadRecent());
     await archive.waitForFunction(id => window.Archive2Workspace.api.state.recentRows.some(row => row.id === id), issued);
     await archive.evaluate(id => window.Archive2Workspace.api.openRecentAssignmentIssue(id), issued);
-    const copy = await issueFromPanel(dateAfter(3));
+    const copy = await issueFromPanel(dateAfter(3), { hidden: true });
     const [source, replay] = await Promise.all([issued, copy].map(id => api('GET', `class-exam-assignments/${id}/status`)));
     assert.equal(replay.body.grading.mode, 'actual100');
     assert.deepEqual(replay.body.rubric.map(line => line.cap), source.body.rubric.map(line => line.cap));
