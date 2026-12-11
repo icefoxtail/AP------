@@ -148,6 +148,7 @@ window.questionBank = [
       "wide": false,
       "content": "함수 $y=f(x)$의 그래프가 아래 그림과 같을 때, $A=\\dfrac{f(a)}a$, $B=\\dfrac{f(b)}b$, $C=\\dfrac{f(b)-f(a)}{b-a}$의 대소 관계를 바르게 나타낸 것은? [3.7점]",
     "image": "assets/images/23_순천고_2학기_중간_고2_수학II/q5.png",
+    "imageAlt": "함수 y=f(x)의 그래프. a와 b는 x축에서 원점 오른쪽에 표시되어 있고 a가 b보다 왼쪽에 있다. 곡선은 y축을 원점보다 위에서 지나며, 오른쪽으로 갈수록 올라가되 점차 완만해진다. x=a와 x=b에서 점선이 x축과 곡선 위의 각 점을 잇는다.",
     "solutionImage": "assets/images/23_순천고_2학기_중간_고2_수학II/q5-solution.svg",
     "solutionImageAlt": "원점과 두 점을 잇는 직선 및 두 점 사이 현의 기울기 A·B·C를 비교하는 해설 그래프",
     "solutionImageCaption": "곡선의 증가·아래로 휘는 구조에서 A>B>C를 확인한다.",
