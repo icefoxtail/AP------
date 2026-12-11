@@ -37,6 +37,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "도함수의 부호 변화로 극대점 판정",
+    "decisiveStep": "f′(x)=3(x−1)(x−3)의 두 근 중 x=1에서만 도함수의 부호가 양수에서 음수로 바뀌므로 이 점에서 극대가 된다.",
     "sourceQid": 1,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -82,6 +83,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "primaryMethod": "부정적분과 미분의 관계",
+    "decisiveStep": "부정적분을 미분해 얻은 6x²−6x+5는 f(x)+2이므로 2를 뺀 식에 x=2를 대입한다.",
     "sourceQid": 2,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -131,6 +133,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "원점 복귀 시각에서 속력 계산",
+    "decisiveStep": "위치가 0이 되는 식 −t(t−5)(t+3)=0에서 양의 해 t=5를 고르고, 그때의 속도 −40에 절댓값을 취해 속력을 구한다.",
     "sourceQid": 3,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -178,6 +181,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "정적분의 구간 방향과 합의 성질",
+    "decisiveStep": "두 번째 적분의 위끝과 아래끝을 바꿔 두 적분을 더하면 [0,2]에서 피적분함수가 (x³+1)/(x+1)=x²−x+1로 정리된다.",
     "sourceQid": 4,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -225,6 +229,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "닫힌구간의 끝점과 극값 비교",
+    "decisiveStep": "구간 (0,1)에서 감소하고 (1,3)에서 증가하므로 두 끝점의 함숫값 7과 내부 극솟값 f(1)=3을 비교한다.",
     "sourceQid": 5,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -274,6 +279,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "두 곡선의 교점과 넓이 조건",
+    "decisiveStep": "두 교점의 x좌표 차를 d=4−a로 놓고 [1,1+d]에서 포물선과 직선의 높이 차를 적분하면 d³/6=9/2가 되어 다른 교점의 높이 ad를 구할 수 있다.",
     "sourceQid": 6,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -324,6 +330,7 @@ window.questionBank = [
     ],
     "integrationPattern": "NONE",
     "primaryMethod": "정적분 값을 상수로 두어 함수 결정",
+    "decisiveStep": "[0,1]에서 f의 정적분을 A로 놓고 f(x)=4x+2A를 같은 구간에서 다시 적분해 A=2+2A를 얻는다.",
     "sourceQid": 7,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -373,6 +380,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "도함수 그래프에서 원함수 복원",
+    "decisiveStep": "도함수의 두 근 −1과 3으로 f′(x)=−3(x+1)(x−3)을 복원하고, 적분한 식에 극대 조건 f(3)=30을 적용해 적분상수를 정한다.",
     "sourceQid": 8,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -426,6 +434,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "전역 부등식을 함수의 최솟값으로 판정",
+    "decisiveStep": "h(x)=x⁴+2x²−8x의 도함수는 x=1에서 음수에서 양수로 바뀌므로 모든 실수에서 h(x)+k>0일 조건을 h(1)+k=−5+k>0으로 바꾼다.",
     "sourceQid": 9,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -473,6 +482,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "부정적분 관계를 미분하여 이차함수 복원",
+    "decisiveStep": "양변을 미분하여 얻은 다항식의 항등식 −xf(x)=x(4x²−12x−6)에서 공통인수 x를 없애고 f(x)=−4(x−3/2)²+15로 정리해 꼭짓점을 읽는다.",
     "sourceQid": 10,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -522,6 +532,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "운동 시각 결정 후 속도 부호별 거리 적분",
+    "decisiveStep": "가속도 2t−6이 0인 시각은 t=3이고 그 전에 t=2에서 속도가 양수에서 음수로 바뀌므로 [0,2]의 속도 적분값에서 [2,3]의 속도 적분값을 뺀다.",
     "sourceQid": 11,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -571,6 +582,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "도함수 그래프의 상대 높이로 증감과 실근 개수 판단",
+    "decisiveStep": "두 그래프의 높이를 비교해 h′=g′−f′의 부호가 −3과 1을 경계로 음·양·음임을 확인하면, 두 극값이 같은 부호일 때 양쪽 바깥 구간 중 한 곳에서만 x축을 한 번 만난다.",
     "sourceQid": 12,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -624,6 +636,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "주기함수의 한 주기 정적분 누적",
+    "decisiveStep": "길이가 4인 한 주기의 적분값이 1/3+2+1/3=8/3이므로 목표값 16을 채우려면 x=−1에서 시작해 여섯 주기만큼 이동한다.",
     "sourceQid": 13,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -673,6 +686,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "구간의 증감 조건을 도함수 부호로 변환",
+    "decisiveStep": "아래로 볼록한 이차함수 f′의 [−2,0]에서의 최댓값은 끝점에서 나오므로 f′(−2)=18−4a≤0과 f′(0)=−6에서 a≥9/2를 얻고, 이 범위에서는 [1,3]의 증가 조건도 성립한다.",
     "sourceQid": 14,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -723,6 +737,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "두 실근을 만드는 수평선과 기함수 극값",
+    "decisiveStep": "기함수 f(x)=x³−3r²x에서 r>0으로 놓으면 서로 다른 두 실근을 만드는 높이는 두 극값 ±2r³이므로 제곱합 조건이 8r⁶=5832로 바뀐다.",
     "sourceQid": 15,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -772,6 +787,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "합과 곱의 도함수 적분으로 두 함수 복원",
+    "decisiveStep": "적분으로 얻은 합과 곱에서 {f(x)−(2x²−1)}{f(x)−(x+3)}=0이 항등적으로 성립하므로 두 다항식 중 하나는 영다항식이고 f(0)=−1에 따라 f(x)=2x²−1로 정해진다.",
     "sourceQid": 16,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -821,6 +837,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "두 점의 위치 차와 이동거리 구분",
+    "decisiveStep": "[0,4]에서 두 점 사이의 거리 D는 D′(t)=(4−t)(3t+1)≥0이므로 t=4에서 최대가 되고, Q의 이동거리는 이때 방향이 바뀌므로 전후에 움직인 거리 32와 7을 더한다.",
     "sourceQid": 17,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -872,6 +889,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "변수 상한 적분관계를 미분하여 다항함수 결정",
+    "decisiveStep": "우변의 x+2를 적분 밖으로 꺼내 양변을 두 번 미분하면 (x+2)f′(x)=f(x)가 되므로 f(0)=8인 다항함수의 최고차항을 비교해 일차함수임을 알아낸다.",
     "sourceQid": 18,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -923,6 +941,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "교점과 정적분 자료로 차함수와 넓이 결정",
+    "decisiveStep": "짝함수인 두 사차함수의 차는 교점의 x좌표 −2, 0, 2로부터 Ax²(x²−4)로 정해지며, [0,1]에서의 적분값 2/3−9/5=−17/15로 A를 구한다.",
     "sourceQid": 19,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -972,6 +991,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "누적최댓값의 평탄구간과 삼차함수 중근 복원",
+    "decisiveStep": "g가 미분가능하지 않은 x=−1은 높이 4로 일정한 구간의 오른쪽 끝이고 그 왼쪽 끝 a는 −4 이하이므로, f(a)=4와 f′(a)=0을 이용해 f(x)−4=(x−a)²(x+1)로 놓는다.",
     "sourceQid": 20,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -1021,6 +1041,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "전구간 단조성과 도함수 판별식",
+    "decisiveStep": "f(1)=−3에서 얻은 b=−a를 도함수에 대입하면 모든 실수에서 f′(x)≤0일 조건은 판별식 4a(a−3)≤0이 되고, 등호일 때도 한 점에서만 도함수가 0이므로 경계를 포함한다.",
     "sourceQid": 21,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -1065,6 +1086,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "조각 내부와 연결점의 극값 구분",
+    "decisiveStep": "삼차식 부분의 극대점 x=−1 외에 접합점 x=4에서도 왼쪽은 증가하고 오른쪽은 감소하므로 연속 조건으로 얻은 f(4)=−20도 극댓값에 포함한다.",
     "sourceQid": 22,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -1110,6 +1132,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "연속 조건과 구간 분할 적분의 연립",
+    "decisiveStep": "공통 적분 구간 [0,1]을 제거한 뒤 [−2,0]을 x=−1에서 나누어 얻은 −a+b+2=0과 연속 조건 b=2a+2를 연립한다.",
     "sourceQid": 23,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
@@ -1157,6 +1180,7 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "primaryMethod": "정적분 관계의 함수 결정과 대칭 넓이 조건",
+    "decisiveStep": "g의 y축 대칭과 오른쪽 포물선의 대칭축 x=3을 이용해 가운데와 오른쪽 넓이를 각각 절반씩 비교하면 두 넓이가 같다는 조건을 ∫₀³(f(x)−k)dx=0으로 바꿀 수 있다.",
     "sourceQid": 24,
     "provenance": {
       "sourceArchiveFile": "archive/exams/original/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_기출.js",
