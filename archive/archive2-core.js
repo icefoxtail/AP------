@@ -1053,6 +1053,76 @@
   const REVIEWED_HISTORICAL_MATH_DOWN = Object.freeze({
     grade: "고2", curriculum: "2015", course: "수학(하)", subject: "",
   });
+
+  // Exact audited display-only source courses. This resolves only an explicitly
+  // chosen ordinary course; it must never grant approved selection or taxonomy.
+  const REVIEWED_DISPLAY_ONLY_COURSE_EDITIONS = Object.freeze([
+    ["original/high/h2/1final/24_매산여고_1학기_기말_고2_확률과통계.js",2024,"2015","확률과통계","PROB_STATS"],
+    ["original/high/h2/1final/26_팔마고_1학기_기말_고2_대수.js",2026,"2022","대수","ALGEBRA"],
+    ["original/high/h2/1final/26_효천고_1학기_기말_고2_대수.js",2026,"2022","대수","ALGEBRA"],
+  ]);
+  const REVIEWED_DISPLAY_ONLY_COURSE_ROWS = new Map([
+    ["qid_v1_98aaa4c5deff79c07ceb50084dda55c5ae7fec838c8ff81f343c35d3be462ba9",[0,6,"d4ac9ea50bef021121736a6e2ecf9b3b6b0e77ec9b36d588c566de861ab189b0","eca3ae6fb3ad1a7a28a23cfda59ead18df0ad3aa6996947adedba6fb54e7013c","H15-PS-03","H15-PS-03-PROBABILITY_BASIC","EXACT"]],
+    ["qid_v1_ea57b05ab43d94c348caab9b6568dc439ef2d7bdf615e6d1458a7f348bb6712d",[0,10,"e311c43555b7fab4e15834a6c9618ee54cf84e98a3220000eedc9f506f94ff95","7f368c0832afd2bc9b6a68a9c28c82e302e3482ae2938b0df007aa0b2e53bf7b","H15-PS-04","H15-PS-04-CONDITIONAL_PROBABILITY","EXACT"]],
+    ["qid_v1_453586a8eb55dbd7dd9b0a3fe70367941bbb717e446fc65e1140ffdbb166c0a1",[0,11,"3c1b286cd65013cd4bfc057a6dd11fc52493d151edf192f5ffe6674f05c6d853","fc7503b08db9f2f973b99a7545d2e4eeebd7482d3b72cee9b3b636ee5f7ca917","H15-PS-03","H15-PS-03-PROBABILITY_BASIC","EXACT"]],
+    ["qid_v1_e73261fff4d4ad09e740eda5f56699e041daa8022b8308599c8bf19234552e8e",[0,12,"3b3438a6a5153abd6142868d5a54a503405482a95ec13b3d8cc8c9055b87d84e","d50c8936259f1bf5709b8c71c2998ca738b0969d020706ef81218ad06c3b88b5","H15-PS-04","H15-PS-04-CONDITIONAL_PROBABILITY","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_a039d827e082e80d2b689aa2bae14af055b169e59e419e3ba49f413a0954c340",[0,13,"a3ebee60b547032cb33a58bbb1541eb1b0f83e9796d70600dfafc62aa9cf78f3","e39d74d507ac93cf1cc446ab8cb49cc6f8f3c81e1b69a795838c8da6f6f44930","H15-PS-03","H15-PS-03-PROBABILITY_BASIC","EXACT"]],
+    ["qid_v1_31398a94b4f54c16e9b829e5fde183749136fbcd5b2203ee46d93d23765572d4",[0,14,"40c570e7acf510236d12592dc40bb8059312b7ed7c53066303cae28c54b37e10","1e726499f36800e1e42d10f7179927ebeb08988617159f054781189427e9914f","H15-PS-04","H15-PS-04-CONDITIONAL_PROBABILITY","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_f1b453f4310fc47e6be1cd5cf3edd7748d5b18209891ce545da598b9dacaa49f",[0,15,"02e11a2b4808057ade6405263ce7bee22bc2502f9bdc7659b56666114e66f3e1","c29119055183e7d6f5574199418f6befcbbd048dc3528dcc435825f0b9a92074","H15-PS-04","H15-PS-04-CONDITIONAL_PROBABILITY","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_2ae26c2fd1e56e0dca194953207888b41aeeaf66c305fe5d369d397abfec696e",[0,18,"e97b1c264a029d39173414c8e2d07197ee95f2c2f399f260038c018ca51b2525","b2e6546d13b1a1a41a6a80d52eeeea75591bcfec7ceba9805bc9a20f1511c83c","H15-PS-04","H15-PS-04-CONDITIONAL_PROBABILITY","EXACT"]],
+    ["qid_v1_b8665e05eb4f33031bf4b77823d5d6a5cf70bfac07ebe112b9b5440a69278379",[0,20,"69f97ad3b7f3278f8a5a453514af32024bbcd849b359a301108f6ee946e65507","8158d88a3bd7cde8741aad52b566d80284b79267c36ee13e06290dabb9f6c5d6","H15-PS-03","H15-PS-03-PROBABILITY_BASIC","EXACT"]],
+    ["qid_v1_9ca735fd8c8b3ceb679c94ea599acdc9e22c78790b97c555d399d00b3b53c2d3",[0,22,"0020a32a97af9dd7da9fa4a4023c8697f6190bf9e13fb6b2534e10f72a410441","0c53fe0600b8bdd01ced035769c408ca90bb8c9ed2e0339f2799e7dfac047647","H15-PS-05","H15-PS-05-PROBABILITY_DISTRIBUTION","EXACT"]],
+    ["qid_v1_83faa944d05208182cfde3934bad1af4b0f785b1fb7cc8d672e38dc2b3fc8492",[1,1,"7f0b13be11e5d76f106e8587764b9ec3fb18349cfe93bdae165443dfc5d39722","af66293809d23eb2df29674100321e004c50aa7f68a5b37fd44faabacac7ea4a","H22-A-07","H22-A-07-SEQUENCE_SUM","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_f4e4d45c212491ea280f2f019f01165ed847dabba7e469faf03b81d854d9f0cd",[1,5,"a77e4b5e2e5fe35ca7443d98b3ac8e5c11cbc461269c004c8fce389118cbcd20","05d58fa6653eecd974f0504b38c60d78da959b8e52ca3ecafde2fa935934345f","H22-A-08","H22-A-08-CORE","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_f0c0b03765542dc57ccdea612382de86ef4c7965266e7c6ec3094016033facf3",[1,6,"4413f0855a897736bea2c0875433edf7becbb642e06bc090ac4ac75eee19c489","3d9e3734bcc78b66e95ac31c39129534fb85f0961c1fe534988501f7ce2e5f29","H22-A-07","H22-A-07-SEQUENCE_SUM","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_c55894718d8411a97f879d4666567f9491a98af78737b789636187b4ceae26f7",[1,8,"fe98fa7a21841e4b0374cd5febda331fe51c5bbe1830103b93fd76cdcb9479f8","3c5909de64da0aab66495f038ee946d62b51326e0c84014344b1dfd5b4e67df7","H22-A-07","H22-A-07-SEQUENCE_SUM","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_42cccfd37a01aa1dda303aab1dc77bee214abcfdd7cc7e65e3d8509178655f39",[1,11,"c1d3ba4256d7169bec5c4c0e5d631a382560b20fd838fc2e8875b1e7769b7ca7","a4dddb4217b785dc04026f6cc0c361be27371657cf2ac2b91c73f395334c9d79","H22-A-07","H22-A-07-SEQUENCE_SUM","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_bf34ffaa00f394790229f0c419abea128fd46d63914d57d6361c215f92b9561a",[1,14,"91a84bce6e36cb0b6fcb4d42b23bc693cf20f9b91e8a4324387ae60b77b9efd5","e62c9f23f185011e6626c07c65281d32385903f387942d4709d7620dd21e981b","H22-A-06","H22-A-06-SEQUENCE_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_3f57c8d6e4f4f479fb865bf0a3f005c2183e4be9c8ebf91fd539506a141e5a8d",[1,15,"ff5da56b917007a407014058a351df6a99401f98dae023567851e02d9c42b35e","7ae5e409d4c79ca7e93ff4a5673d09ccde74371dcfc4c2ebbfb3420f2639993d","H22-A-07","H22-A-07-SEQUENCE_SUM","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_7d3fcac85977c84a2e105c21a291a0c69366ebd71bc6b8808a2c1db23059811a",[1,16,"d9ef35afc1ba5c768ebb1212db69db04c9d14450c94c007241c2a0e3ad440e02","c2bf38fea1690be676529e50fd7329478fc8e3620da36d6dada080f5d4c95487","H22-A-06","H22-A-06-SEQUENCE_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_b30ac10289467f6efbd3115e17826ccb7fc3252d9d53e48dcb67149db8a47f5d",[1,17,"27e6014b45c5f61f199b1d4bc5a543c60c0121817ceabde092099134c16560f4","70d2344fe61f6db67f1f0d2268a64f64050e7d45b9df8514752855d0e070f6dc","H22-A-05","H22-A-05-CORE","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_06edd9b5bc664fc6459a50d16a0528887786e851d26cff6be4e4e471dd8f6759",[1,18,"606a3f3a8428b79f7d88a140f0bd8e53f4721e9729cc8328d070972f6f8b9da0","7bd9eef61602ed12dd88954ceecf19a8a3971b69a394c8c657039512126b58b4","H22-A-06","H22-A-06-SEQUENCE_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_c473ac52d8534e8c3596e7ce277574e2d9f5a318ca1faa3b540e196caae763d4",[1,21,"e6d1a85995e63cdfdf6d2549a952da225903508f26c4754c4843bfac4d01243c","9ac7dde93d1cd0bcc935053a5f771974bece80fa904411d74d8422617b491a2c","H22-A-05","H22-A-05-CORE","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_b21dbff2975afde7142d7d276928ec5a478608159f99a89a2555605d4719afca",[2,5,"df49100f6325b86def622419ef7ab1432463c5813ca119b44703246664567103","c4256ca04bb9b03248ff1802adee4cc9860c7e6bff094d8fb7e56ec24f358d77","H22-A-07","H22-A-07-SEQUENCE_SUM","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_b6b0eb14aa0f71fb283de2dc7d0cad17cbf709a6a3aab8d52c092ccea2030b90",[2,6,"a724f53d7e42f08f606d6135904bae7d9093ddc7e92774125c2972aa1651d23b","5af2c036a3da403c12d8fd03ebbf095215efbdb9fbbc810b4ca995c323d4d62d","H22-A-04","H22-A-04-TRIGONOMETRIC_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_e573324d8919ac7f5365fa28c61fe3c3f975adadc5dbc966177bdabee0b65dee",[2,9,"b4bc837d34570751bc4debff5cf267dc5c1797ca1599df9764b71bc34ebad8a0","26873fac2044d2181fdbafb64e71eb6c18a2b87fe0cef02a3157b990fe36f9df","H22-A-04","H22-A-04-TRIGONOMETRIC_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_320f136ea254442a3d0ee92209d496c086ad50612753414e4a88bda3879b0109",[2,11,"232076c061a20d688084b6bf1b7a099bbbaa867977b9d6d1e12cfaa941384f5c","6d213d5652bb3aac8c3114d4a0d0f54d239d186b238595c141b209a9751bad21","H22-A-06","H22-A-06-SEQUENCE_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_933406b4c383856d7da7026e9255ceb4c69f3d6565f2591c89544804f3034c39",[2,16,"bec9a99aa9b0cb93d198c059227d9fd904fa7224a7b33cb0a821d78d4f469340","5ff2b5cc202fe540139f560fe3709362d1a89a537ae2ecd33194c648eb8083a7","H22-A-06","H22-A-06-SEQUENCE_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+    ["qid_v1_ff69ecc328dc9481feeb1d4f1bcb2def2f7bcf0c4dfb348e577be05e89e4367d",[2,17,"83ecb034ac60b6c72398c40677635cb58421cc6472739a42cc9082d484c4f5dc","d29864610df15c6940dbc468c0b7b32aa83244945789a3062f10b29dbc108fd2","H22-A-06","H22-A-06-SEQUENCE_BASIC","CONTENT_BOUND_SOURCE_REVISED"]],
+  ]);
+  function reviewedDisplayOnlyCourseGeneral(record, filters) {
+    if (filters.grade !== "고2" || !filters.curriculumKey ||
+        !(filters.courseKey || filters.semanticSubject) ||
+        hasMetaFacetFilter(filters) || approvedOnlyOn(filters) || filters.primaryPaths?.length ||
+        filters.L1 || filters.L2 || filters.L3 || filters.L4) return null;
+    const expected = REVIEWED_DISPLAY_ONLY_COURSE_ROWS.get(record.questionUid);
+    if (!expected) return null;
+    const [file, year, curriculum, course, subject] = REVIEWED_DISPLAY_ONLY_COURSE_EDITIONS[expected[0]];
+    if (filters.curriculumKey !== curriculum ||
+        (filters.courseKey && normalizeCourseIdentity(filters.courseKey) !== course) ||
+        (filters.semanticSubject && filters.semanticSubject !== subject)) return null;
+    const display = record.metaProjection, fallback = record.unverifiedTaxonomy;
+    if (record.sourceFile !== file || Number(record.year) !== year ||
+        record.sourceOrdinal !== expected[1] || record.assignmentFingerprint !== expected[2] ||
+        record.sourceFingerprint !== expected[3] || record.sourceGrade !== "고2" ||
+        record.sourceGradeStatus !== "VALID" || record.identityStatus !== "VERIFIED" ||
+        record.sourceIntegrityStatus !== "VERIFIED" || record.sourceStatus !== "VERIFIED" ||
+        record.sourceIssueHold === true || record.contentType !== "기출" ||
+        record.metaBinding !== "text" || record.taxonomyStatus !== "UNKNOWN" ||
+        record.metaHintStatus !== "-AA" || record.metaProjectionStatus !== "DISPLAY_ONLY_SOURCE_BOUND" ||
+        hasText(record.metaProjectionFailureReason) || hasText(record.problemTypeKey) || hasText(record.templateKey) ||
+        normalizeCourseIdentity(record.standardCourse) !== course ||
+        record.standardUnitKey !== expected[4] || record.legacyStandardUnitKey !== expected[4] ||
+        record.subUnitKey !== expected[5] || record.legacySubUnitKey !== expected[5] ||
+        display?.projectionStatus !== "DISPLAY_ONLY_SOURCE_BOUND" || display.displayOnly !== true ||
+        display.curriculumKey !== curriculum || normalizeCourseIdentity(display.courseKey) !== course ||
+        normalizeCourseIdentity(display.standardCourse) !== course || display.sourceBinding?.bindingMode !== expected[6] ||
+        display.standardUnitKey !== expected[4] || display.subUnitKey !== expected[5] ||
+        fallback?.curriculumKey !== "" || normalizeCourseIdentity(fallback.courseKey) !== course ||
+        ["curriculumKey", "courseKey", "L1", "L2"].some(key => hasText(record[key])))
+      return null;
+    return { curriculum, course, subject };
+  }
   function reviewedHistoricalMappedGeneral(record, filters) {
     if (hasMetaFacetFilter(filters) || approvedOnlyOn(filters) || filters.primaryPaths?.length ||
         filters.L1 || filters.L2 || filters.L3 || filters.L4) return null;
@@ -1692,7 +1762,7 @@
       : "";
     const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record
       ? reviewedLegacyMath1General(record, filters) || reviewedHistoricalProbabilityGeneral(record, filters) ||
-        reviewedHistoricalMappedGeneral(record, filters)
+        reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters)
       : null;
     if (!subjectProjectionMatches(filterRecord, filters, projectionPolicy) &&
         !(reviewedGeneralCourseIdentity && filters.grade === "고1" &&
