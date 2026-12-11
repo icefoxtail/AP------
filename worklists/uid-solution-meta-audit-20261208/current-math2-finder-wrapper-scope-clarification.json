@@ -1,0 +1,90 @@
+{
+  "scope": "The actual Workspace Finder results below supersede earlier tentative helper-level inference about explicit 2022 for the exact three listed editions. Ordinary and strict question filters are independent. No deployment claim.",
+  "report": {
+    "schemaVersion": "archive-uid-w3-finder-wrapper-replay-v1",
+    "evidenceKind": "PINNED_CATALOG_OFFICIAL_FIND_AND_COMPOSE_LOGIC_REPLAY",
+    "main": "aff8cab3fa1cb49ff73b056e37251c0df4fc6451",
+    "repairComparator": "5822fb23c81f1e8444860d7cb18f372ea85c4cb1",
+    "sameCatalogOnMainAndRepairComparator": {
+      "path": "archive/data/archive2-catalog.json",
+      "gitBlob": "8a3a152ada09ad437e05dcd36be9d8edaad57655",
+      "bytes": 82019609
+    },
+    "pinnedModuleGitBlobs": {
+      "archive/archive2-core.js": {
+        "main": "46ef2c23057aab4f86150ee6968b785b631372a3",
+        "repairComparator": "4d74345f61300dc98cd7138bb781db3903b6d970"
+      },
+      "archive/archive2-workspace-core.js": {
+        "main": "2b9648925537fd49a26ce246ed17051784544fe7",
+        "repairComparator": "684cdc6744c9ed38de7ee6e0d1638515120e2c28"
+      },
+      "archive/archive2-unified-units.js": {
+        "main": "0ff4ce5c6e8378c1bc30c1717d78dd7a9f3224c5",
+        "repairComparator": "04cf37c003a94060beea477ef31b25147c4e056e"
+      },
+      "archive/archive2-workspace.js": "c5c56950d3a6dd3eab829511ef4a1f30ba1fbeb0",
+      "archive/archive2-workspace-find.js": "79ba97af514707b1c30f296c2a69afc02301f0be",
+      "archive/archive2-catalog-shards.js": "35b432163815ae282d95a3d7df0484145c617ace",
+      "tools/lib/build-archive2-catalog-shards.mjs": "d4688bae5e651ae0ef2bda4d0d5a5e3bf5cccf29",
+      "archive/data/archive2-canonical-projection-policy.json": "9b1db7cf2f64d41ffaeea17defe4cdcf76e98121"
+    },
+    "targets": [
+      {
+        "exam": "original/high/h1/2mid/25_순천고_2학기_중간_고1_기출.js",
+        "mainSourceBlob": "82b9af14da498cbdaf1180f81d1073311e9c3e88",
+        "count": 23,
+        "sourceVerified": 23,
+        "sourceHold": 0
+      },
+      {
+        "exam": "original/high/h1/2mid/25_팔마고_2학기_중간_고1_기출.js",
+        "mainSourceBlob": "b790abe1c329a94e7f8278eb554e5c40239e0887",
+        "count": 23,
+        "sourceVerified": 21,
+        "sourceHold": 2
+      },
+      {
+        "exam": "original/high/h1/2mid/25_매산여고_2학기_중간_고1_기출.js",
+        "mainSourceBlob": "bd3bd164cb7261caac86576593e9767b22120d62",
+        "count": 23,
+        "sourceVerified": 23,
+        "sourceHold": 0,
+        "distinctControl": true
+      }
+    ],
+    "filters": {
+      "finder": {
+        "grade": "고1",
+        "curriculumKey": "2022",
+        "semanticSubject": "COMMON_MATH_2"
+      },
+      "compose": {
+        "grade": "고1",
+        "originalCurriculum": "2022",
+        "semanticSubject": "COMMON_MATH_2"
+      }
+    },
+    "setup": {
+      "full": "Decode exact catalog and initialize the official C.buildFinderIndex(catalog) as Workspace installCatalogDerived does.",
+      "light": "Build common.finder through official finderPart(root, catalog), load it through official assembleFinder(common, normalizeFile), verify common/light identity and exact exam order, and install the resulting table in Workspace.",
+      "compose": "Invoke real workspaceMatches in general mode with official reconcileUnifiedFilters and the native originalCurriculum filter separately. This is a discovery check, not canonical selection eligibility or a published approval decision."
+    },
+    "sameResultOnBothCommits": {
+      "rawCoreCombinedSemanticAndCurriculumHelperHits": 0,
+      "workspaceFullFinderHits": 3,
+      "workspaceLightFinderHits": 3,
+      "workspaceFinderSubjectOnlyHits": 3,
+      "workspaceFinderWrong2015Hits": 0,
+      "workspaceFinderWrongCommonMath1Hits": 0,
+      "workspaceComposeExplicitOriginal2022DiscoveryHits": 69,
+      "workspaceComposeSubjectOnlyDiscoveryHits": 69,
+      "workspaceComposeWrong2015DiscoveryHits": 0,
+      "rawStrictCoreExplicitCourseKeyHits": 0
+    },
+    "conclusion": "No omission on the real modern Workspace exam Finder or compose discovery route, including the distinct 2025 매산여고 control. The direct raw Core helper reads missing semantic/curriculum pairs; the real Finder caller delegates to finderIdentityMatch, whose legacy index already passes 2022 and whose Unified coverage supplies COMMON_MATH_2. The raw strict courseKey path is separate and may be addressed narrowly without promoting metadata, changing source holds, or duplicating the confirmed 44 ordinary-question routing work for 순천고/팔마고.",
+    "liveDeploymentVerified": false,
+    "currentApprovalOrReleasedPaperEligibilityVerified": false,
+    "operatingEdits": 0
+  }
+}
