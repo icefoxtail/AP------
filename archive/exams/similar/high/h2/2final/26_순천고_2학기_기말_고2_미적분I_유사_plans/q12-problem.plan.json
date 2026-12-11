@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      4,
+      -3,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "1/4",
+          "1/8"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "-4": "a",
+        "-1": "b",
+        "2": "c"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-9/2",
+          "y": "13/32",
+          "unnamed": true
+        },
+        {
+          "id": "U",
+          "x": "3",
+          "y": "1/2",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "df",
+          "point": "T",
+          "text": "y=f′(x)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "dg",
+          "point": "U",
+          "text": "y=g′(x)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "a<b<0<c이고 두 도함수의 그래프가 y축 위와 (c,0)에서 만나는 그림.",
+  "sourceQuote": "삼차함수 $f(x)$의 도함수 $y=f'(x)$와 이차함수 $g(",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "상방 포물선 f′의 x절편은 a,c이고 꼭짓점 x좌표는 b이다. 두 곡선은 y축과 (c,0)에서 만난다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a<b<0<c, f′의 두 x절편 a,c와 공통 y절편을 유지한 대표 도함수 그래프. a,b,c 축 라벨을 그대로 보존한다."
+  ]
+}

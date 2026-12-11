@@ -1,0 +1,100 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-4",
+          "2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "5"
+        ]
+      },
+      {
+        "coefficients": [
+          "-3",
+          "-4",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-2",
+        "y": "5"
+      },
+      {
+        "x": "2",
+        "y": "5"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "g",
+    "domain": [
+      -3,
+      3
+    ],
+    "viewport": [
+      -3,
+      3,
+      -4,
+      16
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-2",
+        "y": "5"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "5"
+      ]
+    },
+    "sampleNote": "u=-2"
+  },
+  "caption": "최댓값이 실현되는 u=−2일 때 g의 일정한 구간은 [−2,2]이고 오른쪽 끝에서 미분가능하지 않다.",
+  "sourceQuote": "$g$는 구간의 오른쪽 끝이 늘어날 때 작아지지 않는 함수이다.\n서로",
+  "sourceConditions": [
+    {
+      "id": "C1",
+      "condition": "해설에서 f(x)=5+(x−u)²(x−2), u≤−2를 얻는다.",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "C2",
+      "condition": "등호가 성립하는 u=−2를 대표값으로 택한다.",
+      "mappedTo": [
+        "graphPlan.breakpoints[0]",
+        "graphPlan.requiredPoints[0]"
+      ]
+    },
+    {
+      "id": "C3",
+      "condition": "g=5인 평평한 구간의 길이는 4이다.",
+      "mappedTo": "graphPlan.breakpoints"
+    }
+  ],
+  "newVisualInformation": [
+    "최댓값을 이루는 u=−2에서 g의 그래프를 예시로 표시함"
+  ]
+}

@@ -109,6 +109,7 @@ window.questionBank = [
     "category": "합성함수",
     "image": "assets/images/26_순천고_2학기_기말_고1_유사/q03-problem.svg",
     "imageAlt": "함수 f와 직선 y=x의 그래프. 문자 눈금 사이의 대응이 점선으로 표시되어 있다.",
+    "imageSizeOverride": "full",
     "questionUid": "qid_v1_4e8b8d8a4f3a412dd8bb5865b34f0a90e1438531bebb51d4635b9af3f12ff0da"
   },
   {
@@ -481,6 +482,7 @@ window.questionBank = [
     "category": "역함수",
     "image": "assets/images/26_순천고_2학기_기말_고1_유사/q13-problem.svg",
     "imageAlt": "함수 f와 그 역함수 및 직선 y=x에 대하여 대칭인 점 A, B, C, D.",
+    "imageSizeOverride": "full",
     "questionUid": "qid_v1_e3c70b5d29919915587a6ab473ddea9358beb20f2e349968687bcec8c8494477"
   },
   {
@@ -642,6 +644,7 @@ window.questionBank = [
     "category": "합성함수",
     "image": "assets/images/26_순천고_2학기_기말_고1_유사/q17-problem.svg",
     "imageAlt": "함수 f와 함수 g의 구간별 그래프.",
+    "imageSizeOverride": "tall",
     "solutionImage": "assets/images/26_순천고_2학기_기말_고1_유사/q17-solution.svg",
     "questionUid": "qid_v1_f9f86b593a4c10687b50171de0b8e8aae7e1baa026bd97382631c5615d628664"
   },

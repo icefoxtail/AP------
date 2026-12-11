@@ -1,0 +1,133 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "14",
+          "12",
+          "3"
+        ]
+      },
+      {
+        "coefficients": [
+          "14",
+          "-12",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "14"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "g",
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -4,
+      4,
+      -1,
+      15
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-2",
+        "y": "2"
+      },
+      {
+        "id": "B",
+        "x": "0",
+        "y": "14"
+      },
+      {
+        "id": "C",
+        "x": "2",
+        "y": "2"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "6",
+        "intersectionX": [
+          "-2-2*sqrt(3)/3",
+          "-2+2*sqrt(3)/3",
+          "2-2*sqrt(3)/3",
+          "2+2*sqrt(3)/3"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "2",
+        "6",
+        "14"
+      ]
+    },
+    "regions": [
+      {
+        "id": "L",
+        "upper": "k",
+        "lower": "f",
+        "from": "-2-2*sqrt(3)/3",
+        "to": "-2+2*sqrt(3)/3",
+        "fill": "LIGHT",
+        "label": "S"
+      },
+      {
+        "id": "M",
+        "upper": "f",
+        "lower": "k",
+        "from": "-2+2*sqrt(3)/3",
+        "to": "2-2*sqrt(3)/3",
+        "fill": "MEDIUM",
+        "label": "T"
+      },
+      {
+        "id": "R",
+        "upper": "k",
+        "lower": "f",
+        "from": "2-2*sqrt(3)/3",
+        "to": "2+2*sqrt(3)/3",
+        "fill": "LIGHT",
+        "label": "S"
+      }
+    ]
+  },
+  "caption": "g(x)=3(|x|−2)²+2에서 k=6일 때 바깥 두 부분의 넓이 S와 가운데 넓이 T가 같다.",
+  "sourceQuote": "$\\displaystyle I=\\int_{-1}^1 f(t)\\,dt$",
+  "sourceConditions": [
+    {
+      "id": "C1",
+      "condition": "f(x)=3(x−2)²+2이고 g는 y축에 대칭이다.",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "C2",
+      "condition": "서로 다른 네 교점의 좌표는 ±(2±r), r=2√3/3이다.",
+      "mappedTo": "graphPlan.referenceLines[0].intersectionX"
+    },
+    {
+      "id": "C3",
+      "condition": "k=6일 때 바깥 넓이 S와 가운데 넓이 T가 같다.",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 확정된 k=6과 세 영역 S,T,S를 표시함"
+  ]
+}

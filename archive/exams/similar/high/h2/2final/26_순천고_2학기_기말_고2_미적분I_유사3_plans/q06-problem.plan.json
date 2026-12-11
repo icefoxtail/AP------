@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "1/2",
+          "11/2"
+        ],
+        "color": "BLUE",
+        "label": "y=-(x-1)^2+4*(x-1)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=a*(x-1)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "교점 (1,0)을 공유하는 포물선과 직선으로 둘러싸인 도형이다.",
+  "sourceQuote": "다음 그림과 같이 곡선 $y=-(x-1)^2+4(x-1)$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 y=-(x-1)^2+4(x-1)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "직선 y=a(x-1), 0<a<4. 수치 계수는 실제 조건을 만족하는 형태를 실현하며 그림에는 a로 표시한다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "공통 교점 (1,0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "shared",
+      "condition": "주어진 공통 교점은 (1,0)이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점 사이에서 포물선이 직선 위에 놓인 위치관계",
+    "공통 교점의 x=1 눈금 정보는 중복 눈금 대신 정확 좌표로 보존한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

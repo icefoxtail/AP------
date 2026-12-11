@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      1,
+      -35,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2+x*(x+6)^2",
+        "domain": [
+          "-7",
+          "1/4"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-6",
+          "0"
+        ],
+        "color": "WARM",
+        "weight": "BOLD",
+        "label": "y=2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-6",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "0",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "-1",
+          "y": "-23",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "L=6일 때 f(x)=2+x(x+6)^2와 g의 상수구간 [-6,0].",
+  "sourceQuote": "$g(t)$는 $t$까지의 함수값 중 가장 큰 값이므로 감소하지 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해설의 등호 성립 경우 L=6에서 f는 x=-6에서 극대 높이 2를 가지며 x=0에서 그 높이에 다시 도달한다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "상수구간 양 끝과 f(-1)의 위치를 함께 보인다."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -1,
+      2
+    ],
+    "curves": [
+      {
+        "id": "df",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1/4",
+          "1/8",
+          "1/8"
+        ],
+        "domain": [
+          "-7/2",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "dg",
+        "kind": "LINE",
+        "coefficients": [
+          "1/8",
+          "-1/8"
+        ],
+        "domain": [
+          "-7/2",
+          "5/2"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        1
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "2",
+          "y": "1/2",
+          "unnamed": true
+        },
+        {
+          "id": "U",
+          "x": "-2",
+          "y": "3/8",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "df",
+          "point": "T",
+          "text": "y=f′(x)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "dg",
+          "point": "U",
+          "text": "y=g′(x)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "포물선은 f의 도함수, 직선은 g의 도함수이며 두 그래프는 x좌표 −3, 1에서 만난다.",
+  "sourceQuote": "두 그래프의 교점의 $x$좌표는 $-3$, $1$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "삼차함수 f의 도함수는 상방 포물선으로 표현",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "이차함수 g의 도함수는 음의 기울기 직선으로 표현",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "두 교점의 x좌표 -3,1",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "display",
+      "condition": "계숫값이 주어지지 않은 두 도함수의 대표 개형을 같은 양의 배율 1/8로 정하여 영점·교점의 x좌표와 상대 높이 부호를 보존한다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "g′−f′의 부호를 비교하기 위한 두 도함수의 상대적 높이"
+  ]
+}
