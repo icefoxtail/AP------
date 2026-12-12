@@ -42,7 +42,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
-    "content": "`다음 등차수열의 제10항은?\n<div class=\"note-box\">$2, 5, 8, 11, ⋯$</div>`",
+    "content": "다음 등차수열의 제10항은?\n<div class=\"note-box\">$2, 5, 8, 11, ⋯$</div>",
     "choices": [
       "21",
       "23",

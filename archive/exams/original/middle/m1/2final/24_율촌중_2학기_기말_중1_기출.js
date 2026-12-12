@@ -129,7 +129,7 @@ window.questionBank = [
       "subUnit": "입체도형",
       "subUnitConfidence": "rule_inferred",
       "subUnitClassificationDepth": "complete_rule",
-      "solution": "회전체를 회전축에 수직인 평면으로 자르면 단면은 원 모양이다.\n구, 반구, 원뿔대, 원뿔, 원기둥을 회전축에 수직으로 자른 단면은 모두 원이다.\n따라서 바르게 짝지어진 것은 ‘원뿔 - 원’이므로 정답은 ④이다.",
+      "solution": "그림에 나온 구, 반구, 원뿔대, 원뿔, 원기둥의 색칠한 단면은 회전축에 수직이고 원 모양이다.\n따라서 보기 중에서 바르게 짝지어진 것은 ‘원뿔 - 원’이므로 정답은 ④이다.",
       "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
       "templateKey": "TPL_M1_ROTATION_SOLID_PERPENDICULAR_SECTION",
       "crossConceptKeys": [],
@@ -145,7 +145,7 @@ window.questionBank = [
       "difficultyEvidenceSha": "sha256:3569b9f6bf29ea1373d8e74f1e390c9631f4d86c8608bf12414a637dad661e51",
       "solutionImage": "assets/images/24_율촌중_2학기_기말_중1_기출/q3-solution.svg",
       "solutionImageAlt": "해설 그림: 원기둥, 원뿔, 원뿔대, 구, 반구 다섯 입체를 각각 회전축에 수직인 평면으로 자른 그림으로, 어느 입체든 단면(색칠한 부분)이 원 모양이다.",
-      "solutionImageCaption": "회전축에 수직인 평면으로 자른 단면은 모두 원이다.",
+      "solutionImageCaption": "그림에 나온 다섯 입체를 회전축에 수직으로 자른 색칠한 단면은 원 모양이다.",
       "solutionImageSize": "medium"
     },
     {

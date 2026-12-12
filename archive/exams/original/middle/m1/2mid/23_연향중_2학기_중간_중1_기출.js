@@ -586,7 +586,7 @@ window.questionBank = [
       "$\\overline{AB}=5\\,\\mathrm{cm}$, $\\angle A=20^\\circ$, $\\angle C=110^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "한 변과 그 양 끝의 두 각이 주어지면 ASA 또는 AAS 조건으로 삼각형이 하나로 정해진다.\n⑤는 AB=5 cm, ∠A=20°, ∠C=110°이므로 이에 해당한다.\n나머지는 각만 주어졌거나 SSA 조건이어서 하나로 정해지지 않는다.",
+    "solution": "한 변의 길이와 두 각의 크기가 주어지면 ASA 또는 AAS 조건으로 삼각형이 하나로 정해진다.\n⑤는 AB=5 cm, ∠A=20°, ∠C=110°이므로 이에 해당한다.\n①~④는 삼각형이 하나로 정해지지 않는다. ②와 ④에서는 주어진 각이 두 변의 끼인각이 아니다. ③은 세 변의 길이가 주어졌지만, $3+5<9$이므로 삼각형을 만들 수 없다.",
     "subUnitKey": "M1-05-BASIC_FIGURE",
     "subUnit": "점·선·면과 각",
     "subUnitConfidence": "rule_inferred",
