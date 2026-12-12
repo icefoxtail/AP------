@@ -235,7 +235,8 @@
     if ([
       'exams/types/high/h2/기하_110_OP=mOA+nOB를만족시키는점P가나_고2_유형은행1.js',
       'exams/types/high/h2/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1.js',
-      'exams/types/high/h2/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1.js'
+      'exams/types/high/h2/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1.js',
+      'exams/types/high/h2/미적분II_229_다항함수×지수함수의부분적분법_고2_유형은행1.js'
     ].includes(decoded)) return decoded;
     return /^exams\/[a-zA-Z0-9가-힣_\-./]+\.js$/.test(decoded) ? decoded : '';
   }

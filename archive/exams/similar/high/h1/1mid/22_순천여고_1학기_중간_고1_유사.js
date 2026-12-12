@@ -258,7 +258,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "②",
-    "solution": "상수항의 합이 같도록 두 일차식씩 짝지어 전개하면 $$ \\begin{aligned} (x+1)(x+7) &= x^2+8x+7 \\ (x+3)(x+5) &= x^2+8x+15 \\end{aligned} $$ $t=x^2+8x+11$로 치환하면 주어진 식은 $(t-4)(t+4)+k = t^2-16+k$이다. 이 식이 이차식의 제곱이 되려면 $-16+k=0$이어야 하므로 $k=16$이다.",
+    "solution": "상수항의 합이 같도록 두 일차식씩 짝지어 전개하면 $$ \\begin{aligned} (x+1)(x+7) &= x^2+8x+7 \\\\ (x+3)(x+5) &= x^2+8x+15 \\end{aligned} $$ $t=x^2+8x+11$로 치환하면 주어진 식은 $(t-4)(t+4)+k = t^2-16+k$이다. 이 식이 이차식의 제곱이 되려면 $-16+k=0$이어야 하므로 $k=16$이다.",
     "score": 3.8,
     "points": 3.8,
     "difficultyBucket": 2,
@@ -575,7 +575,7 @@ window.questionBank = [
       "$2-2i$"
     ],
     "answer": "④",
-    "solution": "$f(n)=i^n+\\dfrac{1}{i^{n+1}}$의 처음 네 항을 계산하면 $$ \\begin{aligned} f(1) &= i+\\frac{1}{i^2} = -1+i \\ f(2) &= -1+\\frac{1}{i^3} = -1+i \\ f(3) &= -i+\\frac{1}{i^4} = 1-i \\ f(4) &= 1+\\frac{1}{i^5} = 1-i \\end{aligned} $$ 주기가 $4$이고 한 주기의 합은 $f(1)+f(2)+f(3)+f(4)=0$이다. $58=4\\cdot 14+2$이므로 $$ f(1)+\\cdots+f(58) = f(1)+f(2) = (-1+i)+(-1+i) = -2+2i $$ 이다.",
+    "solution": "$f(n)=i^n+\\dfrac{1}{i^{n+1}}$의 처음 네 항을 계산하면 $$ \\begin{aligned} f(1) &= i+\\frac{1}{i^2} = -1+i \\\\ f(2) &= -1+\\frac{1}{i^3} = -1+i \\\\ f(3) &= -i+\\frac{1}{i^4} = 1-i \\\\ f(4) &= 1+\\frac{1}{i^5} = 1-i \\end{aligned} $$ 주기가 $4$이고 한 주기의 합은 $f(1)+f(2)+f(3)+f(4)=0$이다. $58=4\\cdot 14+2$이므로 $$ f(1)+\\cdots+f(58) = f(1)+f(2) = (-1+i)+(-1+i) = -2+2i $$ 이다.",
     "score": 4.1,
     "points": 4.1,
     "difficultyBucket": 2,

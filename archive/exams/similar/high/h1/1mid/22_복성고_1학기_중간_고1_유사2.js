@@ -973,7 +973,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "②",
-    "solution": "삼각형 $\\mathrm{ABC}$의 세 변을 같은 비 $3:1$로 내분하는 점 $\\mathrm{D}, \\mathrm{E}, \\mathrm{F}$를 꼭짓점으로 하는 삼각형 $\\mathrm{DEF}$의 무게중심은 삼각형 $\\mathrm{ABC}$의 무게중심과 같다.\n따라서 $\\dfrac{1+(-2)+p}{3}=2 \\implies p=7$, $\\dfrac{4+1+q}{3}=1 \\implies q=-2$이다.\n그러므로 $p+q=7+(-2)=5$이다.",
+    "solution": "세 점 $\\mathrm A,\\mathrm B,\\mathrm C$의 $x$좌표를 차례로 $a,b,c$라 하자.\n내분점의 좌표 공식에 따라 $\\mathrm D,\\mathrm E,\\mathrm F$의 $x$좌표는 차례로\n$\\dfrac{a+3b}{4},\\quad\\dfrac{b+3c}{4},\\quad\\dfrac{c+3a}{4}$이다.\n세 좌표의 합은 $\\dfrac{4a+4b+4c}{4}=a+b+c$이다.\n$y$좌표의 합도 같은 방법으로 구하면 두 삼각형에서 같다.\n무게중심의 좌표는 각 좌표의 평균이므로 두 삼각형의 무게중심은 일치한다.\n$\\dfrac{1-2+p}{3}=2$에서 $p=7$,\n$\\dfrac{4+1+q}{3}=1$에서 $q=-2$이다.\n따라서 $p+q=7-2=5$이므로 정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "삼각형의 무게중심 보존 성질을 이용한 역산 문항이다."

@@ -129,11 +129,29 @@ test("original printed-score fixtures reproduce awarded grades and retain mismat
 
 test("printed grading criteria inside prose or a note box must agree with the total", () => {
   const wangun = exam("middle/m1/2final/24_왕운중_2학기_기말_중1_수학");
-  const mismatch = extractPrintedPoints(wangun[21], 21);
+  // Preserve the pre-correction scoring breakdown from e657dccc36, question 22.
+  const oldWangun = wangun.slice();
+  oldWangun[21] = { ...wangun[21], content: wangun[21].content.replace(
+    "$Q$와 $R$을 구하는 과정: 각각 2점", "$Q, R$을 구하는 과정: 2점") };
+  const mismatch = extractPrintedPoints(oldWangun[21], 21);
   assert.equal(mismatch.reason, "SUBPART_SUM_MISMATCH");
   assert.equal(mismatch.printProof.subpart_sum_x100, 400);
   assert.deepEqual(mismatch.printProof.tags.map(tag => tag.value_x100), [600, 100, 200, 100]);
-  assert.equal(validateRubric(wangun).mode, "blocked");
+  assert.equal(validateRubric(oldWangun).mode, "blocked");
+
+  const current = validateRubric(wangun);
+  assert.deepEqual([current.mode, current.total_x100], ["actual100", 10000]);
+  const corrected = current.lines[21];
+  assert.deepEqual([corrected.fmt, corrected.cap_x100], ["essay", 600]);
+  assert.equal(corrected.proof.printProof.subpart_sum_x100, 600);
+  assert.deepEqual(corrected.proof.printProof.tags.map(tag => tag.value_x100), [600, 100, 200, 100]);
+  assert.equal(corrected.proof.printProof.tags[2].criterion_count, 2);
+  assert.equal(current.lines[23].proof.printProof.subpart_sum_x100, 400);
+  assert.equal(gradeSubmission(current.lines, fullMarks(current.lines)).official_score, 100);
+  assert.equal(extractPrintedPoints({ content: wangun[21].content.replace("각각 2점", "각각 1점") }).reason,
+    "SUBPART_SUM_MISMATCH");
+  assert.equal(extractPrintedPoints({ content: wangun[21].content.replace("$Q$와 $R$을", "$Q$를") }).reason,
+    "AMBIGUOUS_POINTS");
 
   const question = exam("high/h1/1final/26_순천고_1학기_기말_고1_기출")[22];
   const matching = extractPrintedPoints(question);

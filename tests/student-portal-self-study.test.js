@@ -181,10 +181,11 @@ test('the tracked vector filename is fetched from its original same-origin sourc
   assert.equal(view.safeExamPath(source + '?x=1'), '');
 });
 
-test('the two exact calculus filenames fetch their same-origin sources only', async () => {
+test('the exact calculus filenames fetch their same-origin sources only', async () => {
   for (const source of [
     'exams/types/high/h2/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1.js',
     'exams/types/high/h2/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1.js',
+    'exams/types/high/h2/미적분II_229_다항함수×지수함수의부분적분법_고2_유형은행1.js',
   ]) {
     const requests = [];
     const fetchImpl = async url => { requests.push(url); return { ok: true, text: async () => 'window.questionBank=[{id:1}];' }; };
