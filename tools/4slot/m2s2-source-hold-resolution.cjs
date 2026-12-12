@@ -85,9 +85,9 @@ function visualPlans(root, context) {
     if (typeof src !== 'string' || !src.startsWith(prefix) || !P.SHA.test(assets['archive/' + src] || '') ||
         (index === 0 && !(question.question ?? question.content)?.includes('src="' + src + '"'))) fail('VISUAL_SOURCE_REFS');
     const file = src.slice(prefix.length);
-    if (target === E055 ? file !== (index === 0 ? 'q02-problem.svg' : 'q2-solution.svg') :
+    if (target === E055 ? file !== 'q02-' + role + '.svg' :
         !(new RegExp('^q13-' + role + '(?:-v[1-9][0-9]*)?\\.svg$')).test(file)) fail('VISUAL_SOURCE_REFS');
-    const planFile = target === E055 ? 'q02-' + role + '.plan.json' : file.replace(/\.svg$/, '.plan.json');
+    const planFile = file.replace(/\.svg$/, '.plan.json');
     const planPath = 'archive/tools/geometry-equation/production/plans/' + stem + '/' + planFile;
     const raw = fs.readFileSync(P.safe(root, planPath));
     const plan = JSON.parse(raw);

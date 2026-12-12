@@ -55,7 +55,7 @@ function checkResolution(t, exam, fileName, uid, ordinal) {
   const allAssets = Object.fromEntries([...new Set(bank.flatMap(runtime.assetRefs))].map(rel => [rel, runtime.sha(copy(rel))]));
   for (const asset of [question.problemImageRef ?? question.images[0], question.solutionImage]) {
     const rel = asset.replace('assets/images/', 'archive/tools/geometry-equation/production/plans/').replace(/\.svg$/, '.plan.json');
-    copy(exam === 'E055' ? rel.replace('/q2-solution.', '/q02-solution.') : rel);
+    copy(rel);
   }
   const base = {
     schemaVersion: runtime.SCHEMA, records: [], pending: [],
@@ -117,6 +117,9 @@ function checkResolution(t, exam, fileName, uid, ordinal) {
   }
   assert.throws(() => H.checkScope({ ...context, sourceOrdinal: other.ordinal }, []), /NATIVE_HOLD_SCOPE/);
   if (exam === 'E055') {
+    const oldSolution = question.solutionImage.replace('/q02-solution.svg', '/q2-solution.svg');
+    assert.throws(() => H.visualPlans(root, { ...context, question: { ...question, solutionImage: oldSolution },
+      assets: { ...context.assets, ['archive/' + oldSolution]: runtime.sha('old solution') } }), /VISUAL_SOURCE_REFS/);
     for (const patch of [{ images: [] }, { content: '' }, { question: '' }, { solutionImage: question.images[0] }]) {
       assert.throws(() => H.visualPlans(root, { ...context, question: { ...question, ...patch } }), /VISUAL_SOURCE_REFS/);
     }
