@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "protocol-w3-hanyeong23-q13-current-20261212",
+  "requestSha256": "5553ce8d9f69be0d8ea8afc027b6eec0af43486ca97bba9d76adbefc0c7756c4",
+  "examUid": "23_한영고_1학기_중간_고2_대수",
+  "sourceArchiveFile": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
+  "sourceBlobSha1": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+  "sourceRawSha256": "9ab0a621456ffb70718f889ff638ffb4e035c5f39e3ad0e54a6d2ea2cea78b50",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "Codex older-high current correction independent reviewer",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-3ea9e800ca31-91c32137.json",
+        "sha256": "78777bf89b9dbb2f8e39af7870994401a58d80c160f8b8618e364b6a9206011f"
+      },
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+      },
+      {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math1-algebra.json",
+        "sha256": "f2a2853b46033c27fbdeeffaecf71765fe0530220e0c42dce2674ecd3ab74d01"
+      },
+      {
+        "path": "archive/assets/images/23_한영고_1학기_중간_고2_대수/q13-problem.svg",
+        "sha256": "620316859d2b35834971d273abe7ecd3b180d66bbcf50588fc2a7c2369d5954c"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
+        "sourceAfterBlob": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+        "sourceAfterSha256": "9ab0a621456ffb70718f889ff638ffb4e035c5f39e3ad0e54a6d2ea2cea78b50",
+        "questionCount": 21,
+        "reviewedQuestionCount": 1,
+        "author": "Codex W2/W3 exact source correction reviewer",
+        "rootIntegrator": "Codex older-high current correction independent reviewer",
+        "items": [
+          {
+            "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+            "sourceOrdinal": 13,
+            "priorSourceBlobSha1": "8d0b6186c43e0272aeb5db3d7082489e987dcad5",
+            "priorSourceEvidence": {
+              "contentFingerprint": "52a5509bf6b16032cc045391acdf23fb927ab6490ba4343fcca891e608886ebf",
+              "sourceFingerprint": "30286e6c316e7a1a2819530e5dcf7a62212e34ee7c61edd5d426784f15c2f781",
+              "textFingerprint": "28da2341f2a2108b4ea70036406d82d55cb9ce7cd24d4d0276428fa4cb06c3d2"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c"
+                }
+              ]
+            },
+            "fieldReview": {
+              "classification": "2023 고2 시험의 2015 수학I 삼각함수 그래프다. 그래프의 마루·골·간격에서 코사인 계수를 역으로 찾아 함수식을 복원한다. RPM 경로에서는 주기·진폭이며, 기존 2022 대수 표기는 실제 활용 시점에 맞춰 바로잡는다.",
+              "difficulty": "최댓값·최솟값에서 두 계수, 이웃한 마루 간격과 위치에서 두 계수를 알아내어 대입하므로 기존 승인 난이도 3을 유지한다."
+            },
+            "after": {
+              "sourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c",
+              "contentFingerprint": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60",
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "courseKey": "수학I",
+              "standardCourse": "수학I",
+              "standardUnitKey": "H15-M1-06",
+              "standardUnit": "삼각함수",
+              "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+              "subUnit": "삼각함수의 그래프",
+              "difficultyBucket": 3,
+              "problemTypeKey": "PT_FUNCTION_RECOVERY",
+              "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+              "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+              "crossConceptKeys": [],
+              "conditionKeys": [],
+              "integrationPattern": "NONE",
+              "primaryMethod": "그래프의 최고점과 최저점으로 진폭과 중심선을, 이웃한 두 마루의 간격과 위치로 주기와 수평 이동을 구한다.",
+              "decisiveStep": "최고 3, 최저 −1에서 a=2,d=1이고, 두 마루의 간격 5π/2에서 b=4/5, 첫 마루 5π/8에서 0<c<1에 따라 c=5/8이다. 5ab+8cd=13이다.",
+              "rpmPrimaryRecordId": "H2-M1-RPM-039"
+            },
+            "rpmDecision": "CORRECT",
+            "primaryMethod": "그래프의 최고점과 최저점으로 진폭과 중심선을, 이웃한 두 마루의 간격과 위치로 주기와 수평 이동을 구한다.",
+            "decisiveStep": "최고 3, 최저 −1에서 a=2,d=1이고, 두 마루의 간격 5π/2에서 b=4/5, 첫 마루 5π/8에서 0<c<1에 따라 c=5/8이다. 5ab+8cd=13이다.",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-3ea9e800ca31-91c32137.json",
+              "sha256": "78777bf89b9dbb2f8e39af7870994401a58d80c160f8b8618e364b6a9206011f"
+            }
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
+        "sourceAfterBlob": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+        "sourceAfterSha256": "9ab0a621456ffb70718f889ff638ffb4e035c5f39e3ad0e54a6d2ea2cea78b50",
+        "questionCount": 21,
+        "reviewedQuestionCount": 1,
+        "reviewer": "Codex older-high current correction independent reviewer",
+        "items": [
+          {
+            "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+            "sourceOrdinal": 13,
+            "priorSourceBlobSha1": "8d0b6186c43e0272aeb5db3d7082489e987dcad5",
+            "priorSourceEvidence": {
+              "contentFingerprint": "52a5509bf6b16032cc045391acdf23fb927ab6490ba4343fcca891e608886ebf",
+              "sourceFingerprint": "30286e6c316e7a1a2819530e5dcf7a62212e34ee7c61edd5d426784f15c2f781",
+              "textFingerprint": "28da2341f2a2108b4ea70036406d82d55cb9ce7cd24d4d0276428fa4cb06c3d2"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c"
+                }
+              ]
+            },
+            "fieldReview": {
+              "classification": "2023 고2 시험의 2015 수학I 삼각함수 그래프다. 그래프의 마루·골·간격에서 코사인 계수를 역으로 찾아 함수식을 복원한다. RPM 경로에서는 주기·진폭이며, 기존 2022 대수 표기는 실제 활용 시점에 맞춰 바로잡는다.",
+              "difficulty": "최댓값·최솟값에서 두 계수, 이웃한 마루 간격과 위치에서 두 계수를 알아내어 대입하므로 기존 승인 난이도 3을 유지한다."
+            },
+            "after": {
+              "sourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c",
+              "contentFingerprint": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60",
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "courseKey": "수학I",
+              "standardCourse": "수학I",
+              "standardUnitKey": "H15-M1-06",
+              "standardUnit": "삼각함수",
+              "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+              "subUnit": "삼각함수의 그래프",
+              "difficultyBucket": 3,
+              "problemTypeKey": "PT_FUNCTION_RECOVERY",
+              "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+              "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+              "crossConceptKeys": [],
+              "conditionKeys": [],
+              "integrationPattern": "NONE",
+              "primaryMethod": "그래프의 최고점과 최저점으로 진폭과 중심선을, 이웃한 두 마루의 간격과 위치로 주기와 수평 이동을 구한다.",
+              "decisiveStep": "최고 3, 최저 −1에서 a=2,d=1이고, 두 마루의 간격 5π/2에서 b=4/5, 첫 마루 5π/8에서 0<c<1에 따라 c=5/8이다. 5ab+8cd=13이다.",
+              "rpmPrimaryRecordId": "H2-M1-RPM-039"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+      "sourceArchiveFile": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c",
+      "contentFingerprint": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60",
+      "standardCourse": "수학I",
+      "standardUnitKey": "H15-M1-06",
+      "standardUnit": "삼각함수",
+      "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+      "subUnit": "삼각함수의 그래프",
+      "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+      "problemTypeKey": "PT_FUNCTION_RECOVERY",
+      "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:FUNCTIONS_GRAPHS@1.0.16:exam-final_qa-v2:protocol-w3-hanyeong23-q13-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-3ea9e800ca31-91c32137.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학I",
+      "level": "중",
+      "rpmL1": "삼각함수",
+      "rpmL2": "삼각함수의 그래프",
+      "rpmL3": "그래프 변환",
+      "rpmL4": "주기·진폭",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "그래프의 최고점과 최저점으로 진폭과 중심선을, 이웃한 두 마루의 간격과 위치로 주기와 수평 이동을 구한다.",
+      "decisiveStep": "최고 3, 최저 −1에서 a=2,d=1이고, 두 마루의 간격 5π/2에서 b=4/5, 첫 마루 5π/8에서 0<c<1에 따라 c=5/8이다. 5ab+8cd=13이다.",
+      "L1": "삼각함수",
+      "L2": "삼각함수의 그래프",
+      "L3": "함수식 구하기",
+      "L4": "그래프의 특징으로 함수식 구하기",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "FUNCTIONS_GRAPHS",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "rpmPrimaryRecordId": "H2-M1-RPM-039"
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+      "legacyQKey": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js_13",
+      "sourceArchiveFile": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+      "sourceOrdinal": 13,
+      "metadataBefore": {
+        "sourceFingerprint": "30286e6c316e7a1a2819530e5dcf7a62212e34ee7c61edd5d426784f15c2f781",
+        "contentFingerprint": "52a5509bf6b16032cc045391acdf23fb927ab6490ba4343fcca891e608886ebf"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "30286e6c316e7a1a2819530e5dcf7a62212e34ee7c61edd5d426784f15c2f781"
+      },
+      "after": {
+        "sourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c",
+        "contentFingerprint": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "dc7b9967a6a6e467fc60aefd639b9fd02a3c1076",
+        "reviewedSourceBlobSha1": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+        "reviewedSourceSha256": "9ab0a621456ffb70718f889ff638ffb4e035c5f39e3ad0e54a6d2ea2cea78b50",
+        "reviewCommitSourceBlobSha1": "fe7312fffda85e9fd965e149cbbfd2d556036105",
+        "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+        "sourceOrdinal": 13,
+        "reviewer": "Codex older-high current correction independent reviewer",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "f91c4bfe9459ac5feb773458e94f9c9e896982cad8499534e221c836591626b2",
+        "targetedCorrection": {
+          "reviewSha256": "4e94b73de295e03ea41caa1e00f9a33642068cf463baefda51666a2f22fb9498",
+          "independentReviewSha256": "205506a696fcd5edc90fac1e40f1c5ef99305059be74ee36393d98b96356135f",
+          "priorSourceBlobSha1": "8d0b6186c43e0272aeb5db3d7082489e987dcad5",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-3ea9e800ca31-91c32137.json",
+            "sha256": "78777bf89b9dbb2f8e39af7870994401a58d80c160f8b8618e364b6a9206011f"
+          }
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_e33beeff1af18c36c9aedf9a02a051f970512cc88527709d2d6327b92a129489",
+      "sourceArchiveFile": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c",
+      "contentFingerprint": "3f8a02d6c6d3279c2f3196689653a70a166384709a26b7f767d90df3e6932d60",
+      "standardCourse": "수학I",
+      "standardUnitKey": "H15-M1-06",
+      "standardUnit": "삼각함수",
+      "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+      "subUnit": "삼각함수의 그래프",
+      "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
+      "problemTypeKey": "PT_FUNCTION_RECOVERY",
+      "templateKey": "TPL_FUNCTION_FORM_FROM_GRAPH",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:FUNCTIONS_GRAPHS@1.0.16:exam-final_qa-v2:protocol-w3-hanyeong23-q13-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-3ea9e800ca31-91c32137.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학I",
+      "level": "중",
+      "rpmL1": "삼각함수",
+      "rpmL2": "삼각함수의 그래프",
+      "rpmL3": "그래프 변환",
+      "rpmL4": "주기·진폭",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "그래프의 최고점과 최저점으로 진폭과 중심선을, 이웃한 두 마루의 간격과 위치로 주기와 수평 이동을 구한다.",
+      "decisiveStep": "최고 3, 최저 −1에서 a=2,d=1이고, 두 마루의 간격 5π/2에서 b=4/5, 첫 마루 5π/8에서 0<c<1에 따라 c=5/8이다. 5ab+8cd=13이다.",
+      "L1": "삼각함수",
+      "L2": "삼각함수의 그래프",
+      "L3": "함수식 구하기",
+      "L4": "그래프의 특징으로 함수식 구하기",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "FUNCTIONS_GRAPHS",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "rpmPrimaryRecordId": "H2-M1-RPM-039",
+      "sourceIdentity": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js#13",
+      "approvedSourceFingerprint": "24f0e36aa67e343a08bb09ac034df952f189e3dd9bd073c942bdd5f2bd40ed5c",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/algebra-2022-v1.json",
+      "sha256": "c8d5f8bb89f2d159c24b46c017bf1bb1701abafd99473465805a509836cd8ac7"
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/functions-graphs-v1.json",
+      "sha256": "8957cb2f6862322987ed8584b9f7e3ea7e7b3af20f09f07796a4c76a8e68a5ae"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "b35b95fbc7f872355ca4d64b25705995db8b36cedcf639dbe639187142492d7d"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.source-review-binding.json",
+      "sha256": "159120a3c768d1df397f5cd262d0cc5eef690f6869c9fae5669d4ad7b7eb3f03"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 21
+}

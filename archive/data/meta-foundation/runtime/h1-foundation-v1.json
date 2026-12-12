@@ -130,7 +130,9 @@
     "reviewedExam_luna-cls-ea05e5d9efe3-43cd8f28": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-ea05e5d9efe3-43cd8f28.json",
     "reviewedExam_yeosu-girls-h1-similar-q12-classification-20261207": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/yeosu-girls-h1-similar-q12-classification-20261207.json",
     "reviewedExam_req-rpmpath-dot4498l2-r476": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/req-rpmpath-dot4498l2-r476.json",
-    "reviewedExam_req-rpmpath-dot4498l2-r498": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/req-rpmpath-dot4498l2-r498.json"
+    "reviewedExam_req-rpmpath-dot4498l2-r498": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/req-rpmpath-dot4498l2-r498.json",
+    "reviewedExam_w2-text30-96dac2b4-q18": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.json",
+    "reviewedExam_w2-text30-c0e87e74-q10": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-c0e87e74-q10.json"
   },
   "counts": {
     "records": 1546,
@@ -146,7 +148,7 @@
     "runtimeSelectable": 650,
     "automaticEligibleExpected": 1102,
     "catalogUidDirectJoin": 1170,
-    "taxonomyRows": 240,
+    "taxonomyRows": 241,
     "l3ProblemTypeCount": 32,
     "l4TemplateCount": 61,
     "crossConceptReferenceCount": 233,
@@ -3458,12 +3460,25 @@
       "L1": "행렬",
       "L2": "행렬",
       "L3": "행렬의 거듭제곱과 항등관계",
+      "L4": "행렬 거듭제곱 명제",
+      "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+      "templateKey": "TPL_H1_MATRIX_POWER_IDENTITY_POWER_CLAIMS",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "공통수학1",
+      "L1": "행렬",
+      "L2": "행렬",
+      "L3": "행렬의 거듭제곱과 항등관계",
       "L4": "행렬 거듭제곱의 주기",
       "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
       "templateKey": "TPL_H1_MATRIX_POWER_PERIOD",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 10
+      "supportingItemCount": 9
     },
     {
       "curriculumKey": "2022",
@@ -41535,8 +41550,8 @@
       "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
       "sourceOrdinal": 18,
       "sourceQuestionNo": "18",
-      "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
-      "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d",
+      "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+      "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
       "standardCourse": "수학(상)",
       "standardUnitKey": "H15-SA-03",
       "standardUnit": "인수분해",
@@ -41546,24 +41561,26 @@
       "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
       "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
       "difficultyBucket": 3,
-      "tagConfidence": "independent_review2",
+      "tagConfidence": "approved_final_qa",
       "tagStatus": "reviewed_pass",
       "metadataStatus": "approved_semantic_review",
       "fieldStatus": {
-        "standardUnit": "approved_review2",
-        "subUnit": "approved_review2",
-        "concept": "approved_review2",
-        "problemType": "approved_review2",
-        "template": "approved_review2",
-        "difficulty": "approved_review2",
-        "crossConcept": "approved_review2",
-        "condition": "approved_review2",
-        "integrationPattern": "approved_review2"
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.10:exam-review2-v2:luna-cls-afae2b14e236-f7c6a511",
+      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.16:exam-final_qa-v2:w2-text30-96dac2b4-q18",
       "approvalEvidence": [
         "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
-        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json"
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.source-review-binding.json"
       ],
       "difficultyConfidence": "low",
       "difficultyBoundaryFlag": "B34",
@@ -41582,26 +41599,26 @@
       "rpmL3": "인수분해의 활용",
       "rpmL4": "조건식",
       "rpmSemanticStatus": "FINAL",
-      "primaryMethod": "주어진 다항식을 x(x-y)²-z(x-y)² 꼴로 묶어 소수 조건과 값 20을 적용한다.",
-      "decisiveStep": "식은 (x-z)(x-y)²이므로 소수인 x,y,z의 가능한 차를 대입해 합을 정한다.",
+      "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+      "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
       "L1": "다항식",
       "L2": "인수분해",
       "L3": "다항식의 인수분해",
       "L4": "인수분해 구조의 활용",
       "reviewStatus": "reviewed_pass",
-      "metadataApprovalType": "REVIEW2",
+      "metadataApprovalType": "FINAL_QA",
       "foundationTaxonomyStatus": "CONFIRMED",
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "H1_FOUNDATION",
-      "metaFoundationPackVersion": "1.0.10",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "sourceIdentity": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js#18",
-      "approvedSourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+      "approvedSourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
       "legacyLevel": "상",
       "runtimeSelectable": true
     },
@@ -70760,8 +70777,8 @@
       "sourceArchiveFile": "similar/high/h1/1final/25_금당고_1학기_기말_고1_심화.js",
       "sourceOrdinal": 10,
       "sourceQuestionNo": "10",
-      "sourceFingerprint": "3801bd126e9a98f320a2a8242199b14214f34d626e785c98486f751c38cc6fd5",
-      "contentFingerprint": "c16c358f99d0724d26bb556ec0ac7fed718d3b7f3efe3b138b21a32f30f35896",
+      "sourceFingerprint": "b413329014e6a46717feed6e677ebb4be5384b98593c6714cfa31ea3ae189540",
+      "contentFingerprint": "29fa59397eeb5f58444379e56d2a30babf95a1417d117922b72fcb47b1c709af",
       "standardCourse": "공통수학1",
       "standardUnitKey": "H22-C-09",
       "standardUnit": "행렬과 그 연산",
@@ -70769,26 +70786,28 @@
       "subUnit": "행렬과 그 연산 핵심 개념",
       "conceptClusterKey": "H22-C-09-CORE",
       "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
-      "templateKey": "TPL_H1_MATRIX_POWER_PERIOD",
+      "templateKey": "TPL_H1_MATRIX_POWER_IDENTITY_POWER_CLAIMS",
       "difficultyBucket": 3,
-      "tagConfidence": "independent_review2",
+      "tagConfidence": "approved_final_qa",
       "tagStatus": "reviewed_pass",
       "metadataStatus": "approved_semantic_review",
       "fieldStatus": {
-        "standardUnit": "approved_review2",
-        "subUnit": "approved_review2",
-        "concept": "approved_review2",
-        "problemType": "approved_review2",
-        "template": "approved_review2",
-        "difficulty": "approved_review2",
-        "crossConcept": "approved_review2",
-        "condition": "approved_review2",
-        "integrationPattern": "approved_review2"
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.10:exam-review2-v2:luna-cls-2248c88c398d-4ccad716",
+      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.16:exam-final_qa-v2:w2-text30-c0e87e74-q10",
       "approvalEvidence": [
         "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
-        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-2248c88c398d-4ccad716.json"
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-2248c88c398d-4ccad716.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-c0e87e74-q10.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-c0e87e74-q10.source-review-binding.json"
       ],
       "difficultyConfidence": "low",
       "difficultyBoundaryFlag": "B34",
@@ -70805,26 +70824,85 @@
       "rpmL3": "행렬의 성질",
       "rpmL4": "곱셈의 성질",
       "rpmSemanticStatus": "FINAL",
-      "primaryMethod": "각 행렬 조건을 반례 행렬로 검토하고 가역 행렬인 경우와 아닌 경우를 구분한다.",
-      "decisiveStep": "실수 2차 정사각 행렬에서 AB=E이면 A,B가 역행렬 관계라 BA=E도 성립하며 ㄱ,ㄴ은 반례가 있다.",
+      "primaryMethod": "곱의 순서를 보존해 전개하고 비영 멱영행렬 반례와 곱이 항등행렬이 되는 경우를 검토한다.",
+      "decisiveStep": "ㄱ은 −AB+BA=O에서 참, ㄴ은 비영 멱영행렬로 거짓, ㄷ은 역 관계로 참이므로 ㄱ과 ㄷ이다.",
       "L1": "행렬",
       "L2": "행렬",
       "L3": "행렬의 거듭제곱과 항등관계",
-      "L4": "행렬 거듭제곱의 주기",
+      "L4": "행렬 거듭제곱 명제",
       "reviewStatus": "reviewed_pass",
-      "metadataApprovalType": "REVIEW2",
+      "metadataApprovalType": "FINAL_QA",
       "foundationTaxonomyStatus": "CONFIRMED",
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "H1_FOUNDATION",
-      "metaFoundationPackVersion": "1.0.10",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 2,
+        "requestId": "w2-geumdang25-q10-type-amendment-20261212",
+        "judge": "codex-exec-w2-current",
+        "rationale": "교환법칙을 가정하지 않고 전개하며, 제곱하면 영행렬이 되는 영 아닌 행렬을 반례로 들고, 두 정사각행렬의 곱이 항등행렬이면 역순도 항등행렬임을 보인다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "공통수학1",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "b413329014e6a46717feed6e677ebb4be5384b98593c6714cfa31ea3ae189540",
+        "judgedContentFingerprint": "29fa59397eeb5f58444379e56d2a30babf95a1417d117922b72fcb47b1c709af",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "6e5ca9578ff64b3ea5c877e2aacc5bc3918fa05b144258f14acaace611daafcb",
+        "resultSource": {
+          "branch": "codex/w3-ops-closeout-20261212",
+          "commit": "f9563c0f82138cc780410d963c7e4cd46c0d194a",
+          "file": "archive/exams/similar/high/h1/1final/25_금당고_1학기_기말_고1_심화.js"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-geumdang25-q10-type-amendment-20261212.json",
+        "priorType": {
+          "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+          "templateKey": "TPL_H1_MATRIX_POWER_PERIOD",
+          "problemTypeStatus": "approved_review2",
+          "templateStatus": "approved_review2"
+        },
+        "amendment": {
+          "priorTypeStateSha256": "01d33939962eb14d3a153afb5bf1c3437f8a8098252bd332902ba1ec12429293",
+          "priorValues": {
+            "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+            "templateKey": "TPL_H1_MATRIX_POWER_PERIOD"
+          },
+          "unchangedRowSha256": "fd56733b75f0a1a598827321b81bd6571f195011bd1756e76aa78aa29254f56d",
+          "reviewers": [
+            {
+              "role": "AUTHOR",
+              "reviewer": "codex-exec-w2-current",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-geumdang25-q10-type-amendment-20261212/author.json",
+                "sha256": "da3ebf2492444a100e77076452d5f8b6143c894faf8ded402ba7b336a364096c"
+              }
+            },
+            {
+              "role": "INDEPENDENT",
+              "reviewer": "codex-exec-svg",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-geumdang25-q10-type-amendment-20261212/independent.json",
+                "sha256": "64760bde320a8789ae7deb89c1450a7997e6405691c56df4b452b1a45d3136fd"
+              }
+            }
+          ]
+        }
+      },
       "sourceIdentity": "similar/high/h1/1final/25_금당고_1학기_기말_고1_심화.js#10",
-      "approvedSourceFingerprint": "3801bd126e9a98f320a2a8242199b14214f34d626e785c98486f751c38cc6fd5",
+      "approvedSourceFingerprint": "b413329014e6a46717feed6e677ebb4be5384b98593c6714cfa31ea3ae189540",
       "legacyLevel": "상",
       "runtimeSelectable": true
     },
@@ -118166,8 +118244,15 @@
         ]
       },
       {
+        "key": "TPL_H1_MATRIX_POWER_IDENTITY_POWER_CLAIMS",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_9f5d923ded2406eb80995e1f92c181ad3b79f462358d5b46bbc9ee1a3c09d9ce"
+        ]
+      },
+      {
         "key": "TPL_H1_MATRIX_POWER_PERIOD",
-        "count": 10,
+        "count": 9,
         "questionUids": [
           "qid_v1_001d995fe5041ccc8fec7a28e23f94447e10b31bcb4c1bd161966a9adb93a6fe",
           "qid_v1_043dfcf4899c69f665dd7961825775cbc49f3c25cf5a0ff03bc71bd965cf15d0",
@@ -118177,7 +118262,6 @@
           "qid_v1_73550f9bb110998958e2eba5ea6cca2a28e47daff001c72290deb26098081bdb",
           "qid_v1_7bfbe4370b425525d27584eadac162bb8cfde9bab66c3c786f1577d97a6dc5ea",
           "qid_v1_8bec6c1e6c3adab2f32b0b9a1409c992725bdf5bfe0e33501dd6ecf3e7d4a4ba",
-          "qid_v1_9f5d923ded2406eb80995e1f92c181ad3b79f462358d5b46bbc9ee1a3c09d9ce",
           "qid_v1_ab7a12daf378888c5dc3efc046fbf2adfd2351e69605af7fa4ed07e25c028d4b"
         ]
       },

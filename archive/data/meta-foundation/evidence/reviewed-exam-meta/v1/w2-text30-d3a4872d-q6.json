@@ -1,0 +1,504 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-text30-d3a4872d-q6",
+  "requestSha256": "378162305593669b715ada8944d894acffbc0a45e78ae4a96055385f3e2e5733",
+  "examUid": "19_매산고_1학기_중간_고2_수학I",
+  "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
+  "sourceBlobSha1": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+  "sourceRawSha256": "925bdf9fc1ca2d1c0b75803349656132a8ffff54293063d4198934ecd8524a0e",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "codex-exec-w2-rebind-text30",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.json",
+        "sha256": "d2bcd033239962584b79a2503c046329d2760b01fd69155d04239cfc96b1ff90"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.parent-labels.json",
+        "sha256": "9c27ab3b0e0dce14389f07cf3a6e1d1d2bf4c3fa27256569ea923ed5762073c8"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-root-real-display-70-20261212.json",
+        "sha256": "259eaeb653ea4d2a40fe2b958707e5a07bffee868310df6bc6e862f6a897c3b6"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
+        "sourceAfterBlob": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+        "sourceAfterSha256": "925bdf9fc1ca2d1c0b75803349656132a8ffff54293063d4198934ecd8524a0e",
+        "questionCount": 20,
+        "reviewedQuestionCount": 1,
+        "author": "icefoxtail (published source correction commits)",
+        "rootIntegrator": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+            "sourceOrdinal": 6,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "②의 실수 세제곱근을 명시해 의미를 고정했다. −64의 실수 세제곱근은 −4, 짝수 n에서 xⁿ=−1의 실근은 없어 ⑤가 유일한 거짓. 유형은 이미 현행 발문에 승인됐지만 primaryMethod/decisiveStep에 무관한 등차수열 문제 풀이가 들어 있다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 2을 현행 문항에서도 유지한다."
+            },
+            "primaryMethod": "거듭제곱근을 정의에 따라 검토하고 지수의 홀짝에 따른 실근 개수를 비교한다.",
+            "decisiveStep": "짝수 n에서 실수 t의 tⁿ은 음수가 될 수 없으므로 −1의 실수 n제곱근이 두 개라는 ⑤만 거짓이다.",
+            "after": {
+              "sourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+              "contentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc",
+              "standardCourse": "수학I",
+              "standardUnitKey": "H15-M1-01",
+              "subUnitKey": "H15-M1-01-EXPONENT",
+              "problemTypeKey": "PT_H22A_01_ROOT_REAL",
+              "templateKey": "TPL_H22A_01_ROOT_REAL_068",
+              "difficultyBucket": 2,
+              "crossConceptKeys": [],
+              "conditionKeys": [],
+              "integrationPattern": "NONE",
+              "primaryMethod": "거듭제곱근을 정의에 따라 검토하고 지수의 홀짝에 따른 실근 개수를 비교한다.",
+              "decisiveStep": "짝수 n에서 실수 t의 tⁿ은 음수가 될 수 없으므로 −1의 실수 n제곱근이 두 개라는 ⑤만 거짓이다."
+            },
+            "priorSourceBlobSha1": "9da649292f1777dff8bbc857363e08b7c8b1ad35",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.json",
+              "sha256": "d2bcd033239962584b79a2503c046329d2760b01fd69155d04239cfc96b1ff90"
+            },
+            "correctionCommit": "95bdfa1acbbf299852573063c5ae89c296082529",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "e3d9e2df243bfa46e6043302cf62200f2f758deb8611823370b5433e4821e47f",
+              "contentFingerprint": "2d6fd8bfd092068313887bc54455821cdfa869457f712e6bccba889e8fb8cde4",
+              "textFingerprint": "d951534c9d0a52dbe3bd214077b07663121028b27dcde50d3c6bf6376ef57295"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef"
+                }
+              ]
+            },
+            "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+            "repairAudit": [
+              {
+                "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-1.jsonl",
+                "line": 61,
+                "commit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a"
+              }
+            ]
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
+        "sourceAfterBlob": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+        "sourceAfterSha256": "925bdf9fc1ca2d1c0b75803349656132a8ffff54293063d4198934ecd8524a0e",
+        "questionCount": 20,
+        "reviewedQuestionCount": 1,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+            "sourceOrdinal": 6,
+            "priorSourceBlobSha1": "9da649292f1777dff8bbc857363e08b7c8b1ad35",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "e3d9e2df243bfa46e6043302cf62200f2f758deb8611823370b5433e4821e47f",
+              "contentFingerprint": "2d6fd8bfd092068313887bc54455821cdfa869457f712e6bccba889e8fb8cde4",
+              "textFingerprint": "d951534c9d0a52dbe3bd214077b07663121028b27dcde50d3c6bf6376ef57295"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef"
+                }
+              ]
+            },
+            "after": {
+              "sourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+              "contentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc",
+              "standardCourse": "수학I",
+              "standardUnitKey": "H15-M1-01",
+              "subUnitKey": "H15-M1-01-EXPONENT",
+              "problemTypeKey": "PT_H22A_01_ROOT_REAL",
+              "templateKey": "TPL_H22A_01_ROOT_REAL_068",
+              "difficultyBucket": 2,
+              "crossConceptKeys": [],
+              "conditionKeys": [],
+              "integrationPattern": "NONE",
+              "primaryMethod": "거듭제곱근을 정의에 따라 검토하고 지수의 홀짝에 따른 실근 개수를 비교한다.",
+              "decisiveStep": "짝수 n에서 실수 t의 tⁿ은 음수가 될 수 없으므로 −1의 실수 n제곱근이 두 개라는 ⑤만 거짓이다."
+            },
+            "fieldReview": {
+              "classification": "②의 실수 세제곱근을 명시해 의미를 고정했다. −64의 실수 세제곱근은 −4, 짝수 n에서 xⁿ=−1의 실근은 없어 ⑤가 유일한 거짓. 유형은 이미 현행 발문에 승인됐지만 primaryMethod/decisiveStep에 무관한 등차수열 문제 풀이가 들어 있다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 2을 현행 문항에서도 유지한다."
+            },
+            "independentRootMathProof": true
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+      "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": 6,
+      "sourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+      "contentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc",
+      "standardCourse": "수학I",
+      "standardUnitKey": "H15-M1-01",
+      "standardUnit": "지수의 뜻과 성질",
+      "subUnitKey": "H15-M1-01-EXPONENT",
+      "subUnit": "지수의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_H22A_01_ROOT_REAL",
+      "templateKey": "TPL_H22A_01_ROOT_REAL_068",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:ALGEBRA_2022@1.0.5:exam-final_qa-v2:w2-text30-d3a4872d-q6",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-d3a4872d-q6.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-d3a4872d-q6.source-review-binding.json"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학I",
+      "rpmL1": "지수함수와 로그함수",
+      "rpmL2": "지수",
+      "rpmL3": "거듭제곱근",
+      "rpmL4": "실수 조건",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "거듭제곱근을 정의에 따라 검토하고 지수의 홀짝에 따른 실근 개수를 비교한다.",
+      "decisiveStep": "짝수 n에서 실수 t의 tⁿ은 음수가 될 수 없으므로 −1의 실수 n제곱근이 두 개라는 ⑤만 거짓이다.",
+      "L1": "지수함수와 로그함수",
+      "L2": "지수",
+      "L3": "거듭제곱근",
+      "L4": "실수 조건",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "ALGEBRA_2022",
+      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 2,
+        "requestId": "w2-root-real-display-70-20261212",
+        "judge": "codex-exec-w2-current",
+        "rationale": "① 0의 제곱근은 0, ② (−4)³=−64, ③ 실수 세제곱근은 세제곱의 역, ④ 홀수 거듭제곱은 단사라 −8의 실수 세제곱근은 −2 하나다. ⑤는 짝수 n에서 tⁿ≥0으로 tⁿ=−1의 실근이 0개여서 거짓이다. 결정 단계는 근의 정수성 대신 거듭제곱근의 실수 존재 조건과 홀짝 판별이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학I",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+        "judgedContentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "59eb25e283a9c9f8e9f130fbbc83813193977e2a2afb5c51c94a26935a1de1d2",
+        "resultSource": {
+          "branch": "codex/w3-ops-closeout-20261212",
+          "commit": "0e06dd134105d7d8f81c330dd5bf5bf41d28b495",
+          "file": "archive/exams/original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 학년이 달라도 같은 형태의 유형은 기존 키를 재사용하고 그 학년 연결을 추가한다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-root-real-display-70-20261212.json",
+        "priorType": {
+          "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
+          "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT",
+          "problemTypeStatus": "approved_review2",
+          "templateStatus": "approved_review2"
+        },
+        "amendment": {
+          "priorTypeStateSha256": "e4dcf64aa0fff0e2ea117f765679bb78f4f7060d59e2bd3492566aa0f6a72665",
+          "priorValues": {
+            "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
+            "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT"
+          },
+          "unchangedRowSha256": "fbbfea8aa885b070993c734126faef0af09de82c25f1fdb1326dd02a9087f6ad",
+          "reviewers": [
+            {
+              "role": "AUTHOR",
+              "reviewer": "codex-exec-w2-current",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-root-real-display-70-20261212/author.json",
+                "sha256": "51ad2cfa35240c226a29744583f375bc2166c6158f7b5e5dc330c9b3c4c33f0d"
+              }
+            },
+            {
+              "role": "INDEPENDENT",
+              "reviewer": "codex-root-independent-real-root-math",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-root-real-display-70-20261212/independent.json",
+                "sha256": "eb9fcbcb2d76deaf368393b686d84a197a08c7e0caa0458a442a8d3f50e236f0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+      "legacyQKey": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js_6",
+      "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": 6,
+      "sourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+      "sourceOrdinal": 6,
+      "metadataBefore": {
+        "sourceFingerprint": "e3d9e2df243bfa46e6043302cf62200f2f758deb8611823370b5433e4821e47f",
+        "contentFingerprint": "2d6fd8bfd092068313887bc54455821cdfa869457f712e6bccba889e8fb8cde4"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "e3d9e2df243bfa46e6043302cf62200f2f758deb8611823370b5433e4821e47f"
+      },
+      "after": {
+        "sourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+        "contentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+        "reviewedSourceBlobSha1": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+        "reviewedSourceSha256": "925bdf9fc1ca2d1c0b75803349656132a8ffff54293063d4198934ecd8524a0e",
+        "reviewCommitSourceBlobSha1": "d3a4872d593d0718cd1e6c3f9fc56199d7a81b69",
+        "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+        "sourceOrdinal": 6,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "d2e8516a54462da41319323112a7b656e05fd928cd214ed5ac5d01155d66c2a6",
+        "targetedCorrection": {
+          "reviewSha256": "8bfc3dfae0ea3cc34360b2eb6d4a815ddb19ff229f3c2d0b8b92c3803f4e023e",
+          "independentReviewSha256": "c13c4e6a84c6cfb465d728fff0849ee26711f540c84c4f5fdba01bec9c9eb96d",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.json",
+            "sha256": "d2bcd033239962584b79a2503c046329d2760b01fd69155d04239cfc96b1ff90"
+          },
+          "priorSourceBlobSha1": "9da649292f1777dff8bbc857363e08b7c8b1ad35"
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
+      "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "sourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+      "contentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc",
+      "standardCourse": "수학I",
+      "standardUnitKey": "H15-M1-01",
+      "standardUnit": "지수의 뜻과 성질",
+      "subUnitKey": "H15-M1-01-EXPONENT",
+      "subUnit": "지수의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_H22A_01_ROOT_REAL",
+      "templateKey": "TPL_H22A_01_ROOT_REAL_068",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:ALGEBRA_2022@1.0.5:exam-final_qa-v2:w2-text30-d3a4872d-q6",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-d3a4872d-q6.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-d3a4872d-q6.source-review-binding.json"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학I",
+      "rpmL1": "지수함수와 로그함수",
+      "rpmL2": "지수",
+      "rpmL3": "거듭제곱근",
+      "rpmL4": "실수 조건",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "거듭제곱근을 정의에 따라 검토하고 지수의 홀짝에 따른 실근 개수를 비교한다.",
+      "decisiveStep": "짝수 n에서 실수 t의 tⁿ은 음수가 될 수 없으므로 −1의 실수 n제곱근이 두 개라는 ⑤만 거짓이다.",
+      "L1": "지수함수와 로그함수",
+      "L2": "지수",
+      "L3": "거듭제곱근",
+      "L4": "실수 조건",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "ALGEBRA_2022",
+      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 2,
+        "requestId": "w2-root-real-display-70-20261212",
+        "judge": "codex-exec-w2-current",
+        "rationale": "① 0의 제곱근은 0, ② (−4)³=−64, ③ 실수 세제곱근은 세제곱의 역, ④ 홀수 거듭제곱은 단사라 −8의 실수 세제곱근은 −2 하나다. ⑤는 짝수 n에서 tⁿ≥0으로 tⁿ=−1의 실근이 0개여서 거짓이다. 결정 단계는 근의 정수성 대신 거듭제곱근의 실수 존재 조건과 홀짝 판별이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학I",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+        "judgedContentFingerprint": "0501ae834ad7f6f85b3ae063489f7252effe85626004d8f8174f8ea5d0334fdc",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "59eb25e283a9c9f8e9f130fbbc83813193977e2a2afb5c51c94a26935a1de1d2",
+        "resultSource": {
+          "branch": "codex/w3-ops-closeout-20261212",
+          "commit": "0e06dd134105d7d8f81c330dd5bf5bf41d28b495",
+          "file": "archive/exams/original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 학년이 달라도 같은 형태의 유형은 기존 키를 재사용하고 그 학년 연결을 추가한다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-root-real-display-70-20261212.json",
+        "priorType": {
+          "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
+          "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT",
+          "problemTypeStatus": "approved_review2",
+          "templateStatus": "approved_review2"
+        },
+        "amendment": {
+          "priorTypeStateSha256": "e4dcf64aa0fff0e2ea117f765679bb78f4f7060d59e2bd3492566aa0f6a72665",
+          "priorValues": {
+            "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
+            "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT"
+          },
+          "unchangedRowSha256": "fbbfea8aa885b070993c734126faef0af09de82c25f1fdb1326dd02a9087f6ad",
+          "reviewers": [
+            {
+              "role": "AUTHOR",
+              "reviewer": "codex-exec-w2-current",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-root-real-display-70-20261212/author.json",
+                "sha256": "51ad2cfa35240c226a29744583f375bc2166c6158f7b5e5dc330c9b3c4c33f0d"
+              }
+            },
+            {
+              "role": "INDEPENDENT",
+              "reviewer": "codex-root-independent-real-root-math",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-root-real-display-70-20261212/independent.json",
+                "sha256": "eb9fcbcb2d76deaf368393b686d84a197a08c7e0caa0458a442a8d3f50e236f0"
+              }
+            }
+          ]
+        }
+      },
+      "sourceIdentity": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js#6",
+      "approvedSourceFingerprint": "64eba532e61e74baece17b36ab15607c582b28bd2ebd91b881dcaf015396c3ef",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/exponents-logarithms-v1.json",
+      "sha256": "887ad58d4441134cb5792d3f1064095a07c0f255b2152d1bd89262b7e541f50e"
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/algebra-2022-v1.json",
+      "sha256": "c600465a283d22b02d914a93ddc1013584a1f0c98a6d661285e7665a4659e4c2"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "46eccad670a316ac707b03013be7314e1120eef7cee9350a6943d2c8e1687355"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-d3a4872d-q6.source-review-binding.json",
+      "sha256": "e1c3f4fc6ad81ad8b8331da5225c2caad605e605feaffc141afd557cce01995e"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 20
+}

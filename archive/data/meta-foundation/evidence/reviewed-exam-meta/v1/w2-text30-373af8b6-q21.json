@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-text30-373af8b6-q21",
+  "requestSha256": "db34203ef469de8fa8870b85b19999fa6f8890f09b0a1dc36d333ab8b0d72cc2",
+  "examUid": "22_금당고_2학기_중간_고2_기하_기출",
+  "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+  "sourceBlobSha1": "373af8b62792af91b9253d3daf70da742aa60fe7",
+  "sourceRawSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "codex-exec-w2-rebind-text30",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+        "sha256": "5ae6d3669abac0cfcbec49633b01d71b26099bbc72b5f18848013f192afaa057"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.parent-labels.json",
+        "sha256": "768543e42c7501f811057522c4d6dbb0a3182475a941d97ca92f609358f04dbe"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+        "sourceAfterBlob": "373af8b62792af91b9253d3daf70da742aa60fe7",
+        "sourceAfterSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+        "questionCount": 22,
+        "reviewedQuestionCount": 1,
+        "author": "icefoxtail (published source correction commits)",
+        "rootIntegrator": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+            "sourceOrdinal": 21,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "원래 비정의 교차 표기 대신 벡터 크기 곱을 요구한다. 접선 y=−x+c에서 판별식 0이 c²=5, 양수 c=√5를 주어 두 절편 길이 곱은 5다. 보완된 요구에도 결정 유형은 이차곡선 접선이다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 4을 현행 문항에서도 유지한다."
+            },
+            "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+            "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다.",
+            "after": {
+              "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+              "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+              "standardCourse": "기하",
+              "standardUnitKey": "H22-GE-02",
+              "subUnitKey": "H22-GE-02-CORE",
+              "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+              "templateKey": "TPL_GEO_TANGENT_ON_CONIC",
+              "difficultyBucket": 4,
+              "crossConceptKeys": [
+                "CC_ELLIPSE",
+                "CC_CONIC_TANGENT"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "NONE",
+              "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+              "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다."
+            },
+            "priorSourceBlobSha1": "a56921dc0922bbfe79fc79a2bff9c98a7e6bdc30",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+              "sha256": "5ae6d3669abac0cfcbec49633b01d71b26099bbc72b5f18848013f192afaa057"
+            },
+            "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c",
+              "contentFingerprint": "be529cff523928b2f05353edce494167f68387f0b94945484254d7312453c2cf",
+              "textFingerprint": "599cac24dc2f9d6de11085e6b6a2667a9e9dccb4602a504b340b01a802cbde52"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "373af8b62792af91b9253d3daf70da742aa60fe7",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4"
+                }
+              ]
+            },
+            "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+            "repairAudit": [
+              {
+                "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-2.jsonl",
+                "line": 19,
+                "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b"
+              }
+            ]
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+        "sourceAfterBlob": "373af8b62792af91b9253d3daf70da742aa60fe7",
+        "sourceAfterSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+        "questionCount": 22,
+        "reviewedQuestionCount": 1,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+            "sourceOrdinal": 21,
+            "priorSourceBlobSha1": "a56921dc0922bbfe79fc79a2bff9c98a7e6bdc30",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c",
+              "contentFingerprint": "be529cff523928b2f05353edce494167f68387f0b94945484254d7312453c2cf",
+              "textFingerprint": "599cac24dc2f9d6de11085e6b6a2667a9e9dccb4602a504b340b01a802cbde52"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "373af8b62792af91b9253d3daf70da742aa60fe7",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4"
+                }
+              ]
+            },
+            "after": {
+              "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+              "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+              "standardCourse": "기하",
+              "standardUnitKey": "H22-GE-02",
+              "subUnitKey": "H22-GE-02-CORE",
+              "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+              "templateKey": "TPL_GEO_TANGENT_ON_CONIC",
+              "difficultyBucket": 4,
+              "crossConceptKeys": [
+                "CC_ELLIPSE",
+                "CC_CONIC_TANGENT"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "NONE",
+              "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+              "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다."
+            },
+            "fieldReview": {
+              "classification": "원래 비정의 교차 표기 대신 벡터 크기 곱을 요구한다. 접선 y=−x+c에서 판별식 0이 c²=5, 양수 c=√5를 주어 두 절편 길이 곱은 5다. 보완된 요구에도 결정 유형은 이차곡선 접선이다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 4을 현행 문항에서도 유지한다."
+            },
+            "independentRootMathProof": true
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+      "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+      "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+      "standardCourse": "기하",
+      "standardUnitKey": "H22-GE-02",
+      "standardUnit": "이차곡선의 접선",
+      "subUnitKey": "H22-GE-02-CORE",
+      "subUnit": "타원의 접선",
+      "conceptClusterKey": null,
+      "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+      "templateKey": "TPL_GEO_TANGENT_ON_CONIC",
+      "difficultyBucket": 4,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_ELLIPSE",
+        "CC_CONIC_TANGENT"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY@1.0.11:exam-final_qa-v2:w2-text30-373af8b6-q21",
+      "approvalEvidence": [
+        "archive/analysis/22_금당고_2학기_중간_고2_기하_기출/codex-archive2-h2-math2-geometry-20261007/R1.evidence.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/META_AUDIT_ATOMIC_PACKAGE_22_금당고_2학기_중간_고2_기하_기출.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/COURIER_INTAKE_MANIFEST_22_금당고_2학기_중간_고2_기하_기출.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.source-parity.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-373af8b6-q21.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-373af8b6-q21.source-review-binding.json"
+      ],
+      "level": "상",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "기하",
+      "L1": "이차곡선",
+      "L2": "이차곡선의 접선",
+      "L3": "이차곡선의 접선 문제",
+      "L4": "이차곡선 위 점에서 접선 조건 적용",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "GEOMETRY",
+      "metaFoundationPackVersion": "1.0.11",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+      "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다."
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+      "legacyQKey": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js_21",
+      "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+      "sourceOrdinal": 21,
+      "metadataBefore": {
+        "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c",
+        "contentFingerprint": "be529cff523928b2f05353edce494167f68387f0b94945484254d7312453c2cf"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c"
+      },
+      "after": {
+        "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+        "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+        "reviewedSourceBlobSha1": "373af8b62792af91b9253d3daf70da742aa60fe7",
+        "reviewedSourceSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+        "reviewCommitSourceBlobSha1": "373af8b62792af91b9253d3daf70da742aa60fe7",
+        "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+        "sourceOrdinal": 21,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "e440ffacd15ddf217390fcec9e37fab70f897490ff963e195e54f6abb92b3f19",
+        "targetedCorrection": {
+          "reviewSha256": "471ba63d5c2a66b5b0d6c35942af0ab9213e613b4ca8f5c99ba5d073fb29e890",
+          "independentReviewSha256": "130eb1aa1b59add7aafa4ca03ede358189bb0013ce309744bcba0365dfe6a521",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+            "sha256": "5ae6d3669abac0cfcbec49633b01d71b26099bbc72b5f18848013f192afaa057"
+          },
+          "priorSourceBlobSha1": "a56921dc0922bbfe79fc79a2bff9c98a7e6bdc30"
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+      "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+      "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+      "standardCourse": "기하",
+      "standardUnitKey": "H22-GE-02",
+      "standardUnit": "이차곡선의 접선",
+      "subUnitKey": "H22-GE-02-CORE",
+      "subUnit": "타원의 접선",
+      "conceptClusterKey": null,
+      "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+      "templateKey": "TPL_GEO_TANGENT_ON_CONIC",
+      "difficultyBucket": 4,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_ELLIPSE",
+        "CC_CONIC_TANGENT"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY@1.0.11:exam-final_qa-v2:w2-text30-373af8b6-q21",
+      "approvalEvidence": [
+        "archive/analysis/22_금당고_2학기_중간_고2_기하_기출/codex-archive2-h2-math2-geometry-20261007/R1.evidence.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/META_AUDIT_ATOMIC_PACKAGE_22_금당고_2학기_중간_고2_기하_기출.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/COURIER_INTAKE_MANIFEST_22_금당고_2학기_중간_고2_기하_기출.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.source-parity.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-373af8b6-q21.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-373af8b6-q21.source-review-binding.json"
+      ],
+      "level": "상",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "기하",
+      "L1": "이차곡선",
+      "L2": "이차곡선의 접선",
+      "L3": "이차곡선의 접선 문제",
+      "L4": "이차곡선 위 점에서 접선 조건 적용",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "GEOMETRY",
+      "metaFoundationPackVersion": "1.0.11",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+      "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다.",
+      "sourceIdentity": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js#21",
+      "approvedSourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/geometry-v1.json",
+      "sha256": "7c302983e11ef0ae7bd9beaa2f50dbf573876fc7db23889e443c89fa10275a94"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "f09e1cf921b6c7b03538111fefd450a053bce6395d72eaabacd9db577db9687a"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-373af8b6-q21.source-review-binding.json",
+      "sha256": "d19fd1bd64c8881fcbabcf75d184d50d4060e7943bc3b20abde0cb10e47a8a1a"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}

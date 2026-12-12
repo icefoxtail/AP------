@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "w2-text30-8846137d-q15",
+  "requestSha256": "e66f4539d86c907ff368ce2c8a9c21b34cc9decc3551d68179df74f5a6a39243",
+  "sourceArchiveFile": "original/high/h2/2mid/25_순천고_2학기_중간_고2_확률과통계.js",
+  "sourceBlobSha1": "8846137d01c4a48ab5405a93fa74e3db5cc8e052",
+  "sourceRawSha256": "1ee75ac8854df9532f3897d17517c58ce6313384174419bea7729edacea85d7c",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 24,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "codex-exec-w2-rebind-text30",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-25c50dbaade9-8fccdab2.json",
+          "sha256": "5a5186a592d09a24ed2c50d248070d12ec2fb1b11d201b3eb6011ba825d09046"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-25c50dbaade9-8fccdab2.parent-labels.json",
+          "sha256": "f5bbe7356bf6e2f9e18f348732875b9b319f521cc832ee33c755dc3ecfb9965a"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "cacca034e746878d4110214bac230cda1e53d17897feb5ab11f137366403ca3d",
+                "crossConceptKeys": [
+                  "CC_PARITY_ANALYSIS"
+                ],
+                "decisiveStep": "최종 위치가 −8 이상은 10회 이상이다. 표준편차 3과 평균 12에서 제공 표의 z=2/3을 이용해 0.5+0.2475=0.7475를 얻는다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "primaryMethod": "홀수 곱의 횟수를 이항분포로 두고 최종 위치를 일차식으로 나타내어 표준화한다.",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "157aab778bf0c83b04f084995dfbca45c2259219ffbf4b9d53030772b1252de3",
+                "standardCourse": "확률과 통계",
+                "standardUnitKey": "H15-PS-05",
+                "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+                "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+              },
+              "fieldReview": {
+                "classification": "B(48,1/4)의 성공 횟수 N에서 4N−48≥−8은 N≥10이다. μ=12, σ=3이므로 0.5+P(0≤Z≤2/3)=0.7475(④). 현행 표의 수치가 맞으나 기존 결정 단계와 ④의 옛 수치는 0.7454여서 현행 값으로 다시 기록한다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "independentRootMathProof": true,
+              "priorSourceBlobSha1": "9204897e4b03d457e758b8db197383f479d66b38",
+              "priorSourceEvidence": {
+                "contentFingerprint": "05dc7d464207cacbd6ca16cfc667f52297d75721cb90a0781f2fbf186bc85c6d",
+                "sourceFingerprint": "3b12e62818e3c7a2f829b7122fdebae72cf0bd325b4723c8504dd006ff83d93b",
+                "textFingerprint": "d432e474d12f314cbaf9ece8d7fcbf47c43f24456a20f7deaab31fe3627d0713"
+              },
+              "questionUid": "qid_v1_558f15442eae165de448df7859eb4eaaadeb8ab4ec398c6d09d71bbc96701874",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "cacca034e746878d4110214bac230cda1e53d17897feb5ab11f137366403ca3d"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "157aab778bf0c83b04f084995dfbca45c2259219ffbf4b9d53030772b1252de3"
+                  }
+                ],
+                "sourceGitBlobSha": "8846137d01c4a48ab5405a93fa74e3db5cc8e052"
+              },
+              "sourceOrdinal": 15
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "reviewer": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "8846137d01c4a48ab5405a93fa74e3db5cc8e052",
+          "sourceAfterSha256": "1ee75ac8854df9532f3897d17517c58ce6313384174419bea7729edacea85d7c",
+          "sourceArchiveFile": "original/high/h2/2mid/25_순천고_2학기_중간_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "icefoxtail (published source correction commits)",
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "cacca034e746878d4110214bac230cda1e53d17897feb5ab11f137366403ca3d",
+                "crossConceptKeys": [
+                  "CC_PARITY_ANALYSIS"
+                ],
+                "decisiveStep": "최종 위치가 −8 이상은 10회 이상이다. 표준편차 3과 평균 12에서 제공 표의 z=2/3을 이용해 0.5+0.2475=0.7475를 얻는다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "primaryMethod": "홀수 곱의 횟수를 이항분포로 두고 최종 위치를 일차식으로 나타내어 표준화한다.",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "157aab778bf0c83b04f084995dfbca45c2259219ffbf4b9d53030772b1252de3",
+                "standardCourse": "확률과 통계",
+                "standardUnitKey": "H15-PS-05",
+                "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+                "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+              },
+              "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+              "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+              "decisiveStep": "최종 위치가 −8 이상은 10회 이상이다. 표준편차 3과 평균 12에서 제공 표의 z=2/3을 이용해 0.5+0.2475=0.7475를 얻는다.",
+              "fieldReview": {
+                "classification": "B(48,1/4)의 성공 횟수 N에서 4N−48≥−8은 N≥10이다. μ=12, σ=3이므로 0.5+P(0≤Z≤2/3)=0.7475(④). 현행 표의 수치가 맞으나 기존 결정 단계와 ④의 옛 수치는 0.7454여서 현행 값으로 다시 기록한다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "primaryMethod": "홀수 곱의 횟수를 이항분포로 두고 최종 위치를 일차식으로 나타내어 표준화한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-25c50dbaade9-8fccdab2.json",
+                "sha256": "5a5186a592d09a24ed2c50d248070d12ec2fb1b11d201b3eb6011ba825d09046"
+              },
+              "priorSourceBlobSha1": "9204897e4b03d457e758b8db197383f479d66b38",
+              "priorSourceEvidence": {
+                "contentFingerprint": "05dc7d464207cacbd6ca16cfc667f52297d75721cb90a0781f2fbf186bc85c6d",
+                "sourceFingerprint": "3b12e62818e3c7a2f829b7122fdebae72cf0bd325b4723c8504dd006ff83d93b",
+                "textFingerprint": "d432e474d12f314cbaf9ece8d7fcbf47c43f24456a20f7deaab31fe3627d0713"
+              },
+              "questionUid": "qid_v1_558f15442eae165de448df7859eb4eaaadeb8ab4ec398c6d09d71bbc96701874",
+              "repairAudit": [
+                {
+                  "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+                  "line": 34,
+                  "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-2.jsonl"
+                }
+              ],
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "cacca034e746878d4110214bac230cda1e53d17897feb5ab11f137366403ca3d"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "157aab778bf0c83b04f084995dfbca45c2259219ffbf4b9d53030772b1252de3"
+                  }
+                ],
+                "sourceGitBlobSha": "8846137d01c4a48ab5405a93fa74e3db5cc8e052"
+              },
+              "sourceOrdinal": 15
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "8846137d01c4a48ab5405a93fa74e3db5cc8e052",
+          "sourceAfterSha256": "1ee75ac8854df9532f3897d17517c58ce6313384174419bea7729edacea85d7c",
+          "sourceArchiveFile": "original/high/h2/2mid/25_순천고_2학기_중간_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "25_순천고_2학기_중간_고2_확률과통계",
+    "expectedQuestionCount": 24,
+    "expectedSourceBlobSha1": "8846137d01c4a48ab5405a93fa74e3db5cc8e052",
+    "items": [
+      {
+        "after": {
+          "L1": "통계",
+          "L2": "확률분포",
+          "L3": "정규분포",
+          "L4": "정규분포의 확률·활용",
+          "conditionKeys": [],
+          "contentFingerprint": "cacca034e746878d4110214bac230cda1e53d17897feb5ab11f137366403ca3d",
+          "crossConceptKeys": [
+            "CC_PARITY_ANALYSIS"
+          ],
+          "decisiveStep": "최종 위치가 −8 이상은 10회 이상이다. 표준편차 3과 평균 12에서 제공 표의 z=2/3을 이용해 0.5+0.2475=0.7475를 얻는다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "primaryMethod": "홀수 곱의 횟수를 이항분포로 두고 최종 위치를 일차식으로 나타내어 표준화한다.",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "157aab778bf0c83b04f084995dfbca45c2259219ffbf4b9d53030772b1252de3",
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-05",
+          "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+          "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-25c50dbaade9-8fccdab2.parent-labels.json",
+          "sha256": "f5bbe7356bf6e2f9e18f348732875b9b319f521cc832ee33c755dc3ecfb9965a"
+        },
+        "before": {
+          "L1": "통계",
+          "L2": "확률분포",
+          "L3": "정규분포",
+          "L4": "정규분포의 확률·활용",
+          "conditionKeys": [],
+          "contentFingerprint": "05dc7d464207cacbd6ca16cfc667f52297d75721cb90a0781f2fbf186bc85c6d",
+          "crossConceptKeys": [
+            "CC_PARITY_ANALYSIS"
+          ],
+          "decisiveStep": "4N-48≥-8은 N≥10이고 평균 12, 표준편차 3으로 근사하면 P(Z≥-2/3)=0.7454이다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "primaryMethod": "두 주사위 눈의 곱이 홀수인 횟수를 N으로 두어 N이 B(48,1/4)를 따름과 최종 위치가 4N-48임을 이용한다.",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "3b12e62818e3c7a2f829b7122fdebae72cf0bd325b4723c8504dd006ff83d93b",
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-05",
+          "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+          "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-25c50dbaade9-8fccdab2.json",
+            "sha256": "5a5186a592d09a24ed2c50d248070d12ec2fb1b11d201b3eb6011ba825d09046"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-25c50dbaade9-8fccdab2.parent-labels.json",
+            "sha256": "f5bbe7356bf6e2f9e18f348732875b9b319f521cc832ee33c755dc3ecfb9965a"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "3b12e62818e3c7a2f829b7122fdebae72cf0bd325b4723c8504dd006ff83d93b"
+        },
+        "questionUid": "qid_v1_558f15442eae165de448df7859eb4eaaadeb8ab4ec398c6d09d71bbc96701874",
+        "reason": "B(48,1/4)의 성공 횟수 N에서 4N−48≥−8은 N≥10이다. μ=12, σ=3이므로 0.5+P(0≤Z≤2/3)=0.7475(④). 현행 표의 수치가 맞으나 기존 결정 단계와 ④의 옛 수치는 0.7454여서 현행 값으로 다시 기록한다.",
+        "sourceOrdinal": 15,
+        "sourceReview": {
+          "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "w2-text30-8846137d-q15",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/2mid/25_순천고_2학기_중간_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_558f15442eae165de448df7859eb4eaaadeb8ab4ec398c6d09d71bbc96701874",
+      "sourceOrdinal": 15,
+      "sourceReviewSha256": "96ef0ca466e9ca6acdf3dbb1e8b47c0e88c975096b512d47b8a7408eb76057b3",
+      "fingerprintRepairSha256": "ddbf4dd8830f4c080f550a9adc6cc931eb8aa5297604b2465659b850042e3cb2",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

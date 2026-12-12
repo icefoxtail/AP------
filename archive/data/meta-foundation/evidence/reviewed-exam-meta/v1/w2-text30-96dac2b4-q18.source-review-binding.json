@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "w2-text30-96dac2b4-q18",
+  "requestSha256": "b5059d7f84d2a7e8db0361575324999bcc582564a8329a6f37a1cae57a79e501",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+  "sourceBlobSha1": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+  "sourceRawSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 20,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "codex-exec-w2-rebind-text30",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+          "sha256": "5df5799da1fc2f061c18957f9f5ab432cf7d6afed4bf12658fa1dbb056f95b60"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.parent-labels.json",
+          "sha256": "a81839276d08275beca371d06dd61c7c32be9cac5f72198e8f2ef6e9414f39b5"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+                "crossConceptKeys": [
+                  "CC_CUBIC_FACTOR_NATURAL_BOUND"
+                ],
+                "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "INTERDEPENDENT",
+                "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+                "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+                "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+                "standardCourse": "수학(상)",
+                "standardUnitKey": "H15-SA-03",
+                "subUnitKey": "H15-SA-03-FACTORIZATION",
+                "templateKey": "TPL_H1_FACTORIZATION_APPLICATION"
+              },
+              "fieldReview": {
+                "classification": "끝항 −yz²를 −y²z로 교정했다. 현행 식이 (x−z)(x−y)²=20이다. 제곱약수 1은 x−z=20과 인접 소수 조건에 모순이며, 제곱약수 4에서 x−z=5, |x−y|=2이므로 (x,y,z)=(7,5,2), 합 14. 기존 분류는 현행 인수분해 의도에 맞지만 원래 식은 대입하면 50이다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "independentRootMathProof": true,
+              "priorSourceBlobSha1": "135396479fea0812337ba41f21c57b7fe0c030dd",
+              "priorSourceEvidence": {
+                "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d",
+                "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+                "textFingerprint": "036dc05603e32938c5e9500d3c17e8e202ea29ece291cb805996b66e1bdffb5d"
+              },
+              "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0"
+                  }
+                ],
+                "sourceGitBlobSha": "96dac2b461374f9d145f69f2100f46c2337f7b4c"
+              },
+              "sourceOrdinal": 18
+            }
+          ],
+          "questionCount": 20,
+          "reviewedQuestionCount": 1,
+          "reviewer": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+          "sourceAfterSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+          "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js"
+        },
+        "review": {
+          "author": "icefoxtail (published source correction commits)",
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+                "crossConceptKeys": [
+                  "CC_CUBIC_FACTOR_NATURAL_BOUND"
+                ],
+                "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "INTERDEPENDENT",
+                "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+                "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+                "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+                "standardCourse": "수학(상)",
+                "standardUnitKey": "H15-SA-03",
+                "subUnitKey": "H15-SA-03-FACTORIZATION",
+                "templateKey": "TPL_H1_FACTORIZATION_APPLICATION"
+              },
+              "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+              "correctionCommit": "7d181d6c41b8da175753f0be3842884434b1b065",
+              "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+              "fieldReview": {
+                "classification": "끝항 −yz²를 −y²z로 교정했다. 현행 식이 (x−z)(x−y)²=20이다. 제곱약수 1은 x−z=20과 인접 소수 조건에 모순이며, 제곱약수 4에서 x−z=5, |x−y|=2이므로 (x,y,z)=(7,5,2), 합 14. 기존 분류는 현행 인수분해 의도에 맞지만 원래 식은 대입하면 50이다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+                "sha256": "5df5799da1fc2f061c18957f9f5ab432cf7d6afed4bf12658fa1dbb056f95b60"
+              },
+              "priorSourceBlobSha1": "135396479fea0812337ba41f21c57b7fe0c030dd",
+              "priorSourceEvidence": {
+                "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d",
+                "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+                "textFingerprint": "036dc05603e32938c5e9500d3c17e8e202ea29ece291cb805996b66e1bdffb5d"
+              },
+              "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+              "repairAudit": [
+                {
+                  "commit": "7d181d6c41b8da175753f0be3842884434b1b065",
+                  "line": 6,
+                  "path": "worklists/uid-solution-meta-fixes-round3-20261209/repairs/1f044-high-001.jsonl"
+                }
+              ],
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0"
+                  }
+                ],
+                "sourceGitBlobSha": "96dac2b461374f9d145f69f2100f46c2337f7b4c"
+              },
+              "sourceOrdinal": 18
+            }
+          ],
+          "questionCount": 20,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+          "sourceAfterSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+          "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "23_매산고_1학기_중간_고1_유사",
+    "expectedQuestionCount": 20,
+    "expectedSourceBlobSha1": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+    "items": [
+      {
+        "after": {
+          "L1": "다항식",
+          "L2": "인수분해",
+          "L3": "다항식의 인수분해",
+          "L4": "인수분해 구조의 활용",
+          "conditionKeys": [],
+          "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+          "crossConceptKeys": [
+            "CC_CUBIC_FACTOR_NATURAL_BOUND"
+          ],
+          "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "INTERDEPENDENT",
+          "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+          "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+          "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+          "standardCourse": "수학(상)",
+          "standardUnitKey": "H15-SA-03",
+          "subUnitKey": "H15-SA-03-FACTORIZATION",
+          "templateKey": "TPL_H1_FACTORIZATION_APPLICATION"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.parent-labels.json",
+          "sha256": "a81839276d08275beca371d06dd61c7c32be9cac5f72198e8f2ef6e9414f39b5"
+        },
+        "before": {
+          "L1": "다항식",
+          "L2": "인수분해",
+          "L3": "다항식의 인수분해",
+          "L4": "인수분해 구조의 활용",
+          "conditionKeys": [],
+          "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d",
+          "crossConceptKeys": [
+            "CC_CUBIC_FACTOR_NATURAL_BOUND"
+          ],
+          "decisiveStep": "식은 (x-z)(x-y)²이므로 소수인 x,y,z의 가능한 차를 대입해 합을 정한다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "INTERDEPENDENT",
+          "primaryMethod": "주어진 다항식을 x(x-y)²-z(x-y)² 꼴로 묶어 소수 조건과 값 20을 적용한다.",
+          "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+          "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+          "standardCourse": "수학(상)",
+          "standardUnitKey": "H15-SA-03",
+          "subUnitKey": "H15-SA-03-FACTORIZATION",
+          "templateKey": "TPL_H1_FACTORIZATION_APPLICATION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+            "sha256": "5df5799da1fc2f061c18957f9f5ab432cf7d6afed4bf12658fa1dbb056f95b60"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.parent-labels.json",
+            "sha256": "a81839276d08275beca371d06dd61c7c32be9cac5f72198e8f2ef6e9414f39b5"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa"
+        },
+        "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+        "reason": "끝항 −yz²를 −y²z로 교정했다. 현행 식이 (x−z)(x−y)²=20이다. 제곱약수 1은 x−z=20과 인접 소수 조건에 모순이며, 제곱약수 4에서 x−z=5, |x−y|=2이므로 (x,y,z)=(7,5,2), 합 14. 기존 분류는 현행 인수분해 의도에 맞지만 원래 식은 대입하면 50이다.",
+        "sourceOrdinal": 18,
+        "sourceReview": {
+          "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "w2-text30-96dac2b4-q18",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+      "sourceOrdinal": 18,
+      "sourceReviewSha256": "5a06282b20b0fae165a58b19bb3189bbe47f0f1e1235e479818100edd6462de5",
+      "fingerprintRepairSha256": "cc5c7ebd91cef1bb12c6a355be28fdb43c9edb217e90e504f4de724ae82ffdac",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

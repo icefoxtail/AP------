@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "protocol-w3-1813-shinheung-m1-q23-current-20261212",
+  "requestSha256": "018c172b4c081e104d13ffe969aad991766cddc332a8c5396ce1597620a3277b",
+  "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+  "sourceBlobSha1": "82da1e59973a2b45887013e0ae76517616448326",
+  "sourceRawSha256": "6ffed8aaef5778c56f01352c1f9fedca562f064a1f4b73d5cc95dd408041faa2",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 24,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent W3 geometry review",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1-shinheung-meta-closeout-20261113-bf-r1.json",
+          "sha256": "bd627b6fe34082ed8ca2a90e49955e75ffb7ee2cfc6e3e4411ae4041d4d2d555"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1s2-b01-a-exam2-native-20261114-r3-parent-02.parent-labels.json",
+          "sha256": "693ac7b615a93ff6996ab78648052fdfd07439e9d52f17778f0b0dbc289942f7"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json",
+          "sha256": "de2bde637343b71bd635c382450634fccef823d247c4f6957fba7cd345a96f2b"
+        },
+        {
+          "path": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q23.png",
+          "sha256": "2360b2a5adcf8442a8d4ea9538b113f1a28ad2917541546f0bf7d6b7225b90d5"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e",
+                "courseKey": "M1-2",
+                "crossConceptKeys": [
+                  "CC_EQUILATERAL_TRIANGLE"
+                ],
+                "curriculum": "2022",
+                "curriculumKey": "2022",
+                "decisiveStep": "AB=AE=BE=8이므로 삼각형의 둘레는 24이고, 각 BAE=60도로부터 부채꼴의 넓이를 구한다.",
+                "difficultyBucket": 2,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "SEQUENTIAL",
+                "integrationReason": "같은 반지름에서 정삼각형과 60도 중심각을 확인한 뒤 부채꼴 넓이를 구한다. 삼각형의 넓이나 근호 계산은 사용하지 않는다.",
+                "primaryMethod": "같은 반지름으로 정삼각형을 확인하고 둘레와 중심각이 60도인 부채꼴의 넓이를 구한다.",
+                "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+                "rpmL1": "평면도형",
+                "rpmL2": "원과 부채꼴",
+                "rpmL3": "부채꼴의 넓이",
+                "rpmL4": "중심각을 이용한 넓이",
+                "rpmPrimaryPath": {
+                  "l3": "부채꼴의 넓이",
+                  "l4": "중심각을 이용한 넓이",
+                  "majorUnit": "평면도형",
+                  "midUnit": "원과 부채꼴"
+                },
+                "rpmPrimaryRecordId": "M1-RPM-203",
+                "sourceFingerprint": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8",
+                "standardCourse": "중1 수학",
+                "standardUnitKey": "M1-06",
+                "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+                "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+              },
+              "before": {
+                "conditionKeys": [],
+                "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656",
+                "courseKey": "M1-2",
+                "crossConceptKeys": [
+                  "CC_EQUILATERAL_TRIANGLE",
+                  "CC_TRIANGLE_AREA"
+                ],
+                "curriculum": "2022",
+                "curriculumKey": "2022",
+                "decisiveStep": "부채꼴의 넓이에서 겹치는 삼각형 부분을 처리하고 경계 호의 길이를 연결한다.",
+                "difficultyBucket": 5,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "SEQUENTIAL",
+                "integrationReason": "정삼각형에서 중심각을 정한 뒤 부채꼴 길이·넓이와 삼각형 넓이를 결합하므로 SEQUENTIAL을 유지하고 두 보조 CC를 기록한다.",
+                "primaryMethod": "같은 반지름에서 중심각을 정하고 겹친 부채꼴과 삼각형의 넓이 및 호의 길이를 결합한다.",
+                "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+                "rpmL1": "평면도형",
+                "rpmL2": "원과 부채꼴",
+                "rpmL3": "복합도형",
+                "rpmL4": "부채꼴을 포함한 넓이",
+                "rpmPrimaryPath": {
+                  "l3": "복합도형",
+                  "l4": "부채꼴을 포함한 넓이",
+                  "majorUnit": "평면도형",
+                  "midUnit": "원과 부채꼴"
+                },
+                "rpmPrimaryRecordId": null,
+                "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+                "standardCourse": "중1 수학",
+                "standardUnitKey": "M1-06",
+                "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+                "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+              },
+              "decisiveStep": "AB=AE=BE=8이므로 삼각형의 둘레는 24이고, 각 BAE=60도로부터 부채꼴의 넓이를 구한다.",
+              "fieldReview": {
+                "classification": "현재 발문과 원본 PNG를 직접 확인했다. A, B가 중심이고 E는 두 호의 교점이다. AB=AE=BE=8cm, 정삼각형의 둘레 24cm. 각 BAE는 60°이므로 반지름 8cm인 작은 부채꼴의 넓이는 32π/3cm². 2022 중1 평면도형 측정에서 M1-RPM-203 중심각을 이용한 넓이, 보조 개념은 정삼각형이다.",
+                "difficulty": "정삼각형 확인과 60° 중심각의 부채꼴 넓이 공식 두 단계로 난이도 2."
+              },
+              "primaryMethod": "같은 반지름으로 정삼각형을 확인하고 둘레와 중심각이 60도인 부채꼴의 넓이를 구한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1-shinheung-meta-closeout-20261113-bf-r1.json",
+                "sha256": "bd627b6fe34082ed8ca2a90e49955e75ffb7ee2cfc6e3e4411ae4041d4d2d555"
+              },
+              "priorSourceBlobSha1": "f1a73e96053d17564b42672415ca6bfc5b73cb2c",
+              "priorSourceEvidence": {
+                "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656",
+                "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+                "textFingerprint": "d271652a7072cf95e3d25aeadef4dbc5292338d3bb8fdc4626d5d52202f8880b"
+              },
+              "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8"
+                  }
+                ],
+                "sourceGitBlobSha": "82da1e59973a2b45887013e0ae76517616448326"
+              },
+              "sourceOrdinal": 23
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent W3 geometry review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "82da1e59973a2b45887013e0ae76517616448326",
+          "sourceAfterSha256": "6ffed8aaef5778c56f01352c1f9fedca562f064a1f4b73d5cc95dd408041faa2",
+          "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e",
+                "courseKey": "M1-2",
+                "crossConceptKeys": [
+                  "CC_EQUILATERAL_TRIANGLE"
+                ],
+                "curriculum": "2022",
+                "curriculumKey": "2022",
+                "decisiveStep": "AB=AE=BE=8이므로 삼각형의 둘레는 24이고, 각 BAE=60도로부터 부채꼴의 넓이를 구한다.",
+                "difficultyBucket": 2,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "SEQUENTIAL",
+                "integrationReason": "같은 반지름에서 정삼각형과 60도 중심각을 확인한 뒤 부채꼴 넓이를 구한다. 삼각형의 넓이나 근호 계산은 사용하지 않는다.",
+                "primaryMethod": "같은 반지름으로 정삼각형을 확인하고 둘레와 중심각이 60도인 부채꼴의 넓이를 구한다.",
+                "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+                "rpmL1": "평면도형",
+                "rpmL2": "원과 부채꼴",
+                "rpmL3": "부채꼴의 넓이",
+                "rpmL4": "중심각을 이용한 넓이",
+                "rpmPrimaryPath": {
+                  "l3": "부채꼴의 넓이",
+                  "l4": "중심각을 이용한 넓이",
+                  "majorUnit": "평면도형",
+                  "midUnit": "원과 부채꼴"
+                },
+                "rpmPrimaryRecordId": "M1-RPM-203",
+                "sourceFingerprint": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8",
+                "standardCourse": "중1 수학",
+                "standardUnitKey": "M1-06",
+                "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+                "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+              },
+              "before": {
+                "conditionKeys": [],
+                "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656",
+                "courseKey": "M1-2",
+                "crossConceptKeys": [
+                  "CC_EQUILATERAL_TRIANGLE",
+                  "CC_TRIANGLE_AREA"
+                ],
+                "curriculum": "2022",
+                "curriculumKey": "2022",
+                "decisiveStep": "부채꼴의 넓이에서 겹치는 삼각형 부분을 처리하고 경계 호의 길이를 연결한다.",
+                "difficultyBucket": 5,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "SEQUENTIAL",
+                "integrationReason": "정삼각형에서 중심각을 정한 뒤 부채꼴 길이·넓이와 삼각형 넓이를 결합하므로 SEQUENTIAL을 유지하고 두 보조 CC를 기록한다.",
+                "primaryMethod": "같은 반지름에서 중심각을 정하고 겹친 부채꼴과 삼각형의 넓이 및 호의 길이를 결합한다.",
+                "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+                "rpmL1": "평면도형",
+                "rpmL2": "원과 부채꼴",
+                "rpmL3": "복합도형",
+                "rpmL4": "부채꼴을 포함한 넓이",
+                "rpmPrimaryPath": {
+                  "l3": "복합도형",
+                  "l4": "부채꼴을 포함한 넓이",
+                  "majorUnit": "평면도형",
+                  "midUnit": "원과 부채꼴"
+                },
+                "rpmPrimaryRecordId": null,
+                "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+                "standardCourse": "중1 수학",
+                "standardUnitKey": "M1-06",
+                "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+                "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+              },
+              "decisiveStep": "AB=AE=BE=8이므로 삼각형의 둘레는 24이고, 각 BAE=60도로부터 부채꼴의 넓이를 구한다.",
+              "fieldReview": {
+                "classification": "정삼각형의 60° 중심각으로 작은 부채꼴 자체의 넓이를 구한다. 두 도형의 넓이를 더하거나 빼지 않으므로 RPM 203의 중심각을 이용한 넓이를 사용한다.",
+                "difficulty": "정삼각형임을 찾은 뒤 둘레와 부채꼴 넓이 공식을 이어 적용한다. 난이도 2."
+              },
+              "primaryMethod": "같은 반지름으로 정삼각형을 확인하고 둘레와 중심각이 60도인 부채꼴의 넓이를 구한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1-shinheung-meta-closeout-20261113-bf-r1.json",
+                "sha256": "bd627b6fe34082ed8ca2a90e49955e75ffb7ee2cfc6e3e4411ae4041d4d2d555"
+              },
+              "priorSourceBlobSha1": "f1a73e96053d17564b42672415ca6bfc5b73cb2c",
+              "priorSourceEvidence": {
+                "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656",
+                "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+                "textFingerprint": "d271652a7072cf95e3d25aeadef4dbc5292338d3bb8fdc4626d5d52202f8880b"
+              },
+              "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8"
+                  }
+                ],
+                "sourceGitBlobSha": "82da1e59973a2b45887013e0ae76517616448326"
+              },
+              "sourceOrdinal": 23
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent W3 geometry review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "82da1e59973a2b45887013e0ae76517616448326",
+          "sourceAfterSha256": "6ffed8aaef5778c56f01352c1f9fedca562f064a1f4b73d5cc95dd408041faa2",
+          "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "26_신흥중_2학기_중간_중1_기출",
+    "expectedQuestionCount": 24,
+    "expectedSourceBlobSha1": "82da1e59973a2b45887013e0ae76517616448326",
+    "items": [
+      {
+        "after": {
+          "conditionKeys": [],
+          "contentFingerprint": "e1536c0c93395510961600131966d39e891f842195ee6ab648f9f02ac7c4414e",
+          "courseKey": "M1-2",
+          "crossConceptKeys": [
+            "CC_EQUILATERAL_TRIANGLE"
+          ],
+          "curriculum": "2022",
+          "curriculumKey": "2022",
+          "decisiveStep": "AB=AE=BE=8이므로 삼각형의 둘레는 24이고, 각 BAE=60도로부터 부채꼴의 넓이를 구한다.",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "integrationPattern": "SEQUENTIAL",
+          "integrationReason": "같은 반지름에서 정삼각형과 60도 중심각을 확인한 뒤 부채꼴 넓이를 구한다. 삼각형의 넓이나 근호 계산은 사용하지 않는다.",
+          "primaryMethod": "같은 반지름으로 정삼각형을 확인하고 둘레와 중심각이 60도인 부채꼴의 넓이를 구한다.",
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "rpmL1": "평면도형",
+          "rpmL2": "원과 부채꼴",
+          "rpmL3": "부채꼴의 넓이",
+          "rpmL4": "중심각을 이용한 넓이",
+          "rpmPrimaryPath": {
+            "l3": "부채꼴의 넓이",
+            "l4": "중심각을 이용한 넓이",
+            "majorUnit": "평면도형",
+            "midUnit": "원과 부채꼴"
+          },
+          "rpmPrimaryRecordId": "M1-RPM-203",
+          "sourceFingerprint": "77fc96364904c79b7422014e5c016e60564ccaac5481c3a25942dc5a1ed5a5f8",
+          "standardCourse": "중1 수학",
+          "standardUnitKey": "M1-06",
+          "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+          "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1s2-b01-a-exam2-native-20261114-r3-parent-02.parent-labels.json",
+          "sha256": "693ac7b615a93ff6996ab78648052fdfd07439e9d52f17778f0b0dbc289942f7"
+        },
+        "before": {
+          "L1": "평면도형",
+          "L2": "원과 부채꼴",
+          "L3": "원주각·중심각과 원의 각 관계",
+          "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+          "conditionKeys": [],
+          "contentFingerprint": "f3b319491563b30867c619478fd1318b300f0fb08596f026b22a096f1cda5656",
+          "courseKey": "M1-2",
+          "crossConceptKeys": [
+            "CC_EQUILATERAL_TRIANGLE",
+            "CC_TRIANGLE_AREA"
+          ],
+          "curriculum": "2022",
+          "curriculumKey": "2022",
+          "decisiveStep": "부채꼴의 넓이에서 겹치는 삼각형 부분을 처리하고 경계 호의 길이를 연결한다.",
+          "difficultyBucket": 5,
+          "difficultyConfidence": "medium",
+          "integrationPattern": "SEQUENTIAL",
+          "integrationReason": "정삼각형에서 중심각을 정한 뒤 부채꼴 길이·넓이와 삼각형 넓이를 결합하므로 SEQUENTIAL을 유지하고 두 보조 CC를 기록한다.",
+          "primaryMethod": "같은 반지름에서 중심각을 정하고 겹친 부채꼴과 삼각형의 넓이 및 호의 길이를 결합한다.",
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "rpmL1": "평면도형",
+          "rpmL2": "원과 부채꼴",
+          "rpmL3": "복합도형",
+          "rpmL4": "부채꼴을 포함한 넓이",
+          "rpmPrimaryPath": {
+            "l3": "복합도형",
+            "l4": "부채꼴을 포함한 넓이",
+            "majorUnit": "평면도형",
+            "midUnit": "원과 부채꼴"
+          },
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45",
+          "standardCourse": "중1 수학",
+          "standardUnitKey": "M1-06",
+          "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+          "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1-shinheung-meta-closeout-20261113-bf-r1.json",
+            "sha256": "bd627b6fe34082ed8ca2a90e49955e75ffb7ee2cfc6e3e4411ae4041d4d2d555"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m1s2-b01-a-exam2-native-20261114-r3-parent-02.parent-labels.json",
+            "sha256": "693ac7b615a93ff6996ab78648052fdfd07439e9d52f17778f0b0dbc289942f7"
+          },
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json",
+            "sha256": "de2bde637343b71bd635c382450634fccef823d247c4f6957fba7cd345a96f2b"
+          },
+          {
+            "path": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q23.png",
+            "sha256": "2360b2a5adcf8442a8d4ea9538b113f1a28ad2917541546f0bf7d6b7225b90d5"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "c32b9babc311bd3dab83068341270fbb2ede2c2e5989c1fe58c80aa0877d0c45"
+        },
+        "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+        "reason": "정삼각형의 60° 중심각으로 작은 부채꼴 자체의 넓이를 구한다. 두 도형의 넓이를 더하거나 빼지 않으므로 RPM 203의 중심각을 이용한 넓이를 사용한다. 현재 발문과 원본 PNG를 직접 확인했다. A, B가 중심이고 E는 두 호의 교점이다. AB=AE=BE=8cm, 정삼각형의 둘레 24cm. 각 BAE는 60°이므로 반지름 8cm인 작은 부채꼴의 넓이는 32π/3cm². 2022 중1 평면도형 측정에서 M1-RPM-203 중심각을 이용한 넓이, 보조 개념은 정삼각형이다.",
+        "sourceOrdinal": 23,
+        "sourceReview": {
+          "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "protocol-w3-1813-shinheung-m1-q23-current-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_c50c53350f4116c7e321c140a0aca9b17f0c3fae2696b4be588a002fe3606cb7",
+      "sourceOrdinal": 23,
+      "sourceReviewSha256": "50dbd97ecebd9a54f81dac13dd5fe2374083ec006f4f04f7698679b5f6617d6e",
+      "fingerprintRepairSha256": "6f93c72e870b45d5b9c7cfc2cbcbd71109512456e20dcd1ee78f78c8585f9c87",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

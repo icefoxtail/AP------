@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-text30-2add7e3d-q10",
+  "requestSha256": "4d1cda7e24423b0d80b391f3250e69ce8dbca780bf6eb858218c7092d671c2c4",
+  "examUid": "25_순천고_2학기_기말_고2_확률과통계",
+  "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+  "sourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+  "sourceRawSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "codex-exec-w2-rebind-text30",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+        "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.parent-labels.json",
+        "sha256": "649ea8aaed1d4458b14fc3767461b2eb5d300f69fde5721b13919bb8832ff8cd"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+        "sourceAfterBlob": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+        "sourceAfterSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+        "questionCount": 24,
+        "reviewedQuestionCount": 2,
+        "author": "icefoxtail (published source correction commits)",
+        "rootIntegrator": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+            "sourceOrdinal": 10,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "현행 공급 표에 따라 상측 꼬리를 p=.02로 쓰면 μ=50, σ=7, z=2에서 다시 .02(⑤). 승인 당시 결정 단계는 실제 확률 .0228을 넣고 z≈.94로 계산하므로 현재 문제의 표 의존 결정 단계로 갱신한다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+            },
+            "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+            "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+            "after": {
+              "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+              "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+              "standardCourse": "확률과 통계",
+              "standardUnitKey": "H15-PS-05",
+              "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+              "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+              "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+              "difficultyBucket": 3,
+              "crossConceptKeys": [
+                "CC_BINOMIAL_NORMAL_APPROXIMATION"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "SEQUENTIAL",
+              "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+              "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다."
+            },
+            "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+              "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+            },
+            "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800",
+              "contentFingerprint": "7c64f5f2fd3ea6848d6cf07cc1ed8378ef399184072c636906ef06ce8d121a29",
+              "textFingerprint": "b16225c0aedd69673669fedb5d2e67f2802ba5d502e08d55b8cd23f536a6a1d4"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da"
+                }
+              ]
+            },
+            "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+            "repairAudit": [
+              {
+                "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-3.jsonl",
+                "line": 28,
+                "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b"
+              }
+            ]
+          },
+          {
+            "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+            "sourceOrdinal": 23,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "독립 표본의 교집합 크기가 1일 확률은 2·(1/4)(3/4)=3/8이다. B(8640,3/8)의 μ=3240, σ=45에서 z=2이고 현행 표 .477로 1000(.5−.477)=23. 기존 결정 단계 22.8은 제공 표의 정밀도와 맞지 않는다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+            },
+            "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+            "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+            "after": {
+              "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+              "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+              "standardCourse": "확률과 통계",
+              "standardUnitKey": "H15-PS-05",
+              "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+              "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+              "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+              "difficultyBucket": 3,
+              "crossConceptKeys": [
+                "CC_BINOMIAL_PROBABILITY",
+                "CC_BINOMIAL_NORMAL_APPROXIMATION"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "SEQUENTIAL",
+              "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+              "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다."
+            },
+            "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+              "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+            },
+            "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029",
+              "contentFingerprint": "fc963c71302c4aea7d34cf8464bec9cd38ef6605bff10d617d098943e40e6f29",
+              "textFingerprint": "c79600f5f245449c4b177bac95edfae9db5ce1fff90a39aff01d1862559e12d0"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011"
+                }
+              ]
+            },
+            "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+            "repairAudit": [
+              {
+                "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-3.jsonl",
+                "line": 29,
+                "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b"
+              }
+            ]
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+        "sourceAfterBlob": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+        "sourceAfterSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+        "questionCount": 24,
+        "reviewedQuestionCount": 2,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+            "sourceOrdinal": 10,
+            "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800",
+              "contentFingerprint": "7c64f5f2fd3ea6848d6cf07cc1ed8378ef399184072c636906ef06ce8d121a29",
+              "textFingerprint": "b16225c0aedd69673669fedb5d2e67f2802ba5d502e08d55b8cd23f536a6a1d4"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da"
+                }
+              ]
+            },
+            "after": {
+              "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+              "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+              "standardCourse": "확률과 통계",
+              "standardUnitKey": "H15-PS-05",
+              "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+              "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+              "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+              "difficultyBucket": 3,
+              "crossConceptKeys": [
+                "CC_BINOMIAL_NORMAL_APPROXIMATION"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "SEQUENTIAL",
+              "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+              "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다."
+            },
+            "fieldReview": {
+              "classification": "현행 공급 표에 따라 상측 꼬리를 p=.02로 쓰면 μ=50, σ=7, z=2에서 다시 .02(⑤). 승인 당시 결정 단계는 실제 확률 .0228을 넣고 z≈.94로 계산하므로 현재 문제의 표 의존 결정 단계로 갱신한다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+            },
+            "independentRootMathProof": true
+          },
+          {
+            "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+            "sourceOrdinal": 23,
+            "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029",
+              "contentFingerprint": "fc963c71302c4aea7d34cf8464bec9cd38ef6605bff10d617d098943e40e6f29",
+              "textFingerprint": "c79600f5f245449c4b177bac95edfae9db5ce1fff90a39aff01d1862559e12d0"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011"
+                }
+              ]
+            },
+            "after": {
+              "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+              "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+              "standardCourse": "확률과 통계",
+              "standardUnitKey": "H15-PS-05",
+              "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+              "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+              "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+              "difficultyBucket": 3,
+              "crossConceptKeys": [
+                "CC_BINOMIAL_PROBABILITY",
+                "CC_BINOMIAL_NORMAL_APPROXIMATION"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "SEQUENTIAL",
+              "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+              "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다."
+            },
+            "fieldReview": {
+              "classification": "독립 표본의 교집합 크기가 1일 확률은 2·(1/4)(3/4)=3/8이다. B(8640,3/8)의 μ=3240, σ=45에서 z=2이고 현행 표 .477로 1000(.5−.477)=23. 기존 결정 단계 22.8은 제공 표의 정밀도와 맞지 않는다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+            },
+            "independentRootMathProof": true
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 2,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+      "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+      "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-05",
+      "standardUnit": "확률분포",
+      "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+      "subUnit": "이항분포와 정규분포",
+      "conceptClusterKey": "H15-PS-STATISTICS_BASIC",
+      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:w2-text30-2add7e3d-q10",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.source-review-binding.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_BINOMIAL_NORMAL_APPROXIMATION"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "level": "중",
+      "rpmL1": "통계",
+      "rpmL2": "확률분포",
+      "rpmL3": "정규분포",
+      "rpmL4": "정규분포 확률",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+      "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+      "L1": "통계",
+      "L2": "확률분포",
+      "L3": "정규분포",
+      "L4": "이항분포와 정규분포의 관계",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+      "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+      "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-05",
+      "standardUnit": "확률분포",
+      "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+      "subUnit": "이항분포와 정규분포",
+      "conceptClusterKey": "H15-PS-STATISTICS_BASIC",
+      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:w2-text30-2add7e3d-q10",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.source-review-binding.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_BINOMIAL_PROBABILITY",
+        "CC_BINOMIAL_NORMAL_APPROXIMATION"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "level": "상",
+      "rpmL1": "통계",
+      "rpmL2": "확률분포",
+      "rpmL3": "정규분포",
+      "rpmL4": "정규분포 확률",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+      "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+      "L1": "통계",
+      "L2": "확률분포",
+      "L3": "정규분포",
+      "L4": "이항분포와 정규분포의 관계",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+      "legacyQKey": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js_10",
+      "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da"
+    },
+    {
+      "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+      "legacyQKey": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js_23",
+      "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+      "sourceOrdinal": 10,
+      "metadataBefore": {
+        "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800",
+        "contentFingerprint": "7c64f5f2fd3ea6848d6cf07cc1ed8378ef399184072c636906ef06ce8d121a29"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800"
+      },
+      "after": {
+        "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+        "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+        "reviewedSourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+        "reviewedSourceSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+        "reviewCommitSourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+        "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+        "sourceOrdinal": 10,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "1beefdc604c62261cfa55710830238e9c7370a7edc71a4bae912c8b648193186",
+        "targetedCorrection": {
+          "reviewSha256": "fe146da1cabcd2d830f3d82f36468a6c0d217a59618c38d99bce5ef7025d75ac",
+          "independentReviewSha256": "39ad8703f9f347d394431f571854b1ad0fcd4de4c659fe26d3e5df1cb75407b4",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+            "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+          },
+          "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36"
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    },
+    {
+      "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+      "sourceOrdinal": 23,
+      "metadataBefore": {
+        "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029",
+        "contentFingerprint": "fc963c71302c4aea7d34cf8464bec9cd38ef6605bff10d617d098943e40e6f29"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029"
+      },
+      "after": {
+        "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+        "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+        "reviewedSourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+        "reviewedSourceSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+        "reviewCommitSourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+        "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+        "sourceOrdinal": 23,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "d89db6d0660948b3d1c884d26e5c0b44fb09372a93811cce94be2f8f9683ca26",
+        "targetedCorrection": {
+          "reviewSha256": "fe146da1cabcd2d830f3d82f36468a6c0d217a59618c38d99bce5ef7025d75ac",
+          "independentReviewSha256": "39ad8703f9f347d394431f571854b1ad0fcd4de4c659fe26d3e5df1cb75407b4",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+            "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+          },
+          "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36"
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+      "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+      "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-05",
+      "standardUnit": "확률분포",
+      "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+      "subUnit": "이항분포와 정규분포",
+      "conceptClusterKey": "H15-PS-STATISTICS_BASIC",
+      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:w2-text30-2add7e3d-q10",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.source-review-binding.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_BINOMIAL_NORMAL_APPROXIMATION"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "level": "중",
+      "rpmL1": "통계",
+      "rpmL2": "확률분포",
+      "rpmL3": "정규분포",
+      "rpmL4": "정규분포 확률",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+      "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+      "L1": "통계",
+      "L2": "확률분포",
+      "L3": "정규분포",
+      "L4": "이항분포와 정규분포의 관계",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js#10",
+      "approvedSourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+      "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+      "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-05",
+      "standardUnit": "확률분포",
+      "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+      "subUnit": "이항분포와 정규분포",
+      "conceptClusterKey": "H15-PS-STATISTICS_BASIC",
+      "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+      "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:w2-text30-2add7e3d-q10",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.source-review-binding.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_BINOMIAL_PROBABILITY",
+        "CC_BINOMIAL_NORMAL_APPROXIMATION"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "level": "상",
+      "rpmL1": "통계",
+      "rpmL2": "확률분포",
+      "rpmL3": "정규분포",
+      "rpmL4": "정규분포 확률",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+      "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+      "L1": "통계",
+      "L2": "확률분포",
+      "L3": "정규분포",
+      "L4": "이항분포와 정규분포의 관계",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js#23",
+      "approvedSourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/probability-statistics-v1.json",
+      "sha256": "6f7d0c6cd2052150725d1ded699453218818f74e949e06482692387780543475"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "8b64d9eaac5f932b23f1d49a461a6f5fe039a3327a9aa4ea13e821642fa0d525"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-2add7e3d-q10.source-review-binding.json",
+      "sha256": "a2b6edcec706d6f3e2d2ac0b56c77eefdc01f358eba58aa36174a0d1369d3eb1"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 2,
+  "expectedQuestionCount": 24
+}

@@ -55,10 +55,11 @@
     "reviewedExam_suncheon-h1-2026-2final-original-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-original-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar1-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar1-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar2-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar2-meta-qa-20261212.json",
-    "reviewedExam_suncheon-h1-2026-2final-similar3-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar3-meta-qa-20261212.json"
+    "reviewedExam_suncheon-h1-2026-2final-similar3-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar3-meta-qa-20261212.json",
+    "reviewedExam_protocol-older-high-b0104-gd16-01-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0104-gd16-01-20261212.json"
   },
   "counts": {
-    "records": 439,
+    "records": 440,
     "taxonomyRows": 138,
     "defaultSelectable": 436,
     "supplementary": 0,
@@ -128,7 +129,7 @@
       "templateKey": "TPL_AMGM_MINIMUM",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 7
+      "supportingItemCount": 8
     },
     {
       "curriculumKey": "2015",
@@ -13240,6 +13241,152 @@
       "metaFoundationPackVersion": "1.0.0",
       "catalogIdentityRepairVerified": true,
       "rawQuestionHash": "e7e0d8519dccea2f6d8b0b3f0d080c81d128e6596241d6884ac3cedb9f65e5fc"
+    },
+    {
+      "questionUid": "qid_v1_6de49b79797ca48ed21faccd2728085ce008c62793e98d14287c4220539f8d54",
+      "sourceArchiveFile": "original/high/h1/2mid/24_금당고_2학기_중간_고1_기출.js",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "sourceFingerprint": "502bedbd3b07a27400a932c0336e591880cd789a60aac49ef57eee089a92376a",
+      "contentFingerprint": "3902a19e1a65dbefdd6ceb247fbd4de4381a010c8f20da7bdbb3c9aa06f3ffa2",
+      "standardCourse": "수학(하)",
+      "standardUnitKey": "H15-SB-02",
+      "standardUnit": "명제",
+      "subUnitKey": "H15-SB-02-PROOF",
+      "subUnit": "증명과 절대부등식",
+      "conceptClusterKey": "H15-SB-02-PROOF",
+      "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+      "templateKey": "TPL_AMGM_MINIMUM",
+      "difficultyBucket": 4,
+      "tagConfidence": "independent_review2",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_review2",
+        "subUnit": "approved_review2",
+        "concept": "approved_review2",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_review2",
+        "canonical": "mother_final",
+        "crossConcept": "approved_review2",
+        "condition": "approved_review2",
+        "integrationPattern": "approved_review2"
+      },
+      "metadataRevision": "meta-foundation:SETS_PROPOSITIONS@1.0.4:exam-review2-v2:protocol-older-high-b0104-gd16-01-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1/H15-GEOMETRY_EQUATIONS/metadata_candidate.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1-direct-tagging/mother-final-candidate.json",
+        "HIGH1_METADATA_RELEASE_REPORT.md",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0104-gd16-01-20261212.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "수학(하)",
+      "L1": "집합과 명제",
+      "L2": "명제",
+      "L3": "절대부등식의 활용과 최댓값·최솟값",
+      "L4": "산술평균과 기하평균을 이용한 최솟값",
+      "secondaryConceptKeys": [
+        "삼각형의 넓이",
+        "절대부등식"
+      ],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": false,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "NORMAL",
+      "legacyLevel": "상",
+      "legacyStandardUnitKey": "H15-SA-09",
+      "legacySubUnitKey": "H15-SA-09-GEOMETRY_APPLICATION",
+      "legacySubUnit": "도형의 방정식 활용",
+      "reviewStatus": "reviewed_pass",
+      "difficultyReason": "대각선 주변 넓이비로 xy를 얻고 AM-GM으로 최소화한다.",
+      "canonicalRaw": {
+        "L1": "도형의 방정식",
+        "L2": "평면좌표",
+        "L3": "도형의 넓이·최소거리",
+        "L4": "도형의 넓이·최소거리"
+      },
+      "primaryConcept": "사각형 넓이 최솟값",
+      "primaryConceptReason": "Mother canonical alias normalization matched the exact RPM v1.0 master path.",
+      "decisiveSolutionStep": null,
+      "canonicalState": "FOUNDATION_DEFECT_CANDIDATE",
+      "l4ReviewStatus": "FOUNDATION_DEFECT_CANDIDATE",
+      "l4GapReason": "대각선 교점 주위 넓이비와 AM-GM이 중심이다. 기존 직선거리 path는 audit history로만 유지하고 HOLD한다.",
+      "status": "FOUNDATION_DEFECT_CANDIDATE",
+      "statusReason": "대각선 교점 주위 넓이비와 AM-GM이 중심이다. 기존 직선거리 path는 audit history로만 유지하고 HOLD한다.",
+      "sourceMetadataVerification": "MOTHER_SOURCE_BOUND_FINAL",
+      "firstPassEvidence": {
+        "conceptCount": 2,
+        "conditionInterpretation": "high",
+        "strategyChoice": true,
+        "nonRoutineTransformation": true,
+        "caseBranching": false,
+        "rangeConstraint": false,
+        "integerConstraint": false,
+        "existenceCheck": false,
+        "decisiveInsight": true,
+        "executionBurden": "high",
+        "sourcePayloadSha256": "1e1a9c3e0ef94164f7dd94cca0a6000e7ae89db0310c6b466107596a05ac8828",
+        "visualEvidenceReviewed": "ASSET_OPENED_AND_REVIEWED"
+      },
+      "foundationDefectCandidate": true,
+      "foundationDefectReason": "대각선 교점 주위 넓이비와 AM-GM이 중심이다. 기존 직선거리 path는 audit history로만 유지하고 HOLD한다.",
+      "taxonomyDisposition": "FOUNDATION_DEFECT_CANDIDATE",
+      "currentPathRetainedForAuditOnly": true,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e735a4cfedef-c8117642",
+        "judge": "dots",
+        "rationale": "대각선 주위 넓이비로 나머지 두 삼각형 넓이의 곱 xy=144를 얻어 x+y≥24를 적용한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "ea315e48f559f52c616635e400ecddbb6a7cfd701c6c460fabc4343077071006",
+        "judgedContentFingerprint": "3902a19e1a65dbefdd6ceb247fbd4de4381a010c8f20da7bdbb3c9aa06f3ffa2",
+        "rowBinding": "content",
+        "textBindingFingerprint": "08b05698744941e1e7c6403a52f6c9e41009eb73518d17e1d72e44cade5622bc",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e735a4cfedef-c8117642.json",
+        "priorType": {
+          "problemTypeKey": null,
+          "templateKey": "",
+          "problemTypeStatus": "approved_semantic_review",
+          "templateStatus": "approved_semantic_review"
+        }
+      },
+      "curriculum": "2015",
+      "level": "상",
+      "crossConceptKeys": [
+        "CC_RATIO"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "metadataApprovalType": "REVIEW2",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "SETS_PROPOSITIONS",
+      "metaFoundationPackVersion": "1.0.4",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "sourceIdentity": "original/high/h1/2mid/24_금당고_2학기_중간_고1_기출.js#16",
+      "approvedSourceFingerprint": "502bedbd3b07a27400a932c0336e591880cd789a60aac49ef57eee089a92376a",
+      "runtimeSelectable": false
     },
     {
       "questionUid": "qid_v1_6e027a887160f83fbd36306ff8b3801694ba683aa6bbe4f9393bcd0588034868",
@@ -28134,11 +28281,11 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 439,
+    "records": 440,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
-        "count": 25,
+        "count": 26,
         "questionUids": [
           "qid_v1_0c46d1ad64f82d97c1a3842adb564d635fd184a877fb0dbc4734de6b3d09bada",
           "qid_v1_1a9d60400a9432e1342b658102d2125eaca358194f17d5edbbf800ea95d699d3",
@@ -28149,6 +28296,7 @@
           "qid_v1_59258c0e80e945ba4c3f994e9e32d638900930072f276be8e70fdf60b53649e1",
           "qid_v1_5c25b0c510591813a45392d5ecb21dad4195e9259caa6053732d592a71262e44",
           "qid_v1_5cad6a8b4086250cc8ffdc8f0a0a872c86174d30a5c22654ab22e63ffb60e304",
+          "qid_v1_6de49b79797ca48ed21faccd2728085ce008c62793e98d14287c4220539f8d54",
           "qid_v1_6ef888ff6f76fa9fd9e25ab385481ab6d8ddb17f30e1227a954a2af7298f8fed",
           "qid_v1_76c2702cfd8309f7b3002c586ad6372be438f37917ce52f70735383f71b5442f",
           "qid_v1_7f2fd1b11f083054a0702aa0fc6781905575528b39510c4b8777861f1463fdfe",
@@ -28755,10 +28903,11 @@
       },
       {
         "key": "TPL_AMGM_MINIMUM",
-        "count": 7,
+        "count": 8,
         "questionUids": [
           "qid_v1_0c46d1ad64f82d97c1a3842adb564d635fd184a877fb0dbc4734de6b3d09bada",
           "qid_v1_59258c0e80e945ba4c3f994e9e32d638900930072f276be8e70fdf60b53649e1",
+          "qid_v1_6de49b79797ca48ed21faccd2728085ce008c62793e98d14287c4220539f8d54",
           "qid_v1_87f1bea41f1a83d605b99608f6287b3b5cc3a39c4797f98a6b01a8d1a9536dd2",
           "qid_v1_8d5384cf927e45d2588b95a153af8f4f9e024a4519460eea334816faa8f61cae",
           "qid_v1_a9c1dcacdbc4b2bb5023494fc322ea7d2faacf06a8d29417fadd2e2bd8b9c540",
@@ -30138,6 +30287,13 @@
           "qid_v1_9186f15fa51a2b3631240451af3a2fe393dc8e2d00585a0efebf9d5117386e6d",
           "qid_v1_9f30615d65bdf06c4126f43f0d3f691f9d53622f18f4dbcf2ee01feb3fed7953",
           "qid_v1_c6c555c33d5bd01b892722d1f60c1fdbb5f5f324a21215df8cb6d2b00c465ae7"
+        ]
+      },
+      {
+        "key": "CC_RATIO",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_6de49b79797ca48ed21faccd2728085ce008c62793e98d14287c4220539f8d54"
         ]
       },
       {
