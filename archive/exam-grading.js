@@ -181,7 +181,7 @@
   const PAIRED_SCORE = new RegExp(`^${SCORE_TERM}(씩)?(?:\\s*${SCORE_SEPARATOR}\\s*|\\s+)${SCORE_TERM}(씩)?\\s*[.。]?$`, "i");
   const UNIT_SCORE = new RegExp(`^각\\s*(${NUMBER})\\s*점(?:씩)?\\s*[.。]?$`, "i");
   const END_TOTAL = new RegExp(`(?:^|\\s|(?<=[\\])>]))(총\\s*(${NUMBER})\\s*점)\\s*[.。]?\\s*$`, "i");
-  const CRITERION_SCORE = new RegExp(`[:：]\\s*(${NUMBER})\\s*점(?=\\s*[,，;；]|\\s*$)`, "gi");
+  const CRITERION_SCORE = new RegExp(`[:：]\\s*(각각?\\s*)?(${NUMBER})\\s*점(?=\\s*[,，;；]|\\s*$)`, "gi");
   const CHOOSE_ONE = /중\s*(?:한\s*문제|하나|1개)를?\s*선택/;
   const CHOICE_CEILING = new RegExp(`(?:둘|두\\s*문제)\\s*다\\s*맞아도\\s*(${NUMBER})\\s*점`, "i");
 
@@ -223,7 +223,8 @@
       for (const criterion of criteria) {
         const scoreStart = offset + criterion.index;
         const scoreEnd = scoreStart + criterion[0].length;
-        tags.push({ start: scoreStart, end: scoreEnd, value: criterion[1], criterion: start,
+        tags.push({ start: scoreStart, end: scoreEnd, value: criterion[2], criterion: start,
+          ...(criterion[1] && { each: true }),
           labelStart, explicit_total: false, ...(strayScore && { ambiguous: true }) });
         labelStart = scoreEnd;
       }
@@ -440,6 +441,13 @@
       try {
         if (unit_value !== undefined) tag.unit_x100 = parsePointsToX100(unit_value);
         if (candidate.value !== undefined) tag.value_x100 = parsePointsToX100(candidate.value);
+        if (candidate.each) {
+          // Count only an explicit pair in the original label. Math is masked in the scoring text.
+          const pair = /^\$([^$\r\n]+)\$\s*[와과]\s*\$([^$\r\n]+)\$\s*[을를]\s*구하는\s*과정$/.exec(tag.criterion_label)
+            ?? /^([가-힣]+)\s*[,，]\s*([가-힣]+)\s+[가-힣 ]+[을를]\s*구하는\s*과정$/.exec(tag.criterion_label);
+          if (pair && pair[1].trim() && pair[2].trim() && pair[1].trim() !== pair[2].trim()) tag.criterion_count = 2;
+          else tag.ambiguous = true;
+        }
       } catch (error) {
         tag.error = error.code;
       }
@@ -484,7 +492,7 @@
     if (totals.length > 1 || (partTags.length && criteria.length)) return fail("AMBIGUOUS_POINTS");
     if (criteria.length) {
       if (totals.length !== 1 || new Set(criteria.map(tag => tag.criterion)).size !== 1) return fail("AMBIGUOUS_POINTS");
-      const sum = criteria.reduce((value, tag) => value + tag.value_x100, 0);
+      const sum = criteria.reduce((value, tag) => value + tag.value_x100 * (tag.criterion_count ?? 1), 0);
       printProof.subpart_sum_x100 = sum;
       return totals[0].value_x100 === sum ? accept(sum, "total_and_criteria") : fail("SUBPART_SUM_MISMATCH");
     }
@@ -701,7 +709,8 @@
     return JSON.stringify([
       proof.method, proof.linked_total_x100 ?? null, proof.linked_rows?.length ?? null,
       proof.subparts.map(part => [part.family, part.number]),
-      proof.tags.map(tag => [tag.subpart, tag.value_x100, tag.unit_x100 ?? null, tag.criterion ?? null, tag.criterion_label ?? null])
+      proof.tags.map(tag => [tag.subpart, tag.value_x100, tag.unit_x100 ?? null, tag.criterion ?? null, tag.criterion_label ?? null,
+        ...(tag.criterion_count ? [tag.criterion_count] : [])])
     ]);
   }
 

@@ -426,7 +426,7 @@ window.questionBank = [
       "여러 가지 적분법"
     ],
     "wide": false,
-    "content": "실수 전체의 집합에서 미분가능한 함수 $f(x)$가 $0$이 아닌 모든 실수 $x$에 대하여\n$$f(x) + x f'(x) = x e^x$$\n를 만족시킨다. $f(1) = 0$일 때, $f(2)$의 값은? (단, $e$는 자연로그의 밑이다.)",
+    "content": "양의 실수 전체의 집합에서 미분가능한 함수 $f(x)$가 모든 $x>0$에 대하여\n$$f(x) + x f'(x) = x e^x$$\n를 만족시킨다. $f(1) = 0$일 때, $f(2)$의 값은? (단, $e$는 자연로그의 밑이다.)",
     "choices": [
       "$\\frac{e^2}{2}$",
       "$e^2$",
@@ -435,7 +435,7 @@ window.questionBank = [
       "$\\frac{5e^2}{2}$"
     ],
     "answer": "①",
-    "solution": "곱의 미분법에 의해 $(xf(x))'=f(x)+xf'(x)$이다.\n주어진 식 $f(x)+xf'(x)=xe^x$는 $(xf(x))'=xe^x$로 쓸 수 있다.\n양변을 적분하면 $xf(x)=\\int xe^xdx$이다.\n부분적분법에서 $u=x$, $v'=e^x$이면 $u'=1$, $v=e^x$이므로 $\\int xe^xdx=xe^x-\\int e^xdx=(x-1)e^x+C$이다.\n따라서 $xf(x)=(x-1)e^x+C$이다.\n$f(1)=0$을 대입하면 $1\\cdot0=(1-1)e^1+C=0+C$이므로 $C=0$이다.\n즉 $xf(x)=(x-1)e^x$이고 $x\\neq0$일 때 $f(x)=\\frac{x-1}{x}e^x$이다.\n$f(2)=\\frac{1}{2}e^2=\\frac{e^2}{2}$이다.\n따라서 정답은 ①이다.",
+    "solution": "곱의 미분법에 의해 $(xf(x))'=f(x)+xf'(x)$이다.\n주어진 식 $f(x)+xf'(x)=xe^x$는 $(xf(x))'=xe^x$로 쓸 수 있다.\n양변을 적분하면 $xf(x)=\\int xe^xdx$이다.\n부분적분법에서 $u=x$, $v'=e^x$이면 $u'=1$, $v=e^x$이므로 $\\int xe^xdx=xe^x-\\int e^xdx=(x-1)e^x+C$이다.\n따라서 $xf(x)=(x-1)e^x+C$이다.\n$f(1)=0$을 대입하면 $1\\cdot0=(1-1)e^1+C=0+C$이므로 $C=0$이다.\n즉 $xf(x)=(x-1)e^x$이고 $x>0$일 때 $f(x)=\\frac{x-1}{x}e^x$이다.\n$f(2)=\\frac{1}{2}e^2=\\frac{e^2}{2}$이다.\n따라서 정답은 ①이다.",
     "difficultyBucket": 4,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B34",
