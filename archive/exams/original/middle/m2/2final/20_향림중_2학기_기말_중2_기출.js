@@ -412,7 +412,7 @@ window.questionBank = [
       "선분의 길이",
       "도형"
     ],
-    "content": "다음 그림과 같이 $\\angle A=90^\\circ$인 직각삼각형 $ABC$에서 $\\overline{AD}\\perp\\overline{BC}$일 때, $x-y$의 값은? (4점)",
+    "content": "다음 그림과 같이 $\\angle A=90^\\circ$인 직각삼각형 $ABC$에서 점 $D$가 꼭짓점 $A$에서 빗변 $BC$에 내린 수선의 발일 때, $x-y$의 값은? (4점)",
     "choices": [
       "9",
       "10",

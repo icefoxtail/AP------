@@ -1103,7 +1103,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서술형2] 원에 내접하는 $\\triangle ABC$에서 $\\overline{BC}$의 연장선과 원 위의 점 $A$를 지나는 접선의 교점을 $D$라 하자. $\\angle ADB$의 이등분선과 $\\overline{AB}$의 교점을 $E$라고 할 때, $\\angle x$의 크기를 구하는 과정을 자세히 서술하고 답을 구하시오. [5점]",
+    "content": "[서술형2] 원에 내접하는 $\\triangle ABC$에서 $\\overline{BC}$를 $C$ 너머로 연장한 부분과 원 위의 점 $A$를 지나는 접선의 교점을 $D$라 하자. $\\angle ADB$의 이등분선과 $\\overline{AB}$의 교점을 $E$라고 할 때, $\\angle x$의 크기를 구하는 과정을 자세히 서술하고 답을 구하시오. [5점]",
     "choices": [],
     "answer": "$58^\\circ$",
     "solution": "[키포인트] 접선-현의 각, 삼각형의 내각의 합, 각의 이등분선을 순서대로 연결한다.\n그림에서 $\\angle BAC=64^\\circ$이고 $\\angle ABC=\\beta$라 하자.\n그러면 $\\angle ACB=116^\\circ-\\beta$이다.\n접선과 현 $AB$가 이루는 바깥쪽 각은 이 원주각의 보각이므로 $\\angle DAB=64^\\circ+\\beta$이고, $B,C,D$가 한 직선이므로 $\\angle ABD=\\beta$이다.\n따라서 $\\angle ADB=116^\\circ-2\\beta$이다.\n$DE$가 $\\angle ADB$의 이등분선이므로 $\\angle ADE=58^\\circ-\\beta$이다.\n또 $E$는 $AB$ 위에 있으므로 $\\angle DAE=64^\\circ+\\beta$이다.\n삼각형 $ADE$에서\n$x=180^\\circ-(64^\\circ+\\beta)-(58^\\circ-\\beta)=58^\\circ$이다.\n따라서 구하는 각은 $58^\\circ$이다.",
