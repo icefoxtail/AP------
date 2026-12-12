@@ -17,9 +17,9 @@
 //                               review override (those keep the full value). Everything else keeps what the
 //                               screens read: rpmMetadata, the pending field statuses, metadataRevision and
 //                               sourceFingerprint when they differ from the record's own.
-//   metaProjection              the screens read the projected values, evidenceByField[].status and from
-//                               sourceBinding only bindingMode and catalogSourceJsSha256; parentBinding and the
-//                               rest of sourceBinding (proof file paths, hashes) are taken out.
+//   metaProjection              keep the projected values and field status. Search also needs the current
+//                               UID and source binding for issued scope corrections and approved revisions.
+//                               Other proof paths and hashes stay in the evidence file.
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
@@ -33,6 +33,8 @@ const TRIMMED_COLUMNS = Object.freeze(["metadataAssignmentEvidence", "metaProjec
 const EVIDENCE_COLUMNS = Object.freeze([...WHOLE_COLUMNS, ...TRIMMED_COLUMNS].sort());
 // What a teacher screen reads from metaProjection.sourceBinding (problem-bank-meta.js project()).
 const PROJECTION_SOURCE_BINDING_KEEP = Object.freeze(["bindingMode", "catalogSourceJsSha256"]);
+const REVIEWED_SCOPE_BINDING_KEEP = Object.freeze(["questionUid", "sourceFile", "sourceOrdinal",
+  "sourceFingerprint", "assignmentFingerprint", "reviewedTextRevision"]);
 
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex");
@@ -59,7 +61,9 @@ function trimMetaProjection(value) {
   for (const [key, inner] of Object.entries(value)) {
     if (key === "parentBinding") continue;
     if (key === "sourceBinding" && isObject(inner)) {
-      out.sourceBinding = Object.fromEntries(PROJECTION_SOURCE_BINDING_KEEP.filter((name) => inner[name] !== undefined).map((name) => [name, inner[name]]));
+      const fields = value.scopeAmendmentProof || inner.reviewedTextRevision
+        ? [...PROJECTION_SOURCE_BINDING_KEEP, ...REVIEWED_SCOPE_BINDING_KEEP] : PROJECTION_SOURCE_BINDING_KEEP;
+      out.sourceBinding = Object.fromEntries(fields.filter((name) => inner[name] !== undefined).map((name) => [name, inner[name]]));
       continue;
     }
     out[key] = inner;

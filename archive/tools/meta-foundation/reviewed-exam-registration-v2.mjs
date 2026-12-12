@@ -2814,6 +2814,10 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     const sourceReview = patch.sourceReview === undefined ? null : validateReviewedSourceReassessment({
       root, request: req, patch, metadata: current, question: q, final, supportedFields: valueFields,
       canonicalBefore: beforeTables || tables, canonicalAfter: tables, cache: sourceReviewCache });
+    if ((Object.hasOwn(patch.before, "sourceIssueHold") || Object.hasOwn(patch.after, "sourceIssueHold")) &&
+        !(patch.before.sourceIssueHold === true && patch.after.sourceIssueHold === false &&
+          sourceReview?.targetedCorrection?.priorIntake?.legacyHighOne?.kind === "H1_FOUNDATION_HELD_PROMOTION"))
+      fail(`source issue hold requires an exact reviewed resolution: ${current.questionUid}`);
     const checked = validateReviewedSourceFingerprints({ question: q, metadata: current, identity: id, patch, priorQuestion,
       requireRebind: partial && Object.hasOwn(patch.after, "sourceFingerprint") && !sourceReview });
     const fingerprint = checked.sourceFingerprint;

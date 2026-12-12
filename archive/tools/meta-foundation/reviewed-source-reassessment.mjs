@@ -137,14 +137,17 @@ function verifyTargetedPriorHighOne({ root, request, patch, intake, row, shard, 
     return selected;
   };
 
-  if (ref.kind === "H1_FOUNDATION_PROMOTION") {
+  const heldPromotion = ref.kind === "H1_FOUNDATION_HELD_PROMOTION";
+  if (ref.kind === "H1_FOUNDATION_PROMOTION" || heldPromotion) {
     const evidenceDir = "archive/data/meta-foundation/evidence/high1/v1";
     const promotionPath = evidenceDir + "/promotion_receipt.json";
     const assignmentPath = evidenceDir + "/item_metadata_assignments_1170.json";
     const runtimePath = "archive/data/meta-foundation/runtime/h1-foundation-v1.json";
     if (Object.keys(ref).length !== 4 || !SHA256.test(ref.promotionSha256 || "") ||
-        intake.directTypeReceiptRef || row.reviewStatus !== "reviewed_pass" ||
-        row.metaFoundationStatus !== "ACTIVE" || row.metaFoundationPackId !== "H1_FOUNDATION" ||
+        (heldPromotion ? row.reviewStatus !== "HOLD" || row.metaFoundationStatus !== "HOLD" || row.sourceIssueHold !== true ||
+          patch.before?.sourceIssueHold !== true || patch.after?.sourceIssueHold !== false
+          : intake.directTypeReceiptRef || row.reviewStatus !== "reviewed_pass" || row.metaFoundationStatus !== "ACTIVE") ||
+        row.metaFoundationPackId !== "H1_FOUNDATION" ||
         ![promotionPath, assignmentPath].every(file => row.approvalEvidence?.includes(file))) reject();
     const promotionBytes = git(root, ["show", ref.enrollmentCommit + ":" + promotionPath]);
     if (sha256(promotionBytes) !== ref.promotionSha256) reject();
@@ -161,10 +164,15 @@ function verifyTargetedPriorHighOne({ root, request, patch, intake, row, shard, 
         runtime.packId !== promotion.packId || runtime.packVersion !== promotion.packVersion) reject();
     const assigned = select(assignments.items, promotion.denominator);
     const projected = select(runtime.records, promotion.denominator);
-    if (!equal(assigned, projected) || assigned.reviewStatus !== "reviewed_pass" ||
-        assigned.runtimeSelectable !== true || !equal(assigned.holdReasons, []) ||
-        !["curriculum", "standardCourse", "standardUnitKey", "subUnitKey", "problemTypeKey",
-          "templateKey", "difficultyBucket", "metadataRevision"].every(field => equal(assigned[field], row[field]))) reject();
+    const retainedFields = ["curriculum", "standardCourse", "standardUnitKey", "subUnitKey", "metadataRevision"];
+    if (!heldPromotion || !intake.directTypeReceiptRef) retainedFields.push("problemTypeKey", "templateKey");
+    if (!heldPromotion) retainedFields.push("difficultyBucket");
+    const recordedDisposition = heldPromotion
+      ? assigned.reviewStatus === "HOLD" && assigned.runtimeSelectable === false && assigned.sourceIssueHold === true &&
+        assigned.holdReasons?.includes("SOURCE_OR_SOLUTION_ISSUE")
+      : assigned.reviewStatus === "reviewed_pass" && assigned.runtimeSelectable === true && equal(assigned.holdReasons, []);
+    if (!equal(assigned, projected) || !recordedDisposition ||
+        !retainedFields.every(field => equal(assigned[field], row[field]))) reject();
     return;
   }
 
@@ -208,10 +216,11 @@ function readTargetedPriorIntake({ root, request, patch, item, sourcePath }) {
   const row = matches[0];
   let recognizedStatus = LEGACY_INTAKE_STATUSES.has(row?.metadataStatus);
   if (legacyR2eRef) recognizedStatus = row?.metadataStatus === "approved_r2e_final";
-  if (legacyHighOne) recognizedStatus = legacyHighOne.kind === "H1_FOUNDATION_PROMOTION"
-    ? row?.metadataStatus === "approved_full" : row?.metadataStatus === "MOTHER_FINAL";
+  if (legacyHighOne) recognizedStatus = legacyHighOne.kind === "H1_FOUNDATION_HELD_PROMOTION"
+    ? row?.metadataStatus === "approved_full_with_explicit_hold" : legacyHighOne.kind === "H1_FOUNDATION_PROMOTION"
+      ? row?.metadataStatus === "approved_full" : row?.metadataStatus === "MOTHER_FINAL";
   const approvedLegacyField = status => LEGACY_INTAKE_APPROVED_FIELDS.has(status) ||
-    legacyHighOne?.kind === "H1_FOUNDATION_PROMOTION" && status === "approved_semantic_review";
+    ["H1_FOUNDATION_PROMOTION", "H1_FOUNDATION_HELD_PROMOTION"].includes(legacyHighOne?.kind) && status === "approved_semantic_review";
   if (rows.length !== request.expectedQuestionCount || matches.length !== 1 ||
       row.questionUid !== patch.questionUid || row.sourceArchiveFile !== request.sourceArchiveFile ||
       row.sourceOrdinal !== patch.sourceOrdinal || !recognizedStatus ||
@@ -325,6 +334,10 @@ function loadTargetedCorrection({ root, request, patch }) {
     !Number.isInteger(proposed.after.difficultyBucket) || proposed.after.difficultyBucket < 1 || proposed.after.difficultyBucket > 5 ||
     !text(proposed.after.primaryMethod) || !text(proposed.after.decisiveStep))
     fail("targeted correction requires complete current semantic decision");
+  if (patch.after?.sourceIssueHold === false && (proposed.priorIntake?.legacyHighOne?.kind !== "H1_FOUNDATION_HELD_PROMOTION" ||
+      patch.before?.sourceIssueHold !== true || proposed.after.sourceIssueHold !== false ||
+      !text(proposed.fieldReview?.sourceIssue) || !text(checked.fieldReview?.sourceIssue)))
+    fail("source hold resolution requires the exact held intake and both current source decisions");
   const bank = bankFromBytes(committedBytes);
   if (bank.length !== request.expectedQuestionCount) fail("targeted correction reviewed source denominator differs");
   const targetedCorrection = {
@@ -346,6 +359,9 @@ function validateTargetedCurrent({ loaded, row, patch, question, metadata, final
   const ordinal = patch.sourceOrdinal;
   const source = loaded.committedBank[ordinal - 1];
   if (!equal(payload, studentPayload(source))) fail("current student payload differs from the reviewed source");
+  if (patch.after?.sourceIssueHold === false && (question.sourceIssueHold === true || question.sourceDefectCandidate === true ||
+      question.sourceQualityHold?.status === "HOLD" || !text(question.solution) || question.answer == null || question.answer === ""))
+    fail("source hold resolution requires an available repaired answer and solution without a current source hold");
   const evidence = row.sourceEvidence;
   const fingerprints = { QFULL: sourceFingerprint(question), QBODY: contentFingerprint(question) };
   if (decision !== "CORRECT" || evidence.sourceGitBlobSha !== loaded.sourceBlob ||
