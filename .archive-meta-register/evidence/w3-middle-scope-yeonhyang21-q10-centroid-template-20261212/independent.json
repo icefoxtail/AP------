@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "archive-middle-template-append-review-v1",
+  "role": "INDEPENDENT",
+  "reviewer": "codex-exec-types-centroid-independent-20261212",
+  "sourceArchiveFile": "original/middle/m2/2final/21_연향중_2학기_기말_중2_기출.js",
+  "records": [
+    {
+      "questionUid": "qid_v1_ccffa94b67603b7dea6b2fa4b10ee7fdc617b99235f8bf634ae043fed7991d0c",
+      "sourceOrdinal": 10,
+      "textBindingFingerprint": "b442549ce4a1f4b06beef6a89dc167eb993a0a69cb52e0e8acf4c4d740b09cc8",
+      "before": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "TPL_M2_CENTROID_AREA_PARTITION"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중2 수학"
+      },
+      "rationale": "직접 그림에서 A, G, G′, D가 같은 중선 위에 있고 G가 ABC의 무게중심, G′가 GBC의 무게중심임을 읽었다. 무게중심에서 세 변을 밑변으로 만드는 넓이는 각각 원삼각형의 1/3이다. 두 차례 적용하면 GG′C는 ABC 넓이의 1/9이고, 넓이 5를 9배 하여 45cm²(③)를 구한다. 일반 삼각형 성질보다 무게중심의 넓이 분할이 두 번 쓰이는 것이 풀이를 결정하므로 PT_M2_CENTROID의 기존 넓이분할 템플릿을 승인한다."
+    }
+  ],
+  "provenance": {
+    "caseId": "B0318-D10-02",
+    "independentBlindMathBeforeAuthor": true,
+    "reviewedAtUtc": "2026-12-12T04:44:16.760Z",
+    "currentSourceBlobSha1": "da51f0ebf53c79346c4bd0f984b115e6ec064ac7",
+    "currentSourceRawSha256": "40170f8ddbeb77032f236547f75fb463fcee207a71f40f701cfa92417fde4b38",
+    "sourceMetadataShard": "archive/data/question-metadata/v1/cde4e54caf232dd47f61f99b9eaee9c2668d7467c2f2b357feaf9839478afaf8.json",
+    "sourceDenominator": 21,
+    "sourceAnswer": "③",
+    "decisiveQuote": "$[GG\\prime C]=\\dfrac13[GBC]=\\dfrac19S$이다.",
+    "assets": [
+      {
+        "path": "archive/assets/images/21_연향중_2학기_기말_중2_기출/q10-problem-visual-v2.svg",
+        "sha256": "1ba12f4e72f82fa9c9b1fca98664cac756f9b29e808ccdb4595bbc9e46ce88e6",
+        "gitBlobSha": "23af9c327963f31ef535a4e831cd08d7c99a74ac",
+        "directlyOpened": true
+      }
+    ],
+    "authorArtifactSha256": "ccd42a1e7c151d323208949e226725c71e5aac2be903662e5c29bb7538c273e0",
+    "priorTypeStateAtReviewSha256": "550d799bf66577d342498683fe34813466785a7fb3de61ac3a740fa90944398a",
+    "priorScopeStateAtReviewSha256": "1813990807e884d27ad12f8b64d6710b8738dcc9a4e7e5bf201e411a01d6e55c",
+    "scopePriorRowMustBeRecomputedAfterTemplateAppend": true,
+    "typeAuthority": {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/taxonomy.json",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION"
+    },
+    "exact2015BindingCurrentlyAbsent": true,
+    "approvedExactBindingChange": {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/bindings.json",
+      "collection": "bindings",
+      "match": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID"
+      },
+      "before": null,
+      "after": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnitLabelKo": "삼각형의 무게중심의 성질",
+        "supportingQuestionUids": [
+          "qid_v1_ccffa94b67603b7dea6b2fa4b10ee7fdc617b99235f8bf634ae043fed7991d0c"
+        ],
+        "supportingItemCount": 1,
+        "curriculumApplicability": "CORE",
+        "defaultSelectable": true,
+        "status": "ACTIVE",
+        "ownerPack": "MIDDLE_GEOMETRY"
+      }
+    }
+  }
+}

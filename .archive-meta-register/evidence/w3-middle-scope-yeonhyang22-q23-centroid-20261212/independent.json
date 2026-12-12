@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "archive-standard-scope-amendment-review-v1",
+  "role": "INDEPENDENT",
+  "reviewer": "codex-exec-types-centroid-independent-20261212",
+  "sourceArchiveFile": "original/middle/m2/2final/22_연향중_2학기_기말_중2_기출.js",
+  "records": [
+    {
+      "questionUid": "qid_v1_3020187f0f9569e2e4e66b35c983eaa5901a6ac9cd50d42911621d9b2af60cca",
+      "sourceOrdinal": 23,
+      "textBindingFingerprint": "e2645832675b357f41831b815f1e786f5ceca33daee3b55071765a81024c51a2",
+      "before": {
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음"
+      },
+      "after": {
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnit": "삼각형의 무게중심의 성질"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06"
+      },
+      "rationale": "직접 그림에서 D는 BC 위, G는 AD 위이고 C는 직각이다. 무게중심을 지나는 AD가 중선이므로 BC=18이고 ABC의 넓이는 135cm²이다. ABD는 그 절반이고, ABG와 DBG는 B에서 AD까지 높이가 같아 넓이비가 AG:GD=2:1이다. 따라서 ABG는 135/2의 2/3인 45cm²이다. 중선의 등분과 무게중심의 넓이분할이 답을 결정하므로 PT_M2_CENTROID의 기존 넓이분할 템플릿을 승인한다. 단원은 2015 중2 도형의 닮음 아래 삼각형의 무게중심의 성질이다."
+    }
+  ],
+  "provenance": {
+    "caseId": "B0321-D23-02",
+    "independentBlindMathBeforeAuthor": true,
+    "reviewedAtUtc": "2026-12-12T04:44:17.168Z",
+    "currentSourceBlobSha1": "f4c9cbd6d5a4d96402fb6b0126f81a3eb1a63484",
+    "currentSourceRawSha256": "d7bd21e09edac9aac7b6f81681cbed04c7667e395af4529364b65184955c54b6",
+    "sourceMetadataShard": "archive/data/question-metadata/v1/aa46c012d02780169d1cc9b6c9260aca9371597c2c7ff36ca26a7936529fcfbf.json",
+    "sourceDenominator": 23,
+    "sourceAnswer": "(1) $BC=18\\,\\mathrm{cm}$\n(2) $\\triangle ABC$의 넓이: $135\\,\\mathrm{cm}^2$\n(3) $\\triangle ABG$의 넓이: $45\\,\\mathrm{cm}^2$",
+    "decisiveQuote": "$\\dfrac23\\times\\dfrac{135}{2}=45\\rm\\,cm^2$이다.",
+    "assets": [
+      {
+        "path": "archive/assets/images/22_연향중_2학기_기말_중2_기출/q23.png",
+        "sha256": "bf20d6b27c902426bdeca9b8a63f6d1395e3695a124eaddd8eaa050bbf73fa7a",
+        "gitBlobSha": "e6757226d59d30e547f17acfd4dfc75fac9c08ba",
+        "directlyOpened": true
+      }
+    ],
+    "authorArtifactSha256": "0c9a2343d82671aebca62e12da56f245b43119a09a3b3849790a7fdb95cc8006",
+    "priorTypeStateAtReviewSha256": "6bbcbb1629b6d82ed17745f4055ea6f2f9c42a019b096377cbf6a0cfc4aa4b28",
+    "priorScopeStateAtReviewSha256": "675769b5552c00a76b475bf9802c2ed1615309e38433ed7769cbc26cc5629f94",
+    "scopePriorRowMustBeRecomputedAfterTemplateAppend": true,
+    "typeAuthority": {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/taxonomy.json",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION"
+    },
+    "exact2015BindingCurrentlyAbsent": true,
+    "approvedExactBindingChange": {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/bindings.json",
+      "collection": "bindings",
+      "match": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID"
+      },
+      "before": null,
+      "after": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnitLabelKo": "삼각형의 무게중심의 성질",
+        "supportingQuestionUids": [
+          "qid_v1_ccffa94b67603b7dea6b2fa4b10ee7fdc617b99235f8bf634ae043fed7991d0c"
+        ],
+        "supportingItemCount": 1,
+        "curriculumApplicability": "CORE",
+        "defaultSelectable": true,
+        "status": "ACTIVE",
+        "ownerPack": "MIDDLE_GEOMETRY"
+      }
+    }
+  }
+}

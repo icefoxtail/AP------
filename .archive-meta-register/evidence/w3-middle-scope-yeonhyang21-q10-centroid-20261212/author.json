@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "archive-standard-scope-amendment-review-v1",
+  "role": "AUTHOR",
+  "reviewer": "codex-exec-type-check",
+  "sourceArchiveFile": "original/middle/m2/2final/21_연향중_2학기_기말_중2_기출.js",
+  "records": [
+    {
+      "questionUid": "qid_v1_ccffa94b67603b7dea6b2fa4b10ee7fdc617b99235f8bf634ae043fed7991d0c",
+      "sourceOrdinal": 10,
+      "textBindingFingerprint": "b442549ce4a1f4b06beef6a89dc167eb993a0a69cb52e0e8acf4c4d740b09cc8",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06"
+      },
+      "before": {
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-05",
+        "standardUnit": "도형의 성질",
+        "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+        "subUnit": "삼각형의 성질"
+      },
+      "after": {
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnit": "삼각형의 무게중심의 성질"
+      },
+      "rationale": "무게중심으로 세 꼭짓점과 이으면 동일한 넓이 세 부분이 된다. G에서 ABC의 1/3인 GBC, G′에서 다시 1/3인 GG′C이므로 ABC는 9×5=45 cm²(③)이다. 소단원은 삼각형의 무게중심의 성질이다. 순수 기하 역량인 만큼 현재 PT_M2_CENTROID를 단지 좌표라는 명칭만 보고 덮어쓰지 않는다. 기등록 PT의 새 소단원 exact binding, 그리고 TPL 빈칸 보호가 실제 발급 조건이다."
+    }
+  ],
+  "provenance": {
+    "sourceBlobSha1": "da51f0ebf53c79346c4bd0f984b115e6ec064ac7",
+    "sourceRawSha256": "40170f8ddbeb77032f236547f75fb463fcee207a71f40f701cfa92417fde4b38",
+    "sourceMetadataShard": "archive/data/question-metadata/v1/cde4e54caf232dd47f61f99b9eaee9c2668d7467c2f2b357feaf9839478afaf8.json",
+    "sourceCount": 21,
+    "priorScopeStateSha256": "1813990807e884d27ad12f8b64d6710b8738dcc9a4e7e5bf201e411a01d6e55c",
+    "priorTypeStateSha256": "550d799bf66577d342498683fe34813466785a7fb3de61ac3a740fa90944398a",
+    "studentSha256": "db05baa455c76a3dbfd5e00c5fa5448cc59b2a9e812eeabd8120960230235ea5",
+    "assets": [
+      {
+        "path": "archive/assets/images/21_연향중_2학기_기말_중2_기출/q10-problem-visual-v2.svg",
+        "sha256": "1ba12f4e72f82fa9c9b1fca98664cac756f9b29e808ccdb4595bbc9e46ce88e6"
+      }
+    ],
+    "authorities": {
+      "scopeMaster": {
+        "path": "archive/data/master_tables/js_archive_tag_master.json",
+        "keys": [
+          [
+            "M2-06",
+            "도형의 닮음",
+            "active"
+          ],
+          [
+            "M2-06-TRIANGLE_CENTROID",
+            "삼각형의 무게중심의 성질",
+            "active"
+          ]
+        ]
+      },
+      "typeDefinition": {
+        "path": "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+        "pt": {
+          "key": "PT_M2_CENTROID",
+          "label": "삼각형의 무게중심",
+          "definition": "중선의 교점이 각 중선을 꼭짓점 쪽에서 2:1로 나누는 성질과 중선에 따른 넓이 분할을 이용한다.",
+          "status": "ACTIVE"
+        }
+      },
+      "activeBinding": null,
+      "courseAliasRelation": "same",
+      "rpmEvidence": {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
+        "rows": []
+      }
+    },
+    "definitions": {
+      "type": {
+        "key": "PT_M2_CENTROID",
+        "definition": "중선의 교점이 각 중선을 꼭짓점 쪽에서 2:1로 나누는 성질과 중선에 따른 넓이 분할을 이용한다."
+      },
+      "template": {
+        "key": "TPL_M2_CENTROID_AREA_PARTITION",
+        "definition": "무게중심을 지나는 중선의 높이비와 밑변의 등분 관계로 부분삼각형의 넓이를 구한다."
+      }
+    }
+  }
+}

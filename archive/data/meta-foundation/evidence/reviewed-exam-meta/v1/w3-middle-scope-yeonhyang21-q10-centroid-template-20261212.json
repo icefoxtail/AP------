@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w3-middle-scope-yeonhyang21-q10-centroid-template-20261212",
+  "requestSha256": "7b69212b5325fe054c2da2247ce0dc1037a4b7b2c443f0ae4f9e8d72ed2958d8",
+  "examUid": "21_연향중_2학기_기말_중2_기출",
+  "sourceArchiveFile": "original/middle/m2/2final/21_연향중_2학기_기말_중2_기출.js",
+  "sourceBlobSha1": "da51f0ebf53c79346c4bd0f984b115e6ec064ac7",
+  "sourceRawSha256": "40170f8ddbeb77032f236547f75fb463fcee207a71f40f701cfa92417fde4b38",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "중학교 현행 문항 단원·소단원 독립 교차 확인",
+    "judge": "codex-exec-type-check",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 메타 결속 지문 범위: 발문과 보기만 본다"
+    },
+    "resultSource": {
+      "branch": "codex/w3-ops-closeout-20261212",
+      "commit": "92c36258a872be30c4396a70fd41f8866d970331",
+      "file": "archive/exams/original/middle/m2/2final/21_연향중_2학기_기말_중2_기출.js"
+    },
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/w3-middle-scope-yeonhyang21-q10-centroid-template-20261212/author.json",
+        "sha256": "ccd42a1e7c151d323208949e226725c71e5aac2be903662e5c29bb7538c273e0"
+      },
+      {
+        "path": ".archive-meta-register/evidence/w3-middle-scope-yeonhyang21-q10-centroid-template-20261212/independent.json",
+        "sha256": "d0967f9387566053825c4b24f528eef7e711c3b24423cae486b3dcbb660f9bcf"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/bindings.json",
+      "collection": "bindings",
+      "match": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID"
+      },
+      "before": null,
+      "after": {
+        "problemTypeKey": "PT_M2_CENTROID",
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnitLabelKo": "삼각형의 무게중심의 성질",
+        "supportingQuestionUids": [
+          "qid_v1_ccffa94b67603b7dea6b2fa4b10ee7fdc617b99235f8bf634ae043fed7991d0c"
+        ],
+        "supportingItemCount": 1,
+        "curriculumApplicability": "CORE",
+        "defaultSelectable": true,
+        "status": "ACTIVE",
+        "ownerPack": "MIDDLE_GEOMETRY"
+      },
+      "evidenceRefs": [
+        {
+          "path": ".archive-meta-register/evidence/w3-middle-scope-yeonhyang21-q10-centroid-template-20261212/author.json",
+          "sha256": "ccd42a1e7c151d323208949e226725c71e5aac2be903662e5c29bb7538c273e0"
+        },
+        {
+          "path": ".archive-meta-register/evidence/w3-middle-scope-yeonhyang21-q10-centroid-template-20261212/independent.json",
+          "sha256": "d0967f9387566053825c4b24f528eef7e711c3b24423cae486b3dcbb660f9bcf"
+        }
+      ]
+    }
+  ],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 0,
+    "content": 0,
+    "stale": 1
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_ccffa94b67603b7dea6b2fa4b10ee7fdc617b99235f8bf634ae043fed7991d0c",
+      "sourceArchiveFile": "original/middle/m2/2final/21_연향중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 10,
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e790898fbdcc-cc197c76",
+        "judge": "dots",
+        "rationale": "무게중심에 의한 넓이1/3 분할을 두 번 적용해 GG'C가 전체1/9이므로45를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "ceeb13ba731f44874d08b42b3a77c3e898af6bf99593d79ce8b24f71c1f4c934",
+        "judgedContentFingerprint": "19319b45de9ad64b42a18b9b3641bb85fcfcbfb759cc50c7346a163759b4e9f2",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "b442549ce4a1f4b06beef6a89dc167eb993a0a69cb52e0e8acf4c4d740b09cc8",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e790898fbdcc-cc197c76.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COORD_CENTROID",
+          "templateKey": "",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "w3-middle-scope-yeonhyang21-q10-centroid-template-20261212",
+        "judge": "codex-exec-type-check",
+        "rationale": "무게중심으로 세 꼭짓점과 이으면 동일한 넓이 세 부분이 된다. G에서 ABC의 1/3인 GBC, G′에서 다시 1/3인 GG′C이므로 ABC는 9×5=45 cm²(③)이다. 소단원은 삼각형의 무게중심의 성질이다. 중선 분할과 높이비를 이용해 부분삼각형 넓이를 계산하므로 기존 동일 부모의 넓이 분할 템플릿이 정확하다.",
+        "grade": "approved_direct_judgment",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "0038dbc5a0328dbcb8dba14674d243462ac89679b5addbe3f8339ee55f7c53b9",
+        "judgedContentFingerprint": "19319b45de9ad64b42a18b9b3641bb85fcfcbfb759cc50c7346a163759b4e9f2",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "b442549ce4a1f4b06beef6a89dc167eb993a0a69cb52e0e8acf4c4d740b09cc8",
+        "resultSource": {
+          "branch": "codex/w3-ops-closeout-20261212",
+          "commit": "92c36258a872be30c4396a70fd41f8866d970331",
+          "file": "archive/exams/original/middle/m2/2final/21_연향중_2학기_기말_중2_기출.js"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 메타 결속 지문 범위: 발문과 보기만 본다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-middle-scope-yeonhyang21-q10-centroid-template-20261212.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+      "sha256": "028559f1b4dff63359d93591aeb85a44324a8fa667c4e32616cd20385b89ac52"
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+      "sha256": "df8fa09d097daa376f5350636863232da9fc3c5e2ca40848c7ac0eac276a3b93"
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/meta_foundation_compiled.json",
+      "sha256": "c93e2ba29cd5e5199936b48c151fe70757ae0b7491ce5f3ed367dd83a83ba042"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/registry_index.json",
+      "sha256": "96c4d950a3e63a1a668b52bf32b9d731e6d1b0eedb3ef91dbb9bb32fd1f7bdad"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/bindings.json",
+      "sha256": "8665dcd672ec683fa8123b45b69507ffc181d6ce0efc916aa26b7d11ca3cd34d"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle-geometry/pack.json",
+      "sha256": "d395236818422d6ccbc97dfa4d8aa4fb848a7fa5225ec8a073a0c8bc6d698f7d"
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle-geometry-v1.json",
+      "sha256": "ad5b069fb8600c2a75e6625007ad40f0e96f1f9187c7125abd53683b81ddb029"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 21
+}
