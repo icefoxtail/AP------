@@ -307,7 +307,7 @@ export function nativeLanes(root) {
       ...assessmentPacks.assessmentPackInputs(root)],outputs:assessmentPacks.ASSESSMENT_PACK_OUTPUTS,required:true,
       commands:[cmd('node','tools/ci/refresh-archive-assessment-packs.cjs'),
         cmd('node','tools/ci/refresh-archive-assessment-packs.cjs','--check')]},
-    {id:'fourSlot',inputs:[...BOUNDED_RENDERER_UI_INPUTS,'archive/exams/','archive/data/question_identity_map.json','archive/data/item-4slot/',
+    {id:'fourSlot',inputs:[...BOUNDED_RENDERER_UI_INPUTS,'archive/exams/','archive/data/question_identity_map.json','archive/data/item-4slot/','archive/data/item-4slot-receipts/rebind-v1/',
       '.archive-meta-register/4slot-existing-vector-continuity/',
       '.archive-meta-register/4slot-renderer-continuity/','archive/data/question-metadata/v1/',
       'archive/data/meta-foundation/evidence/reviewed-exam-meta/','.archive-meta-register/evidence/',
@@ -356,7 +356,7 @@ export function executeCommands({root, work, lane, env}) {
 
 function checkPreserved(root,beforeRows,beforeSeals) {
   const afterRows=indexRows(root), byPath=new Map(afterRows.map(r=>[r.path,r]));
-  const immutable=['archive/exams/','archive/assets/images/','archive/data/item-4slot/','alive/',
+  const immutable=['archive/exams/','archive/assets/images/','archive/data/item-4slot/','archive/data/item-4slot-receipts/rebind-v1/','alive/',
     '.archive-meta-register/auto/receipts/','.archive-meta-register/auto/4slot/receipts/',
     'archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/',
     'archive/data/generated-lite-consumer/v1/meta-browse-alias-receipt-20261009.json',
