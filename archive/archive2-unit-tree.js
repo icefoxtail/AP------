@@ -189,6 +189,36 @@
     return { children, assign, noneChild: { key: NONE_KEY, name: HIGH_OTHER_NAME, kind: 'other', section: '', parentKey: '', rank: children.length }, keepEmpty: false, hasOther };
   }
 
+  // 단원별 기출에서만 적용한다. 기존 선택지의 키와 주소를 우선 사용한다.
+  function withProgression(unit, base, records, progression, middle) {
+    const names = new Set(records.map(record => record.progressionName).filter(Boolean));
+    if (!names.size) return base;
+    const children = base ? base.children.slice() : [];
+    const byName = new Map(children.map(child => [child.name, child.key]));
+    for (const name of names) {
+      if (byName.has(name)) continue;
+      const key = 'p' + fnv1a(unit.key + '|' + name);
+      byName.set(name, key);
+      children.push({ key, name, section: '', parentKey: unit.key, kind: middle ? 'chapter' : 'subunit' });
+    }
+    children.sort((a, b) => progression.rank(a.name) - progression.rank(b.name));
+    const splitKeys = new Set([...names].map(name => byName.get(name)));
+    const assign = record => {
+      if (record?.progressionName) return byName.get(record.progressionName) || NONE_KEY;
+      const key = base?.assign(record) || NONE_KEY;
+      // 좁은 진도에서는 같은 유형으로 확인된 보충 문항만 허용한다. 단원 전체 풀은 그대로다.
+      if (record?.sourceTier && record.sourceTier !== 'original' && splitKeys.has(key)) {
+        const route = progression.resolve(record, unit.key);
+        if (route?.unit !== unit.key || byName.get(route.name) !== key) return NONE_KEY;
+      }
+      return key;
+    };
+    return {
+      ...base, children, assign,
+      noneChild: base?.noneChild || { key: NONE_KEY, name: HIGH_OTHER_NAME, kind: 'other', section: '', parentKey: '' }
+    };
+  }
+
   // ---- 트리 만들기 ----
   // units: 단원 목록 [{ key, name, course, selectableRecords? }] (보통 core.buildCatalog(...).units).
   // 반환: 단원마다 children(목차 순서) + 문항의 중단원/소단원 키를 정하는 childKeyOf.
@@ -200,9 +230,10 @@
     const entries = new Map();
     const list = [];
     for (const unit of Array.isArray(units) ? units : []) {
-      const built = middle ? (Toc ? middleUnit(profile, unit) : null) : highUnit(unit);
+      let built = middle ? (Toc ? middleUnit(profile, unit) : null) : highUnit(unit);
       const cache = new WeakMap();
       const records = Array.isArray(unit.selectableRecords) ? unit.selectableRecords : (Array.isArray(unit.records) ? unit.records : null);
+      if (options.progression && records) built = withProgression(unit, built, records, options.progression, middle);
       let children = [];
       const entry = { unit, built, cache, children, byKey: new Map() };
       if (built) {

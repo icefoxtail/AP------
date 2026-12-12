@@ -1461,13 +1461,13 @@
           ? { ...unit, selectableRecords: unit.selectableRecords.concat(unit.supplementRecords) }
           : unit)
         : catalog.units;
-      return api.createTree(profileId, units);
+      return api.createTree(profileId, units, { progression: window.UnitPastProgression });
     } catch (error) { console.warn('[unit-past] 중단원 목록을 만들지 못해 대단원만 보입니다.', error); return null; }
   }
   function gridCatalogFor(profileId) {
     let entry = G.catalogs.get(profileId);
     if (!entry) {
-      const catalog = core.buildCatalog(state.index.length ? state.index : window.questionIndex, { profileId });
+      const catalog = core.buildCatalog(state.index.length ? state.index : window.questionIndex, { profileId, progression: window.UnitPastProgression });
       const tree = gridBuildTree(profileId, catalog);
       // universe: 학교·연도 조건의 기준이 되는 그 학년 문항 전부. 조건·유형이 같으면 숫자를 한 번만 센다(countCache).
       entry = {
