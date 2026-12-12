@@ -620,7 +620,7 @@ window.examData = {
   {
     "id": 14,
     "score": 4,
-    "question": "<p>14. 다음 그림과 같이 평행사변형 $\\mathrm{ABCD}$에 다음 조건을 추가하였을 때 될 수 있는 사각형의 종류가 바르게 짝지어지지 않은 것을 고르면?(단, 점 $\\mathrm{O}$는 두 대각선의 교점이다.) [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q14.png\" /></p>",
+    "question": "<p>14. 다음 그림과 같이 평행사변형 $\\mathrm{ABCD}$에 다음 조건을 추가하였을 때 반드시 되는 사각형의 종류가 바르게 짝지어지지 않은 것을 고르면?(단, 점 $\\mathrm{O}$는 두 대각선의 교점이다.) [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q14.png\" /></p>",
     "choices": [
       "$\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OD}}$ -> 마름모",
       "$\\overline{\\mathrm{AC}}\\perp\\overline{\\mathrm{BD}}$ -> 마름모",

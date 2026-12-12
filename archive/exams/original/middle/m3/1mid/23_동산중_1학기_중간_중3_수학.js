@@ -2585,7 +2585,7 @@ window.questionBank = [
       "정사각형 변의 관계와 넓이"
     ],
     "wide": true,
-    "content": "[서술형 3]<br>다음 그림과 같이 가로가 $a$, 세로가 $b$인 직사각형 $ABCD$에서 $\\square\\mathrm{ABFJ}$, $\\square\\mathrm{EFCG}$, $\\square\\mathrm{JEHI}$가 정사각형이다. $\\overline{IH}$와 $\\overline{HG}$의 길이를 $a$, $b$를 써서 나타내고, $\\square\\mathrm{IHGD}$의 넓이를 구하여라. (단, $b < a < 2b$) [7점]<br><img src=\"assets/images/23_동산중_1학기_중간_중3_수학/q25-problem.svg\">",
+    "content": "[서술형 3]<br>다음 그림과 같이 가로가 $a$, 세로가 $b$인 직사각형 $ABCD$에서 $\\square\\mathrm{ABFJ}$, $\\square\\mathrm{EFCG}$, $\\square\\mathrm{JEHI}$가 정사각형이다. $\\overline{IH}$와 $\\overline{HG}$의 길이를 $a$, $b$를 써서 나타내고, $\\square\\mathrm{IHGD}$의 넓이를 구하여라. (단, $b < a < 2b$이고, 점 $H$는 선분 $EG$의 내부에 있다.) [7점]<br><img src=\"assets/images/23_동산중_1학기_중간_중3_수학/q25-problem.svg\">",
     "choices": [],
     "answer": "IH=2b-a; HG=2a-3b; (2b-a)(2a-3b)",
     "solution": "$ABFJ$가 정사각형이므로 $BF=JF=b$이다.<br>$FC=BC-BF=a-b$이다.<br>$EFCG$가 정사각형이므로 $EF=EG=a-b$이다.<br>$JE=JF-EF=b-(a-b)=2b-a$이다.<br>$JEHI$가 정사각형이므로 $IH=EH=JE=2b-a$이다.<br>그림에서 $H$는 선분 $EG$의 내부에 있으므로<br>$HG=EG-EH=(a-b)-(2b-a)=2a-3b$이다.<br>따라서 직사각형 $IHGD$의 넓이는<br>$IH\\times HG=(2b-a)(2a-3b)$이다.",

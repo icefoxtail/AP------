@@ -261,7 +261,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "$x>\\dfrac12$인 실수 $x$에 대하여 다항식 $p(x)=x+3+\\dfrac2{2x-1}$은 $x=a$일 때 최솟값 $b$를 가진다. $ab$의 값은? [4.4점]",
+    "content": "$x>\\dfrac12$인 실수 $x$에 대하여 유리함수 $p(x)=x+3+\\dfrac2{2x-1}$은 $x=a$일 때 최솟값 $b$를 가진다. $ab$의 값은? [4.4점]",
     "choices": [
       "$\\dfrac{29}{4}$",
       "$\\dfrac{15}{2}$",
