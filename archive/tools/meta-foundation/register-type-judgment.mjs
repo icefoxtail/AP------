@@ -24,6 +24,9 @@
 // distinct reviews of the current text, exact prior approval state, and an active
 // replacement in the same course, unit and sub-unit. An amendment retains every
 // existing field status and does not rewrite source, identity, runtime, or registry.
+// The single-UID sub-unit amendment corrects the two scope values of a legacy
+// partial approval to the exact scope already stated in the current source.
+// It uses the same writer and keeps all prior field statuses and type authority.
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { questionMetadataText, assertMetadataAssembledCurrent, hasShards, SHARD_DIR, shardKey, splitDocument, syncMetadataShards } from "./question-metadata-format.mjs";
@@ -35,6 +38,8 @@ import { validateCanonicalProjectionKeys } from "./rpm-active-resolver.mjs";
 
 export const DIRECT_JUDGMENT = "DIRECT_JUDGMENT";
 export const FIELD_SCOPE_TYPE_ONLY = "TYPE_ONLY";
+export const FIELD_SCOPE_SUBUNIT_ONLY = "SUBUNIT_ONLY";
+export const SUBUNIT_AMENDMENT_REVIEW_SCHEMA = "archive-subunit-amendment-review-v1";
 export const TYPE_FIELD_STATUS = "approved_direct_judgment";
 export const TYPE_APPROVAL_SCHEMA = "archive-type-direct-judgment-approval-v1";
 export const TYPE_AMENDMENT_REVIEW_SCHEMA = "archive-type-amendment-review-v1";
@@ -47,9 +52,10 @@ const META_FILE = "archive/data/question_metadata.json";
 const OVERWRITABLE_STATUS = new Set(["", "manual_review_pending", "projection_unmaterialized"]);
 const REQUEST_KEYS = new Set(["schemaVersion", "requestId", "examUid", "sourceArchiveFile", "expectedSourceBlobSha1", "expectedQuestionCount",
   "scope", "fieldScope", "approval", "registryChanges", "items"]);
-const APPROVAL_KEYS = new Set(["type", "metadataReviewed", "reviewPassCount", "approvedBy", "judge", "decisionRef", "resultSource", "evidenceRefs", "typeAmendment"]);
-const ITEM_KEYS = new Set(["questionUid", "sourceOrdinal", "before", "after", "rationale", "judge", "scope", "judgedFingerprints", "textBindingFingerprint", "evidenceRefs", "reason", "templateOnly", "templateGrade", "typeAmendment"]);
+const APPROVAL_KEYS = new Set(["type", "metadataReviewed", "reviewPassCount", "approvedBy", "judge", "decisionRef", "resultSource", "evidenceRefs", "typeAmendment", "subUnitAmendment"]);
+const ITEM_KEYS = new Set(["questionUid", "sourceOrdinal", "before", "after", "rationale", "judge", "scope", "judgedFingerprints", "textBindingFingerprint", "evidenceRefs", "reason", "templateOnly", "templateGrade", "typeAmendment", "subUnitAmendment"]);
 const TYPE_FIELDS = ["problemTypeKey", "templateKey"];
+const SUBUNIT_FIELDS = ["subUnitKey", "subUnit"];
 const PLACEHOLDER = /^(?:-|none|null|n\/a|tbd|todo|\?+)$/i;
 const compact = value => String(value ?? "").normalize("NFC").replace(/\s/g, "");
 const empty = value => value === null || value === undefined || value === "";
@@ -59,6 +65,7 @@ const sha256 = value => crypto.createHash("sha256").update(value).digest("hex");
 const digestValue = value => sha256(JSON.stringify(value, (_, entry) =>
   entry && typeof entry === "object" && !Array.isArray(entry)
     ? Object.fromEntries(Object.keys(entry).sort().map(key => [key, entry[key]])) : entry));
+export const subUnitAmendmentStateSha256 = row => digestValue(row);
 const amendmentBefore = row => Object.fromEntries(
   ["problemTypeKey", "templateKey", "typeApproval", "templateApproval"].filter(key => Object.hasOwn(row, key)).map(key => [key, row[key]]));
 const withoutAmendmentValues = row => {
@@ -83,6 +90,8 @@ export const typeFieldHoldsRegisteredValue = (registry, field, key) =>
   !empty(key) && (field === "problemType" ? registry.pt : registry.tpl).get(key)?.status === "ACTIVE";
 export const isDirectJudgmentRequest = req => req?.approval?.type === DIRECT_JUDGMENT;
 export const isTypeAmendmentRequest = req => isDirectJudgmentRequest(req) && req.approval.typeAmendment === true;
+export const isSubUnitAmendmentRequest = req => isDirectJudgmentRequest(req) && req.approval.subUnitAmendment === true;
+export const isScopedAmendmentRequest = req => isTypeAmendmentRequest(req) || isSubUnitAmendmentRequest(req);
 // The judgment is bound to the stem and choices of each question (text-v1 fingerprint `textBindingFingerprint`), nothing else: the
 // exam file's blob, figures, solution and answer may change after the judge looked. The lane is atomic per request, so one question
 // whose stem or choices differ refuses the whole request (the converter leaves such questions out beforehand).
@@ -92,16 +101,20 @@ function assertRequestShape(req, h) {
   const { fail, requireText } = h;
   for (const key of Object.keys(req)) if (!REQUEST_KEYS.has(key)) fail(`direct judgment request key not allowed: ${key}`);
   if (req.scope !== "PARTIAL_UIDS") fail("direct judgment requires scope PARTIAL_UIDS");
-  if (req.fieldScope !== FIELD_SCOPE_TYPE_ONLY) fail("direct judgment requires fieldScope TYPE_ONLY");
+  const subUnit = isSubUnitAmendmentRequest(req);
+  const fieldScope = subUnit ? FIELD_SCOPE_SUBUNIT_ONLY : FIELD_SCOPE_TYPE_ONLY;
+  if (req.fieldScope !== fieldScope) fail("direct judgment requires fieldScope " + fieldScope);
   if (req.registrationMode !== undefined) fail("direct judgment cannot use a registrationMode");
   const approval = req.approval;
   for (const key of Object.keys(approval)) if (!APPROVAL_KEYS.has(key)) fail(`direct judgment approval key not allowed: ${key}`);
   if (approval.metadataReviewed !== true) fail("direct judgment requires metadataReviewed true");
-  const amendment = isTypeAmendmentRequest(req);
-  if (approval.typeAmendment !== undefined && !amendment) fail("typeAmendment must be true when present");
+  const type = isTypeAmendmentRequest(req);
+  const amendment = type || subUnit;
+  if (approval.typeAmendment !== undefined && (!type || subUnit)) fail("typeAmendment requires exclusive opt-in");
+  if (approval.subUnitAmendment !== undefined && !subUnit) fail("subUnitAmendment must be true when present");
   if (approval.reviewPassCount !== (amendment ? 2 : 1)) fail(amendment
-    ? "type amendment reviewPassCount must be 2" : "direct judgment reviewPassCount must be 1");
-  if (amendment && req.registryChanges?.length) fail("type amendment requires existing registry keys and bindings");
+    ? "scoped amendment reviewPassCount must be 2" : "direct judgment reviewPassCount must be 1");
+  if (amendment && req.registryChanges?.length) fail("scoped amendment requires existing registry keys and bindings");
   requireText(approval.approvedBy, "approvedBy");
   requireText(approval.judge, "approval.judge");
   const ref = approval.decisionRef;
@@ -109,18 +122,22 @@ function assertRequestShape(req, h) {
   const result = approval.resultSource;
   if (!result || !textOf(result.branch) || !/^[a-f0-9]{40}$/.test(result.commit || "") || !textOf(result.file)) fail("resultSource needs branch, 40-hex commit and file");
   if (!Array.isArray(req.items) || !req.items.length) fail("direct judgment items required");
+  if (subUnit && req.items.length !== 1) fail("sub-unit amendment requires one exact UID");
   for (const item of req.items) {
     for (const key of Object.keys(item)) if (!ITEM_KEYS.has(key)) fail(`direct judgment item key not allowed (type fields only): ${item.questionUid}.${key}`);
     if (item.templateOnly !== undefined && item.templateOnly !== true) fail(`templateOnly must be true when present: ${item.questionUid}`);
     if (item.templateGrade !== undefined && (item.templateOnly !== true || item.templateGrade !== TEMPLATE_DRAFT_STATUS))
       fail(`templateGrade is only "${TEMPLATE_DRAFT_STATUS}" and only with templateOnly: ${item.questionUid}`);
+    if ((!type && item.typeAmendment !== undefined) || (!subUnit && item.subUnitAmendment !== undefined))
+      fail("amendment item requires the explicit approval opt-in");
     if (amendment) {
-      const spec = item.typeAmendment;
-      if (!spec || Object.keys(spec).length !== 3 || !/^[a-f0-9]{64}$/.test(spec.priorTypeStateSha256 || "") ||
+      const spec = type ? item.typeAmendment : item.subUnitAmendment;
+      const priorHash = type ? spec?.priorTypeStateSha256 : spec?.priorScopeStateSha256;
+      if (!spec || Object.keys(spec).length !== 3 || !/^[a-f0-9]{64}$/.test(priorHash || "") ||
           !spec.authorReviewRef || !spec.independentReviewRef ||
           item.templateOnly !== undefined || item.templateGrade !== undefined)
-        fail(`type amendment requires prior state and two reviews: ${item.questionUid}`);
-    } else if (item.typeAmendment !== undefined) fail("type amendment item requires the explicit approval opt-in");
+        fail("amendment requires prior state and two reviews: " + item.questionUid);
+    }
   }
 }
 
@@ -218,6 +235,16 @@ function checkAmendment({ root, req, patch, question, row, tables, h, replay = f
   }
   const fp = textFingerprint(question);
   if (!fp || fp !== patch.textBindingFingerprint) fail("current text binding does not match");
+  const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema: TYPE_AMENDMENT_REVIEW_SCHEMA, h, fail });
+  const proof = { priorTypeStateSha256: spec.priorTypeStateSha256, priorValues: before,
+    unchangedRowSha256: digestValue(withoutAmendmentValues(row)), reviewers };
+  if (replay && (!h.eq(proof, typeApproval.amendment) ||
+      !TYPE_FIELDS.every(key => patch.after[key] === row[key]))) fail("registered proof or protected row drift");
+  return proof;
+}
+
+function checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema, h, fail }) {
+  const uid = patch.questionUid;
   const refs = [spec.authorReviewRef, spec.independentReviewRef];
   if (refs[0].path === refs[1].path || refs[0].sha256 === refs[1].sha256 || refs.some(ref =>
     !patch.evidenceRefs.some(entry => h.eq(entry, ref)) || !req.approval.evidenceRefs.some(entry => h.eq(entry, ref))))
@@ -227,7 +254,7 @@ function checkAmendment({ root, req, patch, question, row, tables, h, replay = f
     if (sha256(bytes) !== ref.sha256) fail("review evidence changed");
     const doc = JSON.parse(bytes.toString("utf8"));
     const role = i === 0 ? "AUTHOR" : "INDEPENDENT";
-    if (doc.schemaVersion !== TYPE_AMENDMENT_REVIEW_SCHEMA || doc.role !== role ||
+    if (doc.schemaVersion !== reviewSchema || doc.role !== role ||
         doc.sourceArchiveFile !== req.sourceArchiveFile || !textOf(doc.reviewer) || !Array.isArray(doc.records))
       fail("review identity/scope mismatch");
     const rows = doc.records.filter(review => review.questionUid === uid || review.sourceOrdinal === patch.sourceOrdinal);
@@ -235,15 +262,50 @@ function checkAmendment({ root, req, patch, question, row, tables, h, replay = f
     if (rows.length !== 1 || judgment.questionUid !== uid || judgment.sourceOrdinal !== patch.sourceOrdinal ||
         judgment.textBindingFingerprint !== fp || !h.eq(judgment.before, patch.before) || !h.eq(judgment.after, patch.after) ||
         !h.eq(judgment.scope, scope) || textOf(judgment.rationale).length < 6 || PLACEHOLDER.test(textOf(judgment.rationale)))
-      fail("reviews must agree on the current exact UID, source and type change");
+      fail("reviews must agree on the current exact UID, source and field change");
     return { role, reviewer: doc.reviewer.trim(), ref };
   });
   if (compact(reviewers[0].reviewer).toLowerCase() === compact(reviewers[1].reviewer).toLowerCase())
     fail("reviewers must be distinct");
-  const proof = { priorTypeStateSha256: spec.priorTypeStateSha256, priorValues: before,
-    unchangedRowSha256: digestValue(withoutAmendmentValues(row)), reviewers };
-  if (replay && (!h.eq(proof, typeApproval.amendment) ||
-      !TYPE_FIELDS.every(key => patch.after[key] === row[key]))) fail("registered proof or protected row drift");
+  return reviewers;
+}
+
+function checkSubUnitAmendment({ root, req, patch, question, row, tables, blob, h, issued }) {
+  const uid = patch.questionUid;
+  const fail = message => h.fail("sub-unit amendment " + message + ": " + uid);
+  const spec = patch.subUnitAmendment;
+  const scope = { curriculum: textOf(row.curriculum) || textOf(row.curriculumKey),
+    standardCourse: textOf(row.standardCourse) || textOf(row.courseKey), standardUnitKey: row.standardUnitKey };
+  if (blob !== req.expectedSourceBlobSha1 || !Object.values(scope).every(textOf) || !h.eq(scope, patch.scope) ||
+      question.standardCourse !== scope.standardCourse || question.standardUnitKey !== scope.standardUnitKey ||
+      question.standardUnit !== row.standardUnit) fail("requires the current source and exact unchanged course/unit");
+  if (!["before", "after"].every(side => patch[side] && Object.keys(patch[side]).length === SUBUNIT_FIELDS.length &&
+      SUBUNIT_FIELDS.every(key => textOf(patch[side][key]) && textOf(patch[side][key]) === patch[side][key])) ||
+      patch.before.subUnitKey === patch.after.subUnitKey ||
+      !SUBUNIT_FIELDS.every(key => row[key] === patch[issued ? "after" : "before"][key] && question[key] === patch.after[key]))
+    fail("requires an exact replacement with the source-embedded sub-unit");
+  if (row.metadataStatus !== "approved_partial_with_explicit_holds" || row.metadataApprovalType || row.typeApproval?.amendment ||
+      !TYPE_FIELDS.every(key => textOf(row[key])) ||
+      !["standardUnit", "subUnit", "problemType", "template"].every(field => approvedType(row.fieldStatus?.[field])))
+    fail("requires a partial source approval and existing approved type pair");
+  const prior = issued ? { ...row, ...patch.before } : row;
+  if (subUnitAmendmentStateSha256(prior) !== spec.priorScopeStateSha256)
+    fail("prior row or protected values changed");
+  const subUnit = tables.master.get(patch.after.subUnitKey);
+  if (subUnit?.keyType !== "subUnitKey" || String(subUnit.status).toUpperCase() !== "ACTIVE" ||
+      subUnit.standardUnitKey !== scope.standardUnitKey || subUnit.labelKo !== patch.after.subUnit || row.L2 !== patch.after.subUnit)
+    fail("requires the active canonical sub-unit under the approved unit and matching L2");
+  const canonical = validateCanonicalProjectionKeys({ problemTypeKey: row.problemTypeKey, templateKey: row.templateKey },
+    { status: "ACTIVE", problemTypes: tables.pt, templates: tables.tpl, activePacks: tables.packs });
+  if (canonical.status !== "PASS") fail(canonical.errors.join(", "));
+  if (!tables.bindings.has(JSON.stringify([scope.curriculum, scope.standardCourse, scope.standardUnitKey,
+    patch.after.subUnitKey, row.problemTypeKey]))) fail("requires an ACTIVE type binding in the exact replacement scope");
+  const fp = textFingerprint(question);
+  if (!fp || fp !== patch.textBindingFingerprint) fail("current text binding does not match");
+  const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema: SUBUNIT_AMENDMENT_REVIEW_SCHEMA, h, fail });
+  const proof = { questionUid: uid, sourceOrdinal: patch.sourceOrdinal, before: patch.before, after: patch.after,
+    scope, textBindingFingerprint: fp, priorScopeStateSha256: spec.priorScopeStateSha256, reviewers };
+  if (issued && !h.eq(proof, issued)) fail("registered proof drift");
   return proof;
 }
 
@@ -281,23 +343,35 @@ export function registerTypeJudgment(ctx) {
   const { fail: failWith, eq, safePath, json, digest } = h;
   const aliases = loadCourseAliases(root);
   assertRequestShape(req, h);
-  const amendment = isTypeAmendmentRequest(req);
+  const subUnit = isSubUnitAmendmentRequest(req);
+  const amendment = isScopedAmendmentRequest(req);
   const registryChanges = req.registryChanges || [];
   checkRegistryChanges(registryChanges, h);
   const source = req.sourceArchiveFile;
   const patches = new Map(req.items.map(item => [item.questionUid, item]));
-  const consumerFields = { directTypeJudgment: req.items.length, newMetadataApprovals: 0 };
+  const amendmentCounts = subUnit ? { subUnitAmendments: 1 } : {};
+  const consumerFields = { ...(subUnit ? amendmentCounts : { directTypeJudgment: req.items.length }), newMetadataApprovals: 0 };
 
   if (previous) {
-    if (previous.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || previous.fieldScope !== FIELD_SCOPE_TYPE_ONLY ||
-        previous.approval?.type !== DIRECT_JUDGMENT || previous.approval.typeAmendment !== req.approval.typeAmendment || previous.metadataRegistrationStatus !== "REGISTERED" ||
+    if (previous.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || previous.fieldScope !== req.fieldScope ||
+        previous.approval?.type !== DIRECT_JUDGMENT || previous.approval.typeAmendment !== req.approval.typeAmendment ||
+        previous.approval.subUnitAmendment !== req.approval.subUnitAmendment || previous.metadataRegistrationStatus !== "REGISTERED" ||
         previous.sourceArchiveFile !== source ||
         previous.scope !== req.scope || previous.expectedQuestionCount !== req.expectedQuestionCount ||
         previous.partialUidCount !== patches.size || previous.totalQuestions !== patches.size ||
-        !Array.isArray(previous.typeRecords) || previous.typeRecords.length !== patches.size ||
+        !Array.isArray(previous.typeRecords) || previous.typeRecords.length !== (subUnit ? 0 : patches.size) ||
         previous.appliedRecords?.length || previous.runtimeRecords?.length || previous.appliedIdentityRecords?.length)
       failWith("direct judgment receipt scope/binding drift");
     const tables = h.lookup(h.registryPlan(root, [], h.evidenceRefs));
+    if (subUnit) {
+      const patch = req.items[0], current = rows[patch.sourceOrdinal - 1], question = bank[patch.sourceOrdinal - 1];
+      const id = ids.get(patch.questionUid);
+      if (previous.subUnitRecords?.length !== 1 || !previous.subUnitRecords[0] || previous.subUnitAmendments !== 1 ||
+          previous.newMetadataApprovals !== 0 || previous.sourceBlobSha1 !== blob || current?.questionUid !== patch.questionUid ||
+          current.sourceOrdinal !== patch.sourceOrdinal || id?.sourceArchiveFile !== source || id.sourceOrdinal !== patch.sourceOrdinal ||
+          !h.sourceUidMatches(question, current, id, patch.sourceOrdinal)) failWith("sub-unit amendment receipt scope/binding drift");
+      checkSubUnitAmendment({ root, req, patch, question, row: current, tables, blob, h, issued: previous.subUnitRecords[0] });
+    }
     for (const record of previous.typeRecords) {
       const patch = patches.get(record.questionUid);
       const current = rows.find(row => row.questionUid === record.questionUid);
@@ -314,9 +388,9 @@ export function registerTypeJudgment(ctx) {
       checkTypeKeys(tables, { problemTypeKey: record.problemTypeKey, templateKey: textOf(record.templateKey), scope: (record.templateApproval || record.typeApproval).scope }, h, aliases);
       if (amendment) checkAmendment({ root, req, patch, question: bank[patch.sourceOrdinal - 1], row: effective, tables, h, replay: true });
     }
-    return { status: "PASS", requestId: req.requestId, totalQuestions: patches.size, ...scopeFields, fieldScope: FIELD_SCOPE_TYPE_ONLY, replay: true,
-      plannedPaths: [], typeApprovals: patches.size, newMetadataApprovals: 0,
-      consumerSearchStatus: verifyProjection ? "TYPE_FIELDS_VERIFIED" : "NOT_RUN", browserStatus: "NOT_RUN",
+    return { status: "PASS", requestId: req.requestId, totalQuestions: patches.size, ...scopeFields, fieldScope: req.fieldScope, replay: true,
+      plannedPaths: [], typeApprovals: previous.typeRecords.length, ...amendmentCounts, newMetadataApprovals: 0,
+      consumerSearchStatus: verifyProjection ? (subUnit ? "SUBUNIT_RECEIPT_VERIFIED" : "TYPE_FIELDS_VERIFIED") : "NOT_RUN", browserStatus: "NOT_RUN",
       ...(verifyProjection ? { consumerLanes: consumerFields } : {}) };
   }
   if (verifyProjection) failWith("registration receipt required before --verify-projection");
@@ -326,7 +400,7 @@ export function registerTypeJudgment(ctx) {
   if (batch && registryChanges.length) failWith("a batched direct judgment cannot carry registryChanges");
   const plan = registryChanges.length ? h.registryPlan(root, registryChanges, h.evidenceRefs) : null;
   const tables = batch ? batch.tables(() => h.lookup(h.registryPlan(root, [], h.evidenceRefs))) : h.lookup(plan || h.registryPlan(root, [], h.evidenceRefs));
-  const typeRecords = [], bindingCounts = { exact: 0, content: 0, stale: 0 };
+  const typeRecords = [], subUnitRecords = [], bindingCounts = { exact: 0, content: 0, stale: 0 };
   for (const patch of req.items.slice().sort((a, b) => a.sourceOrdinal - b.sourceOrdinal)) {
     const uid = patch.questionUid, i = patch.sourceOrdinal - 1;
     const current = rows[i], id = ids.get(uid), q = JSON.parse(JSON.stringify(bank[i]));
@@ -337,6 +411,11 @@ export function registerTypeJudgment(ctx) {
     // The decisive-step sentence is the evidence the decision requires: no sentence, no registration.
     const rationale = textOf(patch.rationale);
     if (rationale.length < 6 || PLACEHOLDER.test(rationale)) failWith(`rationale (decisive solution step) required: ${uid}`);
+    if (subUnit) {
+      subUnitRecords.push(checkSubUnitAmendment({ root, req, patch, question: q, row: current, tables, blob, h }));
+      Object.assign(current, patch.after);
+      continue;
+    }
     const judge = textOf(patch.judge) || req.approval.judge;
     if (!patch.before || !patch.after || Array.isArray(patch.before) || Array.isArray(patch.after)) failWith(`before/after required: ${uid}`);
     for (const side of ["before", "after"]) for (const key of Object.keys(patch[side])) if (!TYPE_FIELDS.includes(key))
@@ -461,10 +540,12 @@ export function registerTypeJudgment(ctx) {
   const outputDigests = [...output].filter(([file, text]) => file !== META_FILE &&
     (!fs.existsSync(safePath(root, file)) || fs.readFileSync(safePath(root, file), "utf8").replaceAll("\r\n", "\n") !== text))
     .map(([file, text]) => ({ path: file, sha256: digest(text) }));
+  const totalQuestions = typeRecords.length + subUnitRecords.length;
   const receipt = { schemaVersion: "archive-reviewed-exam-meta-registration-v2", requestId: req.requestId, requestSha256, examUid: req.examUid,
-    sourceArchiveFile: source, sourceBlobSha1: blob, sourceRawSha256: digest(bytes), approval: req.approval, fieldScope: FIELD_SCOPE_TYPE_ONLY,
+    sourceArchiveFile: source, sourceBlobSha1: blob, sourceRawSha256: digest(bytes), approval: req.approval, fieldScope: req.fieldScope,
     metadataRegistrationStatus: "REGISTERED", examFinalQaStatus: "NOT_EVALUATED_BY_REGISTRAR", consumerSearchStatus: "NOT_RUN",
-    totalQuestions: typeRecords.length, registryChanges, typeApprovals: typeRecords.length, newMetadataApprovals: 0, rowBindingCounts: bindingCounts,
+    totalQuestions, registryChanges, typeApprovals: typeRecords.length, ...amendmentCounts, newMetadataApprovals: 0, rowBindingCounts: bindingCounts,
+    ...(subUnit ? { subUnitRecords } : {}),
     appliedRecords: [], appliedIdentityRecords: [], fingerprintRepairs: [], runtimeRecords: [], typeRecords, outputDigests, ...scopeFields };
   output.set(receiptPath, json(receipt));
   const changed = [...output].filter(([file, text]) => !fs.existsSync(safePath(root, file)) || fs.readFileSync(safePath(root, file), "utf8").replaceAll("\r\n", "\n") !== text);
@@ -474,7 +555,7 @@ export function registerTypeJudgment(ctx) {
     // A batch leaves question_metadata.json and its shards to flush(), which checks and writes both once.
     if (!batch) assertMetadataAssembledCurrent(root);
     if (amendment && sha256(fs.readFileSync(safePath(root, META_FILE))) !== expectedMetadataSha)
-      failWith("type amendment metadata changed during registration");
+      failWith("scoped amendment metadata changed during registration");
     const backup = new Map();
     try {
       for (const [file, text] of changed) {
@@ -489,8 +570,8 @@ export function registerTypeJudgment(ctx) {
     }
     if (batch) batch.markMetadataChanged();
   }
-  return { status: "PASS", write, requestId: req.requestId, approvalType: DIRECT_JUDGMENT, totalQuestions: typeRecords.length, ...scopeFields,
-    fieldScope: FIELD_SCOPE_TYPE_ONLY, registryChangeCount: registryChanges.length, typeApprovals: typeRecords.length, newMetadataApprovals: 0,
+  return { status: "PASS", write, requestId: req.requestId, approvalType: DIRECT_JUDGMENT, totalQuestions, ...scopeFields,
+    fieldScope: req.fieldScope, registryChangeCount: registryChanges.length, typeApprovals: typeRecords.length, ...amendmentCounts, newMetadataApprovals: 0,
     rowBindingCounts: bindingCounts, runtimeMaterialized: 0, fingerprintRepairCount: 0, consumerSearchStatus: "NOT_RUN", replay: false,
     plannedPaths: [...(batch ? [META_FILE] : []), ...changed.map(([file]) => file)] };
 }

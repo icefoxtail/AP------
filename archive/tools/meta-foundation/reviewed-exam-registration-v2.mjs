@@ -33,7 +33,7 @@ import { isPartialSubsetPreservation, validatePartialSubsetPreservation } from "
 import { isUnambiguousLegacySourceUidAlias } from "../intelligence/question-identity-contract.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, nativeAuthorityHoldState, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, isScopedAmendmentRequest, isSubUnitAmendmentRequest, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment } from "./register-type-judgment.mjs";
 
 const CANON = "archive/data/meta-foundation/canonical";
 const INDEX = `${CANON}/registry_index.json`;
@@ -2152,9 +2152,10 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
   requireText(req.examUid, "examUid");
   if (!["REVIEW2", "FINAL_QA", "META_PIPELINE_AUDIT", DIRECT_JUDGMENT].includes(req.approval?.type) || req.approval.metadataReviewed !== true) fail("metadata approval required");
   if (req.approval.type === "REVIEW2" && req.approval.reviewPassCount !== 2) fail("REVIEW2 count must be 2");
-  if (req.approval.type === DIRECT_JUDGMENT && req.approval.reviewPassCount !== (isTypeAmendmentRequest(req) ? 2 : 1))
-    fail(isTypeAmendmentRequest(req) ? "DIRECT_JUDGMENT amendment count must be 2" : "DIRECT_JUDGMENT count must be 1");
+  if (req.approval.type === DIRECT_JUDGMENT && req.approval.reviewPassCount !== (isScopedAmendmentRequest(req) ? 2 : 1))
+    fail(isScopedAmendmentRequest(req) ? "DIRECT_JUDGMENT amendment count must be 2" : "DIRECT_JUDGMENT count must be 1");
   if (req.approval.typeAmendment !== undefined && !isTypeAmendmentRequest(req)) fail("type amendment requires the explicit direct judgment opt-in");
+  if (req.approval.subUnitAmendment !== undefined && !isSubUnitAmendmentRequest(req)) fail("sub-unit amendment requires the explicit direct judgment opt-in");
   requireText(req.approval.approvedBy, "approvedBy");
   const evidenceRefs = refs => {
     if (!Array.isArray(refs) || !refs.length) fail("evidenceRefs required");
@@ -2199,7 +2200,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     bank, expectedQuestionCount: req.expectedQuestionCount, items: req.items, registryChanges: req.registryChanges || [],
     requestId: req.requestId, requestSha256: digest(stable(req)) });
   const batch = typeBatch && write && !verifyProjection && req.approval.type === DIRECT_JUDGMENT &&
-    !isTypeAmendmentRequest(req) && !req.registryChanges?.length ? typeBatch : null;
+    !isScopedAmendmentRequest(req) && !req.registryChanges?.length ? typeBatch : null;
   const read = file => {
     const load = () => JSON.parse(fs.readFileSync(safePath(root, file), "utf8"));
     if (batch && (file === META || file === IDENTITY)) return batch.input(file, load);
@@ -2217,7 +2218,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     Object.defineProperty(local, "ext", { value: createExtensionLookup(root, local), enumerable: false });
     return local;
   };
-  const amendmentMetadataBytes = write && isTypeAmendmentRequest(req) ? fs.readFileSync(safePath(root, META)) : null;
+  const amendmentMetadataBytes = write && isScopedAmendmentRequest(req) ? fs.readFileSync(safePath(root, META)) : null;
   const metadata = amendmentMetadataBytes ? JSON.parse(amendmentMetadataBytes.toString("utf8")) : read(META);
   const identity = read(IDENTITY);
   const metadataByUid = unique(metadata.records, "questionUid", "metadata UID");
