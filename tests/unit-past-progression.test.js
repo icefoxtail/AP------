@@ -115,3 +115,22 @@ test('고2 통합 과목에서 복합 기출은 뒤에 필요한 진도 한 곳�
     }
   }
 });
+
+test('중등 기출은 접선의 유무보다 필요한 원주각 성질과 실제로 묻는 계산을 따른다', () => {
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_3d1e08aa97dc894fa0cdc73c52fcf4948dacddd15ad4da94f12f3cd8f35e2589' }, 'RPM22-M3-L1-06'),
+    { unit: 'RPM22-M3-L1-06', name: '원주각' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_ea54d4de580aa038ed971c46902e27cf8b8a72529784fc6906318c4344933a0a' }, 'RPM22-M3-L1-06'),
+    { unit: 'RPM22-M3-L1-06', name: '원주각' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_2d5342fbf6186e1c623aa7e1ab6cf5ed2a78cf49914915d61a29a6b812712d44' }, 'RPM22-M3-L1-06'),
+    { unit: 'RPM22-M3-L1-06', name: '원주각의 활용' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_9e8f6f759eaefd7f448e55a5350513461e5bd125d0705ce701e680b7e43d2e5c' }, 'RPM22-M3-L1-06'),
+    { unit: 'RPM22-M3-L1-06', name: '원과 직선' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_60908d95510138201caea2c213260b4c5150cb8f791e629b9ae519b8dad69569' }, 'RPM22-M2-L1-09'),
+    { unit: 'RPM22-M2-L1-09', name: '확률의 뜻과 계산' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_96a3b46003d94242ee31f25390e05ae48f9144cd2821f425a033bdd894d1b0a7' }, 'RPM22-M2-L1-09'),
+    { unit: 'RPM22-M2-L1-09', name: '경우의 수' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_2961af98999ec325a6efddc6ae503439248116edbec56f34f42809d9b240420e' }, 'RPM22-M3-L1-02'),
+    { unit: 'RPM22-M3-L1-02', name: '다항식의 인수분해' });
+  assert.deepEqual(progression.resolve({ questionUid: 'qid_v1_6b509eb334676e6b51cf3b30c6ec7f8c4aab0580fb43d0e8849dd38ba3b57d84' }, 'RPM22-M3-L1-05'),
+    { unit: 'RPM22-M3-L1-06', name: '원주각' });
+});
