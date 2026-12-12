@@ -549,8 +549,8 @@ window.examData = {
     "legacyLevelCompatibility": "UNKNOWN",
     "standardCourse": "중2 수학",
     "curriculum": "2015",
-    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-    "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+    "problemTypeKey": "PT_M2_COUNTING",
+    "templateKey": "TPL_M2_COUNTING_ORDERED_PAIRS",
     "primaryMethod": "차별 순서쌍 열거와 합의 법칙",
     "decisiveStep": "차2와 차3인 순서쌍을 각각 열거하고 서로 겹치지 않는 두 목록의 크기를 더한다."
   },
@@ -652,8 +652,8 @@ window.examData = {
     "legacyLevelCompatibility": "UNKNOWN",
     "standardCourse": "중2 수학",
     "curriculum": "2015",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "primaryMethod": "전체 공 중 빨간 공의 비",
     "decisiveStep": "전체8개 중 유리한2개의 비를 계산한다."
   },
@@ -729,8 +729,8 @@ window.examData = {
     "legacyLevelCompatibility": "UNKNOWN",
     "standardCourse": "중2 수학",
     "curriculum": "2015",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "primaryMethod": "방정식의 해 조건을 주사위 순서쌍으로 전환",
     "decisiveStep": "해 b/a가1 또는3인 조건을 b=a 또는 b=3a로 바꾸어 유리한 쌍을 센다."
   },
@@ -770,8 +770,8 @@ window.examData = {
     "legacyLevelCompatibility": "UNKNOWN",
     "standardCourse": "중2 수학",
     "curriculum": "2015",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "primaryMethod": "끝자리와 백의 자리 제한을 나눈 확률",
     "decisiveStep": "세 자리 수의 전체 경우를 세고 일의 자리0과5에 따라 백의 자리 선택 수를 다르게 센다."
   },
