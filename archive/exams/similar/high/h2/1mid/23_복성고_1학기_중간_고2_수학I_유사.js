@@ -547,6 +547,10 @@ window.questionBank = [
     "variationType": ""
   },
   {
+    "image": "assets/images/23_복성고_1학기_중간_고2_수학I_유사/q13-problem-reviewed.svg",
+    "imageAlt": "두 증가하는 곡선 y=3의 x승과 y=27 곱하기 3의 x승을 수평선 y=1과 y=9가 가로지른다.",
+    "imageCaption": "두 지수곡선과 수평선 y=1, y=9로 둘러싸인 부분",
+    "imageSize": "full",
     "id": 13,
     "category": "삼각함수의 그래프",
     "standardCourse": "",

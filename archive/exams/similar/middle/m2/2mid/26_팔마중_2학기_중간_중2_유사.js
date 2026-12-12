@@ -3,6 +3,10 @@ window.examDisplayTitle = "26년 팔마중 중2 2학기 중간 유사문제";
 
 window.questionBank = [
   {
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q1-problem.svg",
+    "imageAlt": "평행사변형 ABCD에서 M은 AD의 중점이고 N은 BC의 중점이다. AB와 BC의 길이의 비는 1 대 2이다.",
+    "imageCaption": "평행사변형 ABCD에서 M은 AD의 중점이고 N은 BC의 중점이다. AB와 BC의 길이의 비는 1 대 2이다.",
+    "imageSize": "full",
     "id": 1,
     "level": "하",
     "category": "사각형의 성질",

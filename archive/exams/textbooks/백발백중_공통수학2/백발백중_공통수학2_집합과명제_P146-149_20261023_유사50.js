@@ -973,6 +973,7 @@ window.questionBank = [
     "solutionImageCaption": "해설에서 구한 첫 번째 가능한 k의 직선은 원과 만나지 않는다."
   },
   {
+    "solutionImageCaption": "해설에서 구한 첫 번째 가능한 k의 직선은 원과 만나지 않는다.",
     "id": "BV-BAKBAL-H-COM2-P147-Q06-S1-R1",
     "generatedUid": "BV-BAKBAL-H-COM2-P147-Q06-S1-R1",
     "sourceLocationId": "2022-BAKBAL-H-COM2-PART2-BODY-V1-S35-P148-Q06",
@@ -1027,8 +1028,8 @@ window.questionBank = [
     "sourceMatch": "SAME_CORE_CONCEPT_CONDITION_SOLUTION_STRUCTURE_IMAGE",
     "targetChoiceSlot": 1,
     "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P146-149_20261023_유사50/BV-BAKBAL-H-COM2-P147-Q06-S1-R1-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large",
+    "solutionImageAlt": "중심 C에서 직선에 내린 수선의 발 F와 직각을 표시하여 원의 반지름과 간격을 비교한다.",
+    "solutionImageSize": "full",
     "inferredFields": []
   },
   {
@@ -2007,6 +2008,7 @@ window.questionBank = [
     "solutionImageCaption": "원의 중심에서 주어진 직선에 내린 수선의 발에서 접선을 그려 최소 길이를 나타낸다."
   },
   {
+    "solutionImageCaption": "원의 중심에서 주어진 직선에 내린 수선의 발에서 접선을 그려 최소 길이를 나타낸다.",
     "id": "BV-BAKBAL-H-COM2-P148-Q12-S1-R1",
     "generatedUid": "BV-BAKBAL-H-COM2-P148-Q12-S1-R1",
     "sourceLocationId": "2022-BAKBAL-H-COM2-PART2-BODY-V1-S35-P150-Q12",
@@ -2061,8 +2063,8 @@ window.questionBank = [
     "sourceMatch": "SAME_CONCEPT_AND_METHOD_TEXT_ONLY",
     "targetChoiceSlot": 1,
     "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P146-149_20261023_유사50/BV-BAKBAL-H-COM2-P148-Q12-S1-R1-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large",
+    "solutionImageAlt": "원의 중심에서 주어진 직선에 내린 수선의 발에서 접선을 그려 최소 길이를 나타낸다.",
+    "solutionImageSize": "full",
     "inferredFields": [
       "SOURCE_IMAGE_EXACT_MATCH"
     ]

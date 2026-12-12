@@ -981,6 +981,10 @@ window.questionBank = [
     "solutionImageSize": "full"
   },
   {
+    "image": "assets/images/26_순천고_1학기_기말_고1_유사/q18-problem-reviewed.svg",
+    "imageAlt": "원 안에 꼭짓점 네 개가 놓인 직사각형. 가로 12k, 세로 5k의 비와 대각선 130 및 직각 표식을 보인다.",
+    "imageCaption": "원에 내접한 직사각형의 가로:세로가 12:5, 대각선이 130인 관계를 나타낸다.",
+    "imageSize": "full",
     "id": 18,
     "level": "하",
     "category": "방정식의 활용",

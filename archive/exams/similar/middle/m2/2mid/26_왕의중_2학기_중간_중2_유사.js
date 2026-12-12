@@ -519,6 +519,10 @@ window.questionBank = [
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q10-solution-reviewed.plan.json"
   },
   {
+    "image": "assets/images/26_왕의중_2학기_중간_중2_유사/q11-problem-reviewed.svg",
+    "imageAlt": "직사각형 ABCD의 두 대각선 AC와 BD가 O에서 만난다. OB의 길이는 4x−3이고 대각선 전체 AC의 길이는 6x이다.",
+    "imageCaption": "직사각형 ABCD에서 대각선 AC와 BD는 O에서 만나며 OB=4x−3, AC=6x이다.",
+    "imageSize": "full",
     "id": 11,
     "category": "사각형의 성질",
     "standardCourse": "중2",
@@ -775,6 +779,11 @@ window.questionBank = [
     "variationType": "NUMERIC"
   },
   {
+    "image": "assets/images/26_왕의중_2학기_중간_중2_유사/q16-problem.svg",
+    "imageAlt": "첫 번째 삼각뿔에서 AB는 8, BC는 z, VC는 x센티미터이다. 두 번째에서 대응하는 모서리의 길이는 각각 12, 9, 18센티미터이다. 첫 번째의 각 VAC는 62도이고 두 번째의 대응하는 꼭짓점에는 미지각 y가 표시되어 있다.",
+    "imageCaption": "서로 닮은 두 삼각뿔의 대응하는 모서리와 각",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q16-problem.plan.json",
     "id": 16,
     "category": "닮은 도형의 성질과 겉넓이·부피의 비",
     "standardCourse": "중2",
