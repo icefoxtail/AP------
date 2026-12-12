@@ -47,6 +47,13 @@ test('lint follows the renderer block boundary and ignores ordinary inline refer
     assert.deepEqual(findInlineViewLabels(content), [], content);
   }
 
+  const statement = '첫 번째 조건을 만족하는 모든 경우를 구하고 두 번째 조건과 비교하여 참인 문장을 모두 찾는다. 나. 두 번째 문장을 확인한다.';
+  for (const heading of ['<보기>\n가) ', '<보기> 가. ', '[보기]<br>가. ']) {
+    assert.deepEqual(findInlineViewLabels(heading + statement), [], heading);
+  }
+  assert.equal(findInlineViewLabels('<보기>가 옳은지 확인한다. ' + statement).length, 1);
+  assert.equal(findInlineViewLabels('<보기> 가로축에 놓인다. ' + statement).length, 1);
+
   const promotedAtBlockBoundary = [
     '<보기>에서 이 설명은 보기 블록 안의 긴 문장으로 렌더링되어 표지의 잘못된 위치를 찾게 한다. 조건과 결론을 포함하여 화면에서 박스 승격 여부를 검증하는 충분한 길이의 내용이다.',
     '발문\n<보기> 중 이 설명은 보기 블록 안의 긴 문장으로 렌더링되어 표지의 잘못된 위치를 찾게 한다. 조건과 결론을 포함하여 화면에서 박스 승격 여부를 검증하는 충분한 길이의 내용이다.',

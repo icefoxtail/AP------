@@ -1,0 +1,17 @@
+{
+  "capability": "analog-clock-figure-v1",
+  "clock": {
+    "hour": 7,
+    "minute": 20,
+    "pClockDegrees": 22,
+    "names": { "center": "O", "hour": "A", "minute": "B", "p": "P" }
+  },
+  "sourceConditions": [
+    { "id": "c1", "condition": "7시 20분에 시침과 분침을 연장한 점은 각각 A와 B이다.", "mappedTo": "clock.hour,clock.minute,clock.names" },
+    { "id": "c2", "condition": "점 P는 작은 호 AB의 반대쪽 호 위에 있다.", "mappedTo": "clock.pClockDegrees" }
+  ],
+  "newVisualInformation": [
+    "점 P의 위치는 큰 호 AB 위의 한 예이다."
+  ],
+  "accessibilityDescription": "시침과 분침, 원주 위의 점과 선분을 나타낸 그림."
+}

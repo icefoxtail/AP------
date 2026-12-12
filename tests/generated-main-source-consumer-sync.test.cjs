@@ -103,7 +103,7 @@ test('main source rebuild registers new UIDs, refreshes existing payload and has
  const checked=run(root,'--check');assert.equal(checked.status,'PASS');assert.equal(checked.diagnosticCount,0);
 });
 
-test('single writer owns complete source projection; Pages requires its exact verified snapshot without a bot projection loop',async()=>{
+test('Pages verifies the exact source snapshot before single-writer registration and prevents projection loops',async()=>{
  const registration=fs.readFileSync(path.join(repo,'.github/workflows/auto-register-approved-qid9.yml'),'utf8');
  const writerWorkflow=fs.readFileSync(path.join(repo,'.github/workflows/archive-main-auto-meta.yml'),'utf8');
  const release=fs.readFileSync(path.join(repo,'.github/workflows/archive-pages-release.yml'),'utf8');
@@ -137,32 +137,40 @@ test('single writer owns complete source projection; Pages requires its exact ve
  assert.match(registration,/contents: read/);
  assert.doesNotMatch(registration,/^  push:/m,'main source registration belongs to the serialized writer');
  assert.doesNotMatch(registration,/contents:\s*write|pull-requests:\s*write|gh pr (?:create|merge)|git push/);
- // The register job saves twice (required lanes, then the full pass); each save is prepared by the writer, checked, then published.
+ // A successful Pages push triggers one persistence path, and dispatches cannot feed back into it.
  const register=writerWorkflow.slice(writerWorkflow.search(/^  register:/m));
- const at=(text,from=0)=>register.indexOf(text,from);
- const prepareRequired=at('archive-registration-writer.mjs --required-only --work-dir');
- const persistRequired=at('node tools/ci/git-push-derived-with-retry.mjs',prepareRequired);
- const requiredCheck=at('node tools/ci/archive-registration-writer.mjs --check',persistRequired);
- const requiredDispatch=at('gh workflow run archive-pages-release.yml',requiredCheck);
- const prepare=at('node tools/ci/archive-registration-writer.mjs --work-dir',requiredDispatch);
- const persist=at('node tools/ci/git-push-derived-with-retry.mjs',prepare);
- const persistedCheck=at('node tools/ci/archive-registration-writer.mjs --check',persist);
- const dispatch=at('gh workflow run archive-pages-release.yml',persistedCheck);
- assert.ok(prepareRequired>=0&&prepareRequired<persistRequired&&persistRequired<requiredCheck&&requiredCheck<requiredDispatch&&requiredDispatch<prepare&&
-  prepare<persist&&persist<persistedCheck&&persistedCheck<dispatch,
-  'only the writer prepares, commits, verifies each persisted snapshot and then dispatches publication');
- assert.equal((writerWorkflow.match(/git-push-derived-with-retry\.mjs \\/g)||[]).length,2,'two controlled persistence paths: required lanes, then the full pass');
- assert.match(writerWorkflow,/registered_main_sha="\$FIRST_SAVE_SHA"/,'the first publication also receives the persisted SHA explicitly');
- assert.match(writerWorkflow,/registered_main_sha="\$REGISTERED_MAIN_SHA"/,'Pages receives the persisted SHA explicitly');
-
+ assert.match(writerWorkflow,/workflow_run:\s+workflows: \['Archive Pages Release'\]/);
+ assert.doesNotMatch(writerWorkflow,/^  push:/m);
+ for(const guard of ["workflow_run.conclusion == 'success'","workflow_run.event == 'push'",
+  "workflow_run.head_branch == 'main'","workflow_run.head_repository.full_name == github.repository"])
+  assert.ok(register.split('\n')[1].includes(guard),guard);
+ const ordered=['archive-registration-writer.mjs --work-dir',"if: steps.prepare.outputs.safe_to_persist == 'true'",
+  'node tools/ci/git-push-derived-with-retry.mjs','REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}',
+  'git checkout --detach "$REGISTERED_MAIN_SHA"','node tools/ci/archive-registration-writer.mjs --check',
+  "if: steps.registered.outcome == 'success' && steps.persist.outputs.result == 'PUSHED'",
+  'REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}','git rev-parse refs/remotes/origin/main','exit 0',
+  'node tools/ci/archive-pages-live-inputs.mjs "$REGISTERED_MAIN_SHA"','unchanged === true','exit 0',
+  'gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"'];
+ let cursor=0;
+ for(const token of ordered){
+  const position=register.indexOf(token,cursor);
+  assert.ok(position>=cursor,'expected next writer action: '+token);
+  cursor=position+token.length;
+ }
+ assert.equal((writerWorkflow.match(/node tools\/ci\/git-push-derived-with-retry\.mjs /g)||[]).length,1);
+ assert.equal((register.match(/gh workflow run archive-pages-release\.yml/g)||[]).length,1);
  const build=release.slice(release.indexOf('\n  build:\n'),release.indexOf('\n  deploy:\n'));
  const steps=build.split(/\n(?=      - )/).slice(1);
- const proof=steps.find(text=>/id: registered\b/.test(text));
- assert.ok(proof,'Pages requires the registered snapshot proof');
- assert.match(proof,/archive-registration-writer\.mjs --check/);
- assert.match(proof,/if \(!report\.publishable\)/,'stale exact-dispatch registration cannot be published');
- assert.ok((/--required (\S+)/.exec(release)||[])[1].split(',').includes('registered'),'registration proof remains required at the release gate');
- assert.match(build,/ready: \$\{\{ steps\.registered\.outputs\.publishable \}\}/);
+ const proof=steps.find(text=>/id: context\b/.test(text));
+ assert.match(proof,/git rev-parse HEAD\)" == "\$REGISTERED_MAIN_SHA"/);
+ assert.match(proof,/git merge-base --is-ancestor "\$REGISTERED_MAIN_SHA" origin\/main/);
+ assert.match(proof,/if \[\[ "\$workflow_blob" != "\$registered_workflow_blob" \]\]; then[^]*?exit 1/);
+ const required=(/--required (\S+)/.exec(build)||[])[1].split(',');
+ for(const gate of ['context','package_shards','pages_build','release_order','public_data','staged_site_chrome','worker_order','snapshot_guard'])
+  assert.ok(required.includes(gate),gate);
+ assert.match(steps.find(text=>/id: package_shards\b/.test(text)),/prepare-student-worktree[^]*?"\$REGISTERED_MAIN_SHA"/);
+ assert.match(steps.find(text=>/id: snapshot_guard\b/.test(text)),/git rev-parse HEAD\)" == "\$REGISTERED_MAIN_SHA"[^]*?git diff --exit-code HEAD --/);
+ assert.match(release,/if: needs\.build\.result == 'success' && needs\.build\.outputs\.needed == 'true'/);
  assert.match(build,/ref: \$\{\{ inputs\.registered_main_sha \|\| github\.sha \}\}/,'Pages checks out the exact registered or fixed recovery SHA');
  const sourceTests=release.indexOf('tests/generated-main-source-consumer-sync.test.cjs');
  const palmaChrome=release.indexOf('node tools/check-generated-bank-browser.cjs');

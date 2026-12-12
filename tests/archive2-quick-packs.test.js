@@ -71,6 +71,31 @@ test('첫 화면 비용: workspace.html은 작은 구역 파일만 올리고, �
   assert.doesNotMatch(read('archive', 'archive2-workspace-compose.js'), /assessment-packs-/);
 });
 
+test('클리닉과 빠른 평가가 동시에 열려도 공용 파일은 한 번만 받고 실패한 요청은 재시도한다', async () => {
+  const requests = [];
+  const sandbox = { URL, document: {
+    readyState: 'loading', baseURI: 'https://fixture.local/archive/',
+    addEventListener() {}, createElement: () => ({ remove() {} }),
+    head: { appendChild: script => requests.push(script) },
+  } };
+  require('node:vm').runInNewContext(read('archive', 'archive2-quick-packs.js'), sandbox);
+  const quick = sandbox.Archive2QuickPacks;
+  assert.equal(requests.length, 0);
+  const first = quick.ensureCore();
+  assert.equal(quick.ensureCore(), first);
+  assert.equal(requests.length, 1);
+  assert.match(requests[0].src, /assessment\/assessment-pack-core\.js\?v=/);
+  requests[0].onerror();
+  await assert.rejects(first, /script load failed/);
+  const retry = quick.ensureCore();
+  assert.equal(requests.length, 2);
+  sandbox.AssessmentPackCore = Core;
+  requests[1].onload();
+  assert.equal(await retry, Core);
+  assert.equal(await quick.ensureCore(), Core);
+  assert.equal(requests.length, 2);
+});
+
 test('빠른 평가 화면이 구역을 끼워 넣고, 작업공간 상태에는 값을 더하지 않는다', () => {
   const compose = read('archive', 'archive2-workspace-compose.js');
   assert.match(compose, /window\.Archive2QuickPacks\?\.markup\?\.\(\)/);

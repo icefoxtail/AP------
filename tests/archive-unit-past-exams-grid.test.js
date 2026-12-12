@@ -61,7 +61,10 @@ test('전부 모드: 고른 칸의 문항 합계와 같고, 한 문항은 한 �
 
 test('칸마다 N문항: 칸마다 N 이하, 모자란 칸은 있는 만큼만 넣고 shortages에 기록하며 예외가 없다', () => {
   const grid = core.countGrid(units);
-  const N = 15;
+  // 자료가 늘어도 적어도 한 칸은 부족하고 한 칸은 충분해야 한다.
+  const amounts = SELECTION.map(({ unitKey, step }) => grid[unitKey][step]);
+  const N = Math.min(...amounts) + 1;
+  assert.ok(Math.max(...amounts) >= N, '요청량을 채우는 칸도 함께 검사한다');
   const result = core.buildSelectionPapers(SELECTION, { units, perCell: N });
   for (const cell of result.cells) {
     assert.ok(cell.got <= N);

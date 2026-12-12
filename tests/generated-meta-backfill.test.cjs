@@ -88,7 +88,8 @@ test('backfilled projections preserve unknowns and keep physical bucket distinct
   assert.equal(legacyCount, 323);
 });
 
-test('Consumer student payload hashes remain byte-equivalent to the evidence ledger', () => {
+test('Consumer payloads reproduce the sealed hash and synced rows match current source bytes', () => {
+  const { syncedPayloads } = build({ write: false });
   const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   const expected = new Map(ledger.records.map(row => [row.uid, row.studentPayloadSha256]));
@@ -101,7 +102,10 @@ test('Consumer student payload hashes remain byte-equivalent to the evidence led
     assert.equal(matches.length, 1, `UID/ordinal join must stay unique: ${row.uid}`);
     assert.deepEqual(matches[0].metaProjection, row.metaProjection, `index/record Meta projection drift: ${row.uid}`);
     assert.deepEqual(matches[0].question.metaProjection, row.metaProjection, `index/question Meta projection drift: ${row.uid}`);
-    assert.equal(canonicalHash(JSON.parse(studentBody(matches[0].question))), expected.get(row.uid), `student payload changed: ${row.uid}`);
+    const actual = canonicalHash(JSON.parse(studentBody(matches[0].question)));
+    const synced = syncedPayloads.get(row.uid);
+    assert.equal(synced ? synced.cutover : actual, expected.get(row.uid), `cutover student payload changed: ${row.uid}`);
+    if (synced) assert.equal(actual, synced.current, `current student payload changed: ${row.uid}`);
     checked++;
   }
   assert.equal(checked, 323);

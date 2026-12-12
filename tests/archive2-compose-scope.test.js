@@ -12,7 +12,10 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, 'archive', file), 'utf8');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-function harness(data = structuredClone(catalog)) {
+// All harnesses get fresh state, UID maps and assignment overrides. Read-only production rows
+// are shared just as in harness(catalog); tests that alter rows supply their own copies.
+const catalogFinder = core.buildFinderIndex(catalog);
+function harness(data = catalog) {
   data = withTestAssignments(data);
   const events = new Map(), nodes = new Map(), storage = new Map();
   const node = id => {
@@ -59,7 +62,7 @@ function harness(data = structuredClone(catalog)) {
   const w = ctx.workspaceTest;
   w.state.catalog = data;
   w.state.byUid = new Map(data.records.map(row => [row.questionUid, row]));
-  w.state.finderIndex = core.buildFinderIndex(data);
+  w.state.finderIndex = data.records === catalog.records ? new Map(catalogFinder) : core.buildFinderIndex(data);
   w.state.indexVersion = data.indexVersion;
   return {
     w, ctx, events,

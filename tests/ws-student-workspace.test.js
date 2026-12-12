@@ -183,7 +183,7 @@ test('M6 consultation save paths: inline success does not close the detail or re
     assert.match(edit, /_consultSaveInFlight\.has\(cid\)/);
     assert.doesNotMatch(slice(edit, 'if (inline) {', 'closeModal(true);'), /closeModal|ensureStudentConsultationsLoaded/);
     const del = slice(student, 'async function handleDeleteConsultation(', 'async function handleDeleteSession(');
-    assert.match(del, /api\.delete\('consultations', cid\)/);
+    assert.match(del, /api\.delete\('consultations', encodeURIComponent\(cid\), \{ onlineOnly: true \}\)/);
     assert.match(del, /wsConsultRemoveRow\(sid, cid\);\s*\} else \{\s*await ensureStudentConsultationsLoaded/, 'delete updates local state; refetch only as fallback');
 });
 

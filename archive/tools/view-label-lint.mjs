@@ -32,6 +32,8 @@ export function findInlineViewLabels(content) {
   const value = String(content || '');
   return [...value.matchAll(INLINE_VIEW_LABEL)].flatMap(match => {
     const afterLabel = match.index + match[0].length;
+    // A list beginning with 가. or 가) after a standalone heading is not the particle 가.
+    if (/^\s+가[.)]\s*\S/.test(value.slice(afterLabel))) return [];
     const nextBlock = value.slice(afterLabel).search(/(?:<br\s*\/?>\s*){2,}|(?:\r?\n\s*){2,}/i);
     const body = value.slice(afterLabel, nextBlock < 0 ? value.length : afterLabel + nextBlock);
     const plain = body.replace(/<[^>]+>/g, '').trim();

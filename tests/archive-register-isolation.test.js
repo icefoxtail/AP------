@@ -415,7 +415,12 @@ test('the pass and workflow wiring use the isolating registrar and keep the sing
   assert.ok(!/for request in "\$\{reqs\[@\]\}"; do\s*\n\s*node archive\/tools\/meta-foundation\/register-reviewed-exam-meta-source\.mjs[^\n]*--write/.test(pass), 'no unguarded fail-fast registrar loop');
   assert.ok(pass.includes('for request in "${applied[@]}"; do rm -f -- "$request"; done'), 'only applied requests are consumed');
   assert.ok(pass.includes('verify-reviewed-projection-requests.mjs') && pass.includes('--candidates-file') && pass.includes('-- "${applied[@]}"'), 'only applied requests enter the read-only projection phase');
-  assert.ok(pass.includes('for round in 1 2; do'), 'bounded to two registration rounds');
+  // Every failed round must remove at least one newly refused request from this pass.
+  assert.match(pass, /declare -A refused_requests=\(\)\s+round=0\s+while :; do\s+round=\$\(\(round \+ 1\)\)/);
+  assert.match(pass, /if \[\[ \$\{#verify_failed\[@\]\} -eq 0 \]\]; then break; fi/);
+  assert.match(pass, /\$\{applied_requests\[\$request\]:-\}" != 1 \]\]; then[^]*?exit 1\s+fi/);
+  assert.match(pass, /\$\{refused_requests\[\$request\]:-\}" == 1 \]\]; then[^]*?exit 1\s+fi/);
+  assert.match(pass, /node "\$isolate" --reset-derived[^]*?node "\$isolate" --reject "\$request"[^]*?if \[\[ -e "\$request" \]\]; then[^]*?exit 1\s+fi\s+refused_requests\["\$request"\]=1/);
   assert.ok(pass.indexOf('compile-meta-foundation.mjs --write') > 0 && pass.indexOf('compile-meta-foundation.mjs --write') < pass.indexOf('compile-meta-foundation.mjs --canonical-only-check'),
     'derived compiled data is written by the single writer before its parity gate (a stale base must not block every request)');
   const paths = read('tools/ci/archive-meta-register-commit.paths').split(/\r?\n/);

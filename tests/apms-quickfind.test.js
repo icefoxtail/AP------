@@ -13,19 +13,27 @@ const uiSource = read('apmath/js/ui.js');
 const indexHtml = read('apmath/index.html');
 const qfCss = read('apmath/css/nav-quickfind.css');
 
-function load(withLabel = true) {
-  const context = { console, Number, String, Array, Object, Set, Map };
+function load(withLabel = true, overrides = {}) {
+  const context = { console, Number, String, Array, Object, Set, Map, ...overrides };
   context.window = context;
   vm.createContext(context);
   if (withLabel) vm.runInContext(labelSource, context, { filename: 'apms-class-label.js' });
   vm.runInContext(qfSource, context, { filename: 'nav-quickfind.js' });
   return vm.runInContext(`({
     search: apmsQuickFindSearch, shortcuts: apmsQuickFindShortcuts, mask: apmsQfMaskPhone,
-    features: APMS_QF_FEATURES, runnerIds: Object.keys(APMS_QF_RUNNERS)
+    features: APMS_QF_FEATURES, openArchive: APMS_QF_RUNNERS.archive, runnerIds: Object.keys(APMS_QF_RUNNERS)
   })`, context);
 }
 
 const raw = load();
+{
+  const opened = [];
+  load(true, {
+    appendArchiveSessionToUrlForUi: url => url + '#fixture',
+    open: (...args) => opened.push(args)
+  }).openArchive();
+  assert.deepStrictEqual(opened, [['../archive/workspace.html#fixture', '_blank', 'noopener']]);
+}
 // vm 안에서 만든 배열은 다른 realm이라 deepStrictEqual이 어긋난다. JSON으로 한 번 옮겨 비교한다.
 const clone = value => JSON.parse(JSON.stringify(value));
 const qf = {
@@ -202,11 +210,14 @@ const featureIds = (query, role) => qf.search(query, ctxFor(role), { types: ['fe
       assert.ok(!ids.includes(id), `원장에게 ${id}가 보이면 안 됨 (검색어 ${word})`);
     });
   });
-  // 선생님에게는 원장 전용(진단평가·관리·아카이브)이 없다
+  // 선생님에게는 원장 전용(진단평가·관리)이 없다
   ['진단평가', '관리', '아카이브', '기출'].forEach(word => {
     const ids = featureIds(word, 'teacher');
-    ['diagnostic', 'manage', 'archive'].forEach(id => assert.ok(!ids.includes(id), `선생님에게 ${id}가 보이면 안 됨 (${word})`));
+    ['diagnostic', 'manage'].forEach(id => assert.ok(!ids.includes(id), `선생님에게 ${id}가 보이면 안 됨 (${word})`));
   });
+  for (const role of ['admin', 'teacher']) {
+    for (const word of ['아카이브', '기출']) assert.ok(featureIds(word, role).includes('archive'));
+  }
   assert.ok(featureIds('진단', 'admin').includes('diagnostic'));
   // 선생님이 가진 퇴원생/일정/시간표는 두 권한 모두에 있다
   ['퇴원생', '일정', '시간표', '학생관리'].forEach(word => {

@@ -222,6 +222,36 @@ function createProjection({ uid, row, record, consumerQuestion, sourceQuestion, 
   return { projection, fieldEvidence: fullEvidence, mappingAttempt };
 }
 
+// Main-source Consumer sync restored source images and choice order and populated
+// omitted UIDs. Replay the old representation only for the sealed hash. The live
+// payload must also equal the registered source and its current Consumer digest.
+function studentHash(q) {
+  return sha(JSON.stringify({ uid: q.uid, content: q.content, choices: q.choices, answer: q.answer, solution: q.solution, image: q.image }));
+}
+function verifyCutoverSync({ row, question, sourceQuestion, sourceEntry, shardEntry, previous }) {
+  const { uid } = row;
+  const reject = () => { throw new Error(`EXISTING_PROJECTION_STUDENT_PAYLOAD_DRIFT:${uid}`); };
+  if (row.sourceShard !== sourceEntry.rel || row.sourceShardGitSha !== gitBlobSha(sourceEntry.bytes) ||
+      previous.sourceEvidence.consumerShardAfter.path !== shardEntry.rel ||
+      row.consumerShardGitSha !== gitBlobSha(shardEntry.bytes) || row.shardGitBlobSha !== row.consumerShardGitSha ||
+      row.consumerShardSha256 !== sha(shardEntry.bytes) || question.uid !== uid ||
+      studentHash(question) !== studentHash({ ...sourceQuestion, uid })) reject();
+  const prior = { ...question };
+  if (/^ALITE-20261008-HYC26-Q1[89]-/.test(uid)) {
+    delete prior.uid;
+    // The old Consumer had different distractors. Its selected numerical value
+    // must still be the one selected by the corrected source.
+    if (uid === 'ALITE-20261008-HYC26-Q19-002') Object.assign(prior, { choices: ['-6','-5','-4','-3','-2'], answer: '⑤' });
+    if (uid === 'ALITE-20261008-HYC26-Q19-004') Object.assign(prior, { choices: ['-4','-3','-2','-1','0'], answer: '②' });
+    const value = q => q.choices['①②③④⑤'.indexOf(q.answer)];
+    if (value(prior) === undefined || value(prior) !== value(question)) reject();
+  } else if (/^ALITE-(BSG26-B06-Q1[89]|PALMA25-2MID-Q03)-/.test(uid)) {
+    prior.image = row.imagePath;
+  } else reject();
+  if (studentHash(prior) !== previous.studentPayloadSha256) reject();
+  return prior;
+}
+
 function build({ write = false, indexDocument = null, crosswalkDocument = null } = {}) {
   const indexBytes = fs.readFileSync(path.join(ROOT, INDEX_REL));
   if (write && (indexDocument || crosswalkDocument)) throw new Error('INDEX_DOCUMENT_OVERRIDE_IS_DRY_RUN_ONLY');
@@ -249,6 +279,22 @@ function build({ write = false, indexDocument = null, crosswalkDocument = null }
   for (const row of crosswalk.records || crosswalk.items || []) if (row.id) crosswalkById.set(row.id, row);
   // The canonical high1 file currently stores direct records at the root array.
   if (Array.isArray(crosswalk)) for (const row of crosswalk) if (row.id) crosswalkById.set(row.id, row);
+  // 597fd98e55d promoted H1-RPM-196 from RPM_ONLY to DIRECT_ACTIVE. Verify
+  // both complete rows, then replay the original projection without granting
+  // its formerly unknown PT/TPL. New projections always use the active row.
+  const cutoverCrosswalk = new Map(crosswalkById);
+  const syncedPayloads = new Map();
+  const upgraded = crosswalkById.get('H1-RPM-196');
+  if (upgraded && sha(canonical(upgraded)) === '9ef8c853b9935f53e5087d421564793013bd7651451a1f615350eaba07c9ab16') {
+    const prior = { ...upgraded, mappingStatus: 'RPM_ONLY', bindingStatus: 'NO_ACTIVE_MAPPING' };
+    for (const key of ['problemTypeKey', 'problemTypeLabelKo', 'ownerPack', 'templateKey', 'templateLabelKo', 'binding']) delete prior[key];
+    // Sealed high1 blob 904b3768b69b300607e52217cad05bf71e34f221.
+    if (sha(canonical(prior)) !== '680f0590f1da9c77f7686d6ccbec7a7eec65e3da55f5a84127d554f52a367401')
+      throw new Error('EXISTING_PROJECTION_EVIDENCE_DRIFT:H1-RPM-196:crosswalk');
+    cutoverCrosswalk.set(prior.id, prior);
+  } else if (upgraded && sha(canonical(upgraded)) !== '680f0590f1da9c77f7686d6ccbec7a7eec65e3da55f5a84127d554f52a367401') {
+    throw new Error('EXISTING_PROJECTION_EVIDENCE_DRIFT:H1-RPM-196:crosswalk');
+  }
   const shardCache = new Map();
   const sourceCache = new Map();
   const metaCache = new Map();
@@ -309,6 +355,18 @@ function build({ write = false, indexDocument = null, crosswalkDocument = null }
       const frozenProjection = existingProjections[0];
       if (!frozenProjection || existingProjections.some(projection => !projection || canonical(projection) !== canonical(frozenProjection)))
         throw new Error(`EXISTING_PROJECTION_DRIFT:${uid}`);
+      const priorSource = previous.sourceEvidence?.source;
+      if (canonical(priorSource) !== canonical(refs.source)) {
+        // 446d1a8b07 corrected only Q19-004's answer (p+q = -3). Reverse
+        // exactly that field in memory and prove the complete sealed shard.
+        const original = Buffer.from(sourceEntry.bytes.toString('utf8').replace(
+          /"answer": "③",(?=\s*"solution": "\[키포인트\] \$P\(2\)=0\$에서 \$2p\+q=-7\$,)/, '"answer": "④",'));
+        if (sourceRel !== 'archive/generated/lite/v1/2022/H1/H22-C-02-CORE/shards/pilot-20261008-003.js' ||
+            canonical(shaRecord(sourceRel, original)) !== canonical(priorSource) ||
+            row.sourceShardGitSha !== refs.source.gitBlobSha1 || row.sourceShard !== sourceRel)
+          throw new Error(`EXISTING_PROJECTION_EVIDENCE_DRIFT:${uid}:source`);
+        refs.source = priorSource;
+      }
       for (const field of ['source', 'meta']) {
         if (canonical(previous.sourceEvidence?.[field]) !== canonical(refs[field]))
           throw new Error(`EXISTING_PROJECTION_EVIDENCE_DRIFT:${uid}:${field}`);
@@ -329,15 +387,22 @@ function build({ write = false, indexDocument = null, crosswalkDocument = null }
         } : null;
         if (!frozenNamespace) throw new Error(`EXISTING_PROJECTION_EVIDENCE_DRIFT:${uid}:crosswalk`);
         const frozenRefs = { ...refs, crosswalk: frozenCrosswalk, rpmMaster: frozenMaster };
-        const rebuilt = createProjection({ uid, row, record, consumerQuestion: question, sourceQuestion: sourceMatches[0], metaRow, crosswalkById, refs: frozenRefs, namespaceEvidence: frozenNamespace });
+        const cutoverQuestion = { ...question };
+        // HYC Q18 acquired a copy of the source difficulty during sync. It
+        // remains UNKNOWN, with the source (not the later copy) as provenance.
+        if (UNVERIFIED_DIFFICULTY_UIDS.has(uid) && previous.fieldEvidence.difficultyBucket.sourceRefKeys.includes('source') &&
+            question.difficultyBucket === sourceMatches[0].difficultyBucket) delete cutoverQuestion.difficultyBucket;
+        const rebuilt = createProjection({ uid, row, record, consumerQuestion: cutoverQuestion, sourceQuestion: sourceMatches[0], metaRow, crosswalkById: cutoverCrosswalk, refs: frozenRefs, namespaceEvidence: frozenNamespace });
         if (canonical(rebuilt.projection) !== canonical(frozenProjection) ||
             canonical(rebuilt.mappingAttempt) !== canonical(previous.mappingAttempt) ||
             canonical(compactFieldEvidence(rebuilt.fieldEvidence, frozenRefs)) !== canonical(previous.fieldEvidence))
           throw new Error(`EXISTING_PROJECTION_EVIDENCE_DRIFT:${uid}:crosswalk`);
         crosswalkDigestAdvanced = true;
       }
-      if (sha(Buffer.from(expectedQuestionBody)) !== previous.studentPayloadSha256)
-        throw new Error(`EXISTING_PROJECTION_STUDENT_PAYLOAD_DRIFT:${uid}`);
+      if (studentHash(question) !== previous.studentPayloadSha256) {
+        const prior = verifyCutoverSync({ row, question, sourceQuestion: sourceMatches[0], sourceEntry, shardEntry, previous });
+        syncedPayloads.set(uid, { cutover: studentHash(prior), current: studentHash({ ...sourceMatches[0], uid }) });
+      }
       // Keep the original authority digest in a frozen, non-recertifying
       // projection when the canonical RPM master advances. Source, sidecar,
       // crosswalk, projection parity, and student bytes still must match.
@@ -414,7 +479,7 @@ function build({ write = false, indexDocument = null, crosswalkDocument = null }
     fs.writeFileSync(path.join(ROOT, INDEX_REL), `${JSON.stringify(index, null, 2)}\n`);
     fs.writeFileSync(path.join(ROOT, LEDGER_REL), `${JSON.stringify(ledger, null, 2)}\n`);
   }
-  return { projected, shardCount: [...shardCache.values()].filter(x => x.changed).length, ledger, write };
+  return { projected, syncedPayloads, shardCount: [...shardCache.values()].filter(x => x.changed).length, ledger, write };
 }
 
 if (require.main === module) {

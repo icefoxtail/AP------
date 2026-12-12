@@ -101,8 +101,8 @@ assert(
   'teacher sidebar should include the assessment archive as a small menu item'
 );
 assert(
-  /drawerItem\('archive',\s*'아카이브',[\s\S]*?openDashboardArchiveWindow\(event\)/.test(ui),
-  'owner sidebar should include the archive home as a small menu item'
+  (ui.match(/drawerItem\('archiveHub',\s*'아카이브', "closeAppDrawer\(\); window\.open\(appendArchiveSessionToUrlForUi\('\.\.\/archive\/workspace\.html'\), '_blank', 'noopener'\)/g) || []).length === 2,
+  'owner and teacher sidebars should open the archive workspace with session and noopener'
 );
 assert(
   /drawerItem\('manage',\s*'관리',[\s\S]*?openAdminOperationMenu\(\)/.test(ui),

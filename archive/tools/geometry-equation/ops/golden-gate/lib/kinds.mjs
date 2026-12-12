@@ -46,8 +46,8 @@ export const KIND_ALIASES = {
 const k = (kinds, files) => Object.fromEntries(files.map(f => [f.startsWith('archive/') ? f : `${P}/${f}`, kinds]));
 export const KIND_FILES = {
   // standalone figure kinds: dispatched by capability from render-plan.mjs; panel use in composites is reached through planKinds() (panel capabilities)
-  ...k(['stat'], ['stat-chart-v1.mjs', 'stat_chart_observer.py', 'stat-chart-observer-worker.py']),
-  ...k(['set'], ['set-diagram-v1.mjs', 'set_diagram_observer.py', 'set-diagram-observer-worker.py']),
+  ...k(['stat'], ['tree-capped-size-settle.mjs', 'stat-chart-v1.mjs', 'stat_chart_observer.py', 'stat-chart-observer-worker.py']),
+  ...k(['set'], ['mathjax_digit_observer.py', 'set-diagram-v1.mjs', 'set_diagram_observer.py', 'set-diagram-observer-worker.py']),
   ...k(['ellipse'], ['ellipse-figure-v1.mjs', 'ellipse_figure.py', 'ellipse_figure_observer.py', 'conic_figure.py', 'conic_figure_observer.py']),
   ...k(['lattice'], ['lattice-path-v1.mjs', 'lattice_path_observer.py', 'lattice-path-observer-worker.py']),
   ...k(['clock'], ['clock-figure-v1.mjs', 'clock-model-v1.mjs', 'clock-labels-v1.mjs', 'clock-static-v1.mjs', 'clock-static-audit-v1.mjs', 'clock-observer-worker.py', 'clock_observer.py']),
@@ -56,7 +56,7 @@ export const KIND_FILES = {
   // lattice_path_observer.py imports container_fill_observer.py, so a container observer change reaches lattice plans too
   ...k(['container', 'lattice'], ['container_fill_observer.py']),
   ...k(['container'], ['container-fill-v1.mjs', 'container-fill-observer-worker.py']),
-  ...k(['solid'], ['solid-figure-v1.mjs', 'solid_figure_observer.py', 'solid_figure_observer_worker.py', 'orthogonal-square-prism-union.mjs', 'sphere-parts.mjs']),
+  ...k(['solid'], ['cylinder_helix_glyphs.py', 'sphere_section_glyphs.py', 'solid-figure-v1.mjs', 'solid_figure_observer.py', 'solid_figure_observer_worker.py', 'orthogonal-square-prism-union.mjs', 'sphere-parts.mjs']),
   // number lines, the inequality chain, solids and composites all run through the one chain/composite path in render-plan.mjs;
   // composite-candidate-svg-v1.mjs also validates every composite caption with number-line-v1.mjs, so these move together.
   ...k(['number-line', 'chain', 'composite', 'solid'], ['number-line-v1.mjs', 'number_line_observer.py', 'number-line-observer-worker.py', 'point_names.py', 'composite-candidate-svg-v1.mjs']),
@@ -80,6 +80,7 @@ export const IMPORT_EXCEPTIONS = {
 
 // Files that render-plan.mjs reaches for every kind (or whose reach cannot be told apart by kind): the whole golden set.
 const SHARED_PRODUCTION = [
+  'capture-exam-output-key.mjs', 'composite-cycle-padding.mjs',
   // added with engine 3: imported across kinds, so a change runs all 209
   'coordinate-frame.mjs', 'polynomial-text.mjs',
   // added with the panels bundle (same rule)

@@ -513,7 +513,7 @@ window.questionBank = [
       "이차함수의 그래프"
     ],
     "wide": false,
-    "content": "&lt;보기&gt;의 이차함수 중 그래프가 아래로 볼록한 것의 개수를 $m$, $y = -\\dfrac{3}{2}x^2$의 그래프보다 폭이 넓은 것의 개수를 $n$이라 할 때, $m \\times n$의 값은? [4점]<br><div class='note-box'><div style='text-align:center;font-weight:600;margin-bottom:4px;'>&lt;보기&gt;</div><div class='question-table-wrap'><table><tr><td>$y = 4x^2$</td><td>$y = -\\dfrac{1}{3}x^2$</td><td>$y = \\dfrac{2}{3}x^2$</td></tr><tr><td>$y = -5x^2$</td><td>$y = x^2$</td><td>$y = -\\dfrac{5}{2}x^2$</td></tr></table></div></div>",
+    "content": "보기의 이차함수 중 그래프가 아래로 볼록한 것의 개수를 $m$, $y = -\\dfrac{3}{2}x^2$의 그래프보다 폭이 넓은 것의 개수를 $n$이라 할 때, $m \\times n$의 값은? [4점]<br><div class='note-box'><div style='text-align:center;font-weight:600;margin-bottom:4px;'>&lt;보기&gt;</div><div class='question-table-wrap'><table><tr><td>$y = 4x^2$</td><td>$y = -\\dfrac{1}{3}x^2$</td><td>$y = \\dfrac{2}{3}x^2$</td></tr><tr><td>$y = -5x^2$</td><td>$y = x^2$</td><td>$y = -\\dfrac{5}{2}x^2$</td></tr></table></div></div>",
     "choices": [
       "$4$",
       "$6$",

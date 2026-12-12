@@ -260,11 +260,13 @@ function walkJs(dir, out = []) {
     assert.strictEqual(omr.norm({ questions: [{}, {}] }).length, 2);
     assert.strictEqual(omr.norm({ problems: [{}, {}, {}] }).length, 3);
     // fetchOmrArchiveQuestionBank 본문이 examData를 반환 후보로 쓴다.
-    assert(/window\.examData \|\| null/.test(sliceFunction(omrSrc, 'fetchOmrArchiveQuestionBank')), 'qr-omr examData 반환');
+    assert(/window\.examData \|\| \(typeof examData !== 'undefined' \? examData : null\)/.test(sliceFunction(omrSrc, 'fetchOmrArchiveQuestionBank')), 'qr-omr examData 반환');
     const omrFetch = sliceFunction(omrSrc, 'fetchOmrArchiveQuestionBank');
     const body = omrFetch.slice(omrFetch.indexOf('const sandboxWindow'), omrFetch.lastIndexOf('}'));
     const run = new Function('jsText', body);
     assert.strictEqual(omr.norm(run(examData)).length, 2, 'qr-omr examData 추출');
     assert.strictEqual(omr.norm(run('window.questionBank = [ {id:1} ];')).length, 1, 'qr-omr questionBank 추출');
+    assert.strictEqual(omr.norm(run('const examData = { problems: [{id:1},{id:2}] };')).length, 2, 'qr-omr lexical examData');
+    assert.equal(run(''), null, 'previous bank must not leak into the next script');
     console.log('report-center / qr-omr loader tests passed');
 }

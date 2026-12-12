@@ -51,3 +51,24 @@ test('the shared crosswalk as committed reproduces every frozen legacy projectio
   assert.deepEqual(run.ledger.records, stored.records);
   assert.deepEqual(run.ledger.crosswalk, stored.crosswalk);
 });
+
+test('the verified RPM-only to active transition cannot hide another mapping change', () => {
+  const doc = crosswalk();
+  const row = doc.records.find(item => item.id === 'H1-RPM-196');
+  assert.equal(row.bindingStatus, 'ACTIVE');
+  row.binding.ownerPack = 'UNREVIEWED';
+  assert.throws(() => build({ crosswalkDocument: doc }), /EXISTING_PROJECTION_EVIDENCE_DRIFT:H1-RPM-196:crosswalk/);
+});
+
+test('source sync cannot excuse a forged source digest, Consumer digest or historical image', () => {
+  const index = () => JSON.parse(fs.readFileSync(path.join(root, 'archive/data/generated-lite-consumer/v1/index.json'), 'utf8'));
+  for (const [uid, field, expected] of [
+    ['ALITE-20261008-HYC26-Q19-001', 'sourceShardGitSha', /EXISTING_PROJECTION_EVIDENCE_DRIFT:.*:source/],
+    ['ALITE-20261008-HYC26-Q19-004', 'consumerShardSha256', /EXISTING_PROJECTION_STUDENT_PAYLOAD_DRIFT/],
+    ['ALITE-BSG26-B06-Q18-S01', 'imagePath', /EXISTING_PROJECTION_STUDENT_PAYLOAD_DRIFT/],
+  ]) {
+    const indexDocument = index();
+    indexDocument.records.find(row => row.uid === uid)[field] = 'forged';
+    assert.throws(() => build({ indexDocument }), expected);
+  }
+});

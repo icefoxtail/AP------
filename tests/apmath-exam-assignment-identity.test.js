@@ -77,14 +77,29 @@ assert(
   assert.ok(exam);
   assert.deepStrictEqual(Array.from(exam.sessions, s => s.id), ['OLD']);
   assert.deepStrictEqual(Array.from(ctx.wsExamBuildDetail(only, exam).sessions, s => s.id), ['OLD']);
-}
+  // A legacy session without a file resolves only to a unique matching assignment.
+  const noFile = { ...old, archive_file: '' };
+  const merged = ctx.wsExamBuildExams(ctx.wsExamBuildSource('c', { assignments:[a], sessions:[noFile] }));
+  assert.strictEqual(merged.length, 1);
+  assert.strictEqual(merged[0].assignment.id, 'A');
+  assert.strictEqual(merged[0].archiveFile, a.archive_file);
+  assert.deepStrictEqual(Array.from(merged[0].sessions, s => s.id), ['OLD']);
+  assert.strictEqual(ctx.wsExamAssignmentForSession([a], { ...old, archive_file:'exams/test.js' }), a);
+  assert.strictEqual(ctx.wsExamAssignmentForSession([a], { ...old, archive_file:'other.js' }), null);
 
-assert(
-  qrOmr.includes('const archivedBaseKeys = new Set') &&
-    qrOmr.includes('const visibleRows = rows.filter') &&
-    qrOmr.includes('normalizeQrArchiveFile(e.archive_file || \'\') === archiveFile'),
-  'OMR history should hide archive-less duplicates when an archive-backed row exists'
-);
+  // OMR now selects assignment IDs. A manual assignment with its own ID is not a duplicate.
+  const ui = { classId:'c', assignmentId:'A', classAssignments:[
+    a, { ...a, id:'MANUAL', archive_file:'' }, { ...a, id:'', archive_file:'' },
+    { ...a, id:'OTHER', class_id:'other' }, { ...a, id:'CANCELLED', cancelled_at:'2026-01-03' },
+    { ...a, id:'SUPERSEDED', replacement_assignment_id:'A' }
+  ] };
+  const history = qrOmr.slice(qrOmr.indexOf('function getOmrHistoricalExamList('), qrOmr.indexOf('function clearOmrBulkExam('));
+  const options = vm.runInNewContext(history + '\nbuildOmrHistoryOptions()', {
+    ensureOmrInputState: () => ui, getOmrExamDisplayTitle: row => row.exam_title, omrEscape: String
+  });
+  assert.deepStrictEqual(Array.from(options.matchAll(/<option value="([^"]*)"/g), m => m[1]), ['', 'A', 'MANUAL']);
+  assert.match(options, /value="A" selected/);
+}
 
 assert(
   migration.includes('uq_class_exam_assignments_archive_identity') &&

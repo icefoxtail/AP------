@@ -464,7 +464,7 @@ window.questionBank = [
       "풀이 오류 분석",
       "이차방정식의 풀이"
     ],
-    "content": "&lt;보기&gt;는 태오, 수아, 도윤의 이차방정식 풀이 과정이다. 올바르게 풀어낸 학생만을 있는 대로 고른 것은? [4점]<br><div class='note-box'><div style='text-align:center;font-weight:600;margin-bottom:4px;'>&lt;보기&gt;</div>태오 : $(x+2)^2 = 9$에서<br>$x + 2 = 3$, 따라서 $x = 1$<br><br>수아 : $x^2 - 6x + 4 = 0$에서<br>$(x - 3)^2 = 5$, 따라서 $x = 3 \\pm \\sqrt{5}$<br><br>도윤 : $(x - 2)(x + 3) = x - 2$에서<br>양변을 $x - 2$로 나누면 $x + 3 = 1$, 따라서 $x = -2$</div>",
+    "content": "보기는 태오, 수아, 도윤의 이차방정식 풀이 과정이다. 올바르게 풀어낸 학생만을 있는 대로 고른 것은? [4점]<br><div class='note-box'><div style='text-align:center;font-weight:600;margin-bottom:4px;'>&lt;보기&gt;</div>태오 : $(x+2)^2 = 9$에서<br>$x + 2 = 3$, 따라서 $x = 1$<br><br>수아 : $x^2 - 6x + 4 = 0$에서<br>$(x - 3)^2 = 5$, 따라서 $x = 3 \\pm \\sqrt{5}$<br><br>도윤 : $(x - 2)(x + 3) = x - 2$에서<br>양변을 $x - 2$로 나누면 $x + 3 = 1$, 따라서 $x = -2$</div>",
     "choices": [
       "태오",
       "도윤",

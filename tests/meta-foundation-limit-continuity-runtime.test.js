@@ -50,9 +50,17 @@ assert.strictEqual(historical.counts.automaticEligibleExpected, 133);
 assert.strictEqual(historical.historicalTaxonomyRows.length, 33);
 const total = runtime.records.length;
 assert.strictEqual(runtime.counts.records, total);
-assert.strictEqual(
-  runtime.records.filter((r) => r.standardUnitKey === "H15-M2-01").length +
-  runtime.records.filter((r) => r.standardUnitKey === "H15-M2-02").length, total);
+// Both curricula have limit and continuity units. Verify the course and
+// curriculum too, so a same-numbered unit from another course cannot enter.
+const allowedUnits = new Map([
+  ["H15-M2-01", ["2015", "수학II", "limit"]], ["H15-M2-02", ["2015", "수학II", "continuity"]],
+  ["H22-M1-01", ["2022", "미적분I", "limit"]], ["H22-M1-02", ["2022", "미적분I", "continuity"]]
+]);
+for (const row of runtime.records) {
+  const unit = allowedUnits.get(row.standardUnitKey);
+  assert(unit, row.questionUid);
+  assert.deepStrictEqual([String(row.curriculumKey || row.curriculum), row.courseKey], unit.slice(0, 2), row.questionUid);
+}
 assert.strictEqual(new Set(runtime.records.map((r) => r.questionUid)).size, total);
 assert.strictEqual(new Set(runtime.records.map((r) => sourceKey(r.sourceArchiveFile, r.sourceOrdinal))).size, total);
 assert.strictEqual(runtime.counts.catalogUidDirectJoin, historical.counts.catalogUidDirectJoin);
@@ -262,7 +270,7 @@ for (const overlay of runtime.records) {
   const held = !identityRepair && base.sourceStatus !== "VERIFIED";
   if (held) assert(gate.reasons.includes("source_release"), overlay.questionUid);
 
-  if (overlay.standardUnitKey === "H15-M2-01") {
+  if (allowedUnits.get(overlay.standardUnitKey)[2] === "limit") {
     if (held) sourceHoldLimit += 1; else sourceReadyLimit += 1;
   } else {
     if (held) sourceHoldContinuity += 1; else sourceReadyContinuity += 1;

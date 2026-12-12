@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {scenarioItems, scenarioEnv, baseDir, decideOrderCheck, formatTable, orderCheck, REFERENCE, SCENARIO_NAMES, DEFAULT_SOLIDS, DEFAULT_OTHERS} from './lib/order-check.mjs';
 import {resolveTarget, ensureSnapshot, MANIFEST} from './lib/snapshot.mjs';
 import {resolveChrome} from './lib/env-fingerprint.mjs';
+import {chromeTempDir} from './lib/render.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
 
@@ -42,6 +43,17 @@ test('order check verdict: a differing cell is a leak (exit 1), an item that did
   assert.ok(formatTable(ok).length === 2);
 });
 
+test('Linux Chrome singleton socket fits even in a long checkout or multibyte cache path', () => {
+  const ci = '/home/runner/work/AP------/AP------/.tmp/golden-gate-test/order-check/tmp';
+  const socket = '/.com.google.Chrome.XXXXXX/SingletonSocket';
+  for (const long of [ci, '/tmp/' + '수학'.repeat(12)]) {
+    assert.ok(Buffer.byteLength(long + socket) >= 108);
+    assert.ok(Buffer.byteLength(chromeTempDir(long, 'linux') + socket) < 108);
+    assert.equal(chromeTempDir(long, 'win32'), long);
+  }
+  assert.equal(chromeTempDir('/tmp/golden', 'linux'), '/tmp/golden');
+});
+
 // A small real sample: two solids and one graph; a fresh python and Chrome per request against the reversed order with the reuse on (one process each; the wide check with every scenario is golden-gate --order-check).
 const DEPS = path.join(REPO, '.tmp/apmath-visual-engine/dependencies');
 const canRender = Boolean(resolveChrome()) && fs.existsSync(path.join(DEPS, 'node_modules/playwright')) && fs.existsSync(path.join(DEPS, 'python'));
@@ -51,6 +63,7 @@ test('order check sample: two solids and a graph come out byte-identical in reve
   const snap = ensureSnapshot({repo: REPO, target: resolveTarget(REPO, '@worktree'), cacheRoot, depsDir: DEPS});
   const result = await orderCheck({snap, solids: ['item64g1', 'item22'], others: ['item14'], scenarios: [REFERENCE, 'rev'], cacheRoot, depsDir: DEPS, lockDir: path.join(cacheRoot, 'locks')});
   const bad = result.rows.filter(r => r.verdict === 'DIFF' || r.verdict === 'NOT_RUN');
+  if (bad.length) console.error('Order check cells:', JSON.stringify(result.rows));
   assert.deepEqual(bad.map(r => `${r.scenario} ${r.item} ${r.verdict}`), []);
   assert.ok(result.solidsRendered >= 1, 'at least one solid figure was drawn, so something was compared');
   assert.equal(decideOrderCheck(result).exit, 0);

@@ -441,7 +441,7 @@ window.questionBank = [
       "H15-M1-04-LOGARITHMIC_FUNCTION_GRAPH",
       "H15-M1-04-LOG-TRANSFORM"
     ],
-    "content": "<보기>의 함수의 그래프 중에서 함수 $y = \\log_{\\sqrt{7}} x$의 그래프를 평행이동 또는 대칭이동하여 겹쳐지는 것만을 있는 대로 고른 것은?\n\n\n<보기>\nㄱ. $y = \\log_{\\sqrt{7}}(5 - 2x)$\nㄴ. $y = \\left(\\frac{\\sqrt{7}}{7}\\right)^x$\nㄷ. $y = 7^{\\frac{x}{2} - 1} + 2$\nㄹ. $y = 2\\log_{\\sqrt{7}}(x - 3)$",
+    "content": "보기의 함수의 그래프 중에서 함수 $y = \\log_{\\sqrt{7}} x$의 그래프를 평행이동 또는 대칭이동하여 겹쳐지는 것만을 있는 대로 고른 것은?\n\n\n<보기>\nㄱ. $y = \\log_{\\sqrt{7}}(5 - 2x)$\nㄴ. $y = \\left(\\frac{\\sqrt{7}}{7}\\right)^x$\nㄷ. $y = 7^{\\frac{x}{2} - 1} + 2$\nㄹ. $y = 2\\log_{\\sqrt{7}}(x - 3)$",
     "choices": [
       "ㄱ, ㄴ",
       "ㄴ, ㄷ",

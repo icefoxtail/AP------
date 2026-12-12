@@ -81,8 +81,9 @@ assert.doesNotMatch(reviewPanel, /다시 풀이/);
 assert.doesNotMatch(html, /다시 풀이/);
 assert.match(html, /다시 풀어 정리했|다시 풀 문항|다시 풀고|다시 풀면서/, 're-teaching plan copy should appear outside the review card wording');
 
+assert.match(html, /aprc-main-score">\s*<div class="aprc-card-label">원내 정답률 기준 점수<\/div>\s*<div class="aprc-score-value">80점<\/div>/);
 const order = [
-  '이번 시험 점수',
+  '원내 정답률 기준 점수',
   '이번 시험, 이렇게 봤습니다',
   '문항별 쉬운 설명',
   '오답 원인 한눈에',

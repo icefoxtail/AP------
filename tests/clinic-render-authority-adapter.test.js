@@ -13,12 +13,15 @@ const compositionHarness = fs.readFileSync(path.join(root, 'tests', 'fixtures', 
 test('Clinic adapter restores source identity before opt-in single-student dual-run and retains recipient legacy paths', () => {
   assertLoads(engine, '../archive/print-contract.js', 'engine');
   assertLoads(engine, '../archive/render-authority.js', 'engine');
-  assertLoads(engine, '../archive/data/svg-accessibility-index.js', 'engine');
+  assertLoads(engine, '../archive/archive-data-delivery.js', 'engine');
+  assert.match(engine, /window\.__AP_CLINIC_SVG_INDEX_READY__ = window\.APArchiveData\?\.loadScript\('\.\.\/archive\/data\/svg-accessibility-index\.js\?v=[^']+'\)/);
+  assert.equal((engine.match(/await window\.__AP_CLINIC_SVG_INDEX_READY__;/g) || []).length, 2, 'both clinic render paths await figure names');
   assertLoads(engine, '../archive/svg-accessibility.js', 'engine');
   assert.match(engine, /function buildClinicCanonicalData\(\)/);
   assert.match(engine, /function recordClinicDualRun\(area\)/);
   assert.match(engine, /recipient-composition-legacy-only/);
-  assert.match(engine, /q\._sourceQuestionOrdinal = bank\.indexOf\(original\) \+ 1/);
+  assert.match(engine, /q\._sourceQuestionOrdinal = saved\?\.ordinal \|\| bank\.indexOf\(original\) \+ 1/);
+  assert.match(engine, /q\._sourceQuestionUid = saved\?\.uid \|\| item\.sourceQuestionUid/);
   assert.match(engine, /box\.dataset\.sourceRef = getClinicQuestionSourceRef/);
   assert.match(engine, /maybeInsertStudentDuplexBreak/);
   assert.match(engine, /renderStudentReviewPacket/);

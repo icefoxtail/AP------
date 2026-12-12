@@ -391,8 +391,14 @@ for (const entry of [...currentReviewedRows, ...additionalReviewedRows]) {
 console.log(`REREGISTRATION_PENDING source-edited=${staleSourceUids.size} receipt-verified-but-native-refused=${operationalBlockUids.size}`);
 console.log(`REJUDGE_NEEDED additional registrar rows whose stem/choices changed: ${additionalRegistrarNeedsRejudge} of ${additionalRegistrarRows}`);
 // 음성 사례는 영수증이 현재 원본과 맞는(재등록 대기가 아닌) 문항으로 건다. 재등록 대기 문항은 분류가 거절되지 않는다.
-const historicalUid = nativeInputs.map(input => input.current.questionUid).find(uid => historicalByUid.has(uid) &&
-  historical.cohorts["1.0.0"].some(row => row[0] === uid) && sha256(stable(activeRuntimeByUid.get(uid)[0].row)) !== historicalByUid.get(uid).digest) || historical.cohorts["1.0.0"][0][0];
+const historicalUid = [...issuedApprovals.keys()].find(uid => {
+  const baseline = historicalByUid.get(uid);
+  if (!baseline) return false;
+  const entry = activeRuntimeByUid.get(uid)[0];
+  const input = nativeInput(currentQuestionMetadata.get(uid), entry.row, entry);
+  return !sourceChangedSinceReview(input) && sha256(stable(entry.row)) !== baseline.digest;
+});
+assert(historicalUid, "negative cases need an evidenced historical transition on the current source");
 const historicalEntry = activeRuntimeByUid.get(historicalUid)[0];
 const invalidCohortCases = [
   ["missing historical UID", []],
@@ -479,7 +485,12 @@ assert(reviewedInput, "at least one current Native FINAL_QA/REVIEW2 positive is 
       assert(original.startsWith(root + path.sep), relative);
       const bytes = fs.readFileSync(original);
       const digest = sha256(bytes);
-      if (expectedSha256 !== undefined) assert.strictEqual(digest, expectedSha256, relative);
+      if (expectedSha256 !== undefined) {
+        const pinned = relative === RPM_MASTER_PATH
+          ? judgeLockedMaster({ root, pinnedSha256: expectedSha256, currentBytes: bytes }).bytes : bytes;
+        assert(pinned, relative);
+        assert.strictEqual(sha256(pinned), expectedSha256, relative);
+      }
       if (copiedProofs.has(relative)) {
         assert.strictEqual(copiedProofs.get(relative).digest, digest, relative);
         return;
