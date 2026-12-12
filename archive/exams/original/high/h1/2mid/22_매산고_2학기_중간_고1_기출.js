@@ -566,9 +566,9 @@ window.questionBank = [
     "category": "집합의 원소 개수",
     "originalCategory": "집합",
     "standardCourse": "수학(하)",
-    "standardUnitKey": "H15-SB-01",
-    "standardUnit": "집합",
-    "standardUnitOrder": 1,
+    "standardUnitKey": "H15-SB-03",
+    "standardUnit": "함수",
+    "standardUnitOrder": 3,
     "questionType": "단답형",
     "layoutTag": "grid",
     "tags": [
@@ -588,10 +588,12 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 위아래 두 그림이다. 위 그림은 위로 볼록한 포물선 y=a(n−a)이고 초록 점선 수평선 두 개가 높이 80, 104에서 포물선과 각각 두 점에서 만난다. 그 점은 (5,80), (16,80), (8,104), (13,104)이다. 아래 그림은 n=20일 때의 포물선 y=a(20−a)이고 높이 19의 점선이 (1,19), (19,19)에서 만나며, 꼭짓점 (10,100)과 끝점 (20,0)은 짝 없이 표시되어 있다.",
     "solutionImageCaption": "a(n−a)=b(n−b)이면 (a−b)(n−a−b)=0이므로 서로 다른 a, b가 같은 값을 만들려면 a+b=n이다. n=21이면 1부터 20까지가 (1,20), (2,19), …, (10,11)의 10쌍으로 모두 짝지어져 B의 원소가 10개로 가장 적고, n=20이면 10과 20이 짝 없이 남는다. 따라서 k=21이고 B의 가장 작은 원소는 1×20=20이다. 정답은 41이다.",
     "solutionImageSize": "full",
-    "subUnitKey": "H15-SB-01-SET_BASIC",
-    "subUnit": "집합의 뜻과 표현",
+    "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+    "subUnit": "함수의 뜻과 대응",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER"
   },
   {
     "id": 18,

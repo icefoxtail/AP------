@@ -1637,7 +1637,7 @@ window.questionBank = [
   },
   {
     "id": 18,
-    "problemTypeKey": "PT_CIRCLE_EQUATION",
+    "problemTypeKey": "PT_MOVE_CIRCLE_REFLECTION",
     "sourceQid": "18",
     "sourceQuestionNo": "18",
     "displayNo": "18",
@@ -1650,9 +1650,9 @@ window.questionBank = [
     "standardCourse": "수학(상)",
     "courseKey": "수학(상)",
     "curriculum": "2015",
-    "standardUnitKey": "H15-SA-11",
-    "subUnitKey": "H15-SA-11-CIRCLE_EQUATION",
-    "conceptClusterKey": "H15-SA-11-CIRCLE_EQUATION",
+    "standardUnitKey": "H15-SA-12",
+    "subUnitKey": "H15-SA-12-REFLECTION",
+    "conceptClusterKey": "H15-SA-12-REFLECTION",
     "category": "원의 대칭이동과 삼각형 넓이",
     "tags": [
       "원의방정식",
@@ -1683,23 +1683,13 @@ window.questionBank = [
     "difficultyReason": "$y=x$ 대칭이동으로 원 $Q$의 중심을 찾고 거리 조건과 서로 다른 원 조건으로 $a$를 확정한 뒤 넓이를 구하는 3단계 문항이다.",
     "primaryMethod": "원 $P$의 중심을 $y=x$ 대칭이동한 $(a,2)$와 점 $(5,6)$ 사이의 거리로 $a=8$을 구한다.",
     "decisiveStep": "두 원이 서로 다르므로 $a=2$를 제외하고 $a=8$로 세 점의 넓이 $3$을 계산한다.",
-    "rpm": {
-      "majorUnit": "도형의 방정식",
-      "midUnit": "원의 방정식",
-      "l3": "원의 대칭이동",
-      "l4": "원의 중심과 삼각형의 넓이"
-    },
-    "ptTplCandidate": {
-      "problemTypeKey": null,
-      "templateKey": null,
-      "why": "2015 수학(상) 원의 대칭이동과 넓이 문항이다."
-    },
     "crossConceptKeys": [
       "CC_REFLECTION",
-      "CC_COORDINATE_METRIC"
+      "CC_DISTANCE_FORMULA"
     ],
     "conditionKeys": [
-      "COND_DISTINCT"
+      "COND_NONZERO",
+      "COND_POSITIVE"
     ],
     "integrationPattern": "SEQUENTIAL",
     "item4slot": {
@@ -1729,7 +1719,10 @@ window.questionBank = [
         }
       ]
     },
-    "hold": ""
+    "hold": "",
+    "standardUnit": "도형의 이동",
+    "subUnit": "대칭이동",
+    "templateKey": "TT_CIRCLE_REFLECTION_CENTER_RELATION"
   },
   {
     "id": 19,

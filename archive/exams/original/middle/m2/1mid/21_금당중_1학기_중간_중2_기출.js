@@ -445,7 +445,7 @@ window.questionBank = [
     "answer": "⑤",
     "category": "부등식의 성질",
     "originalCategory": "부등식의 성질",
-    "standardCourse": "중2 수학",
+    "standardCourse": "중2-1",
     "standardUnitKey": "M2-02",
     "standardUnit": "일차부등식",
     "standardUnitOrder": 2,
