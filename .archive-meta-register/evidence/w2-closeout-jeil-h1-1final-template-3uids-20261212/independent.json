@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "archive-reviewed-classification-correction-ledger-v1",
+  "reviewSource": "W2 exact raw-template classification audit",
+  "stage": "independent",
+  "sourceArchiveFile": "original/high/h1/1final/21_제일고_1학기_기말_고1_기출.js",
+  "sourceGitBlobSha1": "a5793b3655e3969ee60629272bf20da769301291",
+  "expectedQuestionCount": 22,
+  "reviewedFields": [
+    "templateKey",
+    "L4"
+  ],
+  "records": [
+    {
+      "findingId": "CUTOFF-RAW-TEMPLATE-01",
+      "questionUid": "qid_v1_32e96e0f2b004ee47cd9cbdcd4987fa048fa3b4ea78ead93eed7a99f4092c4b3",
+      "sourceOrdinal": 1,
+      "sourceFingerprint": "a47e20fa387e0b86e8d6c36e977224eb414805cd002fcd6396c65505291a6aa7",
+      "contentFingerprint": "ff7abe34480c22d0c4380c5b06678f05871943ade5808599487a96ff246ec602",
+      "priorReceipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7b24068e940c-3f770d36-r2.json",
+      "origin": {
+        "commit": "d3332637acefca5e86de3f86f9f8ca9b0a39b30e",
+        "path": "worklists/uid-solution-meta-audit-20261208/cutoff-raw-only-metadata-and-visual-override-review.jsonl",
+        "gitBlob": "81b4eae991f5a77928edf34456725ef98b14b6a7",
+        "line": 1
+      },
+      "before": {
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER",
+        "L4": "정수 개수·매개변수 조건"
+      },
+      "after": {
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL",
+        "L4": "연립부등식의 공통 구간"
+      },
+      "judgment": {
+        "disposition": "ACTIVE_TEMPLATE_MISMATCH_EXACT_CONSUMER",
+        "exactEvidence": "x−1≤2x−2에서 x≥1, 2x−2<−3x+8에서 x<2, 정수해 1. active template은 매개변수 범위 결정 전용이나 매개변수가 없음; 새 interval이 실제 풀이. raw method/decisiveStep 역시 일치. cutoff/main catalog exact 소비자에서 old=1 new=0."
+      }
+    },
+    {
+      "findingId": "CUTOFF-RAW-TEMPLATE-02",
+      "questionUid": "qid_v1_4b1830f512268d0ac02a5f8b9d299eac39808a177d19f37698a7f9baffe23a91",
+      "sourceOrdinal": 2,
+      "sourceFingerprint": "a0ba900e3d0db40d5268a86a2d33107afef2f90d6ea8c9b139f29773ce9f479a",
+      "contentFingerprint": "68c020bf9343207eb2f0ee889f57a3e725e01c11445fe96ffc107c031522f9e5",
+      "priorReceipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7b24068e940c-3f770d36-r2.json",
+      "origin": {
+        "commit": "d3332637acefca5e86de3f86f9f8ca9b0a39b30e",
+        "path": "worklists/uid-solution-meta-audit-20261208/cutoff-raw-only-metadata-and-visual-override-review.jsonl",
+        "gitBlob": "81b4eae991f5a77928edf34456725ef98b14b6a7",
+        "line": 2
+      },
+      "before": {
+        "templateKey": "TPL_COORD_DISTANCE_DIRECT",
+        "L4": "두 점 사이의 거리 구하기"
+      },
+      "after": {
+        "templateKey": "TPL_DISTANCE_UNKNOWN",
+        "L4": "거리 조건으로 미지수 구하기"
+      },
+      "judgment": {
+        "disposition": "ACTIVE_TEMPLATE_MISMATCH_EXACT_CONSUMER",
+        "exactEvidence": "거리를 구하지 않고 주어진 거리5로 16+(a+2)²=25를 풀어 a=1,−5와 곱 −5(③)를 결정한다. active DIRECT_DISTANCE 대신 새 DISTANCE_UNKNOWN 적합. cutoff/main exact 소비자 old=1 new=0."
+      }
+    },
+    {
+      "findingId": "CUTOFF-RAW-TEMPLATE-03",
+      "questionUid": "qid_v1_71b647043d5a3ba52871743e1ad67f99667095d25fb2bc86cf4fcf03ba7615ba",
+      "sourceOrdinal": 18,
+      "sourceFingerprint": "0c4906c7beb9377968c349951e887084a9dae0e868f0b59e40bdd84e30c30bae",
+      "contentFingerprint": "e622aac9427588d48ff29d63302dd13e637cb1ea0b3860e7ed4028accf2385b5",
+      "priorReceipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7b24068e940c-3f770d36-r2.json",
+      "origin": {
+        "commit": "d3332637acefca5e86de3f86f9f8ca9b0a39b30e",
+        "path": "worklists/uid-solution-meta-audit-20261208/cutoff-raw-only-metadata-and-visual-override-review.jsonl",
+        "gitBlob": "81b4eae991f5a77928edf34456725ef98b14b6a7",
+        "line": 3
+      },
+      "before": {
+        "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
+        "L4": "이차식의 근과 부호 구간"
+      },
+      "after": {
+        "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER",
+        "L4": "항상 성립·해 없음의 매개변수"
+      },
+      "judgment": {
+        "disposition": "ACTIVE_TEMPLATE_MISMATCH_EXACT_CONSUMER",
+        "exactEvidence": "두 조건은 (가) 모든 x에서 엄격 음수, (나) ≤0인 x 없음. 선도계수/퇴화 및 판별식으로 k<−1/3, −2<k<6, k=−1(①). 고정 x의 부호구간 TPL 아닌 전실수/무해 조건의 매개변수 TPL. cutoff/main exact 소비자 old=1 new=0."
+      }
+    }
+  ]
+}
