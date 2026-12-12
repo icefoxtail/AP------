@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-10df824591c61642-v1",
+  "examUid": "비상_미적분1_부정적분과정적분_중단원학습점검_고2_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_부정적분과정적분_중단원학습점검_고2_유사.js",
+  "expectedSourceBlobSha1": "10df824591c61642dbc9317ad453dd2ce05e184c",
+  "expectedQuestionCount": 14,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_미적분1/비상_미적분1_부정적분과정적분_중단원학습점검_고2/비상_미적분1_부정적분과정적분_중단원학습점검_고2.js",
+    "sourceCount": 14,
+    "sourceGitBlobSha": "9493987e19effecd2158e03253abb547e218db3e",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_eccc293c31b9f9fa9d41776b60c29e8ff8850ec4300bf7d7b232c366a355debf",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-06",
+        "standardUnit": "부정적분",
+        "subUnitKey": "H22-M1-06-INITIAL_CONDITION",
+        "subUnit": "적분상수와 초기조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-082",
+        "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b8c17245c26e0daf81e4b12e2d33877d3325409c88e15950638e6cf47a9e8b61",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "부정적분 계산",
+        "change": "항별 적분과 적분 전 식의 차 정리",
+        "decisiveStep": "부정적분·적분상수",
+        "problemVisual": "EXEMPT — 다항함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·적분상수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항함수·부정적분",
+        "goal": "다음 부정적분을 구하시오.\n\n⑴ $\\int(2x^2+3x-4)dx$\n\n⑵ $\\int x(x+2)^2dx-\\int x(x^2+4)dx$",
+        "method": "부정적분·적분상수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "b80a93db053b93daac7dc53d9d54a00822ce5ff0d2b3f80c332c7c8008d6edda"
+    },
+    {
+      "questionUid": "qid_v1_537ecf8c428a639d2de782b9fd7491c236861d3163cf3087ed0148a86a5d5146",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION",
+        "subUnit": "정적분의 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-086",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "templateKey": "TPL_DEFINITE_EVALUATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_aefe7ee57e10624360e5c7c8d2aba763be1c02a8825ede3977e78dec33de6296",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "정적분의 뜻",
+        "change": "원시함수 대입 및 같은 구간 적분의 선형성 사용",
+        "decisiveStep": "부정적분·정적분",
+        "problemVisual": "EXEMPT — 정적분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·정적분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분",
+        "goal": "다음 정적분을 계산하시오.\n\n⑴ $\\int_0^1(4x^3+2)dx$\n\n⑵ $\\int_{-1}^2(x+1)^2dx-\\int_{-1}^2(2x+1)dx$\n\n⑶ $\\int_{-2}^2(3x^3+2x)dx+\\int_2^4(3x^3+2x)dx$",
+        "method": "부정적분·정적분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "3838674f7a6973640cab56c97d5bd0bffc77ac6dce98cb176e259833ef1fdc0b"
+    },
+    {
+      "questionUid": "qid_v1_5d65969deede8a06336bbd82dec42ef56061e8993e427d820dee9bea097a8733",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL",
+        "subUnit": "정적분과 함수의 관계",
+        "rpmPrimaryRecordId": "H2-M2-RPM-091",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_55dbfe8b6b0ac9f5aadc2eb18e8fcaf0c5b1044e9078045a02dfba94471cfe2a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "정적분과 함수",
+        "change": "도함수의 정적분이 함수값 차라는 관계 이용",
+        "decisiveStep": "미적분의기본정리·미분",
+        "problemVisual": "EXEMPT — 정적분으로정의된함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미적분의기본정리·미분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분으로정의된함수",
+        "goal": "$f'(x)=1+2x+3x^2+\\cdots+nx^{n-1}$이고 $f(0)=2$, $f(1)=8$일 때 자연수 $n$을 구하시오.",
+        "method": "미적분의기본정리·미분·정적분",
+        "condition": "$f'(x)=1+2x+3x^2+\\cdots+nx^{n-1}$이고 $f(0)=2$, $f(1)=8$일 때 자연수 $n$을 구하시오."
+      },
+      "textBindingFingerprint": "793705606ee34cab59a4fab351dc385b385d455cd08868db06e8b65e2f0c24a3"
+    },
+    {
+      "questionUid": "qid_v1_f5ff539a0a7932f2b194baacdab02225c07504094361b579bbd1e61490faf07f",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-06",
+        "standardUnit": "부정적분",
+        "subUnitKey": "H22-M1-06-INITIAL_CONDITION",
+        "subUnit": "적분상수와 초기조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-085",
+        "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_cb91f723e2b8e41b1e47c8798203775504155b01c016e603ae7bf01afc618437",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "조건을 이용한 함수 결정",
+        "change": "도함수의 원시함수와 한 점 조건으로 함수 결정",
+        "decisiveStep": "부정적분·대입",
+        "problemVisual": "EXEMPT — 도함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "도함수·접선·기울기",
+        "goal": "점 $(1,-2)$를 지나는 곡선 $y=f(x)$에서 접선의 기울기가 $3x^2-4x+2$일 때 $f(2)$를 구하시오.",
+        "method": "부정적분·대입·기울기",
+        "condition": ""
+      },
+      "textBindingFingerprint": "29c843c9ae3a1a84066fd77166c93acee85d8a39af6b917efd65230700416e6e"
+    },
+    {
+      "questionUid": "qid_v1_9fdeff260cbce1acc36b86630c5ea8aaf86070acf2ea6c443d848809ac96ed95",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-070",
+        "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
+        "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_5b082d6947c89a6e93b84836f0a91a421021b61706b482de1601ddbb08d7ca8a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "증가·감소와 극값",
+        "change": "도함수 적분과 극값 높이 차로 계수와 상수 결정",
+        "decisiveStep": "도함수·부호",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·부호 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "$f'(x)=ax^2-ax$이고 극댓값이 $8$, 극솟값이 $6$일 때 $f(x)$를 구하시오. (단, $a>0$)",
+        "method": "도함수·부호",
+        "condition": "$f'(x)=ax^2-ax$이고 극댓값이 $8$, 극솟값이 $6$일 때 $f(x)$를 구하시오. (단, $a>0$)"
+      },
+      "textBindingFingerprint": "23cad28130094ee384071e5c4e1c8524394cdb240a057368390c1843acfa6e27"
+    },
+    {
+      "questionUid": "qid_v1_498f6fc0d58dbdaae206afd0c9084eba50326229d65380d1eec3bdb3282d534c",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-06",
+        "standardUnit": "부정적분",
+        "subUnitKey": "H22-M1-06-INITIAL_CONDITION",
+        "subUnit": "적분상수와 초기조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-080",
+        "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_INDEFINITE_DIFFERENTIAL_RELATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_fafb28481813fe0cb9e982b6195edebdbe514e2dced2e697c4f6202309db60f7",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "부정적분의 뜻",
+        "change": "부정적분 관계를 미분해 도함수 식을 얻고 함수값 조건 적용",
+        "decisiveStep": "부정적분·적분상수",
+        "problemVisual": "EXEMPT — 다항함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·적분상수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항함수·부정적분",
+        "goal": "$F$가 $f$의 한 부정적분이고 $F(x)=xf(x)-2x^4+x^3$이다. $f(1)=4$일 때 $f(2)$를 구하시오.",
+        "method": "부정적분·적분상수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d02048455721af31b7c06bb913594afdca37c19c160ad9ea0da781bb26cff982"
+    },
+    {
+      "questionUid": "qid_v1_30d18ee781d0e59a63ef01cb42e5f912570f4a4c4fe328f02ab34bff1cffebc4",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL",
+        "subUnit": "정적분과 함수의 관계",
+        "rpmPrimaryRecordId": "H2-M2-RPM-091",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_73958add426a8abe4c85c7837cf36d24cd26fcd5607abb03be38a94d49799689",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "정적분과 함수",
+        "change": "미적분 기본정리로 함수 복원 후 적분 하한 결정",
+        "decisiveStep": "미적분의기본정리·미분",
+        "problemVisual": "EXEMPT — 정적분으로정의된함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미적분의기본정리·미분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분으로정의된함수·정적분",
+        "goal": "다항함수 $f$가 $\\int_a^x f(t)dt=4x^2+3x-7$을 만족하고 $a>0$일 때 $f(a)$를 구하시오.",
+        "method": "미적분의기본정리·미분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "37aed320e27309229df15b53d3b3594aa01aaab2be1ffbc3df557ee41fd4c90a"
+    },
+    {
+      "questionUid": "qid_v1_67acc56c4ce4b11baadea0d2492501b75df84df3cf24f4975571d6a29ac03ec1",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION",
+        "subUnit": "정적분의 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-086",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "templateKey": "TPL_DEFINITE_EVALUATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_10d5d3e7e5fbf88ab4e4b68a454512936098dae6911d2cb97c1f70a783ca8c45",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "정적분의 뜻",
+        "change": "적분을 매개변수의 이차식으로 정리해 최솟값 결정",
+        "decisiveStep": "부정적분·정적분",
+        "problemVisual": "EXEMPT — 정적분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·정적분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분",
+        "goal": "정적분 $\\int_0^1(3a^2x^2-12ax+7)dx$가 최소가 되게 하는 $a$와 최솟값을 구하시오.",
+        "method": "부정적분·정적분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "bdcfcc06a3babdc1f6a531ecdfb4e2b94b117a93b3fc1bbb6152e7d247ab37af"
+    },
+    {
+      "questionUid": "qid_v1_ff14a6073ad3eeed939bb672d117805be6d3fda991d3bcc69a0e3133b482054d",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION",
+        "subUnit": "정적분의 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-086",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "templateKey": "TPL_DEFINITE_EVALUATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ead2a9eea1a4bb74f3c5ef6d3b880e152204493c235c3c866e11d61742c67aa4",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "정적분의 뜻",
+        "change": "적분값을 미지수로 두어 연립방정식 풀이",
+        "decisiveStep": "부정적분·정적분",
+        "problemVisual": "EXEMPT — 정적분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·정적분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분·연속",
+        "goal": "연속인 $f,g$가 $\\int_{-2}^2(f-g)=5$, $\\int_{-2}^2(3f-2g)=7$을 만족한다. $\\int_{-2}^2(f+g)$를 구하시오.",
+        "method": "부정적분·정적분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f8d84347943131c2761bf3e510810fa2b1dfb93de189417e881282ecd3a46664"
+    },
+    {
+      "questionUid": "qid_v1_bf78c6383ff14d826d1f7b09fb86ed18b1960c6036e62c3921abf43a464b472f",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION",
+        "subUnit": "정적분의 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-087",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "templateKey": "TPL_DEFINITE_EVALUATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ab1e67062821c42c3f3774cdacce3402ee127783ac894d30d495d5dbb3bcbc97",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "정적분의 뜻",
+        "change": "인접 구간의 정적분을 합해 미지의 구간 적분 계산",
+        "decisiveStep": "부정적분·정적분",
+        "problemVisual": "EXEMPT — 정적분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·정적분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분",
+        "goal": "$\\int_{-2}^1f(x)dx=4$, $\\int_0^1f(x)dx=2$, $\\int_{-2}^5f(x)dx=10$일 때 $\\int_1^5f(x)dx$를 구하시오.",
+        "method": "부정적분·정적분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "bfe360d10c67c28eec13f1d4acfe6294ef6fda2a49504919e5f05506286fb898"
+    },
+    {
+      "questionUid": "qid_v1_edbee961133ba7bf32b14c6051b5d679210786922f6394b6ef8ed7db0e40e6e6",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-DEFINITE_INTEGRAL_CALCULATION",
+        "subUnit": "정적분의 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-086",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_OPERATION",
+        "templateKey": "TPL_DEFINITE_EVALUATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_43b2ae5215ca506d9c05b4e647080e55a2aded9e04448aba42afceec4719475c",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "정적분의 뜻",
+        "change": "절댓값 경계에서 적분 구간을 나눔",
+        "decisiveStep": "부정적분·정적분",
+        "problemVisual": "EXEMPT — 정적분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·정적분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분",
+        "goal": "$\\int_{-2}^3(x^2-|x|)dx$를 구하시오.",
+        "method": "부정적분·정적분·절댓값",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ee1121046311a3a797f3dad12a291de96f425b8c902bc40ffa836326bd1693bd"
+    },
+    {
+      "questionUid": "qid_v1_c2f0be90f510cc22e83d2e6335b44a748b3aca7faa306a6e38efe3c5ba5f23f0",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL",
+        "subUnit": "정적분과 함수의 관계",
+        "rpmPrimaryRecordId": "H2-M2-RPM-091",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_DIFFERENTIATE_INTEGRAL_RELATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_be45ad1f45fc7b95f92bee7ad5551ced2d4c35b0dc2df4c5a463b1ebff6078b2",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정적분과 함수",
+        "change": "도함수의 정적분을 이용해 서로 다른 구간의 함수값 연결",
+        "decisiveStep": "미적분의기본정리·미분",
+        "problemVisual": "EXEMPT — 정적분으로정의된함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미적분의기본정리·미분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분으로정의된함수·미분가능·도함수",
+        "goal": "미분가능한 $f$의 도함수가 $f'(x)=\\begin{cases}x-2&(x>1)\\\\-x&(x<1)\\end{cases}$이고 $f(2)=0$이다. $f(-1)$을 구하시오.",
+        "method": "미적분의기본정리·미분·정적분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d1a8358509b86b787ff3809ba72678d8d5b9ad1fce7335f4909341115049b79b"
+    },
+    {
+      "questionUid": "qid_v1_8548c98cd4f82efd379f9869a861cc085e185d8d23d35e37cf8b15709cc9cf8b",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-07",
+        "standardUnit": "정적분",
+        "subUnitKey": "H22-M1-07-VARIABLE_LIMIT_INTEGRAL",
+        "subUnit": "정적분과 함수의 관계",
+        "rpmPrimaryRecordId": "H2-M2-RPM-090",
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e68e9fdeff3091cc7cb45f29c3b57f78c572845fb290eaac5c28d5141fae5a9b",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정적분과 함수",
+        "change": "상수 적분항을 미지수로 놓고 자기일관 조건 해결",
+        "decisiveStep": "미적분의기본정리·미분",
+        "problemVisual": "EXEMPT — 정적분으로정의된함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미적분의기본정리·미분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정적분으로정의된함수·정적분",
+        "goal": "$f(x)=3x^2+x+\\int_0^1tf(t)dt$를 만족하는 $f$에 대하여 $f(1)$을 구하시오.",
+        "method": "미적분의기본정리·미분·정적분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f9960293b5dac7086da28a59e7c7ed901e9e4dc7d063bfcd09caf47722ff5c91"
+    },
+    {
+      "questionUid": "qid_v1_f80a215baec27040256d83eca278e923b378c98a6f5a7141a31d8fa2bb59fe9c",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-04",
+        "standardUnit": "도함수",
+        "subUnitKey": "H22-M1-04-DERIVATIVE_FUNCTION_DETERMINATION",
+        "subUnit": "도함수 조건을 이용한 함수 결정",
+        "rpmPrimaryRecordId": "H2-M2-RPM-099",
+        "problemTypeKey": "PT_FUNCTIONAL_EQUATION",
+        "templateKey": "TPL_FUNCTIONAL_EQUATION_DIFFERENTIAL_INVARIANT",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_1fae22307d9225489dbbc22fac93bc45291492849465be91e7b7ebfb9fd2473d",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "도함수",
+        "change": "적분 관계를 부분적분으로 변환",
+        "decisiveStep": "미분·대입",
+        "problemVisual": "EXEMPT — 함수방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수방정식·정적분",
+        "goal": "일차함수 $f$와 다항함수 $g$가 $xf(x)=g(x)+\\int_0^x tf'(t)dt$, $f(x)g(x)=\\dfrac12x^3+3x^2+4x$를 만족한다. $f(0)g(1)$을 구하시오.",
+        "method": "미분·대입·정적분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ff9e41f2aa33e190edf4079d8a61a5f74ef3f792e793dea96a61ba46c86cb2ae"
+    }
+  ]
+}

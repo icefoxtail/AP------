@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-1c8068fcfc2c039d-v1",
+  "examUid": "비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+  "expectedSourceBlobSha1": "1c8068fcfc2c039d2ace905068ea06294d1f4b35",
+  "expectedQuestionCount": 7,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학1/비상_공통수학1_경우의수와순열_중단원학습점검_고1/비상_공통수학1_경우의수와순열_중단원학습점검_고1.js",
+    "sourceCount": 7,
+    "sourceGitBlobSha": "75fd8051ef4b7b4b497f70a28e0fbc5237e45ccb",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_43f4869e96a103e9647b8908f3c6333055df96d136b7b03ac299a7d297ac9ba1",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "subUnit": "순열",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_55c1803ccefe2c9d673f4855615a0a8dae4ce3d4daaea5cbb9d76d98d70978f6",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "순열",
+        "change": "홀수 끝자리부터 고르고 0이 백의 자리에 오는 경우를 제외하도록 재설계",
+        "decisiveStep": "순열",
+        "problemVisual": "EXEMPT — 자릿수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 순열 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "자릿수",
+        "goal": "서로 다른 숫자 $0,1,2,3,4,5$를 한 번씩만 써서 세 자리 자연수를 만들 때, 홀수의 개수를 구하시오.",
+        "method": "순열",
+        "condition": "서로 다른 숫자 $0,1,2,3,4,5$를 한 번씩만 써서 세 자리 자연수를 만들 때, 홀수의 개수를 구하시오."
+      },
+      "textBindingFingerprint": "2225b4dfb810df09d01b9a31e6d098eed06955b62d28b5f4079099b5e4469a46"
+    },
+    {
+      "questionUid": "qid_v1_5d787fe3c86309be6d8901d9f5eaa44a98d880e471f5053d9df5dd0922d04d53",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-07",
+        "standardUnit": "합의 법칙과 곱의 법칙",
+        "subUnitKey": "H22-C-07-CORE",
+        "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-186",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_1baaa89907672a63487ce094ced5e27f84a73d355f420fc04eb765d049e40cf1",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "합·곱의 법칙",
+        "change": "독립 선택에 금지 조합을 빼는 경우의 수로 변형",
+        "decisiveStep": "곱의법칙",
+        "problemVisual": "EXEMPT — 경우분류만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 곱의법칙 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "경우분류",
+        "goal": "한 학생이 재킷 $4$벌, 셔츠 $3$벌, 바지 $3$벌 중에서 각각 하나씩 골라 입는다. 셔츠 한 벌은 특정 재킷과 함께 입지 않기로 했을 때 옷차림은 몇 가지인가?",
+        "method": "곱의법칙·조합",
+        "condition": "한 학생이 재킷 $4$벌, 셔츠 $3$벌, 바지 $3$벌 중에서 각각 하나씩 골라 입는다. 셔츠 한 벌은 특정 재킷과 함께 입지 않기로 했을 때 옷차림은 몇 가지인가?"
+      },
+      "textBindingFingerprint": "c27af6182d6eb8980dd97032a7c8dd46c679e7352dfb668feecc89fc8a5690b8"
+    },
+    {
+      "questionUid": "qid_v1_fa0db5c42a5fee90779c242e1b0b6b6a7aa7b4abe6d5f4ad5d33096709171db6",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-COMBINATION",
+        "subUnit": "조합",
+        "rpmPrimaryRecordId": "H1-RPM-193",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_93a1676e297efc8acc60b33f6b3834db0c9e5ed0012372de4d88fb0d71c9c35a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "조합의 뜻과 계산",
+        "change": "순서가 있는 선택과 없는 선택을 함께 비교",
+        "decisiveStep": "순열·조합",
+        "problemVisual": "EXEMPT — 순열·조합만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 순열·조합 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "순열·조합",
+        "goal": "서로 다른 책 $8$권 중 $4$권을 골라 책상 위에 순서대로 놓는 방법의 수와, 그중 두 권을 골라 순서 없이 빌리는 방법의 수를 각각 구하시오.",
+        "method": "순열·조합·치환",
+        "condition": "서로 다른 책 $8$권 중 $4$권을 골라 책상 위에 순서대로 놓는 방법의 수와, 그중 두 권을 골라 순서 없이 빌리는 방법의 수를 각각 구하시오."
+      },
+      "textBindingFingerprint": "a98ec4630ce18cfa59b938d4ea4676c76de53f6d47ff9e36816fb83447ba1091"
+    },
+    {
+      "questionUid": "qid_v1_822409ea975d5627194a80fb9c30eb5c1c403b057ca4162bcf874538b30a60ea",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-COUNTING_PRINCIPLE",
+        "subUnit": "경우의 수",
+        "rpmPrimaryRecordId": "H1-RPM-194",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_4b03fb8f3d311ffbe5f0a4302448d0bbce1ffdbf355608e410ae065daa31ddfa",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "조합의 활용",
+        "change": "정수해를 홀수 조건 치환 후 계수하는 구조로 변경",
+        "decisiveStep": "조합",
+        "problemVisual": "EXEMPT — 조합·짝수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 조합 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "조합·짝수",
+        "goal": "방정식 $a+b+c=11$을 만족시키는 양의 홀수 $a,b,c$의 순서쌍 $(a,b,c)$의 개수를 구하시오.",
+        "method": "조합",
+        "condition": "방정식 $a+b+c=11$을 만족시키는 양의 홀수 $a,b,c$의 순서쌍 $(a,b,c)$의 개수를 구하시오."
+      },
+      "textBindingFingerprint": "91b2747943f9333b636afac811c804f933f3d2bc1de8ba0f26c6fd2594f4b3e3"
+    },
+    {
+      "questionUid": "qid_v1_de8158fa524581fb7a1e6b5c90e4eaf7d770461eb51fd4a13936ce0c9254e13a",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "subUnit": "순열",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_01eadadba2e330fd8cd8c5bfc88e8238a9f031ac1d563d44764cfbf17685fcfb",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "순열",
+        "change": "끝자리 조건과 이웃하지 않음 조건의 양립 가능성을 점검하는 변형",
+        "decisiveStep": "순열",
+        "problemVisual": "EXEMPT — 순열만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 순열 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "순열",
+        "goal": "서로 다른 여학생 3명과 남학생 4명이 한 줄로 설 때, 양 끝에는 남학생이 서고 여학생은 서로 이웃하지 않게 서는 방법의 수를 구하시오.",
+        "method": "순열",
+        "condition": "서로 다른 여학생 3명과 남학생 4명이 한 줄로 설 때, 양 끝에는 남학생이 서고 여학생은 서로 이웃하지 않게 서는 방법의 수를 구하시오."
+      },
+      "textBindingFingerprint": "779d3fcfca2406932b20fd7fe7f1c69bf8d4e035777f1d0dcbd455a39325b5d4"
+    },
+    {
+      "questionUid": "qid_v1_732478a39ddbbd7fb01c534cbffe9b8a2cbaf14500e1c251365e393e375087a0",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "subUnit": "순열",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b20349f2526dd1b5479f0215c7ba0ac3798b0d3131c9b3d10bb599b8847db2b8",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "순열",
+        "change": "첫 숫자부터 경계값과 비교하며 경우를 나누도록 재설계",
+        "decisiveStep": "순열",
+        "problemVisual": "EXEMPT — 자릿수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 순열 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "자릿수",
+        "goal": "숫자 $0,1,2,3,4,5$를 각각 한 번씩 사용하여 여섯 자리 자연수를 만들 때, $230000$보다 작은 수의 개수를 구하시오.",
+        "method": "순열·나머지",
+        "condition": "숫자 $0,1,2,3,4,5$를 각각 한 번씩 사용하여 여섯 자리 자연수를 만들 때, $230000$보다 작은 수의 개수를 구하시오."
+      },
+      "textBindingFingerprint": "aec233d9b89c111f183fbe17a5ea70b7464b91d725b84673739d041b48383a5b"
+    },
+    {
+      "questionUid": "qid_v1_36061b7fa07b57e277a6801239b1b4dcb267868f4acb41c196f34a6d0b2bab69",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-07",
+        "standardUnit": "합의 법칙과 곱의 법칙",
+        "subUnitKey": "H22-C-07-CORE",
+        "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-186",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_55aa6b684a455e683585b61057c4cd926dbb3c39cbdd5d14def64d83862d3d7f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "합·곱의 법칙",
+        "change": "산책로 그림을 단계별 선택의 곱으로 글로 재설계",
+        "decisiveStep": "곱의법칙·합의법칙",
+        "problemVisual": "EXEMPT — 경로만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 곱의법칙·합의법칙 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "경로",
+        "goal": "A에서 D까지 가는 길은 두 갈래 중 하나를 고른 뒤, 그 갈래에 놓인 두 구간을 차례로 지난다. 처음 갈래 선택은 2가지이고, 각 구간에는 서로 다른 산책로가 2개씩 있다. A에서 D까지 가는 방법은 모두 몇 가지인가?",
+        "method": "곱의법칙·합의법칙",
+        "condition": "A에서 D까지 가는 길은 두 갈래 중 하나를 고른 뒤, 그 갈래에 놓인 두 구간을 차례로 지난다. 처음 갈래 선택은 2가지이고, 각 구간에는 서로 다른 산책로가 2개씩 있다. A에서 D까지 가는 방법은 모두 몇 가지인가?"
+      },
+      "textBindingFingerprint": "171099e47a6d2f6dcb9e383e3801e718db97e805e27f989e0fb7bba27c74c3a3"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "capability": "rational-spike-v1",
+  "caption": "직선과 곡선의 두 교점과 원점이 만드는 삼각형",
+  "graphPlan": {
+    "family": "rational",
+    "domain": [
+      -2,
+      8
+    ],
+    "viewport": [
+      -2,
+      8,
+      -2,
+      8
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "numerator": [
+      "5",
+      "0"
+    ],
+    "denominator": [
+      "0",
+      "1"
+    ],
+    "equalUnits": true,
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "-1",
+          "intercept": "6"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "1"
+        },
+        {
+          "id": "Q",
+          "curveX": "5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "op",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "oq",
+          "from": "O",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution"
+}

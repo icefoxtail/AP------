@@ -1,0 +1,160 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "id": "P",
+        "at": [
+          "5/3",
+          0,
+          "5/3"
+        ]
+      },
+      {
+        "id": "Q",
+        "at": [
+          "5/2",
+          "5/2",
+          0
+        ]
+      },
+      {
+        "id": "R",
+        "at": [
+          1,
+          -2,
+          3
+        ]
+      },
+      {
+        "id": "S",
+        "at": [
+          3,
+          4,
+          -1
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "P",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "P",
+        "to": "Q",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "Q",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "R",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "S",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "R",
+        "to": "P",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "Q",
+        "to": "S",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "point": "P",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "extent": {
+          "center": [
+            2,
+            0,
+            1
+          ],
+          "u": [
+            3,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            0,
+            2.5
+          ]
+        }
+      },
+      {
+        "id": "beta",
+        "name": "\\beta",
+        "point": "Q",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "extent": {
+          "center": [
+            2,
+            1,
+            0
+          ],
+          "u": [
+            3,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            4,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "두 평면에 대한 대칭점과 최단 경로의 두 교점",
+  "accessibilityDescription": "두 평면에 대한 대칭점과 최단 경로의 두 교점",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  }
+}

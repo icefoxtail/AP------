@@ -1,0 +1,565 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-beda9d05ffb3ec27-v1",
+  "examUid": "비상_공통수학2_함수_중단원학습점검_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학2_함수_중단원학습점검_고1_유사.js",
+  "expectedSourceBlobSha1": "beda9d05ffb3ec27c5dab567a0474309af0858d8",
+  "expectedQuestionCount": 12,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학2/비상_공통수학2_함수_중단원학습점검_고1.js",
+    "sourceCount": 12,
+    "sourceGitBlobSha": "6738fbe20770106ead3ff823c9f3f1104a33f3dc",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_d2256522c77934a4f79b14e35b9ebb6f6ed7e6ee7e7078685ae0fa21ed5d9d56",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+        "subUnit": "함수의 뜻과 그래프",
+        "rpmPrimaryRecordId": "H1-RPM-252",
+        "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+        "templateKey": "TPL_DOMAIN_CODOMAIN_RANGE_CONDITION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ab398a43c7cf423e233a35ff47c00328ba61e8a6924b591c7d99866c0f593acc",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "함수의 뜻",
+        "change": "입력·도착 집합·실제 출력값을 구분한다.",
+        "decisiveStep": "대입·함숫값",
+        "problemVisual": "EXEMPT — 함수·정의역만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 대입·함숫값 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·정의역·공역·치역",
+        "goal": "함수 $f:X\\to Y$, $Y=\\{1,2,3,4\\}$가 순서쌍 $(x,f(x))=(-2,1),(0,1),(3,4),(5,2)$로 주어진다. 정의역·공역·치역을 쓰시오.",
+        "method": "대입·함숫값",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ea9ae8366dae6397ee0a2f05ac4b3bf5cfa0643b4d107502b6cb8095c5af77e2"
+    },
+    {
+      "questionUid": "qid_v1_3e7f63260c5b339068b060cd5a63941ebc0f4ae9996ef23485bfd0b10d172a83",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+        "subUnit": "함수의 뜻과 그래프",
+        "rpmPrimaryRecordId": "H1-RPM-258",
+        "problemTypeKey": "PT_SPECIAL_FUNCTION_PROPERTIES",
+        "templateKey": "TPL_SPECIAL_FUNCTION_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_3f120c75d8ad9858fdbdd517c558afe7b329e3255f69bfb0c8fb76cf2e5def42",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "함수의 성질",
+        "change": "함수값의 중복 여부와 항등·상수 정의를 적용한다.",
+        "decisiveStep": "일대일함수·정의",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 일대일함수·정의 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·정의역",
+        "goal": "다음 함수 중 일대일, 항등, 상수함수를 각각 고르시오. ㄱ $f(x)=7$, ㄴ $g(x)=x$, ㄷ $h(x)=3x-1$, ㄹ $j(x)=x^2$ (정의역은 실수)",
+        "method": "일대일함수·정의·기울기",
+        "condition": "다음 함수 중 일대일, 항등, 상수함수를 각각 고르시오. ㄱ $f(x)=7$, ㄴ $g(x)=x$, ㄷ $h(x)=3x-1$, ㄹ $j(x)=x^2$ (정의역은 실수)"
+      },
+      "textBindingFingerprint": "622badd4a887cf01f1f04af055b728764f5cc5da4cbf5c750273f823914ce2fd"
+    },
+    {
+      "questionUid": "qid_v1_c18f78bb2b2372fcb9061cda3e8c14d43bf2b9cbc5a6a6322063fb68b9c1c700",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+        "subUnit": "합성함수",
+        "rpmPrimaryRecordId": "H1-RPM-253",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_465dfa9d96d5bbc787a641b59952cb1d3577af4588eb6e3e07d901773d4a2cc3",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "합성함수",
+        "change": "합성함수 정의에 따라 안쪽 함수의 값을 바깥 함수에 대입한다.",
+        "decisiveStep": "합성함수·대입",
+        "problemVisual": "EXEMPT — 합성함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 합성함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "합성함수",
+        "goal": "$f(x)=x^2+2$, $g(x)=2x-1$일 때 (1) $(f\\circ f)(0)$ (2) $(g\\circ g)(2)$ (3) $(f\\circ g)(x)$ (4) $(g\\circ f)(x)$를 구하시오.",
+        "method": "합성함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "1a822b963bc51a26ac3dd430142d70e1afcab27e32ee7a388135fc15c0dd5ff3"
+    },
+    {
+      "questionUid": "qid_v1_29346af9d3902565456b2a22a653a0cb738c23531c2fcd9890d36ea15bee910c",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+        "subUnit": "역함수",
+        "rpmPrimaryRecordId": "H1-RPM-255",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_d33a5f16e62ccaf6b4ffe99cc05829f6c70afff7ff614f0c33bd2fe9b597fad4",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "역함수",
+        "change": "입출력 변수를 바꾸고 역함수식을 정리한다.",
+        "decisiveStep": "역함수·대입",
+        "problemVisual": "EXEMPT — 역함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 역함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "역함수",
+        "goal": "다음 일차함수의 역함수를 구하시오. (1) $y=4x-7$ (2) $y=-2x+5$",
+        "method": "역함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "795f0b13835884eb37eee8c4f48b46d1022a0bd936eaf536e936fd13c31b2ed1"
+    },
+    {
+      "questionUid": "qid_v1_bd9c9ebb53468502b31eb91a86ce2110046828160cb3bf6e03c5c8f9acec0173",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+        "subUnit": "함수의 뜻과 그래프",
+        "rpmPrimaryRecordId": "H1-RPM-257",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_5d3c6c18619249ca37595e4c4c65904b868ab214ffcc726c2ec24bf3ed7f0b1b",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "함수의 성질",
+        "change": "두 구간의 치역이 경계에서 겹치지 않고 전체 실수를 덮는지 본다.",
+        "decisiveStep": "일대일함수·정의",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 일대일함수·정의 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "$f(x)=\\begin{cases}2x+1&(x\\ge0)\\(a+1)x+1&(x<0)\\end{cases}$가 실수 전체에서 일대일대응이 되도록 하는 $a$의 범위를 구하시오.",
+        "method": "일대일함수·정의·기울기",
+        "condition": "$f(x)=\\begin{cases}2x+1&(x\\ge0)\\(a+1)x+1&(x<0)\\end{cases}$가 실수 전체에서 일대일대응이 되도록 하는 $a$의 범위를 구하시오."
+      },
+      "textBindingFingerprint": "1cb70ab0cda4beab225447d08e8b2a16d80dbcc70c80752c9f08020254624029"
+    },
+    {
+      "questionUid": "qid_v1_59e03a9d891c019394c72443fd1b5bbf4a579c7ddaa6d32e83f196660c207f4e",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+        "subUnit": "합성함수",
+        "rpmPrimaryRecordId": "H1-RPM-253",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2861415e567d8e13f4427d138d28a2fefde36c11145584c0744dd98721e1a552",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "합성함수",
+        "change": "합성식의 안팎을 구분해 미지 함수식을 역으로 푼다.",
+        "decisiveStep": "합성함수·대입",
+        "problemVisual": "EXEMPT — 합성함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 합성함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "합성함수",
+        "goal": "$g(x)=3x-2$, $h(x)=6x+1$이다. (1) $g\\circ f=h$ (2) $f\\circ g=h$를 만족하는 일차함수 $f$를 구하시오.",
+        "method": "합성함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "fb458b4324529e94193f6800dfb339e0517f7322cf80b053a74ac98c6e2a3f13"
+    },
+    {
+      "questionUid": "qid_v1_2fbe25749fc6961587fdd76a3c55719cde3bbfd37220fde785936c1b2fd38fab",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+        "subUnit": "합성함수",
+        "rpmPrimaryRecordId": "H1-RPM-253",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_d9ec59a65c948bad3616d2f38a3e60a7a087fb408792da608d0d3d22bc37910f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "합성함수",
+        "change": "표에서 함수와 역함수의 입력·출력 대응을 순서대로 찾는다.",
+        "decisiveStep": "합성함수·대입",
+        "problemVisual": "EXEMPT — 합성함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 합성함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "합성함수",
+        "goal": "함수값이 $f(0)=1,f(1)=2,f(2)=3,f(3)=4$이고 $g(0)=2,g(1)=4,g(2)=1,g(3)=3$이다. (1) $(f^{-1}\\circ g^{-1}\\circ f)(2)$ (2) $(g\\circ f)^{-1}(1)$을 구하시오.",
+        "method": "합성함수·대입·역함수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "cae0ae71dbd3af63cc69a5ab6a7a4dd04503aa908fe45f633f42759ce2f184ad"
+    },
+    {
+      "questionUid": "qid_v1_2a3730a7060801a12e8929f4ee3c2349ef8bb16a991e9a7e8290471542ca5635",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+        "subUnit": "역함수",
+        "rpmPrimaryRecordId": "H1-RPM-255",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_bfe582795b5c6463e5b716a75bcd9f13ffb7c857cc079baf773a0524f541596d",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "역함수",
+        "change": "역함수 조건을 원함수의 대응값으로 바꾸어 연립한다.",
+        "decisiveStep": "역함수·대입",
+        "problemVisual": "EXEMPT — 역함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 역함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "역함수",
+        "goal": "일차함수 $f(x)=ax+b$가 $f(2)=5$, $f^{-1}(4)=1$을 만족할 때 $a,b$를 구하시오.",
+        "method": "역함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "cd467decacc3c9aa2dd32454e1296b6a2c8512d66d559bb521683b17106e0dea"
+    },
+    {
+      "questionUid": "qid_v1_40257a2c6790811ac1fa6281b80e1572be4cabc5b102c53c4f4c212227baa94a",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
+        "subUnit": "합성함수",
+        "rpmPrimaryRecordId": "H1-RPM-253",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f4560ac551e71c239ed8620ccb8614d866d124180e9d8e0796dca3c33ef79f8a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "합성함수",
+        "change": "역함수식을 구한 뒤 합성 조건에 대입한다.",
+        "decisiveStep": "합성함수·대입",
+        "problemVisual": "EXEMPT — 합성함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 합성함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "합성함수",
+        "goal": "$f(x)=3x-2$, $g(x)=x+4$일 때 $(f^{-1}\\circ g)(a)=5$를 만족하는 $a$를 구하시오.",
+        "method": "합성함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d376816571eb57b800ad3dae33cebb80a657854bca881b6707735e8a6fe7d2f4"
+    },
+    {
+      "questionUid": "qid_v1_56b8c4567fc3724b9d12ac584ab71991721f56f936cff150f9cd7b152047a04e",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+        "subUnit": "역함수",
+        "rpmPrimaryRecordId": "H1-RPM-255",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_c670613b7bee732c0ee641e911d16a7ece545376f50fd7b800eaf0d830a66090",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "역함수",
+        "change": "함수값 정의와 역함수 정의를 적용한다.",
+        "decisiveStep": "역함수·대입",
+        "problemVisual": "EXEMPT — 역함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 역함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "역함수",
+        "goal": "일대일함수 $f$가 $f(c)=b$, $f(b)=a$, $f(e)=d$를 만족한다. (1) $f(c)$ (2) $(f\\circ f)(c)$ (3) $f^{-1}(d)$를 구하는 과정을 서술하시오.",
+        "method": "역함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "03292e92f4c2e4b35c4b5be329d864281416dca441c2fcea0d7978921bde1a22"
+    },
+    {
+      "questionUid": "qid_v1_4df1ca539ae5ea724ceebf39789fe6a53979b791df790c8e22c477233f21f198",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_BASIC",
+        "subUnit": "함수의 뜻과 그래프",
+        "rpmPrimaryRecordId": "H1-RPM-257",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b06d09752228a0800b47a997f51b5c144988d313bb2d280e9c63099aedb188e8",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "함수의 성질",
+        "change": "양 끝점이 대응하는 두 단조 경우를 구한다.",
+        "decisiveStep": "일대일함수·정의",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 일대일함수·정의 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "$X=[-1,3]$, $Y=[0,4]$일 때 $f(x)=ax+b$가 $X$에서 $Y$로의 일대일 대응이면 가능한 $ab$를 모두 구하시오.",
+        "method": "일대일함수·정의",
+        "condition": ""
+      },
+      "textBindingFingerprint": "31f5e87f000a5808e8bcb4a463c8ef8ab80068d1053ef4a117e1d1d41006589c"
+    },
+    {
+      "questionUid": "qid_v1_e3120f80639d767d75a80e429bc8e8a612560f57eef7613179f024248e7c25a7",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-07",
+        "standardUnit": "함수",
+        "subUnitKey": "H22-C2-07-FUNCTION_INVERSE",
+        "subUnit": "역함수",
+        "rpmPrimaryRecordId": "H1-RPM-255",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_304a30a15909154a711fb4ec32056e837ed9606ea7ceb6dbf74bc5c364f03979",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "역함수",
+        "change": "합성함수가 항등함수라는 계수 조건을 비교한다.",
+        "decisiveStep": "역함수·대입",
+        "problemVisual": "EXEMPT — 역함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 역함수·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "역함수",
+        "goal": "$f(x)=ax+3$에서 $f=f^{-1}$일 때 $f(2)$를 구하시오.",
+        "method": "역함수·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "142908599a9f53e38fc88f757567859fb00c747c0191f150f153faf2d6b9dcf6"
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-ea04aecea6c76883-v1",
+  "examUid": "비상_공통수학1_방정식과부등식_익힘책_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_방정식과부등식_익힘책_고1_유사.js",
+  "expectedSourceBlobSha1": "ea04aecea6c768833f96cab4347d58417e574d0f",
+  "expectedQuestionCount": 14,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학1/비상_공통수학1_방정식과부등식_익힘책_고1/비상_공통수학1_방정식과부등식_익힘책_고1.js",
+    "sourceCount": 14,
+    "sourceGitBlobSha": "f0cbb8e5c147c6723b0ce497cfcfe7160182ffe0",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_4f7b6a2f10acfe4f5c610e55ed2abb4b24634d68dc22908f474986e15a832968",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-04",
+        "standardUnit": "복소수와 이차방정식",
+        "subUnitKey": "H22-C-04-COMPLEX_OPERATION",
+        "subUnit": "복소수의 계산",
+        "rpmPrimaryRecordId": "H1-RPM-159",
+        "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+        "templateKey": "TPL_H1_COMPLEX_REAL_IMAG_CONSTRAINT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e9431d3027963cd194a32418ee0503ac289567228e870c5cf9222bb92b377f77",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "i의 거듭제곱",
+        "change": "실수부를 구해 이차방정식으로 정리",
+        "decisiveStep": "인수분해",
+        "problemVisual": "EXEMPT — 복소수·실수부분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수분해 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "복소수·실수부분",
+        "goal": "$\\alpha=3-2i$, $\\beta=3+2i$일 때 $\\alpha^2\\beta+\\beta^2\\alpha$의 값은?",
+        "method": "인수분해",
+        "condition": "$\\alpha=3-2i$, $\\beta=3+2i$일 때 $\\alpha^2\\beta+\\beta^2\\alpha$의 값은?"
+      },
+      "textBindingFingerprint": "dfe3dd8c0d683ea48d3e8251734ccb261f83246d063ace9b249e8c4c8391b561"
+    },
+    {
+      "questionUid": "qid_v1_8e8af0f6b0fa58ab903487a67d3cc9cd47a92945fa55ce7093079fad50885f0f",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-05",
+        "standardUnit": "이차방정식과 이차함수",
+        "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+        "subUnit": "이차방정식",
+        "rpmPrimaryRecordId": "H1-RPM-161",
+        "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+        "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7d4b9e9e558e6ad5161f7e809b4969beb8d37e7fb28b47f040462905a3efab5a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "이차방정식의 근",
+        "change": "판별식이 0인 조건으로 매개변수 결정",
+        "decisiveStep": "판별식",
+        "problemVisual": "EXEMPT — 이차방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 판별식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차방정식",
+        "goal": "이차방정식 $x^2-2(k+1)x+k^2+4=0$이 중근을 갖도록 하는 실수 $k$를 구하시오.",
+        "method": "판별식",
+        "condition": "이차방정식 $x^2-2(k+1)x+k^2+4=0$이 중근을 갖도록 하는 실수 $k$를 구하시오."
+      },
+      "textBindingFingerprint": "aa1aaabf861e258b09d3419429830811c152782fb0ed48023c98d396a359f5bd"
+    },
+    {
+      "questionUid": "qid_v1_7cc5ab3068eb28b6658fae91808d38133e9d0985bd3c8df2a1c7ab07b8f9b17b",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-05",
+        "standardUnit": "이차방정식과 이차함수",
+        "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+        "subUnit": "이차방정식",
+        "rpmPrimaryRecordId": "H1-RPM-162",
+        "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+        "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_916d1401dac7463073d493980e74541042aa9d8fedc96a8f5145e64efe38beff",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "근과 계수의 관계",
+        "change": "근의 비를 매개변수로 두고 근과 계수의 관계 적용",
+        "decisiveStep": "근과계수의관계",
+        "problemVisual": "EXEMPT — 이차방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 근과계수의관계 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차방정식",
+        "goal": "이차방정식 $x^2-5kx+6k=0$의 두 근의 비가 $2:3$일 때 $k$를 구하시오. (단, $k\\ne0$)",
+        "method": "근과계수의관계",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f6af46eb2d3019bcea12d6aec75078263df7f8ae1dc777addc4a4d9888f6e79e"
+    },
+    {
+      "questionUid": "qid_v1_398464cef30ae4067242c41d4e6d01612ef0381728f2b9e5e41789efab4b3114",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-05",
+        "standardUnit": "이차방정식과 이차함수",
+        "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+        "subUnit": "이차방정식",
+        "rpmPrimaryRecordId": "H1-RPM-163",
+        "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+        "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_39d93cccde1533aa986a4adce3e788e776d6f88ce90a27261070e4cb7b8f4b74",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "근과 계수의 관계",
+        "change": "근의 역수의 합·곱으로 새 방정식 구성",
+        "decisiveStep": "근과계수의관계",
+        "problemVisual": "EXEMPT — 이차방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 근과계수의관계 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차방정식·계수",
+        "goal": "이차방정식 $x^2+4x+6=0$의 두 근의 역수를 근으로 하는 최고차항의 계수가 $1$인 이차방정식을 구하시오.",
+        "method": "근과계수의관계",
+        "condition": "이차방정식 $x^2+4x+6=0$의 두 근의 역수를 근으로 하는 최고차항의 계수가 $1$인 이차방정식을 구하시오."
+      },
+      "textBindingFingerprint": "a47208ae1cbcae9d061c95957ade8b2970ea80c66bc352eff90af206090fe7ac"
+    },
+    {
+      "questionUid": "qid_v1_b2b4c3213b88bce85fba8f2a81411101be9dca3641e439e74a0deaa40cab7f06",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-05",
+        "standardUnit": "이차방정식과 이차함수",
+        "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+        "subUnit": "이차방정식",
+        "rpmPrimaryRecordId": "H1-RPM-161",
+        "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+        "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_997155a0e969da5fef00fc6f98af6c3569e1895184a0ff344d9e600665cf8a75",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "이차방정식의 근",
+        "change": "완전제곱 판별식이 다시 중근을 갖는 조건 적용",
+        "decisiveStep": "판별식",
+        "problemVisual": "EXEMPT — 이차식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 판별식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차식·완전제곱식",
+        "goal": "이차식 $x^2+(k-2)x+a(k-4)$가 완전제곱식이 되도록 하는 실수 $k$가 오직 하나일 때 양수 $a$를 구하시오.",
+        "method": "판별식·완전제곱식",
+        "condition": "이차식 $x^2+(k-2)x+a(k-4)$가 완전제곱식이 되도록 하는 실수 $k$가 오직 하나일 때 양수 $a$를 구하시오."
+      },
+      "textBindingFingerprint": "87275aef587bbeb30a2fac222c8ca121973efcc3ce640c32484858918ad33630"
+    },
+    {
+      "questionUid": "qid_v1_8f7b2bbce7073c3f0d83e1fe4357eda389efc5df79fe129ae5bd8c02b575b920",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-05",
+        "standardUnit": "이차방정식과 이차함수",
+        "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
+        "subUnit": "이차함수의 그래프",
+        "rpmPrimaryRecordId": "H1-RPM-169",
+        "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+        "templateKey": "TPL_H1_QUADRATIC_INTERSECTION_TANGENCY",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ef9d19837018388158a1207d1c5255282169aa0ce153c820b3e6590e8e98839c",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "직선과 포물선",
+        "change": "근의 중점과 구간 끝점 함수값으로 최대·최소 결정",
+        "decisiveStep": "최적화",
+        "problemVisual": "EXEMPT — 이차함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 최적화 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차함수",
+        "goal": "이차함수 $h(x)$의 두 근이 $-2,6$이고 $0\\le x\\le4$에서 최솟값이 $-16$일 때 최댓값을 구하시오.",
+        "method": "최적화·중점",
+        "condition": "이차함수 $h(x)$의 두 근이 $-2,6$이고 $0\\le x\\le4$에서 최솟값이 $-16$일 때 최댓값을 구하시오."
+      },
+      "textBindingFingerprint": "10aad0a56841e7a3021c38c116374b66733d67737725bf62ccb51f27033f5463"
+    },
+    {
+      "questionUid": "qid_v1_3e6a4bd43656835de9dbdab1e11ccb49eca032f5a734e550029e25352d546510",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-05",
+        "standardUnit": "이차방정식과 이차함수",
+        "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+        "subUnit": "이차방정식",
+        "rpmPrimaryRecordId": "H1-RPM-162",
+        "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+        "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_030030976b12e1d5e9314dd586ab69fe2753581a743b5c3ff6b6d1b56b53d701",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "근과 계수의 관계",
+        "change": "근과 계수 관계로 교점의 대칭식 만들고 구간 최적화",
+        "decisiveStep": "근과계수의관계",
+        "problemVisual": "EXEMPT — 이차방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 근과계수의관계 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차방정식·이차함수·직선·좌표",
+        "goal": "이차함수 $y=2x^2-4kx+2k^2+k$와 직선 $y=x+1$의 교점 좌표를 $\\alpha,\\beta$라 하자. $0\\le k\\le1$일 때 $(2\\alpha-1)(2\\beta-1)$의 최댓값과 최솟값을 구하시오.",
+        "method": "근과계수의관계",
+        "condition": "이차함수 $y=2x^2-4kx+2k^2+k$와 직선 $y=x+1$의 교점 좌표를 $\\alpha,\\beta$라 하자. $0\\le k\\le1$일 때 $(2\\alpha-1)(2\\beta-1)$의 최댓값과 최솟값을 구하시오."
+      },
+      "textBindingFingerprint": "8ca99170a38f06d5b5b0e454b5ee188fca21c47d7738bd87cca13d32dcc24909"
+    },
+    {
+      "questionUid": "qid_v1_5b82099eb4ec6072ab3c449d8d6edfe6eb1e38e65f9a6bdfa0a26693bfefd73f",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+        "subUnit": "여러 가지 부등식",
+        "rpmPrimaryRecordId": "H1-RPM-184",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b677af4162f3b841aa18528cfba12a71dd36fb7a3d07d27da4fa2bfd096025ee",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "부등식의 활용",
+        "change": "도형 조건으로 부피 이차함수를 만들고 꼭짓점 계산",
+        "decisiveStep": "최적화",
+        "problemVisual": "EXEMPT — 삼각형·부피만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 최적화 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "삼각형·부피",
+        "goal": "밑면이 직각삼각형이고 두 직각변이 10, 24인 삼각기둥의 높이가 12이다. 밑면의 두 직각변에 평행한 직사각형 밑면을 가진 상자의 한 변을 $x$라 할 때 다른 변이 $24-\\dfrac{12}{5}x$이다. 상자 부피의 최댓값을 구하시오. (단, $0\\le x\\le10$)",
+        "method": "최적화",
+        "condition": "밑면이 직각삼각형이고 두 직각변이 10, 24인 삼각기둥의 높이가 12이다. 밑면의 두 직각변에 평행한 직사각형 밑면을 가진 상자의 한 변을 $x$라 할 때 다른 변이 $24-\\dfrac{12}{5}x$이다. 상자 부피의 최댓값을 구하시오. (단, $0\\le x\\le10$)"
+      },
+      "textBindingFingerprint": "75e50999d90316aace2b6f5a20419f261c0b7cf3a657224276403cd0e022cf9d"
+    },
+    {
+      "questionUid": "qid_v1_ecc83c972a0b6f0e7638e4b4c20bed0d5517073ab87c19a5c1f7df18147a3e0e",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-HIGHER_EQUATION",
+        "subUnit": "여러 가지 방정식",
+        "rpmPrimaryRecordId": "H1-RPM-172",
+        "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+        "templateKey": "TPL_H1_HIGHER_FACTOR_ROOT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e2abcb8312e55e73e51b0cb10a1a9774a5d5cd74fd0af5ba52771ac43d1f67c9",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "삼차·사차방정식",
+        "change": "중근 조건으로 다항식과 도함수를 동시에 적용",
+        "decisiveStep": "판별식",
+        "problemVisual": "EXEMPT — 고차방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 판별식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "고차방정식",
+        "goal": "삼차방정식 $x^3-3kx+2k=0$이 중근을 갖도록 하는 실수 $k$를 모두 구하시오.",
+        "method": "판별식·대입·도함수",
+        "condition": "삼차방정식 $x^3-3kx+2k=0$이 중근을 갖도록 하는 실수 $k$를 모두 구하시오."
+      },
+      "textBindingFingerprint": "662f7f00f339e47a3fac9a6ce7613239251ac7d4f0fe8303e198b1a02585d928"
+    },
+    {
+      "questionUid": "qid_v1_7d77b72ff64b431ad51a118b3e5fbcfc3d5347ca1d7c8d58cfffae56f6f72a5a",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-HIGHER_EQUATION",
+        "subUnit": "여러 가지 방정식",
+        "rpmPrimaryRecordId": "H1-RPM-172",
+        "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+        "templateKey": "TPL_H1_HIGHER_FACTOR_ROOT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_d3a4d8c3f88329ec1cb835d7d1f112e28026ff69b12e36c0b3329b56576fd0c1",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "삼차·사차방정식",
+        "change": "복소수 켤레근을 이용해 홀수 거듭제곱 합 계산",
+        "decisiveStep": "사칙연산",
+        "problemVisual": "EXEMPT — 복소수·켤레복소수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 사칙연산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "복소수·켤레복소수",
+        "goal": "방정식 $(x-1)(x-3)(x^2+4)=0$의 두 허근을 $\\alpha,\\beta$라 할 때 $\\alpha^3+\\beta^3$을 구하시오.",
+        "method": "사칙연산",
+        "condition": "방정식 $(x-1)(x-3)(x^2+4)=0$의 두 허근을 $\\alpha,\\beta$라 할 때 $\\alpha^3+\\beta^3$을 구하시오."
+      },
+      "textBindingFingerprint": "cf7f726193fdf61e5631dfeca185df4ec1e8b6bfc3eed99706a4668e9b3f5b9e"
+    },
+    {
+      "questionUid": "qid_v1_ab362f8374d51ac44fa95b6870ecc2505a3dc823f82d3182305b5a2b4cfc20bc",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-EQUATION_BASIC",
+        "subUnit": "방정식의 풀이",
+        "rpmPrimaryRecordId": "H1-RPM-177",
+        "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+        "templateKey": "TPL_H1_SYSTEM_DIRECT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_6e1c9916a8145a972cf16dc64563ae0b8bf5413b5611f8f55fd8e818ef0037b5",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "방정식의 활용",
+        "change": "직각삼각형 변 관계로 사다리꼴 둘레 계산",
+        "decisiveStep": "제곱근·사칙연산",
+        "problemVisual": "EXEMPT — 사다리꼴·길이만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 제곱근·사칙연산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "사다리꼴·길이",
+        "goal": "직각사다리꼴의 평행한 두 변의 길이가 5와 9이고 높이가 4이다. 두 평행변과 두 수직변의 길이 합, 즉 둘레를 구하시오.",
+        "method": "제곱근·사칙연산·피타고라스정리·근호",
+        "condition": "직각사다리꼴의 평행한 두 변의 길이가 5와 9이고 높이가 4이다. 두 평행변과 두 수직변의 길이 합, 즉 둘레를 구하시오."
+      },
+      "textBindingFingerprint": "3ec1b7eb38dd30d4a0e7458c7f1587aa7c2686a871198f23348ec19768fc57c2"
+    },
+    {
+      "questionUid": "qid_v1_e84bfb7be236e9e0dc46198d3f9fdb3a395b397391ce75163ed4e8d2822ee9fb",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+        "subUnit": "여러 가지 부등식",
+        "rpmPrimaryRecordId": "H1-RPM-178",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_da8ccee0ae37683b1517ca96660e7bb43aa65698453208f1b4fffe0d1bd685f6",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "연립일차부등식",
+        "change": "절댓값 부등식을 양끝 범위 포함 조건으로 바꾸기",
+        "decisiveStep": "절댓값부등식",
+        "problemVisual": "EXEMPT — 절댓값만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 절댓값부등식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "절댓값",
+        "goal": "$2\\le x\\le5$인 모든 실수 $x$에 대해 $|2x-a|\\le6$이 성립하도록 하는 실수 $a$의 범위를 구하시오.",
+        "method": "절댓값부등식",
+        "condition": "$2\\le x\\le5$인 모든 실수 $x$에 대해 $|2x-a|\\le6$이 성립하도록 하는 실수 $a$의 범위를 구하시오."
+      },
+      "textBindingFingerprint": "9bc1c3746abd63ef5fbeaa1b7efc73f6bfe627e3ca60398987348c146316bba8"
+    },
+    {
+      "questionUid": "qid_v1_f30146e0535d7e65f3c7046a5df2665d1ea490df9c2fca0f78e7b47272044c2b",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+        "subUnit": "여러 가지 부등식",
+        "rpmPrimaryRecordId": "H1-RPM-181",
+        "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+        "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f400d3785a256ae8f258e6a035c09a03ed9d72a4e994400314d18e9ddafcded8",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "이차부등식",
+        "change": "인수분해와 근의 순서로 이차부등식 해 구간 결정",
+        "decisiveStep": "근의분리",
+        "problemVisual": "EXEMPT — 이차부등식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 근의분리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "이차부등식·계수",
+        "goal": "이차부등식 $-2x^2+4x+6>0$의 해가 $-1<x<3$이다. 이 식의 계수로 $4x^2+2x-6<0$을 풀어 해를 구하시오.",
+        "method": "근의분리",
+        "condition": "이차부등식 $-2x^2+4x+6>0$의 해가 $-1<x<3$이다. 이 식의 계수로 $4x^2+2x-6<0$을 풀어 해를 구하시오."
+      },
+      "textBindingFingerprint": "1bc2d457145660326a9411268539849a2d0f4ea74fa21a19e76a1aa64b184a51"
+    },
+    {
+      "questionUid": "qid_v1_fffd1e1e88714de2738e8c5ccfed4d02a4152deb1de12544a46643bdc6250351",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "standardUnit": "여러 가지 방정식과 부등식",
+        "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+        "subUnit": "여러 가지 부등식",
+        "rpmPrimaryRecordId": "H1-RPM-179",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_bda41757be119dcc7564d1fda9be1e843256183e61095bbccb6e89d95c56ca57",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "연립일차부등식",
+        "change": "정수해 구간의 양끝을 비교해 매개변수 범위 결정",
+        "decisiveStep": "부등식의성질",
+        "problemVisual": "EXEMPT — 연립부등식·정수해만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부등식의성질 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "연립부등식·정수해",
+        "goal": "연립부등식 $x^2-4x+3>0$, $3x-a\\le3$을 만족시키는 자연수 $x$가 정확히 하나가 되도록 하는 정수 $a$의 범위를 구하시오.",
+        "method": "부등식의성질",
+        "condition": "연립부등식 $x^2-4x+3>0$, $3x-a\\le3$을 만족시키는 자연수 $x$가 정확히 하나가 되도록 하는 정수 $a$의 범위를 구하시오."
+      },
+      "textBindingFingerprint": "d79aef45fbb102bc0a4e3ef75bede854b927f34798594ea895a382bcf194fc4a"
+    }
+  ]
+}

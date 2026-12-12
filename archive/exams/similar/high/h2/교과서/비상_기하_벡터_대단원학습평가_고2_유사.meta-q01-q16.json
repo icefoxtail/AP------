@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-1232ca0c50fb4592-v1",
+  "examUid": "비상_기하_벡터_대단원학습평가_고2_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_기하_벡터_대단원학습평가_고2_유사.js",
+  "expectedSourceBlobSha1": "1232ca0c50fb4592b24e21191ad41ba6ccb6e743",
+  "expectedQuestionCount": 16,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_기하/비상_기하_벡터_대단원학습평가_고2/비상_기하_벡터_대단원학습평가_고2.js",
+    "sourceCount": 16,
+    "sourceGitBlobSha": "313333fce6db51a8b313436a73c8866f5e3f8252",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_0157328741432bd41f6041e178d6034dc83c85c4a50e4e380f0da9531f967d22",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_BASIC",
+        "subUnit": "벡터의 뜻과 연산",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-144",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_544d621ebfce5d038c0f5970b262a1823bdf2faf592b9bec703c31e0ef5cf7f7",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "벡터의 뜻",
+        "change": "정팔면체 좌표 모델로 벡터 관계와 길이를 판별",
+        "decisiveStep": "연산·실수배",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 연산·실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터·근호",
+        "goal": "정팔면체의 꼭짓점은 $A=(1,0,0),B=(-1,0,0),C=(0,1,0),D=(0,-1,0),E=(0,0,1),F=(0,0,-1)$이다. 다음 중 참인 것을 모두 고르시오.\nㄱ. $AC\\perp BD$\nㄴ. $AE\\parallel BF$\nㄷ. $|CE|=\\sqrt2$",
+        "method": "연산·실수배·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "a28d1773dde4f09df17003c7a1462c9a6be57d2ba5a47c4e04701c08d34f0997"
+    },
+    {
+      "questionUid": "qid_v1_f9cfacbe1685663cc4598e3189ecba8e2ffa83b3c2984f36c866aecca180d483",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-146",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_250d9745de5603067294d963096b1bf6ee1bd4ae03fc755179b9f43b0fccb622",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "벡터의 덧셈과 뺄셈",
+        "change": "정육각형의 방향벡터 합 관계로 벡터 크기 산출",
+        "decisiveStep": "연산·실수배",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 연산·실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터·연속",
+        "goal": "정육각형에서 연속한 변벡터를 $a=\\vec{AB},b=\\vec{BC},c=\\vec{CD}$라 하자. $|a+b-c|$를 구하시오. 한 변의 길이는 $2$이다.",
+        "method": "연산·실수배",
+        "condition": ""
+      },
+      "textBindingFingerprint": "6841e3c4d42efbe23001e2997df62ca45b7d4fefb2f11f38f21c06f02a7ee202"
+    },
+    {
+      "questionUid": "qid_v1_f45a8c1885267565da481c8b5aeab87148727c2aee15d9e6cbb0215de33a43db",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-151",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_PARAMETER",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_cd65cb247d35847e3e53ec8052a867c9fcd05a6e051346dda3d42cc51216aa5f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "벡터의 실수배",
+        "change": "독립인 두 벡터를 기저로 삼아 직선 위 계수 조건 적용",
+        "decisiveStep": "실수배·계수비교",
+        "problemVisual": "EXEMPT — 벡터·평행만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 실수배·계수비교 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터·평행·직선",
+        "goal": "서로 평행하지 않은 $a,b$에 대해 $OA=3a,OB=4b,OC=k(a+2b)$이다. $A,B,C$가 한 직선 위일 때 $k$를 구하시오.",
+        "method": "실수배·계수비교·절편",
+        "condition": ""
+      },
+      "textBindingFingerprint": "3e442b90ddf51f7147ac47bd627fd0e6c78bf87801648657b27550299a25c427"
+    },
+    {
+      "questionUid": "qid_v1_7bfcd1fa2f9010cc0bbd3b1ae41978f5d10b6bdb152a374cc33d7161c77cfe3e",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-06",
+        "standardUnit": "벡터의 성분",
+        "subUnitKey": "H22-GE-06-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-155",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_aada4b62390ed8a0a6248a15686d42d4b67c61f66a8325aafe9279f73ea084f8",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "벡터의 성분",
+        "change": "벡터 성분 방정식을 푼 뒤 크기로 나누어 단위벡터화",
+        "decisiveStep": "성분·실수배",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 성분·실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터",
+        "goal": "$a=(2,-1,3),b=(0,-3,1)$이고 $3a-2x=b$이다. $x/|x|$를 구하시오.",
+        "method": "성분·실수배",
+        "condition": ""
+      },
+      "textBindingFingerprint": "9ac5867bd3eed183474856593022c1b20578bdefbe9ad5a95be23b0530ab741e"
+    },
+    {
+      "questionUid": "qid_v1_04340b24047d4ef23d6c738c8bb937cbeb473fcd0777bee851fc5d32544c470d",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-05",
+        "standardUnit": "벡터의 연산",
+        "subUnitKey": "H22-GE-05-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-146",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_62d7b1e5a6734d0f3f4a96cbfd23aba9857bb841cc66e8ba14bd815e26e2da79",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "벡터의 덧셈과 뺄셈",
+        "change": "평행육면체의 꼭짓점 위치벡터를 변 벡터 합으로 구성",
+        "decisiveStep": "연산·실수배",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 연산·실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터",
+        "goal": "평행육면체에서 꼭짓점 $O$에서 출발하는 세 모서리의 벡터를 각각 $\\vec a,\\vec b,\\vec c$라 하자. $O$에서 공간대각선으로 연결된 꼭짓점까지의 공간대각선 벡터를 세 벡터로 나타내시오.",
+        "method": "연산·실수배·나머지",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ea0bf044bb677d7883d12bda40c036b28aa13c82c96a62e4e6160f7c0b06af1e"
+    },
+    {
+      "questionUid": "qid_v1_0dc700d0530c13ae93c72866a1ce7a0d8c0e3d760d455c6d6ce43f97ab56cd2e",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-06",
+        "standardUnit": "벡터의 성분",
+        "subUnitKey": "H22-GE-06-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-155",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_fa4c223fa47c049efddce2a0ed597b18885deb061ec688964b2e3904ec6c137f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "벡터의 성분",
+        "change": "두 벡터의 내적을 0으로 놓아 매개변수 결정",
+        "decisiveStep": "성분·실수배",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 성분·실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터",
+        "goal": "$a=(-1,2),b=(3,1),c=(2,-2)$일 때 $(a+kc)$와 $(c-b)$가 수직이 되도록 하는 $k$를 구하시오.",
+        "method": "성분·실수배·내적",
+        "condition": ""
+      },
+      "textBindingFingerprint": "32af2c5baec10a36a3ef5b8a6b9949a0c138f22275bf261b05c74c766312ec96"
+    },
+    {
+      "questionUid": "qid_v1_3cd9528624ba59b713548b27d414163e8e19d7c8eb3f653eca6516110e94d764",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-06",
+        "standardUnit": "벡터의 성분",
+        "subUnitKey": "H22-GE-06-VECTOR_COMPONENT",
+        "subUnit": "벡터의 성분",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-164",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b3faaa73f3cabc98e1327efa59c8ecbd4d902b6d3c874a132f69526e1d8d791e",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "도형에의 활용",
+        "change": "내분점 좌표를 만든 뒤 두 위치벡터의 내적 계산",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터·내분",
+        "goal": "$ABCD$는 가로 4, 세로 6인 직사각형이다. $E,F$는 각각 $BC$를 $1:2$, $2:1$로 내분한다. $\\vec{AF}\\cdot\\vec{DE}$를 구하시오.",
+        "method": "내적·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "4cf009104e03a9fdcc8bd2f494ddaf59b6b97145c0213e6c3a0457e28900ae52"
+    },
+    {
+      "questionUid": "qid_v1_3d6ea0253c18fdd4440b81f14588591f99c0579a7955b3723ae68134dc071279",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-163",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f984434aae97d6e6abd5fc371c4693f7031abed6e2c1548ec9a17b671b554ada",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "내적",
+        "change": "벡터 차의 크기 제곱을 전개해 내적을 복원",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터",
+        "goal": "$|a|=3,|b|=4,|a-2b|=7$일 때 $a\\cdot(a+b)$를 구하시오.",
+        "method": "내적·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "6dfe729992b37f518371f04e65411d67c9b7947a9c83b74136e133b0a29305d0"
+    },
+    {
+      "questionUid": "qid_v1_1b70013dbd58904a5ac7733b88068329c968da1d6139ec222995723d0e5a5465",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-093",
+        "problemTypeKey": "PT_GEO_VECTOR_LINE_CIRCLE",
+        "templateKey": "TPL_GEO_VEC_LINE_RELATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a1807dacd42a0f6174436c56669cd9f2b8fd99b62b814def070e907afe1ed82a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "거리와 위치 관계",
+        "change": "두 방향에 수직인 외적벡터를 직선 방향으로 사용",
+        "decisiveStep": "성분·대입",
+        "problemVisual": "EXEMPT — 직선·방향벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 성분·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "직선·방향벡터·벡터",
+        "goal": "방향벡터가 $(1,1,0)$과 $(0,1,1)$인 두 직선 모두에 수직이고 점 $(2,-1,3)$을 지나는 직선의 방정식을 구하시오.",
+        "method": "성분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "932a0faf94629342026fb9e9178ecb52c15c928959244fb5ff07711c0eeab325"
+    },
+    {
+      "questionUid": "qid_v1_f517500b85c89d9c559fe38f6bebb65d126cdea051192d80b236de75e148ec53",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-04",
+        "standardUnit": "공간좌표",
+        "subUnitKey": "H22-GE-04-CORE",
+        "subUnit": "공간좌표 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-091",
+        "problemTypeKey": "PT_GEO_SPHERE",
+        "templateKey": "TPL_GEO_SPHERE_SECTION_TANGENT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_0556663892534f55154f09752248f6ab60b8b5833d516112b2a272205a59435e",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "구의 방정식",
+        "change": "구의 접평면 법선이 반지름임을 이용해 평면식 작성",
+        "decisiveStep": "구의방정식·거리",
+        "problemVisual": "EXEMPT — 구·공간좌표만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 구의방정식·거리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "구·공간좌표·평면",
+        "goal": "구 $x^2+y^2+z^2=25$ 위의 점 $A(3,4,0)$에서의 접평면 방정식을 구하시오.",
+        "method": "구의방정식·거리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "af5811abe0c4e7ae2e893d3faa35bfa9d06af7bb492a503e3731d8d0d2df085c"
+    },
+    {
+      "questionUid": "qid_v1_fbe8f31873a6f293102aa22d369f092518bff616334d175f0207ae0838dd798c",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-097",
+        "problemTypeKey": "PT_GEO_VECTOR_LINE_CIRCLE",
+        "templateKey": "TPL_GEO_VEC_LINE_RELATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_546d2b8bf277477f0eb2c4e2849fce8da7592efa3beae711a13da56ecb1a54f0",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "거리와 위치 관계",
+        "change": "접평면 법선 사이 각과 도형 정사영 넓이 관계 사용",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 평면·법선벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "평면·법선벡터·넓이·근호",
+        "goal": "단위구의 두 점 $P=(1,0,0),Q=(\\dfrac{1}{2},\\sqrt3/2,0)$에서 접하는 평면을 각각 $\\alpha,\\beta$라 하자. $\\alpha$ 위 넓이 $8$인 도형을 $\\beta$에 정사영한 넓이를 구하시오.",
+        "method": "내적·성분·정사영",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f333f78bc047cd1e84d57ef046e4e9b496c5d2e6f86332fe3feeb7b91a930407"
+    },
+    {
+      "questionUid": "qid_v1_c86d6ca3c49d89e167b187b9b9a50c38dec453e5e738d8e515a1b4336d4d95d2",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-158",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_0f0795ce607a6161c87eafb2024e8540347223a01455b23a5355c0b6099521ae",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "내적",
+        "change": "중점 위치벡터 공식을 기준점 벡터로 표현",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터·삼각형·중점",
+        "goal": "삼각형 $ABC$에서 $AB=AC=4$, $\\angle BAC=60^\\circ$이다. $M$은 $BC$의 중점이다. $\\vec{AM}$을 $a=\\vec{AB},b=\\vec{AC}$로 나타내시오.",
+        "method": "내적·성분·중점",
+        "condition": ""
+      },
+      "textBindingFingerprint": "3b66510c3cbba95e2700f3b2c78434fb10de8970d9af03bc0e44bd46df9b0774"
+    },
+    {
+      "questionUid": "qid_v1_2da35fceaa1105115b73410f7c0585059875ae4951529c5ec3f62051a66e22d2",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-07",
+        "standardUnit": "벡터의 내적",
+        "subUnitKey": "H22-GE-07-VECTOR_DOT",
+        "subUnit": "벡터의 내적",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-158",
+        "problemTypeKey": "PT_GEO_PLANE_VECTOR",
+        "templateKey": "TPL_GEO_PLANE_VECTOR_DOT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_9679a72b202fde989ff72540d6a985c2dfab30fc2cf5790b5c43819c0b61faac",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "내적",
+        "change": "정삼각형의 중심 길이와 방향각으로 내적 계산",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "벡터·중심·삼각형·무게중심",
+        "goal": "한 변의 길이가 $4$인 정삼각형 $ABC$의 무게중심을 $G$라 하자. $\\vec{AB}\\cdot\\vec{AG}$와 $\\vec{GA}\\cdot\\vec{GC}$를 구하시오.",
+        "method": "내적·성분·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ee5bbd5b326af7e315b8a529559f8110db390c8b49f460fe991dbee3c011977b"
+    },
+    {
+      "questionUid": "qid_v1_2644cf2811a4fecb01338ac15ee71f7add96bafde9cccdfbd07cf153e785c767",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-093",
+        "problemTypeKey": "PT_GEO_VECTOR_LINE_CIRCLE",
+        "templateKey": "TPL_GEO_VEC_LINE_RELATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e7dfcbfe8fd187fb9d9a6c0b071d40b86d470f190c5ee608e53fe5bb9d63cd0d",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "거리와 위치 관계",
+        "change": "두 직선의 매개변수 대입으로 공통점을 확인",
+        "decisiveStep": "성분·대입",
+        "problemVisual": "EXEMPT — 직선·방향벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 성분·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "직선·방향벡터",
+        "goal": "두 직선 $l_1:(x,y,z)=(1,2,3)+t(1,2,-1)$, $l_2:(x,y,z)=(3,6,1)+s(-1,-2,1)$의 위치 관계를 밝히고 공통점 하나를 구하시오.",
+        "method": "성분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ae377044b30d2f07c6220deebb44644bf9eda8a09e726ad85c58c1e85d4db783"
+    },
+    {
+      "questionUid": "qid_v1_8b814128c1de12fc545e32a4dd1349e8d0a0aa11c4bd746e094d90413ed8a432",
+      "sourceOrdinal": 15,
+      "sourceQid": 15,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-096",
+        "problemTypeKey": "PT_GEO_VECTOR_LINE_CIRCLE",
+        "templateKey": "TPL_GEO_VEC_LINE_NORMAL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_635db66694e873a76f08427cf13337fda54599e6199505242223fb3b49ab4c70",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "벡터를 이용한 직선",
+        "change": "평행 직선의 상수항 차를 법선 길이로 나눔",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 평면·법선벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "평면·법선벡터·직선·거리",
+        "goal": "두 평행직선 $y=2x+1$과 $y=2x-5$ 사이의 거리를 구하시오.",
+        "method": "내적·성분·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "00f2356ece6a237b18ed28d9db80d0efbdbcf66d0ad9c1fa354ef7891c2ef80c"
+    },
+    {
+      "questionUid": "qid_v1_8876d4a5f9e1ea2d79a16bb96c22fded7d3cb87dffa6bf786f390737e974113f",
+      "sourceOrdinal": 16,
+      "sourceQid": 16,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "기하",
+        "standardUnitKey": "H22-GE-08",
+        "standardUnit": "도형의 방정식",
+        "subUnitKey": "H22-GE-08-CORE",
+        "subUnit": "도형의 방정식 핵심 개념",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-096",
+        "problemTypeKey": "PT_GEO_VECTOR_LINE_CIRCLE",
+        "templateKey": "TPL_GEO_VEC_LINE_NORMAL",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_9911cc67c8d8895280528e4161bcb4b8ea93e3311b786bb8fd4b4d1a6f998b3d",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "벡터를 이용한 직선",
+        "change": "원 중심과 점의 거리에서 평면 성분을 구해 원까지 최단거리 판단",
+        "decisiveStep": "내적·성분",
+        "problemVisual": "EXEMPT — 평면·법선벡터만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 내적·성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "평면·법선벡터·반지름·중심",
+        "goal": "평면 $x+2y+2z=9$ 위에 중심이 $A(1,1,3)$이고 반지름이 $2$인 원이 있다. 점 $P(1,2,2)$와 이 원 위의 점 사이의 거리의 최솟값을 구하시오.",
+        "method": "내적·성분·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "aa5895b25915a5ad1ad1931aeb830ca635e1709131d506d291fd43b52d9db6c5"
+    }
+  ]
+}

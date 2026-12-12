@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-d916cecd31717170-v1",
+  "examUid": "비상_확률과통계_확률분포_중단원학습점검_고2_보충_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률분포_중단원학습점검_고2_보충_유사.js",
+  "expectedSourceBlobSha1": "d916cecd3171717073f0033eb3db3639baffc09a",
+  "expectedQuestionCount": 12,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_확률과통계/비상_확률과통계_확률분포_중단원학습점검_고2/비상_확률과통계_확률분포_중단원학습점검_고2.js",
+    "sourceCount": 18,
+    "sourceGitBlobSha": "665f962b7151cab8b562670626b29e087af09b01",
+    "selectedOrdinals": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      8,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_b5b173fa3f49a3e6e72985ab3d5da774558e1c7e126b31b9a3f5bac30e024d20",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+        "subUnit": "기댓값과 분산",
+        "rpmPrimaryRecordId": "H2-PS-RPM-054",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7bd214d29180d1f02aa5f62cc5885b1cf42d03dbe4f4160494dc8771b19498ee",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "기댓값과 분산",
+        "change": "확률분포의 1차·2차 적률 계산",
+        "decisiveStep": "기댓값·분산",
+        "problemVisual": "EXEMPT — 확률변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 기댓값·분산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "확률변수·분산",
+        "goal": "X가 -2,0,2를 확률 0.2,0.5,0.3으로 갖는다. 평균과 분산을 구하시오.",
+        "method": "기댓값·분산",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f9145ad96e0e1d5209fcec8f1f8cd70f413c84dd5ec8b47c69242605678ede87"
+    },
+    {
+      "questionUid": "qid_v1_ae6c6c4a9ed26d062532c8eef86e2af1b80972d5beaa72b80198ff490a4bd16c",
+      "sourceOrdinal": 2,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+        "subUnit": "확률변수와 확률분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-069",
+        "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+        "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_85b6f127ba046a3c2135b0ac4b886c75d619e4137a128a41be6d0990b810919f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "확률변수와 확률분포",
+        "change": "밀도곡선의 넓이에서 구간의 끝 복원",
+        "decisiveStep": "넓이·확률밀도함수",
+        "problemVisual": "EXEMPT — 연속확률변수·확률밀도함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 넓이·확률밀도함수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "연속확률변수·확률밀도함수·도함수",
+        "goal": "확률변수 $X$의 확률밀도함수가 $0\\le x\\le2$에서 $f(x)=\\dfrac x2$이고 그 밖에서는 $0$이다. $P(X\\ge a)=\\dfrac34$일 때 $a$를 구하시오.",
+        "method": "넓이·확률밀도함수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "e7e5a214efd02f8055a4719af65947b4f7b69e6801566ed19b0f50a25b81b07b"
+    },
+    {
+      "questionUid": "qid_v1_63a369dec221b9ea2cda3ec70c2d56253e72a64a022ba5a075d17324b74e1d4f",
+      "sourceOrdinal": 3,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+        "subUnit": "기댓값과 분산",
+        "rpmPrimaryRecordId": "H2-PS-RPM-054",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_da74b577fd0cce8af4b5d79bcd7721bf6cafe2955f22ead2b90d8c0325abfa03",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "기댓값과 분산",
+        "change": "확률질량함수에서 평균·분산·표준편차 계산",
+        "decisiveStep": "기댓값·분산",
+        "problemVisual": "EXEMPT — 확률변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 기댓값·분산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "확률변수·표준편차",
+        "goal": "확률질량함수가 $P(X=x)=x/6$ $(x=1,2,3)$일 때 평균과 표준편차를 구하시오.",
+        "method": "기댓값·분산·표준편차·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "90c0ec49a2fb1ce58377b2fee044ac80f1cb259976709aa3641d5d266f1c051c"
+    },
+    {
+      "questionUid": "qid_v1_149d6c5ec29b51fa75c2c63ef2e640c6aeeb95dc4c44b88024c9b9701f1d9609",
+      "sourceOrdinal": 4,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+        "subUnit": "기댓값과 분산",
+        "rpmPrimaryRecordId": "H2-PS-RPM-053",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_EXPECTATION_TRANSFORM",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_64c16ed1afd78cc123dc5562f64b70d4685da3f38c3e276948ebaab4787f2f45",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "기댓값과 분산",
+        "change": "첫 흰 공까지의 횟수 분포를 계산",
+        "decisiveStep": "확률질량함수·기댓값",
+        "problemVisual": "EXEMPT — 확률변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 확률질량함수·기댓값 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "확률변수",
+        "goal": "주머니에 흰 공 3개, 빨간 공 2개가 있다. 복원 없이 공을 뽑아 처음 흰 공이 나올 때까지 뽑은 횟수의 평균을 구하시오.",
+        "method": "확률질량함수·기댓값",
+        "condition": ""
+      },
+      "textBindingFingerprint": "e2dfc270f0313408b22a4b65f327828f71119414d2826702bf55ecd9b1da4a8a"
+    },
+    {
+      "questionUid": "qid_v1_71c6c89033f12a8d7da3e3a802c2ed712699be7516b040e1d0541baab8a46c92",
+      "sourceOrdinal": 5,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+        "subUnit": "기댓값과 분산",
+        "rpmPrimaryRecordId": "H2-PS-RPM-054",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e80ae0558e9a7c1a3bb92185788de42fa6f3ce911b2547f4752d73fea644d8bb",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "기댓값과 분산",
+        "change": "최댓값별 조합 수를 이용해 분포와 분산 산출",
+        "decisiveStep": "기댓값·분산",
+        "problemVisual": "EXEMPT — 확률변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 기댓값·분산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "확률변수·분산",
+        "goal": "1부터 6까지 적힌 카드 6장 중 3장을 뽑고 가장 큰 수를 X라 한다. X의 확률분포와 분산을 구하시오.",
+        "method": "기댓값·분산·나머지·조합",
+        "condition": ""
+      },
+      "textBindingFingerprint": "47199ac25deb492c78c3c937c1d401c41f2b15b1d48220d60538281da7bc3ba6"
+    },
+    {
+      "questionUid": "qid_v1_bb906128b410b3cd5b90d5c944dd7093582c07cc5aa09de39a0348a6ce5877b3",
+      "sourceOrdinal": 6,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+        "subUnit": "기댓값과 분산",
+        "rpmPrimaryRecordId": "H2-PS-RPM-054",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a3f4986da2d0eeac6172ec4a0f9c901621a2425c875f2523dfc30755f947bf26",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "기댓값과 분산",
+        "change": "선형변환의 평균·분산으로 2차 적률 계산",
+        "decisiveStep": "기댓값·분산",
+        "problemVisual": "EXEMPT — 확률변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 기댓값·분산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "확률변수",
+        "goal": "확률변수 X에 대해 $E(3X-2)=13$, $V(3X+1)=18$일 때 $E(X^2)$를 구하시오.",
+        "method": "기댓값·분산",
+        "condition": ""
+      },
+      "textBindingFingerprint": "02ba6e600ba5c46a8034e6049155c897b7433d239e41e67747cd58e5616a5f2e"
+    },
+    {
+      "questionUid": "qid_v1_bb5cd60c48dba6c4b0aa8d1cf4c48bb4234090e8b2371dae7e4629e207ed8da8",
+      "sourceOrdinal": 7,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+        "subUnit": "확률변수와 확률분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-069",
+        "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+        "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_daca6b1ef9517deee867ccfedca5501c833380e20c0fb2dd183518fafdee71bf",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "확률변수와 확률분포",
+        "change": "밀도함수 아래 넓이를 적분",
+        "decisiveStep": "넓이·확률밀도함수",
+        "problemVisual": "EXEMPT — 연속확률변수·확률밀도함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 넓이·확률밀도함수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "연속확률변수·확률밀도함수·연속·도함수",
+        "goal": "연속확률변수 X의 밀도함수가 $f(x)=x/8$ $(0\\le x\\le4)$일 때 $P(X\\ge2)$를 구하시오.",
+        "method": "넓이·확률밀도함수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ce487a316e6d624217bf9e7a21e4d5a04670ee60e3689a620e3ef1acca7f5244"
+    },
+    {
+      "questionUid": "qid_v1_b141c3182fcb792d49abdbfc4da37ebdeb91b0c77f7258564579577b7f95d5bf",
+      "sourceOrdinal": 8,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-058",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_8de31afe2f4599c5c9352b8c7c8a4cf70718a1d8739121ff221e3d789e8f916c",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "정규분포",
+        "change": "정규표준화 후 하측 꼬리 확률",
+        "decisiveStep": "표준화·표준정규분포",
+        "problemVisual": "EXEMPT — 정규분포만으로 조건이 정해진다.",
+        "solutionVisual": "BENEFICIAL — 정규분포에서 구하는 확률에 해당하는 넓이",
+        "solutionPlan": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률분포_중단원학습점검_고2_보충_유사.plans/q08-solution.plan.json"
+      },
+      "slotBasis": {
+        "given": "정규분포·표준정규분포·표준편차",
+        "goal": "과자 봉지 무게가 평균 60g, 표준편차 3g인 정규분포를 따른다. 무게가 57g 이하일 확률은?\n(단, 표준정규분포를 따르는 $Z$에 대하여 $P(0\\le Z\\le 1)=0.3413$로 계산한다.)",
+        "method": "표준화·표준정규분포",
+        "condition": ""
+      },
+      "textBindingFingerprint": "6a47d4eedbc89f43a97f6191e1719d147a1f67a25bed6e79898b9f088ac53d94"
+    },
+    {
+      "questionUid": "qid_v1_cafed529325a23bc71fa73625cadf3d14689fd75b3a0c5be2c15416aae0dc631",
+      "sourceOrdinal": 9,
+      "sourceQid": 15,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-058",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2e857227c16bfafc568f45a7ee75e43d01790f931e5162e1401c99bc35205e99",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정규분포",
+        "change": "이항분포를 정규근사해 표준화 구간 계산",
+        "decisiveStep": "표준화·표준정규분포",
+        "problemVisual": "EXEMPT — 정규분포만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 표준화·표준정규분포 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정규분포·표준정규분포",
+        "goal": "좋아요 비율이 20%인 영상에서 400명을 뽑는다. 좋아요를 누른 사람이 72명 이상 96명 이하일 확률을 정규근사로 구하시오.\n(단, 표준정규분포를 따르는 $Z$에 대하여 $P(0\\le Z\\le 1)=0.3413$, $P(0\\le Z\\le 2)=0.4772$로 계산한다.)",
+        "method": "표준화·표준정규분포·표준편차·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "36382a9a2a4b24816638d9347fab854a86566ca0d25210d7c386435eeed8631e"
+    },
+    {
+      "questionUid": "qid_v1_efcdfdba4768e21ac5b52b0bf6b4b727c7aeb928b80988cb7afcc9cc0b7eb3c4",
+      "sourceOrdinal": 10,
+      "sourceQid": 16,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+        "subUnit": "기댓값과 분산",
+        "rpmPrimaryRecordId": "H2-PS-RPM-053",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_EXPECTATION_TRANSFORM",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a11ae23a4092d61ad7b8d3db6171a45fd39e056112a240bbdc8472889775bf27",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "기댓값과 분산",
+        "change": "대칭 변환으로 중앙값 기댓값 결정",
+        "decisiveStep": "확률질량함수·기댓값",
+        "problemVisual": "EXEMPT — 확률변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 확률질량함수·기댓값 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "확률변수",
+        "goal": "서로 다른 공정한 주사위 세 개의 눈 중 중앙값을 X라 할 때 E(X)를 구하시오.",
+        "method": "확률질량함수·기댓값",
+        "condition": "서로 다른 공정한 주사위 세 개의 눈 중 중앙값을 X라 할 때 E(X)를 구하시오."
+      },
+      "textBindingFingerprint": "06ea7ca7e8b09d2489991c96122977bc4679629ac1eafbffd98bee1f9eaaf5d4"
+    },
+    {
+      "questionUid": "qid_v1_bb994fbeceec711146eb42d207a8ceabfd46baf92171da767a153ff54f27727c",
+      "sourceOrdinal": 11,
+      "sourceQid": 17,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-058",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_cccdfaaeeed1b8792891b358a932e39f929df2f7c802dbc68062fdb360bd5143",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정규분포",
+        "change": "대칭식으로 평균을 구하고 정규곡선의 대칭성으로 구간 최대화",
+        "decisiveStep": "표준화·표준정규분포",
+        "problemVisual": "EXEMPT — 정규분포만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 표준화·표준정규분포 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정규분포",
+        "goal": "X는 $N(m,16)$을 따른다. $P(X\\le46)=P(X\\ge m-6)$일 때, $P(X\\le a+8)-P(X\\le a)$를 최대로 하는 a를 구하시오.",
+        "method": "표준화·표준정규분포·대칭성·정규분포",
+        "condition": ""
+      },
+      "textBindingFingerprint": "ccfa9cdb28db78e3161addafe876ecabd9cbffd2c20202280b508a931a5beda0"
+    },
+    {
+      "questionUid": "qid_v1_f61687af7f5eb18674ee2e19124cee3d2b7218153831ed137f55e21825f6e2aa",
+      "sourceOrdinal": 12,
+      "sourceQid": 18,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-058",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_d8dbbc5d3c1d237f6f9ffe6c0643cb1c417dc9a2bc7456d99bd4f729ac03c620",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정규분포",
+        "change": "개별 정규확률을 구한 뒤 정품 개수를 이항·정규근사",
+        "decisiveStep": "표준화·표준정규분포",
+        "problemVisual": "EXEMPT — 정규분포만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 표준화·표준정규분포 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정규분포·표준정규분포",
+        "goal": "제품 하나가 정품일 확률은 0.8이다. 100개 생산했을 때 정품 수 X가 88개 이하일 확률을 정규근사로 구하시오.\n(단, 표준정규분포를 따르는 $Z$에 대하여 $P(0\\le Z\\le 2)=0.4772$로 계산한다.)",
+        "method": "표준화·표준정규분포·표준편차",
+        "condition": ""
+      },
+      "textBindingFingerprint": "6bd153b5fd613631b31f716d708e5868f2d3e3bd5e25baae1e5641f6f9c0c8ab"
+    }
+  ]
+}

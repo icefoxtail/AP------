@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-665e4d5dcfbc4524-v1",
+  "examUid": "비상_미적분1_미분_익힘책_고2_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_미분_익힘책_고2_유사.js",
+  "expectedSourceBlobSha1": "665e4d5dcfbc4524a28a32f7e87e7dc536798cbc",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_미적분1/비상_미적분1_미분_익힘책_고2/비상_미적분1_미분_익힘책_고2.js",
+    "sourceCount": 24,
+    "sourceGitBlobSha": "5e42c512b9ed4aa295bab2669c6eaaf3fc599b78",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_b9a8d50741bc55a819ffcb9e9d0054954924686a8e4ac947cec7cf1c60012fd5",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "subUnit": "미분계수의 정의와 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-061",
+        "problemTypeKey": "PT_DERIVATIVE_RATE_RELATION",
+        "templateKey": "TPL_AVERAGE_RATE_ANALYSIS",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_68f6ed6c49c40dfe9c190f6e0e4c5b11946089d93f78c039b8b4279c01ad7ff7",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분계수",
+        "change": "평균변화율로 매개변수를 결정한 뒤 도함수에 대입",
+        "decisiveStep": "함숫값·평균변화율",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 함숫값·평균변화율 과정이 식에 드러난다."
+      },
+      "registrationRequired": {
+        "status": "BINDING_REQUIRED",
+        "problemTypeKey": "PT_DERIVATIVE_RATE_RELATION",
+        "templateKey": "TPL_AVERAGE_RATE_ANALYSIS",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "standardUnitKey": "H22-M1-03"
+      },
+      "slotBasis": {
+        "given": "함수·미분계수·평균변화율",
+        "goal": "$f(x)=2x^2+ax+3$의 $[-1,1]$ 평균변화율이 $3$이다. $x=a$에서의 미분계수를 구하시오.",
+        "method": "함숫값·평균변화율",
+        "condition": ""
+      },
+      "textBindingFingerprint": "34cf0f24dca3e5efa9e2d59641a615fc6bf68176f757ce6d94ef6826eeb5d0a2"
+    },
+    {
+      "questionUid": "qid_v1_0cac0962ff38ff951a7ca6a9d6c7833a1983038c85f0bf93714a0e03bfe0eabb",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-04",
+        "standardUnit": "도함수",
+        "subUnitKey": "H22-M1-04-DERIVATIVE_CALCULATION",
+        "subUnit": "도함수 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-064",
+        "problemTypeKey": "PT_DERIVATIVE_RULE_EVALUATION",
+        "templateKey": "TPL_DERIVATIVE_RULE_CALCULATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2185c50e95f70d56685d3419d7f13ff4ecd7ea8c9dc91dd3c2083e5e03f04cf1",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "도함수",
+        "change": "다항식의 항별 미분값을 합산",
+        "decisiveStep": "미분·정리",
+        "problemVisual": "EXEMPT — 다항함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분·정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항함수",
+        "goal": "$f(x)=1+x^2+x^4+x^6+x^8$일 때 $f'(1)$을 구하시오.",
+        "method": "미분·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "01fd5c95f687d5570814891ffb3ae089beaae56fdfb87d5cab9ce4fd9b9fc0a6"
+    },
+    {
+      "questionUid": "qid_v1_4a2e103a84793cc9f1a4ddc3ffecfb1a51845cdd7119da820e134c4608788df1",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION",
+        "subUnit": "미분가능 조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-065",
+        "problemTypeKey": "PT_DIFFERENTIABILITY_CONDITION",
+        "templateKey": "TPL_DIFFERENTIABILITY_POINT_CONDITION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7b503bb85a2103541255f8cb406099a53a85e62e7310822c2df9e4d8dc8113e0",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분가능성과 연속",
+        "change": "경계 함수값과 좌우 기울기를 비교",
+        "decisiveStep": "연속·미분계수",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 연속·미분계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·연속·미분가능",
+        "goal": "$f(x)=\\begin{cases}2x+1 &(x\\ge2)\\\\x^2+1 &(x<2)\\end{cases}$에 대하여 $x=2$에서 연속인지, 미분가능한지 판정하시오.",
+        "method": "연속·미분계수·극한·미분가능",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d92760de0b46eecf73578dd1aeb814b06867a80f3bea6c6102216e62fd10ba4a"
+    },
+    {
+      "questionUid": "qid_v1_83eeb56f8ade4981c2fc878bcd02c4e1e513271975b619ddc59839c1dadc21db",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-04",
+        "standardUnit": "도함수",
+        "subUnitKey": "H22-M1-04-DERIVATIVE_CALCULATION",
+        "subUnit": "도함수 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-063",
+        "problemTypeKey": "PT_DERIVATIVE_RULE_EVALUATION",
+        "templateKey": "TPL_DERIVATIVE_RULE_CALCULATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b35d136735502651339305ccaac2917ea0f1bfa25c58a62b37dd9c7ae73657ea",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "도함수",
+        "change": "곱의 미분법에 함수값과 도함수값 대입",
+        "decisiveStep": "미분·정리",
+        "problemVisual": "EXEMPT — 다항함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분·정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항함수·미분가능",
+        "goal": "미분가능한 $f,g$가 $f(1)=3$, $f'(1)=-2$, $g(1)=4$, $g'(1)=5$를 만족한다. $(fg)'(1)$을 구하시오.",
+        "method": "미분·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "9fea4a4178d38902838728028c04d738ed3691e1bf134aa8a560db408962582f"
+    },
+    {
+      "questionUid": "qid_v1_8fa40f14dd3477f2e3880bc5f0e4992ab7da9e16e375d398caa8a2cbcb18ff08",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DIFFERENTIABILITY_CONDITION",
+        "subUnit": "미분가능 조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-066",
+        "problemTypeKey": "PT_DIFFERENTIABILITY_CONDITION",
+        "templateKey": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ac5fade0d4f6e808a7fa2118a1574217dc3b14c79a04785864e67ca0f242a1e4",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분가능성과 연속",
+        "change": "분기점마다 연속성과 좌우 미분계수 판정",
+        "decisiveStep": "연속·미분계수",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 연속·미분계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "$f(x)=\\begin{cases}x+2 &(x<0)\\\\x^2+2 &(0\\le x<2)\\\\5 &(x\\ge2)\\end{cases}$일 때 열린구간 $(-1,3)$에서 불연속인 점의 수를 $a$, 미분불가능한 점의 수를 $b$라 할 때 $a+b$를 구하시오.",
+        "method": "연속·미분계수·극한·기울기",
+        "condition": ""
+      },
+      "textBindingFingerprint": "e224b9eaf09f05a283573f673289d1cf799327896643d29ff7664892be400fba"
+    },
+    {
+      "questionUid": "qid_v1_d482ae57e0b77aa588d99a348541fcc56d124a501c13799e9f92a86bf56a2dff",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "subUnit": "미분계수의 정의와 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-062",
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b4e3f277e07687ba3d2a4f58227d64fca99dc43a19f47c8ce725892abf2adc96",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분계수",
+        "change": "대칭 차분 극한과 미분계수의 관계 활용",
+        "decisiveStep": "극한·미분계수",
+        "problemVisual": "EXEMPT — 미분계수·함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 극한·미분계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "미분계수·함수·극한",
+        "goal": "다항함수 $f$가 모든 $x$에 대해 $\\lim_{h\\to0}\\dfrac{f(x+h)-f(x-h)}h=6x+8$을 만족할 때 $f'(2)$를 구하시오.",
+        "method": "극한·미분계수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "89378d603e71d08af4f87b407dada5452e870d170356806c88e9eed25647e1eb"
+    },
+    {
+      "questionUid": "qid_v1_64a107a9be371b6650e7a71408052c07a36984bba62b459e874bea9390e4821b",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "subUnit": "미분계수의 정의와 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-062",
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_064426936c921db61cb0d41120aafd3ed3d3216647907422ecc3a05712b69111",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분계수",
+        "change": "합성 입력의 변화량을 인수분해하여 미분계수로 변환",
+        "decisiveStep": "극한·미분계수",
+        "problemVisual": "EXEMPT — 미분계수·함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 극한·미분계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "미분계수·함수·극한·미분가능",
+        "goal": "미분가능한 $f$에 대해 $f'(4)=5$일 때 $\\lim_{x\\to2}\\dfrac{f(x^2)-f(4)}{x-2}$를 구하시오.",
+        "method": "극한·미분계수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "bb845c1c7b663f9172d9894ed0683bcbebad26d7f3c8d4cae840ad8ca9c91d19"
+    },
+    {
+      "questionUid": "qid_v1_9b237cb247085c3dba71d4c8c3bd73bfaa235b3d32748cda44d0b37fc6e91bb7",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-04",
+        "standardUnit": "도함수",
+        "subUnitKey": "H22-M1-04-DERIVATIVE_FUNCTION_DETERMINATION",
+        "subUnit": "도함수 조건을 이용한 함수 결정",
+        "rpmPrimaryRecordId": "H2-M2-RPM-099",
+        "problemTypeKey": "PT_FUNCTIONAL_EQUATION",
+        "templateKey": "TPL_FUNCTIONAL_EQUATION_DIFFERENTIAL_INVARIANT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ccfdbd76958055d68e69e8845ccf679eeb3790eac96885de74ec5a94e228ce2e",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "도함수",
+        "change": "다항식 계수 비교로 함수식을 복원하고 미분계수 계산",
+        "decisiveStep": "미분·대입",
+        "problemVisual": "EXEMPT — 함수방정식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수방정식·이차함수·극한",
+        "goal": "이차함수 $f$가 $f(x)+xf'(x)=3x^2+6x-2$를 만족할 때 $\\lim_{x\\to2}\\dfrac{f(x)-f(2)}{x-2}$를 구하시오.",
+        "method": "미분·대입·극한",
+        "condition": ""
+      },
+      "textBindingFingerprint": "7a25f9adae7fd473a0074f92fbedbfcaa39e86cd2c04f835c0c549b0a4d71385"
+    },
+    {
+      "questionUid": "qid_v1_447d42c47835c7133129a4ce2afc9ee6f35ce0dab1cfe3e854011129a1c81a90",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-06",
+        "standardUnit": "부정적분",
+        "subUnitKey": "H22-M1-06-INITIAL_CONDITION",
+        "subUnit": "적분상수와 초기조건",
+        "rpmPrimaryRecordId": "H2-M2-RPM-085",
+        "problemTypeKey": "PT_INDEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_DERIVATIVE_TO_FUNCTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_36625b6fa3b7838bbd233f9c60bf6c5c97f8389eb8ab439b53669f26fdccd231",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "조건을 이용한 함수 결정",
+        "change": "함숫값과 도함숫값 조건으로 삼차함수 계수 연립",
+        "decisiveStep": "부정적분·대입",
+        "problemVisual": "EXEMPT — 도함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부정적분·대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "도함수",
+        "goal": "삼차함수 $f(x)=ax^3+bx^2+cx+2$가 $f'(0)=4$, $f(1)=9$, $f'(1)=11$을 만족할 때 $f(x)$를 구하시오.",
+        "method": "부정적분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "0c96b4ad6e29501b39eda96210c3cf3c7e0b0fe6893af7bb9883ba5b6a328f96"
+    },
+    {
+      "questionUid": "qid_v1_a7a943c8facf1973073c4e9faaadd0c1d3b8268c8e021f0f9f2fae723f903869",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-04",
+        "standardUnit": "도함수",
+        "subUnitKey": "H22-M1-04-DERIVATIVE_CALCULATION",
+        "subUnit": "도함수 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-063",
+        "problemTypeKey": "PT_DERIVATIVE_RULE_EVALUATION",
+        "templateKey": "TPL_DERIVATIVE_RULE_CALCULATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_39068eda828fb13a734b154914190b3d8b0c196e955c19ba5e8066f18259d0b6",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "도함수",
+        "change": "곱의 미분법으로 지정점에서 도함수 조건을 계산",
+        "decisiveStep": "미분·정리",
+        "problemVisual": "EXEMPT — 다항함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분·정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항함수",
+        "goal": "$f(x)=(x-2)(x^3+ax^2+5)$이고 $f'(3)=0$일 때 $a$를 구하시오.",
+        "method": "미분·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "eb7d035adb708a6f90d32b5a2e277597c4d90d3c1935e54ad5b3e4d500608492"
+    },
+    {
+      "questionUid": "qid_v1_901bec6c724ce4a6d375da7f4236dce634c4719b0cd21c7ebeb8b51249286a69",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "subUnit": "미분계수의 정의와 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-062",
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_4f9be82ee68adfc998137709b120248c1f98d97c833845824139d7194d5ae7e6",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분계수",
+        "change": "극한의 존재로 자연수 지수를 결정하고 미분계수 비 계산",
+        "decisiveStep": "극한·미분계수",
+        "problemVisual": "EXEMPT — 미분계수·함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 극한·미분계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "미분계수·함수·극한",
+        "goal": "자연수 $n$에 대해 $\\lim_{x\\to3}\\dfrac{x^n-2x^2-9}{x^2-9}=a$가 유한한 값으로 존재할 때 $n,a$를 구하시오.",
+        "method": "극한·미분계수·인수분해·도함수",
+        "condition": "자연수 $n$에 대해 $\\lim_{x\\to3}\\dfrac{x^n-2x^2-9}{x^2-9}=a$가 유한한 값으로 존재할 때 $n,a$를 구하시오."
+      },
+      "textBindingFingerprint": "0472f8bb5b5bbbc9689eff629781a76f1d68ec6a5e1c9c328de1993b49ec550f"
+    },
+    {
+      "questionUid": "qid_v1_6cccf9dc69a6c2403a43d711e89231a228e984bcee2ffe7e8b9ae3cb89ed293e",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-070",
+        "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
+        "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f077e95ebc36f545988196a575c16f9b66b87b85a7210d1ed73885b30319dc1a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "증가·감소와 극값",
+        "change": "중근 구조를 인수형으로 나타내고 다른 정지점 계산",
+        "decisiveStep": "도함수·부호",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·부호 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "삼차함수 $f$가 $f(a)=f'(a)=f(b)=f'(c)=0$을 만족하고 $a=3,b=6$이다. $c$의 값을 구하시오. (단, $c\\ne a$)",
+        "method": "도함수·부호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "3b8c6a3f3e09aa07cdb67decc4831a52b1c18d847deeae3d215097f3f0f0c1e8"
+    },
+    {
+      "questionUid": "qid_v1_721717702d64a2bbdc4ab9341092441f08fb331cecc32573d8bf55850fe493b8",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-TANGENT_LINE",
+        "subUnit": "접선의 방정식",
+        "rpmPrimaryRecordId": "H2-M2-RPM-067",
+        "problemTypeKey": "PT_TANGENT_DERIVATIVE",
+        "templateKey": "TPL_TANGENT_CONSTRUCTION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_3633979ff96be83bcfe330e44b8916c7807048be4db4ebf7e7751a5a0cd66427",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "접선",
+        "change": "접선 기울기와 점을 이용해 직선 결정",
+        "decisiveStep": "도함수·기울기",
+        "problemVisual": "EXEMPT — 곡선·접선만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·기울기 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "곡선·접선",
+        "goal": "곡선 $y=x^3-2x+4$ 위의 점 $(1,3)$에서 접선 방정식을 구하시오.",
+        "method": "도함수·기울기",
+        "condition": ""
+      },
+      "textBindingFingerprint": "45a8b6c9b8aa73610c63ae7c3c9d78c40abc95eb5342c942296209710a5df20b"
+    },
+    {
+      "questionUid": "qid_v1_73ebdc9613e3f11a29b416bba1f1c70670e9712467fa9f360a84e664646c910d",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-ROLLE_MEAN_VALUE",
+        "subUnit": "롤의 정리와 평균값 정리",
+        "rpmPrimaryRecordId": "H2-M2-RPM-077",
+        "problemTypeKey": "PT_MEAN_VALUE_THEOREM",
+        "templateKey": "TPL_MVT_ROLLE_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_d3fb572b6c0b317673505069c69f8b3f01e2cda0b27af8946f6c9aa2d01611da",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "롤의 정리와 평균값 정리",
+        "change": "롤과 평균값 정리의 도함수 등식 각각 설정",
+        "decisiveStep": "롤의정리·도함수",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 롤의정리·도함수 과정이 식에 드러난다."
+      },
+      "registrationRequired": {
+        "status": "BINDING_REQUIRED",
+        "problemTypeKey": "PT_MEAN_VALUE_THEOREM",
+        "templateKey": "TPL_MVT_ROLLE_DIRECT",
+        "subUnitKey": "H22-M1-05-ROLLE_MEAN_VALUE",
+        "standardUnitKey": "H22-M1-05"
+      },
+      "slotBasis": {
+        "given": "함수·평균값정리",
+        "goal": "$f(x)=x^3-4x$에 대하여\n\n⑴ $[0,2]$에서 롤의 정리를 만족하는 $c$\n\n⑵ $[0,3]$에서 평균값 정리를 만족하는 양의 $c$를 구하시오.",
+        "method": "롤의정리·도함수·기울기·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "cf56cea1b8a0249c2cb356c6875b14fa77b24b6508eb226c00df9f30b4f3d542"
+    },
+    {
+      "questionUid": "qid_v1_587687dd701c809d9fa6fc5af4a67375a26d2aaa2a4345cbab71d56204b7b20c",
+      "sourceOrdinal": 15,
+      "sourceQid": 15,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-INCREASE_DECREASE",
+        "subUnit": "함수의 증가와 감소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-069",
+        "problemTypeKey": "PT_DERIVATIVE_MONOTONICITY",
+        "templateKey": "TPL_MONOTONICITY_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_c74947507fd99f98f4bc0ef756164b1cd01e47955451ad4cc44810772a8fbedf",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "증가·감소와 극값",
+        "change": "도함수 부호로 삼차함수의 증가감소 구간 찾기",
+        "decisiveStep": "도함수·증가감소",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·증가감소 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "$f(x)=x^3-6x^2+9x$의 증가와 감소를 조사하시오.",
+        "method": "도함수·증가감소",
+        "condition": ""
+      },
+      "textBindingFingerprint": "bdcc10d0c3762b20ad34244c637f7d06ae80a3a71f490d0d01750ac475e51300"
+    },
+    {
+      "questionUid": "qid_v1_2199ffe4cae9015e3bae850d4eea678ddb14071d4d9f5d8927db705b5e27210a",
+      "sourceOrdinal": 16,
+      "sourceQid": 16,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-072",
+        "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
+        "templateKey": "TPL_MODELED_QUANTITY_OPTIMIZATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_263bb796a491b0bdb8d37ec64d3b1b3d860dcba720a7c7023547e25b51f81b8a",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "최대·최소",
+        "change": "도함수를 완전제곱해 최소 기울기와 접점 결정",
+        "decisiveStep": "도함수·증가감소",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·증가감소 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·접선·기울기",
+        "goal": "곡선 $y=x^3-3x^2+4$의 접선 중 기울기가 가장 작은 접선의 방정식을 구하시오.",
+        "method": "도함수·증가감소·기울기",
+        "condition": ""
+      },
+      "textBindingFingerprint": "145bf268f90adc96e4c0b58e24168b743a1e57ef4966ca1ad5ee7be349c3f037"
+    },
+    {
+      "questionUid": "qid_v1_d0c0f74c79ae469790f8159f880731c70e94cccaa3346b5e8bd3237f0aba7558",
+      "sourceOrdinal": 17,
+      "sourceQid": 17,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-070",
+        "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
+        "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b878c9f99a9611c98b4aafc2b01c9f8ab32c34e409a8ad7845cc0da4c2579da4",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "증가·감소와 극값",
+        "change": "한 극값의 위치와 함숫값으로 계수 복원 후 다른 극값 계산",
+        "decisiveStep": "도함수·부호",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·부호 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수",
+        "goal": "$f(x)=x^3+ax^2+bx+2$가 $x=-1$에서 극댓값 $10$을 가질 때 극솟값을 구하시오.",
+        "method": "도함수·부호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "44b8c8eec4ef1a11f4320ad0ce6b6d8c123a4e8deeeaff55a81b7280c2de904f"
+    },
+    {
+      "questionUid": "qid_v1_f225fefd47234da0eb0886399120cd3c5ded82f916dcb6023e55a57a1bb26505",
+      "sourceOrdinal": 18,
+      "sourceQid": 18,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-070",
+        "problemTypeKey": "PT_DERIVATIVE_EXTREMA",
+        "templateKey": "TPL_EXTREMA_VALUE_PARAMETER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_833de79793e154bd3e7f7aceffd5e82ad5103b14359887e9c82bfa4e3329673d",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "증가·감소와 극값",
+        "change": "도함수 판별식 조건을 정수 범위로 변환",
+        "decisiveStep": "도함수·부호",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·부호 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·극값",
+        "goal": "$f(x)=2x^3+2ax^2+3ax-5$가 극값을 갖지 않도록 하는 정수 $a$를 모두 구하시오.",
+        "method": "도함수·부호·판별식",
+        "condition": "$f(x)=2x^3+2ax^2+3ax-5$가 극값을 갖지 않도록 하는 정수 $a$를 모두 구하시오."
+      },
+      "textBindingFingerprint": "b9479bd18e2d1f0c15684ae15a09d61079ad7083b4531661b52787e7888af066"
+    },
+    {
+      "questionUid": "qid_v1_fbd342f5307de5911804df64b1aa8c0eb9b8bd5958ae84da3ea17868c249d875",
+      "sourceOrdinal": 19,
+      "sourceQid": 19,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-072",
+        "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
+        "templateKey": "TPL_MODELED_QUANTITY_OPTIMIZATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_4c9dc8865ed4ac1117c3ec24ba83b5503d8844d24ff27690e55b882dcb4374b7",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "최대·최소",
+        "change": "구의 단면 관계로 원기둥 부피를 높이의 함수로 표현",
+        "decisiveStep": "도함수·증가감소",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·증가감소 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·반지름",
+        "goal": "반지름 $5$인 구에 내접하는 원기둥의 부피가 최대일 때 원기둥의 높이를 구하시오.",
+        "method": "도함수·증가감소·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "802ca371d25f4245cd3a95ee0b67a0e3ec419af142885643a2751ea9a501a1a8"
+    },
+    {
+      "questionUid": "qid_v1_9e10c088e42ba80e5b2a42cf84b1f5e7727d2583250f6119f0184219a7a2c590",
+      "sourceOrdinal": 20,
+      "sourceQid": 20,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-073",
+        "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+        "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7ad05476116528a820e2bf799eaa36df5e7ff34559f06e2f8ed6e9c2923e7c0c",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "방정식·부등식",
+        "change": "도함수에서 극값 높이를 구해 방정식의 실근 수 판정",
+        "decisiveStep": "도함수·극값",
+        "problemVisual": "EXEMPT — 방정식·함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·극값 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "방정식·함수",
+        "goal": "$f'(x)=(x+2)(x-1)$이고 $f(0)=0$이다. 방정식 $f(x)=k$가 서로 다른 세 실근을 갖도록 하는 $k$의 범위를 구하시오.",
+        "method": "도함수·극값",
+        "condition": "$f'(x)=(x+2)(x-1)$이고 $f(0)=0$이다. 방정식 $f(x)=k$가 서로 다른 세 실근을 갖도록 하는 $k$의 범위를 구하시오."
+      },
+      "textBindingFingerprint": "de2f3d7eec078e4898132b8acb5cd2ad72adcf9817b62396f8e125f0b5825759"
+    },
+    {
+      "questionUid": "qid_v1_7fe6135179a1443a643f529962dd42a4058d4be0da849f59bc73a5e27c63f809",
+      "sourceOrdinal": 21,
+      "sourceQid": 21,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-074",
+        "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+        "templateKey": "TPL_GLOBAL_INEQUALITY_BY_DERIVATIVE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_8ca9de60f01ba0643a35b696e27fd9baa82ddb096fd50c08010667c94ec2396f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "방정식·부등식",
+        "change": "완전제곱 꼴로 반직선 위 최솟값 확인",
+        "decisiveStep": "도함수·증가감소",
+        "problemVisual": "EXEMPT — 부등식·함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·증가감소 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "부등식·함수",
+        "goal": "모든 $x\\ge0$에 대하여 $x^4-4x^3+4x^2\\ge k$일 때 정수 $k$의 최댓값을 구하시오.",
+        "method": "도함수·증가감소",
+        "condition": "모든 $x\\ge0$에 대하여 $x^4-4x^3+4x^2\\ge k$일 때 정수 $k$의 최댓값을 구하시오."
+      },
+      "textBindingFingerprint": "5310724a8b8e1dc20833b8d916248aab9e8b949b1b4f156cba188b94cae44421"
+    },
+    {
+      "questionUid": "qid_v1_4a98911a1eb714f5aa1598e33c3cbdc532ed1c272110a7841fafc120f47bcb06",
+      "sourceOrdinal": 22,
+      "sourceQid": 22,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+        "subUnit": "속도와 가속도",
+        "rpmPrimaryRecordId": "H2-M2-RPM-075",
+        "problemTypeKey": "PT_DERIVATIVE_MOTION",
+        "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_d994c740e0a5ac05c2d1e73fa80ac591a298bb8139fd9ee85c39df6428cb56c2",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "속도와 가속도",
+        "change": "속도 영점 중 두 번째 방향 전환을 골라 가속도 계산",
+        "decisiveStep": "미분·속도",
+        "problemVisual": "EXEMPT — 운동·함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분·속도 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "운동·함수",
+        "goal": "원점에서 출발한 점의 위치가 $x=t^3-6t^2+9t$이다. 두 번째로 운동 방향을 바꾸는 순간의 가속도를 구하시오.",
+        "method": "미분·속도·로그",
+        "condition": ""
+      },
+      "textBindingFingerprint": "94872fde6fc13b0f9e19e71b8cb1068cccd490cb5e1efd41a76eef5c58a1e769"
+    },
+    {
+      "questionUid": "qid_v1_6b17c2695c82212b0af92187c951695a28ef89ed11e69e4541c82d6df66368c8",
+      "sourceOrdinal": 23,
+      "sourceQid": 23,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-072",
+        "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
+        "templateKey": "TPL_MODELED_QUANTITY_OPTIMIZATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_bf6f41283872650d480fe4ee74c7f236fb0287b98b28c0cb77f0117a54646a76",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "교정 대상 대조",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "최대·최소",
+        "change": "중심과 직선의 거리에서 원 반지름을 비교",
+        "decisiveStep": "도함수·증가감소",
+        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 도함수·증가감소 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함수·거리",
+        "goal": "곡선 $y=x^2$와 원 $x^2+(y-5)^2=1$ 사이의 최단거리를 구하시오.",
+        "method": "도함수·증가감소·근호",
+        "condition": ""
+      },
+      "textBindingFingerprint": "e28d7a6752607aa8e193df9135a2ff2cdb3b2d7efc5c75cd01b84d88b0de8e92"
+    },
+    {
+      "questionUid": "qid_v1_f1e8d8e27e3c9a2fbb83dd33227351b07c122ebd2a153fc49996fc01ce73f5f7",
+      "sourceOrdinal": 24,
+      "sourceQid": 24,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-VELOCITY_ACCELERATION",
+        "subUnit": "속도와 가속도",
+        "rpmPrimaryRecordId": "H2-M2-RPM-076",
+        "problemTypeKey": "PT_DERIVATIVE_MOTION",
+        "templateKey": "TPL_MOTION_EVENT_ANALYSIS",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_73381de56da2d6adfa426296460ff44f8715bd9e2aa49272cc60088492f1d7d1",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "대조 완료",
+        "date": "2026-12-13",
+        "revised": true
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "속도와 가속도",
+        "change": "닮은삼각형 관계를 세운 뒤 시간에 대해 변화율 계산",
+        "decisiveStep": "미분·속도",
+        "problemVisual": "EXEMPT — 운동·함수만으로 조건이 정해진다.",
+        "solutionVisual": "BENEFICIAL — 가로등과 사람의 높이 및 그림자 끝을 잇는 두 직각삼각형",
+        "solutionPlan": "archive/exams/similar/high/h2/교과서/비상_미적분1_미분_익힘책_고2_유사.plans/q24-solution.plan.json"
+      },
+      "slotBasis": {
+        "given": "운동·함수",
+        "goal": "키가 $1.5$ m인 사람이 높이 $4$ m인 가로등에서 멀어지는 방향으로 초당 $1.2$ m 걷는다. 그림자 길이의 변화율을 구하시오.",
+        "method": "미분·속도·치환·로그",
+        "condition": ""
+      },
+      "textBindingFingerprint": "cbb3ed9d33e29c50a5c0746cef69cdfc9de6a52fa40efd0ce9cc0fb437add4eb"
+    }
+  ]
+}

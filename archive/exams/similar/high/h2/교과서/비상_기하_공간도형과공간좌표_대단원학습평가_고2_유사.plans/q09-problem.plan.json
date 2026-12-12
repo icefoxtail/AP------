@@ -1,0 +1,69 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "꼭짓점 E에 모이는 세 모서리 위의 중점을 연결한 삼각형",
+  "accessibilityDescription": "꼭짓점 E에 모이는 세 모서리 위의 중점을 연결한 삼각형",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 8,
+        "depth": 8
+      },
+      "height": 8,
+      "names": "ABCDEFGH",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "edge": [
+              "E",
+              "A"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "edge": [
+              "E",
+              "F"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "R",
+          "at": {
+            "edge": [
+              "E",
+              "H"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "P",
+      "to": "Q",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "Q",
+      "to": "R",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "R",
+      "to": "P",
+      "style": "AUTO",
+      "role": "REF"
+    }
+  ]
+}
