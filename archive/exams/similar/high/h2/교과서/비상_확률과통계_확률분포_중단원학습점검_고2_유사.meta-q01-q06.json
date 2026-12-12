@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-d8b67059d5882bf5-v1",
+  "examUid": "비상_확률과통계_확률분포_중단원학습점검_고2_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률분포_중단원학습점검_고2_유사.js",
+  "expectedSourceBlobSha1": "d8b67059d5882bf57ad306244dccbc00b2ea4fe4",
+  "expectedQuestionCount": 6,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_확률과통계/비상_확률과통계_확률분포_중단원학습점검_고2/비상_확률과통계_확률분포_중단원학습점검_고2.js",
+    "sourceCount": 18,
+    "sourceGitBlobSha": "665f962b7151cab8b562670626b29e087af09b01",
+    "selectedOrdinals": [
+      2,
+      4,
+      9,
+      10,
+      12,
+      13
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_8d4ca112755c541852bc0242114afa749431de1f7ad311c20ae60844e6fee9c0",
+      "sourceOrdinal": 1,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-BINOMIAL_DISTRIBUTION",
+        "subUnit": "이항분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-056",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_80bd23307b744c6ec6d8be2a94e5d7afc3103fd2220677edfb00eb0b64835a6f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "이항분포",
+        "change": "분포 기호 대신 독립 시행의 성공 횟수 제시",
+        "decisiveStep": "평균 분산 공식 대입",
+        "problemVisual": "EXEMPT — 시행 횟수와 성공 확률만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 평균 분산 공식 대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "시행 횟수와 성공 확률",
+        "goal": "각 시행에서 성공할 확률이 $\\dfrac{3}{4}$인 독립시행을 $48$회 한다. 성공 횟수 $X$의 평균, 분산, 표준편차를 차례로 구하시오.",
+        "method": "평균 분산 공식 대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "9971ab3ce78fb8c770286df8d92b3e85d8e694af87cf3b9006880240ca6ca251"
+    },
+    {
+      "questionUid": "qid_v1_b59eb5899c7339d09d6b09d1f6a12dad0b915dd19eaddf5042c8767afcba5ea8",
+      "sourceOrdinal": 2,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-057",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_STANDARDIZATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_edc8db96760902a74e4c79330d570e9fc0d040b261d2951a3d5f2df3f186ee1f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "정규분포",
+        "change": "누적확률 대신 평균 아래쪽의 한쪽 꼬리",
+        "decisiveStep": "표준화 후 주어진 누적확률 사용",
+        "problemVisual": "EXEMPT — 정규분포와 기준값만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 표준화 후 주어진 누적확률 사용 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "정규분포와 기준값",
+        "goal": "$X$가 정규분포 $\\mathrm{N}(24,16)$을 따를 때 $P(X\\ge18)$을 구하시오. 단, 표준정규분포를 따르는 $Z$에 대하여 $P(Z\\le1.5)=0.9332$로 계산한다.",
+        "method": "표준화 후 주어진 누적확률 사용",
+        "condition": ""
+      },
+      "textBindingFingerprint": "9f136184e74a7997e8596cfc3054055980b336eb6fb8ab88886940889ec7bd2c"
+    },
+    {
+      "questionUid": "qid_v1_540e5721cbb78ef76031fc52e5778ead03c977ea4ce099817c94c499d54095fd",
+      "sourceOrdinal": 3,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-BINOMIAL_DISTRIBUTION",
+        "subUnit": "이항분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-055",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PROBABILITY",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_cc117ba44f185c4540c6b9482f1ba5ba56071a4145aeb84a2ef740448c67a04c",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "이항분포",
+        "change": "전부 성공 대신 성공이 없는 사건으로 실패 확률 복원",
+        "decisiveStep": "실패 확률의 거듭제곱",
+        "problemVisual": "EXEMPT — 성공 횟수가 0인 사건만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 실패 확률의 거듭제곱 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "성공 횟수가 0인 사건",
+        "goal": "$X$가 이항분포 $\\mathrm{B}(4,p)$를 따르고 $P(X=0)=\\dfrac{1}{81}$일 때 $X$의 분산을 구하시오.",
+        "method": "실패 확률의 거듭제곱",
+        "condition": ""
+      },
+      "textBindingFingerprint": "504c349e4a130cd3546356f9a2c8dbd4dada4e908d9f03996e724f9a343731d9"
+    },
+    {
+      "questionUid": "qid_v1_69b98c759b2f806f71a3c79e7651a51b7b55aba1da62dfd41bd829ffa540b708",
+      "sourceOrdinal": 4,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-BINOMIAL_DISTRIBUTION",
+        "subUnit": "이항분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-056",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_bf0abc2cfd940f53690cf0e339aac5b91fd6adc325ce6728adab1600b6d73af4",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "이항분포",
+        "change": "두 수의 곱 대신 차의 절댓값을 분류하고 감소하는 일차식 사용",
+        "decisiveStep": "순서쌍 집계와 기댓값 선형성",
+        "problemVisual": "EXEMPT — 두 주사위의 눈 차이만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 순서쌍 집계와 기댓값 선형성 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "두 주사위의 눈 차이",
+        "goal": "서로 다른 두 주사위를 동시에 던지는 시행을 독립적으로 $54$회 반복한다. 두 눈의 차의 절댓값이 $4$ 이상인 횟수를 $X$라 할 때 $Y=100-3X$의 평균을 구하시오.",
+        "method": "순서쌍 집계와 기댓값 선형성",
+        "condition": ""
+      },
+      "textBindingFingerprint": "2e35861277bdd177df5239c6def96026f80359621318209bff4bb689e8aed1cf"
+    },
+    {
+      "questionUid": "qid_v1_f1dd2417bc44b78d830b0c9c2bae25504642cd5d8fa5d489fb5554e557114d04",
+      "sourceOrdinal": 5,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-058",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7113685c8e063fe6b2b62152284751bf13b94af02aa31e8293da716624b2b8ce",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정규분포",
+        "change": "한쪽 누적확률로 표준편차를 추정하고 반대쪽 꼬리 계산",
+        "decisiveStep": "표준화 식의 역산",
+        "problemVisual": "EXEMPT — 두 누적확률과 미지의 표준편차만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 표준화 식의 역산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "두 누적확률과 미지의 표준편차",
+        "goal": "$X$가 정규분포 $\\mathrm{N}(30,\\sigma^2)$을 따르고 $P(X\\le36)=0.9772$일 때 $P(X\\ge33)$을 구하시오. 단, $\\sigma>0$이고 표준정규분포를 따르는 $Z$에 대하여 $P(Z\\le2)=0.9772$, $P(Z\\le1)=0.8413$으로 계산한다.",
+        "method": "표준화 식의 역산",
+        "condition": "$X$가 정규분포 $\\mathrm{N}(30,\\sigma^2)$을 따르고 $P(X\\le36)=0.9772$일 때 $P(X\\ge33)$을 구하시오. 단, $\\sigma>0$이고 표준정규분포를 따르는 $Z$에 대하여 $P(Z\\le2)=0.9772$, $P(Z\\le1)=0.8413$으로 계산한다."
+      },
+      "textBindingFingerprint": "9260279626bcd3b16cb94e24f584068a8855009ca56914b8fcbee19e68765815"
+    },
+    {
+      "questionUid": "qid_v1_424796fc8068eb8adb385dff2a00dbb73a91bd2ebf0038647518ebba6acf182e",
+      "sourceOrdinal": 6,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H22-PS-05",
+        "standardUnit": "확률분포",
+        "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+        "subUnit": "정규분포",
+        "rpmPrimaryRecordId": "H2-PS-RPM-058",
+        "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+        "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2ad7fa403fb96e2774c40cc1fb112067c99c67c3502027136627ff0680a74af4",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "정규분포",
+        "change": "두 구간의 공통 경계를 서로 다른 일차식으로 바꿈",
+        "decisiveStep": "표준점수의 일치와 일차방정식",
+        "problemVisual": "EXEMPT — 두 분포의 누적확률 등식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 표준점수의 일치와 일차방정식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "두 분포의 누적확률 등식",
+        "goal": "$X,Y$가 각각 정규분포 $\\mathrm{N}(20,4^2)$, $\\mathrm{N}(42,6^2)$을 따른다. $P(X\\le k+2)=P(Y\\ge 2k-1)$일 때 실수 $k$의 값을 구하시오.",
+        "method": "표준점수의 일치와 일차방정식",
+        "condition": ""
+      },
+      "textBindingFingerprint": "36903d14415daea238a966f521734b96fdb8bea26738ac5a00bf078198262300"
+    }
+  ]
+}

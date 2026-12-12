@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-f98decd6a1ad420e-v1",
+  "examUid": "비상_공통수학2_집합_중단원학습점검_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학2_집합_중단원학습점검_고1_유사.js",
+  "expectedSourceBlobSha1": "f98decd6a1ad420e55de46255f0b29d784b0e1bc",
+  "expectedQuestionCount": 3,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학2/비상_공통수학2_집합_중단원학습점검_고1.js",
+    "sourceCount": 11,
+    "sourceGitBlobSha": "2db1c72ae1dde5803364b15748a5bba372e17ddf",
+    "selectedOrdinals": [
+      3,
+      4,
+      5
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_8a770862c8432acad5af25a0c4c1837ab0901f085622a4b5b195d1c8ffc9f03d",
+      "sourceOrdinal": 1,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-05",
+        "standardUnit": "집합",
+        "subUnitKey": "H22-C2-05-CORE",
+        "subUnit": "집합 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-237",
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ad7d1479e3427d97065fc72b26aa00a4090a35818fbbcf1b0d284deac967b41e",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "교집합과 합집합",
+        "change": "나열식과 배수 조건을 함께 제시하고 연산 순서 변경",
+        "decisiveStep": "유한 원소의 직접 나열",
+        "problemVisual": "EXEMPT — 전체집합과 원소 조건만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 유한 원소의 직접 나열 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "전체집합과 원소 조건",
+        "goal": "전체집합 $U=\\{1,2,3,4,5,6,7,8\\}$에서 $A$는 짝수의 집합, $B=\\{2,3,5,7\\}$이다. 다음 집합을 구하시오.\n⑴ $(A\\cup B)^c$   ⑵ $A^c\\cap B$   ⑶ $A-B$",
+        "method": "유한 원소의 직접 나열",
+        "condition": ""
+      },
+      "textBindingFingerprint": "7b9351803a968eda991c7d643a08e8ab1a449f48b00ab86c66e9baed02f211eb"
+    },
+    {
+      "questionUid": "qid_v1_63f989b466ad4df58432f7f90eaeb03a57933611861f32e3b20fda9c3046885c",
+      "sourceOrdinal": 2,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-05",
+        "standardUnit": "집합",
+        "subUnitKey": "H22-C2-05-CORE",
+        "subUnit": "집합 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-236",
+        "problemTypeKey": "PT_SET_INCLUSION",
+        "templateKey": "TPL_INCLUSION_PARAMETER",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e0ea6547df46fe68ef84ca4ca59fd7b420e7e8ebe4c9d3d1bcda649acb5d9e52",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "집합의 포함 관계",
+        "change": "같은 집합을 포함 관계와 원소 수로 표현",
+        "decisiveStep": "후보 대입 후 중복 배제",
+        "problemVisual": "EXEMPT — 세 원소와 매개변수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 후보 대입 후 중복 배제 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "세 원소와 매개변수",
+        "goal": "실수 $a$에 대하여 $A=\\{1,a,a+2\\}$, $B=\\{1,3,5,8\\}$이다. $A\\subseteq B$이고 $A$의 원소가 $3$개일 때 $a$를 구하시오.",
+        "method": "후보 대입 후 중복 배제",
+        "condition": "실수 $a$에 대하여 $A=\\{1,a,a+2\\}$, $B=\\{1,3,5,8\\}$이다. $A\\subseteq B$이고 $A$의 원소가 $3$개일 때 $a$를 구하시오."
+      },
+      "textBindingFingerprint": "4bc003c406de5c44466e6c7f1e2f5b652eed8df8597eb089480b87c718ba228f"
+    },
+    {
+      "questionUid": "qid_v1_2646dd6539be7edab9fa17b877081e10505ad94a1d9597073ffa179dca0447e9",
+      "sourceOrdinal": 3,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학2",
+        "standardUnitKey": "H22-C2-05",
+        "standardUnit": "집합",
+        "subUnitKey": "H22-C2-05-CORE",
+        "subUnit": "집합 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-237",
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b2209c6e6a10397d3fff74755e3a094759c41a81c451ec7bab2bee19415f651f",
+      "mathReview": {
+        "method": "독립 블라인드 재풀이",
+        "result": "일치",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "교집합과 합집합",
+        "change": "합집합과 한쪽 차집합으로 두 집합을 동시에 복원",
+        "decisiveStep": "부분집합별 원소 분리",
+        "problemVisual": "EXEMPT — 세 영역의 원소 목록만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 부분집합별 원소 분리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "세 영역의 원소 목록",
+        "goal": "두 집합 $A,B$에 대하여 $A\\cup B=\\{1,2,3,4,5,6\\}$, $A-B=\\{1,4\\}$, $A\\cap B=\\{2,6\\}$이다. $A$와 $B$를 각각 구하시오.",
+        "method": "부분집합별 원소 분리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "c846289e73e3ecafd974627407d8e684c6f313daf08e744b2a3879a687ab2587"
+    }
+  ]
+}
