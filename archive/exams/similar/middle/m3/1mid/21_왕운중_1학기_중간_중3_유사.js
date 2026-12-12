@@ -443,7 +443,7 @@ window.questionBank = [
       "실수와 무리수의 대소 비교"
     ],
     "wide": false,
-    "content": "부등식 $\\frac{\\sqrt{3(n - 1)}}{2} < 6$을 만족시키는 자연수 $n$은 모두 몇 개인가? [4점]",
+    "content": "부등식 $5 \\le \\frac{\\sqrt{3(n - 1)}}{2} < 6$을 만족시키는 자연수 $n$은 모두 몇 개인가? [4점]",
     "choices": [
       "$12$개",
       "$13$개",
@@ -452,7 +452,7 @@ window.questionBank = [
       "$16$개"
     ],
     "answer": "③",
-    "solution": "각 변에 $2$를 곱한 뒤 양수이므로 각 변을 제곱한다.\n\n$$\\begin{aligned} 10 \\le \\sqrt{3(n - 1)} < 12 &\\implies 100 \\le 3n - 3 < 144 \\ &\\implies 103 \\le 3n < 147 \\ &\\implies 34.33\\cdots \\le n < 49 \\end{aligned}$$\n\n만족하는 자연수 $n$은 $35, 36, \\dots, 48$이므로 $48 - 35 + 1 = 14$개이다. 따라서 정답은 ③이다.",
+    "solution": "각 변에 $2$를 곱하면\n$10\\le\\sqrt{3(n-1)}<12$이다.\n각 변이 양수이므로 제곱하면\n$100\\le 3(n-1)<144$이다.\n따라서 $103\\le 3n<147$이므로\n$\\dfrac{103}{3}\\le n<49$이다.\n\n조건을 만족하는 자연수는 $35$부터 $48$까지이므로 모두 $48-35+1=14$개이다. 따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

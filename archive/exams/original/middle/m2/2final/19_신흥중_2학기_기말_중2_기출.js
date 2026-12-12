@@ -1721,8 +1721,8 @@ window.questionBank = [
     "decisiveStep": "다시A로오는 조건을 합4,8,12로나누어 순서쌍수를 더하고 확률비를 구한다.",
     "projectionStatus": "PROJECTION_UNMATERIALIZED",
     "projectionReason": "CREATE semantic mapping is recorded; exact ACTIVE PT/TPL projection for this structure was not established in this pass (cyclic square movement).",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "metaNullReason": "CREATE semantic mapping is recorded; exact ACTIVE PT/TPL projection for this structure was not established in this pass (cyclic square movement).",
     "crossConceptKeys": [
       "CC_NUMBER_DIVISOR_MULTIPLE"

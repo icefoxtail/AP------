@@ -2,6 +2,10 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ArchiveItem4Slot=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const SLOTS=['given','goal','method','condition'];
+  const M2S2_HOLD_SUBJECTS=new Map([
+    ['qid_v1_fd38acbc6175aaf889113ee736396df076128e008d2984a3ff169bc4d2831fcf',['original/middle/m2/2final/18_연향중_2학기_기말_중2_수학.js',13]],
+    ['qid_v1_5ea7778dbac6e3f48afc272885bbd1807cd92b8ddb2dbd79e4f55f6dc85f02ce',['original/middle/m2/2mid/20_금당중_2학기_중간_중2_수학.js',2]],
+  ]);
   const M1S2_PROBLEM_SUBJECTS=new Map([["qid_v1_dda907fccf6844e209f2f909dacdb1ea30f2d76c258a72b76fd246c3655f4140",["original/middle/m1/2final/24_향림중_2학기_기말_중1_기출.js",13]],["qid_v1_b0046185c909143e8665ec134015703f04e8b0d17904e06717055b7771e63e15",["original/middle/m1/2final/25_팔마중_2학기_기말_중1_기출.js",17]],["qid_v1_a989f82a87d00dc1ec8c7d552fa21572235abfe58518c41fc7f95001ec9d689e",["original/middle/m1/2final/25_풍덕중_2학기_기말_중1_기출.js",18]],["qid_v1_7f4235f2620956516dfafbb36f1947f7edfe47aef1292379105eb747ba511fe3",["original/middle/m1/2final/25_풍덕중_2학기_기말_중1_기출.js",19]],["qid_v1_04a3307fa2f22f54255d293e5f2159fec8ae31d99a2c3188c242dd96b710d6e6",["original/middle/m1/2mid/23_향림중_2학기_중간_중1_기출.js",6]],["qid_v1_ebdae8cefdff3298308be0484ffbfd39d3a23075360265b27fd7b43f25af0b9c",["original/middle/m1/2mid/26_팔마중_2학기_중간_중1_기출.js",6]],["qid_v1_0292dec1b0304cd70882882526d8b57b86e2ab60a53d14a7c6aadcbc3e1f2246",["original/middle/m1/2mid/26_팔마중_2학기_중간_중1_기출.js",8]]]);
   function createIndex(data){
     if(data?.schemaVersion!=='archive-item-4slot-runtime-v1'||!Array.isArray(data.records))throw Error('FOUR_SLOT_INDEX_INVALID');
@@ -25,9 +29,9 @@
       if(r.sourceBinding==='M2S2_SOURCE_HOLD_RESOLUTION'){
         const ref=r.sourceHoldResolutionRef;
         const receiptPrefix='archive/data/item-4slot-receipts/m2s2-source-hold-resolution-v1/'+r.questionUid+'-';
-        if(r.questionUid!=='qid_v1_fd38acbc6175aaf889113ee736396df076128e008d2984a3ff169bc4d2831fcf'||
-           r.sourceArchiveFile!=='original/middle/m2/2final/18_연향중_2학기_기말_중2_수학.js'||
-           r.sourceOrdinal!==13||r.sourceDisplayNumber!==13||String(r.sourceQuestionNo)!=='13'||
+        const subject=M2S2_HOLD_SUBJECTS.get(r.questionUid);
+        if(!subject||r.sourceArchiveFile!==subject[0]||r.sourceOrdinal!==subject[1]||
+           r.sourceDisplayNumber!==subject[1]||String(r.sourceQuestionNo)!==String(subject[1])||
            !ref||typeof ref!=='object'||Array.isArray(ref)||Object.keys(ref).sort().join(',')!=='path,sha256'||
            typeof ref.path!=='string'||!ref.path.startsWith(receiptPrefix)||
            !/^[a-f0-9]{64}\.json$/.test(ref.path.slice(receiptPrefix.length))||

@@ -629,8 +629,8 @@ window.questionBank = [
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
-    "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -674,8 +674,8 @@ window.questionBank = [
     "subUnit": "확률의 뜻과 성질",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "crossConceptKeys": [
       "CC_COMBINATION"
     ],
