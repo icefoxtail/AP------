@@ -667,7 +667,7 @@ window.questionBank = [
   },
   {
     "id": 18,
-    "content": "[단답형 4] (가) $5^{a} = k^{b} = 7^{c}$, (나) $\\log b = \\log(5ac) - \\log(a+2c)$ 일 때, $k^{5}$ 의 값을 구하시오. [6점]",
+    "content": "[단답형 4] (가) $5^{a} = k^{b} = 7^{c}$, (나) $\\log b = \\log(5ac) - \\log(a+2c)$ 일 때, $k^{5}$의 값을 구하시오. (단, $k>0$이다.) [6점]",
     "choices": [
       " ",
       " ",
@@ -693,7 +693,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "<b>[밑의 범위]</b> 실수 지수의 거듭제곱을 다루는 통상적인 양의 밑 $k>0$의 범위에서 먼저 풀이한다.\\n<b>[Logical Anchor]</b> 지수 식을 상수로 두어 역수 관계를 유도한 후 로그 조건과 연립함.\\n$i) 역수 합 도출$\\n$b = \\frac{5ac}{a+2c} \\implies \\frac{1}{b} = \\frac{a+2c}{5ac} = \\frac{1}{5c} + \\frac{2}{5a}$\\n$ii) 로그 변환$\\n$5^a = k^b = 7^c = T$ 라 하면,\\n$a = \\log_5 T \\implies \\frac{1}{a} = \\log_T 5$\\n$b = \\log_k T \\implies \\frac{1}{b} = \\log_T k$\\n$c = \\log_7 T \\implies \\frac{1}{c} = \\log_T 7$\\n$iii) 관계식 대입$\\n$\\log_T k = \\frac{1}{5}\\log_T 7 + \\frac{2}{5}\\log_T 5$\\n$\\log_T k = \\log_T ( 7^{\\frac{1}{5}} \\cdot 5^{\\frac{2}{5}} ) = \\log_T ( 7 \\cdot 25 )^{\\frac{1}{5}} = \\log_T (175)^{\\frac{1}{5}}$\\n$k = (175)^{\\frac{1}{5}} \\implies k^5 = 175$\\n$\\therefore 175$\\n<b>[음의 밑도 허용하는 해석]</b> 발문에는 $k>0$이 따로 적혀 있지 않다. 음의 밑을 정수 지수에 허용하면, $b=2$, $T=175^{2/5}$, $a=\\log_5 T$, $c=\\log_7 T$, $k=-175^{1/5}$도 가능하다. 이때 $k^2=T$이고, $\\dfrac{1}{5c}+\\dfrac{2}{5a}=\\dfrac{\\log 7+2\\log5}{5\\log T}=\\dfrac12=\\dfrac1b$이므로 (나)도 만족한다. 이 경우 $k^5=-175$이다. 양의 밑을 사용하는 풀이에서는 제시된 정답 $175$를 얻는다.",
+    "solution": "(나)의 로그가 정의되므로 $b>0$, $ac>0$, $a+2c>0$이다. $a,c$는 부호가 같고 $a+2c>0$이므로 $a,c>0$이다.\\n$i) 역수 합 도출$\\n$b = \\frac{5ac}{a+2c} \\implies \\frac{1}{b} = \\frac{a+2c}{5ac} = \\frac{1}{5c} + \\frac{2}{5a}$\\n$ii) 로그 변환$\\n$5^a = k^b = 7^c = T$라 하면 $T>1$이다. $k>0$이고 $k^b=T>1$이므로 $k\\ne 1$이다.\\n$a = \\log_5 T \\implies \\frac{1}{a} = \\log_T 5$\\n$b = \\log_k T \\implies \\frac{1}{b} = \\log_T k$\\n$c = \\log_7 T \\implies \\frac{1}{c} = \\log_T 7$\\n$iii) 관계식 대입$\\n$\\log_T k = \\frac{1}{5}\\log_T 7 + \\frac{2}{5}\\log_T 5$\\n$\\log_T k = \\log_T ( 7^{\\frac{1}{5}} \\cdot 5^{\\frac{2}{5}} ) = \\log_T ( 7 \\cdot 25 )^{\\frac{1}{5}} = \\log_T (175)^{\\frac{1}{5}}$\\n$k = (175)^{\\frac{1}{5}} \\implies k^5 = 175$\\n$\\therefore 175$",
     "level": "중",
     "subUnitKey": "H22-A-01-EXPONENT_LOG",
     "subUnit": "exponent log",

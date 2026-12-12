@@ -699,7 +699,7 @@ window.questionBank = [
     "id": 17,
     "questionNumber": 17,
     "questionType": "객관식",
-    "content": "17. 이산확률변수 $X$에 대하여 $E(X)=9$, $V(X)=16$일 때, $E(aX+b)=29$, $V(bX+a)=64$를 만족시키는 두 양수 $a+b$의 값을 구하시오. [5.0점]",
+    "content": "17. 이산확률변수 $X$에 대하여 $E(X)=9$, $V(X)=16$일 때, $E(aX+b)=29$, $V(bX+a)=64$를 만족시키는 두 양수 $a$, $b$에 대하여 $a+b$의 값을 구하시오. [5.0점]",
     "choices": [
       "$3$",
       "$5$",
