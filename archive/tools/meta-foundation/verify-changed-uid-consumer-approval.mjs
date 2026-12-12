@@ -52,7 +52,7 @@ import { NATIVE_BASIC_PARENT_SCHEMA } from "./reviewed-native-basic-parent.mjs";
 import { BINDING_COURSE_CORRECTION_SCHEMA, BINDING_COURSE_CORRECTION_SCHEMA_V2, verifyBindingCourseCorrectionWithConsumer } from "./register-binding-course-correction.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, FIELD_SCOPE_SUBUNIT_ONLY, FIELD_SCOPE_TYPE_ONLY, TYPE_FIELD_STATUS, isSubUnitAmendmentRequest, isTypeAmendmentRequest } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, FIELD_SCOPE_STANDARD_ONLY, FIELD_SCOPE_SUBUNIT_ONLY, FIELD_SCOPE_TYPE_ONLY, TYPE_FIELD_STATUS, isScopeAmendmentRequest, isStandardScopeAmendmentRequest, isTypeAmendmentRequest } from "./register-type-judgment.mjs";
 import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged } from "./text-binding-lib.mjs";
 
 const require = createRequire(import.meta.url);
@@ -161,14 +161,17 @@ function deriveUnit(root, doc, file, catalogRowsOf) {
         expectedBlob: doc.expectedSourceBlobSha1, expectedQuestionCount: doc.expectedQuestionCount, request: doc,
         rows: doc.items.map(item => ({ ordinal: item.sourceOrdinal, uid: item.questionUid, unchanged: false })) };
     }
-    if (schema === SCHEMA.V2 && isSubUnitAmendmentRequest(doc)) {
+    if (schema === SCHEMA.V2 && isScopeAmendmentRequest(doc)) {
+      const standardScope = isStandardScopeAmendmentRequest(doc);
+      const fieldScope = standardScope ? FIELD_SCOPE_STANDARD_ONLY : FIELD_SCOPE_SUBUNIT_ONLY;
+      const spec = standardScope ? "standardScopeAmendment" : "subUnitAmendment";
       const item = doc.items[0], ordinal = item?.sourceOrdinal;
-      if (doc.scope !== "PARTIAL_UIDS" || doc.fieldScope !== FIELD_SCOPE_SUBUNIT_ONLY ||
+      if (doc.scope !== "PARTIAL_UIDS" || doc.fieldScope !== fieldScope ||
           doc.items.length !== 1 || !item?.questionUid || !Number.isSafeInteger(ordinal) ||
           !Number.isSafeInteger(doc.expectedQuestionCount) || ordinal < 1 || ordinal > doc.expectedQuestionCount ||
-          !item.before?.subUnitKey || !item.after?.subUnitKey || !item.after?.subUnit || !item.subUnitAmendment)
+          !item.before?.subUnitKey || !item.after?.subUnitKey || !item.after?.subUnit || !item[spec])
         fail("INVALID_REQUEST", "sub-unit amendment requires the exact prior and resulting sub-unit for one UID");
-      return { kind: "subunit-amendment", approvalType: DIRECT_JUDGMENT, exam: doc.examUid, sourceFile: doc.sourceArchiveFile,
+      return { kind: standardScope ? "standard-scope-amendment" : "subunit-amendment", approvalType: DIRECT_JUDGMENT, exam: doc.examUid, sourceFile: doc.sourceArchiveFile,
         expectedBlob: doc.expectedSourceBlobSha1, expectedQuestionCount: doc.expectedQuestionCount, request: doc,
         rows: [{ ordinal, uid: item.questionUid, unchanged: false, expect: { ...item.after, previousSubUnitKey: item.before.subUnitKey } }] };
     }
@@ -578,11 +581,13 @@ export function checkSubUnitAmendmentConsumer(consumer, unit, row) {
   const page = consumer.pageByUid.get(row.uid);
   if (!resolved || resolved.questionUid !== row.uid) return { reason: "UID_MISMATCH", detail: "source ordinal did not resolve to the reviewed UID" };
   if (!page || page.directSelectable !== true) return { reason: "NOT_DIRECT_SELECTABLE" };
-  const { subUnitKey, subUnit, previousSubUnitKey } = row.expect;
-  if (resolved.subUnitKey !== subUnitKey || resolved.subUnit !== subUnit || page.subUnitKey !== subUnitKey)
-    return { reason: "VALUE_MISMATCH", detail: "resolved and direct sub-unit must match the exact registered key and label" };
-  const hits = key => consumer.ProblemBankMeta.query(consumer.inventory, { subUnitKey: key }).some(item => item.uid === row.uid);
-  if (!hits(subUnitKey) || hits(previousSubUnitKey))
+  const { subUnitKey, previousSubUnitKey, standardCourse, standardUnitKey, ...labels } = row.expect;
+  const filters = { subUnitKey, ...(standardCourse ? { standardCourse, standardUnitKey } : {}) };
+  if (!Object.entries(filters).every(([field, expected]) => resolved[field] === expected && page[field] === expected) ||
+      !Object.entries(labels).every(([field, expected]) => resolved[field] === expected))
+    return { reason: "VALUE_MISMATCH", detail: "resolved and direct scope must match the exact registered keys and labels" };
+  const hits = query => consumer.ProblemBankMeta.query(consumer.inventory, query).some(item => item.uid === row.uid);
+  if (!hits(filters) || hits({ subUnitKey: previousSubUnitKey }))
     return { reason: "NOT_RETURNED_BY_PAGE_QUERY", detail: "expected the corrected filter to include the UID and the prior filter to exclude it" };
   return { uid: row.uid };
 }
@@ -825,16 +830,19 @@ export function verifyChangedUidConsumerApproval({ root, requestPaths = [], scop
       }
       continue;
     }
-    if (["direct-type-judgment", "subunit-amendment"].includes(unit.kind)) {
-      const subUnit = unit.kind === "subunit-amendment";
+    if (["direct-type-judgment", "subunit-amendment", "standard-scope-amendment"].includes(unit.kind)) {
+      const scopeAmendment = unit.kind !== "direct-type-judgment";
+      const standardScope = unit.kind === "standard-scope-amendment";
+      const countField = standardScope ? "standardScopeAmendments" : "subUnitAmendments";
+      const fieldScope = standardScope ? FIELD_SCOPE_STANDARD_ONLY : FIELD_SCOPE_SUBUNIT_ONLY;
       summary.approvalCreated = false; summary.newMetadataApprovals = 0;
-      if (subUnit) summary.subUnitAmendments = 0;
+      if (scopeAmendment) summary[countField] = 0;
       else { summary.directTypeApprovals = 0; summary.typeNotDisplayed = 0; }
       summary.expectedQuestionCount = unit.expectedQuestionCount;
       try {
         const replay = registerReviewedExamV2({ root, request: unit.request, write: false, verifyProjection: true });
-        const matchingScope = subUnit
-          ? replay.fieldScope === FIELD_SCOPE_SUBUNIT_ONLY && replay.subUnitAmendments === rows.length && replay.typeApprovals === 0
+        const matchingScope = scopeAmendment
+          ? replay.fieldScope === fieldScope && replay[countField] === rows.length && replay.typeApprovals === 0
           : replay.fieldScope === FIELD_SCOPE_TYPE_ONLY && replay.typeApprovals === rows.length;
         if (replay.status !== "PASS" || replay.replay !== true || !matchingScope ||
             replay.newMetadataApprovals !== 0 || replay.plannedPaths.length) throw Error("direct judgment replay/scope mismatch");
@@ -845,11 +853,11 @@ export function verifyChangedUidConsumerApproval({ root, requestPaths = [], scop
       }
       for (const row of rows) {
         summary.checked++; result.counts.checked++;
-        const checked = subUnit ? checkSubUnitAmendmentConsumer(consumer, unit, row) : checkTypeRow(consumer, unit, row);
+        const checked = scopeAmendment ? checkSubUnitAmendmentConsumer(consumer, unit, row) : checkTypeRow(consumer, unit, row);
         if (checked.reason) result.failures.push({ exam: unit.exam, qid: row.ordinal, uid: checked.uid || row.uid || "-", reason: checked.reason, detail: checked.detail || "" });
         else {
           summary.passed++; result.counts.passed++;
-          if (subUnit) summary.subUnitAmendments++;
+          if (scopeAmendment) summary[countField]++;
           else if (checked.typeNotDisplayed) summary.typeNotDisplayed++;
           else summary.directTypeApprovals++;
         }
@@ -899,7 +907,7 @@ export function renderSummary(result) {
   const c = result.counts;
   const preservation = result.exams.some(e => ["binding-course-correction", "identity-fingerprint-repair", "native-approval-preservation", "basic-approval-preservation", "native-authority-withdrawal"].includes(e.kind));
   const difficulty = result.exams.some(e => e.kind === "difficulty5-ratings");
-  const directJudgment = result.exams.some(e => ["direct-type-judgment", "subunit-amendment"].includes(e.kind));
+  const directJudgment = result.exams.some(e => ["direct-type-judgment", "subunit-amendment", "standard-scope-amendment"].includes(e.kind));
   const verification = preservation || difficulty || directJudgment;
   const lines = [verification ? "### Changed-UID consumer verification" : "### Changed-UID effective consumer approval", ""];
   if (result.status === "PASS") {
@@ -928,6 +936,8 @@ export function renderSummary(result) {
     lines.push(`  Direct type judgments shown as approved facets: ${e.directTypeApprovals ?? 0}; recorded but not shown (stem or choices changed since the row was registered): ${e.typeNotDisplayed ?? 0}; unit/difficulty/other approvals: 0.`);
   for (const e of result.exams.filter(e => e.kind === "subunit-amendment"))
     lines.push("  Sub-unit filters checked: " + (e.subUnitAmendments ?? 0) + ". New approvals: 0.");
+  for (const e of result.exams.filter(e => e.kind === "standard-scope-amendment"))
+    lines.push("  Standard scope filters checked: " + (e.standardScopeAmendments ?? 0) + ". New approvals: 0.");
   if (result.assignmentPending?.length) {
     const byExam = new Map();
     for (const r of result.assignmentPending) byExam.set(r.exam, [...(byExam.get(r.exam) || []), `Q${r.qid}`]);

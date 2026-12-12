@@ -39,6 +39,8 @@ import { validateCanonicalProjectionKeys } from "./rpm-active-resolver.mjs";
 export const DIRECT_JUDGMENT = "DIRECT_JUDGMENT";
 export const FIELD_SCOPE_TYPE_ONLY = "TYPE_ONLY";
 export const FIELD_SCOPE_SUBUNIT_ONLY = "SUBUNIT_ONLY";
+export const FIELD_SCOPE_STANDARD_ONLY = "STANDARD_SCOPE_ONLY";
+export const STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA = "archive-standard-scope-amendment-review-v1";
 export const SUBUNIT_AMENDMENT_REVIEW_SCHEMA = "archive-subunit-amendment-review-v1";
 export const TYPE_FIELD_STATUS = "approved_direct_judgment";
 export const TYPE_APPROVAL_SCHEMA = "archive-type-direct-judgment-approval-v1";
@@ -52,10 +54,11 @@ const META_FILE = "archive/data/question_metadata.json";
 const OVERWRITABLE_STATUS = new Set(["", "manual_review_pending", "projection_unmaterialized"]);
 const REQUEST_KEYS = new Set(["schemaVersion", "requestId", "examUid", "sourceArchiveFile", "expectedSourceBlobSha1", "expectedQuestionCount",
   "scope", "fieldScope", "approval", "registryChanges", "items"]);
-const APPROVAL_KEYS = new Set(["type", "metadataReviewed", "reviewPassCount", "approvedBy", "judge", "decisionRef", "resultSource", "evidenceRefs", "typeAmendment", "subUnitAmendment"]);
-const ITEM_KEYS = new Set(["questionUid", "sourceOrdinal", "before", "after", "rationale", "judge", "scope", "judgedFingerprints", "textBindingFingerprint", "evidenceRefs", "reason", "templateOnly", "templateGrade", "typeAmendment", "subUnitAmendment"]);
+const APPROVAL_KEYS = new Set(["type", "metadataReviewed", "reviewPassCount", "approvedBy", "judge", "decisionRef", "resultSource", "evidenceRefs", "typeAmendment", "subUnitAmendment", "standardScopeAmendment"]);
+const ITEM_KEYS = new Set(["questionUid", "sourceOrdinal", "before", "after", "rationale", "judge", "scope", "judgedFingerprints", "textBindingFingerprint", "evidenceRefs", "reason", "templateOnly", "templateGrade", "typeAmendment", "subUnitAmendment", "standardScopeAmendment"]);
 const TYPE_FIELDS = ["problemTypeKey", "templateKey"];
 const SUBUNIT_FIELDS = ["subUnitKey", "subUnit"];
+const STANDARD_SCOPE_FIELDS = ["standardCourse", "standardUnitKey", "standardUnit", ...SUBUNIT_FIELDS];
 const PLACEHOLDER = /^(?:-|none|null|n\/a|tbd|todo|\?+)$/i;
 const compact = value => String(value ?? "").normalize("NFC").replace(/\s/g, "");
 const empty = value => value === null || value === undefined || value === "";
@@ -91,7 +94,9 @@ export const typeFieldHoldsRegisteredValue = (registry, field, key) =>
 export const isDirectJudgmentRequest = req => req?.approval?.type === DIRECT_JUDGMENT;
 export const isTypeAmendmentRequest = req => isDirectJudgmentRequest(req) && req.approval.typeAmendment === true;
 export const isSubUnitAmendmentRequest = req => isDirectJudgmentRequest(req) && req.approval.subUnitAmendment === true;
-export const isScopedAmendmentRequest = req => isTypeAmendmentRequest(req) || isSubUnitAmendmentRequest(req);
+export const isStandardScopeAmendmentRequest = req => isDirectJudgmentRequest(req) && req.approval.standardScopeAmendment === true;
+export const isScopeAmendmentRequest = req => isSubUnitAmendmentRequest(req) || isStandardScopeAmendmentRequest(req);
+export const isScopedAmendmentRequest = req => isTypeAmendmentRequest(req) || isScopeAmendmentRequest(req);
 // The judgment is bound to the stem and choices of each question (text-v1 fingerprint `textBindingFingerprint`), nothing else: the
 // exam file's blob, figures, solution and answer may change after the judge looked. The lane is atomic per request, so one question
 // whose stem or choices differ refuses the whole request (the converter leaves such questions out beforehand).
@@ -102,19 +107,23 @@ function assertRequestShape(req, h) {
   for (const key of Object.keys(req)) if (!REQUEST_KEYS.has(key)) fail(`direct judgment request key not allowed: ${key}`);
   if (req.scope !== "PARTIAL_UIDS") fail("direct judgment requires scope PARTIAL_UIDS");
   const subUnit = isSubUnitAmendmentRequest(req);
-  const fieldScope = subUnit ? FIELD_SCOPE_SUBUNIT_ONLY : FIELD_SCOPE_TYPE_ONLY;
+  const standardScope = isStandardScopeAmendmentRequest(req);
+  const scopeType = subUnit || standardScope;
+  const fieldScope = subUnit ? FIELD_SCOPE_SUBUNIT_ONLY : standardScope ? FIELD_SCOPE_STANDARD_ONLY : FIELD_SCOPE_TYPE_ONLY;
   if (req.fieldScope !== fieldScope) fail("direct judgment requires fieldScope " + fieldScope);
   if (req.registrationMode !== undefined) fail("direct judgment cannot use a registrationMode");
   const approval = req.approval;
   for (const key of Object.keys(approval)) if (!APPROVAL_KEYS.has(key)) fail(`direct judgment approval key not allowed: ${key}`);
   if (approval.metadataReviewed !== true) fail("direct judgment requires metadataReviewed true");
   const type = isTypeAmendmentRequest(req);
-  const amendment = type || subUnit;
-  if (approval.typeAmendment !== undefined && (!type || subUnit)) fail("typeAmendment requires exclusive opt-in");
+  const amendment = type || scopeType;
+  if (Number(type) + Number(subUnit) + Number(standardScope) > 1) fail("amendment opt-ins are exclusive");
+  if (approval.typeAmendment !== undefined && !type) fail("typeAmendment must be true when present");
+  if (approval.standardScopeAmendment !== undefined && !standardScope) fail("standardScopeAmendment must be true when present");
   if (approval.subUnitAmendment !== undefined && !subUnit) fail("subUnitAmendment must be true when present");
   if (approval.reviewPassCount !== (amendment ? 2 : 1)) fail(amendment
     ? "scoped amendment reviewPassCount must be 2" : "direct judgment reviewPassCount must be 1");
-  if (amendment && req.registryChanges?.length) fail("scoped amendment requires existing registry keys and bindings");
+  if (scopeType && req.registryChanges?.length) fail("scope amendment requires existing registry keys and bindings");
   requireText(approval.approvedBy, "approvedBy");
   requireText(approval.judge, "approval.judge");
   const ref = approval.decisionRef;
@@ -122,16 +131,17 @@ function assertRequestShape(req, h) {
   const result = approval.resultSource;
   if (!result || !textOf(result.branch) || !/^[a-f0-9]{40}$/.test(result.commit || "") || !textOf(result.file)) fail("resultSource needs branch, 40-hex commit and file");
   if (!Array.isArray(req.items) || !req.items.length) fail("direct judgment items required");
-  if (subUnit && req.items.length !== 1) fail("sub-unit amendment requires one exact UID");
+  if (scopeType && req.items.length !== 1) fail("scope amendment requires one exact UID");
   for (const item of req.items) {
     for (const key of Object.keys(item)) if (!ITEM_KEYS.has(key)) fail(`direct judgment item key not allowed (type fields only): ${item.questionUid}.${key}`);
     if (item.templateOnly !== undefined && item.templateOnly !== true) fail(`templateOnly must be true when present: ${item.questionUid}`);
     if (item.templateGrade !== undefined && (item.templateOnly !== true || item.templateGrade !== TEMPLATE_DRAFT_STATUS))
       fail(`templateGrade is only "${TEMPLATE_DRAFT_STATUS}" and only with templateOnly: ${item.questionUid}`);
-    if ((!type && item.typeAmendment !== undefined) || (!subUnit && item.subUnitAmendment !== undefined))
+    if ((!type && item.typeAmendment !== undefined) || (!subUnit && item.subUnitAmendment !== undefined) ||
+        (!standardScope && item.standardScopeAmendment !== undefined))
       fail("amendment item requires the explicit approval opt-in");
     if (amendment) {
-      const spec = type ? item.typeAmendment : item.subUnitAmendment;
+      const spec = type ? item.typeAmendment : item.standardScopeAmendment ?? item.subUnitAmendment;
       const priorHash = type ? spec?.priorTypeStateSha256 : spec?.priorScopeStateSha256;
       if (!spec || Object.keys(spec).length !== 3 || !/^[a-f0-9]{64}$/.test(priorHash || "") ||
           !spec.authorReviewRef || !spec.independentReviewRef ||
@@ -270,20 +280,39 @@ function checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema
   return reviewers;
 }
 
-function checkSubUnitAmendment({ root, req, patch, question, row, tables, blob, h, issued }) {
+function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h, issued, aliases }) {
   const uid = patch.questionUid;
-  const fail = message => h.fail("sub-unit amendment " + message + ": " + uid);
-  const spec = patch.subUnitAmendment;
-  const scope = { curriculum: textOf(row.curriculum) || textOf(row.curriculumKey),
-    standardCourse: textOf(row.standardCourse) || textOf(row.courseKey), standardUnitKey: row.standardUnitKey };
-  if (blob !== req.expectedSourceBlobSha1 || !Object.values(scope).every(textOf) || !h.eq(scope, patch.scope) ||
+  const standardScope = isStandardScopeAmendmentRequest(req);
+  const label = standardScope ? "standard scope amendment" : "sub-unit amendment";
+  const fail = message => h.fail(label + " " + message + ": " + uid);
+  const spec = patch.standardScopeAmendment ?? patch.subUnitAmendment;
+  const keys = standardScope ? STANDARD_SCOPE_FIELDS : SUBUNIT_FIELDS;
+  const scope = {
+    curriculum: standardScope ? patch.scope?.curriculum : textOf(row.curriculum) || textOf(row.curriculumKey),
+    standardCourse: standardScope ? patch.after?.standardCourse : textOf(row.standardCourse) || textOf(row.courseKey),
+    standardUnitKey: standardScope ? patch.after?.standardUnitKey : row.standardUnitKey,
+  };
+  if (blob !== req.expectedSourceBlobSha1 || !["2015", "2022"].includes(scope.curriculum) ||
+      !Object.values(scope).every(textOf) || !h.eq(scope, patch.scope) ||
       question.standardCourse !== scope.standardCourse || question.standardUnitKey !== scope.standardUnitKey ||
-      question.standardUnit !== row.standardUnit) fail("requires the current source and exact unchanged course/unit");
-  if (!["before", "after"].every(side => patch[side] && Object.keys(patch[side]).length === SUBUNIT_FIELDS.length &&
-      SUBUNIT_FIELDS.every(key => textOf(patch[side][key]) && textOf(patch[side][key]) === patch[side][key])) ||
+      (!standardScope && question.standardUnit !== row.standardUnit)) fail("requires the current source and exact reviewed course/unit");
+  if (!["before", "after"].every(side => patch[side] && Object.keys(patch[side]).length === keys.length &&
+      keys.every(key => textOf(patch[side][key]) && textOf(patch[side][key]) === patch[side][key])) ||
       patch.before.subUnitKey === patch.after.subUnitKey ||
-      !SUBUNIT_FIELDS.every(key => row[key] === patch[issued ? "after" : "before"][key] && question[key] === patch.after[key]))
-    fail("requires an exact replacement with the source-embedded sub-unit");
+      !keys.every(key => row[key] === patch[issued ? "after" : "before"][key] && question[key] === patch.after[key]))
+    fail("requires an exact replacement with the source-embedded scope");
+  if (standardScope) {
+    const before = patch.before, after = patch.after;
+    const unit = tables.master.get(after.standardUnitKey);
+    const courseRelation = aliases.relation(before.standardCourse, after.standardCourse);
+    // A legacy row with explicit canonical curriculum/parent still needs the
+    // reviewed parent registrar. This correction changes only the display tuple.
+    if (row.curriculum || row.curriculumKey || row.courseKey || row.L1 || row.L2 ||
+        !["same", "successor"].includes(courseRelation) ||
+        unit?.keyType !== "standardUnitKey" || String(unit.status).toUpperCase() !== "ACTIVE" ||
+        unit.labelKo !== after.standardUnit)
+      fail("standard scope requires an unassigned canonical parent and an exact same-subject master unit");
+  }
   if (row.metadataStatus !== "approved_partial_with_explicit_holds" || row.metadataApprovalType || row.typeApproval?.amendment ||
       !TYPE_FIELDS.every(key => textOf(row[key])) ||
       !["standardUnit", "subUnit", "problemType", "template"].every(field => approvedType(row.fieldStatus?.[field])))
@@ -293,7 +322,7 @@ function checkSubUnitAmendment({ root, req, patch, question, row, tables, blob, 
     fail("prior row or protected values changed");
   const subUnit = tables.master.get(patch.after.subUnitKey);
   if (subUnit?.keyType !== "subUnitKey" || String(subUnit.status).toUpperCase() !== "ACTIVE" ||
-      subUnit.standardUnitKey !== scope.standardUnitKey || subUnit.labelKo !== patch.after.subUnit || row.L2 !== patch.after.subUnit)
+      subUnit.standardUnitKey !== scope.standardUnitKey || subUnit.labelKo !== patch.after.subUnit || (!standardScope && row.L2 !== patch.after.subUnit))
     fail("requires the active canonical sub-unit under the approved unit and matching L2");
   const canonical = validateCanonicalProjectionKeys({ problemTypeKey: row.problemTypeKey, templateKey: row.templateKey },
     { status: "ACTIVE", problemTypes: tables.pt, templates: tables.tpl, activePacks: tables.packs });
@@ -302,7 +331,8 @@ function checkSubUnitAmendment({ root, req, patch, question, row, tables, blob, 
     patch.after.subUnitKey, row.problemTypeKey]))) fail("requires an ACTIVE type binding in the exact replacement scope");
   const fp = textFingerprint(question);
   if (!fp || fp !== patch.textBindingFingerprint) fail("current text binding does not match");
-  const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema: SUBUNIT_AMENDMENT_REVIEW_SCHEMA, h, fail });
+  const reviewSchema = standardScope ? STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA : SUBUNIT_AMENDMENT_REVIEW_SCHEMA;
+  const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema, h, fail });
   const proof = { questionUid: uid, sourceOrdinal: patch.sourceOrdinal, before: patch.before, after: patch.after,
     scope, textBindingFingerprint: fp, priorScopeStateSha256: spec.priorScopeStateSha256, reviewers };
   if (issued && !h.eq(proof, issued)) fail("registered proof drift");
@@ -343,34 +373,38 @@ export function registerTypeJudgment(ctx) {
   const { fail: failWith, eq, safePath, json, digest } = h;
   const aliases = loadCourseAliases(root);
   assertRequestShape(req, h);
-  const subUnit = isSubUnitAmendmentRequest(req);
+  const scopeAmendment = isScopeAmendmentRequest(req);
+  const standardScope = isStandardScopeAmendmentRequest(req);
   const amendment = isScopedAmendmentRequest(req);
   const registryChanges = req.registryChanges || [];
   checkRegistryChanges(registryChanges, h);
   const source = req.sourceArchiveFile;
   const patches = new Map(req.items.map(item => [item.questionUid, item]));
-  const amendmentCounts = subUnit ? { subUnitAmendments: 1 } : {};
-  const consumerFields = { ...(subUnit ? amendmentCounts : { directTypeJudgment: req.items.length }), newMetadataApprovals: 0 };
+  const scopeCountField = standardScope ? "standardScopeAmendments" : "subUnitAmendments";
+  const scopeRecordsField = standardScope ? "standardScopeRecords" : "subUnitRecords";
+  const amendmentCounts = scopeAmendment ? { [scopeCountField]: 1 } : {};
+  const consumerFields = { ...(scopeAmendment ? amendmentCounts : { directTypeJudgment: req.items.length }), newMetadataApprovals: 0 };
 
   if (previous) {
     if (previous.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || previous.fieldScope !== req.fieldScope ||
         previous.approval?.type !== DIRECT_JUDGMENT || previous.approval.typeAmendment !== req.approval.typeAmendment ||
-        previous.approval.subUnitAmendment !== req.approval.subUnitAmendment || previous.metadataRegistrationStatus !== "REGISTERED" ||
+        previous.approval.subUnitAmendment !== req.approval.subUnitAmendment ||
+        previous.approval.standardScopeAmendment !== req.approval.standardScopeAmendment || previous.metadataRegistrationStatus !== "REGISTERED" ||
         previous.sourceArchiveFile !== source ||
         previous.scope !== req.scope || previous.expectedQuestionCount !== req.expectedQuestionCount ||
         previous.partialUidCount !== patches.size || previous.totalQuestions !== patches.size ||
-        !Array.isArray(previous.typeRecords) || previous.typeRecords.length !== (subUnit ? 0 : patches.size) ||
+        !Array.isArray(previous.typeRecords) || previous.typeRecords.length !== (scopeAmendment ? 0 : patches.size) ||
         previous.appliedRecords?.length || previous.runtimeRecords?.length || previous.appliedIdentityRecords?.length)
       failWith("direct judgment receipt scope/binding drift");
     const tables = h.lookup(h.registryPlan(root, [], h.evidenceRefs));
-    if (subUnit) {
+    if (scopeAmendment) {
       const patch = req.items[0], current = rows[patch.sourceOrdinal - 1], question = bank[patch.sourceOrdinal - 1];
       const id = ids.get(patch.questionUid);
-      if (previous.subUnitRecords?.length !== 1 || !previous.subUnitRecords[0] || previous.subUnitAmendments !== 1 ||
+      if (previous[scopeRecordsField]?.length !== 1 || !previous[scopeRecordsField][0] || previous[scopeCountField] !== 1 ||
           previous.newMetadataApprovals !== 0 || previous.sourceBlobSha1 !== blob || current?.questionUid !== patch.questionUid ||
           current.sourceOrdinal !== patch.sourceOrdinal || id?.sourceArchiveFile !== source || id.sourceOrdinal !== patch.sourceOrdinal ||
           !h.sourceUidMatches(question, current, id, patch.sourceOrdinal)) failWith("sub-unit amendment receipt scope/binding drift");
-      checkSubUnitAmendment({ root, req, patch, question, row: current, tables, blob, h, issued: previous.subUnitRecords[0] });
+      checkScopeAmendment({ root, req, patch, question, row: current, tables, blob, h, aliases, issued: previous[scopeRecordsField][0] });
     }
     for (const record of previous.typeRecords) {
       const patch = patches.get(record.questionUid);
@@ -390,7 +424,7 @@ export function registerTypeJudgment(ctx) {
     }
     return { status: "PASS", requestId: req.requestId, totalQuestions: patches.size, ...scopeFields, fieldScope: req.fieldScope, replay: true,
       plannedPaths: [], typeApprovals: previous.typeRecords.length, ...amendmentCounts, newMetadataApprovals: 0,
-      consumerSearchStatus: verifyProjection ? (subUnit ? "SUBUNIT_RECEIPT_VERIFIED" : "TYPE_FIELDS_VERIFIED") : "NOT_RUN", browserStatus: "NOT_RUN",
+      consumerSearchStatus: verifyProjection ? (scopeAmendment ? (standardScope ? "STANDARD_SCOPE_RECEIPT_VERIFIED" : "SUBUNIT_RECEIPT_VERIFIED") : "TYPE_FIELDS_VERIFIED") : "NOT_RUN", browserStatus: "NOT_RUN",
       ...(verifyProjection ? { consumerLanes: consumerFields } : {}) };
   }
   if (verifyProjection) failWith("registration receipt required before --verify-projection");
@@ -398,9 +432,25 @@ export function registerTypeJudgment(ctx) {
   checkDecisionDocument(root, req.approval.decisionRef, h);
 
   if (batch && registryChanges.length) failWith("a batched direct judgment cannot carry registryChanges");
+  const currentPlan = !batch && (amendment || !registryChanges.length) ? h.registryPlan(root, [], h.evidenceRefs) : null;
+  if (isTypeAmendmentRequest(req) && registryChanges.length) {
+    const change = registryChanges[0], match = change.match;
+    const item = req.items[0], after = change.after;
+    const current = h.lookup(currentPlan);
+    const pt = current.pt.get(item.after?.problemTypeKey);
+    const owner = current.packs.get(pt?.ownerPack);
+    const expected = { ...item.scope, problemTypeKey: pt?.problemTypeKey };
+    if (registryChanges.length !== 1 || req.items.length !== 1 || !owner ||
+        change.path !== owner.base + "/bindings.json" || change.collection !== "bindings" ||
+        !eq(match, expected) || !Object.entries(expected).every(([key, value]) => after?.[key] === value) ||
+        after.ownerPack !== pt.ownerPack ||
+        !eq(after.supportingQuestionUids, [item.questionUid]) || after.supportingItemCount !== 1 ||
+        !after.subUnitKey || current.master.get(after.subUnitKey)?.labelKo !== after.subUnitLabelKo)
+      failWith("type amendment permits one reviewed ACTIVE binding for its exact existing replacement type");
+  }
   const plan = registryChanges.length ? h.registryPlan(root, registryChanges, h.evidenceRefs) : null;
-  const tables = batch ? batch.tables(() => h.lookup(h.registryPlan(root, [], h.evidenceRefs))) : h.lookup(plan || h.registryPlan(root, [], h.evidenceRefs));
-  const typeRecords = [], subUnitRecords = [], bindingCounts = { exact: 0, content: 0, stale: 0 };
+  const tables = batch ? batch.tables(() => h.lookup(h.registryPlan(root, [], h.evidenceRefs))) : h.lookup(plan || currentPlan);
+  const typeRecords = [], scopeRecords = [], bindingCounts = { exact: 0, content: 0, stale: 0 };
   for (const patch of req.items.slice().sort((a, b) => a.sourceOrdinal - b.sourceOrdinal)) {
     const uid = patch.questionUid, i = patch.sourceOrdinal - 1;
     const current = rows[i], id = ids.get(uid), q = JSON.parse(JSON.stringify(bank[i]));
@@ -411,8 +461,8 @@ export function registerTypeJudgment(ctx) {
     // The decisive-step sentence is the evidence the decision requires: no sentence, no registration.
     const rationale = textOf(patch.rationale);
     if (rationale.length < 6 || PLACEHOLDER.test(rationale)) failWith(`rationale (decisive solution step) required: ${uid}`);
-    if (subUnit) {
-      subUnitRecords.push(checkSubUnitAmendment({ root, req, patch, question: q, row: current, tables, blob, h }));
+    if (scopeAmendment) {
+      scopeRecords.push(checkScopeAmendment({ root, req, patch, question: q, row: current, tables, blob, h, aliases }));
       Object.assign(current, patch.after);
       continue;
     }
@@ -540,12 +590,12 @@ export function registerTypeJudgment(ctx) {
   const outputDigests = [...output].filter(([file, text]) => file !== META_FILE &&
     (!fs.existsSync(safePath(root, file)) || fs.readFileSync(safePath(root, file), "utf8").replaceAll("\r\n", "\n") !== text))
     .map(([file, text]) => ({ path: file, sha256: digest(text) }));
-  const totalQuestions = typeRecords.length + subUnitRecords.length;
+  const totalQuestions = typeRecords.length + scopeRecords.length;
   const receipt = { schemaVersion: "archive-reviewed-exam-meta-registration-v2", requestId: req.requestId, requestSha256, examUid: req.examUid,
     sourceArchiveFile: source, sourceBlobSha1: blob, sourceRawSha256: digest(bytes), approval: req.approval, fieldScope: req.fieldScope,
     metadataRegistrationStatus: "REGISTERED", examFinalQaStatus: "NOT_EVALUATED_BY_REGISTRAR", consumerSearchStatus: "NOT_RUN",
     totalQuestions, registryChanges, typeApprovals: typeRecords.length, ...amendmentCounts, newMetadataApprovals: 0, rowBindingCounts: bindingCounts,
-    ...(subUnit ? { subUnitRecords } : {}),
+    ...(scopeAmendment ? { [scopeRecordsField]: scopeRecords } : {}),
     appliedRecords: [], appliedIdentityRecords: [], fingerprintRepairs: [], runtimeRecords: [], typeRecords, outputDigests, ...scopeFields };
   output.set(receiptPath, json(receipt));
   const changed = [...output].filter(([file, text]) => !fs.existsSync(safePath(root, file)) || fs.readFileSync(safePath(root, file), "utf8").replaceAll("\r\n", "\n") !== text);

@@ -33,7 +33,7 @@ import { isPartialSubsetPreservation, validatePartialSubsetPreservation } from "
 import { isUnambiguousLegacySourceUidAlias } from "../intelligence/question-identity-contract.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, nativeAuthorityHoldState, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, isScopedAmendmentRequest, isSubUnitAmendmentRequest, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, isScopedAmendmentRequest, isStandardScopeAmendmentRequest, isSubUnitAmendmentRequest, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment } from "./register-type-judgment.mjs";
 
 const CANON = "archive/data/meta-foundation/canonical";
 const INDEX = `${CANON}/registry_index.json`;
@@ -2156,6 +2156,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     fail(isScopedAmendmentRequest(req) ? "DIRECT_JUDGMENT amendment count must be 2" : "DIRECT_JUDGMENT count must be 1");
   if (req.approval.typeAmendment !== undefined && !isTypeAmendmentRequest(req)) fail("type amendment requires the explicit direct judgment opt-in");
   if (req.approval.subUnitAmendment !== undefined && !isSubUnitAmendmentRequest(req)) fail("sub-unit amendment requires the explicit direct judgment opt-in");
+  if (req.approval.standardScopeAmendment !== undefined && !isStandardScopeAmendmentRequest(req)) fail("standard scope amendment requires the explicit direct judgment opt-in");
   requireText(req.approval.approvedBy, "approvedBy");
   const evidenceRefs = refs => {
     if (!Array.isArray(refs) || !refs.length) fail("evidenceRefs required");

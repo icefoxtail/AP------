@@ -9,7 +9,7 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { registerReviewedExamV2, receiptRecordMatchesRow } from "../archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs";
-import { DIRECT_JUDGMENT, TYPE_FIELD_STATUS, DECISION_DOCUMENT, TYPE_AMENDMENT_REVIEW_SCHEMA, SUBUNIT_AMENDMENT_REVIEW_SCHEMA, subUnitAmendmentStateSha256, typeAmendmentStateSha256 } from "../archive/tools/meta-foundation/register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, TYPE_FIELD_STATUS, DECISION_DOCUMENT, TYPE_AMENDMENT_REVIEW_SCHEMA, STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA, SUBUNIT_AMENDMENT_REVIEW_SCHEMA, subUnitAmendmentStateSha256, typeAmendmentStateSha256 } from "../archive/tools/meta-foundation/register-type-judgment.mjs";
 import { classifyMetaBinding, textFingerprint } from "../archive/tools/meta-foundation/text-binding-lib.mjs";
 import { createTypeBatch, isTypeBatchRequest } from "../archive/tools/meta-foundation/register-type-batch.mjs";
 import { questionMetadataText, SHARD_DIR, shardKey, splitMetadataFile, syncMetadataShards } from "../archive/tools/meta-foundation/question-metadata-format.mjs";
@@ -277,6 +277,45 @@ test("a reviewed sub-unit amendment only corrects the two legacy scope values", 
   f.put(META, questionMetadataText(altered));
   syncMetadataShards(f.root);
   assert.throws(() => f.run(req), /protected values changed/);
+});
+
+test("a standard scope amendment keeps prior approvals and sets only the exact source display scope", t => {
+  const before = { standardCourse: COURSE, standardUnitKey: "OLD", standardUnit: "옛 단원",
+    subUnitKey: "OLD_SUB", subUnit: "옛 소단원" };
+  const after = { standardCourse: COURSE, standardUnitKey: "UNIT_X", standardUnit: "단원",
+    subUnitKey: "SUB_X", subUnit: "소단원" };
+  const f = fixture(t, { rowMutations: { 4: { ...before, metadataStatus: "approved_partial_with_explicit_holds",
+    reviewStatus: "reviewed_hold", fieldStatus: { standardUnit: "approved_source", subUnit: "approved_source",
+      problemType: "approved_review2", template: "approved_review2" } } } });
+  Object.assign(f.questions[3], after);
+  const text = "window.questions = " + JSON.stringify(f.questions) + ";\n";
+  f.put("archive/exams/" + SOURCE, text);
+  const tax = f.read(f.base + "/taxonomy.json");
+  tax.templates.find(tpl => tpl.templateKey === "TPL_A").ownerPack = "TEST_PACK";
+  f.put(f.base + "/taxonomy.json", tax);
+  const initial = f.rows();
+  const item = f.item(4, after, { before, scope: { curriculum: "2022", standardCourse: COURSE, standardUnitKey: "UNIT_X" } });
+  const evidenceRefs = ["AUTHOR", "INDEPENDENT"].map(role => {
+    const name = "docs/standard-" + role + ".json";
+    const doc = { schemaVersion: STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA, role, reviewer: "fixture-" + role,
+      sourceArchiveFile: SOURCE, records: [item] };
+    f.put(name, doc);
+    return { path: name, sha256: hash(j(doc)) };
+  });
+  item.evidenceRefs = evidenceRefs;
+  item.standardScopeAmendment = { priorScopeStateSha256: subUnitAmendmentStateSha256(initial[3]),
+    authorReviewRef: evidenceRefs[0], independentReviewRef: evidenceRefs[1] };
+  const req = f.request([item], { expectedSourceBlobSha1: blob(text), fieldScope: "STANDARD_SCOPE_ONLY" });
+  Object.assign(req.approval, { standardScopeAmendment: true, reviewPassCount: 2, evidenceRefs });
+  const extra = structuredClone(req);
+  extra.items[0].after.L2 = "별도 권한";
+  assert.throws(() => f.run(extra, { write: true }), /source-embedded scope/);
+  assert.equal(isTypeBatchRequest(req), false);
+  const result = f.run(req, { write: true });
+  assert.equal(result.standardScopeAmendments, 1);
+  assert.equal(result.newMetadataApprovals, 0);
+  assert.deepEqual(f.rows(), initial.map(row => row.questionUid === item.questionUid ? { ...row, ...after } : row));
+  assert.equal(f.run(req, { verifyProjection: true }).replay, true);
 });
 
 test("explicit hold counters are recomputed, row-level counters are not touched", t => {

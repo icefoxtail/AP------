@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-root-real-display-64-20261212",
+  "requestSha256": "d02c96a1875c082ff4b0c7d1ee969d10ad9a298bb1a8e66936f5de55269ecd16",
+  "examUid": "22_팔마고_1학기_중간_고2_수학I",
+  "sourceArchiveFile": "original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js",
+  "sourceBlobSha1": "d8812f2610af97daa796efd7082a960ce7570a09",
+  "sourceRawSha256": "52076feb1d2a36203326b96bc79a2eec9d4e5bdfc876b7430b19cbb09320fc44",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 2,
+    "typeAmendment": true,
+    "approvedBy": "수학I 거듭제곱근 실수 조건 제작·독립 판단",
+    "judge": "codex-exec-w2-current",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 학년이 달라도 같은 형태의 유형은 기존 키를 재사용하고 그 학년 연결을 추가한다"
+    },
+    "resultSource": {
+      "branch": "codex/w3-ops-closeout-20261212",
+      "commit": "0e06dd134105d7d8f81c330dd5bf5bf41d28b495",
+      "file": "archive/exams/original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js"
+    },
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/w2-root-real-display-64-20261212/author.json",
+        "sha256": "e7cbcd0758e57267c49088b9f96fa062c0badaf4b5a50dfd71bf79408669b691"
+      },
+      {
+        "path": ".archive-meta-register/evidence/w2-root-real-display-64-20261212/independent.json",
+        "sha256": "794cfae05f3f9b8900a61eddcc3becae973f6710432f3a0e1699de47473bac14"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/bindings.json",
+      "collection": "bindings",
+      "match": {
+        "curriculum": "2015",
+        "standardCourse": "수학I",
+        "standardUnitKey": "H15-M1-01",
+        "subUnitKey": "H15-M1-01-EXPONENT",
+        "problemTypeKey": "PT_H22A_01_ROOT_REAL"
+      },
+      "before": null,
+      "after": {
+        "curriculum": "2015",
+        "standardCourse": "수학I",
+        "standardUnitKey": "H15-M1-01",
+        "subUnitKey": "H15-M1-01-EXPONENT",
+        "problemTypeKey": "PT_H22A_01_ROOT_REAL",
+        "subUnitLabelKo": "지수의 뜻과 성질",
+        "supportingItemCount": 1,
+        "supportingQuestionUids": [
+          "qid_v1_a5226f0cb0eef90ebdee0a541cd46c60957902a85e25cdbd0dc8a0d3ced6a700"
+        ],
+        "status": "ACTIVE",
+        "ownerPack": "ALGEBRA_2022"
+      },
+      "evidenceRefs": [
+        {
+          "path": ".archive-meta-register/evidence/w2-root-real-display-64-20261212/author.json",
+          "sha256": "e7cbcd0758e57267c49088b9f96fa062c0badaf4b5a50dfd71bf79408669b691"
+        },
+        {
+          "path": ".archive-meta-register/evidence/w2-root-real-display-64-20261212/independent.json",
+          "sha256": "794cfae05f3f9b8900a61eddcc3becae973f6710432f3a0e1699de47473bac14"
+        }
+      ]
+    }
+  ],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 0,
+    "content": 0,
+    "stale": 1
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_a5226f0cb0eef90ebdee0a541cd46c60957902a85e25cdbd0dc8a0d3ced6a700",
+      "sourceArchiveFile": "original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js",
+      "sourceOrdinal": 10,
+      "problemTypeKey": "PT_H22A_01_ROOT_REAL",
+      "templateKey": "TPL_H22A_01_ROOT_REAL_068",
+      "fieldStatus": {
+        "problemType": "approved_review2",
+        "template": "approved_review2"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 2,
+        "requestId": "w2-root-real-display-64-20261212",
+        "judge": "codex-exec-w2-current",
+        "rationale": "n≥2에서 n이 홀수이면 실근은 항상 하나다. 실근이 두 개인 경우는 짝수 n에서 피제곱수 (9−n)(n+2)>0일 때뿐이며, 따라서 n=2,4,6,8 네 개로 답은 ②다. 실근의 개수를 정하는 결정 단계는 지수의 정수해 탐색이나 근의 정수성 대신 거듭제곱근의 실수 존재 조건과 양·음 판별에 있다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학I",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "bc6ce95471d891c30aa20deba103c7da50c45fe19a80227c78c0631a684d0338",
+        "judgedContentFingerprint": "87061d73909c3ba21a427f6b3b0b892055b7e29f19405e2e5750784662816faf",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "ea6132c4f3af57b9d3dde752711f6f7ae07139e4e43dfe6babc062b1d24b9f30",
+        "resultSource": {
+          "branch": "codex/w3-ops-closeout-20261212",
+          "commit": "0e06dd134105d7d8f81c330dd5bf5bf41d28b495",
+          "file": "archive/exams/original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 학년이 달라도 같은 형태의 유형은 기존 키를 재사용하고 그 학년 연결을 추가한다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-root-real-display-64-20261212.json",
+        "priorType": {
+          "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
+          "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT",
+          "problemTypeStatus": "approved_review2",
+          "templateStatus": "approved_review2"
+        },
+        "amendment": {
+          "priorTypeStateSha256": "2dd6ec248b6f8f912b23dd49938e7740d9f62535478b71fb729e77b823838b85",
+          "priorValues": {
+            "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
+            "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT"
+          },
+          "unchangedRowSha256": "2f21ff25e08a92420a3975c9c6ea2918530d97435196b106c472cd7045633fec",
+          "reviewers": [
+            {
+              "role": "AUTHOR",
+              "reviewer": "codex-exec-w2-current",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-root-real-display-64-20261212/author.json",
+                "sha256": "e7cbcd0758e57267c49088b9f96fa062c0badaf4b5a50dfd71bf79408669b691"
+              }
+            },
+            {
+              "role": "INDEPENDENT",
+              "reviewer": "codex-root-independent-real-root-math",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-root-real-display-64-20261212/independent.json",
+                "sha256": "794cfae05f3f9b8900a61eddcc3becae973f6710432f3a0e1699de47473bac14"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+      "sha256": "318b15aa926da121c6e0a9a675c36fb6ffcd46dc279f2e3fac31f683f59d2429"
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+      "sha256": "5ec2031646bce299ac99ea785062a7259ff079521ddd9d32e0e0209fbee24ab7"
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/meta_foundation_compiled.json",
+      "sha256": "3aba465d906e476cfefe5832e0dbd1158fef428132138cde63993adb95142645"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/registry_index.json",
+      "sha256": "b23068a600852809385557d261418ff61bc678becc149d9f30e0bf1642d3db45"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/bindings.json",
+      "sha256": "b960005b1da4096fd571a05f42af757650a49a6195d3f255c227756456eae5ac"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/algebra-2022/pack.json",
+      "sha256": "1cd49edb3b55f3e60182bec1df96c9dc90305e70a0c75f5ad7c5017834679218"
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/algebra-2022-v1.json",
+      "sha256": "5e2bf58566aae304a4b7040882b0d91fbbd12a5f8be2ab51f7f49d21377070e1"
+    },
+    {
+      "path": "archive/data/question-metadata/v1/ac00b720c01ccaf9f178a54804c4db960cf83c2ff07a6ba84936a5ace647176c.json",
+      "sha256": "2dac9df711133f66379bf87cf82d7a045f59b465b9c68be72341c31567d096e7"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}
