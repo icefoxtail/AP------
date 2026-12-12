@@ -254,7 +254,10 @@
       const candidates = core.getSourceFileCandidates(sourceFile);
       const failures = [];
       for (const candidate of candidates) {
-        for (const name of reader.SOURCE_GLOBALS) delete window[name];
+        for (const name of reader.SOURCE_GLOBALS) {
+          // 옛 시험지의 전역 var는 삭제할 수 없으므로 다음 파일을 읽기 전에 값만 비운다.
+          if (!Reflect.deleteProperty(window, name)) window[name] = undefined;
+        }
         try {
           await loadScript(`exams/${candidate}?v=20260827b`);
         } catch (error) {

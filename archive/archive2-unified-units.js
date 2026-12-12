@@ -410,7 +410,8 @@
       standardUnitKey: key,
       standardUnit: unitLabel,
     };
-    const result = UnitCore.classifyRecord(base, pid);
+    // UID별 지수·로그 판정은 단원 공용 캐시를 읽은 뒤 classify에서 적용한다.
+    const result = UnitCore.classifyRecord(base, pid, { projectAlgebra: false });
     if (result.status === "classified") return { unitKey: result.unitKey, reason: result.reason };
     const known = new Set(profile.units.map((unit) => unit.key));
     const accept = (unitKey, reason) => {
@@ -419,7 +420,7 @@
     };
     // "HH15-SA-01" is "H15-SA-01" with a stray prefix character.
     if (/^HH15-/.test(key)) {
-      const retry = UnitCore.classifyRecord({ ...base, standardUnitKey: key.slice(1) }, pid);
+      const retry = UnitCore.classifyRecord({ ...base, standardUnitKey: key.slice(1) }, pid, { projectAlgebra: false });
       if (retry.status === "classified") return { unitKey: retry.unitKey, reason: "crosswalk-key" };
     }
     const byKey = (SUPPLEMENTAL_KEYS[pid] || {})[key];
@@ -516,9 +517,13 @@
     // 대단원도 지정된 중단원이 속한 대단원이 된다(같은 학년 안에서만: 지정표 쪽이 학년이 다른 지정은 싣지 않는다).
     const reviewedParent = rpmResolution && rpmResolution.status !== "EXACT" && UnitCore.reviewedMiddleParent
       ? UnitCore.reviewedMiddleParent(record, GRADE_PROFILE[grade]) : null;
-    const unit = historicalSource || (reviewedParent
+    let unit = historicalSource || (reviewedParent
       ? { unitKey: reviewedParent.unitKey, reason: "reviewed-middle-parent" }
       : unitFor(record, grade, rpmResolution));
+    if (unit && grade === "고2" && unit.reason !== "reviewed-source-unit") {
+      const projected = UnitCore.algebraUnit(record, unit.unitKey);
+      if (projected !== unit.unitKey) unit = { unitKey: projected, reason: "reviewed-algebra" };
+    }
     let subject, unitKey = "", unitLabel = UNCLASSIFIED_LABEL, unitOrder = 9999, unitReason = "";
     if (historicalSource) {
       subject = subjectByValue(grade, "MIDDLE");
