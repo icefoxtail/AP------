@@ -1,0 +1,52 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Y",
+        "mean": "100",
+        "sd": "4",
+        "label": "표본평균"
+      }
+    ],
+    "ticks": [
+      "94",
+      "100",
+      "110"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": null,
+        "to": "110"
+      },
+      {
+        "from": null,
+        "to": "94",
+        "tone": 2
+      }
+    ]
+  },
+  "caption": "표본평균 Ȳ의 정규분포 (평균 100, 표준편차 4)",
+  "accessibilityDescription": "표본평균 Ȳ의 정규분포 곡선에서 94 이하를 진하게, 94에서 110까지를 옅게 칠했다. 94, 100, 110에 대응하는 z값은 각각 −1.5, 0, 2.5이다.",
+  "sourceConditions": [
+    {
+      "id": "distribution",
+      "condition": "표본평균 Ȳ의 평균은 100, 표준편차는 16/√16=4이다.",
+      "mappedTo": "chart.curves[0]"
+    },
+    {
+      "id": "cutoffs",
+      "condition": "Ȳ=94와 110은 각각 z=−1.5와 z=2.5에 대응한다.",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.zAxis",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "94 이하와 110 이하의 누적확률을 색의 진하기로 구분한다."
+  ]
+}

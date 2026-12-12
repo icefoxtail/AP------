@@ -930,7 +930,7 @@ window.questionBank = [
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
     "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계/q19-solution-v2.svg",
-    "solutionImageAlt": "해설 그림: 평균 100인 정규분포 곡선 Y(σ=16)에서 94 이하가 진한 색, 110 이하 전체가 연한 색으로 칠해져 있고 z 눈금은 -1.5, 0, 2.5이다.",
+    "solutionImageAlt": "해설 그림: 표본평균 Ȳ의 정규분포 곡선이다. 평균은 100, 표준편차는 4이다. 94 이하를 진하게, 94에서 110까지를 옅게 칠했다. 94, 100, 110에 대응하는 z값은 각각 −1.5, 0, 2.5이다.",
     "solutionImageCaption": "X̄는 N(20, 2의 제곱)이고 P(X̄≤23)=0.9332이므로 P(Ȳ≤94)=0.0668(진한 부분)이다. Ȳ는 N(100, (σ/4)의 제곱)이고 94는 Z=-1.5이므로 σ=16, σ/4=4이다. 110은 Z=2.5이므로 P(Ȳ≤110)=0.5+0.4938=0.9938이고 정답은 ①이다.",
     "solutionImageSize": "medium"
   },
