@@ -46,3 +46,36 @@ test('유형만으로 정규근사를 이항분포에 넣거나 원시험 분류
   assert.equal(key, record.subUnitKey);
   assert.notEqual(t.childKeyOf(unit.key, { ...record, sourceTier: 'similar', templateKey: 'TPL_H22A_06_GEOMETRIC_SEQUENCE_118' }), key);
 });
+
+test('고등 진도표는 중등처럼 기존 칸을 재사용하고 근거 없는 문항을 좁은 진도에 배치하지 않는다', () => {
+  const examples = [
+    ['H22-C-06', 'H1_HIGHER_FACTOR_ROOT', '삼차방정식과 사차방정식'],
+    ['H22-C-06', 'H1_ABSOLUTE_DIRECT_INTERVAL', '절댓값 부등식'],
+    ['H22-C2-07', 'COMPOSITION_WITH_INVERSE_VALUE', '역함수'],
+    ['H22-A-07', 'H22A_07_SIGMA_NOTATION_123', '시그마의 뜻과 성질'],
+    ['H22-M1-05', 'ROOT_COUNT_BY_EXTREMA', '방정식의 근의 개수와 그래프'],
+    ['H22-PS-01', 'CIRCULAR_PERMUTATION', '원순열'],
+    ['H22-M2-06', 'TANGENT_CONSTRUCTION', '접선의 방정식'],
+    ['H22-GE-05', 'GEO_PLANE_VECTOR_DOT', '벡터의 내적']
+  ];
+  const units = new Map();
+  for (const [parent, template, expected] of examples) {
+    const record = { templateKey: 'TPL_' + template };
+    const route = progression.resolve(record, parent);
+    assert.equal(route.name, expected);
+    const key = route.unit;
+    if (!units.has(key)) units.set(key, { key, selectableRecords: [] });
+    units.get(key).selectableRecords.push({ ...record, progressionName: route.name });
+  }
+  const t = tree.createTree('h2', [...units.values()], { groups, progression });
+  for (const [unit, { selectableRecords }] of units) {
+    const children = t.childrenOf(unit);
+    assert.equal(new Set(children.map(child => child.key)).size, children.length);
+    for (const record of selectableRecords) {
+      assert.equal(t.childName(unit, t.childKeyOf(unit, record)), record.progressionName);
+    }
+  }
+  assert.equal(progression.resolve({}, 'H22-C-06'), null);
+  assert.deepEqual(t.childrenOf('H22-C-06').map(child => child.name),
+    ['삼차방정식과 사차방정식', '절댓값 부등식']);
+});

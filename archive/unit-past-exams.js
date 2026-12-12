@@ -1839,6 +1839,38 @@
     return `<div class="ug-years" aria-label="연도별 기출 문항 수"><span class="ug-years-title">연도별 기출</span>${chips}</div>`;
   }
   function gridUnitKindName() { return String(G.profileId).startsWith('m') ? '중단원' : '소단원'; }
+  // 세부 칸을 한꺼번에 고르는 단축키다. 주소와 이력에는 기존 단원·소단원·단계 키만 남긴다.
+  const equationUnit = 'H22-C-06';
+  const equationParts = ['방정식', '부등식'];
+  function equationPartCells(index) {
+    const keys = [];
+    for (const child of gridChildren(equationUnit)) {
+      const part = child.name.includes('부등식') ? 1 : child.name.includes('방정식') ? 0 : -1;
+      if (part !== index || child.name === '방정식과 부등식의 활용') continue;
+      const counts = gridCountsOf(equationUnit, child.key);
+      for (const token of [...GRID_STEPS, 'none']) {
+        if (counts?.[token]) keys.push(gridKey(equationUnit, token, child.key));
+      }
+    }
+    return keys;
+  }
+  function gridPickEquationPart(index) {
+    const keys = equationPartCells(index);
+    if (!keys.length) return;
+    const current = [...G.cells].filter(key => gridParseKey(key).unitKey === equationUnit);
+    const clear = keys.length === current.length && keys.every(key => G.cells.has(key));
+    current.forEach(key => G.cells.delete(key));
+    if (!clear) keys.forEach(key => G.cells.add(key));
+    gridRefresh();
+  }
+  function equationPartButtons() {
+    const current = [...G.cells].filter(key => gridParseKey(key).unitKey === equationUnit);
+    return '<div class="ug-parts">' + equationParts.map((name, index) => {
+      const keys = equationPartCells(index);
+      const active = keys.length > 0 && keys.length === current.length && keys.every(key => G.cells.has(key));
+      return `<button type="button" class="ug-seg${active ? ' is-on' : ''}" aria-pressed="${active}" data-focus="eq:${index}" onclick="UnitPastExams.gridPickEquationPart(${index})"${keys.length ? '' : ' disabled'}>${name}만</button>`;
+    }).join('') + '</div>';
+  }
   function gridUnitRowHtml(unit, tokens, reports, partial) {
     const checked = G.checked.has(unit.key);
     const children = gridChildren(unit.key);
@@ -1846,7 +1878,7 @@
     const toggle = children.length
       ? `<button type="button" class="ug-expand" data-focus="x:${unit.key}" aria-expanded="${open ? 'true' : 'false'}" aria-label="${escapeHtml(unit.name)} ${gridUnitKindName()} ${open ? '접기' : '펼치기'}" title="${gridUnitKindName()} ${children.length}개" onclick="UnitPastExams.gridToggleOpen('${unit.key}')"></button>`
       : '<span class="ug-expand-gap" aria-hidden="true"></span>';
-    const head = `<tr class="ug-row${checked ? ' is-checked' : ''}" data-unit="${unit.key}"><th scope="row" class="ug-unit"><div class="ug-unit-line">${toggle}<label class="ug-check"><input type="checkbox" data-focus="k:${unit.key}"${checked ? ' checked' : ''} onchange="UnitPastExams.gridToggleUnit('${unit.key}')"><span>${escapeHtml(unit.name)}</span></label></div>${gridUnitSourceHtml(unit)}</th>${tokens.map(token => `<td class="ug-td">${gridCellHtml(unit, token, reports, null, partial)}</td>`).join('')}</tr>`;
+    const head = `<tr class="ug-row${checked ? ' is-checked' : ''}" data-unit="${unit.key}"><th scope="row" class="ug-unit"><div class="ug-unit-line">${toggle}<label class="ug-check"><input type="checkbox" data-focus="k:${unit.key}"${checked ? ' checked' : ''} onchange="UnitPastExams.gridToggleUnit('${unit.key}')"><span>${escapeHtml(unit.name)}</span></label></div>${gridUnitSourceHtml(unit)}${open && unit.key === equationUnit ? equationPartButtons() : ""}</th>${tokens.map(token => `<td class="ug-td">${gridCellHtml(unit, token, reports, null, partial)}</td>`).join('')}</tr>`;
     if (!open) return head;
     return head + children.map(child => {
       const empty = !(gridCountsOf(unit.key, child.key)?.total);
@@ -2793,6 +2825,6 @@
     if (window.Archive2Assign && typeof window.Archive2Assign.handlePopState === 'function' && window.Archive2Assign.handlePopState()) return;
     if (state.ready) gridRestoreFromUrl();
   });
-  window.UnitPastExams = { init, renderSafeFallback, renderGrid, gridRestoreFromUrl, gridPickGradeEarly, gridOpenEdit, gridLeaveEdit, gridSelectGrade, gridClearGrade, gridSetCourse, gridSetSrc, gridSetRange, gridSchoolQuery, gridSchoolKey, gridAddSchool, gridRemoveSchool, gridSchoolEdit, gridCondOpen, gridCondClose, gridCondReset, gridTypesOffAll, gridToggleCell, gridToggleOpen, gridToggleType, gridResetTypes, gridToggleUnit, gridApplyStep, gridClear, gridSetAmount, gridSetPoolMode, gridTogglePoolTier, gridSetPer, gridStepPer, gridSetOrder, gridShowPapers, gridBack, gridTargetClass, gridTargetStudent, gridTargetExclude, gridTargetRetry, gridSupplementRetry, gridTargetOpened, gridTargetForget, gridPickNext, selectPreviewPaper, tunePreviewFrame, updatePrintHeaderOption, toggleQuestionEditMode, selectPreviewQuestion, setReplacementFilter, setReplacementCandidatePage, quickReplaceSelectedQuestion, replaceSelectedQuestion, undoLastQuestionReplacement, printPaper, assignPaper, assignAllPapers, openPaperInCompose, composeEntryUrl };
+  window.UnitPastExams = { init, renderSafeFallback, renderGrid, gridRestoreFromUrl, gridPickGradeEarly, gridOpenEdit, gridLeaveEdit, gridSelectGrade, gridClearGrade, gridSetCourse, gridSetSrc, gridSetRange, gridSchoolQuery, gridSchoolKey, gridAddSchool, gridRemoveSchool, gridSchoolEdit, gridCondOpen, gridCondClose, gridCondReset, gridTypesOffAll, gridToggleCell, gridPickEquationPart, gridToggleOpen, gridToggleType, gridResetTypes, gridToggleUnit, gridApplyStep, gridClear, gridSetAmount, gridSetPoolMode, gridTogglePoolTier, gridSetPer, gridStepPer, gridSetOrder, gridShowPapers, gridBack, gridTargetClass, gridTargetStudent, gridTargetExclude, gridTargetRetry, gridSupplementRetry, gridTargetOpened, gridTargetForget, gridPickNext, selectPreviewPaper, tunePreviewFrame, updatePrintHeaderOption, toggleQuestionEditMode, selectPreviewQuestion, setReplacementFilter, setReplacementCandidatePage, quickReplaceSelectedQuestion, replaceSelectedQuestion, undoLastQuestionReplacement, printPaper, assignPaper, assignAllPapers, openPaperInCompose, composeEntryUrl };
   window.High1UnitPastExams = window.UnitPastExams;
 })();

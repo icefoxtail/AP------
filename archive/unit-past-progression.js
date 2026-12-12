@@ -18,12 +18,17 @@
     'qid_v1_bad8bacb902f2e1ce23270e8fc10144ce558d775d23a18edaf1bde3e0812cce9',
     'qid_v1_24e6a213b94b6ea512066a484e2a5c1ce92a64adad01b4b854c426964b74128a',
     'qid_v1_d27c3375c27d4da3983ae203c21adc7bdbe9a3af7bfb82863df6762a2709a6c5',
+    'qid_v1_2c73bdf43b3fc513e18a9874ecd2230352862577f28b4200caf16b01f62cf1e4',
+    'qid_v1_fa72b8a6f3e689086b200e05533d234ff08776a60b39cce89e40284415589ff7',
   ]);
   add('H22-A-04', '삼각함수가 포함된 방정식과 부등식', [
     'qid_v1_12007bf060d558f3eb1e232a6ff7d9def833a6c13204f094d103ba17c67d3d4a',
     'qid_v1_de03e655189d246884e5923d874ee5ecd46bbfef94c85bcb71d4930d61ef9bba',
     'qid_v1_b6b0eb14aa0f71fb283de2dc7d0cad17cbf709a6a3aab8d52c092ccea2030b90',
     'qid_v1_3f098543e417385cc60963375c6b2e9c6a60692a65b36afe5bf2e69e2a05dcfe',
+    'qid_v1_bfc2e326558eead1cc7df7e6e98a92c8e3a52a39b6e92faa94d2cd408309905d',
+    'qid_v1_c73b2623abe7a0606e97a01fcdedec52ee8e797987138e3812d53f3fca10908e',
+    'qid_v1_629c5e1e337f1c6bdbfce3a4069c3da69d2d3c5f3d71f5d8c1db5221d1319549',
   ]);
   add('H22-A-04', '삼각함수의 기본', [
     'qid_v1_831cf7862e7f0b7e2a0653d6b78dd1d9cf73da1b0c19a49dffe0a058f21d7a61',
@@ -44,6 +49,9 @@
     'qid_v1_4d2907d154a098a64910016b25a3aace858444499fadec8c3136e2066ecaeb64',
     'qid_v1_48daea47d035042ef2453a8bb1021890873d189f272083224ae6b115d6569663',
     'qid_v1_906dc275334320bcf0cf0de7ba2aa60c1dad3df542e97d236f8bdeff98ee3f18',
+    'qid_v1_4eb4455a5b9058bf461a1c097b529da63ba3ed54772cfa405ff834fdd7337cf7',
+    'qid_v1_5838e47002c19b044bdc6642482c7302cc6231ee245b09a858343c78ea86634a',
+    'qid_v1_2a3001dcd5b5604ca6528dfaad528e4a1b78d9ad6e0c32951cd28e9938e119b7',
   ]);
   add('H22-A-04', '일반각과 호도법', [
     'qid_v1_fa82674aaac595c06584e4d6a342c63f647a23bb4b2429c69e959ab652c35281',
@@ -121,6 +129,9 @@
     'qid_v1_8128a38629e2555052ecc50be5372aa7efece8e02e85107d7ad286c60f6e46b1',
     'qid_v1_dbb2899023ac1d60c590ac89476257f004d6a6eee53033ad66f0b3984981b3b2',
   ]);
+  add('H22-A-05', '도형의 길이와 닮음', [
+    'qid_v1_a16bd66f0353618442c20b9c052cbcec2f63bc951b2f8462941b5fe57d70a5fb',
+  ]);
   add('H22-A-07', '수열의 합', [
     'qid_v1_d241b83f395b161bb24d01940722a85bee9d7a283e003cc73afd58c5d84dad69',
     'qid_v1_e3e3be233190e42704ce31684db6c18183a4ad392399317c7c4ad15f7a7a7c09',
@@ -180,6 +191,7 @@
     'qid_v1_e4d75e97d3b7e6887b56ea757dac2bb9b486f0e873867fb7498e3c7d43bb5f07',
     'qid_v1_084513123a91a37d7d677aac0f2d87ba3543fab64ed2b6137fe66fba3878443b',
     'qid_v1_bbd996fba89c7a516f3536af1b2b4159938cbc3aa0125d2af9084d485a33fda0',
+    'qid_v1_55ced987bdc5b8ba331aafb22b916fe3e21f9dc601ed6f2ed10dfa3632f3bfbf',
   ]);
   add('H22-A-08', '수학적 귀납법', [
     'qid_v1_11d4d78124daab5634c1aeca863af78916636e43e15267b2f51c8b4444287339',
@@ -194,6 +206,8 @@
     'qid_v1_40cde30482263548d25efe73781d88d483debdabae652898c1eb9b6dc266e1f5',
     'qid_v1_88261c4d02f472ae08a3a29b8e3d8dc8efaf374ec11dd53f13336c8a9f66922a',
     'qid_v1_110f479c282d6e01992890e5818b714706b62c24c0dcb994cf2a5fd6817ff8fa',
+    'qid_v1_cca77078930483f5cb9bd8ad23de41af099ddcf3c0e500b8cc9436ce9dec7cab',
+    'qid_v1_ddc897a5067692b93bda66bc23abfb242db24eb7f894bbadcdf3ab4c883807ed',
   ]);
   add('H22-A-02', '지수방정식과 부등식', [
     'qid_v1_fc3b509cd4ed7411599a9f5381c4d5137d446faf6bca378482f18c8467fb71c2',
@@ -201,6 +215,11 @@
     'qid_v1_bae9a5f1098bdc3a38de05b2db7be9ab1bc050c2d0fee2a0da4be228f1240948',
     'qid_v1_300247298988135c127a1881ea76e4b83003f7981e5368fc30f019664bc1442d',
     'qid_v1_a07869960ca5be542a28a3af0a5202ff1b7b512afdd8cb43698b709e9d0f412d',
+    'qid_v1_3fb5fef685636abc8859bd7cfcbbf953d774de8a368bd8cf92a842d41799c388',
+  ]);
+  add('H22-A-02', '지수함수의 활용', [
+    'qid_v1_3d39a8bccd834a4792b776e2b47b2d764b73678d141cde9ac0b69aeb5cea95d5',
+    'qid_v1_998265239ef395d32a4be31c9e4b71f8e6df621614d3df801bd28bbbe150c722',
   ]);
   add('H22-A-03', '역함수', [
     'qid_v1_8ec94ccdcca32ed8d1b70f4c759e362caf7dd3fcf260ab9707e6884b6130518c',
@@ -225,12 +244,20 @@
     'qid_v1_4a351ae210c1852949b6a769da8f03190d3fef35d67f7cf42e48a1d733bd115b',
     'qid_v1_1a6ed895063ec972bce31291259ce644f78b476a92346c20d6a7b23edad57532',
     'qid_v1_366defd9effa82b08328c3d631fbe9fda49efecd6ed16e10752deedf92dfcbfd',
+    'qid_v1_75feafd6f68f9c23edd34335c231ee548bde3ef43a549dfb92d3c4724a7e9940',
+    'qid_v1_72084db3f9bce2ecf878e9a0c4e9694cd96583b80988dfc00ac1ab0daeda1cc1',
   ]);
   add('H22-A-03', '로그방정식과 부등식', [
     'qid_v1_f0b06524a0859781b180d979f3f7133de6a767060117c7d57f4d050781b8530a',
     'qid_v1_cf1b8fa5d4d198481a4de97daa2ba5e14c498da9ccd0532dde81fc4eab2f2ff3',
     'qid_v1_5cff60e8d6d87c872da7ff37e9888214f04c102f1461fd4e02dde67bd0aebd5d',
     'qid_v1_ab5ebf23050b103500f318d7f2bdd8019c782d12cab5172d292a44ffbc68ba84',
+  ]);
+  add('H22-A-03', '로그함수의 활용', [
+    'qid_v1_266faf4630c81af5f9a3bc6eb3a4d4e0248804c451bd59545c5caa7eb516f4f5',
+    'qid_v1_9782fc7c72d8e9011779298d93b6d5197800a88be41fb71a0839f3f2fcdd77f0',
+    'qid_v1_10fd74b70d53e12639fd33f9ab8f6a162b682fec63337b7f7d4ba0f1e7c33601',
+    'qid_v1_5d0f4d21deac76fbb8d34c2f287eee43fc2582330c12b0572770d998ed19bef9',
   ]);
   add('H22-M1-08', '도형의 넓이', [
     'qid_v1_f984477667bcce9806a97b53a8d413ccef479bccf7ef4de1b2177b5562f4eefe',
@@ -309,6 +336,13 @@
   add('H22-M2-05', '미분가능성과 연속성', [
     'qid_v1_71e6598a77a011a59788e9f6b00794135ad1ffe6d504b20919318476f21bd6a8',
   ]);
+  add('H22-M2-05', '음함수의 미분법', [
+    'qid_v1_402cbaf9e4eee2d801efa28d190d2519f161ef414ca5b1f14f8d1141f35a0be9',
+  ]);
+  add('H22-M2-05', '매개변수로 나타낸 함수의 미분법', [
+    'qid_v1_1786ee31c996bda90eabecebc0f5e62b9d1ff7603ee057dbeb09108fcfcab666',
+    'qid_v1_8393e5d1ba1c78ff3452cccff659766f8705dfbb3bc30714746335c2a800a9eb',
+  ]);
   add('H22-M2-04', '삼각함수의 극한', [
     'qid_v1_8666446c0d0c6e6087720875d3069ac95e3d23e4376424ffa6e3457782df0ecd',
     'qid_v1_b9a545ad52bb74f4c250c919e306c1e00e6ea25c24d25b1ba4805237f105e8af',
@@ -332,17 +366,47 @@
     'qid_v1_3c2c7b62e79375cb0b697d7318601af47219962def88728d441d10b3bd715136',
     'qid_v1_0bc4aa2a5292338e60ab8f2f66b3d169820e2a6c43e9944c756a273659daa973',
     'qid_v1_fdcc93d68211215c8da002b613270f6c72a194290e25f1bbb49e1781a60451e9',
+    'qid_v1_0519c57ca13d9ca03310fd588eb9063b8248f6ba82b13317c491fba0acd6b655',
+    'qid_v1_f5d9341531dc3105301617eeca876efabc2e2e189a322f49dfafb6a80ad6f9af',
   ]);
   add('H22-C-06', '절댓값 부등식', [
     'qid_v1_4fa48d54012cf696ba0f5f987b98d79499fc9090cadebe1a1a344d23415c0f80',
     'qid_v1_b2b0f49b4f55e627f31c2e2a8aed1e53c32495525e960a49a2813d8c4a412a8e',
+    'qid_v1_66e03ef1d8015aca082fcf32577e0206a74fb98b2e053599d6fc86c11055b473',
+    'qid_v1_948d9e8e42fac735727bce85c9603c8a871816d0837f69e1ffef8dc7d2391c95',
+    'qid_v1_d712fb57d7ec10c041c32e53efc13cb9e606dd06b31108e485e297d5a643aee2',
+    'qid_v1_50222d08e2420cdbd48eca39374212ee4857f044180216fd09bc71e3dabc49b9',
   ]);
   add('H22-C-06', '이차부등식', [
     'qid_v1_a81c1dc94759e9853a2030db1b4917cc6037f2786d5f932e93f66f8728e9fe12',
+    'qid_v1_b8617c4c6e72dd76c32a9812b0536da881b99e95b1c521c0510cc24f0ab8a697',
+  ]);
+  add('H22-C-06', '방정식의 풀이', [
+    'qid_v1_ecaf81bbf6105d7c887f3e981e468f5fda8723a862716bda09e2663ebc3def9a',
+    'qid_v1_80a4c2e314d5145cda420a12d4813264bde0be5425c1362676cb081aa1fdd21a',
+    'qid_v1_e1a7df289295890bdbe88c0df3986875d6a48cd1870fa9136b0d61369d6e8479',
+    'qid_v1_f486a85f544a1ff979e29bb63bcbd0f904d6e2f50ea291eb8c94a4db1f3af5ed',
+    'qid_v1_de8973e4f57c34fa3f1cb2cf716c4ed982559e34a587989051d73cfdb2546265',
+    'qid_v1_a2a7a0e22fa9fdc88f29ab22ee74d88b30f0664b9757fb8cf65bb1386306fed7',
+  ]);
+  add('H22-C-06', '부등식의 활용', [
+    'qid_v1_d425447272c7777167fe1c399a777820c0bedd9a103c92dcf915f6743534f805',
+    'qid_v1_1738829299924a7c3fe53e5d9dd702f0a65db6f8d510c61562b4d3a718b0a0d6',
+    'qid_v1_5b7de064bf59607f60996086c69e3c3a6a81e15e42dae6eb6a29be85829e52ed',
+    'qid_v1_d786b909403809f157b6c3073f5023409904766a07596201d49f4cf1c5cff675',
+    'qid_v1_ebefb3f9b3f34304f6e5b15d6748d49bf285a4158a83d0a73adab66da3ab301a',
+    'qid_v1_5b22a9184fbb0e1068d37a56e48a5bbd829588c3bf74b3bfcf4c6a3b2677a58d',
+  ]);
+  add('H22-C-06', '삼차방정식과 사차방정식', [
+    'qid_v1_da7c0dc30fbdd538feb4f4a4d70ada227051eff8221fa1e8897ef4c5b1b1dcf6',
+    'qid_v1_f32d26daa791cc15128b80149d7f32283721bbe9c33c1e23d122e181fe4526f7',
+    'qid_v1_cce16d8aa467bc8af8b6b4631605bddd005926ff2e9ad7ee63b7cf13e84f92b5',
   ]);
   add('H22-C-08', '조합', [
     'qid_v1_4174eec9f183bdd8c1d54a05d5a0737a6a498f115a4773d8194d16ebe90eb2a1',
     'qid_v1_70e9d4e9ca652478e2fe83f74fe7dc92cc1e00578dd816a3b79a6a25d1a26b8c',
+    'qid_v1_526cc6bf64e3d3a72983949fb33f641bb44ca18984c73e196f4b1e87edc6be32',
+    'qid_v1_4342cdbf79afacf653adacfe44cc6334de3308caf9f9fdbad605e1cc3b044831',
   ]);
   add('H22-C-09', '행렬', [
     'qid_v1_af55dccc10630a58798ce8b695877806f6dab87dd5e7d0f5528010bfa7c4f14c',
@@ -383,6 +447,14 @@
   add('H22-C2-06', '명제와 진리집합', [
     'qid_v1_3becea51e59df99f1ea3943b174e854e5354f00d85cc7dc15f351ca5d47ddc89',
     'qid_v1_a26af36da8fd05fbfc1dc296b59acd7af1fb3d77aa257184cdd50ef2ec23827f',
+    'qid_v1_0ef5e270758912d26c6c10c4c61fabbd26235e9226049e3c334fafef8424ca72',
+    'qid_v1_010f8f1faae3e08bd5b215e9c6d482b88c2c5da7ba1db2fac725c869ec7e7a0e',
+    'qid_v1_6210bcddbf9dff3e31d9ba1c51952029107cd73f00f6f1fddfc79a7eaaaefb50',
+    'qid_v1_1cf51fc06a926bb10c83c567af4559fc00e46f4f3352ec8246a997db9d7f261b',
+    'qid_v1_b4f24d82a3aeefabbd30c1be3615d44ef4149294fb97e09211a84dff9e7abcc3',
+    'qid_v1_18f6e252333f20aec1b474c5a6400a48708aa720a989f68472be00fa21ce3a3c',
+    'qid_v1_9f30615d65bdf06c4126f43f0d3f691f9d53622f18f4dbcf2ee01feb3fed7953',
+    'qid_v1_909b5a10036f1ea3c78d340a544a67f332597f2afb1162f890f4ed1ca92eaadd',
   ]);
   add('H22-C2-06', '충분조건과 필요조건', [
     'qid_v1_a7cc71c79050e5e4a95dab560a35b7a93850a05f2edb6bd85b907370ba5c74e2',
@@ -393,32 +465,73 @@
   add('H22-C2-06', '증명과 절대부등식', [
     'qid_v1_cf194c0d4e4ba0585c049032acfb8f63220fa948f602c0c65cd654884a54142d',
     'qid_v1_965496c563aa5e592db415165f6fea4f91e7f88e25fd43db5c827084d65a77ca',
+    'qid_v1_36abbf5f08d449b3d15bcae331b0d5a1cb6fd48c1f8387300e1eb5a3027a282c',
+    'qid_v1_6c9cdd29a128135f792081f2ba232b8fa9d81b05163441d3c6d7064ea4fd4783',
+    'qid_v1_0879e2c326564d076dffd1818f152847649d81ef73e2fc24b3d3578b7ac3298d',
+    'qid_v1_07c5348413bc3219960f00ffb307c01eefcfa6704b78c80b2287ead8b53b845b',
+    'qid_v1_9436f4bc79fc5eea69dba7a8ddb40fd28b6ab1b6a2637cd634c56c8a90a44667',
   ]);
   add('H22-C2-08', '유리함수의 그래프', [
     'qid_v1_518cabde869c0c334919c06463626ef8cd1f0e4bb3ecd2db40476fc58ed3a0c9',
     'qid_v1_8194fae4405da39ae15ddec6ecad42b6e58734edd75282fd32a2ad1f97972dfa',
     'qid_v1_af1539874992b0f9b5bb575c0d0bb55ccdf32d225edff31cb7d0c4f48490ddda',
+    'qid_v1_70c8191fce553b480685b1da3f7567606fd7254f90634c5ee2dd05385eb8b7dc',
   ]);
   add('H22-C2-08', '유리함수의 활용', [
     'qid_v1_586cfacb3e6f536e6c07b5b282e2b3f090eb7beb287b65ac059f159a3f848ba6',
+    'qid_v1_9846d5fa3d7dd8d6e25fb0f336383b298e7772148b370fd6273a811ebe2877d3',
   ]);
   add('H22-C2-08', '유리함수의 뜻과 계산', [
     'qid_v1_1b79ea54c65ce35b0807f12b3f13e2d0d9f9fdd2fbf77dd0007918559de94c64',
+  ]);
+  add('H22-C2-08', '역함수', [
+    'qid_v1_7bc62f35d949727c9573e6a2c3897d42a230ea37c1186c8e7ccc9252b8483091',
   ]);
   add('H22-C2-05', '집합의 연산', [
     'qid_v1_7be6b2e9f3fed006c9a1bb30bcd2774d2d593360ba9beec6a88b7377fe86dbf4',
     'qid_v1_e8ab10316ff6bc529218f44772daa9acf7f3a91e0da60df00304ae83b6376795',
     'qid_v1_fb2977af78f547a116642c0ae2b9815c9b75803ea5cb6559db5fcdb626ea6978',
+    'qid_v1_b7c204792be64f2bab36a5078b721f9ec4db90071e131cb23d910c08f5e96a3f',
+    'qid_v1_bcc08ed654031c385c417008fba963f49b3466597fb732091d6054704958f4d6',
+    'qid_v1_32888499a59b9598c5edfa9e6a164db86badebfa81920034585dd8d79749ebef',
+    'qid_v1_85988cb11e70b80c46554ad6cff43848fafe71f850f08f4eba4c80141e6d0511',
+    'qid_v1_5b698b805fff0d573f8d19661c22673c4def8f7ace6429985413d8484f20670b',
+    'qid_v1_919922d350a2c9fbf04224537e9d7b2f861a45cbc08186f917273b97e53fc880',
+    'qid_v1_641bbf4c1528d55563fc1e5a108dd9c543fbcbfda2c1913711257ea741a2eccc',
+    'qid_v1_43b0e326c4eca737caaf1a7ac599d5a23f2595d7313574562105c25d8da4e83d',
+    'qid_v1_e42d8dac29f9b401082869d1825bd56ef6a37b63df02f59f5821abe04545c113',
+    'qid_v1_b53c193fa771dbc1f8e2795db5d5051a58b5a80cee6d76f244ecf98bc455c655',
+    'qid_v1_d3b5683c1690eaca64cfee9029fcafd083470d8f9d214f79c6eb46a4a3673e15',
+    'qid_v1_3865344a44d4407fd851e8eab1c49db4843f90dc86672a6d6712b720518ba829',
+    'qid_v1_7ba9545afc48794f89af8ca6d33aebe2085ebebdaf355416738cc98fb8091fbb',
+    'qid_v1_d83679567a9387df3440d75e50b94e19e4c5e60e8794aa57ae5e1239168636f6',
+    'qid_v1_812277a8ca1aa7d3efc3eaf3edd84ada828cee4df54fc1a74b9eee79031f8984',
+  ]);
+  add('H22-C2-05', '집합의 뜻과 표현', [
+    'qid_v1_89e2bc5cd5dc6500df2ba3f200e8a38c5d28901d30ee2f49478a74cc39f9b1db',
+  ]);
+  add('H22-C2-05', '부분집합과 포함 관계', [
+    'qid_v1_45b3224c257310f2d92e77c503439c1dc9adf4179531145462d6083724c2ce63',
+    'qid_v1_09577482f89afbb6fb02eb8c1f8e2b0931e180117a48a2686f70f38eaa311a1e',
+  ]);
+  add('H22-C2-05', '집합의 원소의 개수', [
+    'qid_v1_247d30a30fd38f34e8ccd96262f756e444cf23549a6156360c7a0dd7fc47b6e9',
+    'qid_v1_ef2d644303ace2c3b18988ab36b043c2026706eecde8d73e8ce3703bc3c6a90b',
+    'qid_v1_a67470b8150a6f5dbbde6a0a5550850b0df5bc58faa0cf09f78e7c33ac80a7ab',
   ]);
   add('H22-C2-07', '역함수', [
     'qid_v1_b2b79c00a481a8c3729eae4d11b7d0a3b4171499e9cb575c7f9bea293119b975',
     'qid_v1_d5ca3f05815fa3aece39951de5bfb78aa98b7b82c985ff4f62ccddee7b6fdcea',
+  ]);
+  add('H22-C2-07', '함수의 뜻과 그래프', [
+    'qid_v1_8e515551b2c2fded1ef92ed00c6e923d39a8c66c118fcdf17cb15157ab2aa8aa',
   ]);
   add('H22-C2-02', '점과 직선 사이의 거리', [
     'qid_v1_85e254d12ffc145f0e032ea43b9d822fd84a7ec8263d9d8ad95f17bc15c1072e',
   ]);
   add('H22-C2-09', '무리함수의 그래프', [
     'qid_v1_b9d670299b13a953fe38e623fdc54100a235342f325d167cc7b1f770930f0021',
+    'qid_v1_cc48128e444a2cade85575f6b26db0f114bc99ce9182286de2ae1efd6fbe9e63',
   ]);
   add('H22-C2-09', '무리함수와 역함수', [
     'qid_v1_a1251e6bc16cadda36b665576a963daab0b8193691175a1480f5eba81a13fb86',
@@ -436,6 +549,8 @@
     'qid_v1_9b9a235109fe82405b6cabc63118f87bfaf0e035e23e9cc4bf0b3dcd8216c407',
     'qid_v1_b7a4ff1ce895a7b3d5b6aa0b8360791942ce2e70e72cfc8af1082a0fb570911f',
     'qid_v1_37a103a13c67b4e42264d211744c60990dca54784f06214f77b311e0797ba538',
+    'qid_v1_6f5f6352ad1f9439a3991b45301d7e89635285d1700adf3a618d50e6a0f08dc7',
+    'qid_v1_d821009628e53dfc340c4d85eb9af675d263397d2a151f3e53f87c1f2602f1da',
   ]);
   add('H22-GE-01', '포물선', [
     'qid_v1_8c9d03d04c2a0418dc9adcbee619b4b5703dfefae5b87d3b38d24eba94859f82',
@@ -448,6 +563,9 @@
     'qid_v1_6436d8791e8bae5b309bf717fa4882d1f67c9d6f3d33e5b03f5c13e4e7825c90',
     'qid_v1_3d70b0e89164c85008adce98ed5ab2bce0f75be741b2f6003b871177f2b37dd9',
     'qid_v1_2d132dff5606fcb9f0ea4a8d7914cb200a74702ec6f9c25f3ff6c704d298405b',
+    'qid_v1_b8165c67f9feb7f3dade30456a2f589a3d64e32a5a15eebf686044aec30162c5',
+    'qid_v1_e9b4ac81dbe36bab94e24fe4d09ef84ebdce41f9533d6fd9030aae578b2e3f6c',
+    'qid_v1_8f0de6e62a22360738356e35e3239f146d334ec1b9590cbd97394fe59180dcc6',
   ]);
   add('H22-GE-01', '쌍곡선', [
     'qid_v1_30352a311a812c7ba76f1c0b0c5becf744337e84bdfc59fa1df681cb293075fd',
@@ -556,11 +674,17 @@
     'qid_v1_b92c1a036cb7a2569e0d0674571fea79a87f0245b531b83a4f4fbef91951ca26',
     'qid_v1_f647703fbb84f1b09a5ec7e0d4b8c06fbaf81c0ce9c42cdb05492bec220a9d26',
     'qid_v1_c72770da588f172f89bd991793dab51a934a52945febf023cc94d4f95cb54225',
+    'qid_v1_f00cfa0cfb5682ff09e6769910f3264fc74c0a71fb3a28090aa20b6ba85dce08',
+    'qid_v1_80519a39441ad3cfdb206c7234d4e206141d189ec8303be6ca72187a7e696078',
   ]);
   add('H22-GE-04', '구의 방정식', [
     'qid_v1_2b028758b9c5323b00b813a8967ae94712b481f423edf895e1a9fc259ac1fe7e',
     'qid_v1_8ce3969492655f6138056fcdc5af5aefa316ef0b4d9f544c6b47027d95f96ee6',
     'qid_v1_c692eb3e030e055ec149953d3469b46592ed5009c8ece90ee45947cb4f4157d9',
+    'qid_v1_7b3d2da689a1e7b1901d4b78bbfff6e346e803662dd5a244476d03b420e1237d',
+    'qid_v1_1804516a43025b4b6a72a36ac993de4c47cc188d4426f230b4ee4a905151f422',
+    'qid_v1_180466e8571336e273269b276aec270e96610c4d57bd87dd29d04e74d08175b5',
+    'qid_v1_6db46ef9a9d2a51060a4c1cde523fb9de3ea0e9cd578824b9100679a4980fd68',
   ]);
   add('H22-GE-08', '평면의 방정식', [
     'qid_v1_20f2e4a494fbff08c3da09a6347db619106859caa1866b24ec9789d33600eecf',
@@ -815,6 +939,299 @@
   add('H22-PS-04', '사건의 독립과 종속', [
     'qid_v1_3eab80bc82f20a32cd26b0f677109cd2978aa116ffe43e5c820b77ac50a36bc3',
   ]);
+  add('H22-C-02', '나머지정리', [
+    'qid_v1_87ae7a593e73713a5509b52b7443c2fa66f5f337b57bce7beab4190dad397070',
+    'qid_v1_01e5498b4b31a7119675c3e924804a291b8bf1fe410af46a060d19de74ab9884',
+    'qid_v1_41aef2bd32e0e368271815b09a36a033f8ed9dc22f6f048b1602cb02e187ec06',
+    'qid_v1_e7b2d032e8353319c6ceb9e7c197ac5139a32f8904e198d5df81b90102597271',
+    'qid_v1_c25d8543d75fbfb740775d72cf01978aa4043363628978b161cda1fa39bf4b50',
+    'qid_v1_8fab03d61717354293372d737db242ae344f76a93f62ecd7ebee3fe61e856c74',
+    'qid_v1_985a68184115ce51cd885be09d18add6678a75ba52498cb09c37df3493984374',
+    'qid_v1_74b35c180f6054a6756a89f1e390fe03434a1439274ec9e9047877562bb67730',
+    'qid_v1_6967fbd41662061d6afa2dd25d4f643ba0f3bfa3c8dc4e353953042ae76951a1',
+    'qid_v1_e576dd20cc0c97063a154535be735c1d05248e8a3d44efaa4822e38ea579343e',
+    'qid_v1_072edd9edda5ee9b386ef5f8e1103bd7f00e69100ae490d3c207bd6ef5bcc86e',
+    'qid_v1_96050be48db85ce14c8c836eff231cf2b9fe0189219ac2a72ab2b511f0a311b4',
+    'qid_v1_b4a3a0484bd3404e58b33d92ca4669d5c1f3f5aac8029f0a3ab617ce03f6502b',
+    'qid_v1_ba5fbbf731ccfed5afac3b14c1c94e0b1519fcd3da686e56ae2d49f281a49ed8',
+    'qid_v1_ae2ede3d75c4c0d9ac44e3636d9889482ef62885be4fdc243159ccfa0ac36c89',
+    'qid_v1_68ee906eac5c0637dd3f2ee7e3d32e56aa065e8c12cefb3cefff32ea38e58692',
+    'qid_v1_10e77c37ea450828b4e9c4c60ead46ee53a3f41d1413d33ee7d7aea0c5499b08',
+    'qid_v1_c20730bfe4d0d96f6eef0c44275c2fc7b54eb98d3777816e783a75f0bf8f55bc',
+    'qid_v1_1a1abdf8869ab59d39d55b27473388cb7b5f98b942efb93a79018e88f9ea05ec',
+    'qid_v1_554fdee280a088c5f3158c03d944b2dcfa1b644bcecd101059dc9013e75da4a6',
+    'qid_v1_1abb9fbb0dc9bb9dcd0e3fa6b9a915d7a9776766b24e9e7ba3f4d1213521010f',
+    'qid_v1_c06f8893e7a1d8e509856c7584de23e57a9119aebf5c76ae7e6ab7fe1dea1523',
+    'qid_v1_6e3a75480bf651762c0c1681600ddbf4bc5f557ac79533b908a28518346f860c',
+    'qid_v1_9d997252d6b40c06ba5b0e7899faa30f2ed8f692b8eb61ec7646ab2306af6bd6',
+    'qid_v1_790ecf3587e8785d535f18d61f08f8ce70190525d5603e252d750d2e1cd486da',
+    'qid_v1_5eb428c1a8f5bd0cd94f01f35639eaa3e48d9021b9657815b8ebacbb25e66eab',
+    'qid_v1_33d4d9d4621635c22edf07fc0e35eb626c7beb71ef9b1425ce61e77cf708f7a7',
+    'qid_v1_0313f749236d56690ece056431b5bda52da6e9b5189d75c4cd1fa418537be57c',
+    'qid_v1_1d466fbb2e06fef8d1ba28bd75e5650b5bf2b96047f6706021f24d7d5a8c8432',
+    'qid_v1_46dd9a244af5eceab8322b4efd90f6564ae0e5d1a2d89fb0f5aa5579744974cd',
+    'qid_v1_c7608dfdab860c14a63532405d818283fbebe5329492321f5125a7fd29be505d',
+    'qid_v1_f6fc89187a9f7f32fbf752f6a1306ff1dc9333514e693bd5d93a2bfc5b140f7e',
+    'qid_v1_66a1d4e036dd75c532c1b069af8ed373671d45f2f1d47afe13bb27986d91a742',
+    'qid_v1_d47cda8310af149af98163b6b0fb7f8921e2c6e6496b66ebe962e33933cb6937',
+    'qid_v1_1ae60827eab08be00db21c51f101657a8dc98c793e6f7dfae109cec00eb14440',
+  ]);
+  add('H22-C-02', '인수정리', [
+    'qid_v1_4d3069e90ed30099bc55ec695cfb652a95c2bf8706896869540e3008ed1cecef',
+    'qid_v1_b5dae96285cc79fc128c3a40fcc9f2287a8fe24d6e541bfffa2581ea8d67b807',
+    'qid_v1_73e54cbaf648061f24a78d07128394705b9b0e4b552c5e5bab53a21c6692b6a7',
+    'qid_v1_e1263cbdaf7b934c031dee1fd22f9ef84de06f5ff61de486d7f625842a78bd5c',
+    'qid_v1_cd9a8adba4c7a494a174d29fbe93bf687c2e91b1329fbedade9bc00a1e2d2a2d',
+    'qid_v1_a99aba8b48115cdfbfaddf2818b6c0c815e3416f294f1f1b1671790444c09b3d',
+    'qid_v1_bd12593a1ceeac51d514cc6532afd8a18a792e9758eb5240df252059d76ec605',
+    'qid_v1_bd510da69b3e3365294895510cf5f43c0bd1fc94983496a2e5c52f65c14ab720',
+    'qid_v1_3141603e392470b3bde39f91dce6b68483c93f2959b588992dff4090da1a89df',
+    'qid_v1_d0a41c96083b56e59d02c8d3fcda0231fb22d377ed236def500e06f9e19434d2',
+    'qid_v1_de4d5d3a41ec300aba02edb23bce513b64a1b293167374c6e6dbf3ba7a2c939e',
+  ]);
+  add('H22-C-04', '이차방정식의 근과 판별식', [
+    'qid_v1_affe64d8c773b0d2f63ffd3d4604402cd90fc1a562e8b32708bc9720f7250924',
+    'qid_v1_f7d4228f522e1b7b722734feadc189db8b18425cf09095cd404cef3d5c2fb5b9',
+    'qid_v1_bd7d9a322c6faaa8f6a86660b2d65e1d63e59de19aa867da6dd24ff17bb745c7',
+    'qid_v1_877f321e0c82fadff77c06c9dce8e90c89289a2c395dbaa92ddae52c53f1ca0c',
+    'qid_v1_b93edbdc813eaa035954b94cfaba64305fd2b8b4eb8bf51db1dc92b26038c48d',
+    'qid_v1_9f6d119436795a8634f2fbd232bca0af696e929cc35fb718316a1fa3b689f423',
+    'qid_v1_5b11d8ff52ea08976850bd00ac67f6b6871e5105766f4d9d68769c8ffdf2e52e',
+    'qid_v1_9370ed47833dacb11520e793615048758b223ec99274298417f2d7717694b2db',
+  ]);
+  add('H22-C-04', '복소수의 연산', [
+    'qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a',
+  ]);
+  add('H22-M2-01', '등비수열의 극한', [
+    'qid_v1_38c44e82c285f79b90aa23c3add0115936076ca6a6b7c38c1567ff8be34474ef',
+    'qid_v1_812420e4afcae513ba095924a1f7b90b5e902eab820530fbbc422b8e8e9de901',
+    'qid_v1_0fec87ac765e17ea344fce173ad768a75325d12d72db29148f9957f0c11da64c',
+    'qid_v1_ee0af5a719f7105245f0ae2e451b432eb6657014644f071f816419e252dcc036',
+    'qid_v1_6b7da4ece1a279ffcdc4216b9ef001da7e92f621ff836d199761f3c805bda8f2',
+  ]);
+  add('H22-M2-01', '수열의 극한의 활용', [
+    'qid_v1_b2bb14d988c4a1d32d5cfb04f5343465e799295214026b50f349397088574ab7',
+    'qid_v1_ea352c26eec57b3a68ba465f6c5e0adf2bf3caf3a6da14445ab81b1cf8912c56',
+  ]);
+  add('H22-M2-08', '속도와 거리', [
+    'qid_v1_6f982acaa7a63251f4b7eae2c85dbb87f6e3940326283d40f5953a1e681f8604',
+  ]);
+  add('H22-GE-05', '벡터의 뜻과 연산', [
+    'qid_v1_a7b7511ae0fef4e19fa5215b40b0ca7999a9fb4be6d91add569a2309343b36f1',
+    'qid_v1_2f324a6a25e1f64559125a8a1876c921e168c97b162ad6da501956ee91369fce',
+    'qid_v1_e952b624846a9f0c93c6fabda151ace11f29f0a57b1c3385edd2475146a23b44',
+  ]);
+  add('H22-GE-05', '벡터의 크기와 활용', [
+    'qid_v1_2d9f266073c15d39326eda1124f8d811fe8487155159ecde45e212279024759e',
+  ]);
+  add('H22-GE-06', '벡터의 성분', [
+    'qid_v1_6243ef58a712fc65a45b68974e1e01e30e743913570dbeaf7793675940af162b',
+    'qid_v1_3d3a5922bcd66e4d40c1b68917859b9554cb59e40af68f1a74e892ad21cbfb9b',
+    'qid_v1_87319725ca4850c241ae3b19b5f88f2db7096449f5d2e22b07c1ab9891075b00',
+  ]);
+  add('H22-GE-06', '위치벡터와 자취', [
+    'qid_v1_9f9f1a0982c24c97e80f129cc65de28cc8318b406981d22b4e9020b409fc8984',
+    'qid_v1_6444d5a30d27d7137d5f172f3ba1fc4ba59a275d298a52b868ba9a71ad2bb176',
+    'qid_v1_eb278f94a465311bb07a04b1a51a50e7f9ff865ecf397a3abd79b4370dff4a67',
+  ]);
+  add('H22-A-01', '거듭제곱근의 도형 활용', [
+    'qid_v1_2753aaecb535756fc747f932c31d3a87149d51849b41c30479e85abb9ee109d7',
+  ]);
+  add('H22-M1-01', '함수의 극한의 응용', [
+    'qid_v1_07a87644c7d6449c7268fead52142f0837f0082b10004cd7a1c848b4c493bd02',
+  ]);
+  add('H22-M1-02', '구간과 연속함수의 성질', [
+    'qid_v1_095831bd2508f54a5485b2c4642983dc7af923036757bf85ffe506ffab17d007',
+    'qid_v1_a912657abf5ba96417dd18c2c0b1baaca9caa70ee6c3f475f557ba55f600b1d8',
+  ]);
+  add('H22-M1-04', '도함수 조건을 이용한 함수 결정', [
+    'qid_v1_b8638498dd74d0ccc482fbc7957993cb4d18a92564c68bac0fa38285c6f34f64',
+  ]);
+  add('H22-PS-01', '같은 것이 있는 순열', [
+    'qid_v1_fed27fe658cf0f7330a8b08d61c58ffda6b71f03a1c6d9af05c6a3c68c914ee1',
+    'qid_v1_940f24b66f4b31e4d594671bff86b6d02dc63f0bec9657da213b97592e1c3b6b',
+    'qid_v1_88a99a91457efed0225e3c3d2c2654d11a70ab7dcc0da7f9e5c6b83211019d80',
+    'qid_v1_ed1e290bbf4ddf340c229ca47fd07648b7622410a702b3a2eb7ba970ce3afbc8',
+  ]);
+  add('H22-PS-01', '중복조합', [
+    'qid_v1_a08e0bffa788cac72eba8fe2d8e9dbd9edaf7d29779b91c795a1bf5f43f0450c',
+    'qid_v1_4a4507b076c66003f98e3bbd21960403a5ddb7e28f47e2091d26e5b37d522b06',
+    'qid_v1_7ebd727acf9c9d4782f21be78335957ba42733808b0ffee2e1e06542d6120399',
+    'qid_v1_86523be2fe68b95d3e89dca3078d6d8ce1fe0987b311fb4066e9db31ddc9cc6e',
+  ]);
+  add('H22-PS-01', '중복순열', [
+    'qid_v1_b662fecabcc1421c668d348757f128ecbcdbad03449db2d783e51a31ccc89d18',
+  ]);
+  add('H22-PS-01', '경우의 수의 활용', [
+    'qid_v1_c092855bad1e6fffd2f910e225d73a53b1948552e7f3994ea84c0eba9f91b5c5',
+    'qid_v1_2ee8923f6aaef67c47cd2ca4d2373e461d3e64e5930bfb51763e5419e5eb9782',
+    'qid_v1_16290e170bd7e3bd9f6a0fe57d1e52bc46e8f844f9af89b640bb357afea24b32',
+    'qid_v1_99eb175b650d25030a5c027dd7edd99f96265bd4c3d349533ba9f711614af6a8',
+    'qid_v1_69e0209ee3eeebc55a42272cf52a0e366d01d81a4e20b231c67005031de85dd2',
+    'qid_v1_397eacf63aed6e096f9282dde286b0c0ebc2450660d68ed98462e5cfa69d408f',
+  ]);
+  add('H22-PS-02', '이항정리의 활용', [
+    'qid_v1_e81bcd93816875c432a47d3583575da1fcc041c65f3bab6e351b380fdecb68a6',
+    'qid_v1_7161624ad59b4e85cd84aacfaf5240828686958ce34ff21a2cbf442efa8e4981',
+  ]);
+  add('H22-C-01', '다항식의 나눗셈', [
+    'qid_v1_baab99e036bbf055237a66353e546e915756335bf4dc84c77c00117cc48c6ddf',
+    'qid_v1_d02f0d82b61db9a7e274c66991b1b3bd5a79cdbe417ff7903c57f767e63e6bec',
+  ]);
+  add('H22-C-01', '곱셈 공식의 변형', [
+    'qid_v1_b0d164e01f5cc7340c41b504af8cb4f3f88b830bac359588aa7318fa5494b408',
+  ]);
+  add('H22-C-07', '경우의 수', [
+    'qid_v1_72a749cf064caff6cc21890992437b49b7bb6ad66612ca0ea6d9cacb8ec03c4c',
+  ]);
+  add('H22-C2-01', '도형의 방정식 활용', [
+    'qid_v1_1ef205c1d8cae6f2984346ece02f7173cc0255cc98f574005b1086d39a72fee7',
+    'qid_v1_33a7f0ce9b5669ff75c9fd36ee5da6769183ee2d59b01b18121692b2b4332171',
+  ]);
+  add('H22-C2-04', '대칭이동', [
+    'qid_v1_0acb91673f43cfaaa06840e90f8f7f5f56106e27e84bcb8b638e03bdd0fb9746',
+    'qid_v1_29c46aaf6390455bc6e83a4ace0dea945b0e101724dc49a678fb973334f80203',
+    'qid_v1_87034a4d5286041e17457aadf2d25c905d9b7a4987d0a5dd00cea668c839081d',
+  ]);
+  add('H22-C2-04', '평행이동', [
+    'qid_v1_0f2a6ebc7317e4a1a1cf50c45b0d64d2d0d24a688480351111af0f66cc3f431d',
+    'qid_v1_75ed555c0cdd23e5ef80bf40e942afec65eefe62c98ba8b5d3dff1358a18e264',
+  ]);
+  add('H22-C2-04', '합성 변환', [
+    'qid_v1_42b9556639232426ce20efa2325f2d6cbff9d170027dc52216c578b8886b2d95',
+    'qid_v1_3f9b2a26fe11639a62da8d095488b6add3cf7389e45c33710debbfadbc87c849',
+  ]);
+
+  // 고등 소단원은 이미 검증된 유형의 결정 단계로 분리한다. 첫 일치가 우선이며
+  // 세부 근거가 없는 문항은 기존 소단원 묶음을 그대로 따른다.
+  const lessons = {
+    'H22-C-01': [
+      ['다항식의 연산', /^POLY_OPERATION/], ['다항식의 전개와 계수', /^POLY_COEFFICIENT/],
+      ['곱셈 공식의 변형', /^FORMULA_SYMMETRIC/], ['다항식의 나눗셈', /^POLY_DIVISION/],
+      ['항등식과 나머지정리', /^(IDENTITY|REMAINDER)/], ['인수분해', /^FACTORIZATION/]
+    ],
+    'H22-C-02': [
+      ['항등식', /^(IDENTITY|FORMULA_SYMMETRIC|POLY_COEFFICIENT)/],
+      ['다항식의 나눗셈', /^POLY_DIVISION/], ['나머지정리', /^REMAINDER/],
+      ['인수정리', /^FACTOR_THEOREM/], ['인수분해의 활용', /^FACTORIZATION/]
+    ],
+    'H22-C-03': [
+      ['인수분해', /^FACTORIZATION_STANDARD/], ['인수분해와 계수비교', /^(POLY_FACTORIZATION_COEFFICIENT|IDENTITY)/],
+      ['인수정리를 이용한 인수분해', /^(FACTOR_THEOREM|REMAINDER)/],
+      ['인수분해의 활용', /^(FACTORIZATION_APPLICATION|FORMULA_SYMMETRIC)/]
+    ],
+    'H22-C-04': [
+      ['복소수', /^COMPLEX_(REAL_IMAG|COMPONENT)/], ['복소수의 연산', /^COMPLEX_(I_PERIOD|OPERATION|CONJUGATE_NORM)/],
+      ['이차방정식의 근과 판별식', /^(DISCRIMINANT|VIETA|ROOT_COEFFICIENT|COMPLEX_CONJUGATE_ROOT)/],
+      ['방정식의 허근', /^(COMPLEX_ROOT_OF_UNITY|HIGHER_FACTOR)/]
+    ],
+    'H22-C-05': [
+      ['이차방정식의 풀이', /^COMPLEX_CONJUGATE_ROOT/], ['판별식과 근의 조건', /^(DISCRIMINANT|QUADRATIC_DISCRIMINANT)/],
+      ['이차방정식의 근과 계수의 관계', /^(VIETA|ROOT_COEFFICIENT)/],
+      ['이차함수의 그래프', /^QUADRATIC_(RECONSTRUCT|GRAPH_RELATION)/],
+      ['이차함수의 그래프와 직선의 교점', /^(QUADRATIC_INTERSECTION|INTERSECTION_GRAPH)/],
+      ['이차함수의 최대·최소', /^(QUADRATIC_EXTREMA|COMPOSITE_EXTREMUM)/]
+    ],
+    'H22-C-06': [
+      ['삼차방정식과 사차방정식', /^(HIGHER_|COMPLEX_|VIETA|ROOT_COEFFICIENT|FACTORIZATION|FORMULA_SYMMETRIC)/],
+      ['미지수가 2개인 연립이차방정식', /^SYSTEM_DIRECT/], ['치환과 연립방정식', /^SYSTEM_BRANCH/],
+      ['연립부등식', /^LINEAR_INEQUALITY/], ['절댓값 부등식', /^ABSOLUTE_/],
+      ['이차부등식', /^QUADRATIC_INEQUALITY/], ['부등식의 활용', /^INEQUALITY_APPLICATION/]
+    ],
+    'H22-C-07': [
+      ['경우의 수', /^COUNTING_DIRECT_CASE/], ['경로와 색칠', /^COUNTING_GRAPH_PATH/],
+      ['경기와 대진표', /^COUNT_TOURNAMENT/], ['순서를 고려하는 경우의 수', /PERMUTATION|DERANGEMENT/],
+      ['선택하는 경우의 수', /COMBINATION|SELECTION/]
+    ],
+    'H22-C-08': [
+      ['경우의 수', /^COUNTING_/], ['순열', /PERMUTATION|LEXICOGRAPHIC/],
+      ['조합', /COMBINATION|SELECTION/], ['순열과 조합의 활용', /BINOMIAL/]
+    ],
+    'H22-C2-01': [
+      ['평면좌표와 거리', /^(COORD_DISTANCE|DISTANCE_|EQUIDISTANT)/], ['선분의 내분과 외분', /^(SECTION_|MIDPOINT_|AREA_SECTION)/],
+      ['삼각형의 무게중심', /^CENTROID/], ['도형의 방정식 활용', /^(AREA_|FIGURE_|LINE_|TM_|TT_)/]
+    ],
+    'H22-C2-02': [
+      ['직선의 방정식', /^LINE_(POINT|TWO_POINTS|MULTI)/],
+      ['직선의 위치 관계', /^(RELATION_|LINE_PARALLEL|LINE_PERPENDICULAR)/],
+      ['점과 직선 사이의 거리', /^(POINT_LINE_DISTANCE|PERPENDICULAR_FOOT|DISTANCE_PARALLEL_LINES)/]
+    ],
+    'H22-C2-03': [
+      ['원의 방정식', /^(TM_)?CIRCLE_(CENTER|EXISTENCE|CIRCUMCIRCLE)/],
+      ['원과 직선·원의 관계', /^TM_CIRCLE_(LINE_POSITION|CHORD|INTERSECTION|POINT_LINE)/],
+      ['원의 접선의 방정식', /^TM_(TANGENT|TANGENCY|CIRCLE_AXIS_TANGENT)/]
+    ],
+    'H22-C2-04': [
+      ['평행이동', /TRANSLATION/], ['대칭이동', /REFLECTION|SHORTEST/], ['합성 변환', /^TT_COMPOSITE/]
+    ],
+    'H22-C2-05': [
+      ['집합의 뜻과 표현', /^(SET_IDENTIFY|NESTED_SET|EQUAL_SET)/], ['부분집합과 포함 관계', /^(SUBSET|INCLUSION_)/],
+      ['집합의 원소의 개수', /CARDINALITY|INCLUSION_EXCLUSION/], ['집합의 연산', /OPERATION|INTERSECTION|UNION|COMPLEMENT/]
+    ],
+    'H22-C2-06': [
+      ['명제와 진리집합', /PROPOSITION|TRUTHSET|IMPLICATION|LOGIC_/], ['역과 대우', /^CONVERSE_/],
+      ['충분조건과 필요조건', /^NEC_SUFF/], ['증명과 절대부등식', /PROOF|AMGM|CAUCHY|INEQUALITY/]
+    ],
+    'H22-C2-07': [
+      ['역함수', /INVERSE/], ['합성함수', /COMPOSI|ITERATION/],
+      ['일대일함수와 일대일대응', /BIJECTION|INJECTIV|SURJECT/], ['함수의 뜻과 그래프', /DOMAIN|RANGE|FUNCTION_VALUE/]
+    ],
+    'H22-C2-08': [
+      ['유리함수의 뜻과 계산', /RATIONAL_EXPRESSION|PARTIAL_FRACTION|RATIONAL_TELESCOPING|NESTED_FRACTION/],
+      ['역함수', /INVERSE/], ['합성함수', /COMPOSITION|ITERATION/],
+      ['유리함수의 활용', /EXTREMUM|INTERSECTION|GEOMETRY|DISTANCE/],
+      ['유리함수의 그래프', /ASYMPTOTE|GRAPH|QUADRANT|SYMMETRY/]
+    ],
+    'H22-C2-09': [
+      ['무리함수와 역함수', /INVERSE/], ['무리함수의 뜻과 계산', /RADICAL|RATIONALIZATION|REAL_DOMAIN/],
+      ['무리함수의 그래프', /GRAPH|QUADRANT|INTERSECTION|DOMAIN_RANGE|EXTREMUM/]
+    ],
+    'H22-A-02': [['지수함수의 뜻과 그래프', /FUNCTION_GRAPH_(TRANSLATION|PROPERTY)/], ['지수함수의 활용', /INTERSECTION|EXTREMUM|GEOMETRY/]],
+    'H22-A-03': [['역함수', /INVERSE/], ['로그함수의 뜻과 그래프', /FUNCTION_GRAPH_(TRANSLATION|PROPERTY)/], ['로그함수의 활용', /INTERSECTION|EXTREMUM|GEOMETRY/]],
+    'H22-A-04': [['삼각함수의 그래프', /FUNCTION_GRAPH|FUNCTION_INTERSECTION/]],
+    'H22-M1-01': [
+      ['함수의 극한과 좌극한·우극한', /DIRECTION|EXISTENCE/], ['극한값의 계산', /DIRECT_SUBSTITUTION|FACTOR_CANCEL|INFINITY|CALC/],
+      ['함수의 극한에 대한 성질', /OPERATION_LAWS|SQUEEZE|STATEMENT/], ['함수의 극한의 응용', /PARAMETER|RECONSTRUCTION|GEOMETRY/]
+    ],
+    'H22-M1-02': [
+      ['함수의 연속', /CONTINUITY_POINT|DISCONTINUITY/], ['연속이 되기 위한 조건', /CONTINUITY_(PIECEWISE|FACTOR|PRODUCT|DENOMINATOR)/],
+      ['연속함수의 성질', /CONTINUOUS_OPERATION|CONTINUITY_COMPOSITION/], ['사잇값 정리', /^IVT_/]
+    ],
+    'H22-M1-03': [
+      ['평균변화율', /^AVERAGE_RATE_ANALYSIS/], ['미분계수', /DERIVATIVE_LIMIT|AVERAGE_RATE_DERIVATIVE/],
+      ['미분가능성과 연속성', /DIFFERENTIABILITY|CONT_DIFF/], ['미분', /DERIVATIVE_RULE/]
+    ],
+    'H22-M1-04': [
+      ['도함수', /DERIVATIVE_RULE/], ['도함수 조건을 이용한 함수 결정', /FUNCTION_DETERMINE|DERIVATIVE_TO_FUNCTION/],
+      ['미분가능성 판정', /DIFFERENTIABILITY/]
+    ],
+    'H22-M1-05': [
+      ['접선의 방정식', /TANGENT_CONSTRUCTION/], ['도함수와 그래프의 도형 활용', /TANGENCY_RELATION/],
+      ['평균값 정리', /MVT_ROLLE/], ['함수의 증가와 감소', /MONOTONICITY/],
+      ['극값과 최대·최소', /^(EXTREMA|FUNCTION_DOMAIN_OPTIMIZATION|MODELED_QUANTITY_OPTIMIZATION)/], ['방정식의 근의 개수와 그래프', /ROOT_COUNT/],
+      ['부등식에의 활용', /INEQUALITY/], ['속도와 가속도', /MOTION|VELOCITY/]
+    ],
+    'H22-M1-06': [['부정적분', /INDEFINITE/], ['도함수로부터 원래 함수 구하기', /DERIVATIVE_TO_FUNCTION|FUNCTION_DETERMINE/]],
+    'H22-M1-07': [['정적분의 성질', /DEFINITE_PROPERTY/], ['정적분 조건을 이용한 함수 결정', /INTEGRAL_VALUE_SYSTEM/]],
+    'H22-PS-01': [
+      ['원순열', /CIRCULAR_PERMUTATION|ARRANGEMENT_ROTATION/], ['중복순열', /REPEATED_PERMUTATION/],
+      ['같은 것이 있는 순열', /IDENTICAL_OBJECT_PERMUTATION/], ['순열', /PERMUTATION/],
+      ['중복조합', /REPEATED_COMBINATION|MONOTONE_FUNCTION/], ['조합', /COMBINATION_SELECTION/]
+    ],
+    'H22-PS-02': [['이항정리와 특정 항의 계수', /BINOMIAL_TERM/], ['이항계수의 성질', /BINOMIAL_COEFFICIENT/], ['이항정리의 활용', /BINOMIAL_THEOREM_REMAINDER/]],
+    'H22-PS-03': [
+      ['확률의 뜻과 계산', /PROBABILITY_BASIC|PROBABILITY_PROPERTIES/],
+      ['확률의 덧셈정리', /EVENT_RELATION/], ['조건부확률', /CONDITIONAL/], ['독립시행의 확률', /INDEPENDENT_TRIAL/]
+    ],
+    'H22-PS-04': [
+      ['조건부확률의 계산과 활용', /CONDITIONAL_PROBABILITY/], ['전확률과 베이즈', /CONDITIONAL_BRANCH_REVERSE/],
+      ['사건의 독립과 종속', /EVENT_INDEPENDENCE/], ['독립시행의 확률', /INDEPENDENT_TRIAL/]
+    ],
+    'H22-M2-06': [['접선의 방정식', /TANGENT_CONSTRUCTION/]],
+    'H22-GE-05': [['벡터의 뜻과 연산', /VECTOR_BASIC/], ['벡터의 실수배와 평행', /PARALLEL_PARAMETER|VECTOR_PARAMETER/]],
+    'H22-GE-06': [['벡터의 성분', /GEO_VECTOR/]],
+    'H22-GE-07': [['벡터의 내적', /VECTOR/]]
+  };
 
   // 기존 기출 중 세부 유형이 명확한 경우. 기출 풀 밖의 자료는 이 규칙으로 편입하지 않는다.
   function resolve(record, unit) {
@@ -852,7 +1269,9 @@
     if (/^H22-A-0[678]$/.test(unit)) {
       if (type.startsWith('H22A_08_RECURSIVE_SEQUENCE')) return at('수열의 귀납적 정의', 'H22-A-08');
       if (type.startsWith('H22A_08_MATHEMATICAL_INDUCTION')) return at('수학적 귀납법', 'H22-A-08');
-      if (/^H22A_07_(SEQUENCE_SUM|SIGMA_NOTATION|DIFFERENCE_SEQUENCE)/.test(type)) return at('수열의 합', 'H22-A-07');
+      if (type === 'H22A_07_SIGMA_NOTATION') return at('시그마의 뜻과 성질', 'H22-A-07');
+      if (type.startsWith('H22A_07_DIFFERENCE_SEQUENCE')) return at('부분합과 일반항', 'H22-A-07');
+      if (type.startsWith('H22A_07_SEQUENCE_SUM')) return at('수열의 합', 'H22-A-07');
       if (type === 'H22A_06_ARITHMETIC_SEQUENCE') return at('등차수열', 'H22-A-06');
       if (type === 'H22A_06_GEOMETRIC_SEQUENCE') return at('등비수열', 'H22-A-06');
     }
@@ -886,21 +1305,41 @@
       if (type === 'PROBABILITY_BASIC_COUNT_RATIO') return at('확률의 뜻과 계산');
       if (type === 'EVENT_RELATION_COMPLEMENT_ADDITION') return at('확률의 성질과 활용');
     }
-    return null;
+    if (unit === 'H22-GE-05') {
+      if (/^GEO_PLANE_VECTOR_(DOT|ANGLE|PROJECTION|EXTREMA)/.test(type)) return at('벡터의 내적', 'H22-GE-07');
+      if (/^GEO_PLANE_VECTOR_(POSITION|LOCUS|REGION)/.test(type)) return at('위치벡터와 자취', 'H22-GE-06');
+    }
+    const topic = type.replace(/^H1_/, '');
+    const lesson = lessons[unit]?.find(([, pattern]) => pattern.test(topic));
+    return lesson ? at(lesson[0]) : null;
   }
 
   const order = [
     '확률변수와 기댓값', '이항분포', '정규분포', '모평균과 표본평균', '모평균의 추정', '모비율과 표본비율',
     '지수함수의 뜻과 그래프', '지수방정식과 부등식', '로그함수의 뜻과 그래프', '역함수', '로그방정식과 부등식',
     '일반각과 호도법', '삼각함수의 기본', '삼각함수의 그래프', '삼각함수가 포함된 방정식과 부등식',
-    '사인법칙', '코사인법칙', '삼각형의 넓이', '등차수열', '등비수열', '수열의 합', '수열의 귀납적 정의', '수학적 귀납법',
+    '사인법칙', '코사인법칙', '삼각형의 넓이', '등차수열', '등비수열', '시그마의 뜻과 성질', '수열의 합', '부분합과 일반항', '수열의 귀납적 정의', '수학적 귀납법',
     '포물선', '타원', '쌍곡선', '이차곡선 종합', '포물선의 접선', '타원의 접선', '쌍곡선의 접선',
     '직선과 평면의 위치 관계', '정사영', '공간좌표와 거리·내분', '구의 방정식', '직선의 방정식', '평면의 방정식',
     '정적분의 계산', '정적분으로 정의된 함수', '도형의 넓이', '속도와 거리', '급수의 수렴과 합', '등비급수',
     '자연상수 e와 지수·로그함수의 극한', '지수함수의 미분', '로그함수의 미분', '삼각함수의 덧셈정리', '삼각함수의 극한', '삼각함수의 미분',
     '작도', '삼각형의 합동', '겉넓이', '부피', '도수분포표와 그래프', '상대도수', '확률의 뜻과 계산', '확률의 성질과 활용'
   ];
-  const rank = name => order.includes(name) ? order.indexOf(name) : order.length;
+  const sequences = {
+    'H22-C2-07': ['함수의 뜻과 그래프', '일대일함수와 일대일대응', '합성함수', '역함수'],
+    'H22-C2-08': ['유리함수의 뜻과 계산', '유리함수의 그래프', '합성함수', '역함수', '유리함수의 활용'],
+    'H22-C2-09': ['무리함수의 뜻과 계산', '무리함수의 그래프', '무리함수와 역함수'],
+    'H22-C-06': ['여러 가지 방정식', '방정식의 풀이', '삼차방정식과 사차방정식', '미지수가 2개인 연립이차방정식', '치환과 연립방정식',
+      '여러 가지 부등식', '부등식의 풀이', '연립부등식', '절댓값 부등식', '이차부등식', '부등식의 활용'],
+    'H22-A-02': ['지수함수의 뜻과 그래프', '지수방정식과 부등식', '지수함수의 활용'],
+    'H22-A-03': ['로그함수의 뜻과 그래프', '역함수', '로그방정식과 부등식', '로그함수의 활용'],
+    'H22-A-04': order, 'H22-M1-07': ['정적분의 계산', '정적분의 성질', '정적분으로 정의된 함수', '정적분 조건을 이용한 함수 결정']
+  };
+  function rank(name, unit) {
+    const sequence = sequences[unit] || lessons[unit]?.map(([label]) => label) || order;
+    const index = sequence.indexOf(name);
+    return index < 0 ? sequence.length : index;
+  }
   const api = { resolve, rank };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.UnitPastProgression = api;

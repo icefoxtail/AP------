@@ -201,7 +201,7 @@
       byName.set(name, key);
       children.push({ key, name, section: '', parentKey: unit.key, kind: middle ? 'chapter' : 'subunit' });
     }
-    children.sort((a, b) => progression.rank(a.name) - progression.rank(b.name));
+    children.sort((a, b) => progression.rank(a.name, unit.key) - progression.rank(b.name, unit.key));
     const splitKeys = new Set([...names].map(name => byName.get(name)));
     const assign = record => {
       if (record?.progressionName) return byName.get(record.progressionName) || NONE_KEY;
