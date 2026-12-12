@@ -1167,7 +1167,7 @@
     'qid_v1_40fdb8388879a8656bcb4b5634c8080641497ec4409256010cdd1df9b2677dbe',
     'qid_v1_6c9e0c3e94c105917931d21943ff98190e41e3a4153bf13cfbacc9d6284c2f8d',
     'qid_v1_096a074a945fb99d4164401e9f492181be38e50f7df565c1eebfd5237257fe77',
-    'qid_v1_976826ca09d626f17cbc24139626ba713cdcce745e285019cbb4481abbc86fae',
+    'qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80',
     'qid_v1_b0264fbeb46c1306cb3903380ddf69f97f838dbc097aab002d8d3105bc1504a4',
     'qid_v1_b3da4dea5b1dee8d3820c5cd94803364c91703528a2aabc3d1d20e8b45cc7c5c',
     'qid_v1_7c2b7c579a4cf577e9726c5b60832a8d9cc2710b62a0ac892b43625683bb587c',
@@ -1459,13 +1459,19 @@
     'qid_v1_4d9c545e997ea85056a868e1a95fbfcb5a750767b16be8a52b261d122830967f',
   ]) algebraSelections.set(uid, 'H22-A-01-FUNCTION_BASIC');
 
+  // 로그 계산과 수열이 함께 필요하면 수열에서만 다룬다.
+  algebraSelections.set('qid_v1_56773cb1a20c1ad80ba149186c1a7cd628f4b21b76f2adeff2cada9293cf67ba', 'H15-M1-09-GEOMETRIC_SEQUENCE');
+  algebraSelections.set('qid_v1_ec925528c5b46bb8fa55f2dbc46a0ac22b9f1848abad24421d36430eb56aa1a2', 'H15-M1-09-GEOMETRIC_SEQUENCE');
+  algebraSelections.set('qid_v1_976826ca09d626f17cbc24139626ba713cdcce745e285019cbb4481abbc86fae', 'H22-A-07-SEQUENCE_SUM');
+
   function algebraSelection(record) {
     return algebraSelections.get(getQuestionUid(record)) || '';
   }
 
   function algebraUnit(record, unitKey) {
-    if (unitKey !== 'H22-A-01' && unitKey !== 'H22-A-03') return unitKey;
+    if (unitKey !== 'H22-A-01' && unitKey !== 'H22-A-02' && unitKey !== 'H22-A-03') return unitKey;
     const selection = algebraSelection(record);
+    if (selection === 'H15-M1-09-GEOMETRIC_SEQUENCE') return 'H22-A-06';
     return selection ? selection.slice(0, 8) : unitKey;
   }
 

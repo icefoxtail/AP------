@@ -184,7 +184,7 @@
       key: item.childKey, name: nameOf.get(item), section: item.group.section || '', parentKey: item.group.groupKey, rank: index,
       kind: item.group.kind === 'unit_general' ? 'general' : item.group.kind === 'moved' ? 'moved' : 'subunit'
     }));
-    const algebra = unit.key === 'H22-A-01' || unit.key === 'H22-A-04';
+    const algebra = unit.key === 'H22-A-01' || unit.key === 'H22-A-04' || unit.key === 'H22-A-06' || unit.key === 'H22-A-07';
     const assign = record => byKey.get((algebra && Core.algebraSelection(record)) || Core.getSubUnitKey(record)) || NONE_KEY;
     return { children, assign, noneChild: { key: NONE_KEY, name: HIGH_OTHER_NAME, kind: 'other', section: '', parentKey: '', rank: children.length }, keepEmpty: false, hasOther };
   }
