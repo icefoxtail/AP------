@@ -657,9 +657,10 @@
   const REVIEWED_LEGACY_MATH1 = Object.freeze({
     grade: "고2", curriculum: "2015", course: "수학I", subject: "ALGEBRA",
   });
-  const reviewedLegacyMath1Filter = (filters) =>
+  const reviewedLegacyMath1Filter = (filters, allowUnspecifiedCurriculum = false) =>
     (text(filters.curriculumKey) === "2015" ||
-      normalizeCourseIdentity(filters.courseKey) === REVIEWED_LEGACY_MATH1.course) &&
+      normalizeCourseIdentity(filters.courseKey) === REVIEWED_LEGACY_MATH1.course ||
+      (allowUnspecifiedCurriculum && !filters.curriculumKey && filters.semanticSubject === REVIEWED_LEGACY_MATH1.subject)) &&
     (!filters.grade || filters.grade === REVIEWED_LEGACY_MATH1.grade) &&
     (!filters.curriculumKey || filters.curriculumKey === REVIEWED_LEGACY_MATH1.curriculum) &&
     (!filters.courseKey || normalizeCourseIdentity(filters.courseKey) === REVIEWED_LEGACY_MATH1.course) &&
@@ -965,8 +966,11 @@
     ["original/high/h2/1mid/21_순천여고_1학기_중간_고2_수학I.js",2021],
     ["original/high/h2/1final/21_제일고_1학기_기말_고2_수학I.js",2021],
     ["original/high/h2/1mid/21_효천고_1학기_중간_고2_수학I.js",2021],
+    ["original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js",2022,true],
   ]);
   const REVIEWED_HISTORICAL_MAPPED_ROWS = new Map([
+    ["qid_v1_163858e6969230c2397963c3147843c1467dfb0337cfc46cf7dc6133ad5635af",[7,5,"bff00b2cd343b335b86ac943180c2dcebbdd2748b58d8b390aeca51638c08f44","b8e87bcc2c4fdfae251bde2986d8a8ac012da65b1e43ac66f05733d49298ca43","H15-M1-03"]],
+    ["qid_v1_366defd9effa82b08328c3d631fbe9fda49efecd6ed16e10752deedf92dfcbfd",[7,11,"023ae9480ed8576e79c7daf095e1b68d24d22f99ebea3bbac9beb932cd30801d","3245c6695906cab14c94b26527e1a6dc541b5ed42db9827e5bd8b902698e9321","H15-M1-03"]],
     ["qid_v1_88effb94519fc100ca6e2b0b212a3bfc29b7c90478f9638d7f012313cafb8951",[6,1,"dcc14367b2ba3d18e7ebc9e832d3fc664e64e75fbe66af599abcbf494c99556c","a120e5d155468fbfbff994f097ac2e4961e23c16298fbe6e4ca8c341b601a844","H15-M1-01"]],
     ["qid_v1_8671bdd760869ddffc5f1a67012f3e59936bbd344d09e39dda6f17beb344fd12",[6,2,"ef1f3df538f42db749426218a135c257cf7e51e734258b326c863b29e6d26470","c957bed81cbbb4f1c46cb646310bd58a1280cf21d660ed4d4c768a306d1a3d1d","H15-M1-02"]],
     ["qid_v1_9f51b429a21d2821ddb88240887653a2e4d008d0c061d0e0633c7a5d12923f1b",[6,3,"249b6dfca8a5abcf38e733fa963429d938c1ddf411aac887121f195fac3f394c","eb30658e332b2e92eb6bbc1fc87357a32ecfc7d3509113b8c4cc4558563c56fd","H15-M1-02"]],
@@ -1203,10 +1207,10 @@
         filters.L1 || filters.L2 || filters.L3 || filters.L4) return null;
     const expected = REVIEWED_HISTORICAL_MAPPED_ROWS.get(record.questionUid);
     if (!expected) return null;
-    const [file, year] = REVIEWED_HISTORICAL_MAPPED_EXAMS[expected[0]];
+    const [file, year, allowUnspecifiedCurriculum] = REVIEWED_HISTORICAL_MAPPED_EXAMS[expected[0]];
     const identity = expected[4].startsWith("H15-SB-")
       ? REVIEWED_HISTORICAL_MATH_DOWN : REVIEWED_LEGACY_MATH1;
-    if (identity === REVIEWED_LEGACY_MATH1 ? !reviewedLegacyMath1Filter(filters)
+    if (identity === REVIEWED_LEGACY_MATH1 ? !reviewedLegacyMath1Filter(filters, allowUnspecifiedCurriculum)
       : !(normalizeCourseIdentity(filters.courseKey) === identity.course &&
           (!filters.grade || filters.grade === identity.grade) &&
           (!filters.curriculumKey || filters.curriculumKey === identity.curriculum) &&
@@ -2001,9 +2005,9 @@
       : "";
     const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record &&
       (filters.curriculumKey || filters.courseKey || filters.semanticSubject)
-      ? reviewedHistoricalProbabilityGeneral(record, filters) ||
+      ? reviewedHistoricalProbabilityGeneral(record, filters) || reviewedHistoricalMappedGeneral(record, filters) ||
         ((filters.curriculumKey || filters.courseKey) && (reviewedLegacyMath1General(record, filters) ||
-          reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters) ||
+          reviewedDisplayOnlyCourseGeneral(record, filters) ||
           reviewedGangnamMidProbabilityGeneral(record, filters)))
       : null;
     const historicalMiddleSource = options.useMode === "general" &&
