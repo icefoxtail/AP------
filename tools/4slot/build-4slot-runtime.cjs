@@ -9,6 +9,8 @@ const rendererHold = require('./renderer-registration-hold.cjs');
 const partial = require('./partial-submission.cjs');
 const existingRenderer = require('./rebind-existing-renderer-v2.cjs');
 const registeredRenderer = require('./registered-renderer-continuity.cjs');
+const registeredItemRebind = require('./registered-item-rebind.cjs');
+const m2s2SourceHold = require('./m2s2-source-hold-resolution.cjs');
 const existingVector = require('./existing-registered-vector-continuity.cjs');
 const originalSourceError = require('./original-source-error-hold.cjs');
 const m1Problem = require('./m1s2-problem-renderer-continuity.cjs');
@@ -31,7 +33,7 @@ const blob = value => crypto.createHash('sha1').update(Buffer.concat([Buffer.fro
 const payloadHash = q => sha(stable(Object.fromEntries(STUDENT.map(k => [k, q[k] ?? null]))));
 // Same identity fingerprint contract as sync-question-identity-map-v1.mjs (not a new UID formula).
 const identityHash = q => sha(JSON.stringify({content:q.content??null, choices:Array.isArray(q.choices)?q.choices:null, answer:q.answer??null, solution:q.solution??null, image:q.image??null}));
-const BUILDER_SHA = sha(Buffer.concat([__filename,require.resolve('./renderer-registration-hold.cjs'),require.resolve('./partial-submission.cjs'),require.resolve('./metadata-registration-hold.cjs'),require.resolve('./verify-hold-metadata-replay.mjs'),require.resolve('./registered-renderer-continuity.cjs'),registeredRenderer.worker,require.resolve('./rebind-existing-renderer-v2.cjs'),require.resolve('./existing-registered-vector-continuity.cjs'),require.resolve('./existing-original-text-solution3.cjs'),require.resolve('./existing-registered-vector-ui.cjs'),require.resolve('../m2s1-text3-solution-fragments.cjs'),require.resolve('./existing-registered-vector-svg7-ui.cjs'),require.resolve('./existing-vector-svg-index-continuity.cjs'),require.resolve('./existing-registered-vector-svg7-derived-continuity.cjs'),require.resolve('../../archive/svg-accessibility.js'),require.resolve('./original-source-error-hold.cjs'),require.resolve('./m1s2-problem-renderer-continuity.cjs'),require.resolve('./m1s2-problem-renderer-ui.cjs'),require.resolve('./m3s2-layout-continuity.cjs'),require.resolve('./m3-e052-q5-complete-given-continuity.cjs'),q5CompleteGiven.worker].map(p=>fs.readFileSync(p))));
+const BUILDER_SHA = sha(Buffer.concat([__filename,require.resolve('./renderer-registration-hold.cjs'),require.resolve('./partial-submission.cjs'),require.resolve('./metadata-registration-hold.cjs'),require.resolve('./verify-hold-metadata-replay.mjs'),require.resolve('./registered-renderer-continuity.cjs'),registeredRenderer.worker,require.resolve('./registered-item-rebind.cjs'),require.resolve('./m2s2-source-hold-resolution.cjs'),require.resolve('./rebind-existing-renderer-v2.cjs'),require.resolve('./existing-registered-vector-continuity.cjs'),require.resolve('./existing-original-text-solution3.cjs'),require.resolve('./existing-registered-vector-ui.cjs'),require.resolve('../m2s1-text3-solution-fragments.cjs'),require.resolve('./existing-registered-vector-svg7-ui.cjs'),require.resolve('./existing-vector-svg-index-continuity.cjs'),require.resolve('./existing-registered-vector-svg7-derived-continuity.cjs'),require.resolve('../../archive/svg-accessibility.js'),require.resolve('./original-source-error-hold.cjs'),require.resolve('./m1s2-problem-renderer-continuity.cjs'),require.resolve('./m1s2-problem-renderer-ui.cjs'),require.resolve('./m3s2-layout-continuity.cjs'),require.resolve('./m3-e052-q5-complete-given-continuity.cjs'),q5CompleteGiven.worker].map(p=>fs.readFileSync(p))));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o || {}, k);
 function safe(root, rel) {
   if (typeof rel !== 'string' || !rel || /[\\\0-\x1f]/.test(rel) || path.posix.isAbsolute(rel) || rel.split('/').some(x => !x || x === '..' || x === '.')) throw Error('UNSAFE_PATH');
@@ -164,7 +166,7 @@ function dictionaries(root) {
     const terms=new Map();
     for(const t of d.terms){if(!Number.isInteger(t.id)||terms.has(t.id))throw Error('DICTIONARY_DUPLICATE_ID:'+f);terms.set(t.id,t);}
     if(out.has(d.dictionaryVersion))throw Error('DICTIONARY_DUPLICATE_VERSION:'+d.dictionaryVersion);
-    out.set(d.dictionaryVersion,{terms,sha256:sha(raw),path:path.relative(root,f).split(path.sep).join('/')});
+    out.set(d.dictionaryVersion,{terms,gitBlobSha:blob(raw),sha256:sha(raw),path:path.relative(root,f).split(path.sep).join('/')});
   }
   return out;
 }
@@ -288,6 +290,19 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
   const m3LayoutContinuities=m3Layout.collect(root,{safe,walk,sha});
   const q5CompleteGivenContinuities=q5CompleteGiven.collect(root,{safe,walk,sha});
   const records=[], files=[], pending=[], observed=[], stats={revalidatedFiles:0,reusedFiles:0};
+  const m2s2HoldReceipts = m2s2SourceHold.collect(root);
+  for (const { path, sha256 } of m2s2HoldReceipts.values()) observed.push([path, sha256]);
+  const itemRebindsBySource = new Map();
+  for (const entry of registeredItemRebind.collect(root)) {
+    observed.push([entry.path, entry.sha256]);
+    const id = identityByUid.get(entry.uid);
+    if (!id) continue; // A historical receipt has no authority over removed or retired rows.
+    let forSource = itemRebindsBySource.get(id.sourceArchiveFile);
+    if (!forSource) itemRebindsBySource.set(id.sourceArchiveFile, forSource = new Map());
+    let versions = forSource.get(entry.uid);
+    if (!versions) forSource.set(entry.uid, versions = new Map());
+    versions.set(entry.subjectSha256, entry);
+  }
   const readExplicitSource = explicitSourceReader(root, observed);
   const locationOptions = { readExplicitSource, enrolledSources, joins, identityByUid, uidUses, retiredUids };
   const previousByPath = new Map();
@@ -350,11 +365,50 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       const m1Entries=m1ProblemContinuities.get(d.sourceArchiveFile)||[],m1Digests=m1Entries.flatMap(e=>e.digests);
       const m3LayoutEntries=m3LayoutContinuities.get(d.sourceArchiveFile)||[],m3LayoutDigests=m3LayoutEntries.flatMap(e=>e.digests);
       const q5Entries=q5CompleteGivenContinuities.get(d.sourceArchiveFile)||[],q5Digests=q5Entries.flatMap(e=>e.digests);
-      const inputHash=sha(stable([BUILDER_SHA,file.compactSha256,sourceBlob,dict.sha256,relevantIdentity,relevantIdentity.flat().map(r=>uidUses.get(r.questionUid)),assetDigests,holdDigests,scope?.evidenceDigests||null,scope?.contractSha256||null,rendererScope?.evidenceDigests||null,continuityDigests,vectorDigests,m1Digests,m3LayoutDigests,q5Digests]));
+      const sourceSha256 = sha(sourceRaw);
+      const itemRebinds = itemRebindsBySource.get(d.sourceArchiveFile);
+      const selectedItemRebinds = new Map();
+      if (itemRebinds) {
+        const priorCompact = { path: rel, gitBlobSha: blob(raw), sha256: file.compactSha256 };
+        const dictionary = { version: d.dictionaryVersion, gitBlobSha: dict.gitBlobSha, sha256: dict.sha256 };
+        for (const item of d.items) {
+          const current = byNumber.get(item.ordinal);
+          if (!current || own(item, 'registrationHold')) continue;
+          const [id] = relevantIdentity[current.ordinal - 1];
+          const versions = itemRebinds.get(id?.questionUid);
+          if (!versions) continue;
+          const context = {
+            sourceArchiveFile: d.sourceArchiveFile, sourceOrdinal: current.ordinal, question: current.q, item,
+            source: { gitBlobSha: sourceBlob, sha256: sourceSha256, payloadSha256: payloadHash(current.q) },
+            priorCompact, dictionary, assets: Object.fromEntries(assetRefs(current.q).map(p => [p, assetDigests[p]])),
+          };
+          const subject = registeredItemRebind.subjectFor(id.questionUid, context);
+          const entry = versions.get(registeredItemRebind.subjectDigest(subject));
+          if (entry) selectedItemRebinds.set(id.questionUid, { entry, context });
+        }
+      }
+      const itemRebindDigests = [...selectedItemRebinds.values()].map(({ entry }) => [entry.path, entry.sha256]);
+      let sourceHoldResolution;
+      if (m2s2HoldReceipts.size && d.sourceArchiveFile === m2s2SourceHold.SOURCE) {
+        const item = d.items.find(row => row.ordinal === m2s2SourceHold.ORDINAL);
+        const current = byNumber.get(m2s2SourceHold.ORDINAL);
+        if (item && current?.ordinal === m2s2SourceHold.ORDINAL) {
+          const context = {
+            sourceArchiveFile: d.sourceArchiveFile, sourceOrdinal: current.ordinal, question: current.q, item,
+            source: { gitBlobSha: sourceBlob, sha256: sourceSha256, payloadSha256: payloadHash(current.q) },
+            priorCompact: { path: rel, gitBlobSha: blob(raw), sha256: file.compactSha256 },
+            dictionary: { version: d.dictionaryVersion, gitBlobSha: dict.gitBlobSha, sha256: dict.sha256 },
+            assets: Object.fromEntries(assetRefs(current.q).map(p => [p, assetDigests[p]])),
+          };
+          const entry = m2s2HoldReceipts.get(m2s2SourceHold.receiptPath(m2s2SourceHold.subjectFor(context)));
+          if (entry) sourceHoldResolution = { entry, context };
+        }
+      }
+      const inputHash=sha(stable([BUILDER_SHA,file.compactSha256,sourceBlob,dict.sha256,relevantIdentity,relevantIdentity.flat().map(r=>uidUses.get(r.questionUid)),assetDigests,holdDigests,scope?.evidenceDigests||null,scope?.contractSha256||null,rendererScope?.evidenceDigests||null,continuityDigests,vectorDigests,m1Digests,m3LayoutDigests,q5Digests,itemRebindDigests,sourceHoldResolution?.entry.sha256||null]));
       const old=oldFiles.get(rel);
       file={...file,sourceArchiveFile:d.sourceArchiveFile,sourceGitBlobSha:d.sourceGitBlobSha,currentSourceBlobSha:sourceBlob,dictionaryVersion:d.dictionaryVersion,dictionarySha256:dict.sha256,reviewedBy:d.reviewedBy,evidence:d.evidence,inputHash,assetDigests,itemCount:d.items.length};
       if(scope)file={...file,scope:partial.SCOPE,expectedQuestionCount:bank.length,selectedCount:scope.selected.length,unsubmittedCount:scope.unsubmitted.length,completeExam:false};
-      observed.push(['archive/exams/'+d.sourceArchiveFile,sha(sourceRaw)],[dict.path,dict.sha256]);
+      observed.push(['archive/exams/'+d.sourceArchiveFile,sourceSha256],[dict.path,dict.sha256]);
       if(scope)for(const ref of scope.evidenceDigests)observed.push([ref.path,ref.sha256]);
       if(rendererScope)for(const ref of rendererScope.evidenceDigests)observed.push([ref.path,ref.sha256]);
       for(const [p,h]of Object.entries(assetDigests))if(h)observed.push([p,h]);
@@ -376,7 +430,7 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       // No repeated semantic review. Cached rows are re-used only for identical input bytes and identity joins.
       // The explicit metadata continuation also depends on the issued receipt,
       // metadata and runtime. Always replay that one negative decision live.
-      if(reuseCache&&!originalSourceHoldScope&&!vectorEntries.length&&!oldVectorClaims.length&&!m1Entries.length&&!oldM1Claims.length&&!m3LayoutEntries.length&&!oldM3LayoutClaims.length&&!q5Entries.length&&!oldQ5Claims.length&&!d.items.some(it=>rendererHold.hasMetadataClaim(d,it))&&old?.inputHash===inputHash&&previous?.schemaVersion===SCHEMA){
+      if(reuseCache&&!sourceHoldResolution&&!selectedItemRebinds.size&&!originalSourceHoldScope&&!vectorEntries.length&&!oldVectorClaims.length&&!m1Entries.length&&!oldM1Claims.length&&!m3LayoutEntries.length&&!oldM3LayoutClaims.length&&!q5Entries.length&&!oldQ5Claims.length&&!d.items.some(it=>rendererHold.hasMetadataClaim(d,it))&&old?.inputHash===inputHash&&previous?.schemaVersion===SCHEMA){
         files.push(old);records.push(...previous.records.filter(r=>r.compactPath===rel));pending.push(...previous.pending.filter(r=>r.path===rel));stats.reusedFiles++;continue;
       }
       stats.revalidatedFiles++;
@@ -390,6 +444,8 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       file.baselineAssetDigests=baselineAssets;
       file.assetVerification='LOCAL_CHANGE_MONITORING_ONLY_NOT_VISUAL_QA';
       const seen=new Map();for(const it of d.items)seen.set(it.ordinal,(seen.get(it.ordinal)||0)+1);
+      const fullRebindCompact = (selectedItemRebinds.size || sourceHoldResolution) && !scope && d.items.length === byNumber.size &&
+        [...byNumber.keys()].every(number => seen.get(number) === 1);
       for(const it of d.items){
         const errors=validateItem(it,dict);if(seen.get(it.ordinal)!==1)errors.push('DUPLICATE_ORDINAL');
         const cur=byNumber.get(it.ordinal);
@@ -481,18 +537,62 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
           catch(e){fail(e.message,it.ordinal);continue;}
         }
         if(rendererBound&&(rendererContinuation||vectorContinuation||m1Continuation)){fail('MULTIPLE_RENDERER_CONTINUITY_AUTHORITIES',it.ordinal);continue;}
-        if(currentPayload!==baseline&&!rendererBound&&!rendererContinuation&&!vectorContinuation&&!m1Continuation&&!m3LayoutContinuation&&!q5Continuation){fail('STALE_STUDENT_PAYLOAD',it.ordinal);continue;}
+        let registeredItemRebindRef;
+        let sourceHoldResolutionRef;
+        let projectedItem = it;
+        const itemRebind = selectedItemRebinds.get(id.questionUid);
+        if (itemRebind) {
+          if (!fullRebindCompact || cur.q.sourceIssueHold === true || sourceUidBinding !== 'CANONICAL_SOURCE_TUPLE' ||
+              rendererBound || rendererContinuation || vectorContinuation || m1Continuation || m3LayoutContinuation || q5Continuation) {
+            fail('REGISTERED_ITEM_REBIND_SCOPE_OR_AUTHORITY_CONFLICT', it.ordinal);continue;
+          }
+          try {
+            const verified = registeredItemRebind.verify(itemRebind.entry, itemRebind.context);
+            if (verified.item !== it) {
+              const errors = validateItem(verified.item, dict);
+              if (errors.length) throw Error('REGISTERED_ITEM_REBIND_REPLACEMENT_INVALID:' + errors.join('|'));
+              projectedItem = verified.item;
+            }
+            registeredItemRebindRef = verified.ref;
+          } catch (e) { fail(e.message, it.ordinal);continue; }
+        }
+        if (sourceHoldResolution && it.ordinal === m2s2SourceHold.ORDINAL) {
+          if (!fullRebindCompact || id.questionUid !== m2s2SourceHold.UID || currentPayload === baseline ||
+              sourceUidBinding !== 'CANONICAL_SOURCE_TUPLE' || registeredItemRebindRef || rendererBound || rendererContinuation ||
+              vectorContinuation || m1Continuation || m3LayoutContinuation || q5Continuation) {
+            fail('M2S2_SOURCE_HOLD_RESOLUTION_SCOPE_OR_AUTHORITY_CONFLICT', it.ordinal);
+            continue;
+          }
+          try {
+            const { entry, context } = sourceHoldResolution;
+            const verified = m2s2SourceHold.verify(root, entry, context, validateRegistrationHold(root, d, it, id, cur));
+            sourceHoldResolutionRef = verified.ref;
+            observed.push(...verified.observed);
+          } catch (e) {
+            fail(e.message, it.ordinal);
+            continue;
+          }
+        }
+        if(currentPayload!==baseline&&!sourceHoldResolutionRef&&!registeredItemRebindRef&&!rendererBound&&!rendererContinuation&&!vectorContinuation&&!m1Continuation&&!m3LayoutContinuation&&!q5Continuation){fail('STALE_STUDENT_PAYLOAD',it.ordinal);continue;}
         // Changed local figure bytes invalidate only rows that reference that file; never discard other rows.
         const alteredAsset=oldSame&&assetRefs(cur.q).some(p=>own(baselineAssets,p)&&baselineAssets[p]!==assetDigests[p]);
-        if(alteredAsset&&!rendererContinuation&&!vectorContinuation&&!m1Continuation&&!q5Continuation){fail('STALE_ASSET_BYTES',it.ordinal);continue;}
-        if(own(it,'registrationHold')) {
+        if(alteredAsset&&!sourceHoldResolutionRef&&!registeredItemRebindRef&&!rendererContinuation&&!vectorContinuation&&!m1Continuation&&!q5Continuation){fail('STALE_ASSET_BYTES',it.ordinal);continue;}
+        if(own(it,'registrationHold')&&!sourceHoldResolutionRef) {
           const errors=validateRegistrationHold(root,d,it,id,cur), h=it.registrationHold;
           if(errors.length)fail('INVALID_REGISTRATION_HOLD:'+errors.join('|'),it.ordinal,{questionUid:id.questionUid});
           else fail('EXPLICIT_REVIEW_HOLD:'+h.reason,it.ordinal,{questionUid:id.questionUid,sourceArchiveFile:d.sourceArchiveFile,evidence:h.evidence,nextAction:h.nextAction});
           continue;
         }
-        const row={questionUid:id.questionUid,sourceArchiveFile:d.sourceArchiveFile,sourceOrdinal:cur.ordinal,sourceQuestionNo:sourceIdentityNumber(cur.q),sourceDisplayNumber:it.ordinal,compactPath:rel,dictionaryVersion:d.dictionaryVersion,format:it.format,...Object.fromEntries(SLOTS.map(s=>[s,it[s]])),candidates:it.candidates,sourceUidBinding,identityFingerprintStatus,sourceBinding:q5Continuation?q5CompleteGiven.BINDING:m3LayoutContinuation?m3Layout.BINDING:rendererBound?'SCOPED_REVIEWED_RENDERER':m1Continuation?m1Problem.BINDING:vectorContinuation?'EXISTING_REGISTERED_VECTOR_CONTINUITY':rendererContinuation?'REGISTERED_RENDERER_CONTINUITY':sourceBlob===d.sourceGitBlobSha?'EXACT_BLOB':'UNCHANGED_STUDENT_PAYLOAD',...(q5Continuation?{q5CompleteGivenContinuityRef:q5Continuation.ref}:{}),...(rendererContinuation?{rendererContinuityRef:rendererContinuation}:{}),...(vectorContinuation?{existingVectorContinuityRef:vectorContinuation.ref}:{}),...(m1Continuation?{m1ProblemContinuityRef:m1Continuation.ref}:{}),...(m3LayoutContinuation?{layoutContinuityRef:m3LayoutContinuation.ref}:{}),registrationStatus:'REGISTERED',independentReviewClaim:false};
+        const row={questionUid:id.questionUid,sourceArchiveFile:d.sourceArchiveFile,sourceOrdinal:cur.ordinal,sourceQuestionNo:sourceIdentityNumber(cur.q),sourceDisplayNumber:it.ordinal,compactPath:rel,dictionaryVersion:d.dictionaryVersion,format:projectedItem.format,...Object.fromEntries(SLOTS.map(s=>[s,projectedItem[s]])),candidates:it.candidates,sourceUidBinding,identityFingerprintStatus,sourceBinding:q5Continuation?q5CompleteGiven.BINDING:m3LayoutContinuation?m3Layout.BINDING:rendererBound?'SCOPED_REVIEWED_RENDERER':m1Continuation?m1Problem.BINDING:vectorContinuation?'EXISTING_REGISTERED_VECTOR_CONTINUITY':rendererContinuation?'REGISTERED_RENDERER_CONTINUITY':sourceBlob===d.sourceGitBlobSha?'EXACT_BLOB':'UNCHANGED_STUDENT_PAYLOAD',...(q5Continuation?{q5CompleteGivenContinuityRef:q5Continuation.ref}:{}),...(rendererContinuation?{rendererContinuityRef:rendererContinuation}:{}),...(vectorContinuation?{existingVectorContinuityRef:vectorContinuation.ref}:{}),...(m1Continuation?{m1ProblemContinuityRef:m1Continuation.ref}:{}),...(m3LayoutContinuation?{layoutContinuityRef:m3LayoutContinuation.ref}:{}),registrationStatus:'REGISTERED',independentReviewClaim:false};
         if(rendererBound)row.rendererReceipt={schemaVersion:existingRenderer.RECEIPT_SCHEMA,...d[existingRenderer.MARKER].receipt};
+        if (registeredItemRebindRef) {
+          row.sourceBinding = registeredItemRebind.BINDING;
+          row.registeredItemRebindRef = registeredItemRebindRef;
+        }
+        if (sourceHoldResolutionRef) {
+          row.sourceBinding = m2s2SourceHold.BINDING;
+          row.sourceHoldResolutionRef = sourceHoldResolutionRef;
+        }
         records.push(row);
       }
       if(scope)for(const row of scope.unsubmitted)fail('NOT_SUBMITTED',row.displayNumber,{questionUid:row.questionUid,sourceArchiveFile:d.sourceArchiveFile,sourceOrdinal:row.sourceOrdinal,sourceQuestionNo:row.sourceQuestionNo});
@@ -547,5 +647,25 @@ function run(root=ROOT,{write=false,check=false,report}={}) {
   if(report){fs.mkdirSync(path.dirname(path.resolve(report)),{recursive:true});fs.writeFileSync(report,JSON.stringify(result,null,2)+'\n');}
   return result;
 }
-module.exports={build,run,verify,loadBank,blob,sha,payloadHash,identityHash,validateItem,validateCompact,validateRegistrationHold,safe,OUTPUT,SCHEMA,SLOTS};
-if(require.main===module){try{const args=process.argv.slice(2),opt={};let root=ROOT;for(let i=0;i<args.length;i++){const a=args[i];if(a==='--write')opt.write=true;else if(a==='--check')opt.check=true;else if(a==='--report')opt.report=args[++i];else if(a==='--root')root=path.resolve(args[++i]);else throw Error('UNKNOWN_ARGUMENT:'+a);}if(opt.write&&opt.check)throw Error('WRITE_CHECK_MUTUALLY_EXCLUSIVE');console.log(JSON.stringify(run(root,opt),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
+module.exports={build,run,verify,loadBank,blob,sha,payloadHash,assetRefs,identityHash,validateItem,validateCompact,validateRegistrationHold,safe,OUTPUT,SCHEMA,SLOTS};
+if (require.main === module) {
+  try {
+    const args = process.argv.slice(2), options = {};
+    let root = ROOT, summary = false;
+    for (let i = 0; i < args.length; i++) {
+      const argument = args[i];
+      if (argument === '--write') options.write = true;
+      else if (argument === '--check') options.check = true;
+      else if (argument === '--report') options.report = args[++i];
+      else if (argument === '--root') root = path.resolve(args[++i]);
+      else if (argument === '--summary') summary = true;
+      else throw Error('UNKNOWN_ARGUMENT:' + argument);
+    }
+    if (options.write && options.check) throw Error('WRITE_CHECK_MUTUALLY_EXCLUSIVE');
+    const { sourceFiles, pendingItems, ...result } = run(root, options);
+    console.log(JSON.stringify(summary ? result : { ...result, sourceFiles, pendingItems }, null, 2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

@@ -788,7 +788,7 @@ window.questionBank = [
       "물매를 tan으로 해석"
     ],
     "wide": false,
-    "content": "건축에서 지붕의 경사의 정도를 나타내는 것을 물매라고 한다. 오른쪽 그림과 같은 건축물의 지붕의 물매는 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = 10$, $\\overline{\\mathrm{BC}} = 3$임을 이용하여 $\\frac{3}{10}$과 같이 나타낸다. 이때 아래 표를 이용하여 $x$의 값을 구하면? (4점)<br><img src=\"assets/images/22_매산중_2학기_중간_중3_수학/q14.png\" alt=\"문제 14번 그림\" style=\"max-width: 250px;\"><br><br>$$\\begin{array}{|c|c|c|c|} \\hline \\text{각도} & \\text{사인(sin)} & \\text{코사인(cos)} & \\text{탄젠트(tan)} \\\\ \\hline 16^\\circ & 0.27 & 0.96 & 0.28 \\\\ \\hline 17^\\circ & 0.29 & 0.95 & 0.30 \\\\ \\hline 18^\\circ & 0.30 & 0.95 & 0.32 \\\\ \\hline 19^\\circ & 0.32 & 0.94 & 0.34 \\\\ \\hline 20^\\circ & 0.34 & 0.93 & 0.36 \\\\ \\hline \\end{array}$$",
+    "content": "건축에서 지붕의 경사의 정도를 나타내는 것을 물매라고 한다. 오른쪽 그림과 같은 건축물의 지붕의 물매는 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = 10$, $\\overline{\\mathrm{BC}} = 3$임을 이용하여 $\\frac{3}{10}$과 같이 나타낸다. 이때 아래 표를 이용하여 $x$의 값을 구하면? (4점)<br><img src=\"assets/images/22_매산중_2학기_중간_중3_수학/q14.png\" alt=\"밑변 AB의 길이는 10이고 수직인 높이 BC의 길이는 3이다. 지붕을 나타낸 빗변 AC가 밑변 AB와 이루는 각이 x°이다.\" style=\"max-width: 250px;\"><br><br>$$\\begin{array}{|c|c|c|c|} \\hline \\text{각도} & \\text{사인(sin)} & \\text{코사인(cos)} & \\text{탄젠트(tan)} \\\\ \\hline 16^\\circ & 0.27 & 0.96 & 0.28 \\\\ \\hline 17^\\circ & 0.29 & 0.95 & 0.30 \\\\ \\hline 18^\\circ & 0.30 & 0.95 & 0.32 \\\\ \\hline 19^\\circ & 0.32 & 0.94 & 0.34 \\\\ \\hline 20^\\circ & 0.34 & 0.93 & 0.36 \\\\ \\hline \\end{array}$$",
     "choices": [
       "$16$",
       "$17$",

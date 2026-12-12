@@ -686,7 +686,7 @@ window.questionBank = [
   {
     "id": 13,
     "questionType": "객관식",
-    "content": "세 양수 $a, b, c$에 대하여 $2^a = 4^b = k^{\\frac{1}{c}}$, $a+b=2abc$일 때, 실수 $k$의 값은? [4.5점]",
+    "content": "세 양수 $a, b, c$에 대하여 $2^a = 4^b = k^{\\frac{1}{c}}$, $a+b=2abc$일 때, 양수 $k$의 값은? [4.5점]",
     "choices": [
       "$2$",
       "$2\\sqrt{2}$",

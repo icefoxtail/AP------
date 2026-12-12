@@ -445,8 +445,8 @@ window.questionBank = [
     "purposeGroup": "B",
     "rpmPrimaryRecordId": "H1-RPM-253",
     "rpmPrimaryL3": "합성함수",
-    "problemTypeKey": "PT_COMPOSITION_EVALUATION",
-    "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+    "problemTypeKey": "PT_ITERATED_COMPOSITION",
+    "templateKey": "TPL_ITERATION_PERIOD",
     "crossConceptKeys": [
       "CC_NUMBER_PARITY"
     ],
@@ -464,8 +464,8 @@ window.questionBank = [
       "rpmL4Namespace": "GENERATED_ACTIVE",
       "rpmDraftAuthorityRef": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
       "rpmDirectBindingStatus": "ACTIVE",
-      "problemTypeKey": "PT_COMPOSITION_EVALUATION",
-      "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+      "problemTypeKey": "PT_ITERATED_COMPOSITION",
+      "templateKey": "TPL_ITERATION_PERIOD",
       "crossConceptKeys": [
         "CC_NUMBER_PARITY"
       ],
@@ -615,8 +615,8 @@ window.questionBank = [
     "purposeGroup": "C",
     "rpmPrimaryRecordId": "H1-RPM-253",
     "rpmPrimaryL3": "합성함수",
-    "problemTypeKey": "PT_COMPOSITION_EVALUATION",
-    "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+    "problemTypeKey": "PT_ITERATED_COMPOSITION",
+    "templateKey": "TPL_ITERATION_PERIOD",
     "crossConceptKeys": [
       "CC_NUMBER_PARITY"
     ],
@@ -634,8 +634,8 @@ window.questionBank = [
       "rpmL4Namespace": "GENERATED_ACTIVE",
       "rpmDraftAuthorityRef": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
       "rpmDirectBindingStatus": "ACTIVE",
-      "problemTypeKey": "PT_COMPOSITION_EVALUATION",
-      "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+      "problemTypeKey": "PT_ITERATED_COMPOSITION",
+      "templateKey": "TPL_ITERATION_PERIOD",
       "crossConceptKeys": [
         "CC_NUMBER_PARITY"
       ],

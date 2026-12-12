@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "w2-h1-source-hold-row10-q19-20261212",
+  "requestSha256": "07b43fa4a4742da58b69413ac57743923e1aab4237dee67a7b6409ce418c8a9a",
+  "sourceArchiveFile": "original/high/h1/1mid/23_한영고_1학기_중간_고1_기출.js",
+  "sourceBlobSha1": "d6dde64dc12713c331448d0bf899f88cad808543",
+  "sourceRawSha256": "4a6aae752f8651178a26a77fa149b1e9991d79f22439358e7d422cd1f3185b53",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 21,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent W2 source review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+          "sha256": "92cdcab193c75d1f78f28a727410b24487fb4653514f6e4b82ab1ab68b4cfb76"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
+                "conditionKeys": [],
+                "contentFingerprint": "7bc27bdb919e924ce6b2c2afd91cfcfdcba0f5761b531f2efbde542e315809e9",
+                "courseKey": "수학(상)",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "t=x²−5x로 두면 (t+5)²+k−1이므로 k=1이고 최고차항의 계수가 양수인 f에 대해 f(5)=5이다.",
+                "defaultSelectable": true,
+                "difficultyBucket": 4,
+                "integrationPattern": "NONE",
+                "level": "상",
+                "primaryMethod": "네 일차인수를 두 쌍으로 묶어 공통부분을 치환하고 완전제곱식을 만든다.",
+                "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+                "rpmL1": "다항식",
+                "rpmL2": "다항식의 연산",
+                "rpmL3": "다항식의 곱셈",
+                "rpmL4": "곱셈공식",
+                "rpmPrimaryRecordId": "H1-RPM-003",
+                "sourceFingerprint": "d3498baf54126b5be1ffbfd41a38477614e805b59231012011b567b412aea99d",
+                "sourceIssueHold": false,
+                "standardCourse": "수학(상)",
+                "standardUnit": "다항식의 연산",
+                "standardUnitKey": "H15-SA-01",
+                "subUnit": "다항식의 기본 연산",
+                "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
+                "templateKey": "TPL_H1_FORMULA_SYMMETRIC"
+              },
+              "decisiveStep": "t=x²−5x로 두면 (t+5)²+k−1이므로 k=1이고 최고차항의 계수가 양수인 f에 대해 f(5)=5이다.",
+              "fieldReview": {
+                "classification": "t=x²−5x로 두면 (t+5)²+k−1이므로 k=1이고 최고차항의 계수가 양수인 f에 대해 f(5)=5이다.",
+                "difficulty": "네 인수의 짝을 찾고 치환한 식의 완전제곱 조건과 최고차항 부호를 함께 적용하므로 난이도 4를 유지한다.",
+                "sourceIssue": "수정된 발문은 f의 최고차항 계수가 양수임을 명시한다. 해설의 (t+5)²+k−1에서 k=1, f(5)=5이므로 k+f(5)=6은 현행 정답 6과 일치하여 기존 원문·해설 보류를 해제하고 기본 선택을 다시 허용한다."
+              },
+              "primaryMethod": "네 일차인수를 두 쌍으로 묶어 공통부분을 치환하고 완전제곱식을 만든다.",
+              "priorIntake": {
+                "commit": "a48f04215a7c00026daf193926ae1ce4a06d0009",
+                "identityRowSha256": "278d27d49d4d391ba1a2bc1a70d70c47aeebabfb37b935d3dc3088595ebaed62",
+                "legacyHighOne": {
+                  "enrollmentCommit": "f3bcbf2dbb71157c2649ad194534c18c2f544b58",
+                  "kind": "H1_FOUNDATION_HELD_PROMOTION",
+                  "promotionSha256": "a7e03e860bc8c778c215be2d81d4dfeb1570e0c706a9f40ad37e3c135b5b0b6d",
+                  "rowSha256": "af424d36d836f8a2d44dbfa61fb838ce42266e351566631a804c774110c5d2e6"
+                },
+                "metadataRowSha256": "1fcd2521f940dc5050f39282c7c17160192d0a7d2008d00e8dba1c982fac5580",
+                "sourceCommit": "9ca2c91321d6e2b333ae18c62a26fe9881ec2275"
+              },
+              "priorSourceBlobSha1": "c7ae8197a3b69e6041b8bf487910254d25455fcc",
+              "priorSourceEvidence": {
+                "contentFingerprint": "d7782b94c31cfbd130ed9063b5e98c5e86769ef2931b79ff384a0dc274a3d9a5",
+                "sourceFingerprint": "dd8f2e4785ee233c24e04af77a167faced9861f3d31cf046f6e5247709be7733",
+                "textFingerprint": "e6717dc1e3a366bd6a1b9ae4274e4f6396a1f6dadfdf66b6a39ee2e7d6d9e968"
+              },
+              "questionUid": "qid_v1_1bae0b893f29cc4482f7a6adb9f3f4575640e59b7b5970f5ee3d8d7b514e76ec",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "7bc27bdb919e924ce6b2c2afd91cfcfdcba0f5761b531f2efbde542e315809e9"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "d3498baf54126b5be1ffbfd41a38477614e805b59231012011b567b412aea99d"
+                  }
+                ],
+                "sourceGitBlobSha": "d6dde64dc12713c331448d0bf899f88cad808543"
+              },
+              "sourceOrdinal": 19
+            }
+          ],
+          "questionCount": 21,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent W2 source review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "d6dde64dc12713c331448d0bf899f88cad808543",
+          "sourceAfterSha256": "4a6aae752f8651178a26a77fa149b1e9991d79f22439358e7d422cd1f3185b53",
+          "sourceArchiveFile": "original/high/h1/1mid/23_한영고_1학기_중간_고1_기출.js"
+        },
+        "review": {
+          "author": "Codex W2 current source packet reviewer",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
+                "conditionKeys": [],
+                "contentFingerprint": "7bc27bdb919e924ce6b2c2afd91cfcfdcba0f5761b531f2efbde542e315809e9",
+                "courseKey": "수학(상)",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "t=x²−5x로 두면 (t+5)²+k−1이므로 k=1이고 최고차항의 계수가 양수인 f에 대해 f(5)=5이다.",
+                "defaultSelectable": true,
+                "difficultyBucket": 4,
+                "integrationPattern": "NONE",
+                "level": "상",
+                "primaryMethod": "네 일차인수를 두 쌍으로 묶어 공통부분을 치환하고 완전제곱식을 만든다.",
+                "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+                "rpmL1": "다항식",
+                "rpmL2": "다항식의 연산",
+                "rpmL3": "다항식의 곱셈",
+                "rpmL4": "곱셈공식",
+                "rpmPrimaryRecordId": "H1-RPM-003",
+                "sourceFingerprint": "d3498baf54126b5be1ffbfd41a38477614e805b59231012011b567b412aea99d",
+                "sourceIssueHold": false,
+                "standardCourse": "수학(상)",
+                "standardUnit": "다항식의 연산",
+                "standardUnitKey": "H15-SA-01",
+                "subUnit": "다항식의 기본 연산",
+                "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
+                "templateKey": "TPL_H1_FORMULA_SYMMETRIC"
+              },
+              "decisiveStep": "t=x²−5x로 두면 (t+5)²+k−1이므로 k=1이고 최고차항의 계수가 양수인 f에 대해 f(5)=5이다.",
+              "fieldReview": {
+                "classification": "(x−1)(x−4)와 (x−2)(x−3)의 공통부분을 치환하는 곱셈공식과 대칭식 변형이다.",
+                "difficulty": "네 인수의 짝을 찾고 치환한 식의 완전제곱 조건과 최고차항 부호를 함께 적용하므로 난이도 4를 유지한다.",
+                "sourceIssue": "수정된 발문은 f의 최고차항 계수가 양수임을 명시한다. 해설의 (t+5)²+k−1에서 k=1, f(5)=5이므로 k+f(5)=6은 현행 정답 6과 일치하여 기존 원문·해설 보류를 해제하고 기본 선택을 다시 허용한다."
+              },
+              "primaryMethod": "네 일차인수를 두 쌍으로 묶어 공통부분을 치환하고 완전제곱식을 만든다.",
+              "priorIntake": {
+                "commit": "a48f04215a7c00026daf193926ae1ce4a06d0009",
+                "identityRowSha256": "278d27d49d4d391ba1a2bc1a70d70c47aeebabfb37b935d3dc3088595ebaed62",
+                "legacyHighOne": {
+                  "enrollmentCommit": "f3bcbf2dbb71157c2649ad194534c18c2f544b58",
+                  "kind": "H1_FOUNDATION_HELD_PROMOTION",
+                  "promotionSha256": "a7e03e860bc8c778c215be2d81d4dfeb1570e0c706a9f40ad37e3c135b5b0b6d",
+                  "rowSha256": "af424d36d836f8a2d44dbfa61fb838ce42266e351566631a804c774110c5d2e6"
+                },
+                "metadataRowSha256": "1fcd2521f940dc5050f39282c7c17160192d0a7d2008d00e8dba1c982fac5580",
+                "sourceCommit": "9ca2c91321d6e2b333ae18c62a26fe9881ec2275"
+              },
+              "priorSourceBlobSha1": "c7ae8197a3b69e6041b8bf487910254d25455fcc",
+              "priorSourceEvidence": {
+                "contentFingerprint": "d7782b94c31cfbd130ed9063b5e98c5e86769ef2931b79ff384a0dc274a3d9a5",
+                "sourceFingerprint": "dd8f2e4785ee233c24e04af77a167faced9861f3d31cf046f6e5247709be7733",
+                "textFingerprint": "e6717dc1e3a366bd6a1b9ae4274e4f6396a1f6dadfdf66b6a39ee2e7d6d9e968"
+              },
+              "questionUid": "qid_v1_1bae0b893f29cc4482f7a6adb9f3f4575640e59b7b5970f5ee3d8d7b514e76ec",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "7bc27bdb919e924ce6b2c2afd91cfcfdcba0f5761b531f2efbde542e315809e9"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "d3498baf54126b5be1ffbfd41a38477614e805b59231012011b567b412aea99d"
+                  }
+                ],
+                "sourceGitBlobSha": "d6dde64dc12713c331448d0bf899f88cad808543"
+              },
+              "sourceOrdinal": 19
+            }
+          ],
+          "questionCount": 21,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent W2 source review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "d6dde64dc12713c331448d0bf899f88cad808543",
+          "sourceAfterSha256": "4a6aae752f8651178a26a77fa149b1e9991d79f22439358e7d422cd1f3185b53",
+          "sourceArchiveFile": "original/high/h1/1mid/23_한영고_1학기_중간_고1_기출.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "23_한영고_1학기_중간_고1_기출",
+    "expectedQuestionCount": 21,
+    "expectedSourceBlobSha1": "d6dde64dc12713c331448d0bf899f88cad808543",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
+          "conditionKeys": [],
+          "contentFingerprint": "7bc27bdb919e924ce6b2c2afd91cfcfdcba0f5761b531f2efbde542e315809e9",
+          "courseKey": "수학(상)",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "t=x²−5x로 두면 (t+5)²+k−1이므로 k=1이고 최고차항의 계수가 양수인 f에 대해 f(5)=5이다.",
+          "defaultSelectable": true,
+          "difficultyBucket": 4,
+          "integrationPattern": "NONE",
+          "level": "상",
+          "primaryMethod": "네 일차인수를 두 쌍으로 묶어 공통부분을 치환하고 완전제곱식을 만든다.",
+          "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+          "rpmL1": "다항식",
+          "rpmL2": "다항식의 연산",
+          "rpmL3": "다항식의 곱셈",
+          "rpmL4": "곱셈공식",
+          "rpmPrimaryRecordId": "H1-RPM-003",
+          "sourceFingerprint": "d3498baf54126b5be1ffbfd41a38477614e805b59231012011b567b412aea99d",
+          "sourceIssueHold": false,
+          "standardCourse": "수학(상)",
+          "standardUnit": "다항식의 연산",
+          "standardUnitKey": "H15-SA-01",
+          "subUnit": "다항식의 기본 연산",
+          "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
+          "templateKey": "TPL_H1_FORMULA_SYMMETRIC"
+        },
+        "before": {
+          "L1": "다항식",
+          "L2": "인수분해",
+          "L3": "곱셈공식과 대칭식",
+          "L4": "곱셈공식·대칭식 변형",
+          "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
+          "conditionKeys": [],
+          "contentFingerprint": "d7782b94c31cfbd130ed9063b5e98c5e86769ef2931b79ff384a0dc274a3d9a5",
+          "courseKey": "수학(상)",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": null,
+          "defaultSelectable": false,
+          "difficultyBucket": 4,
+          "integrationPattern": "NONE",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+          "rpmL1": null,
+          "rpmL2": null,
+          "rpmL3": null,
+          "rpmL4": null,
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "dd8f2e4785ee233c24e04af77a167faced9861f3d31cf046f6e5247709be7733",
+          "sourceIssueHold": true,
+          "standardCourse": "수학(상)",
+          "standardUnit": "다항식의 연산",
+          "standardUnitKey": "H15-SA-01",
+          "subUnit": "다항식의 기본 연산",
+          "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
+          "templateKey": "TPL_H1_FORMULA_SYMMETRIC"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+            "sha256": "92cdcab193c75d1f78f28a727410b24487fb4653514f6e4b82ab1ab68b4cfb76"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "dd8f2e4785ee233c24e04af77a167faced9861f3d31cf046f6e5247709be7733"
+        },
+        "questionUid": "qid_v1_1bae0b893f29cc4482f7a6adb9f3f4575640e59b7b5970f5ee3d8d7b514e76ec",
+        "reason": "수정된 발문은 f의 최고차항 계수가 양수임을 명시한다. 해설의 (t+5)²+k−1에서 k=1, f(5)=5이므로 k+f(5)=6은 현행 정답 6과 일치하여 기존 원문·해설 보류를 해제하고 기본 선택을 다시 허용한다.",
+        "sourceOrdinal": 19,
+        "sourceReview": {
+          "reviewCommit": "a48f04215a7c00026daf193926ae1ce4a06d0009",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
+            "recordId": "H1-RPM-003",
+            "sha256": "92cdcab193c75d1f78f28a727410b24487fb4653514f6e4b82ab1ab68b4cfb76"
+          },
+          "curriculum": "2015",
+          "majorUnit": "다항식",
+          "midUnit": "다항식의 연산",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "수학_상"
+        }
+      }
+    ],
+    "requestId": "w2-h1-source-hold-row10-q19-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h1/1mid/23_한영고_1학기_중간_고1_기출.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_1bae0b893f29cc4482f7a6adb9f3f4575640e59b7b5970f5ee3d8d7b514e76ec",
+      "sourceOrdinal": 19,
+      "sourceReviewSha256": "23b545e37338e2db7cb44e621f11e7952227ab975cbd0178675a673fcd2eebec",
+      "fingerprintRepairSha256": "23383b278cc78dd26974457b19a9d0356809682d6736f56bbc9f12dd5b20df4e",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

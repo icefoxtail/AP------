@@ -22,6 +22,133 @@ test('existing compact is registered and the consumer returns all four slots',t=
 test('writes only the derived index and second run is byte-identical',t=>{const f=fixture(t),before=fs.readFileSync(path.join(f.root,rel));assert.equal(mod.run(f.root,{write:true}).changed,true);assert.equal(mod.run(f.root,{write:true}).changed,false);assert.equal(mod.run(f.root,{check:true}).changed,false);assert.deepEqual(fs.readFileSync(path.join(f.root,rel)),before);});
 test('metadata-only source change reuses historical student payload',t=>{const f=fixture(t),old=f.js();f.bank[0].problemTypeKey='new';f.sync();const {index}=mod.build(f.root,{readBlob:()=>old});assert.equal(index.counts.registered,2);assert.equal(index.records[0].sourceBinding,'UNCHANGED_STUDENT_PAYLOAD');});
 test('one changed solution isolates just that ordinal, never rewrites slots',t=>{const f=fixture(t),old=f.js();f.bank[0].solution='Different reasoning';f.sync();const {index}=mod.build(f.root,{readBlob:()=>old});assert.equal(index.counts.registered,1);assert.equal(index.records[0].sourceQuestionNo,'2');assert.equal(index.pending[0].reason,'STALE_STUDENT_PAYLOAD');});
+test('registered item rebind renews and revises four slots for one exact independently reviewed UID', t => {
+ const rebind = require('../tools/4slot/registered-item-rebind.cjs');
+ const proofTools = require('../tools/4slot/partial-submission.cjs');
+ const f = fixture(t);
+ const sourcePath = 'archive/exams/' + source;
+ const historical = f.js();
+ const prior = f.data.items[0];
+ const priorCompact = fs.readFileSync(path.join(f.root, rel));
+ const currentIndex = previous => mod.build(f.root, { previous, readBlob: () => historical }).index;
+ const pending = index => index.pending.map(row => [row.ordinal, row.reason]);
+ const ref = file => {
+   const raw = fs.readFileSync(path.join(f.root, file));
+   return { gitBlobSha: mod.blob(raw), sha256: mod.sha(raw) };
+ };
+
+ function issue(replacementItem) {
+   const question = f.bank[0];
+   const subject = rebind.subjectFor(uid(1), {
+     sourceArchiveFile: source, sourceOrdinal: 1, question, item: prior,
+     source: { ...ref(sourcePath), payloadSha256: mod.payloadHash(question) },
+     priorCompact: { path: rel, ...ref(rel) },
+     dictionary: { version: f.dict.dictionaryVersion, ...ref('docs/architecture/4slot/term-dictionary-v1.5.json') },
+     assets: {},
+   });
+   const item = replacementItem ?? prior;
+   const quoteBindings = mod.SLOTS.flatMap(slot => item[slot].map((termId, entryIndex) => {
+     const src = slot === 'method' ? 'solution' : 'stem';
+     const quote = proofTools.textFor(question, { src });
+     return {
+       slot, entryIndex, termId, src, offsetCodepoints: 0, lengthCodepoints: [...quote].length,
+       quoteSha256: mod.sha(quote), ...(slot === 'method' ? { evidenceType: 'NAMED' } : {}),
+     };
+   }));
+   const proof = {
+     schemaVersion: rebind.SCHEMA, ...subject, ...(replacementItem ? { replacementItem } : {}), quoteBindings,
+     acceptance: {
+       decision: replacementItem ? rebind.REVISED_DECISION : rebind.DECISION,
+       author: 'fictional-author', reviewer: 'fictional-independent-reviewer', reviewedAtUtc: '2026-12-12T00:00:00Z',
+       authorSha256: mod.sha('fictional-author-record'), independentReviewSha256: mod.sha('fictional-independent-record'),
+     },
+   };
+   const file = rebind.receiptPath(subject);
+   f.save(file, proof);
+   return { file, proof };
+ }
+
+ const baseline = currentIndex();
+ f.bank[0].solution = 'First corrected explanation';
+ f.bank[1].solution = 'Unreviewed neighboring explanation';
+ f.sync();
+ const legacy = issue();
+ const renewed = currentIndex(baseline);
+ assert.deepEqual(renewed.records.map(row => [row.questionUid, row.method, row.registeredItemRebindRef.path]), [[uid(1), prior.method, legacy.file]]);
+ assert.deepEqual(pending(renewed), [[2, 'STALE_STUDENT_PAYLOAD']]);
+
+ f.bank[0].solution = 'Second corrected explanation';
+ f.sync();
+ const revised = { ...prior, given: [2], goal: [1], method: [1], condition: [3] };
+ for (const count of [1, 2, 3]) {
+   const changedSlots = Object.fromEntries(mod.SLOTS.slice(0, count).map(slot => [slot, revised[slot]]));
+   const partiallyRevised = { ...prior, ...changedSlots };
+   assert.deepEqual(rebind.effectiveItem(prior, partiallyRevised, rebind.REVISED_DECISION), partiallyRevised);
+ }
+ const current = issue(revised);
+ assert.notEqual(current.file, legacy.file);
+ assert.ok(fs.existsSync(path.join(f.root, legacy.file)));
+ const index = currentIndex(renewed);
+ assert.deepEqual(pending(index), pending(renewed));
+ assert.equal(mod.verify(index).verified, 1);
+ const row = consumer.createIndex(index).get(uid(1));
+ assert.equal(row.registeredItemRebindRef.path, current.file);
+ for (const slot of mod.SLOTS) assert.deepEqual(row[slot], revised[slot]);
+ assert.deepEqual(fs.readFileSync(path.join(f.root, rel)), priorCompact);
+ assert.deepEqual(index.files[0].baselinePayloadHashes, baseline.files[0].baselinePayloadHashes);
+
+ const rejects = [
+   [proof => { proof.replacementItem.ordinal = 2; }, 'REGISTERED_ITEM_REBIND_REPLACEMENT_PROTECTED_FIELD'],
+   [proof => { proof.replacementItem.format = '단답'; }, 'REGISTERED_ITEM_REBIND_REPLACEMENT_PROTECTED_FIELD'],
+   [proof => { proof.replacementItem.candidates = ['new']; }, 'REGISTERED_ITEM_REBIND_REPLACEMENT_PROTECTED_FIELD'],
+   [proof => { proof.replacementItem = prior; }, 'REGISTERED_ITEM_REBIND_REPLACEMENT_SLOT_SCOPE'],
+   [proof => { proof.questionUid = uid(2); }, 'REGISTERED_ITEM_REBIND_SOURCE_IDENTITY'],
+   [proof => { proof.acceptance.reviewer = proof.acceptance.author; }, 'REGISTERED_ITEM_REBIND_INDEPENDENT_ACCEPTANCE'],
+   [proof => { proof.quoteBindings[0].termId = 1; }, 'PARTIAL_4SLOT:QUOTE_VECTOR_BINDING'],
+   [proof => { proof.replacementItem.given = [999]; proof.quoteBindings[0].termId = 999; }, 'REGISTERED_ITEM_REBIND_REPLACEMENT_INVALID:INVALID_TERM:given:999'],
+ ];
+ for (const [change, reason] of rejects) {
+   const forged = structuredClone(current.proof);
+   change(forged);
+   f.save(current.file, forged);
+   const invalid = currentIndex(index);
+   assert.equal(invalid.records.length, 0, reason);
+   assert.deepEqual(pending(invalid), [[1, reason], ...pending(renewed)]);
+ }
+
+ f.save(current.file, current.proof);
+ f.bank[1].solution += ' changed again';
+ f.sync();
+ assert.deepEqual(pending(currentIndex(index)), [[1, 'STALE_STUDENT_PAYLOAD'], ...pending(renewed)]);
+
+ f.bank[0].questionType = '서술형';
+ f.bank[0].choices = [];
+ f.bank[1].solution = 'Compute y';
+ f.sync();
+ const beforeWrittenReceipt = currentIndex(index);
+ const written = issue({ ...revised, format: '서술' });
+ const writtenIndex = currentIndex(index);
+ const writtenRow = consumer.createIndex(writtenIndex).get(uid(1));
+ assert.equal(writtenRow.format, '서술');
+ assert.equal(writtenRow.registeredItemRebindRef.path, written.file);
+ assert.deepEqual(writtenIndex.records.find(row => row.questionUid === uid(2)), beforeWrittenReceipt.records.find(row => row.questionUid === uid(2)));
+ assert.deepEqual(fs.readFileSync(path.join(f.root, rel)), priorCompact);
+});
+test('registered item format correction requires an exact written-response source and a reviewed slot change', () => {
+ const { effectiveItem, DECISION, REVISED_DECISION } = require('../tools/4slot/registered-item-rebind.cjs');
+ const prior = { ordinal: 1, format: '단일 정답', given: [1], goal: [2], method: [3], condition: [], candidates: [] };
+ const replacement = { ...prior, format: '서술', condition: [1] };
+ const written = { questionType: '서술형', choices: [] };
+ assert.deepEqual(effectiveItem(prior, replacement, REVISED_DECISION, written), replacement);
+ for (const question of [undefined, { questionType: '서술형' }, { ...written, choices: ['a'] }, { ...written, questionType: '객관식' }]) {
+   assert.throws(() => effectiveItem(prior, replacement, REVISED_DECISION, question), /REPLACEMENT_PROTECTED_FIELD/);
+ }
+ for (const change of [{ ordinal: 2 }, { candidates: ['new'] }, { format: '단답' }]) {
+   assert.throws(() => effectiveItem(prior, { ...replacement, ...change }, REVISED_DECISION, written), /REPLACEMENT_PROTECTED_FIELD/);
+ }
+ assert.throws(() => effectiveItem(prior, { ...prior, format: '서술' }, REVISED_DECISION, written), /REPLACEMENT_SLOT_SCOPE/);
+ assert.throws(() => effectiveItem(prior, replacement, DECISION, written), /REPLACEMENT_DECISION/);
+});
 test('one registered renderer sidecar preserves unrelated payload and asset baselines',t=>{
  const adapter=require('../tools/4slot/registered-renderer-continuity.cjs'),original=adapter.verify;
  t.after(()=>{adapter.verify=original;});

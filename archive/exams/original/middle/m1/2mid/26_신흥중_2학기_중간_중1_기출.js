@@ -45,6 +45,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q01.png",
+    "imageAlt": "가로로 놓인 한 직선 위에 왼쪽부터 점 A, B, C, D가 차례로 찍혀 있다.",
     "displayNo": "1",
     "rpmPrimaryRecordId": "M1-RPM-173-BINDING-20261113",
     "rpmPrimaryPath": {
@@ -114,6 +115,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q02.png",
+    "imageAlt": "위쪽의 가로 직선 l과 아래쪽의 가로 직선 m을 두 사선이 가로지른다. 두 사선은 l 위의 한 점에서 만난다. 이 점의 위쪽에서 왼쪽 위로 향하는 사선과 오른쪽 위로 향하는 사선 사이 각이 60°, 오른쪽 위로 향하는 사선과 오른쪽으로 뻗는 l 사이 각이 40°이다. m의 왼쪽 교점에서는 왼쪽 위 각이 y, 오른쪽 교점에서는 오른쪽 위 각이 x이다.",
     "displayNo": "2",
     "rpmPrimaryRecordId": "M1-RPM-177-TRANSFER-DIRECT-20261113",
     "rpmPrimaryPath": {
@@ -252,7 +254,7 @@ window.questionBank = [
       "작도순서는 ㉠ → ㉤ → ㉡ → ㉣ → ㉥ → ㉢이다."
     ],
     "answer": "①, ⑤",
-    "solution": "① $PD$는 원호를 그린 반지름이고 $CD$는 서로 다른 호 위의 두 점 사이의 거리이므로 같다고 할 수 없습니다. 거짓입니다.\n② $PC,QB$는 같은 반지름으로 잡으므로 같습니다.\n③ 작도 때 각을 옮겨 $\\angle AQB=\\angle CPD$가 됩니다.\n④ 대응하는 동위각이 같음을 이용하여 새 직선이 $l$과 평행함을 보입니다.\n⑤ 실제 원호와 교점의 생성 순서가 제시된 순서와 다릅니다.\n\n따라서 정답은 ①, ⑤이다.",
+    "solution": "① $C$, $D$는 모두 $P$를 중심으로 그린 같은 원호 위에 있습니다. $CD$는 그 원의 현의 길이이고 $PD$는 반지름의 길이이므로 두 길이가 반드시 같지는 않습니다. 따라서 옳지 않습니다.\n② $PC,QB$는 같은 반지름으로 잡으므로 같습니다.\n③ 작도 때 각을 옮겨 $\\angle AQB=\\angle CPD$가 됩니다.\n④ 대응하는 동위각이 같음을 이용하여 새 직선이 $l$과 평행함을 보입니다.\n⑤ 실제 원호와 교점의 생성 순서가 제시된 순서와 다릅니다.\n\n따라서 정답은 ①, ⑤이다.",
     "score": 4,
     "difficultyBucket": 3,
     "sourceQuestionNo": "4",
@@ -263,6 +265,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q04.png",
+    "imageAlt": "왼쪽 그림에는 가로 직선 l과 그 위쪽의 점 P가 따로 있다. 오른쪽 작도 그림에는 아래쪽 직선 l과 위쪽에서 P를 지나는 가로 직선이 있다. 오른쪽 위로 기운 선에는 아래부터 Q, A, P, C가 차례로 있고, 그 선에 ㉠이 표시되어 있다. 아래 가로선에서 Q 오른쪽에 B, 위 가로선에서 P 오른쪽에 D가 있다. A와 B를 지나는 큰 호에 ㉤, B를 지나는 짧은 호 자국에 ㉥, C와 D를 지나는 큰 호에 ㉡, D를 지나는 짧은 호 자국에 ㉢, P와 D를 지나는 가로 직선에 ㉣이 표시되어 있다.",
     "displayNo": "4",
     "rpmPrimaryRecordId": "M1-RPM-185-CONSTRUCTION-20261113",
     "rpmPrimaryPath": {
@@ -403,6 +406,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q06.png",
+    "imageAlt": "중심이 O인 원에 왼쪽의 두 반지름과 오른쪽의 두 반지름이 그려져 있다. 왼쪽 두 반지름 사이의 중심각에는 45°, 그에 맞닿은 왼쪽 호에는 3 cm가 표시되어 있다. 오른쪽 두 반지름 사이의 중심각에는 135°, 그에 맞닿은 오른쪽 호에는 x cm가 표시되어 있다.",
     "displayNo": "6",
     "rpmPrimaryRecordId": "M1-RPM-202",
     "rpmPrimaryPath": {
@@ -475,6 +479,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q07.png",
+    "imageAlt": "가로로 놓인 한 선분에 왼쪽부터 A, M, B, N, C가 차례로 표시되어 있다. M에서 N까지의 길이는 9 cm라고 표시되어 있다.",
     "displayNo": "7",
     "rpmPrimaryRecordId": "M1-RPM-174-MIDPOINT-20261113",
     "rpmPrimaryPath": {
@@ -549,6 +554,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q08.png",
+    "imageAlt": "정육면체의 원래 윗면 둘레는 A, B, C, D이고, 각각의 바로 아래 밑면 꼭짓점은 E, F, G, H이다. M은 AD 위, N은 BC 위, P는 CG 위, Q는 DH 위에 있다. 자른 면의 둘레는 M, N, P, Q, M 순서로 연결되어 있다. 원래 모서리의 잘려나간 쪽인 MD, NC, CP, DQ와 CD는 점선으로 표시되어 있다.",
     "displayNo": "8",
     "rpmPrimaryRecordId": null,
     "rpmPrimaryPath": null,
@@ -619,6 +625,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q09.png",
+    "imageAlt": "가로로 놓인 위쪽 직선 l과 아래쪽 직선 m 사이를 꺾은 선이 잇는다. 위부터 왼쪽 아래, 오른쪽 아래, 왼쪽 아래 방향으로 이어진다. l과 만나는 곳의 왼쪽 아래 각은 30°, 첫 꺾임의 오른쪽 각은 x, 둘째 꺾임의 왼쪽 각은 75°, m과 만나는 곳의 오른쪽 위 각은 y이다.",
     "displayNo": "9",
     "rpmPrimaryRecordId": "M1-RPM-177-TRANSFER-BENT-20261113",
     "rpmPrimaryPath": {
@@ -834,6 +841,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q12.png",
+    "imageAlt": "가로선 위에 왼쪽부터 A, C, B가 놓여 있다. 정삼각형 ACD와 CBE는 모두 이 가로선 위쪽에 있다. 선분 AE와 DB가 교차하는 점에 P라고 표시되어 있다.",
     "displayNo": "12",
     "rpmPrimaryRecordId": "M1-RPM-192-CORRESPONDENCE-20261113",
     "rpmPrimaryPath": {
@@ -909,6 +917,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q13.png",
+    "imageAlt": "왼쪽 정오각형과 오른쪽 정팔각형은 변 DE를 공유한다. 그림에서 a는 오각형의 B에서의 내각, b는 팔각형의 E에서의 내각이다. 선분 BC를 C 너머로, 선분 JK를 K 너머로 연장해 L에서 만난다. c는 C에서 CD와 CL 사이, d는 K에서 KD와 KL 사이, e는 L에서 LC와 LK 사이의 각이다.",
     "displayNo": "13",
     "rpmPrimaryRecordId": "M1-RPM-196-SHARED-SIDE-EXTENSION-20261113",
     "rpmPrimaryPath": {
@@ -1274,6 +1283,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q18.png",
+    "imageAlt": "왼쪽에 B, 오른쪽에 C가 있고 그 위에 A가 있다. 정삼각형 CDE의 D는 선분 BC 위쪽과 삼각형 ABC 안에 놓이고, E는 선분 BC 아래쪽에 놓인다. CD, CE, DE가 그려져 있고, AD, BD, BE는 점선이다. 선분 BC가 보인다.",
     "displayNo": "18",
     "rpmPrimaryRecordId": "M1-RPM-192-CORRESPONDENCE-20261113",
     "rpmPrimaryPath": {
@@ -1350,6 +1360,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q19.png",
+    "imageAlt": "위쪽 왼쪽의 A, 위쪽 오른쪽의 E, 가운데 아래쪽의 F가 있고, 더 바깥에서 B는 왼쪽, C는 맨 아래, D는 오른쪽에 있다. 선분들이 A, D, C, B, E, F, A 순서로 이어져 닫히고, AD와 BE가 위쪽에서 서로 교차한다. 각호는 그 꺾은 선의 A, B, C, D, E와 F에 있고, F에서는 FA와 FE 사이에 20°가 표시되어 있다.",
     "displayNo": "19",
     "rpmPrimaryRecordId": "M1-RPM-197-CROSSING-ANGLE-SUM-20261113",
     "rpmPrimaryPath": {
@@ -1426,6 +1437,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q20.png",
+    "imageAlt": "가로 4 m, 세로 3 m인 직사각형 울타리가 있다. 오른쪽 아래 꼭짓점이 A이다. A에서 울타리 바깥 오른쪽 위 방향에 있는 염소까지 끈이 그려져 있고, 끈 길이는 6 m로 표시되어 있다.",
     "displayNo": "20",
     "rpmPrimaryRecordId": "M1-RPM-206",
     "rpmPrimaryPath": {
@@ -1558,6 +1570,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q22.png",
+    "imageAlt": "가로 직선 위에 왼쪽부터 A, O, B가 있다. O에서 위쪽으로 뻗은 세 반직선은 왼쪽부터 OC, OD, OE 순서이다. OC와 OD 사이, OD와 OE 사이에 각호가 표시되어 있다.",
     "displayNo": "서술형 2",
     "rpmPrimaryRecordId": "M1-RPM-175-STRAIGHT-ANGLE-PARTITION-20261113",
     "rpmPrimaryPath": {
@@ -1627,12 +1640,12 @@ window.questionBank = [
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q23.png",
     "displayNo": "서술형 3",
-    "rpmPrimaryRecordId": "M1-RPM-206",
+    "rpmPrimaryRecordId": "M1-RPM-203",
     "rpmPrimaryPath": {
       "majorUnit": "평면도형",
       "midUnit": "원과 부채꼴",
-      "l3": "복합도형",
-      "l4": "부채꼴을 포함한 넓이"
+      "l3": "부채꼴의 넓이",
+      "l4": "중심각을 이용한 넓이"
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "DIRECT_ACTIVE",
@@ -1694,6 +1707,7 @@ window.questionBank = [
     "answerSource": "independent_solve",
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q24.png",
+    "imageAlt": "정삼각형의 위쪽 꼭짓점은 A, 왼쪽 아래 꼭짓점은 B, 오른쪽 아래 꼭짓점은 C이다. D는 밑변 BC 위에 있고, E는 오른쪽 변 AC 위에 있다. 선분 AD와 BE가 삼각형 안에서 교차하는 점이 P이다. 선분 BD와 CE에 같은 길이 표시가 있고, B에서 BP와 BD 사이, D에서 DP와 DB 사이에 각호가 그려져 있다.",
     "displayNo": "서술형 4",
     "rpmPrimaryRecordId": "M1-RPM-192-CORRESPONDENCE-20261113",
     "rpmPrimaryPath": {

@@ -4,7 +4,7 @@
   "hierarchy": "standardUnitKey -> subUnitKey -> problemTypeKey -> templateKey",
   "semanticRegistrySharedAcrossCurricula": true,
   "problemTypeCount": 37,
-  "templateCount": 102,
+  "templateCount": 103,
   "problemTypes": [
     {
       "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
@@ -5374,6 +5374,23 @@
       ],
       "sourceUnits": [
         "H15-SA-01"
+      ]
+    },
+    {
+      "templateKey": "TPL_H1_COMPLEX_ROOT_COEFFICIENT_COMPARISON",
+      "parentProblemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "canonicalLabelKo": "복소근과 계수 비교",
+      "definition": "주어진 복소근을 다항식에 대입해 실수부와 허수부를 나누고, 계수가 유리수라는 조건과 근호항의 선형독립성을 이용하여 유리수항과 근호항의 계수를 비교해 미정계수를 정한다.",
+      "internalSkeleton": "복소근을 대입하고 실수부와 허수부를 분리한다. 각 식을 p+q√d 꼴로 정리하고, p와 q는 유리수이고 √d는 무리수라는 조건에서 두 계수를 각각 비교한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "H1_FOUNDATION",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_38eb9778385c4ab85e89180c2dc606ee093d7cdeca0c5d9a387f1a8f390796ea"
+      ],
+      "sourceUnits": [
+        "H22-C-04"
       ]
     }
   ],

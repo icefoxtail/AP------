@@ -1117,7 +1117,7 @@ window.questionBank = [
     "id": 20,
     "questionNumber": 20,
     "questionType": "서술형",
-    "content": "[서술형 주관식 3] $1, 1, 2, 2, 2, 2, 3, 3$의 숫자가 하나씩 적힌 $8$장의 카드에서 크기가 $3$인 표본을 임의추출하여 그 표본평균을 $\\overline{X}$라 하자. 이때 $\\overline{X}$의 평균 $\\mathrm{E}(\\overline{X})$와 분산 $\\mathrm{V}(\\overline{X})$를 구하시오. [7.0점]<br><br>(1) 확률분포표를 구하여라. [2.0점]<br>(2) $\\mathrm{E}(\\overline{X})$를 구하여라. [2.0점]<br>(3) $\\mathrm{V}(\\overline{X})$를 구하여라. [3.0점]",
+    "content": "[서술형 주관식 3] $1, 1, 2, 2, 2, 2, 3, 3$의 숫자가 하나씩 적힌 $8$장의 카드 중에서 $3$장을 한꺼번에 임의로 뽑아 크기가 $3$인 표본을 만든다. 모든 $3$장 조합이 뽑힐 확률은 같다. 이 표본의 평균을 $\\overline{X}$라 하자. 이때 $\\overline{X}$의 평균 $\\mathrm{E}(\\overline{X})$와 분산 $\\mathrm{V}(\\overline{X})$를 구하시오. [7.0점]<br><br>(1) 확률분포표를 구하여라. [2.0점]<br>(2) $\\mathrm{E}(\\overline{X})$를 구하여라. [2.0점]<br>(3) $\\mathrm{V}(\\overline{X})$를 구하여라. [3.0점]",
     "choices": [],
     "images": [],
     "answer": "E(\\overline X)=2, V(\\overline X)=5/42",

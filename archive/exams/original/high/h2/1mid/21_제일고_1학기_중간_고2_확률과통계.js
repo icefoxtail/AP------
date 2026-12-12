@@ -971,7 +971,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "primaryMethod": "인수분해와 배수 확률",
     "decisiveStep": "3|n 또는 4|n, 공통 12|n 포함배제",
     "crossConceptKeys": [

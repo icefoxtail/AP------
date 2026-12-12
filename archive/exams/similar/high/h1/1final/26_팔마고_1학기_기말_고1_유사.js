@@ -697,6 +697,10 @@ window.questionBank = [
     "solutionImageSize": "full"
   },
   {
+    "image": "assets/images/26_팔마고_1학기_기말_고1_유사/q13-problem.svg",
+    "imageAlt": "대표 매개변수 a=2에서 두 x절편 A,B와 y절편 C를 실제 곡선 위에 표시하고 삼각형 ABC의 세 변을 잇는다.",
+    "imageCaption": "a=2인 예시 배치: 포물선 y=f(x)의 두 x절편 A,B와 y절편 C가 만드는 삼각형 ABC를 나타낸다. a는 1부터 3 사이에서 변한다.",
+    "imageSize": "full",
     "id": 13,
     "level": "중",
     "category": "이차방정식과 이차함수",

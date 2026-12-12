@@ -428,12 +428,12 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_향림중_2학기_기말_중3_기출/q9.png",
+    "image": "assets/images/22_향림중_2학기_기말_중3_기출/q9-problem.svg",
     "imageSize": "tall",
     "content": "다음 그림에서 네 점 $A$, $B$, $C$, $D$가 한 원 위에 있는 것은? [4점]",
     "choices": [],
     "answer": "②",
-    "solution": "[키포인트] 같은 선분을 보는 두 각의 크기가 같으면 네 점이 한 원 위에 있음을 이용한다.\n②에서 $\\angle ADC=75^\\circ$, $\\angle ACD=40^\\circ$이므로 $\\angle DAC=180^\\circ-75^\\circ-40^\\circ=65^\\circ$이다.\n또 그림에서 $\\angle DBC=65^\\circ$이다. 따라서 $\\angle DAC=\\angle DBC$이고 두 각은 모두 선분 $DC$를 본다. 그러므로 네 점 $A,B,C,D$는 한 원 위에 있다.\n따라서 정답은 ②이다.",
+    "solution": "[키포인트] 두 점이 한 선분을 지나는 직선의 같은 쪽에 있고 그 선분을 보는 각의 크기가 같으면 네 점이 한 원 위에 있다.\n②에서 $\\angle ADC=75^\\circ$, $\\angle ACD=40^\\circ$이므로 $\\angle DAC=180^\\circ-75^\\circ-40^\\circ=65^\\circ$이다.\n또 그림에서 $\\angle DBC=65^\\circ$이다. 따라서 $\\angle DAC=\\angle DBC$이다. 그림에서 $A$와 $B$는 직선 $DC$의 같은 쪽에 있고 두 각은 모두 선분 $DC$를 본다. 그러므로 네 점 $A,B,C,D$는 한 원 위에 있다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -454,7 +454,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "STRONG_CONFLICT",
     "primaryMethod": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다.",
     "decisiveStep": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다.",
-    "imageAlt": "다섯 보기에서 A, B, C, D를 잇는 선분들이 그려져 있다. ① 각 BAC=70도, 각 BDC=75도이다. ② 원도에 각 DBC=65도, 각 BDC=75도, 각 ACD=40도로 표시되어 있다. ③ 각 ABD=35도, 각 BDC=60도이고 AC와 BD가 수직이다. ④ 각 BAC=55도, 각 ACB=55도, 각 ADB=35도이다. ⑤ 각 BAC=25도, 각 ACD=60도이고 AC와 BD가 수직이다."
+    "imageAlt": "① 각 BAC는 70도, 각 BDC는 75도. ② 각 ADC는 75도, 각 ACD는 40도, 각 DBC는 65도. ③ AC와 BD는 수직이고, 각 ABD는 35도, 각 BDC는 60도. ④ 각 BAC와 각 ACB는 55도, 각 ADB는 35도. ⑤ AC와 BD는 수직이고, 각 BAC는 25도, 각 ACD는 60도."
   },
   {
     "id": 10,

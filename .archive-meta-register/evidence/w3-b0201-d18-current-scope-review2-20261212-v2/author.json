@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "archive-current-single-uid-review2-assessment-v1",
+  "auditFinding": "B0201-D18-01",
+  "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+  "sourceOrdinal": 18,
+  "sourceDenominator": 24,
+  "questionUid": "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
+  "sourceBeforeBlob": "17cbfbb1a2b551a28fde984edbf5ef299a9ca46b",
+  "sourceAfterBlob": "9efae269aff7cde75eb2b0225d5ce05dc2b761f5",
+  "textBindingFingerprint": "d02793e846f6bd4e91efd8f7c011050eed840cfc88734358014e3e330eee3e83",
+  "currentAnswer": "①",
+  "problemFigure": {
+    "path": "archive/assets/images/22_효천고_2학기_기말_고2_수학II/q18.png",
+    "sha256": "77ee2ab1971caaf351db518382713a9972698a74eea70ef7ab1df5e3163ac4ae"
+  },
+  "approvedTypeAlreadyIssued": {
+    "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-481434587005-d3521b54.json",
+    "sha256": "4c43100b393226cb7ed4b5aba2cb50ea36516bc73b1fabe7c701b7846a85e5c0"
+  },
+  "priorTypeSlice": {
+    "questionUid": "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
+    "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+    "sourceOrdinal": 18,
+    "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
+    "fieldStatus": {
+      "problemType": "approved_direct_judgment",
+      "template": "approved_direct_judgment"
+    },
+    "typeApproval": {
+      "schemaVersion": "archive-type-direct-judgment-approval-v1",
+      "approvalType": "DIRECT_JUDGMENT",
+      "reviewPassCount": 1,
+      "requestId": "tr-481434587005-d3521b54",
+      "judge": "dots",
+      "rationale": "g'=2x∫f로 정리한 뒤 남는 삼차인수의 부호변화 근 수로 유일 극값 조건을 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "수학II",
+        "curriculumSource": "request"
+      },
+      "judgedSourceFingerprint": "089e90f070807a065d54d351a69edbb85f3c4bff28706bebf275d24012bd9aa4",
+      "judgedContentFingerprint": "7b97bcf2a3980cab3bc938d869ed16ff0ffe9cdab4ba71ad4148ab290a08d8d7",
+      "rowBinding": "content",
+      "textBindingFingerprint": "d02793e846f6bd4e91efd8f7c011050eed840cfc88734358014e3e330eee3e83",
+      "resultSource": {
+        "branch": "data/type-judgment-d-20261116",
+        "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+        "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-2final.jsonl"
+      },
+      "decisionRef": {
+        "document": "docs/agents/metadata.md",
+        "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+      },
+      "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-481434587005-d3521b54.json",
+      "examEmbeddedType": {
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+        "matchesRegistered": false
+      },
+      "priorType": {
+        "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+        "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+        "problemTypeStatus": "manual_review_pending",
+        "templateStatus": "manual_review_pending"
+      }
+    }
+  },
+  "approvedMetadata": {
+    "curriculum": "2015",
+    "curriculumKey": "2015",
+    "standardCourse": "수학II",
+    "courseKey": "수학II",
+    "standardUnitKey": "H15-M2-08",
+    "standardUnit": "정적분과 함수",
+    "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
+    "subUnit": "정적분과 함수",
+    "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
+    "L1": "적분",
+    "L2": "정적분",
+    "L3": "정적분과 함수",
+    "L4": "적분으로 정의된 함수의 성질 분석",
+    "conceptClusterKey": "H15-M2-08-DEFINITE_INTEGRAL",
+    "crossConceptKeys": [
+      "CC_FUNCTION_EXTREMA"
+    ],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "INTERDEPENDENT",
+    "level": "상",
+    "difficultyBucket": 5,
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "B45",
+    "legacyLevelCompatibility": "NORMAL",
+    "primaryMethod": "적분으로 정의된 함수의 극값 개수",
+    "decisiveStep": "g′=2x²Q, Q와 Q′ 공통근 경계 a=2√6",
+    "rpmL3": "정적분과 함수",
+    "rpmL4": "상한이 변수인 적분"
+  },
+  "exactSourceCorrectionFields": {
+    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
+    "crossConceptKeys": [
+      "CC_FUNCTION_EXTREMA"
+    ]
+  },
+  "role": "AUTHOR",
+  "reviewer": "codex-exec-w2-current",
+  "rationale": "그래프의 근 -2, 2, a로 F′를 결정한다. g′=2xF로 미분항이 소거되지만 부호는 F의 증감과 영점에 의존한다. 음의 범위에 부호변화 1곳, x=0은 짝수 차수로 변화 없음, 양의 범위는 F(a)=a²(24−a²)/12가 음수일 때만 추가 부호변화 2곳이다. 경계에서는 접하므로 최대 a²=24. 정적분은 주 유형 골격이며 F의 극값이 보조 결정 개념이다. a>2가 근 순서·F(2)>0의 전제다. 극값 분석은 g′와 F의 부호 관계가 함께 필요하다. 소거 구조와 중근 경계의 정지점을 극값에서 분리하는 관찰로 D5이나, F를 세운 뒤는 익숙한 증감표 접근과 인접해 medium/B45이다.",
+  "retainedExistingSourceMetadata": {
+    "values": {
+      "primaryMethod": "적분으로 정의된 함수의 극값 개수",
+      "decisiveStep": "g′=2x²Q, Q와 Q′ 공통근 경계 a=2√6",
+      "rpmL3": "정적분과 함수",
+      "rpmL4": "상한이 변수인 적분"
+    },
+    "rpmDisplay": {
+      "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json",
+      "sha256": "015dab076b4d09e66459c4c5d5207d1ba24be29c47a78cc0560b071788778722",
+      "recordId": "H2-M2-RPM-041",
+      "rpmPath": {
+        "majorUnit": "적분",
+        "midUnit": "정적분",
+        "l3": "정적분과 함수",
+        "l4": "상한이 변수인 적분"
+      },
+      "authorityUse": "ALREADY_DECLARED_SOURCE_DISPLAY_PATH_ONLY",
+      "selectsPtTpl": false
+    }
+  }
+}

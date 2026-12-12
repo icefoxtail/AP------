@@ -520,10 +520,10 @@ window.questionBank = [
     "level": "상",
     "category": "평면좌표",
     "originalCategory": "평면좌표",
-    "standardCourse": "수학(상)",
-    "standardUnitKey": "H15-SA-09",
-    "standardUnit": "평면좌표",
-    "standardUnitOrder": 9,
+    "standardCourse": "수학(하)",
+    "standardUnitKey": "H15-SB-02",
+    "standardUnit": "명제",
+    "standardUnitOrder": 2,
     "questionType": "객관식",
     "layoutTag": "grid",
     "tags": [
@@ -548,11 +548,13 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 사각형 ABCD의 대각선 AC와 BD가 점 O에서 만나 네 삼각형으로 나뉘어 있다. 삼각형 OAB(16)와 OCD(9)는 파랑, 삼각형 OBC(x)와 ODA(y)는 주황으로 칠해져 있다.",
     "solutionImageSize": "full",
     "image": "assets/images/24_금당고_2학기_중간_고1_기출/q16.png",
-    "subUnitKey": "H15-SA-09-GEOMETRY_APPLICATION",
-    "subUnit": "도형의 방정식 활용",
+    "subUnitKey": "H15-SB-02-PROOF",
+    "subUnit": "증명과 절대부등식",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solutionImageCaption": "[OAB]=16, [OCD]=9, [OBC]=x, [ODA]=y라 하자. 16분의 x와 y분의 9가 모두 OC:OA와 같으므로 xy=144이고, 사각형의 넓이는 25+x+y이다. x+y≥2√(xy)=24이므로 넓이의 최솟값을 구한다. 정답은 ④이다."
+    "solutionImageCaption": "[OAB]=16, [OCD]=9, [OBC]=x, [ODA]=y라 하자. 16분의 x와 y분의 9가 모두 OC:OA와 같으므로 xy=144이고, 사각형의 넓이는 25+x+y이다. x+y≥2√(xy)=24이므로 넓이의 최솟값을 구한다. 정답은 ④이다.",
+    "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+    "templateKey": "TPL_AMGM_MINIMUM"
   },
   {
     "id": 17,

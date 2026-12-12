@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "w2-text30-373af8b6-q21",
+  "requestSha256": "db34203ef469de8fa8870b85b19999fa6f8890f09b0a1dc36d333ab8b0d72cc2",
+  "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js",
+  "sourceBlobSha1": "373af8b62792af91b9253d3daf70da742aa60fe7",
+  "sourceRawSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 22,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "codex-exec-w2-rebind-text30",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+          "sha256": "5ae6d3669abac0cfcbec49633b01d71b26099bbc72b5f18848013f192afaa057"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.parent-labels.json",
+          "sha256": "768543e42c7501f811057522c4d6dbb0a3182475a941d97ca92f609358f04dbe"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+                "crossConceptKeys": [
+                  "CC_ELLIPSE",
+                  "CC_CONIC_TANGENT"
+                ],
+                "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다.",
+                "difficultyBucket": 4,
+                "integrationPattern": "NONE",
+                "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+                "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+                "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+                "standardCourse": "기하",
+                "standardUnitKey": "H22-GE-02",
+                "subUnitKey": "H22-GE-02-CORE",
+                "templateKey": "TPL_GEO_TANGENT_ON_CONIC"
+              },
+              "fieldReview": {
+                "classification": "원래 비정의 교차 표기 대신 벡터 크기 곱을 요구한다. 접선 y=−x+c에서 판별식 0이 c²=5, 양수 c=√5를 주어 두 절편 길이 곱은 5다. 보완된 요구에도 결정 유형은 이차곡선 접선이다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 4을 현행 문항에서도 유지한다."
+              },
+              "independentRootMathProof": true,
+              "priorSourceBlobSha1": "a56921dc0922bbfe79fc79a2bff9c98a7e6bdc30",
+              "priorSourceEvidence": {
+                "contentFingerprint": "be529cff523928b2f05353edce494167f68387f0b94945484254d7312453c2cf",
+                "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c",
+                "textFingerprint": "599cac24dc2f9d6de11085e6b6a2667a9e9dccb4602a504b340b01a802cbde52"
+              },
+              "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4"
+                  }
+                ],
+                "sourceGitBlobSha": "373af8b62792af91b9253d3daf70da742aa60fe7"
+              },
+              "sourceOrdinal": 21
+            }
+          ],
+          "questionCount": 22,
+          "reviewedQuestionCount": 1,
+          "reviewer": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "373af8b62792af91b9253d3daf70da742aa60fe7",
+          "sourceAfterSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+          "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js"
+        },
+        "review": {
+          "author": "icefoxtail (published source correction commits)",
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+                "crossConceptKeys": [
+                  "CC_ELLIPSE",
+                  "CC_CONIC_TANGENT"
+                ],
+                "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다.",
+                "difficultyBucket": 4,
+                "integrationPattern": "NONE",
+                "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+                "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+                "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+                "standardCourse": "기하",
+                "standardUnitKey": "H22-GE-02",
+                "subUnitKey": "H22-GE-02-CORE",
+                "templateKey": "TPL_GEO_TANGENT_ON_CONIC"
+              },
+              "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+              "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+              "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다.",
+              "fieldReview": {
+                "classification": "원래 비정의 교차 표기 대신 벡터 크기 곱을 요구한다. 접선 y=−x+c에서 판별식 0이 c²=5, 양수 c=√5를 주어 두 절편 길이 곱은 5다. 보완된 요구에도 결정 유형은 이차곡선 접선이다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 4을 현행 문항에서도 유지한다."
+              },
+              "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+                "sha256": "5ae6d3669abac0cfcbec49633b01d71b26099bbc72b5f18848013f192afaa057"
+              },
+              "priorSourceBlobSha1": "a56921dc0922bbfe79fc79a2bff9c98a7e6bdc30",
+              "priorSourceEvidence": {
+                "contentFingerprint": "be529cff523928b2f05353edce494167f68387f0b94945484254d7312453c2cf",
+                "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c",
+                "textFingerprint": "599cac24dc2f9d6de11085e6b6a2667a9e9dccb4602a504b340b01a802cbde52"
+              },
+              "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+              "repairAudit": [
+                {
+                  "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+                  "line": 19,
+                  "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-2.jsonl"
+                }
+              ],
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4"
+                  }
+                ],
+                "sourceGitBlobSha": "373af8b62792af91b9253d3daf70da742aa60fe7"
+              },
+              "sourceOrdinal": 21
+            }
+          ],
+          "questionCount": 22,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "373af8b62792af91b9253d3daf70da742aa60fe7",
+          "sourceAfterSha256": "272ae9f036ffee9ab043ca18137b4e02391a2e2b9c9d94d51ede42265647b502",
+          "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "22_금당고_2학기_중간_고2_기하_기출",
+    "expectedQuestionCount": 22,
+    "expectedSourceBlobSha1": "373af8b62792af91b9253d3daf70da742aa60fe7",
+    "items": [
+      {
+        "after": {
+          "L1": "이차곡선",
+          "L2": "이차곡선의 접선",
+          "L3": "이차곡선의 접선 문제",
+          "L4": "이차곡선 위 점에서 접선 조건 적용",
+          "conditionKeys": [],
+          "contentFingerprint": "fe925682d122f3cc2807cb9c0d3aa19dedcae0a990c857039f04b341a5acfec6",
+          "crossConceptKeys": [
+            "CC_ELLIPSE",
+            "CC_CONIC_TANGENT"
+          ],
+          "decisiveStep": "접선 조건을 판별식으로 나타내고 두 축 절편에 해당하는 벡터 크기의 곱을 계산한다.",
+          "difficultyBucket": 4,
+          "integrationPattern": "NONE",
+          "primaryMethod": "기울기 −1인 직선을 타원에 대입하고 판별식 0으로 양의 절편을 구한다.",
+          "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+          "sourceFingerprint": "9ab4d9507e8a2713c059a6e563a30287acb5ca6bab37013d6b8ab52bb9c295b4",
+          "standardCourse": "기하",
+          "standardUnitKey": "H22-GE-02",
+          "subUnitKey": "H22-GE-02-CORE",
+          "templateKey": "TPL_GEO_TANGENT_ON_CONIC"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.parent-labels.json",
+          "sha256": "768543e42c7501f811057522c4d6dbb0a3182475a941d97ca92f609358f04dbe"
+        },
+        "before": {
+          "L1": "이차곡선",
+          "L2": "이차곡선의 접선",
+          "L3": "이차곡선의 접선 문제",
+          "L4": "이차곡선 위 점에서 접선 조건 적용",
+          "conditionKeys": [],
+          "contentFingerprint": "be529cff523928b2f05353edce494167f68387f0b94945484254d7312453c2cf",
+          "crossConceptKeys": [
+            "CC_ELLIPSE",
+            "CC_CONIC_TANGENT"
+          ],
+          "decisiveStep": null,
+          "difficultyBucket": 4,
+          "integrationPattern": "NONE",
+          "primaryMethod": null,
+          "problemTypeKey": "PT_GEO_CONIC_TANGENT",
+          "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c",
+          "standardCourse": "기하",
+          "standardUnitKey": "H22-GE-02",
+          "subUnitKey": "H22-GE-02-CORE",
+          "templateKey": "TPL_GEO_TANGENT_ON_CONIC"
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.json",
+            "sha256": "5ae6d3669abac0cfcbec49633b01d71b26099bbc72b5f18848013f192afaa057"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-22-geumdang-h2-geo-20261023.parent-labels.json",
+            "sha256": "768543e42c7501f811057522c4d6dbb0a3182475a941d97ca92f609358f04dbe"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "636ff68d4791f41cda63e7f63e3b4338ba2986dec0bec9ffd7646e6ff6fec35c"
+        },
+        "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+        "reason": "원래 비정의 교차 표기 대신 벡터 크기 곱을 요구한다. 접선 y=−x+c에서 판별식 0이 c²=5, 양수 c=√5를 주어 두 절편 길이 곱은 5다. 보완된 요구에도 결정 유형은 이차곡선 접선이다.",
+        "sourceOrdinal": 21,
+        "sourceReview": {
+          "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "w2-text30-373af8b6-q21",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/2mid/22_금당고_2학기_중간_고2_기하_기출.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_b0a4f2d606d6225be2a601a566f81e2236aee7686870ff5f0dcaab74375b938f",
+      "sourceOrdinal": 21,
+      "sourceReviewSha256": "41a5b6a8c37f4bba653e4f55549e4bfbcaee9ab8b8202631037307a0856a8798",
+      "fingerprintRepairSha256": "8023413c6a8902486eff17424eecc43fce5058371e2b5deb9d53ff50b1c31fd2",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

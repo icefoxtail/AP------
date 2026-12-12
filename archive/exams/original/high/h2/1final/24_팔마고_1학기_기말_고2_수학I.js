@@ -237,7 +237,7 @@ window.questionBank = [
     "level": "중",
     "category": "삼각함수의 그래프",
     "originalCategory": "수학I",
-    "standardCourse": "대수",
+    "standardCourse": "수학I",
     "standardUnitKey": "H15-M1-06",
     "standardUnit": "삼각함수의 그래프",
     "standardUnitOrder": 6,

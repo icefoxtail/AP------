@@ -1,0 +1,391 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-text30-fbd8f29f-q21",
+  "requestSha256": "223b978e35898eb4e0a5ab7e4c0b29777bfa02771847efc9029a8ba5686e96cc",
+  "examUid": "22_효천고_2학기_중간_고2_수학II",
+  "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+  "sourceBlobSha1": "fbd8f29f513620128850e608b1c509532e9fbac9",
+  "sourceRawSha256": "df1dd59739ac0672848859730bbb29275023173f7cd965d7e3ce779f205519b5",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "codex-exec-w2-rebind-text30",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json",
+        "sha256": "9c8a89dc42c04f4d83e109d7931c5e2a3e168a09c6eb31aa601102601e533152"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.parent-labels.json",
+        "sha256": "02b4c287cc36933e6797167242984bd83d8055ac5c6dbe35a4a019cfc97cd044"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+        "sourceAfterBlob": "fbd8f29f513620128850e608b1c509532e9fbac9",
+        "sourceAfterSha256": "df1dd59739ac0672848859730bbb29275023173f7cd965d7e3ce779f205519b5",
+        "questionCount": 25,
+        "reviewedQuestionCount": 1,
+        "author": "icefoxtail (published source correction commits)",
+        "rootIntegrator": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+            "sourceOrdinal": 21,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "그림을 읽어 x=2 대칭으로 연장하니 a=−1,0,1,2,3,4,5의 좌극한은 (0,0,1,0,1,0,1), 우극한은 (−1,0,1,0,1,0,1)이다. 일치 6개(⑤), 예전 답 ③과 결정 단계가 틀렸다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 4을 현행 문항에서도 유지한다."
+            },
+            "primaryMethod": "x=2 대칭으로 그래프를 연장하고 합성함수의 안쪽 값이 접근하는 방향과 고정값을 나누어 읽는다.",
+            "decisiveStep": "a=−1에서만 좌극한 0과 우극한 −1이 다르며, a=0,1,2,3,4,5에서 두 극한이 같아 6개이다.",
+            "after": {
+              "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+              "contentFingerprint": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699",
+              "standardCourse": "수학II",
+              "standardUnitKey": "H15-M2-01",
+              "subUnitKey": "H15-M2-01-LIMIT",
+              "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+              "templateKey": "TPL_LIMIT_DIRECTIONAL_APPROACH",
+              "difficultyBucket": 4,
+              "crossConceptKeys": [
+                "CC_LINE_SYMMETRY_REFLECTION",
+                "CC_COMPOSITE_FUNCTION"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "SEQUENTIAL",
+              "primaryMethod": "x=2 대칭으로 그래프를 연장하고 합성함수의 안쪽 값이 접근하는 방향과 고정값을 나누어 읽는다.",
+              "decisiveStep": "a=−1에서만 좌극한 0과 우극한 −1이 다르며, a=0,1,2,3,4,5에서 두 극한이 같아 6개이다."
+            },
+            "priorSourceBlobSha1": "b852c37f0c04e943ed7ccc8282147bfdac2199d4",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json",
+              "sha256": "9c8a89dc42c04f4d83e109d7931c5e2a3e168a09c6eb31aa601102601e533152"
+            },
+            "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "406b31994f611b8733cad9a6661013199c72177b15697e0b0c33e09c8e43ccd9",
+              "contentFingerprint": "bdb74b0c690d2c26ae1a25d9260be79fddd3433334953df4fb83ceaf1cbd9827",
+              "textFingerprint": "ce741c18c6712ce459a4e86a9b329dec13f762e7af06ad7e6dc42b022d514325"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "fbd8f29f513620128850e608b1c509532e9fbac9",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521"
+                }
+              ]
+            },
+            "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+            "repairAudit": [
+              {
+                "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-3.jsonl",
+                "line": 33,
+                "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b"
+              }
+            ]
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+        "sourceAfterBlob": "fbd8f29f513620128850e608b1c509532e9fbac9",
+        "sourceAfterSha256": "df1dd59739ac0672848859730bbb29275023173f7cd965d7e3ce779f205519b5",
+        "questionCount": 25,
+        "reviewedQuestionCount": 1,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+            "sourceOrdinal": 21,
+            "priorSourceBlobSha1": "b852c37f0c04e943ed7ccc8282147bfdac2199d4",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "406b31994f611b8733cad9a6661013199c72177b15697e0b0c33e09c8e43ccd9",
+              "contentFingerprint": "bdb74b0c690d2c26ae1a25d9260be79fddd3433334953df4fb83ceaf1cbd9827",
+              "textFingerprint": "ce741c18c6712ce459a4e86a9b329dec13f762e7af06ad7e6dc42b022d514325"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "fbd8f29f513620128850e608b1c509532e9fbac9",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521"
+                }
+              ]
+            },
+            "after": {
+              "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+              "contentFingerprint": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699",
+              "standardCourse": "수학II",
+              "standardUnitKey": "H15-M2-01",
+              "subUnitKey": "H15-M2-01-LIMIT",
+              "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+              "templateKey": "TPL_LIMIT_DIRECTIONAL_APPROACH",
+              "difficultyBucket": 4,
+              "crossConceptKeys": [
+                "CC_LINE_SYMMETRY_REFLECTION",
+                "CC_COMPOSITE_FUNCTION"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "SEQUENTIAL",
+              "primaryMethod": "x=2 대칭으로 그래프를 연장하고 합성함수의 안쪽 값이 접근하는 방향과 고정값을 나누어 읽는다.",
+              "decisiveStep": "a=−1에서만 좌극한 0과 우극한 −1이 다르며, a=0,1,2,3,4,5에서 두 극한이 같아 6개이다."
+            },
+            "fieldReview": {
+              "classification": "그림을 읽어 x=2 대칭으로 연장하니 a=−1,0,1,2,3,4,5의 좌극한은 (0,0,1,0,1,0,1), 우극한은 (−1,0,1,0,1,0,1)이다. 일치 6개(⑤), 예전 답 ③과 결정 단계가 틀렸다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 4을 현행 문항에서도 유지한다."
+            },
+            "independentRootMathProof": true
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+      "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+      "contentFingerprint": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699",
+      "standardCourse": "수학II",
+      "standardUnitKey": "H15-M2-01",
+      "standardUnit": "함수의 극한",
+      "subUnitKey": "H15-M2-01-LIMIT",
+      "subUnit": "함수의 극한",
+      "conceptClusterKey": "H15-M2-01-LIMIT",
+      "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+      "templateKey": "TPL_LIMIT_DIRECTIONAL_APPROACH",
+      "difficultyBucket": 4,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:w2-text30-fbd8f29f-q21",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_LINE_SYMMETRY_REFLECTION",
+        "CC_COMPOSITE_FUNCTION"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학II",
+      "level": "상",
+      "rpmL1": "함수의 극한과 연속",
+      "rpmL2": "함수의 극한",
+      "rpmL3": "함수의 극한",
+      "rpmL4": "좌극한·우극한",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "x=2 대칭으로 그래프를 연장하고 합성함수의 안쪽 값이 접근하는 방향과 고정값을 나누어 읽는다.",
+      "decisiveStep": "a=−1에서만 좌극한 0과 우극한 −1이 다르며, a=0,1,2,3,4,5에서 두 극한이 같아 6개이다.",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 극한",
+      "L3": "함수의 극한값 계산",
+      "L4": "접근 방향을 고려한 극한",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "LIMIT_CONTINUITY",
+      "metaFoundationPackVersion": "1.1.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+      "legacyQKey": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js_21",
+      "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+      "sourceOrdinal": 21,
+      "metadataBefore": {
+        "sourceFingerprint": "406b31994f611b8733cad9a6661013199c72177b15697e0b0c33e09c8e43ccd9",
+        "contentFingerprint": "bdb74b0c690d2c26ae1a25d9260be79fddd3433334953df4fb83ceaf1cbd9827"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "406b31994f611b8733cad9a6661013199c72177b15697e0b0c33e09c8e43ccd9"
+      },
+      "after": {
+        "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+        "contentFingerprint": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+        "reviewedSourceBlobSha1": "fbd8f29f513620128850e608b1c509532e9fbac9",
+        "reviewedSourceSha256": "df1dd59739ac0672848859730bbb29275023173f7cd965d7e3ce779f205519b5",
+        "reviewCommitSourceBlobSha1": "fbd8f29f513620128850e608b1c509532e9fbac9",
+        "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+        "sourceOrdinal": 21,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "6a080ba64c25d82c2ef3063b9be05489f1aa8ab7de2c6db3187971995acce4f0",
+        "targetedCorrection": {
+          "reviewSha256": "bf9b5cf6dd88ca752a16bb638c48c1f2d30d097dea1d47b45e1c34911e54b1f8",
+          "independentReviewSha256": "3eda3c65efade9f3e53babb9916eafaa813ecd2b3272aac2518873daa15d8958",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json",
+            "sha256": "9c8a89dc42c04f4d83e109d7931c5e2a3e168a09c6eb31aa601102601e533152"
+          },
+          "priorSourceBlobSha1": "b852c37f0c04e943ed7ccc8282147bfdac2199d4"
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_8dbfca06d52cbb516d96cf2ade72e607498b5cf4cd184b359bd7aba8b04cb1e4",
+      "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+      "contentFingerprint": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699",
+      "standardCourse": "수학II",
+      "standardUnitKey": "H15-M2-01",
+      "standardUnit": "함수의 극한",
+      "subUnitKey": "H15-M2-01-LIMIT",
+      "subUnit": "함수의 극한",
+      "conceptClusterKey": "H15-M2-01-LIMIT",
+      "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+      "templateKey": "TPL_LIMIT_DIRECTIONAL_APPROACH",
+      "difficultyBucket": 4,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:w2-text30-fbd8f29f-q21",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [
+        "CC_LINE_SYMMETRY_REFLECTION",
+        "CC_COMPOSITE_FUNCTION"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학II",
+      "level": "상",
+      "rpmL1": "함수의 극한과 연속",
+      "rpmL2": "함수의 극한",
+      "rpmL3": "함수의 극한",
+      "rpmL4": "좌극한·우극한",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "x=2 대칭으로 그래프를 연장하고 합성함수의 안쪽 값이 접근하는 방향과 고정값을 나누어 읽는다.",
+      "decisiveStep": "a=−1에서만 좌극한 0과 우극한 −1이 다르며, a=0,1,2,3,4,5에서 두 극한이 같아 6개이다.",
+      "L1": "함수의 극한과 연속",
+      "L2": "함수의 극한",
+      "L3": "함수의 극한값 계산",
+      "L4": "접근 방향을 고려한 극한",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "LIMIT_CONTINUITY",
+      "metaFoundationPackVersion": "1.1.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js#21",
+      "approvedSourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/limit-continuity-v1.json",
+      "sha256": "996f5e8c8c7ce8ba3206b9d616945aa5e8726920919cb86a58382e7b99d7a552"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "1c4ff3d1a338500d565414964e0c19f54c47b3583cb8a6c9b3242320e291c0c1"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.source-review-binding.json",
+      "sha256": "2ebf952bece7b8c68818d2ad1e08e835b91019e6c40d8e2e431e187baf63a775"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 25
+}

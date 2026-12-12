@@ -138,6 +138,7 @@
     for (const grade of Unified.GRADES) {
       const unitMap = new Map(), seen = new Set(), fillRows = [];
       for (const entry of index.views[grade] || []) {
+        if (entry.historicalSource) continue; // 원본 교육과정 범위는 현행 단원별 평가 풀과 별도로 표시한다.
         const record = entry.record;
         if (only && !isOriginalExam(record)) {
           // A 유형 / 유사 question waits here; it joins a unit only when that unit has original questions (see below).

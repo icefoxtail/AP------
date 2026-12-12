@@ -38,7 +38,9 @@
     "reviewedExam_jeil-mi1-h2-2026-2final-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-reviewed-meta-v2.json",
     "reviewedExam_jeil-mi1-h2-2026-2final-similar-1-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-1-reviewed-meta-v2.json",
     "reviewedExam_jeil-mi1-h2-2026-2final-similar-2-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-2-reviewed-meta-v2.json",
-    "reviewedExam_jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2.json"
+    "reviewedExam_jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/jeil-mi1-h2-2026-2final-similar-3-reviewed-meta-v2.json",
+    "reviewedExam_w3-suncheon-math2-q4-review2-correction-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-suncheon-math2-q4-review2-correction-20261212.json",
+    "reviewedExam_w2-text30-fbd8f29f-q21": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.json"
   },
   "counts": {
     "canonicalAssignments": 189,
@@ -100,7 +102,7 @@
       "templateKey": "TPL_LIMIT_FINITE_CONDITION_PARAMETER",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 26
+      "supportingItemCount": 25
     },
     {
       "curriculumKey": "2015",
@@ -165,7 +167,7 @@
       "templateKey": "TPL_LIMIT_FACTOR_CANCEL",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 2
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2015",
@@ -8766,8 +8768,8 @@
       "sourceArchiveFile": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js",
       "sourceOrdinal": 21,
       "sourceQuestionNo": "21",
-      "sourceFingerprint": "406b31994f611b8733cad9a6661013199c72177b15697e0b0c33e09c8e43ccd9",
-      "contentFingerprint": "bdb74b0c690d2c26ae1a25d9260be79fddd3433334953df4fb83ceaf1cbd9827",
+      "sourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
+      "contentFingerprint": "f49cdc7d942ddfc60c69e073a52eafdc83091f329f4fe83d30e4798d5028a699",
       "standardCourse": "수학II",
       "standardUnitKey": "H15-M2-01",
       "standardUnit": "함수의 극한",
@@ -8777,24 +8779,26 @@
       "problemTypeKey": "PT_LIMIT_VALUE_CALC",
       "templateKey": "TPL_LIMIT_DIRECTIONAL_APPROACH",
       "difficultyBucket": 4,
-      "tagConfidence": "independent_review2",
+      "tagConfidence": "approved_final_qa",
       "tagStatus": "reviewed_pass",
       "metadataStatus": "approved_semantic_review",
       "fieldStatus": {
-        "standardUnit": "approved_review2",
-        "subUnit": "approved_review2",
-        "concept": "approved_review2",
-        "problemType": "approved_review2",
-        "template": "approved_review2",
-        "difficulty": "approved_review2",
-        "crossConcept": "approved_review2",
-        "condition": "approved_review2",
-        "integrationPattern": "approved_review2"
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.2:exam-review2-v2:luna-cls-36798a263bad-3d868fb1",
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-final_qa-v2:w2-text30-fbd8f29f-q21",
       "approvalEvidence": [
         "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
-        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json"
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-36798a263bad-3d868fb1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-fbd8f29f-q21.source-review-binding.json"
       ],
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "B34",
@@ -8814,26 +8818,26 @@
       "rpmL3": "함수의 극한",
       "rpmL4": "좌극한·우극한",
       "rpmSemanticStatus": "FINAL",
-      "primaryMethod": "x=2의 대칭으로 그래프를 6까지 늘리고 정수 a=-1부터 5까지에서 f(g(x))의 왼쪽 접근과 g(f(x))의 오른쪽 접근을 따로 추적한다.",
-      "decisiveStep": "a=0, 1, 2에서만 두 극한이 같으며 f가 0으로 일정한 구간에서는 g(f(x))=g(0)=-1임을 반영한다.",
+      "primaryMethod": "x=2 대칭으로 그래프를 연장하고 합성함수의 안쪽 값이 접근하는 방향과 고정값을 나누어 읽는다.",
+      "decisiveStep": "a=−1에서만 좌극한 0과 우극한 −1이 다르며, a=0,1,2,3,4,5에서 두 극한이 같아 6개이다.",
       "L1": "함수의 극한과 연속",
       "L2": "함수의 극한",
       "L3": "함수의 극한값 계산",
       "L4": "접근 방향을 고려한 극한",
       "reviewStatus": "reviewed_pass",
-      "metadataApprovalType": "REVIEW2",
+      "metadataApprovalType": "FINAL_QA",
       "foundationTaxonomyStatus": "CONFIRMED",
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "LIMIT_CONTINUITY",
-      "metaFoundationPackVersion": "1.1.2",
+      "metaFoundationPackVersion": "1.1.6",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "sourceIdentity": "original/high/h2/2mid/22_효천고_2학기_중간_고2_수학II.js#21",
-      "approvedSourceFingerprint": "406b31994f611b8733cad9a6661013199c72177b15697e0b0c33e09c8e43ccd9",
+      "approvedSourceFingerprint": "a0369ec11f11ad6fc25c10a56c44a79564b2d503f40cef17740bef9f63d98521",
       "legacyLevel": "상",
       "runtimeSelectable": true
     },
@@ -12485,8 +12489,8 @@
       "subUnitKey": "H15-M2-01-LIMIT",
       "subUnit": "함수의 극한",
       "conceptClusterKey": "H15-M2-01-LIMIT",
-      "problemTypeKey": "PT_LIMIT_PARAMETER_DETERMINATION",
-      "templateKey": "TPL_LIMIT_FINITE_CONDITION_PARAMETER",
+      "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+      "templateKey": "TPL_LIMIT_FACTOR_CANCEL",
       "difficultyBucket": 2,
       "tagConfidence": "independent_review2",
       "tagStatus": "reviewed_pass",
@@ -12502,10 +12506,11 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.2:exam-review2-v2:luna-cls-7124f95c6dc7-38c6f2e3",
+      "metadataRevision": "meta-foundation:LIMIT_CONTINUITY@1.1.6:exam-review2-v2:w3-suncheon-math2-q4-review2-correction-20261212",
       "approvalEvidence": [
         "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
-        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7124f95c6dc7-38c6f2e3.json"
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7124f95c6dc7-38c6f2e3.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-suncheon-math2-q4-review2-correction-20261212.json"
       ],
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "NONE",
@@ -12519,22 +12524,22 @@
       "level": "중",
       "rpmL1": "함수의 극한과 연속",
       "rpmL2": "함수의 극한",
-      "rpmL3": "극한의 성질",
-      "rpmL4": "미정계수",
+      "rpmL3": "함수의 극한",
+      "rpmL4": "극한값 계산",
       "rpmSemanticStatus": "FINAL",
       "primaryMethod": "분자의 다항식을 x−1로 나누어 (x−1) 인수를 약분한다.",
       "decisiveStep": "나눈 몫을 x=1에서 계산하고 분모 5(x−1)의 계수 5로 나누어 극한을 얻는다.",
       "L1": "함수의 극한과 연속",
       "L2": "함수의 극한",
-      "L3": "극한 조건으로 함수·계수 결정",
-      "L4": "유한 극한 조건으로 계수 결정",
+      "L3": "함수의 극한값 계산",
+      "L4": "인수분해와 약분으로 극한 계산",
       "reviewStatus": "reviewed_pass",
       "metadataApprovalType": "REVIEW2",
       "foundationTaxonomyStatus": "CONFIRMED",
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "LIMIT_CONTINUITY",
-      "metaFoundationPackVersion": "1.1.2",
+      "metaFoundationPackVersion": "1.1.6",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
@@ -14576,7 +14581,7 @@
       },
       {
         "key": "PT_LIMIT_PARAMETER_DETERMINATION",
-        "count": 33,
+        "count": 32,
         "questionUids": [
           "qid_v1_08d6110db8e226ebc375227a6dcf5889017d08d4d0fc2741cd3adaf34a8ce365",
           "qid_v1_0a877938a81e2db9c75fd67a99d4dc4d29b3bfb2f21486a61e951e1c59d0d63a",
@@ -14604,7 +14609,6 @@
           "qid_v1_b3a1ce91d0d69e774165489b68fbc00879d808f54614075ab93c9e08a46e5ad5",
           "qid_v1_be1fef68d6ddc2b5c8c7307338df84cb362ff31623a42a8ed377155b54522340",
           "qid_v1_cc534e4badb670312a81e94096d0742bb6eeead8ee9805f2c3c544b60f93c00f",
-          "qid_v1_d8a129073505feb690bfcd2d450deee0d369b18ed883e9aa145d370fd179dde2",
           "qid_v1_e1995c6480aa61f0ef5c449f39b18f2f8b36eaa0c059028b2839211f6dcbaab7",
           "qid_v1_e2509ec4dd0d938e45250d7c027666b70e2d766e218d2af2de4333ee4f1e8857",
           "qid_v1_e4fcd1c7dde293fd7107bbe619e62e5507cb40dd0a5de001fad6c76a02cd95f4",
@@ -14623,7 +14627,7 @@
       },
       {
         "key": "PT_LIMIT_VALUE_CALC",
-        "count": 86,
+        "count": 87,
         "questionUids": [
           "qid_v1_0185c35e820a9c580bb906812336906758adfa30855ea26510a78f71df5daa01",
           "qid_v1_04295bc0671227071063731652811fc8227d04d226b8ab43fda780db0e4b3eaf",
@@ -14703,6 +14707,7 @@
           "qid_v1_ce1254fcf81fdf11d03e2a4a87df77c6815f3cbba4378a71e8e637aa20eb96cd",
           "qid_v1_cf7caf2f45b2653be312a302dfa7fa89783d9b95a5da8ab4f8cb84bea05d8e16",
           "qid_v1_d299959576d621514921394fe5eb9acfd7256000f8ab5931726cc4ab693e62af",
+          "qid_v1_d8a129073505feb690bfcd2d450deee0d369b18ed883e9aa145d370fd179dde2",
           "qid_v1_d8be8c421fc3933c33dc5f266008fbb2466db6240bbcf6b3018a0dd47bd6e1ee",
           "qid_v1_e0cc22aef818fe17bb6f8afd4a34104dbb4f58a2a48b63918ba1e8364eed7023",
           "qid_v1_e1c97d2387251ae11ccd6553a0f7cc70ab4f4b43ed15e8c472e7b92db3267f69",
@@ -14954,15 +14959,16 @@
       },
       {
         "key": "TPL_LIMIT_FACTOR_CANCEL",
-        "count": 2,
+        "count": 3,
         "questionUids": [
           "qid_v1_1f421d56e17188412a44216b953860b8aa1b88ebbc6ebf2d5b82142911096e14",
-          "qid_v1_6914a23f77b785cfd33511cae19b3f8e0fe4802bec1c2af2f26c80c5ff10df23"
+          "qid_v1_6914a23f77b785cfd33511cae19b3f8e0fe4802bec1c2af2f26c80c5ff10df23",
+          "qid_v1_d8a129073505feb690bfcd2d450deee0d369b18ed883e9aa145d370fd179dde2"
         ]
       },
       {
         "key": "TPL_LIMIT_FINITE_CONDITION_PARAMETER",
-        "count": 26,
+        "count": 25,
         "questionUids": [
           "qid_v1_08d6110db8e226ebc375227a6dcf5889017d08d4d0fc2741cd3adaf34a8ce365",
           "qid_v1_0a877938a81e2db9c75fd67a99d4dc4d29b3bfb2f21486a61e951e1c59d0d63a",
@@ -14984,7 +14990,6 @@
           "qid_v1_b3a1ce91d0d69e774165489b68fbc00879d808f54614075ab93c9e08a46e5ad5",
           "qid_v1_be1fef68d6ddc2b5c8c7307338df84cb362ff31623a42a8ed377155b54522340",
           "qid_v1_cc534e4badb670312a81e94096d0742bb6eeead8ee9805f2c3c544b60f93c00f",
-          "qid_v1_d8a129073505feb690bfcd2d450deee0d369b18ed883e9aa145d370fd179dde2",
           "qid_v1_e1995c6480aa61f0ef5c449f39b18f2f8b36eaa0c059028b2839211f6dcbaab7",
           "qid_v1_e2509ec4dd0d938e45250d7c027666b70e2d766e218d2af2de4333ee4f1e8857",
           "qid_v1_e4fcd1c7dde293fd7107bbe619e62e5507cb40dd0a5de001fad6c76a02cd95f4",

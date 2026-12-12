@@ -403,6 +403,7 @@ window.questionBank = [
     "subUnitConfidence": "current_canonical",
     "subUnitClassificationDepth": "complete_rule",
     "image": "assets/images/26_팔마고_1학기_중간_고3_미적분2/q10.png",
+    "imageAlt": "원점 O에서 x축을 따라 오른쪽으로 P₁에 이른다. P₁에서 위로 P₂, P₂에서 오른쪽으로 P₃, P₃에서 위로 P₄가 이어진다. P₄ 오른쪽 위에 그림이 계속된다는 점 세 개가 있다.",
     "imageSize": "full"
   },
   {

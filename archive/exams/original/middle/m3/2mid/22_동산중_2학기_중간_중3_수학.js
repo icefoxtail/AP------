@@ -1018,7 +1018,7 @@ window.questionBank =[
     "sourceExamId": "22_동산중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4,
-    "content": "그림은 각 $B$가 직각인 $\\triangle ABC$에서 $\\overline{AD} = \\overline{DC}$이고 $\\angle CDB = 30^\\circ$일 때, $\\tan 15^\\circ$의 값을 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q14.png\" alt=\"그림의 조건: A, D, B는 한 직선 위에 있고 C는 B에서 수직으로 올라간 위치에 있다.\" style=\"max-width: 250px;\">",
+    "content": "그림과 같이 $\\angle B=90^\\circ$인 $\\triangle ABC$에서 점 $D$는 변 $AB$ 위에 있다. $\\overline{AD}=\\overline{DC}$이고 $\\angle CDB=30^\\circ$일 때, $\\tan 15^\\circ$의 값을 구하면? (4점)<br><img src=\"assets/images/22_동산중_2학기_중간_중3_수학/q14.png\" alt=\"그림의 조건: A, D, B는 한 직선 위에 있고 C는 B에서 수직으로 올라간 위치에 있다.\" style=\"max-width: 250px;\">",
     "choices": [
       "$2 - \\sqrt{3}$",
       "$2 + \\sqrt{3}$",

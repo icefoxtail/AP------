@@ -350,6 +350,10 @@ window.questionBank = [
     "solutionImageSize": null
   },
   {
+    "image": "assets/images/25_강남여고_1학기_기말_고1_유사1/q11-problem-reviewed.svg",
+    "imageAlt": "지점 A,B,C,D를 잇는 다섯 구간에 도로 개수를 숫자로 적은 도로망 개수 도식이다. BC 구간은 x개로 미정이다.",
+    "imageCaption": "도로망의 다섯 구간 도로 수: 3,2,4,3,x",
+    "imageSize": "full",
     "id": 11,
     "level": "중",
     "category": "합의 법칙과 곱의 법칙",

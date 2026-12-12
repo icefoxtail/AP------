@@ -544,7 +544,7 @@ window.questionBank = [
     "id": 17,
     "questionNumber": 17,
     "questionType": "서술형",
-    "content": "[단답형 2] 함수 $y=f(x)$는 다음과 같다.\n$$f(x)=\\begin{cases} -x+4 & (x < 2) \\\\ \\frac{4}{9}(x-2)^2+2 & (2 \\le x \\le 5) \\\\ -2x+12 & (5 < x) \\end{cases}$$\n<img src=\"assets/images/19_매산고_2학기_중간_고2_수학II/q17.png\" alt=\"19_매산고_2학기_중간_고2_수학II Q17\" />\n이때, 다음 값들을 각각 구하시오. (부분점수 1개당 1점) [5.0점]\n$a = \\lim_{x \\to -5-} f(|x|)$\n$b = \\lim_{x \\to 5-} [f(x)]$\n$c = \\lim_{x \\to 5+} f([x])$\n$d = \\lim_{t \\to \\infty} f(5+\\frac{1}{t})$",
+    "content": "[단답형 2] 함수 $y=f(x)$는 다음과 같다.\n$$f(x)=\\begin{cases} -x+4 & (x < 2) \\\\ \\frac{4}{9}(x-2)^2+2 & (2 \\le x \\le 5) \\\\ -2x+12 & (5 < x) \\end{cases}$$\n<img src=\"assets/images/19_매산고_2학기_중간_고2_수학II/q17.png\" alt=\"19_매산고_2학기_중간_고2_수학II Q17\" />\n이때, 다음 값들을 각각 구하시오. (각 값 1점, 네 값을 모두 맞히면 추가 1점) [5.0점]\n$a = \\lim_{x \\to -5-} f(|x|)$\n$b = \\lim_{x \\to 5-} [f(x)]$\n$c = \\lim_{x \\to 5+} f([x])$\n$d = \\lim_{t \\to \\infty} f(5+\\frac{1}{t})$",
     "choices": [],
     "images": [
       "assets/images/19_매산고_2학기_중간_고2_수학II/q17.png"

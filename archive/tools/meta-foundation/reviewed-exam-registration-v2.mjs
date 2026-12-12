@@ -19,12 +19,13 @@ import { validateNativeReviewedParent } from "./reviewed-native-parent.mjs";
 import { checkedM2FinalizedParent } from "./reviewed-m2-finalized-scope-parent.mjs";
 import { validateReviewedRetainedScopeParent } from "./reviewed-retained-scope-transport.mjs";
 import { REVIEWED_SOURCE_FIELDS, REVIEWED_META_VALUE_FIELDS } from "./reviewed-meta-value-fields.mjs";
+import { judgeLockedMaster } from "./rpm-master-add-only.mjs";
 import { reviewedRendererBindingPath, buildReviewedRendererBinding } from "./reviewed-current-renderer-continuity.mjs";
 import { REVIEWED_SOURCE_BINDING_OPT_INS, reviewedSourceBindingItems, reviewedSourceBindingPath, buildReviewedSourceBinding } from "./reviewed-source-binding.mjs";
 import { restoreReviewedReplayCanonicalBefore } from "./reviewed-replay-registry-context.mjs";
 import { hasNativeReviewedSourceClaim, validateNativeReviewedSourceReuse } from "./native-reviewed-source-reuse.mjs";
 import { loadActiveMetaRegistry } from "./active-registry.mjs";
-import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged } from "./text-binding-lib.mjs";
+import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged, textFingerprint } from "./text-binding-lib.mjs";
 import { activeBindingContext, nativeReviewReceipt } from "./auto-register-merged-source.mjs";
 import { loadApprovedRendererPreservation, planApprovedRendererRecord, buildApprovedRendererBinding, verifyApprovedRendererReceipt } from "./native-approved-renderer-preservation.mjs";
 import { validateRpmPrimaryProvenance, fillRpmFromRecordId } from "./reviewed-rpm-provenance.mjs";
@@ -33,7 +34,7 @@ import { isPartialSubsetPreservation, validatePartialSubsetPreservation } from "
 import { isUnambiguousLegacySourceUidAlias } from "../intelligence/question-identity-contract.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, nativeAuthorityHoldState, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, registerTypeJudgment } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, isScopedAmendmentRequest, isStandardScopeAmendmentRequest, isSubUnitAmendmentRequest, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment, typeSlice } from "./register-type-judgment.mjs";
 
 const CANON = "archive/data/meta-foundation/canonical";
 const INDEX = `${CANON}/registry_index.json`;
@@ -2119,7 +2120,12 @@ const withoutTypeLane = row => {
   if (copy.fieldStatus) { delete copy.fieldStatus.problemType; delete copy.fieldStatus.template; }
   return copy;
 };
-export function receiptRecordMatchesRow(current, record) {
+export function receiptRecordMatchesRow(current, record, loadTypeReceipt) {
+  const visited = new Set();
+  while (current?.typeApproval?.amendment && !eq(current, record) && !visited.has(current.typeApproval.requestId)) {
+    visited.add(current.typeApproval.requestId);
+    current = readPriorAmendedType(current, loadTypeReceipt);
+  }
   if (eq(current, record)) return true;
   if (!current || !record || current.typeApproval?.approvalType !== DIRECT_JUDGMENT || record.typeApproval !== undefined) return false;
   const blank = value => value === undefined || value === null || value === "";
@@ -2128,8 +2134,86 @@ export function receiptRecordMatchesRow(current, record) {
   return eq(withoutTypeLane(current), withoutTypeLane(record));
 }
 
+// A selected new review can retain an already-issued direct type record when it
+// independently confirms the same keys on the same text. The original type
+// receipt must still replay across its whole set; no replay exception is needed.
+function retainDirectTypeJudgment({ req, patch, current, final, question, read, evidenceRefs, sourceReview }) {
+  const ref = patch.retainDirectTypeJudgment;
+  const prior = current.typeApproval;
+  const uid = current.questionUid;
+  const boundRef = refs => refs.some(item => eq(item, ref));
+  const targetedRef = sourceReview?.targetedCorrection?.priorIntake?.directTypeReceiptRef;
+  const canRetain = req.approval.type === "REVIEW2" ||
+    (req.approval.type === "FINAL_QA" && targetedRef && eq(targetedRef, ref));
+  if (req.scope !== "PARTIAL_UIDS" || !canRetain || req.registryChanges?.length ||
+      !ref || Object.keys(ref).length !== 2 || !boundRef(req.approval.evidenceRefs) || !boundRef(patch.evidenceRefs) ||
+      prior?.approvalType !== DIRECT_JUDGMENT || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/.test(prior.requestId || "") ||
+      prior.reviewPassCount !== 1 || prior.amendment || current.templateApproval ||
+      ref.path !== prior.receipt || ref.path !== RECEIPTS + "/" + prior.requestId + ".json" ||
+      !current.problemTypeKey || !current.templateKey ||
+      current.problemTypeKey !== final.problemTypeKey || current.templateKey !== final.templateKey ||
+      !["problemType", "template"].every(field => current.fieldStatus?.[field] === "approved_direct_judgment") ||
+      !prior.textBindingFingerprint || prior.textBindingFingerprint !== textFingerprint(question))
+    fail("retained direct type scope, keys, or current text mismatch: " + uid);
+  evidenceRefs([ref]);
+  const receipt = read(ref.path);
+  const records = receipt.typeRecords?.filter(record => record.questionUid === uid);
+  if (receipt.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || receipt.fieldScope !== "TYPE_ONLY" ||
+      receipt.metadataRegistrationStatus !== "REGISTERED" || receipt.approval?.type !== DIRECT_JUDGMENT ||
+      receipt.approval.reviewPassCount !== 1 || receipt.requestId !== prior.requestId ||
+      receipt.sourceArchiveFile !== req.sourceArchiveFile || receipt.typeApprovals !== receipt.typeRecords?.length ||
+      receipt.newMetadataApprovals !== 0 || records?.length !== 1 || !eq(records[0], typeSlice(current)))
+    fail("retained direct type receipt does not match the registered row: " + uid);
+  return { questionUid: uid, sourceOrdinal: current.sourceOrdinal, priorReceiptRef: ref };
+}
+
 // typeBatch (register-type-batch.mjs): lets a run of DIRECT_JUDGMENT requests in one process share the parsed metadata/identity map and
 // the registry tables and write question_metadata.json once. Ignored for every other request and for dry runs/verification.
+// A published exact-UID parent approval can replay after an add-only LOCKED
+// master change. Keep the original approval and request bytes authoritative;
+// current source, metadata, runtime and ACTIVE labels still replay below.
+function retainedMasterForPublishedParentReplay({ root, req, requestSha256, receiptPath, write, ref, currentBytes }) {
+  if (write || !TEXT_BOUND_REVIEW_TYPES.includes(req.approval.type) || req.scope !== "PARTIAL_UIDS" ||
+      req.registrationMode || req.registryChanges?.length || req.approval.sourceRebind || req.approval.rendererPreservation ||
+      !req.approval.evidenceRefs?.some(evidence => eq(evidence, ref)) || ref.path !== RPM_MASTER ||
+      !req.items.length) return false;
+  const isTargetedCorrection = item => req.approval.type === "FINAL_QA" && Boolean(req.approval.targetedSourceCorrection) &&
+    Boolean(item.sourceReview?.targetedCorrection) &&
+    Object.keys(item.sourceReview).every(key => ["schemaVersion", "reviewCommit", "targetedCorrection"].includes(key));
+  if (req.items.some(item => {
+    const target = item.targetParentRef;
+    return !item.evidenceRefs?.some(evidence => eq(evidence, ref)) || item.typeHold ||
+      Boolean(item.sourceReview) && !isTargetedCorrection(item) ||
+      (target ? target.path !== RPM_MASTER || target.sha256 !== undefined && target.sha256 !== ref.sha256 ||
+        target.nativeSourceReview || target.retainedScopeParent || target.finalizedScopeParent : !isTargetedCorrection(item));
+  })) return false;
+  const receiptFile = safePath(root, receiptPath);
+  if (!fs.existsSync(receiptFile)) return false;
+  const receiptBytes = fs.readFileSync(receiptFile);
+  let published;
+  try {
+    published = execFileSync("git", ["show", "HEAD:" + receiptPath], {
+      cwd: root, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024
+    });
+  } catch { return false; }
+  if (!published.equals(receiptBytes)) return false;
+  const prior = JSON.parse(receiptBytes.toString("utf8"));
+  if (prior.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" ||
+      prior.metadataRegistrationStatus !== "REGISTERED" || prior.requestId !== req.requestId ||
+      prior.requestSha256 !== requestSha256 || !eq(prior.approval, req.approval) ||
+      prior.scope !== req.scope || prior.sourceArchiveFile !== req.sourceArchiveFile ||
+      prior.expectedQuestionCount !== req.expectedQuestionCount || prior.totalQuestions !== req.items.length ||
+      prior.partialUidCount !== req.items.length || prior.appliedRecords?.length !== req.items.length ||
+      req.items.some(item => prior.appliedRecords.filter(record => record.questionUid === item.questionUid &&
+        record.sourceOrdinal === item.sourceOrdinal && record.sourceArchiveFile === req.sourceArchiveFile).length !== 1)) return false;
+  const retained = judgeLockedMaster({ root, pinnedSha256: ref.sha256, currentBytes });
+  if (!retained.ok) return false;
+  const masterVersions = [retained.bytes, currentBytes].map(bytes => JSON.parse(bytes.toString("utf8")));
+  return req.items.every(({ targetParentRef: parent }) => !parent || masterVersions.every(master =>
+    master.records.filter(row => row.curriculum === parent.curriculum && row.scope === parent.scope &&
+      row.majorUnit === parent.majorUnit && row.midUnit === parent.midUnit).length === 1));
+}
+
 export function registerReviewedExamV2({ root, request: req, write = false, verifyProjection = false, projectionPhase = null, typeBatch = null }) {
   if (projectionPhase !== null) requireProjectionPhase(projectionPhase, { root, write, verifyProjection });
   if (req.schemaVersion !== "archive-reviewed-exam-meta-register-request-v2") fail("request schema mismatch");
@@ -2147,8 +2231,16 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
   requireText(req.examUid, "examUid");
   if (!["REVIEW2", "FINAL_QA", "META_PIPELINE_AUDIT", DIRECT_JUDGMENT].includes(req.approval?.type) || req.approval.metadataReviewed !== true) fail("metadata approval required");
   if (req.approval.type === "REVIEW2" && req.approval.reviewPassCount !== 2) fail("REVIEW2 count must be 2");
-  if (req.approval.type === DIRECT_JUDGMENT && req.approval.reviewPassCount !== 1) fail("DIRECT_JUDGMENT count must be 1");
+  if (req.approval.type === DIRECT_JUDGMENT && req.approval.reviewPassCount !== (isScopedAmendmentRequest(req) ? 2 : 1))
+    fail(isScopedAmendmentRequest(req) ? "DIRECT_JUDGMENT amendment count must be 2" : "DIRECT_JUDGMENT count must be 1");
+  if (req.approval.typeAmendment !== undefined && !isTypeAmendmentRequest(req)) fail("type amendment requires the explicit direct judgment opt-in");
+  if (req.approval.subUnitAmendment !== undefined && !isSubUnitAmendmentRequest(req)) fail("sub-unit amendment requires the explicit direct judgment opt-in");
+  if (req.approval.standardScopeAmendment !== undefined && !isStandardScopeAmendmentRequest(req)) fail("standard scope amendment requires the explicit direct judgment opt-in");
   requireText(req.approval.approvedBy, "approvedBy");
+  const receiptPath = `${RECEIPTS}/${req.requestId}.json`;
+  const requestSha256 = digest(stable(req));
+  if (!Array.isArray(req.items) || req.registryChanges !== undefined && !Array.isArray(req.registryChanges)) fail("items/registryChanges must be arrays");
+  const acceptedHistoricMasterDigests = new Set();
   const evidenceRefs = refs => {
     if (!Array.isArray(refs) || !refs.length) fail("evidenceRefs required");
     for (const ref of refs) {
@@ -2159,11 +2251,21 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         readPreservedAuditEvidence(root, req, ref);
         continue;
       }
-      if (!fs.existsSync(full) || digest(fs.readFileSync(full)) !== ref.sha256) fail(`evidence missing/drift: ${ref.path}`);
+      const bytes = fs.existsSync(full) ? fs.readFileSync(full) : null;
+      const currentSha256 = bytes && digest(bytes);
+      if (currentSha256 === ref.sha256) continue;
+      const retainedMasterKey = ref.sha256 + ":" + currentSha256;
+      if (bytes && ref.path === RPM_MASTER &&
+          (acceptedHistoricMasterDigests.has(retainedMasterKey) || retainedMasterForPublishedParentReplay({
+            root, req, requestSha256, receiptPath, write, ref, currentBytes: bytes
+          }))) {
+        acceptedHistoricMasterDigests.add(retainedMasterKey);
+        continue;
+      }
+      fail(`evidence missing/drift: ${ref.path}`);
     }
   };
   evidenceRefs(req.approval.evidenceRefs);
-  if (!Array.isArray(req.items) || req.registryChanges !== undefined && !Array.isArray(req.registryChanges)) fail("items/registryChanges must be arrays");
   for (const item of req.items) evidenceRefs(item.evidenceRefs);
   for (const change of req.registryChanges || []) evidenceRefs(change.evidenceRefs);
   const source = requireText(req.sourceArchiveFile, "sourceArchiveFile");
@@ -2191,7 +2293,8 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
   const metaPipelineAudit = auditPreservationRequested ? null : validateMetaPipelineAudit({ root, approval: req.approval, source, sourceBytes: bytes, sourceBlobSha1: blob,
     bank, expectedQuestionCount: req.expectedQuestionCount, items: req.items, registryChanges: req.registryChanges || [],
     requestId: req.requestId, requestSha256: digest(stable(req)) });
-  const batch = typeBatch && write && !verifyProjection && req.approval.type === DIRECT_JUDGMENT && !req.registryChanges?.length ? typeBatch : null;
+  const batch = typeBatch && write && !verifyProjection && req.approval.type === DIRECT_JUDGMENT &&
+    !isScopedAmendmentRequest(req) && !req.registryChanges?.length ? typeBatch : null;
   const read = file => {
     const load = () => JSON.parse(fs.readFileSync(safePath(root, file), "utf8"));
     if (batch && (file === META || file === IDENTITY)) return batch.input(file, load);
@@ -2209,7 +2312,9 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     Object.defineProperty(local, "ext", { value: createExtensionLookup(root, local), enumerable: false });
     return local;
   };
-  const metadata = read(META), identity = read(IDENTITY);
+  const amendmentMetadataBytes = write && isScopedAmendmentRequest(req) ? fs.readFileSync(safePath(root, META)) : null;
+  const metadata = amendmentMetadataBytes ? JSON.parse(amendmentMetadataBytes.toString("utf8")) : read(META);
+  const identity = read(IDENTITY);
   const metadataByUid = unique(metadata.records, "questionUid", "metadata UID");
   unique(metadata.records, r => `${r.sourceArchiveFile}#${r.sourceOrdinal}`, "metadata source ordinal");
   const ids = unique(identity.records, "questionUid", "identity UID");
@@ -2242,8 +2347,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     fail("source reassessment requires an exclusive PARTIAL_UIDS FINAL_QA fingerprint repair");
   const scopeFields = partial ? { scope: req.scope, partialUidCount: patches.size, expectedQuestionCount: req.expectedQuestionCount } : {};
   const preservationFields = req.approval.sourceRebind || approvedRendererRequested ? { newMetadataApprovals: 0, preservedMetadataApprovals: patches.size } : {};
-  const requestSha256 = digest(stable(req));
-  const receiptPath = `${RECEIPTS}/${req.requestId}.json`;
+
   const rendererPatches = req.items.filter(patch => patch.sourceReview?.rendererProof !== undefined);
   const rendererBindingPath = rendererPatches.length ? reviewedRendererBindingPath(req.requestId) : null;
   const sourceBindingPatches = reviewedSourceBindingItems(req), sourceBindingUids = new Set(sourceBindingPatches.map(patch => patch.questionUid));
@@ -2259,7 +2363,8 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     // In a batch, a refused request must leave the shared rows as a fresh process would have found them.
     const undo = batch ? batch.begin(metadata, req.items.map(item => rows[item.sourceOrdinal - 1])) : null;
     try {
-      return registerTypeJudgment({ root, req, write, verifyProjection, metadata, rows, ids, bank, bytes, blob, receiptPath, requestSha256, previous, scopeFields, batch,
+      return registerTypeJudgment({ root, req, write, verifyProjection, metadata, expectedMetadataSha: amendmentMetadataBytes && digest(amendmentMetadataBytes),
+        rows, ids, bank, bytes, blob, receiptPath, requestSha256, previous, scopeFields, batch,
         h: { fail, requireText, eq, safePath, json, digest, evidenceRefs, registryPlan, lookup, sourceFingerprints,
           sourceUidMatches: (q, current, id, ordinal) => !q.questionUid || q.questionUid === current.questionUid || isLegacyPathFormulaUid(q.questionUid, source, ordinal) ||
             isUnambiguousLegacySourceUidAlias({ question: q, sourceArchiveFile: source, sourceOrdinal: ordinal, identityRecord: id, identityMap: identity, bank }) } });
@@ -2303,7 +2408,10 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         previous.appliedRecords.some(record => !targetUids.has(record.questionUid)) ||
         [...(previous.appliedIdentityRecords || []), ...previous.runtimeRecords].some(record => !targetUids.has(record.questionUid))))
       fail("partial receipt UID scope mismatch");
-    for (const record of previous.appliedRecords) if (!receiptRecordMatchesRow(rows.find(r => r.questionUid === record.questionUid), record)) fail(`registered metadata drift: ${record.questionUid}`);
+    const loadTypeReceipt = ref => fs.existsSync(safePath(root, ref)) ? read(ref) : null;
+    for (const record of previous.appliedRecords)
+      if (!receiptRecordMatchesRow(rows.find(r => r.questionUid === record.questionUid), record, loadTypeReceipt))
+        fail(`registered metadata drift: ${record.questionUid}`);
     for (const record of previous.appliedIdentityRecords || []) if (!eq(ids.get(record.questionUid), record)) fail(`registered identity drift: ${record.questionUid}`);
     const currentTables = replayLookup();
     const replaySourceReviewCache = new Map(), replaySourceReviewContext = new Map();
@@ -2538,6 +2646,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         registry: approvedRendererRegistry, runtimeOwner: ancestor.current.metaFoundationPackId });
       return context.reason ? null : nativeReviewReceipt({ ...ancestor, registry: approvedRendererRegistry, ...context });
     } }) : null;
+  const retainedDirectTypeJudgments = [];
   for (let i = 0; i < bank.length; i++) {
     const current = rows[i];
     let patch = patches.get(current.questionUid);
@@ -2705,6 +2814,10 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     const sourceReview = patch.sourceReview === undefined ? null : validateReviewedSourceReassessment({
       root, request: req, patch, metadata: current, question: q, final, supportedFields: valueFields,
       canonicalBefore: beforeTables || tables, canonicalAfter: tables, cache: sourceReviewCache });
+    if ((Object.hasOwn(patch.before, "sourceIssueHold") || Object.hasOwn(patch.after, "sourceIssueHold")) &&
+        !(patch.before.sourceIssueHold === true && patch.after.sourceIssueHold === false &&
+          sourceReview?.targetedCorrection?.priorIntake?.legacyHighOne?.kind === "H1_FOUNDATION_HELD_PROMOTION"))
+      fail(`source issue hold requires an exact reviewed resolution: ${current.questionUid}`);
     const checked = validateReviewedSourceFingerprints({ question: q, metadata: current, identity: id, patch, priorQuestion,
       requireRebind: partial && Object.hasOwn(patch.after, "sourceFingerprint") && !sourceReview });
     const fingerprint = checked.sourceFingerprint;
@@ -2787,13 +2900,17 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
       req.approval.type === "META_PIPELINE_AUDIT" ? "meta_pipeline_audit" : "approved_final_qa";
     const fieldApproval = req.approval.type === "REVIEW2" ? "approved_review2" :
       req.approval.type === "META_PIPELINE_AUDIT" ? "approved_meta_pipeline_audit" : "approved_final_qa";
+    const retainedType = patch.retainDirectTypeJudgment === undefined ? null :
+      retainDirectTypeJudgment({ req, patch, current, final, question: q, read, evidenceRefs, sourceReview });
     const sopV12Variant = metaPipelineAudit?.inputAuditVariant === "sop_v12_corrective_review";
     const approvedFields = req.approval.type === "META_PIPELINE_AUDIT"
       ? ["standardUnit", "subUnit", "concept", "problemType", "template", "crossConcept",
         ...(sopV12Variant ? [] : ["condition"]),
         ...(metaPipelineAudit?.inputAuditVariant === "source_drive_flat_v3" && final.difficultyBucket !== current.difficultyBucket ? ["difficulty"] : [])]
       : ["standardUnit", "subUnit", "concept", "problemType", "template", "crossConcept", "condition", "integrationPattern", "difficulty"];
-    const fieldStatus = { ...(current.fieldStatus || {}), ...Object.fromEntries(approvedFields.map(k => [k, fieldApproval])) };
+    const fieldStatus = { ...(current.fieldStatus || {}), ...Object.fromEntries(approvedFields
+      .filter(field => !retainedType || !["problemType", "template"].includes(field)).map(field => [field, fieldApproval])) };
+    if (retainedType) retainedDirectTypeJudgments.push(retainedType);
     const targetedRecovery = metaPipelineAudit?.targetedRecovery?.questionUid === current.questionUid
       ? metaPipelineAudit.targetedRecovery : null;
     if (targetedRecovery) {
@@ -2972,6 +3089,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         difficultyRequestSnapshot: { ...auditPreservation.difficultyRef, rawUtf8: auditPreservation.difficultyBytes.toString("utf8") },
         solutionFingerprintRepairs: fingerprintRepairs.length, newMetadataApprovals: 0, preservedMetadataApprovals: applied.length } } : {}),
     ...(approvedRendererBinding ? { approvedRendererPreservation: approvedRendererBinding } : {}),
+    ...(retainedDirectTypeJudgments.length ? { retainedDirectTypeJudgments } : {}),
     ...(rpmPrimaryBindings.length ? { rpmPrimaryBindings } : {}),
     ...(reportTags.length ? { reportTags } : {}),
     ...(nativeParentBindings.length ? { nativeParentBindings } : {}),

@@ -34,14 +34,30 @@
         "args": {
           "coordinates": [
             {
-              "kind": "rational",
-              "numerator": "-2165064",
-              "denominator": "1000000"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "-5",
+                  "denominator": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "kind": "rational",
-              "numerator": "-3750000",
-              "denominator": "1000000"
+              "numerator": "-15",
+              "denominator": "4"
             }
           ]
         },
@@ -74,14 +90,30 @@
         "args": {
           "coordinates": [
             {
-              "kind": "rational",
-              "numerator": "2165064",
-              "denominator": "1000000"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "5",
+                  "denominator": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "kind": "rational",
-              "numerator": "3750000",
-              "denominator": "1000000"
+              "numerator": "15",
+              "denominator": "4"
             }
           ]
         },
@@ -182,69 +214,90 @@
         "factRole": "GIVEN"
       }
     ],
-    "expressionLabels": [
+    "callouts": [
       {
-        "id": "tAC",
-        "ownerSegment": "sAC",
-        "text": "8",
-        "unit": "cm",
-        "factRole": "GIVEN"
+        "id": "mAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "C"
+        ],
+        "at": "ABOVE",
+        "orientation": "HORIZONTAL",
+        "gap": 0.8,
+        "scale": 0.8,
+        "dimensions": [
+          {
+            "id": "dAC",
+            "from": "A",
+            "to": "C",
+            "label": "8",
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "ABOVE",
+            "offset": "AUTO"
+          }
+        ]
       },
       {
-        "id": "tBD",
-        "ownerSegment": "sBD",
-        "text": "5√3",
-        "unit": "cm",
-        "factRole": "GIVEN"
+        "id": "mBD",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "D"
+        ],
+        "at": "BELOW",
+        "orientation": "HORIZONTAL",
+        "gap": 0.8,
+        "scale": 0.8,
+        "dimensions": [
+          {
+            "id": "dBD",
+            "from": "B",
+            "to": "D",
+            "label": "5sqrt(3)",
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 460
+    "width": 690,
+    "height": 590
   },
-  "caption": "11번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
-  "accessibilityDescription": "11번 원문 도형: 주어진 변·원·각과 표식을 보존한다.",
+  "caption": "사각형 ABCD의 두 대각선 전체 길이와 교각을 표시한 그림.",
+  "accessibilityDescription": "사각형 ABCD에서 대각선 AC의 전체 길이는 8 cm, 대각선 BD의 전체 길이는 5√3 cm이다. 두 대각선이 점 O에서 만나며 교각의 예각은 60도이다.",
   "sourceQuote": "$\\overline{\\text{AC}}=8\\text{ cm}$, $\\overline{\\text{BD}}=5\\sqrt{3}\\text{ cm}$, $\\overline{\\text{AC}}$와 $\\overline{\\text{BD}}$ 사이의 교각이 $60^\\circ$일 때, $\\square\\text{ABCD}$의 넓이는? [4점] ",
   "sourceConditions": [
     {
-      "id": "source-figure",
-      "condition": "원본 문항의 꼭짓점·변·원·표식·치수 관계",
+      "id": "diagAC",
+      "condition": "대각선 AC의 전체 길이는 8 cm이다.",
       "mappedTo": [
-        "sAB",
-        "sBC",
-        "sCD",
-        "sDA",
         "sAC",
+        "planeMarks.callouts[0].dimensions[0]"
+      ]
+    },
+    {
+      "id": "diagBD",
+      "condition": "대각선 BD의 전체 길이는 5√3 cm이다.",
+      "mappedTo": [
         "sBD",
-        "aDOC",
-        "tAC",
-        "tBD"
+        "planeMarks.callouts[1].dimensions[0]"
       ]
     },
     {
-      "id": "source-length-tAC",
-      "condition": "원본 그림의 선분 길이·변수 표기 8cm",
-      "mappedTo": [
-        "tAC"
-      ]
-    },
-    {
-      "id": "source-length-tBD",
-      "condition": "원본 그림의 선분 길이·변수 표기 5√3cm",
-      "mappedTo": [
-        "tBD"
-      ]
-    },
-    {
-      "id": "source-angle-aDOC",
-      "condition": "원본 그림의 ∠DOC=60°",
+      "id": "crossAngle",
+      "condition": "두 대각선의 예각은 60도이다.",
       "mappedTo": [
         "aDOC"
       ]
     }
   ],
   "newVisualInformation": [
-    "원본 스캔의 길이·각·직각 표시와 점선 지시선을 분리하여 보존"
+    "대각선 AC와 BD의 양 끝점을 표시한 두 치수 호에서 각각 대각선 전체 길이를 읽는다."
   ]
 }

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "legacy-direct-older-high-b0204-d17-01-20261212",
+  "requestSha256": "72397872f8f61cc81d7349e7aa65e7114e4a84401f64e1e293de6dfae77f0c10",
+  "sourceArchiveFile": "original/high/h2/2final/23_매산여고_2학기_기말_고2_확률과통계.js",
+  "sourceBlobSha1": "e428f22b5023ca99516f0f4d4061d4fc11e1ce3b",
+  "sourceRawSha256": "c21ac45b7ecf8de3f4243adf4456c7ba9830ff532a01d76c2d378850cdb1abee",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 22,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-31e62331660f-b7415b1c.json",
+          "sha256": "ceda5258f3ef1f4ef76daf74a763001ecd491dd5be99f1345ea452798917309b"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "conditionKeys": [],
+                "contentFingerprint": "565a5ba59bc5f3adc58f4d4a5537971c907ac5b1dd38ef09cc5cd0aff24ff87c",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "0.07²",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "중",
+                "primaryMethod": "정규변수 합·독립곱",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "da96a29415d3cf8e575102e03e4474fe33697fd9fb9c8a8336f3d3bdc25d561c",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률분포",
+                "standardUnitKey": "H15-PS-05",
+                "subUnit": "이항분포와 정규분포",
+                "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+              },
+              "fieldReview": {
+                "classification": "20봉지의 독립 동일 분포를 합하면 표준편차 20, 평균 2400이다. 주어진 표의 근사치로 P(Z<−1.5)=.5−.43=.07, 독립 상자 두 개에서 .07×.07=.0049(⑤). 현행 이항분포와 정규분포 소단원에서 정규분포의 적용에 해당한다.",
+                "difficulty": "정규변수 합의 분포, 표준화와 확률표, 두 독립 사건 곱을 순차적으로 적용하는 D3."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-31e62331660f-b7415b1c.json",
+                  "sha256": "ceda5258f3ef1f4ef76daf74a763001ecd491dd5be99f1345ea452798917309b"
+                },
+                "identityRowSha256": "170ddaf2e90bc3f66c1c8cb43ed1451716e53fb54179d6f97a0205a647fc2b83",
+                "metadataRowSha256": "e1af11551d598450744da09cea77ab10f16ca62ef45ad5046b8a3c14aeac76c9",
+                "sourceCommit": "23046c76f4ed1097a0b0514481553ceafdea851a"
+              },
+              "priorSourceBlobSha1": "f90db7ccd7749aa0d85c53295736cf1de8569e5b",
+              "priorSourceEvidence": {
+                "contentFingerprint": "71acc9721a6e2b0e7961a59b45ed57ff16ed105d8dcc68b09aa47c4877bf3b7c",
+                "sourceFingerprint": "eeccbdc116750d10d04624f9751c7aa8f4fdb5729828a29353fcb23a13b8beb8",
+                "textFingerprint": "2804de2c651c2c02d67b923dee7366d184dbf3fe140f9e644586f8a46882a1e9"
+              },
+              "questionUid": "qid_v1_edc00324b2c7cb366a6554833adb44cd126495b65b170fb28fc16766e8007b70",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "565a5ba59bc5f3adc58f4d4a5537971c907ac5b1dd38ef09cc5cd0aff24ff87c"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "da96a29415d3cf8e575102e03e4474fe33697fd9fb9c8a8336f3d3bdc25d561c"
+                  }
+                ],
+                "sourceGitBlobSha": "e428f22b5023ca99516f0f4d4061d4fc11e1ce3b"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 22,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "e428f22b5023ca99516f0f4d4061d4fc11e1ce3b",
+          "sourceAfterSha256": "c21ac45b7ecf8de3f4243adf4456c7ba9830ff532a01d76c2d378850cdb1abee",
+          "sourceArchiveFile": "original/high/h2/2final/23_매산여고_2학기_기말_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "conditionKeys": [],
+                "contentFingerprint": "565a5ba59bc5f3adc58f4d4a5537971c907ac5b1dd38ef09cc5cd0aff24ff87c",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "0.07²",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "중",
+                "primaryMethod": "정규변수 합·독립곱",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "da96a29415d3cf8e575102e03e4474fe33697fd9fb9c8a8336f3d3bdc25d561c",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률분포",
+                "standardUnitKey": "H15-PS-05",
+                "subUnit": "이항분포와 정규분포",
+                "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+              },
+              "decisiveStep": "0.07²",
+              "fieldReview": {
+                "classification": "상자 무게는 독립 정규변수의 합이므로 평균 2400, 분산 400인 정규분포이다. 2370g 기준 z=−1.5, 문제 표에서 한 상자의 불량 확률 .07, 독립 두 상자는 .0049=⑤.",
+                "difficulty": "정규변수 합의 분포, 표준화와 확률표, 두 독립 사건 곱을 순차적으로 적용하는 D3."
+              },
+              "primaryMethod": "정규변수 합·독립곱",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-31e62331660f-b7415b1c.json",
+                  "sha256": "ceda5258f3ef1f4ef76daf74a763001ecd491dd5be99f1345ea452798917309b"
+                },
+                "identityRowSha256": "170ddaf2e90bc3f66c1c8cb43ed1451716e53fb54179d6f97a0205a647fc2b83",
+                "metadataRowSha256": "e1af11551d598450744da09cea77ab10f16ca62ef45ad5046b8a3c14aeac76c9",
+                "sourceCommit": "23046c76f4ed1097a0b0514481553ceafdea851a"
+              },
+              "priorSourceBlobSha1": "f90db7ccd7749aa0d85c53295736cf1de8569e5b",
+              "priorSourceEvidence": {
+                "contentFingerprint": "71acc9721a6e2b0e7961a59b45ed57ff16ed105d8dcc68b09aa47c4877bf3b7c",
+                "sourceFingerprint": "eeccbdc116750d10d04624f9751c7aa8f4fdb5729828a29353fcb23a13b8beb8",
+                "textFingerprint": "2804de2c651c2c02d67b923dee7366d184dbf3fe140f9e644586f8a46882a1e9"
+              },
+              "questionUid": "qid_v1_edc00324b2c7cb366a6554833adb44cd126495b65b170fb28fc16766e8007b70",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "565a5ba59bc5f3adc58f4d4a5537971c907ac5b1dd38ef09cc5cd0aff24ff87c"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "da96a29415d3cf8e575102e03e4474fe33697fd9fb9c8a8336f3d3bdc25d561c"
+                  }
+                ],
+                "sourceGitBlobSha": "e428f22b5023ca99516f0f4d4061d4fc11e1ce3b"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 22,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "e428f22b5023ca99516f0f4d4061d4fc11e1ce3b",
+          "sourceAfterSha256": "c21ac45b7ecf8de3f4243adf4456c7ba9830ff532a01d76c2d378850cdb1abee",
+          "sourceArchiveFile": "original/high/h2/2final/23_매산여고_2학기_기말_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "23_매산여고_2학기_기말_고2_확률과통계",
+    "expectedQuestionCount": 22,
+    "expectedSourceBlobSha1": "e428f22b5023ca99516f0f4d4061d4fc11e1ce3b",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-05-BINOMIAL_NORMAL",
+          "conditionKeys": [],
+          "contentFingerprint": "565a5ba59bc5f3adc58f4d4a5537971c907ac5b1dd38ef09cc5cd0aff24ff87c",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "0.07²",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "level": "중",
+          "primaryMethod": "정규변수 합·독립곱",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "da96a29415d3cf8e575102e03e4474fe33697fd9fb9c8a8336f3d3bdc25d561c",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률분포",
+          "standardUnitKey": "H15-PS-05",
+          "subUnit": "이항분포와 정규분포",
+          "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+          "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [],
+          "contentFingerprint": "71acc9721a6e2b0e7961a59b45ed57ff16ed105d8dcc68b09aa47c4877bf3b7c",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_SAMPLE_MEAN_DISTRIBUTION",
+          "sourceFingerprint": "eeccbdc116750d10d04624f9751c7aa8f4fdb5729828a29353fcb23a13b8beb8",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률분포",
+          "standardUnitKey": "H15-PS-05",
+          "subUnit": "PROBABILITY_DISTRIBUTION",
+          "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+          "templateKey": "TPL_SAMPLE_MEAN_DISTRIBUTION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-31e62331660f-b7415b1c.json",
+            "sha256": "ceda5258f3ef1f4ef76daf74a763001ecd491dd5be99f1345ea452798917309b"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "eeccbdc116750d10d04624f9751c7aa8f4fdb5729828a29353fcb23a13b8beb8"
+        },
+        "questionUid": "qid_v1_edc00324b2c7cb366a6554833adb44cd126495b65b170fb28fc16766e8007b70",
+        "reason": "상자 무게는 독립 정규변수의 합이므로 평균 2400, 분산 400인 정규분포이다. 2370g 기준 z=−1.5, 문제 표에서 한 상자의 불량 확률 .07, 독립 두 상자는 .0049=⑤.",
+        "sourceOrdinal": 17,
+        "sourceReview": {
+          "reviewCommit": "2db36311861ad2fe117dc59b6cea8900307bf0af",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "curriculum": "2015",
+          "majorUnit": "통계",
+          "midUnit": "확률분포",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      }
+    ],
+    "requestId": "legacy-direct-older-high-b0204-d17-01-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/2final/23_매산여고_2학기_기말_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_edc00324b2c7cb366a6554833adb44cd126495b65b170fb28fc16766e8007b70",
+      "sourceOrdinal": 17,
+      "sourceReviewSha256": "fb6d2ca5a69b3fa128152aa343a48ff5bccdeb75557694a0e90ad74818c14aa7",
+      "fingerprintRepairSha256": "71a30149c3ae630fe6f3252aa1c1a4cfa4c886ec4aa6256f8ecc4cab935a9542",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

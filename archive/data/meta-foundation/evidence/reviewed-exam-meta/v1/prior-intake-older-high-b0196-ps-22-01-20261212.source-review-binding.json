@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "prior-intake-older-high-b0196-ps-22-01-20261212",
+  "requestSha256": "19f7fb0aee18d2599689ada5d2c0aedca3fc5acd971535585d127dc38f9b98c9",
+  "sourceArchiveFile": "original/high/h2/2final/21_순천여고_2학기_기말_고2_확률과통계.js",
+  "sourceBlobSha1": "f071f55e4fb661cf9f06ea63b577920d2f5d53fa",
+  "sourceRawSha256": "f1860f4b063c5479a460724041761c3cd703d656fdd391b7d268e85f74ad81e2",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 23,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high probability review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+          "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [
+                  "COND_NATURAL_NUMBER",
+                  "COND_RANGE"
+                ],
+                "contentFingerprint": "e2cc5c20ba7da14c381cee8f930c5f6ebdeac07846b9b50a6042aaf13acac5d6",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "b=2..5별 15+20+18+12=65",
+                "difficultyBucket": 4,
+                "integrationPattern": "CASE_BRANCH",
+                "level": "상",
+                "primaryMethod": "정렬된 선택의 조합 계산",
+                "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+                "rpmL1": "확률",
+                "rpmL2": "확률의 뜻과 활용",
+                "rpmL3": "확률의 기본",
+                "rpmL4": "확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-012",
+                "sourceFingerprint": "ffc735d1ff772edaf1380ad99c85d0a811c49232b09b000be7bb7a01d0934505",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+              },
+              "fieldReview": {
+                "classification": "b=i+1, i=1~4에 대해 유리한 수는 i·(6−i)(7−i)/2이다. 합 65, 독립 네 번 순서쌍 625이므로 13/125.",
+                "difficulty": "독립 순서쌍을 세고 부등식 연쇄를 b에 따라 나누어 네 경우를 계산하므로 난이도 4."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "87220c344f1bbffc5355a536f34a0d735c595d9c410daa5d14ca2432cbcc25b5",
+                "metadataRowSha256": "e0703018ba50b479fc931952a8044b7de1029ea8b74fd29ffccb1988bb760467",
+                "sourceCommit": "0592b866cd28279d87f05198a0e44c6eab437671"
+              },
+              "priorSourceBlobSha1": "bced243f5580e9838b172e7b5dea35a21a31c957",
+              "priorSourceEvidence": {
+                "contentFingerprint": "07ec26e3c15eb11cc23c30bcdc2340ab702479e6f6c433f5ff54824ba0897b47",
+                "sourceFingerprint": "51e902c0b4c0aa935167a6d98e5cdc6d71e7d4a3a309b1bca3165804a29cc9c6",
+                "textFingerprint": "a54941310151ac56f6d4a10a6486d27ef0d8684e1bd6d2d3c2242929c50c6956"
+              },
+              "questionUid": "qid_v1_f8f196b2a8a03a4c6081c76b7604f0b71484722307f1e833cd729463b7387e11",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "e2cc5c20ba7da14c381cee8f930c5f6ebdeac07846b9b50a6042aaf13acac5d6"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "ffc735d1ff772edaf1380ad99c85d0a811c49232b09b000be7bb7a01d0934505"
+                  }
+                ],
+                "sourceGitBlobSha": "f071f55e4fb661cf9f06ea63b577920d2f5d53fa"
+              },
+              "sourceOrdinal": 22
+            }
+          ],
+          "questionCount": 23,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high probability review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "f071f55e4fb661cf9f06ea63b577920d2f5d53fa",
+          "sourceAfterSha256": "f1860f4b063c5479a460724041761c3cd703d656fdd391b7d268e85f74ad81e2",
+          "sourceArchiveFile": "original/high/h2/2final/21_순천여고_2학기_기말_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [
+                  "COND_NATURAL_NUMBER",
+                  "COND_RANGE"
+                ],
+                "contentFingerprint": "e2cc5c20ba7da14c381cee8f930c5f6ebdeac07846b9b50a6042aaf13acac5d6",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "b=2..5별 15+20+18+12=65",
+                "difficultyBucket": 4,
+                "integrationPattern": "CASE_BRANCH",
+                "level": "상",
+                "primaryMethod": "정렬된 선택의 조합 계산",
+                "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+                "rpmL1": "확률",
+                "rpmL2": "확률의 뜻과 활용",
+                "rpmL3": "확률의 기본",
+                "rpmL4": "확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-012",
+                "sourceFingerprint": "ffc735d1ff772edaf1380ad99c85d0a811c49232b09b000be7bb7a01d0934505",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+              },
+              "decisiveStep": "b=2..5별 15+20+18+12=65",
+              "fieldReview": {
+                "classification": "순서를 포함한 표본공간 625개에서 b의 정상 범위 2~5를 기준으로 세면 15,20,18,12. 합 65이므로 13/125이다.",
+                "difficulty": "독립 순서쌍을 세고 부등식 연쇄를 b에 따라 나누어 네 경우를 계산하므로 난이도 4."
+              },
+              "primaryMethod": "정렬된 선택의 조합 계산",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "87220c344f1bbffc5355a536f34a0d735c595d9c410daa5d14ca2432cbcc25b5",
+                "metadataRowSha256": "e0703018ba50b479fc931952a8044b7de1029ea8b74fd29ffccb1988bb760467",
+                "sourceCommit": "0592b866cd28279d87f05198a0e44c6eab437671"
+              },
+              "priorSourceBlobSha1": "bced243f5580e9838b172e7b5dea35a21a31c957",
+              "priorSourceEvidence": {
+                "contentFingerprint": "07ec26e3c15eb11cc23c30bcdc2340ab702479e6f6c433f5ff54824ba0897b47",
+                "sourceFingerprint": "51e902c0b4c0aa935167a6d98e5cdc6d71e7d4a3a309b1bca3165804a29cc9c6",
+                "textFingerprint": "a54941310151ac56f6d4a10a6486d27ef0d8684e1bd6d2d3c2242929c50c6956"
+              },
+              "questionUid": "qid_v1_f8f196b2a8a03a4c6081c76b7604f0b71484722307f1e833cd729463b7387e11",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "e2cc5c20ba7da14c381cee8f930c5f6ebdeac07846b9b50a6042aaf13acac5d6"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "ffc735d1ff772edaf1380ad99c85d0a811c49232b09b000be7bb7a01d0934505"
+                  }
+                ],
+                "sourceGitBlobSha": "f071f55e4fb661cf9f06ea63b577920d2f5d53fa"
+              },
+              "sourceOrdinal": 22
+            }
+          ],
+          "questionCount": 23,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high probability review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "f071f55e4fb661cf9f06ea63b577920d2f5d53fa",
+          "sourceAfterSha256": "f1860f4b063c5479a460724041761c3cd703d656fdd391b7d268e85f74ad81e2",
+          "sourceArchiveFile": "original/high/h2/2final/21_순천여고_2학기_기말_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "21_순천여고_2학기_기말_고2_확률과통계",
+    "expectedQuestionCount": 23,
+    "expectedSourceBlobSha1": "f071f55e4fb661cf9f06ea63b577920d2f5d53fa",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "contentFingerprint": "e2cc5c20ba7da14c381cee8f930c5f6ebdeac07846b9b50a6042aaf13acac5d6",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "b=2..5별 15+20+18+12=65",
+          "difficultyBucket": 4,
+          "integrationPattern": "CASE_BRANCH",
+          "level": "상",
+          "primaryMethod": "정렬된 선택의 조합 계산",
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "rpmL1": "확률",
+          "rpmL2": "확률의 뜻과 활용",
+          "rpmL3": "확률의 기본",
+          "rpmL4": "확률 계산",
+          "rpmPrimaryRecordId": "H2-PS-RPM-012",
+          "sourceFingerprint": "ffc735d1ff772edaf1380ad99c85d0a811c49232b09b000be7bb7a01d0934505",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "contentFingerprint": "07ec26e3c15eb11cc23c30bcdc2340ab702479e6f6c433f5ff54824ba0897b47",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 4,
+          "integrationPattern": "CASE_BRANCH",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "rpmL1": null,
+          "rpmL2": null,
+          "rpmL3": null,
+          "rpmL4": null,
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "51e902c0b4c0aa935167a6d98e5cdc6d71e7d4a3a309b1bca3165804a29cc9c6",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "51e902c0b4c0aa935167a6d98e5cdc6d71e7d4a3a309b1bca3165804a29cc9c6"
+        },
+        "questionUid": "qid_v1_f8f196b2a8a03a4c6081c76b7604f0b71484722307f1e833cd729463b7387e11",
+        "reason": "순서를 포함한 표본공간 625개에서 b의 정상 범위 2~5를 기준으로 세면 15,20,18,12. 합 65이므로 13/125이다.",
+        "sourceOrdinal": 22,
+        "sourceReview": {
+          "reviewCommit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "recordId": "H2-PS-RPM-012",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          "curriculum": "2015",
+          "majorUnit": "확률",
+          "midUnit": "확률의 뜻과 활용",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      }
+    ],
+    "requestId": "prior-intake-older-high-b0196-ps-22-01-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/2final/21_순천여고_2학기_기말_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_f8f196b2a8a03a4c6081c76b7604f0b71484722307f1e833cd729463b7387e11",
+      "sourceOrdinal": 22,
+      "sourceReviewSha256": "3670d1034317f17bd36fa047746300504335841d58670c041e7cf0198ac08ae0",
+      "fingerprintRepairSha256": "f5904358bc7826edbec7404301fd042e45cb35d3c727cb3e0f6f0a000f775825",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

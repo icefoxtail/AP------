@@ -46,6 +46,7 @@ const studentSourceFiles = new Set([
   'archive/data/archive2-canonical-input-manifest.compact.json',
   'archive/data/archive2-source-verification-index-v2.json',
   'archive/data/basic-scope-parent-links.json',
+  'archive/data/item-4slot-index.json',
   ...archiveProjection.READINESS_OUTPUT_FILES,
 ]);
 
@@ -207,6 +208,9 @@ function buildStudentProjection(root, env) {
   runProjectionCommand(root, process.execPath,
     ['archive/tools/build-archive2-ready-catalog.mjs'], env,
     'Build student catalog from source inventory');
+  runProjectionCommand(root, process.execPath,
+    ['tools/4slot/build-4slot-runtime.cjs', '--write', '--summary'], env,
+    'Build the student package four-slot index');
 }
 
 function removeWorkflowWorktree(sourceRoot, runnerTemp, projectionRoot) {

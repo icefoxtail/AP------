@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "w2-text30-2add7e3d-q10",
+  "requestSha256": "4d1cda7e24423b0d80b391f3250e69ce8dbca780bf6eb858218c7092d671c2c4",
+  "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js",
+  "sourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+  "sourceRawSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 24,
+  "partialUidCount": 2,
+  "sourceReviewUidCount": 2,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "codex-exec-w2-rebind-text30",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+          "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.parent-labels.json",
+          "sha256": "649ea8aaed1d4458b14fc3767461b2eb5d300f69fde5721b13919bb8832ff8cd"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+                "crossConceptKeys": [
+                  "CC_BINOMIAL_NORMAL_APPROXIMATION"
+                ],
+                "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+                "standardCourse": "확률과 통계",
+                "standardUnitKey": "H15-PS-05",
+                "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+              },
+              "fieldReview": {
+                "classification": "현행 공급 표에 따라 상측 꼬리를 p=.02로 쓰면 μ=50, σ=7, z=2에서 다시 .02(⑤). 승인 당시 결정 단계는 실제 확률 .0228을 넣고 z≈.94로 계산하므로 현재 문제의 표 의존 결정 단계로 갱신한다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "independentRootMathProof": true,
+              "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+              "priorSourceEvidence": {
+                "contentFingerprint": "7c64f5f2fd3ea6848d6cf07cc1ed8378ef399184072c636906ef06ce8d121a29",
+                "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800",
+                "textFingerprint": "b16225c0aedd69673669fedb5d2e67f2802ba5d502e08d55b8cd23f536a6a1d4"
+              },
+              "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da"
+                  }
+                ],
+                "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d"
+              },
+              "sourceOrdinal": 10
+            },
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+                "crossConceptKeys": [
+                  "CC_BINOMIAL_PROBABILITY",
+                  "CC_BINOMIAL_NORMAL_APPROXIMATION"
+                ],
+                "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+                "standardCourse": "확률과 통계",
+                "standardUnitKey": "H15-PS-05",
+                "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+              },
+              "fieldReview": {
+                "classification": "독립 표본의 교집합 크기가 1일 확률은 2·(1/4)(3/4)=3/8이다. B(8640,3/8)의 μ=3240, σ=45에서 z=2이고 현행 표 .477로 1000(.5−.477)=23. 기존 결정 단계 22.8은 제공 표의 정밀도와 맞지 않는다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "independentRootMathProof": true,
+              "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+              "priorSourceEvidence": {
+                "contentFingerprint": "fc963c71302c4aea7d34cf8464bec9cd38ef6605bff10d617d098943e40e6f29",
+                "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029",
+                "textFingerprint": "c79600f5f245449c4b177bac95edfae9db5ce1fff90a39aff01d1862559e12d0"
+              },
+              "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011"
+                  }
+                ],
+                "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d"
+              },
+              "sourceOrdinal": 23
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 2,
+          "reviewer": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+          "sourceAfterSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+          "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "icefoxtail (published source correction commits)",
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+                "crossConceptKeys": [
+                  "CC_BINOMIAL_NORMAL_APPROXIMATION"
+                ],
+                "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+                "standardCourse": "확률과 통계",
+                "standardUnitKey": "H15-PS-05",
+                "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+              },
+              "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+              "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+              "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+              "fieldReview": {
+                "classification": "현행 공급 표에 따라 상측 꼬리를 p=.02로 쓰면 μ=50, σ=7, z=2에서 다시 .02(⑤). 승인 당시 결정 단계는 실제 확률 .0228을 넣고 z≈.94로 계산하므로 현재 문제의 표 의존 결정 단계로 갱신한다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+                "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+              },
+              "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+              "priorSourceEvidence": {
+                "contentFingerprint": "7c64f5f2fd3ea6848d6cf07cc1ed8378ef399184072c636906ef06ce8d121a29",
+                "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800",
+                "textFingerprint": "b16225c0aedd69673669fedb5d2e67f2802ba5d502e08d55b8cd23f536a6a1d4"
+              },
+              "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+              "repairAudit": [
+                {
+                  "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+                  "line": 28,
+                  "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-3.jsonl"
+                }
+              ],
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da"
+                  }
+                ],
+                "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d"
+              },
+              "sourceOrdinal": 10
+            },
+            {
+              "after": {
+                "conditionKeys": [],
+                "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+                "crossConceptKeys": [
+                  "CC_BINOMIAL_PROBABILITY",
+                  "CC_BINOMIAL_NORMAL_APPROXIMATION"
+                ],
+                "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+                "standardCourse": "확률과 통계",
+                "standardUnitKey": "H15-PS-05",
+                "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+                "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+              },
+              "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+              "correctionCommit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+              "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+              "fieldReview": {
+                "classification": "독립 표본의 교집합 크기가 1일 확률은 2·(1/4)(3/4)=3/8이다. B(8640,3/8)의 μ=3240, σ=45에서 z=2이고 현행 표 .477로 1000(.5−.477)=23. 기존 결정 단계 22.8은 제공 표의 정밀도와 맞지 않는다.",
+                "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+              },
+              "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+              "priorApprovalRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+                "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+              },
+              "priorSourceBlobSha1": "99b9133152e7368ec2032a91a7d17f694d9faf36",
+              "priorSourceEvidence": {
+                "contentFingerprint": "fc963c71302c4aea7d34cf8464bec9cd38ef6605bff10d617d098943e40e6f29",
+                "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029",
+                "textFingerprint": "c79600f5f245449c4b177bac95edfae9db5ce1fff90a39aff01d1862559e12d0"
+              },
+              "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+              "repairAudit": [
+                {
+                  "commit": "446d1a8b073576d23c56e37bd5f5168d7e70a83b",
+                  "line": 29,
+                  "path": "worklists/uid-solution-meta-fixes-20261208/repair-drafts/group-3.jsonl"
+                }
+              ],
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011"
+                  }
+                ],
+                "sourceGitBlobSha": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d"
+              },
+              "sourceOrdinal": 23
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 2,
+          "rootIntegrator": "codex-exec-w2-rebind-text30",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+          "sourceAfterSha256": "95aa5c7765cd3d724e6c0d40ee7c6713acb443d754a5ef3a930fe561e8f55433",
+          "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "25_순천고_2학기_기말_고2_확률과통계",
+    "expectedQuestionCount": 24,
+    "expectedSourceBlobSha1": "2add7e3d33bd4c1b13a681d836ff8dac82f5065d",
+    "items": [
+      {
+        "after": {
+          "L1": "통계",
+          "L2": "확률분포",
+          "L3": "정규분포",
+          "L4": "이항분포와 정규분포의 관계",
+          "conditionKeys": [],
+          "contentFingerprint": "cf87c266d0637ad943f6bfa85c23e3bde7237db3d5a08770a63c0ae4abcf0651",
+          "crossConceptKeys": [
+            "CC_BINOMIAL_NORMAL_APPROXIMATION"
+          ],
+          "decisiveStep": "표의 z=2 꼬리 0.02를 p에 사용하면 평균 50, 표준편차 7이고 64의 z값은 2이므로 확률은 0.02이다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "primaryMethod": "제품 불량확률을 제시 표에서 읽어 독립 이항모형의 매개변수로 쓰고 정규근사한다.",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "e0b9c02e71d8057cadd6427128a2478927684d728f6c451b41394cdd1a51f6da",
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-05",
+          "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+          "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.parent-labels.json",
+          "sha256": "649ea8aaed1d4458b14fc3767461b2eb5d300f69fde5721b13919bb8832ff8cd"
+        },
+        "before": {
+          "L1": "통계",
+          "L2": "확률분포",
+          "L3": "정규분포",
+          "L4": "이항분포와 정규분포의 관계",
+          "conditionKeys": [],
+          "contentFingerprint": "7c64f5f2fd3ea6848d6cf07cc1ed8378ef399184072c636906ef06ce8d121a29",
+          "crossConceptKeys": [
+            "CC_BINOMIAL_NORMAL_APPROXIMATION"
+          ],
+          "decisiveStep": "불량 확률 0.0228에서 개수의 평균은 57, 분산은 55.7004가 되어 64 이상을 약 Z≥0.94로 바꾼다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "primaryMethod": "무게 40 이상일 확률을 N(30, 5²)에서 구한 뒤 2500개 중 불량품 수를 이항분포의 정규근사로 계산한다.",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800",
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-05",
+          "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+          "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+            "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.parent-labels.json",
+            "sha256": "649ea8aaed1d4458b14fc3767461b2eb5d300f69fde5721b13919bb8832ff8cd"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "6e042085f91555ce04d1a5d69ee969c783f03dd7ac2913184fa25ba810bc8800"
+        },
+        "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+        "reason": "현행 공급 표에 따라 상측 꼬리를 p=.02로 쓰면 μ=50, σ=7, z=2에서 다시 .02(⑤). 승인 당시 결정 단계는 실제 확률 .0228을 넣고 z≈.94로 계산하므로 현재 문제의 표 의존 결정 단계로 갱신한다.",
+        "sourceOrdinal": 10,
+        "sourceReview": {
+          "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      },
+      {
+        "after": {
+          "L1": "통계",
+          "L2": "확률분포",
+          "L3": "정규분포",
+          "L4": "이항분포와 정규분포의 관계",
+          "conditionKeys": [],
+          "contentFingerprint": "f385e80d6af58180c1d5c149017333b99d952610b6a8412e8351a8868a4dd4ab",
+          "crossConceptKeys": [
+            "CC_BINOMIAL_PROBABILITY",
+            "CC_BINOMIAL_NORMAL_APPROXIMATION"
+          ],
+          "decisiveStep": "성공확률 3/8에서 평균 3240, 표준편차 45이고 3330의 z=2이다. 제시 표를 써서 1000(0.5−0.477)=23이다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "primaryMethod": "독립 부분집합의 교집합 크기가 1일 확률을 먼저 구한 후 이항분포를 정규근사한다.",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "fad457705ebdc7b600662af73e946bfb440a180bc1ee953277c4b381bf0be011",
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-05",
+          "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+          "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.parent-labels.json",
+          "sha256": "649ea8aaed1d4458b14fc3767461b2eb5d300f69fde5721b13919bb8832ff8cd"
+        },
+        "before": {
+          "L1": "통계",
+          "L2": "확률분포",
+          "L3": "정규분포",
+          "L4": "이항분포와 정규분포의 관계",
+          "conditionKeys": [],
+          "contentFingerprint": "fc963c71302c4aea7d34cf8464bec9cd38ef6605bff10d617d098943e40e6f29",
+          "crossConceptKeys": [
+            "CC_BINOMIAL_PROBABILITY",
+            "CC_BINOMIAL_NORMAL_APPROXIMATION"
+          ],
+          "decisiveStep": "성공 확률은 3/8이므로 평균 3240, 표준편차 45이고 3330 이상은 Z≥2에 대응하여 1000k=22.8이다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "primaryMethod": "a와 b 각각이 두 선택 집합의 교집합에 들어갈 확률 1/4로 교집합 크기가 1일 확률을 구하고 8640회 횟수를 정규근사한다.",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029",
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-05",
+          "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
+          "templateKey": "TPL_BINOMIAL_NORMAL_RELATION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.json",
+            "sha256": "392652b06a687319a5ab4cf973fec5b23985faec30c98bc5d457275411bd2082"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-c5ba12aba5e1-7c07bfbc.parent-labels.json",
+            "sha256": "649ea8aaed1d4458b14fc3767461b2eb5d300f69fde5721b13919bb8832ff8cd"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "a5f53a2e4b176863c60eb2f44a537d1b0570451848be709372bac9ee06826029"
+        },
+        "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+        "reason": "독립 표본의 교집합 크기가 1일 확률은 2·(1/4)(3/4)=3/8이다. B(8640,3/8)의 μ=3240, σ=45에서 z=2이고 현행 표 .477로 1000(.5−.477)=23. 기존 결정 단계 22.8은 제공 표의 정밀도와 맞지 않는다.",
+        "sourceOrdinal": 23,
+        "sourceReview": {
+          "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "w2-text30-2add7e3d-q10",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_b728283822189dfa4638e636f7194b2031eeb5bd4bbb30965d806757735364d2",
+      "sourceOrdinal": 10,
+      "sourceReviewSha256": "5f08fe8017405e200e37fe8decb9b17162bc9959d54ffe8f510799d0c2a880f7",
+      "fingerprintRepairSha256": "4148087eb9ef6a89b7f2f94230b64f7b388ea3388aacb92c3cb2edaea759b75c",
+      "nativeParentBindingSha256": null
+    },
+    {
+      "questionUid": "qid_v1_efcd22971b0d6686ff03ec3acc2263bd497edb88fb3d06fc29f44234d3b328b2",
+      "sourceOrdinal": 23,
+      "sourceReviewSha256": "56f48822938af4ecf4a1b00b3f68c6a22ad902aae9a59ae6c03ceae2678cbe61",
+      "fingerprintRepairSha256": "52884ae3915427391c805400c80f088fa063c595158bf54a5ad0ab49685c1507",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "current-older-high-b0201-d20-01-20261212",
+  "requestSha256": "ef7f4e4566579e59d5e0c4c9cb6af6531dfab78945f0819764559aa456e8e132",
+  "examUid": "22_효천고_2학기_기말_고2_수학II",
+  "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+  "sourceBlobSha1": "9efae269aff7cde75eb2b0225d5ce05dc2b761f5",
+  "sourceRawSha256": "c9589640f692979e92e80dd63bbce7fd82447f15725bdab6cd84a1e10cb8f125",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "Codex current correction-protocol review",
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/protocol-older-high/B0201-D20-01.current-math-and-meta.json",
+        "sha256": "49e2bfa70f4c7b1771557f6ccf03917b6e8060e0361fb1363b96f96908086105"
+      },
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+      },
+      {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json",
+        "sha256": "015dab076b4d09e66459c4c5d5207d1ba24be29c47a78cc0560b071788778722"
+      }
+    ]
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_0bbd3c15dd64424466a21db39bb5a4aba5f6691c9cb66d8df0936e274faadd3b",
+      "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": 20,
+      "sourceFingerprint": "927517cf47b2929bf0e42c5ae8134073e3c102158793e8590f91abde314f591e",
+      "contentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a",
+      "standardCourse": "수학II",
+      "standardUnitKey": "H15-M2-09",
+      "standardUnit": "넓이",
+      "subUnitKey": "H15-M2-09-INTEGRAL_APPLICATION",
+      "subUnit": "넓이",
+      "conceptClusterKey": "H15-M2-09-INTEGRAL_APPLICATION",
+      "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+      "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+      "crossConceptKeys": [
+        "CC_QUADRATIC_FUNCTION",
+        "CC_DEFINITE_INTEGRAL"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_RANGE",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:INTEGRAL_CALCULUS@1.0.4:exam-final_qa-v2:current-older-high-b0201-d20-01-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/current-older-high-b0201-d20-01-20261212.json"
+      ],
+      "difficultyBucket": 5,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-481434587005-d3521b54",
+        "judge": "dots",
+        "rationale": "모든 t의 적분 대칭식을 미분해 축 a를 얻고 절댓값 적분 차로 두 근 간격을 정한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학II",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "e79a093156c3d7b13414fe15a8a81a6fd97b4ffeb2011d02e9b1f7d0030c8bc9",
+        "judgedContentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a",
+        "rowBinding": "content",
+        "textBindingFingerprint": "1a3129f0965e087c49e3072593f7c9f92db7a312f23856ccb9e656507d0a95ca",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-481434587005-d3521b54.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+          "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+          "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학II",
+      "primaryMethod": "이차함수의 대칭과 부호를 이용한 절댓값 적분",
+      "decisiveStep": "주어진 두 적분의 차가 우반쪽 음의 넓이의 두 배임을 이용해 d=1을 정한다.",
+      "rpmL3": "넓이",
+      "rpmL4": "곡선과 x축",
+      "level": "상",
+      "L1": "적분",
+      "L2": "정적분의 활용",
+      "L3": "곡선으로 둘러싸인 도형의 넓이",
+      "L4": "교점과 부호를 이용한 넓이",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "INTEGRAL_CALCULUS",
+      "metaFoundationPackVersion": "1.0.4",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_0bbd3c15dd64424466a21db39bb5a4aba5f6691c9cb66d8df0936e274faadd3b",
+      "legacyQKey": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js_20",
+      "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": 20,
+      "sourceFingerprint": "927517cf47b2929bf0e42c5ae8134073e3c102158793e8590f91abde314f591e"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_0bbd3c15dd64424466a21db39bb5a4aba5f6691c9cb66d8df0936e274faadd3b",
+      "sourceOrdinal": 20,
+      "metadataBefore": {
+        "sourceFingerprint": "9ab31700c9ff818681f2a05c86c5fbe2a4f2bbde971eac2c61986569e701fce8",
+        "contentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "9ab31700c9ff818681f2a05c86c5fbe2a4f2bbde971eac2c61986569e701fce8"
+      },
+      "after": {
+        "sourceFingerprint": "927517cf47b2929bf0e42c5ae8134073e3c102158793e8590f91abde314f591e",
+        "contentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a"
+      },
+      "rebind": {
+        "priorSourceBlobSha1": "1e8571e992da2fc7fb0b64717ec2a7df1b878bb1",
+        "priorContentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a"
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_0bbd3c15dd64424466a21db39bb5a4aba5f6691c9cb66d8df0936e274faadd3b",
+      "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "sourceFingerprint": "927517cf47b2929bf0e42c5ae8134073e3c102158793e8590f91abde314f591e",
+      "contentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a",
+      "standardCourse": "수학II",
+      "standardUnitKey": "H15-M2-09",
+      "standardUnit": "넓이",
+      "subUnitKey": "H15-M2-09-INTEGRAL_APPLICATION",
+      "subUnit": "넓이",
+      "conceptClusterKey": "H15-M2-09-INTEGRAL_APPLICATION",
+      "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+      "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+      "crossConceptKeys": [
+        "CC_QUADRATIC_FUNCTION",
+        "CC_DEFINITE_INTEGRAL"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_RANGE",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:INTEGRAL_CALCULUS@1.0.4:exam-final_qa-v2:current-older-high-b0201-d20-01-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/current-older-high-b0201-d20-01-20261212.json"
+      ],
+      "difficultyBucket": 5,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-481434587005-d3521b54",
+        "judge": "dots",
+        "rationale": "모든 t의 적분 대칭식을 미분해 축 a를 얻고 절댓값 적분 차로 두 근 간격을 정한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학II",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "e79a093156c3d7b13414fe15a8a81a6fd97b4ffeb2011d02e9b1f7d0030c8bc9",
+        "judgedContentFingerprint": "d86d967570eff2c929e01c0f863134e7ca799e50197d7df91370b8a0d8bf895a",
+        "rowBinding": "content",
+        "textBindingFingerprint": "1a3129f0965e087c49e3072593f7c9f92db7a312f23856ccb9e656507d0a95ca",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-481434587005-d3521b54.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+          "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_AREA_BY_DEFINITE_INTEGRAL",
+          "templateKey": "TPL_INTERSECTION_SIGN_AREA",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학II",
+      "primaryMethod": "이차함수의 대칭과 부호를 이용한 절댓값 적분",
+      "decisiveStep": "주어진 두 적분의 차가 우반쪽 음의 넓이의 두 배임을 이용해 d=1을 정한다.",
+      "rpmL3": "넓이",
+      "rpmL4": "곡선과 x축",
+      "level": "상",
+      "L1": "적분",
+      "L2": "정적분의 활용",
+      "L3": "곡선으로 둘러싸인 도형의 넓이",
+      "L4": "교점과 부호를 이용한 넓이",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "INTEGRAL_CALCULUS",
+      "metaFoundationPackVersion": "1.0.4",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js#20",
+      "approvedSourceFingerprint": "927517cf47b2929bf0e42c5ae8134073e3c102158793e8590f91abde314f591e",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/integral-calculus-v1.json",
+      "sha256": "87bdfd61bb39a7d068fb7b6d7ba1a589ad1dd51fe50059c46a9874c0ed0e7cb8"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "1a6c699e4d180897d24eb27eba1b778dd14c3ab2dd1b875470a63277b77e493e"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

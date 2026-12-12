@@ -462,3 +462,146 @@ test("high2 and high3 five-subject semantic mapping remains unchanged", () => {
   assert.equal(core.highSemanticSubjectForCourseKey("미적분"), "CALCULUS_ADVANCED");
   assert.equal(core.highSemanticSubjectForCourseKey("기하와 벡터"), "GEOMETRY");
 });
+
+test("exact historical course discovery survives canonical catalog resolution", () => {
+  const reviewedRows = [
+    {
+      questionUid: "qid_v1_1c3de79bbfcd39420f2b678f914f06278cfd93ecd1a5168cbab01f607447f7b7",
+      sourceFile: "original/high/h2/1mid/23_복성고_1학기_중간_고2_확률과통계.js",
+      sourceOrdinal: 1,
+      year: 2023,
+      sourceFingerprint: "6ad0c9bd8f921849978142e3a534aca575194dec6102e38a59fadd506fd47d1b",
+      assignmentFingerprint: "54ae4fd3bbe6a9f3e90a06e4afa2bd94c4af64006c227b986a06a7c1b4d28ce8",
+      legacyStandardUnitKey: "H15-PS-01",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+    },
+    {
+      questionUid: "qid_v1_163858e6969230c2397963c3147843c1467dfb0337cfc46cf7dc6133ad5635af",
+      sourceFile: "original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js",
+      sourceOrdinal: 5,
+      year: 2022,
+      sourceFingerprint: "b8e87bcc2c4fdfae251bde2986d8a8ac012da65b1e43ac66f05733d49298ca43",
+      assignmentFingerprint: "bff00b2cd343b335b86ac943180c2dcebbdd2748b58d8b390aeca51638c08f44",
+      legacyStandardUnitKey: "H15-M1-03",
+      course: "수학I",
+      subject: "ALGEBRA",
+    },
+    {
+      questionUid: "qid_v1_1a82acced8532f477eeb36e517dcb4eb53c1a1dfeab01366bcdfb6fdb8729130",
+      sourceFile: "original/high/h2/1final/21_제일고_1학기_기말_고2_확률과통계.js",
+      sourceOrdinal: 21,
+      year: 2021,
+      sourceFingerprint: "4777ff8f834af5dff28e6cabf75e68090c81eb98174f4765856d11a35ec58fb1",
+      assignmentFingerprint: "553f38d1f24e65c4127f01153bcf9a352649f890cb6c4ac196c4d2ef0af4c187",
+      legacyStandardUnitKey: "H15-PS-04",
+      legacySubUnitKey: "H15-PS-04-CONDITIONAL_BASIC",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+    },
+    {
+      questionUid: "qid_v1_e793912c010165473f78f1d6d4e9638affe66ea19b5f1b3900ed7939cb67819c",
+      sourceFile: "original/high/h2/1final/23_제일고_1학기_기말_고2_확률과통계.js",
+      sourceOrdinal: 17,
+      year: 2023,
+      sourceFingerprint: "f0933c7f6b3e6c6f3dac31eee28ccf9585118e3db19dce5c749969f2b0661434",
+      assignmentFingerprint: "cf0f5de6c4c7fdc585f0433d3dce1fd44e45f3a7a06ca495280cb4c716765b60",
+      legacyStandardUnitKey: "H15-PS-03",
+      legacySubUnitKey: "H15-PS-03-PROBABILITY_BASIC",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+      sourceDisplay: true,
+    },
+    {
+      questionUid: "qid_v1_1d123638c1a65721f65e59dfdf91fd9c5034468e349a093d8b46daaa4c77d67a",
+      sourceFile: "original/high/h2/1final/25_제일고_1학기_기말_고2_확률과통계.js",
+      sourceOrdinal: 15,
+      year: 2025,
+      sourceFingerprint: "794b75eb0442882a7952f7b70313b23d83ca1f5cf0b5a7ffa145dc88134725b7",
+      assignmentFingerprint: "ebdd6fbf7ff1cb49c66bf94a25ddeca89bd693dae48fae763cecedb8d3c6c5fd",
+      legacyStandardUnitKey: "H15-PS-03",
+      legacySubUnitKey: "H15-PS-03-PROBABILITY_BASIC",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+      sourceDisplay: true,
+    },
+  ];
+  const input = reviewedRows.map(({ course, subject, sourceDisplay, ...identity }) => ({
+    ...identity,
+    contentType: "기출",
+    sourceGrade: "고2",
+    sourceGradeStatus: "VALID",
+    sourceStatus: "VERIFIED",
+    sourceIntegrityStatus: "VERIFIED",
+    identityStatus: "VERIFIED",
+    taxonomyStatus: "UNKNOWN",
+    metaBinding: "text",
+    metaProjectionStatus: sourceDisplay ? "DISPLAY_ONLY_SOURCE_BOUND" : "DISPLAY_PROJECTION_UNAVAILABLE",
+    metaProjectionFailureReason: sourceDisplay ? "" : "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING",
+    ...(sourceDisplay ? { metaProjection: {
+      projectionStatus: "DISPLAY_ONLY_SOURCE_BOUND", displayOnly: true, curriculumKey: "2015", courseKey: course,
+      standardUnitKey: identity.legacyStandardUnitKey, subUnitKey: identity.legacySubUnitKey,
+      sourceBinding: { bindingMode: "CONTENT_BOUND_SOURCE_REVISED" },
+    } } : {}),
+    standardCourse: course,
+    standardUnitKey: identity.legacyStandardUnitKey,
+    unverifiedTaxonomy: { curriculumKey: "", courseKey: course },
+  }));
+  const masterSha = "a".repeat(64);
+  const resources = Object.fromEntries(canonical.REQUIRED_INPUT_PATHS.map(file => [file, { status: "ACTIVE", records: [] }]));
+  Object.assign(resources, {
+    "data/archive2-catalog.json": {
+      records: input,
+      exams: input.map(row => ({ file: row.sourceFile, grade: row.sourceGrade })),
+    },
+    [canonical.CANONICAL_MASTER_PATH]: {
+      records: reviewedRows.map(row => ({ curriculum: "2015", scope: row.course, majorUnit: "대단원", midUnit: "중단원" })),
+    },
+    "data/archive2-canonical-projection-policy.json": {
+      schemaVersion: "archive2-canonical-projection-policy-v1",
+      status: "ACTIVE",
+      canonicalMasterSha256: masterSha,
+      gradeCourseAllowlist: reviewedRows.map(row => ({ grade: "고2", curriculumKey: "2015", courseKey: row.course })),
+    },
+    "data/archive2-item-review-overrides.json": { schemaVersion: "archive2-item-review-override-index-v1", records: [] },
+    "data/basic-scope-parent-links.json": {
+      schemaVersion: "archive2-basic-scope-parent-links-v1", status: "DERIVED_READ_ONLY", authority: { sha256: masterSha },
+    },
+    "data/meta-foundation/compiled/taxonomy_registry.json": { status: "DERIVED_READ_ONLY", problemTypes: [], templates: [] },
+    "data/meta-foundation/compiled/curriculum_bindings.json": { bindings: [] },
+  });
+  const resolved = canonical.resolveCatalog({ versionBundle: {
+    projectionVersion: "historical-discovery-test",
+    files: { [canonical.CANONICAL_MASTER_PATH]: { sha256: masterSha } },
+    resources,
+  } });
+  const general = { useMode: "general", catalog: resolved };
+  const strict = { useMode: "strict", catalog: resolved };
+  for (const [i, row] of resolved.records.entries()) {
+    const { course, subject } = reviewedRows[i];
+    assert.equal(row.standardCourse, "");
+    assert.equal(row.standardUnitKey, "");
+    assert.equal(row.courseKey, "");
+    assert.equal(row.assignmentEvidence, undefined);
+    for (const filter of [{ courseKey: course }, { semanticSubject: subject }]) {
+      const browse = { grade: "고2", curriculumKey: "2015", ...filter };
+      const defaultCurriculum = { ...browse, curriculumKey: "" };
+      assert.equal(core.matches(row, browse, general), true);
+      assert.equal(core.matches(row, defaultCurriculum, general), true);
+      assert.equal(core.matches(row, browse, strict), false);
+      assert.equal(core.matches(row, { ...browse, curriculumKey: "2022" }, general), false);
+      assert.equal(core.matches(row, { ...browse, metaApprovedOnly: true }, general), false);
+      assert.equal(core.matches({ ...row, sourceFingerprint: "changed" }, browse, general), false);
+      assert.equal(core.matches({ ...row, sourceIssueHold: true }, browse, general), false);
+      if (reviewedRows[i].legacySubUnitKey) {
+        const staleSubUnit = { ...row, legacySubUnitKey: "other" };
+        assert.equal(core.matches(staleSubUnit, browse, general), false);
+      }
+      if (reviewedRows[i].sourceDisplay) {
+        const otherCurriculumDisplay = { ...row, metaProjection: { ...row.metaProjection, curriculumKey: "2022" } };
+        assert.equal(core.matches(otherCurriculumDisplay, browse, general), false);
+        assert.equal(core.matches(row, { ...browse, metaPT: "PT_COUNTING_SELECTION_DISTRIBUTION" }, general), false);
+      }
+    }
+  }
+});

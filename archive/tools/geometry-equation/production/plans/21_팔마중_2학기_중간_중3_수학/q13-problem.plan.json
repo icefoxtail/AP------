@@ -134,32 +134,17 @@
         "D",
         "A"
       ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
     }
   ],
   "rightAngles": [],
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "12"
-      },
-      {
-        "id": "length1",
-        "ownerSegment": "s1",
-        "text": "8"
-      },
-      {
-        "id": "length2",
-        "ownerSegment": "s2",
-        "text": "2√7"
-      },
-      {
-        "id": "length3",
-        "ownerSegment": "s3",
-        "text": "2√7"
-      }
-    ],
     "angles": [
       {
         "id": "angle0",
@@ -170,7 +155,8 @@
         ],
         "value": 60,
         "label": "60",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "style": "ARC"
       },
       {
         "id": "angle1",
@@ -181,7 +167,8 @@
         ],
         "value": 120,
         "label": "120",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "style": "ARC"
       }
     ],
     "regions": [
@@ -199,27 +186,73 @@
           }
         ]
       }
+    ],
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 10,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "8",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 8,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dCD",
+        "from": "C",
+        "to": "D",
+        "label": "2sqrt(7)",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 5.291502622129181,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dDA",
+        "from": "D",
+        "to": "A",
+        "label": "2sqrt(7)",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 5.291502622129181,
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
-    "width": 580,
-    "height": 430
+    "width": 650,
+    "height": 520
   },
-  "caption": "원본 사각형의 12·8·2√7·2√7 길이와 60°·120°를 있는 그대로 수록(원본 수치의 거리모순 별도 검수)",
-  "accessibilityDescription": "원본 사각형의 12·8·2√7·2√7 길이와 60°·120°를 있는 그대로 수록(원본 수치의 거리모순 별도 검수)",
+  "caption": "사각형 ABCD의 네 변의 길이와 두 각의 크기",
+  "accessibilityDescription": "대각선 AC가 그어진 사각형 ABCD. AB는 10 cm, BC는 8 cm, AD와 CD는 각각 2√7 cm이고 B와 D의 내각은 각각 60도와 120도이다.",
   "sourceQuote": "다음 그림에서 $\\square\\mathrm{ABCD}$의 넓이를 구하면?",
   "sourceConditions": [
     {
-      "id": "source-geometry",
-      "condition": "원본 사각형의 12·8·2√7·2√7 길이와 60°·120°를 있는 그대로 수록(원본 수치의 거리모순 별도 검수)",
+      "id": "lengths-and-angles",
+      "condition": "AB는 10 cm, BC는 8 cm, AD와 CD는 각각 2√7 cm이고 B와 D의 내각은 각각 60도와 120도이다.",
       "mappedTo": [
-        "mathPlan.nodes",
-        "displaySegments"
+        "planeMarks.dimensions",
+        "planeMarks.angles"
       ]
     }
   ],
-  "newVisualInformation": [
-    "원본 사각형의 12·8·2√7·2√7 길이와 60°·120°를 있는 그대로 수록(원본 수치의 거리모순 별도 검수)",
-    "SOURCE_GEOMETRY_CONFLICT: ABC의 조건에서 AC²=112, ADC의 조건에서 AC²=84이므로 원본 수치가 동시에 성립할 수 없다; 엔진의 길이-표식 1:1 물리 검증은 SOURCE_CONFLICT로 유보한다."
-  ]
+  "newVisualInformation": [],
+  "figureRole": "problem"
 }

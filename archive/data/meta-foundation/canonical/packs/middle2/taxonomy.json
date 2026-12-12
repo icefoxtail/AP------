@@ -5041,8 +5041,66 @@
           }
         }
       ]
+    },
+    {
+      "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+      "parentProblemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "canonicalLabelKo": "고정 분모 분수의 유한소수 분류",
+      "definition": "고정 분모를 가진 분수에서 범위 조건에 맞는 정수 분자를 나열한다. 약분한 분모의 소인수로 유한소수 여부를 구분하여 필요한 개수를 센다.",
+      "internalSkeleton": "고정 분모를 가진 분수에서 범위 조건에 맞는 정수 분자를 나열한다. 약분한 분모의 소인수로 유한소수 여부를 구분하여 필요한 개수를 센다.",
+      "aliases": [],
+      "supportingQuestionUids": [
+        "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798"
+      ],
+      "supportingItemCount": 1,
+      "sourceUnit": "M2-01",
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE2"
+    },
+    {
+      "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA",
+      "parentProblemTypeKey": "PT_M2_LINEAR_FUNCTION",
+      "canonicalLabelKo": "움직이는 두 점과 사다리꼴 넓이",
+      "definition": "직사각형의 서로 마주 보는 두 변을 따라 움직이는 점으로 생기는 사다리꼴의 두 밑변을 시간의 일차식으로 표현한다. 넓이의 일차함수를 세우고 필요한 시간이나 넓이를 결정한다.",
+      "internalSkeleton": "직사각형의 서로 마주 보는 두 변을 따라 움직이는 점으로 생기는 사다리꼴의 두 밑변을 시간의 일차식으로 표현한다. 넓이의 일차함수를 세우고 필요한 시간이나 넓이를 결정한다.",
+      "aliases": [],
+      "supportingQuestionUids": [
+        "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f"
+      ],
+      "supportingItemCount": 1,
+      "sourceUnit": "M2-04",
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE2"
+    },
+    {
+      "templateKey": "TPL_M2_LINEAR_INEQUALITY_MINIMUM_SALES_QUANTITY",
+      "canonicalLabelKo": "목표 금액을 채우는 최소 판매량",
+      "definition": "단위 순수입과 판매 기간을 곱한 일차식에 목표 금액의 하한을 적용하고 최소 정수 판매량을 구한다.",
+      "parentProblemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+      "ownerPack": "MIDDLE2",
+      "aliases": [],
+      "internalSkeleton": "단위 순수입과 판매 기간을 곱한 일차식에 목표 금액의 하한을 적용하고 최소 정수 판매량을 구한다.",
+      "supportingQuestionUids": [
+        "qid_v1_b53adb23b084344a941bceb0fa49a8b964c4c1e1dd8f01f0c9d213ba23f47051"
+      ],
+      "supportingItemCount": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES",
+      "canonicalLabelKo": "두 계산의 오류로 순환소수 복원",
+      "definition": "분자 또는 분모를 각각 잘못 읽어 얻은 두 순환소수를 분수로 바꾼 뒤, 기약분수의 가능한 분자·분모를 조합하여 옳은 보기를 확인한다.",
+      "parentProblemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "ownerPack": "MIDDLE2",
+      "aliases": [],
+      "internalSkeleton": "분자 또는 분모를 각각 잘못 읽어 얻은 두 순환소수를 분수로 바꾼 뒤, 기약분수의 가능한 분자·분모를 조합하여 옳은 보기를 확인한다.",
+      "supportingQuestionUids": [
+        "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4"
+      ],
+      "supportingItemCount": 1,
+      "status": "ACTIVE"
     }
   ],
   "problemTypeCount": 51,
-  "templateCount": 56
+  "templateCount": 60
 }

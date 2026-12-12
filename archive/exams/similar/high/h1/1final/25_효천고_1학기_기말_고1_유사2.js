@@ -57,7 +57,7 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "$x=1$을 대입하면\n$1-3m+3m-1=0$\n이므로 $x-1$이 인수이다.\n인수분해하면\n$x^3-3mx+3m-1$\n$=(x-1)(x^2+x+1-3m)$\n이다.\n따라서 한 실근은 $1$이고, 나머지는\n$x^2+x+1-3m=0$\n의 근이다.\n\n양의 정수의 가장 작은 값 $m=1$부터 확인한다.\n$m=1$이면\n$(x-1)(x^2+x-2)=0$\n$(x-1)^2(x+2)=0$\n이다.\n서로 다른 실근은 $1,-2$ 두 개뿐이므로 조건을 만족하지 않는다.\n\n다음 양의 정수 $m=2$이면\n$(x-1)(x^2+x-5)=0$\n이다.\n이차방정식의 판별식은\n$D=1^2-4\\cdot1\\cdot(-5)=21>0$\n이므로 서로 다른 두 실근을 갖는다.\n또한 $x=1$을 이차식에 대입하면\n$1+1-5=-3\\ne0$\n이므로 그 두 근은 모두 $1$과 다르다.\n따라서 $m=2$에서 서로 다른 세 실근을 갖는다.\n양의 정수 $1$은 안 되고 $2$는 가능하므로 최솟값은 $2$이다.\n정답은 ②이다.",
-    "subUnitKey": "H22-C-06-EQUATION",
+    "subUnitKey": "H22-C-06-HIGHER_EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",

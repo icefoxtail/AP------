@@ -300,10 +300,12 @@ for (const link of existingParentLinks.sourceParents || []) {
     core.normalizeCourseIdentity(row.courseKey) === core.normalizeCourseIdentity(item.courseKey));
   const assignment = core.Canonical.validateBasicAssignment(item, catalog.canonicalAuthority);
   const assignmentEvidence = (catalog.canonicalAuthority.assignmentsByUid?.[link.questionUid] || [])[0];
+  const approvedRebind = assignmentEvidence?.store === 'question_metadata+basic_scope_parent_links' &&
+    assignmentEvidence.reviewEvidence?.reboundFromAssignmentFingerprint === link.assignmentFingerprint;
   const stillValid = gradeEvidence.status === 'VALID' &&
     gradeEvidence.grade === item.sourceGrade &&
     link.grade === item.sourceGrade &&
-    (!link.assignmentFingerprint || link.assignmentFingerprint === item.assignmentFingerprint) &&
+    (!link.assignmentFingerprint || link.assignmentFingerprint === item.assignmentFingerprint || approvedRebind) &&
     link.curriculumKey === item.curriculumKey &&
     core.normalizeCourseIdentity(link.courseKey) === core.normalizeCourseIdentity(item.courseKey) &&
     link.L1 === item.L1 && link.L2 === item.L2 &&

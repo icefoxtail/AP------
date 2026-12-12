@@ -535,7 +535,7 @@ window.examData = {
   {
     "id": 13,
     "score": 3,
-    "question": "<p>13. 다음 그림은 평행사변형 $\\text{ABCD}$의 내부에 있는 한 점 $\\text{P}$를 지나고 $\\overline{\\text{AB}}, \\overline{\\text{AD}}$에 각각 평행한 선분 $\\text{GH, EF}$를 그은 것이다. 이때, $\\overline{\\text{PH}}+\\overline{\\text{PF}}$의 값을 구하여라. [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q13.png\" alt=\"그림의 조건: AD=12, AB=9, BH=4, DF=3이다.\"></p>",
+    "question": "<p>13. 다음 그림은 평행사변형 $\\text{ABCD}$의 내부에 있는 한 점 $\\text{P}$를 지나고 $\\overline{\\text{AB}}, \\overline{\\text{AD}}$에 각각 평행한 선분 $\\text{GH, EF}$를 그은 것이다. 이때, $\\overline{\\text{PH}}+\\overline{\\text{PF}}$의 값을 구하여라. [3점]</p><p><img src=\"assets/images/19_이수중_2학기_중간_중2_수학/q13.png\" alt=\"평행사변형 ABCD에서 E는 변 AB, F는 변 CD, G는 변 AD, H는 변 BC 위에 있다. 선분 EF와 GH는 P에서 만난다. 길이는 AD 12 cm, AB 9 cm, BH 4 cm, DF 3 cm이다.\"></p>",
     "choices": [
       "$9\\text{cm}$",
       "$10\\text{cm}$",

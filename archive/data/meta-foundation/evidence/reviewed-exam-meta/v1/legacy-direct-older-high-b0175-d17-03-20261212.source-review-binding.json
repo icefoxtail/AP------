@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "legacy-direct-older-high-b0175-d17-03-20261212",
+  "requestSha256": "f05fd252b789461364de31e2036af1fc4ba2d2f05a76984fbdb708ff782cb14b",
+  "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+  "sourceBlobSha1": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+  "sourceRawSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 23,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+          "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [],
+                "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+                "difficultyBucket": 2,
+                "integrationPattern": "NONE",
+                "level": "하",
+                "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+                "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+                "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY"
+              },
+              "fieldReview": {
+                "classification": "큰 수를 고정해 차가 4 이상인 작은 수를 세면 한 방향으로 4+3+2+1=10쌍. 역순 10쌍을 더해 20/64=5/16.",
+                "difficulty": "독립으로 표본공간을 만들고 차이별 개수를 바로 세므로 D2."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+                  "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+                },
+                "identityRowSha256": "a19b5fe827f56d31d056cd559efac077bf66bfc6ed4d7d3c41aa022d7586df5c",
+                "metadataRowSha256": "695dbb700746e3a6cfdbebf2ba7fa04d5ddf14dc8e7f6111e24d236cb39082f5",
+                "sourceCommit": "6cbc79d7470d661df20715b2402a820b873ba19b"
+              },
+              "priorSourceBlobSha1": "031f95854f2d6cdf16a0fa3439948e6c97d35739",
+              "priorSourceEvidence": {
+                "contentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+                "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+                "textFingerprint": "ae510ec62d2afedfd9a7e296a7a87b754a9d0479c02b1cbe014f5f9bc5ad1189"
+              },
+              "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf"
+                  }
+                ],
+                "sourceGitBlobSha": "03a96749c90377a4478e4ac19ff6e6c0c8305465"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 23,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+          "sourceAfterSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+          "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [],
+                "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+                "difficultyBucket": 2,
+                "integrationPattern": "NONE",
+                "level": "하",
+                "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+                "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+                "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY"
+              },
+              "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+              "fieldReview": {
+                "classification": "현행 PNG의 여덟 영역과 두 발사 독립 조건을 확인했다. 순서쌍 64개 중 차 4 이상인 것은 8+6+4+2=20개, 5/16, ④.",
+                "difficulty": "독립으로 표본공간을 만들고 차이별 개수를 바로 세므로 D2."
+              },
+              "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+                  "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+                },
+                "identityRowSha256": "a19b5fe827f56d31d056cd559efac077bf66bfc6ed4d7d3c41aa022d7586df5c",
+                "metadataRowSha256": "695dbb700746e3a6cfdbebf2ba7fa04d5ddf14dc8e7f6111e24d236cb39082f5",
+                "sourceCommit": "6cbc79d7470d661df20715b2402a820b873ba19b"
+              },
+              "priorSourceBlobSha1": "031f95854f2d6cdf16a0fa3439948e6c97d35739",
+              "priorSourceEvidence": {
+                "contentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+                "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+                "textFingerprint": "ae510ec62d2afedfd9a7e296a7a87b754a9d0479c02b1cbe014f5f9bc5ad1189"
+              },
+              "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf"
+                  }
+                ],
+                "sourceGitBlobSha": "03a96749c90377a4478e4ac19ff6e6c0c8305465"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 23,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+          "sourceAfterSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+          "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "24_매산여고_1학기_중간_고2_확률과통계",
+    "expectedQuestionCount": 23,
+    "expectedSourceBlobSha1": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+          "conditionKeys": [],
+          "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+          "difficultyBucket": 2,
+          "integrationPattern": "NONE",
+          "level": "하",
+          "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [],
+          "contentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 2,
+          "integrationPattern": "NONE",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+            "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360"
+        },
+        "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+        "reason": "현행 PNG의 여덟 영역과 두 발사 독립 조건을 확인했다. 순서쌍 64개 중 차 4 이상인 것은 8+6+4+2=20개, 5/16, ④.",
+        "sourceOrdinal": 17,
+        "sourceReview": {
+          "reviewCommit": "2879de1561b75eec516a07b7697d6d46c103b22f",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "curriculum": "2015",
+          "majorUnit": "확률",
+          "midUnit": "확률의 뜻과 활용",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      }
+    ],
+    "requestId": "legacy-direct-older-high-b0175-d17-03-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+      "sourceOrdinal": 17,
+      "sourceReviewSha256": "ec695310a20b3d7698be669e1e8bb490c6e2138b6cf816834fe84148e1e0bfb6",
+      "fingerprintRepairSha256": "a5c3d7efc7974a890cbb9624946abdb1097c9a9a6f6cde5c12c92913ab8a1317",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

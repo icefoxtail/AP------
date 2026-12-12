@@ -292,7 +292,7 @@ window.questionBank = [
       "보기"
     ],
     "wide": false,
-    "content": "두 함수 $f(x)$, $g(x)$의 그래프가 다음 그림과 같을 때, 옳은 것을 보기에서 모두 고른 것은? [4.5점]<br><img src=\"assets/images/25_제일고_2학기_중간_고2_수학II/q9.png\" style=\"display:block;max-width:100%;height:auto;margin:8px auto;\"><div class=\"note-box\">ㄱ. 함수 $f(x)+g(x)$는 $x=-1$에서 연속이다.<br>ㄴ. 함수 $f(x)g(x)$는 $x=1$에서 연속이다.<br>ㄷ. $\\displaystyle\\lim_{x\\to0}f(x-1)g(x)=1$</div>",
+    "content": "두 함수 $f(x)$, $g(x)$의 그래프가 다음 그림과 같을 때, 옳은 것을 보기에서 모두 고른 것은? [4.5점]<br><img src=\"assets/images/25_제일고_2학기_중간_고2_수학II/q9.png\" style=\"display:block;max-width:100%;height:auto;margin:8px auto;\" alt=\"f 그래프: x가 −1 이하인 구간에는 y=1, −1과 1 사이에는 원점을 지나는 직선 조각, x가 1 이상인 구간에는 y=−1이 있다. 직선 조각의 양 끝 (−1, −1)과 (1, 1)은 열린 점이다. g 그래프: x가 −1 이하인 구간에는 y=−1, 이어서 (−1, −1)에서 (0, 1)을 거쳐 열린 점 (1, −1)로 내려가는 곡선이 있다. x가 1 이상인 구간에는 y=1이다.\"><div class=\"note-box\">ㄱ. 함수 $f(x)+g(x)$는 $x=-1$에서 연속이다.<br>ㄴ. 함수 $f(x)g(x)$는 $x=1$에서 연속이다.<br>ㄷ. $\\displaystyle\\lim_{x\\to0}f(x-1)g(x)=1$</div>",
     "choices": [
       "ㄱ",
       "ㄴ",

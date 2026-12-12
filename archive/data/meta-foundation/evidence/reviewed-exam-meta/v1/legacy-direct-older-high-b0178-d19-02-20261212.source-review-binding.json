@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "legacy-direct-older-high-b0178-d19-02-20261212",
+  "requestSha256": "6da16dad8888401bc0d27f51269f3023f2b5013b9303889054e9ddc31ddd1e67",
+  "sourceArchiveFile": "original/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I.js",
+  "sourceBlobSha1": "24566da8125db64d42f56ec8cce29b905bf00be3",
+  "sourceRawSha256": "f0d3632b8ddfbcaebee576c793e3edef9368173e95ba81bc748f2db5be09551d",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 22,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-10fc5637c7c8-906e3c61.parent-labels.json",
+          "sha256": "76d50a472ffd9831a7ce427281770190e3608af3290c3391bc04ee363613672f"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-70e23d2c57ea-a848e130.json",
+          "sha256": "67046e22557e64899a921b9922fa27f8886e37ea52d60debbe14fa0aa0f59c47"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+                "conditionKeys": [
+                  "COND_POSITIVE",
+                  "COND_NATURAL_NUMBER",
+                  "COND_RANGE"
+                ],
+                "contentFingerprint": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0",
+                "courseKey": "수학I",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "a=3^(n/2)이고 a≤27에서 n≤6이다. 지수 합은 21/2이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "중",
+                "primaryMethod": "지수와 로그를 변환해 양의 정수 지수의 범위를 구한다.",
+                "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
+                "sourceFingerprint": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde",
+                "standardCourse": "수학I",
+                "standardUnit": "지수함수",
+                "standardUnitKey": "H15-M1-03",
+                "subUnit": "지수함수의 활용",
+                "subUnitKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+                "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY"
+              },
+              "fieldReview": {
+                "classification": "a=3^(n/2)에서 최대 a=27이면 n=6. 여섯 거듭제곱을 곱하면 3^(21/2). 지수식으로 정수 범위를 찾고 값을 계산한다.",
+                "difficulty": "로그 변환과 지수 제한, 일정한 지수의 합의 세 단계 수준 D3."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-70e23d2c57ea-a848e130.json",
+                  "sha256": "67046e22557e64899a921b9922fa27f8886e37ea52d60debbe14fa0aa0f59c47"
+                },
+                "identityRowSha256": "147cb9a4231a25cf6993aad15d5299aad4d8d21b5286840f4847093c3fc784ee",
+                "metadataRowSha256": "bc2a694bab5c6ae501ad61dd71ba0c5f160518fee32725fc057247d7b519d6dd",
+                "sourceCommit": "c2bdc43804c2f723a00ca8824f29c038d4fb15c0"
+              },
+              "priorSourceBlobSha1": "ab73f223011986114d55960fd7cbea4cc6ed208d",
+              "priorSourceEvidence": {
+                "contentFingerprint": "fff37ba3629ac5f164894e789c34c5009b265a86ebce4754a487c3b93e41cb3d",
+                "sourceFingerprint": "3506300192d07ce1b7a15cbab36bf510045ffac6fc5ff5faf615b0368c6bd215",
+                "textFingerprint": "3bf6b34babfc8be1727567ff60d98d0671c1c4e6ced114b931bd4ea3fca073f4"
+              },
+              "questionUid": "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde"
+                  }
+                ],
+                "sourceGitBlobSha": "24566da8125db64d42f56ec8cce29b905bf00be3"
+              },
+              "sourceOrdinal": 19
+            }
+          ],
+          "questionCount": 22,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "24566da8125db64d42f56ec8cce29b905bf00be3",
+          "sourceAfterSha256": "f0d3632b8ddfbcaebee576c793e3edef9368173e95ba81bc748f2db5be09551d",
+          "sourceArchiveFile": "original/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+                "conditionKeys": [
+                  "COND_POSITIVE",
+                  "COND_NATURAL_NUMBER",
+                  "COND_RANGE"
+                ],
+                "contentFingerprint": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0",
+                "courseKey": "수학I",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "a=3^(n/2)이고 a≤27에서 n≤6이다. 지수 합은 21/2이다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "중",
+                "primaryMethod": "지수와 로그를 변환해 양의 정수 지수의 범위를 구한다.",
+                "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
+                "sourceFingerprint": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde",
+                "standardCourse": "수학I",
+                "standardUnit": "지수함수",
+                "standardUnitKey": "H15-M1-03",
+                "subUnit": "지수함수의 활용",
+                "subUnitKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+                "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY"
+              },
+              "decisiveStep": "a=3^(n/2)이고 a≤27에서 n≤6이다. 지수 합은 21/2이다.",
+              "fieldReview": {
+                "classification": "a^(log₃4)=2ⁿ을 로그로 바꾸어 a=3^(n/2). n=1,…,6이고 곱의 지수는 21/2이다.",
+                "difficulty": "로그 변환과 지수 제한, 일정한 지수의 합의 세 단계 수준 D3."
+              },
+              "primaryMethod": "지수와 로그를 변환해 양의 정수 지수의 범위를 구한다.",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-70e23d2c57ea-a848e130.json",
+                  "sha256": "67046e22557e64899a921b9922fa27f8886e37ea52d60debbe14fa0aa0f59c47"
+                },
+                "identityRowSha256": "147cb9a4231a25cf6993aad15d5299aad4d8d21b5286840f4847093c3fc784ee",
+                "metadataRowSha256": "bc2a694bab5c6ae501ad61dd71ba0c5f160518fee32725fc057247d7b519d6dd",
+                "sourceCommit": "c2bdc43804c2f723a00ca8824f29c038d4fb15c0"
+              },
+              "priorSourceBlobSha1": "ab73f223011986114d55960fd7cbea4cc6ed208d",
+              "priorSourceEvidence": {
+                "contentFingerprint": "fff37ba3629ac5f164894e789c34c5009b265a86ebce4754a487c3b93e41cb3d",
+                "sourceFingerprint": "3506300192d07ce1b7a15cbab36bf510045ffac6fc5ff5faf615b0368c6bd215",
+                "textFingerprint": "3bf6b34babfc8be1727567ff60d98d0671c1c4e6ced114b931bd4ea3fca073f4"
+              },
+              "questionUid": "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde"
+                  }
+                ],
+                "sourceGitBlobSha": "24566da8125db64d42f56ec8cce29b905bf00be3"
+              },
+              "sourceOrdinal": 19
+            }
+          ],
+          "questionCount": 22,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "24566da8125db64d42f56ec8cce29b905bf00be3",
+          "sourceAfterSha256": "f0d3632b8ddfbcaebee576c793e3edef9368173e95ba81bc748f2db5be09551d",
+          "sourceArchiveFile": "original/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "24_팔마고_1학기_중간_고2_수학I",
+    "expectedQuestionCount": 22,
+    "expectedSourceBlobSha1": "24566da8125db64d42f56ec8cce29b905bf00be3",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+          "conditionKeys": [
+            "COND_POSITIVE",
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "contentFingerprint": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0",
+          "courseKey": "수학I",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "a=3^(n/2)이고 a≤27에서 n≤6이다. 지수 합은 21/2이다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "level": "중",
+          "primaryMethod": "지수와 로그를 변환해 양의 정수 지수의 범위를 구한다.",
+          "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
+          "sourceFingerprint": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde",
+          "standardCourse": "수학I",
+          "standardUnit": "지수함수",
+          "standardUnitKey": "H15-M1-03",
+          "subUnit": "지수함수의 활용",
+          "subUnitKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+          "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-10fc5637c7c8-906e3c61.parent-labels.json",
+          "sha256": "76d50a472ffd9831a7ce427281770190e3608af3290c3391bc04ee363613672f"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": null,
+          "conditionKeys": [
+            "COND_POSITIVE",
+            "COND_NATURAL_NUMBER",
+            "COND_RANGE"
+          ],
+          "contentFingerprint": "fff37ba3629ac5f164894e789c34c5009b265a86ebce4754a487c3b93e41cb3d",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 3,
+          "integrationPattern": "SEQUENTIAL",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
+          "sourceFingerprint": "3506300192d07ce1b7a15cbab36bf510045ffac6fc5ff5faf615b0368c6bd215",
+          "standardCourse": "수학I",
+          "standardUnit": "지수의 뜻과 성질",
+          "standardUnitKey": "H15-M1-01",
+          "subUnit": "지수의 뜻과 성질",
+          "subUnitKey": "H15-M1-01-EXPONENT",
+          "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-10fc5637c7c8-906e3c61.parent-labels.json",
+            "sha256": "76d50a472ffd9831a7ce427281770190e3608af3290c3391bc04ee363613672f"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-70e23d2c57ea-a848e130.json",
+            "sha256": "67046e22557e64899a921b9922fa27f8886e37ea52d60debbe14fa0aa0f59c47"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "3506300192d07ce1b7a15cbab36bf510045ffac6fc5ff5faf615b0368c6bd215"
+        },
+        "questionUid": "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
+        "reason": "a^(log₃4)=2ⁿ을 로그로 바꾸어 a=3^(n/2). n=1,…,6이고 곱의 지수는 21/2이다.",
+        "retainDirectTypeJudgment": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-70e23d2c57ea-a848e130.json",
+          "sha256": "67046e22557e64899a921b9922fa27f8886e37ea52d60debbe14fa0aa0f59c47"
+        },
+        "sourceOrdinal": 19,
+        "sourceReview": {
+          "reviewCommit": "2db36311861ad2fe117dc59b6cea8900307bf0af",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "legacy-direct-older-high-b0178-d19-02-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
+      "sourceOrdinal": 19,
+      "sourceReviewSha256": "c885c3f497fa64cf5675ca5676f841003a2ab4f01d7bcd865e4af64b971cf9b0",
+      "fingerprintRepairSha256": "5aa1f96e79ab9bed61e1817a3a2e584652c70fb579b8f1602463a2221fb80097",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

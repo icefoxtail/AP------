@@ -685,6 +685,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "score": 4,
     "image": "assets/images/24_강남여고_1학기_중간_고2_대수/q16.png",
+    "imageAlt": "위로 열린 포물선 y=f(x)는 x축과 −8, 8에서 만난다. 직선 y=g(x)는 원점 O를 지난다. 두 그래프의 오른쪽 교점의 x좌표는 16이다. x축 부근 왼쪽에 −4도 표시되어 있다.",
     "solutionImage": "assets/images/24_강남여고_1학기_중간_고2_대수/q16.png",
     "solutionImageAlt": "문제의 원래 포물선과 직선 그래프이다. 포물선의 x절편은 −8,8이고 직선은 원점을 지나며 두 그래프의 교점 x좌표는 −4,16이다.",
     "solutionImageCaption": "포물선을 f(x)=a(x²−64), 직선을 g(x)=12ax (a>0)로 나타낼 수 있다. 0<|f(x)|<|g(x)|는 4<|x|<16에서 x=±8을 제외한 조건이다. 양쪽 정수 22개 중 2개를 제외하므로 정답은 20개, ③이다.",

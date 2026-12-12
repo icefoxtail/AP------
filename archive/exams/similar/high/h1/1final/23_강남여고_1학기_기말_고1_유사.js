@@ -2551,7 +2551,7 @@ window.questionBank = [
       "도형의 방정식",
       "직선의 방정식",
       "두 직선의 위치 관계",
-      "평행과 수직 조건을 이용한 제곱합"
+      "평행과 수직의 결합 조건"
     ],
     "content": "세 직선 $l: x-ay+3=0$, $m: 9x+by+1=0$, $n: x-(b-8)y-5=0$에 대하여 두 직선 $l, m$은 수직이고 두 직선 $l, n$은 평행할 때, $a^2+b^2$의 값을 구하는 풀이 과정을 쓰시오. (단, $a, b$는 상수이다.) [5.0점]",
     "choices": [],
@@ -2576,7 +2576,7 @@ window.questionBank = [
       "majorUnit": "도형의 방정식",
       "midUnit": "직선의 방정식",
       "l3": "두 직선의 위치 관계",
-      "l4": "평행과 수직 조건을 이용한 제곱합"
+      "l4": "평행과 수직의 결합 조건"
     },
     "ptTplCandidate": {
       "problemTypeKey": "PT_H1_PERP_PAR_THREE_LINES_SQ_SUM",
@@ -2628,7 +2628,7 @@ window.questionBank = [
     "hold": "high1.json에 courseKey·conceptClusterKey 필드가 없고 원본 배점이 미기재되어 표준 100점 배점으로 설정함",
     "problemTypeKey": "PT_LINE_RELATION",
     "templateKey": "TPL_RELATION_PARALLEL_PERP_COMBINED",
-    "rpmPrimaryRecordId": "H1-RPM-062",
+    "rpmPrimaryRecordId": "H1-RPM-307",
     "subUnit": "두 직선의 평행과 수직",
     "subUnitClassificationDepth": "complete_documented",
     "standardUnit": "직선의 방정식",

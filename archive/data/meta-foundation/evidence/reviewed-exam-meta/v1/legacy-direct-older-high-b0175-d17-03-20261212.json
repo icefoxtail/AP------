@@ -1,0 +1,565 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "legacy-direct-older-high-b0175-d17-03-20261212",
+  "requestSha256": "f05fd252b789461364de31e2036af1fc4ba2d2f05a76984fbdb708ff782cb14b",
+  "examUid": "24_매산여고_1학기_중간_고2_확률과통계",
+  "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+  "sourceBlobSha1": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+  "sourceRawSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "Codex root independent older-high review",
+    "evidenceRefs": [
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+        "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+        "sourceAfterBlob": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+        "sourceAfterSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+        "questionCount": 23,
+        "reviewedQuestionCount": 1,
+        "author": "Codex older high current correction review",
+        "rootIntegrator": "Codex root independent older-high review",
+        "items": [
+          {
+            "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+            "sourceOrdinal": 17,
+            "after": {
+              "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+              "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "standardCourse": "확률과 통계",
+              "courseKey": "확률과통계",
+              "standardUnitKey": "H15-PS-03",
+              "standardUnit": "확률의 뜻과 활용",
+              "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+              "subUnit": "확률의 뜻과 활용",
+              "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+              "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+              "integrationPattern": "NONE",
+              "conditionKeys": [],
+              "crossConceptKeys": [],
+              "difficultyBucket": 2,
+              "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+              "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+              "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+              "level": "하"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "6cbc79d7470d661df20715b2402a820b873ba19b",
+              "metadataRowSha256": "695dbb700746e3a6cfdbebf2ba7fa04d5ddf14dc8e7f6111e24d236cb39082f5",
+              "identityRowSha256": "a19b5fe827f56d31d056cd559efac077bf66bfc6ed4d7d3c41aa022d7586df5c",
+              "directTypeReceiptRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+                "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+              }
+            },
+            "priorSourceBlobSha1": "031f95854f2d6cdf16a0fa3439948e6c97d35739",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+              "contentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+              "textFingerprint": "ae510ec62d2afedfd9a7e296a7a87b754a9d0479c02b1cbe014f5f9bc5ad1189"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf"
+                }
+              ]
+            },
+            "rpmDecision": "CORRECT",
+            "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+            "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+            "fieldReview": {
+              "classification": "현행 PNG의 여덟 영역과 두 발사 독립 조건을 확인했다. 순서쌍 64개 중 차 4 이상인 것은 8+6+4+2=20개, 5/16, ④.",
+              "difficulty": "독립으로 표본공간을 만들고 차이별 개수를 바로 세므로 D2."
+            }
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+        "sourceAfterBlob": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+        "sourceAfterSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+        "questionCount": 23,
+        "reviewedQuestionCount": 1,
+        "reviewer": "Codex root independent older-high review",
+        "items": [
+          {
+            "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+            "sourceOrdinal": 17,
+            "after": {
+              "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+              "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "standardCourse": "확률과 통계",
+              "courseKey": "확률과통계",
+              "standardUnitKey": "H15-PS-03",
+              "standardUnit": "확률의 뜻과 활용",
+              "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+              "subUnit": "확률의 뜻과 활용",
+              "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+              "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+              "integrationPattern": "NONE",
+              "conditionKeys": [],
+              "crossConceptKeys": [],
+              "difficultyBucket": 2,
+              "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+              "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+              "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+              "level": "하"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "6cbc79d7470d661df20715b2402a820b873ba19b",
+              "metadataRowSha256": "695dbb700746e3a6cfdbebf2ba7fa04d5ddf14dc8e7f6111e24d236cb39082f5",
+              "identityRowSha256": "a19b5fe827f56d31d056cd559efac077bf66bfc6ed4d7d3c41aa022d7586df5c",
+              "directTypeReceiptRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+                "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+              }
+            },
+            "priorSourceBlobSha1": "031f95854f2d6cdf16a0fa3439948e6c97d35739",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+              "contentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+              "textFingerprint": "ae510ec62d2afedfd9a7e296a7a87b754a9d0479c02b1cbe014f5f9bc5ad1189"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf"
+                }
+              ]
+            },
+            "fieldReview": {
+              "classification": "큰 수를 고정해 차가 4 이상인 작은 수를 세면 한 방향으로 4+3+2+1=10쌍. 역순 10쌍을 더해 20/64=5/16.",
+              "difficulty": "독립으로 표본공간을 만들고 차이별 개수를 바로 세므로 D2."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+      "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": 17,
+      "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+      "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-03",
+      "standardUnit": "확률의 뜻과 활용",
+      "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 활용",
+      "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+      "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+      "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:legacy-direct-older-high-b0175-d17-03-20261212",
+      "approvalEvidence": [
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0175-d17-03-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0175-d17-03-20261212.source-review-binding.json"
+      ],
+      "standardUnitOrder": 3,
+      "subUnitConfidence": "candidate_evidence",
+      "subUnitClassificationDepth": "complete_candidate",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "registrationUpdateState": {
+        "schemaVersion": "JS_ARCHIVE_EXISTING_TARGET_META_DELTA_POLICY_V1",
+        "disposition": "PHYSICAL_META_UPDATED_REVIEW_RESET_PENDING",
+        "changedFields": [
+          "standardCourse",
+          "standardUnitKey",
+          "standardUnit",
+          "standardUnitOrder",
+          "subUnitKey",
+          "subUnit",
+          "subUnitConfidence",
+          "subUnitClassificationDepth",
+          "difficultyBucket",
+          "difficultyConfidence",
+          "difficultyBoundaryFlag",
+          "legacyLevelCompatibility",
+          "problemTypeKey",
+          "templateKey",
+          "integrationPattern"
+        ],
+        "currentPhysicalMeta": {
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-03",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitOrder": 3,
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitConfidence": "candidate_evidence",
+          "subUnitClassificationDepth": "complete_candidate",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "difficultyBoundaryFlag": "NONE",
+          "legacyLevelCompatibility": "NORMAL",
+          "conceptClusterKey": "",
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "secondaryConceptKeys": []
+        },
+        "currentPhysicalMetaSha256": "339c64161b29892bb6d11939889722b11e66177d9cd565cc47e09ee15f0bf79f",
+        "r1MetaPass": true,
+        "r1EvidenceRef": "archive/analysis/24_매산여고_1학기_중간_고2_확률과통계/r1-clean-20261011/R1.evidence.recovery-q08-q09.json"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-4895c5de6d2c-c32d2231",
+        "judge": "dots",
+        "rationale": "두 균등 영역 번호 차가 4 이상인 순서쌍을 전체 64로 나눈다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "확률과 통계",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+        "judgedContentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "ae510ec62d2afedfd9a7e296a7a87b754a9d0479c02b1cbe014f5f9bc5ad1189",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+      "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+      "level": "하",
+      "L1": "확률",
+      "L2": "확률의 뜻과 활용",
+      "L3": "독립시행의 확률",
+      "L4": "독립시행의 확률",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+      "legacyQKey": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js_17",
+      "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": 17,
+      "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+      "sourceOrdinal": 17,
+      "metadataBefore": {
+        "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+        "contentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360"
+      },
+      "after": {
+        "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+        "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "2879de1561b75eec516a07b7697d6d46c103b22f",
+        "reviewedSourceBlobSha1": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+        "reviewedSourceSha256": "30c87cec1fb3f7f4dadbf9a9dfecc99ee2247ce2c83132951711323747507128",
+        "reviewCommitSourceBlobSha1": "03a96749c90377a4478e4ac19ff6e6c0c8305465",
+        "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+        "sourceOrdinal": 17,
+        "reviewer": "Codex root independent older-high review",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "1447e18d3a2bf254078a9882b72ff23b8a8a1d9ebbbb3d158b3bade149d4650d",
+        "targetedCorrection": {
+          "reviewSha256": "0b7f1e333b5865563ef6786c7f65448076797269070706f0d6f40407b134ff58",
+          "independentReviewSha256": "75f2adef1d56a8990fcb00b6b52e74dd84cb578bc9681085bcd73fb177c23fdb",
+          "priorSourceBlobSha1": "031f95854f2d6cdf16a0fa3439948e6c97d35739",
+          "priorIntake": {
+            "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+            "sourceCommit": "6cbc79d7470d661df20715b2402a820b873ba19b",
+            "metadataRowSha256": "695dbb700746e3a6cfdbebf2ba7fa04d5ddf14dc8e7f6111e24d236cb39082f5",
+            "identityRowSha256": "a19b5fe827f56d31d056cd559efac077bf66bfc6ed4d7d3c41aa022d7586df5c",
+            "directTypeReceiptRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+              "sha256": "b939522b677afa1c65b1afcf575d2b9a27f44f4e6632c5ff28ad938266e45bed"
+            }
+          }
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_06f90d72259f6c540c51272b0831d4d2893b0145ef0127cce92e29fec6a3fde6",
+      "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "sourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+      "contentFingerprint": "50ebf237d0323733dd7a7e39f0d01ae41150648c6cb58fbadc49601d362fb7d8",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-03",
+      "standardUnit": "확률의 뜻과 활용",
+      "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 활용",
+      "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+      "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+      "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:legacy-direct-older-high-b0175-d17-03-20261212",
+      "approvalEvidence": [
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0175-d17-03-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0175-d17-03-20261212.source-review-binding.json"
+      ],
+      "standardUnitOrder": 3,
+      "subUnitConfidence": "candidate_evidence",
+      "subUnitClassificationDepth": "complete_candidate",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "registrationUpdateState": {
+        "schemaVersion": "JS_ARCHIVE_EXISTING_TARGET_META_DELTA_POLICY_V1",
+        "disposition": "PHYSICAL_META_UPDATED_REVIEW_RESET_PENDING",
+        "changedFields": [
+          "standardCourse",
+          "standardUnitKey",
+          "standardUnit",
+          "standardUnitOrder",
+          "subUnitKey",
+          "subUnit",
+          "subUnitConfidence",
+          "subUnitClassificationDepth",
+          "difficultyBucket",
+          "difficultyConfidence",
+          "difficultyBoundaryFlag",
+          "legacyLevelCompatibility",
+          "problemTypeKey",
+          "templateKey",
+          "integrationPattern"
+        ],
+        "currentPhysicalMeta": {
+          "standardCourse": "확률과 통계",
+          "standardUnitKey": "H15-PS-03",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitOrder": 3,
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitConfidence": "candidate_evidence",
+          "subUnitClassificationDepth": "complete_candidate",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "difficultyBoundaryFlag": "NONE",
+          "legacyLevelCompatibility": "NORMAL",
+          "conceptClusterKey": "",
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+          "crossConceptKeys": [],
+          "conditionKeys": [],
+          "integrationPattern": "NONE",
+          "secondaryConceptKeys": []
+        },
+        "currentPhysicalMetaSha256": "339c64161b29892bb6d11939889722b11e66177d9cd565cc47e09ee15f0bf79f",
+        "r1MetaPass": true,
+        "r1EvidenceRef": "archive/analysis/24_매산여고_1학기_중간_고2_확률과통계/r1-clean-20261011/R1.evidence.recovery-q08-q09.json"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-4895c5de6d2c-c32d2231",
+        "judge": "dots",
+        "rationale": "두 균등 영역 번호 차가 4 이상인 순서쌍을 전체 64로 나눈다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "확률과 통계",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "42b535d69442bc3f23828d105db17e7898b04cc455f96e9a62276477a0c07360",
+        "judgedContentFingerprint": "6a74bfc7e507d696b8cc3b9430c8aef5d531a405025a3dcf68188f5288bbd2d1",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "ae510ec62d2afedfd9a7e296a7a87b754a9d0479c02b1cbe014f5f9bc5ad1189",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-4895c5de6d2c-c32d2231.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+          "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "primaryMethod": "독립인 두 발사의 순서쌍을 등확률로 세고 두 수의 차이로 분류",
+      "decisiveStep": "차이 d=4..7에서 순서쌍 2(8−d)개이므로 20/64를 구한다.",
+      "level": "하",
+      "L1": "확률",
+      "L2": "확률의 뜻과 활용",
+      "L3": "독립시행의 확률",
+      "L4": "독립시행의 확률",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계.js#17",
+      "approvedSourceFingerprint": "b8c297e066e0855b04229f2fbbb0f284dcb6212cfe022b7e038a37c2c0dd4cbf",
+      "legacyLevel": "하",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/probability-statistics-v1.json",
+      "sha256": "44ffbbf2677e7d5915954e05463dd31bbaf128eb17e4f1f09f615c4c3c419e70"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "8128bea890782d43c8e14b0ca5b4114347dc94908281fb53c6595ebad961a57b"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0175-d17-03-20261212.source-review-binding.json",
+      "sha256": "49fd41f4034f57742d8fda292d146cbf4c92618b6b86dfb1d72d8280ee8d240e"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 23
+}

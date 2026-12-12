@@ -370,7 +370,7 @@ window.questionBank = [
       "19"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $3x$를 하나의 각으로 두고 삼각방정식을 푼다.\n조건 정리: $0\\le x<2\\pi$이므로 $0\\le 3x<6\\pi$이다.\n풀이 방향: $t=3x$로 두고 $2\\cos t+3\\tan t=0$을 $\\sin t$에 대한 식으로 바꾼다.\n정석 풀이: $\\cos t\\ne0$에서 $2\\cos t+3\\dfrac{\\sin t}{\\cos t}=0$이므로 $2\\cos^2t+3\\sin t=0$이다. $\\cos^2t=1-\\sin^2t$를 대입하면 $2(1-\\sin^2t)+3\\sin t=0$, 즉 $2\\sin^2t-3\\sin t-2=0$이다. 따라서 $\\sin t=-\\dfrac12$이다. $0\\le t<6\\pi$에서 해는 6개이므로 $p=6$이다. 각 주기에서 두 해의 합은 $3\\pi$이고 세 주기 전체의 $t$값의 합은 $21\\pi$이므로 $x$값의 합은 $7\\pi$이다. 따라서 $k=7$이고 $2p+k=12+7=19$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "[키포인트] $3x$를 하나의 각으로 두고 삼각방정식을 푼다.\n조건 정리: $0\\le x<2\\pi$이므로 $0\\le 3x<6\\pi$이다.\n풀이 방향: $t=3x$로 두고 $2\\cos t+3\\tan t=0$을 $\\sin t$에 대한 식으로 바꾼다.\n정석 풀이: $\\cos t\\ne0$에서 $2\\cos t+3\\dfrac{\\sin t}{\\cos t}=0$이므로 $2\\cos^2t+3\\sin t=0$이다. $\\cos^2t=1-\\sin^2t$를 대입하면 $2(1-\\sin^2t)+3\\sin t=0$, 즉 $2\\sin^2t-3\\sin t-2=0$이다. 따라서 $\\sin t=-\\dfrac12$이다. $0\\le t<6\\pi$에서 해는 6개이므로 $p=6$이다. 첫 주기 두 해의 합은 $\\dfrac{7\\pi}{6}+\\dfrac{11\\pi}{6}=3\\pi$이다. 각 해에 $2\\pi$, $4\\pi$를 더한 다음 두 주기에서는 두 해의 합이 각각 $7\\pi$, $11\\pi$이다. 따라서 세 주기의 $t$값의 합은 $21\\pi$이므로 $x$값의 합은 $7\\pi$이다. 따라서 $k=7$이고 $2p+k=12+7=19$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_INEQUALITY",
     "subUnit": "삼각부등식",
     "subUnitConfidence": "rule_inferred",

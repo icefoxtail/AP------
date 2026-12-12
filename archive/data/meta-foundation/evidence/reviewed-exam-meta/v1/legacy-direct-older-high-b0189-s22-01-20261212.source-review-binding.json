@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "legacy-direct-older-high-b0189-s22-01-20261212",
+  "requestSha256": "cfbe85163451a2f0e346a1375c6b1d1028b02dd5b69e212f029785f6d2c26abb",
+  "sourceArchiveFile": "original/high/h2/1mid/26_효천고_1학기_중간_고2_확률과통계.js",
+  "sourceBlobSha1": "ff09b0b8aa2fc3007b49f464c2bdb4bb92576b8a",
+  "sourceRawSha256": "be5e64effc94931941f9749cc208fe3db85ac6ab61fec3eb0aaf514a328b96fd",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 23,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+          "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-b424c2315910-ece8ad17.json",
+          "sha256": "22bb4ce86fda71400e403925f487320578bc5e8486cca88a996975aaeed64672"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+                "conditionKeys": [
+                  "COND_NATURAL_NUMBER"
+                ],
+                "contentFingerprint": "f2161432f6029a1a453c82902cf7d372ab510d0b6017bfb05ffa515b837eb39f",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2022",
+                "curriculumKey": "2022",
+                "decisiveStep": "교집합 x에 대해 P(A)+P(B)−x=11x/2≤1이고 등호는 합사건이 전체일 때 달성된다.",
+                "difficultyBucket": 4,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "상",
+                "primaryMethod": "조건부확률의 정의와 합사건의 최대값",
+                "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+                "rpmL1": "확률",
+                "rpmL2": "조건부확률",
+                "rpmL3": "조건부확률",
+                "rpmL4": "조건부확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-046",
+                "sourceFingerprint": "db59bdbf4c4d2a18b5ea3fdc511b4b50fb0876ca1feeea7c97c3caa997e076d1",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "조건부확률",
+                "standardUnitKey": "H22-PS-04",
+                "subUnit": "조건부확률의 계산과 활용",
+                "subUnitKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+                "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT"
+              },
+              "fieldReview": {
+                "classification": "P(A∪B)=(3/2+5−1) P(A∩B)≤1. 합집합이 확률 1이 되도록 상호 배타적인 셋을 배분할 수 있으므로 최댓값 2/11, 답 13이다.",
+                "difficulty": "조건부확률 두 관계를 합사건과 결합하고 등호 가능성도 확인하므로 D4."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-b424c2315910-ece8ad17.json",
+                  "sha256": "22bb4ce86fda71400e403925f487320578bc5e8486cca88a996975aaeed64672"
+                },
+                "identityRowSha256": "21e289158f023ede30b6c26c15b6ae843ee15d3b71d591c6e80a3bed102d410c",
+                "metadataRowSha256": "89c523b667e134d68040074f05ad9dcec01ef97429a3a43e9eb6dc036467fecd",
+                "sourceCommit": "f30f28314dd16b769b163e39f1c4efb4a302b0ed"
+              },
+              "priorSourceBlobSha1": "dfec5f33057a186c0ebf09ef0d75c7e66bf9f208",
+              "priorSourceEvidence": {
+                "contentFingerprint": "0faf1158f3635416a7503b2ac6c7b1f07db2d72335e1314a8b7f1e2d1ba47f2e",
+                "sourceFingerprint": "945ed6ed186ea599f0921017298ef265c683f7fa937fd7afd95041da502d6dbc",
+                "textFingerprint": "d8db5c46ff357e7d1db9d637cc27e5b1621e12a1c82c1c7cabdb91846edefe3e"
+              },
+              "questionUid": "qid_v1_09570ae4427f5883481e32e4abea54d31d2c3fe433d4cea85dcce1ac131d7eec",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "f2161432f6029a1a453c82902cf7d372ab510d0b6017bfb05ffa515b837eb39f"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "db59bdbf4c4d2a18b5ea3fdc511b4b50fb0876ca1feeea7c97c3caa997e076d1"
+                  }
+                ],
+                "sourceGitBlobSha": "ff09b0b8aa2fc3007b49f464c2bdb4bb92576b8a"
+              },
+              "sourceOrdinal": 22
+            }
+          ],
+          "questionCount": 23,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "ff09b0b8aa2fc3007b49f464c2bdb4bb92576b8a",
+          "sourceAfterSha256": "be5e64effc94931941f9749cc208fe3db85ac6ab61fec3eb0aaf514a328b96fd",
+          "sourceArchiveFile": "original/high/h2/1mid/26_효천고_1학기_중간_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+                "conditionKeys": [
+                  "COND_NATURAL_NUMBER"
+                ],
+                "contentFingerprint": "f2161432f6029a1a453c82902cf7d372ab510d0b6017bfb05ffa515b837eb39f",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2022",
+                "curriculumKey": "2022",
+                "decisiveStep": "교집합 x에 대해 P(A)+P(B)−x=11x/2≤1이고 등호는 합사건이 전체일 때 달성된다.",
+                "difficultyBucket": 4,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "상",
+                "primaryMethod": "조건부확률의 정의와 합사건의 최대값",
+                "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+                "rpmL1": "확률",
+                "rpmL2": "조건부확률",
+                "rpmL3": "조건부확률",
+                "rpmL4": "조건부확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-046",
+                "sourceFingerprint": "db59bdbf4c4d2a18b5ea3fdc511b4b50fb0876ca1feeea7c97c3caa997e076d1",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "조건부확률",
+                "standardUnitKey": "H22-PS-04",
+                "subUnit": "조건부확률의 계산과 활용",
+                "subUnitKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+                "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT"
+              },
+              "decisiveStep": "교집합 x에 대해 P(A)+P(B)−x=11x/2≤1이고 등호는 합사건이 전체일 때 달성된다.",
+              "fieldReview": {
+                "classification": "x=P(A∩B), P(A)=3x/2와 P(B)=5x. 합사건에서 x≤2/11. A만 1/11, B만 8/11, 교집합 2/11로 달성, 2+11=13.",
+                "difficulty": "조건부확률 두 관계를 합사건과 결합하고 등호 가능성도 확인하므로 D4."
+              },
+              "primaryMethod": "조건부확률의 정의와 합사건의 최대값",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-b424c2315910-ece8ad17.json",
+                  "sha256": "22bb4ce86fda71400e403925f487320578bc5e8486cca88a996975aaeed64672"
+                },
+                "identityRowSha256": "21e289158f023ede30b6c26c15b6ae843ee15d3b71d591c6e80a3bed102d410c",
+                "metadataRowSha256": "89c523b667e134d68040074f05ad9dcec01ef97429a3a43e9eb6dc036467fecd",
+                "sourceCommit": "f30f28314dd16b769b163e39f1c4efb4a302b0ed"
+              },
+              "priorSourceBlobSha1": "dfec5f33057a186c0ebf09ef0d75c7e66bf9f208",
+              "priorSourceEvidence": {
+                "contentFingerprint": "0faf1158f3635416a7503b2ac6c7b1f07db2d72335e1314a8b7f1e2d1ba47f2e",
+                "sourceFingerprint": "945ed6ed186ea599f0921017298ef265c683f7fa937fd7afd95041da502d6dbc",
+                "textFingerprint": "d8db5c46ff357e7d1db9d637cc27e5b1621e12a1c82c1c7cabdb91846edefe3e"
+              },
+              "questionUid": "qid_v1_09570ae4427f5883481e32e4abea54d31d2c3fe433d4cea85dcce1ac131d7eec",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "f2161432f6029a1a453c82902cf7d372ab510d0b6017bfb05ffa515b837eb39f"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "db59bdbf4c4d2a18b5ea3fdc511b4b50fb0876ca1feeea7c97c3caa997e076d1"
+                  }
+                ],
+                "sourceGitBlobSha": "ff09b0b8aa2fc3007b49f464c2bdb4bb92576b8a"
+              },
+              "sourceOrdinal": 22
+            }
+          ],
+          "questionCount": 23,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "ff09b0b8aa2fc3007b49f464c2bdb4bb92576b8a",
+          "sourceAfterSha256": "be5e64effc94931941f9749cc208fe3db85ac6ab61fec3eb0aaf514a328b96fd",
+          "sourceArchiveFile": "original/high/h2/1mid/26_효천고_1학기_중간_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "26_효천고_1학기_중간_고2_확률과통계",
+    "expectedQuestionCount": 23,
+    "expectedSourceBlobSha1": "ff09b0b8aa2fc3007b49f464c2bdb4bb92576b8a",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+          "conditionKeys": [
+            "COND_NATURAL_NUMBER"
+          ],
+          "contentFingerprint": "f2161432f6029a1a453c82902cf7d372ab510d0b6017bfb05ffa515b837eb39f",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [],
+          "curriculum": "2022",
+          "curriculumKey": "2022",
+          "decisiveStep": "교집합 x에 대해 P(A)+P(B)−x=11x/2≤1이고 등호는 합사건이 전체일 때 달성된다.",
+          "difficultyBucket": 4,
+          "integrationPattern": "SEQUENTIAL",
+          "level": "상",
+          "primaryMethod": "조건부확률의 정의와 합사건의 최대값",
+          "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+          "rpmL1": "확률",
+          "rpmL2": "조건부확률",
+          "rpmL3": "조건부확률",
+          "rpmL4": "조건부확률 계산",
+          "rpmPrimaryRecordId": "H2-PS-RPM-046",
+          "sourceFingerprint": "db59bdbf4c4d2a18b5ea3fdc511b4b50fb0876ca1feeea7c97c3caa997e076d1",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "조건부확률",
+          "standardUnitKey": "H22-PS-04",
+          "subUnit": "조건부확률의 계산과 활용",
+          "subUnitKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+          "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": null,
+          "contentFingerprint": "0faf1158f3635416a7503b2ac6c7b1f07db2d72335e1314a8b7f1e2d1ba47f2e",
+          "courseKey": null,
+          "crossConceptKeys": null,
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": "중",
+          "integrationPattern": null,
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+          "rpmL1": null,
+          "rpmL2": null,
+          "rpmL3": null,
+          "rpmL4": null,
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "945ed6ed186ea599f0921017298ef265c683f7fa937fd7afd95041da502d6dbc",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "조건부확률",
+          "standardUnitKey": "H15-PS-04",
+          "subUnit": "조건부확률",
+          "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+          "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-b424c2315910-ece8ad17.json",
+            "sha256": "22bb4ce86fda71400e403925f487320578bc5e8486cca88a996975aaeed64672"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "945ed6ed186ea599f0921017298ef265c683f7fa937fd7afd95041da502d6dbc"
+        },
+        "questionUid": "qid_v1_09570ae4427f5883481e32e4abea54d31d2c3fe433d4cea85dcce1ac131d7eec",
+        "reason": "x=P(A∩B), P(A)=3x/2와 P(B)=5x. 합사건에서 x≤2/11. A만 1/11, B만 8/11, 교집합 2/11로 달성, 2+11=13.",
+        "sourceOrdinal": 22,
+        "sourceReview": {
+          "reviewCommit": "d37d669b3b5afcda3f7ee0267666bc94ac0aeeb3",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "recordId": "H2-PS-RPM-046",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          "curriculum": "2022",
+          "majorUnit": "확률",
+          "midUnit": "조건부확률",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      }
+    ],
+    "requestId": "legacy-direct-older-high-b0189-s22-01-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/1mid/26_효천고_1학기_중간_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_09570ae4427f5883481e32e4abea54d31d2c3fe433d4cea85dcce1ac131d7eec",
+      "sourceOrdinal": 22,
+      "sourceReviewSha256": "7d94c45a521e1a8c7fe2d23c9e4ce10f882167706a709ccb3b9e360eaa6419ec",
+      "fingerprintRepairSha256": "a467fc3e0ea99107697dee23c0d1d556a46fadaa621b115d6cf4651e4c3b0fe4",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

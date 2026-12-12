@@ -29,17 +29,17 @@
   // (tests/archive2-textbook-manifest.test.js keeps the two identical); the Worker bundles this
   // module, so the table lives here rather than in a fetch.
   const TEXTBOOK_SOURCES = Object.freeze({
-    "동아출판_공통수학1": { grade: "고1", unitKeys: "chapter" },
-    "미래엔_공통수학1": { grade: "고1", unitKeys: "chapter" },
-    "미래엔_공통수학2": { grade: "고1", unitKeys: "chapter" },
-    "미래엔_대수": { grade: "고2", unitKeys: "chapter" },
-    "백발백중_공통수학2": { grade: "고1", unitKeys: "profile" },
-    "비상교육_공통수학1": { grade: "고1", unitKeys: "chapter" },
-    "비상교육_공통수학2": { grade: "고1", unitKeys: "profile" },
-    "비상교육_대수": { grade: "고2", unitKeys: "chapter" },
-    "비상교육_미적분1": { grade: "고2", unitKeys: "chapter" },
-    "비상교육_기하": { grade: "고2", unitKeys: "chapter" },
-    "비상교육_확률과통계": { grade: "고2", unitKeys: "chapter" },
+    "동아출판_공통수학1": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학1" },
+    "미래엔_공통수학1": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학1" },
+    "미래엔_공통수학2": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학2" },
+    "미래엔_대수": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "대수" },
+    "백발백중_공통수학2": { grade: "고1", unitKeys: "profile", curriculum: "2022", questionStandardCourse: "공통수학2" },
+    "비상교육_공통수학1": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학1" },
+    "비상교육_공통수학2": { grade: "고1", unitKeys: "profile", curriculum: "2022", questionStandardCourse: "공통수학2" },
+    "비상교육_대수": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "대수" },
+    "비상교육_미적분1": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "미적분1" },
+    "비상교육_기하": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "기하" },
+    "비상교육_확률과통계": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "확률과통계" },
   });
   const textbookSource = (file) => {
     const normalized = normalizeFile(file);
@@ -1341,6 +1341,13 @@
     }),
   });
 
+  // The issued 2015 audit used a spaced course label for these three exact questions.
+  const REVIEWED_HYOCHEON_PROBABILITY_COURSE_ALIAS = new Map([
+    ["qid_v1_27eefa4045c439e7b3f1e9636772d5124aef2857ed5071b4e28b35c3c008ae3e", { ordinal: 13, assignment: "c3a11c5acca3f39f9a74ff16311898eda99c7b8c95434cc700e5fffe5b95169a" }],
+    ["qid_v1_c8bf14defdd2997cec5dc58e08140c6a14b7c1b0a303917b06fc35ac24466a72", { ordinal: 21, assignment: "a4b9a27259e7363a29e354d32613d206439b02c2b3b22e2795d1fbaf417232a5" }],
+    ["qid_v1_22d85dd19b3d95b4c2563cf3be8d96cc43381397c4cb6313d8daf7d5ea54282b", { ordinal: 12, assignment: "308d515f47668c01f65be038c3b5903d5697d39045abc2e49e8064d1b11b0f70" }],
+  ]);
+
   function issuedParentDisplayProjection({ source, record, assignment, issued, scopeParents, canonicalParents }) {
     const uid = text(record.questionUid), scope = ISSUED_PARENT_DISPLAY_SCOPE[uid];
     const meta = source.metadataAssignmentEvidence;
@@ -1632,7 +1639,17 @@
         const gradeEvidence = resolveSourceGrade({ registeredGrade: examsByFile.get(normalizeFile(source.sourceFile))?.grade,
           sourceFile: source.sourceFile, identitySourceFile: identityByUid[uid]?.sourceArchiveFile });
         if (gradeEvidence.status !== "VALID") continue;
-        const assignment = { ...accepted, store: "meta_foundation_runtime", sourceFile: normalizeFile(source.sourceFile), sourceOrdinal: Number(source.sourceOrdinal),
+        const hyocheonCourseAlias = REVIEWED_HYOCHEON_PROBABILITY_COURSE_ALIAS.get(uid);
+        const copyCanonicalCourse = hyocheonCourseAlias && auditedMetadataOnly && gradeEvidence.grade === "고2" &&
+          path === "data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-r3-2-f2bf38e88c97.json" &&
+          source.sourceFile === "original/high/h2/1final/22_효천고_1학기_기말_고2_확률과통계.js" &&
+          Number(source.sourceOrdinal) === hyocheonCourseAlias.ordinal &&
+          source.sourceStatus === "VERIFIED" && source.metaBinding === "text" &&
+          source.assignmentFingerprint === hyocheonCourseAlias.assignment &&
+          accepted.curriculumKey === "2015" && accepted.courseKey === "확률과 통계" &&
+          accepted.L1 === "확률" && accepted.L2 === "조건부확률";
+        const assignment = { ...accepted, ...(copyCanonicalCourse ? { courseKey: "확률과통계" } : {}),
+          store: "meta_foundation_runtime", sourceFile: normalizeFile(source.sourceFile), sourceOrdinal: Number(source.sourceOrdinal),
           grade: gradeEvidence.grade, sourceFingerprint: source.assignmentFingerprint, assignmentFingerprint: source.assignmentFingerprint,
           approvalStatus: "APPROVED", taxonomyVersion: masterSha, packId, packVersion,
           reviewEvidence: { status: "PASS", reference: path, sha256: receiptSha, approvalType: receipt.approval.type, reviewedSourceFingerprint: accepted.sourceFingerprint } };
@@ -1894,6 +1911,18 @@
             record[field] = fromReceipt;
           }
           const registrationApprovalType = candidate.assignmentEvidence?.reviewEvidence?.approvalType;
+          if (registrationApprovalType === "FINAL_QA") {
+            // The exam JS can retain historical tags. Resolve a conflict only
+            // when the current approved receipt, active runtime and displayed
+            // value all agree on the same classification field.
+            const approved = candidate.assignmentEvidence;
+            const resolvedFields = ["tagConfidence", "tagStatus", "curriculumApplicability",
+              "difficultyConfidence", "difficultyBoundaryFlag", "legacyLevelCompatibility"];
+            record.metadataConflicts = (record.metadataConflicts || []).filter(field =>
+              !resolvedFields.includes(field) || approved[field] === undefined ||
+              JSON.stringify(approved[field]) !== JSON.stringify(matchingOverlay[field]) ||
+              JSON.stringify(approved[field]) !== JSON.stringify(record[field]));
+          }
           if (["FINAL_QA", "REVIEW2", "META_PIPELINE_AUDIT"].includes(registrationApprovalType)) {
             record.level = matchingOverlay.level || matchingOverlay.legacyLevel;
             record.reviewedExamRegistration = { schemaVersion: "archive-reviewed-exam-registration-projection-v2",

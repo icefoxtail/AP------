@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-jeil25-q9-type-amendment-20261212",
+  "requestSha256": "df827077338ebd385c6955f4c4607cd9afd22b2dce69c883e42115b6f57588fb",
+  "examUid": "25_제일고_2학기_중간_고1_기출",
+  "sourceArchiveFile": "original/high/h1/2mid/25_제일고_2학기_중간_고1_기출.js",
+  "sourceBlobSha1": "eba0107fb2897c76714cc4e637abe0b47972de67",
+  "sourceRawSha256": "894441efd9a0435adbff5b5c87ff8b476214b7cd64ac8a70fad4a4df125a8202",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 2,
+    "typeAmendment": true,
+    "approvedBy": "W2 현행 발문 유형 교정의 제작·독립 검수 대조",
+    "judge": "codex-exec-w2-current",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+    },
+    "resultSource": {
+      "branch": "codex/w3-ops-closeout-20261212",
+      "commit": "f9563c0f82138cc780410d963c7e4cd46c0d194a",
+      "file": "archive/exams/original/high/h1/2mid/25_제일고_2학기_중간_고1_기출.js"
+    },
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/w2-jeil25-q9-type-amendment-20261212/author.json",
+        "sha256": "11ec737e71f3b3061480db845f2ff03a69d8c7ea49d7b774cd6e10ccffbc9e5f"
+      },
+      {
+        "path": ".archive-meta-register/evidence/w2-jeil25-q9-type-amendment-20261212/independent.json",
+        "sha256": "79247755e2b14ba83eafcb528a4f922f3e317f0d98b5e696116ec1b9636ac718"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 0,
+    "content": 0,
+    "stale": 1
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_3ebf2cafe585f5894dd5e9f1071d5b0685fecf6db74f097ae5f59d29fc9a0897",
+      "sourceArchiveFile": "original/high/h1/2mid/25_제일고_2학기_중간_고1_기출.js",
+      "sourceOrdinal": 9,
+      "problemTypeKey": "PT_FUNCTION_COUNTING",
+      "templateKey": "TPL_MONOTONE_FUNCTION_COUNT",
+      "fieldStatus": {
+        "problemType": "approved_review2",
+        "template": "approved_review2"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 2,
+        "requestId": "w2-jeil25-q9-type-amendment-20261212",
+        "judge": "codex-exec-w2-current",
+        "rationale": "f(3)=4를 고정하면 앞의 두 함숫값은 1, 2, 3 중 증가 순서로 고른 두 값이고, 마지막 함숫값은 5 또는 6이다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "공통수학2",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "3afe73f3cc1c6779c469dbb958b90dda2b208689b2e8a46734b6c80fef010e32",
+        "judgedContentFingerprint": "5bb297570415eb8b120e231ea3327ecdebe06fecae0140c3cf5bd5e24ca007ac",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "e59bea11e861eebb7612f297e03e749a691d97459e233ba1e3ad6a8671cf5ece",
+        "resultSource": {
+          "branch": "codex/w3-ops-closeout-20261212",
+          "commit": "f9563c0f82138cc780410d963c7e4cd46c0d194a",
+          "file": "archive/exams/original/high/h1/2mid/25_제일고_2학기_중간_고1_기출.js"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-jeil25-q9-type-amendment-20261212.json",
+        "priorType": {
+          "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+          "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+          "problemTypeStatus": "approved_review2",
+          "templateStatus": "approved_review2"
+        },
+        "amendment": {
+          "priorTypeStateSha256": "e62ce731c0b820ef41e6c165979c07a847474dced4fba6e5b52593fdf3386522",
+          "priorValues": {
+            "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+            "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION"
+          },
+          "unchangedRowSha256": "2a47727a56cc0400efc6cba0326e2932111b9b722645cc43cae11b6d152de492",
+          "reviewers": [
+            {
+              "role": "AUTHOR",
+              "reviewer": "codex-exec-w2-current",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-jeil25-q9-type-amendment-20261212/author.json",
+                "sha256": "11ec737e71f3b3061480db845f2ff03a69d8c7ea49d7b774cd6e10ccffbc9e5f"
+              }
+            },
+            {
+              "role": "INDEPENDENT",
+              "reviewer": "codex-exec-svg",
+              "ref": {
+                "path": ".archive-meta-register/evidence/w2-jeil25-q9-type-amendment-20261212/independent.json",
+                "sha256": "79247755e2b14ba83eafcb528a4f922f3e317f0d98b5e696116ec1b9636ac718"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/question-metadata/v1/25224ea75ee129a32fce1c79296e088b9d026fa41736087633ed96b7c8fc00bc.json",
+      "sha256": "190f99974738a968ca6d99f3a4a1476670aa1c5b4209bedc7d0c3c5be10a595d"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}

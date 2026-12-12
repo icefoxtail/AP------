@@ -1053,6 +1053,56 @@ test("META_PIPELINE_AUDIT accepts a canonical target parent when the exact maste
   assert.throws(() => registerReviewedExamV2({ root: unlinked.root, request: unlinked.request, write: true }), /registration binding mismatch/);
 });
 
+test("issued ordinary parent approval replays only after retained LOCKED master additions", t => {
+  const f = fixture(t);
+  const git = (...args) => execFileSync("git", args, { cwd: f.root, stdio: "pipe" });
+  git("init", "-q");
+  for (const change of f.request.registryChanges) {
+    if (!change.collection) f.put(change.path, change.after);
+    else {
+      const document = f.read(change.path);
+      const rows = change.collection === "$" ? document : document[change.collection];
+      rows.push(change.after);
+      f.put(change.path, document);
+    }
+  }
+  f.request.registryChanges = [];
+  f.request.scope = "PARTIAL_UIDS";
+  const item = f.request.items[0];
+  const masterPath = "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json";
+  const parent = { curriculum: "2022", scope: f.q.standardCourse, majorUnit: f.q.standardUnit, midUnit: f.q.subUnit };
+  const master = { schemaVersion: "js-archive-taxonomy-rpm-primary-v1.0", authorityStatus: "LOCKED",
+    records: [{ ...parent, concepts: [{ concept: "검토한 개념", types: ["검토한 유형"] }] }] };
+  f.put(masterPath, master);
+  const masterRef = { path: masterPath, sha256: hash(fs.readFileSync(path.join(f.root, masterPath))) };
+  item.targetParentRef = { path: masterPath, ...parent };
+  f.request.approval.evidenceRefs = item.evidenceRefs = [...f.evidenceRefs, masterRef];
+  const issued = registerReviewedExamV2({ root: f.root, request: f.request, write: true });
+  assert.equal(issued.status, "PASS");
+  const receiptPath = "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/" + f.request.requestId + ".json";
+  git("add", "--", masterPath, receiptPath);
+  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Commit issued exact parent approval");
+  master.records[0].concepts[0].types.push("추가 유형");
+  f.put(masterPath, master);
+
+  const run = (request = f.request, write = false) => registerReviewedExamV2({ root: f.root, request, write });
+  assert.equal(run().replay, true);
+  assert.throws(() => run(f.request, true), /evidence missing\/drift/);
+  const modified = structuredClone(f.request);
+  modified.items[0].reason += " 변경";
+  assert.throws(() => run(modified), /evidence missing\/drift/);
+
+  const receiptBytes = fs.readFileSync(path.join(f.root, receiptPath), "utf8");
+  f.put(receiptPath, receiptBytes + "\n");
+  assert.throws(() => run(), /evidence missing\/drift/);
+  f.put(receiptPath, receiptBytes);
+
+  master.records[0].concepts[0].types[0] = "기존 유형 변경";
+  f.put(masterPath, master);
+  assert.throws(() => run(), /evidence missing\/drift/);
+});
+
+
 test("META_PIPELINE_AUDIT accepts an exact canonical parent at the audited subunit label", t => {
   const f = fixture(t, "기하");
   attachMetaPipelineAudit(f, { promoteCanonicalTypes: true, targetCanonicalParent: true, targetParentUsesSubUnit: true });

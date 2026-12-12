@@ -137,6 +137,11 @@ window.questionBank = [
     "variationType": ""
   },
   {
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q04-problem.svg",
+    "imageAlt": "사분원의 중심 A에서 D까지의 반지름 전체의 길이가 1이다. B는 선분 AD 위에 있고, C는 선분 AE 위에 있다. 선분 BC와 DE는 AD에 수직이고, DE의 길이는 1.3764이다.",
+    "imageCaption": "사분원의 두 반지름과 내부의 직각삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q04-problem.plan.json",
     "id": 4,
     "category": "삼각비",
     "standardCourse": "",
@@ -238,6 +243,11 @@ window.questionBank = [
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q05-solution-reviewed.plan.json"
   },
   {
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q06-problem.svg",
+    "imageAlt": "직각삼각형 ABC에서 AB 전체의 길이는 12센티미터이고 각 ABC는 30도이다. C에서 AB로 내린 수선의 발이 D이며, D에서 BC로 내린 수선의 발이 E이다.",
+    "imageCaption": "직각삼각형에서 이어지는 두 수선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q06-problem.plan.json",
     "id": 6,
     "category": "삼각비의 활용",
     "standardCourse": "",
@@ -695,6 +705,11 @@ window.questionBank = [
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q14-solution-reviewed.plan.json"
   },
   {
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q15-problem.svg",
+    "imageAlt": "중심 O에서 원 위의 점 C로 그은 반지름이 현 AB와 점 M에서 직각으로 만난다. 현 위의 선분 AM은 8센티미터이고 반지름 위의 선분 CM은 4센티미터이다.",
+    "imageCaption": "원의 현과 반지름이 M에서 직각으로 만난다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q15-problem.plan.json",
     "id": 15,
     "category": "원과 직선",
     "standardCourse": "",

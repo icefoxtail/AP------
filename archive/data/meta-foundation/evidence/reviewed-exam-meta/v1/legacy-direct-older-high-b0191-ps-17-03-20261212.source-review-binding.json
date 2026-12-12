@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "legacy-direct-older-high-b0191-ps-17-03-20261212",
+  "requestSha256": "f80500155a3be69f951a58cf761c9d0cc0793b49c7c23cc238e9244a08aab031",
+  "sourceArchiveFile": "original/high/h2/2final/19_복성고_2학기_기말_고2_확률과통계.js",
+  "sourceBlobSha1": "2a636d67c7a494408f10724e4065d10140b1ace8",
+  "sourceRawSha256": "3fbc277220c6e91671afeea9434ddccc30518e72fd51b90f19ec61f17e5db08e",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 20,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+          "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-54fcc3728612-67e19e84.json",
+          "sha256": "516f13e55c36f7b2289370e739c98e4edf50e0af5d0c2c45b4c45dcd09040513"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+                "conditionKeys": [
+                  "COND_POSITIVE"
+                ],
+                "contentFingerprint": "ffb252056dbfeb140a75da9c198c752155b3fd25505df15d86e3bd73afa5b63a",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+                "difficultyBucket": 4,
+                "integrationPattern": "CASE_BRANCH",
+                "level": "상",
+                "primaryMethod": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "rpmL1": "통계",
+                "rpmL2": "확률분포",
+                "rpmL3": "정규분포",
+                "rpmL4": "정규분포 확률",
+                "rpmPrimaryRecordId": "H2-PS-RPM-027",
+                "sourceFingerprint": "d2a71f1fa9c989d3c5e74b6e1adbe8496aae6d264377c28bb3406e43093a8345",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률분포",
+                "standardUnitKey": "H15-PS-05",
+                "subUnit": "확률분포",
+                "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+                "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+              },
+              "fieldReview": {
+                "classification": "정규밀도의 대칭이 m=11을 준다. σ=4일 때 Φ(1.5)−Φ(0.5)≈0.2417303, 네 자리 0.2417. 다른 자연수 σ는 표와 밀도 변화로 제외된다. 표준화 변환 계수 a=1/4,b=−11/4.",
+                "difficulty": "밀도 대칭과 표준화, σ의 정수 후보 및 확률표 비교를 결합하여 D4."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-54fcc3728612-67e19e84.json",
+                  "sha256": "516f13e55c36f7b2289370e739c98e4edf50e0af5d0c2c45b4c45dcd09040513"
+                },
+                "identityRowSha256": "a4c4d5d3c276bf67cd0c3b57858fcead652f4a250662708bf3dd592ffc0bcead",
+                "metadataRowSha256": "b9a332cb303caba333a242f0babd53c344b4d6f8c13b2dbe4ffec9ee4faf5c55",
+                "sourceCommit": "d191609e5435f300e4d7c4350f91de137a635bf5"
+              },
+              "priorSourceBlobSha1": "cc36eb4bc4c0fe9bc41e9484e72d5d7838d1087b",
+              "priorSourceEvidence": {
+                "contentFingerprint": "0af3dc73d70bc274893828900737ae5ffe51c2ed75b6c69763d76f0ece54fac7",
+                "sourceFingerprint": "b35cad880069931be2bf10ea8115615d41b6dfd247c5e9a9475467f0e9f87486",
+                "textFingerprint": "634bf0af1bbd110adf08903b9047628647e3cdbeed2e15323131782a8ff3c330"
+              },
+              "questionUid": "qid_v1_3a11cc36936f44309e32083304c6dd5c756f4bbb4530803d19e84a977d3ec6ef",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "ffb252056dbfeb140a75da9c198c752155b3fd25505df15d86e3bd73afa5b63a"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "d2a71f1fa9c989d3c5e74b6e1adbe8496aae6d264377c28bb3406e43093a8345"
+                  }
+                ],
+                "sourceGitBlobSha": "2a636d67c7a494408f10724e4065d10140b1ace8"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 20,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "2a636d67c7a494408f10724e4065d10140b1ace8",
+          "sourceAfterSha256": "3fbc277220c6e91671afeea9434ddccc30518e72fd51b90f19ec61f17e5db08e",
+          "sourceArchiveFile": "original/high/h2/2final/19_복성고_2학기_기말_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+                "conditionKeys": [
+                  "COND_POSITIVE"
+                ],
+                "contentFingerprint": "ffb252056dbfeb140a75da9c198c752155b3fd25505df15d86e3bd73afa5b63a",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+                "difficultyBucket": 4,
+                "integrationPattern": "CASE_BRANCH",
+                "level": "상",
+                "primaryMethod": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+                "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+                "rpmL1": "통계",
+                "rpmL2": "확률분포",
+                "rpmL3": "정규분포",
+                "rpmL4": "정규분포 확률",
+                "rpmPrimaryRecordId": "H2-PS-RPM-027",
+                "sourceFingerprint": "d2a71f1fa9c989d3c5e74b6e1adbe8496aae6d264377c28bb3406e43093a8345",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률분포",
+                "standardUnitKey": "H15-PS-05",
+                "subUnit": "확률분포",
+                "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+                "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+              },
+              "decisiveStep": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+              "fieldReview": {
+                "classification": "밀도 대칭 중심 m=11. 표준화 후 (2/σ,6/σ) 확률이 소수점 4자리로 0.2417인 유일한 자연수 σ=4이다. 이에 a=1/4, b=−11/4.",
+                "difficulty": "밀도 대칭과 표준화, σ의 정수 후보 및 확률표 비교를 결합하여 D4."
+              },
+              "primaryMethod": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-54fcc3728612-67e19e84.json",
+                  "sha256": "516f13e55c36f7b2289370e739c98e4edf50e0af5d0c2c45b4c45dcd09040513"
+                },
+                "identityRowSha256": "a4c4d5d3c276bf67cd0c3b57858fcead652f4a250662708bf3dd592ffc0bcead",
+                "metadataRowSha256": "b9a332cb303caba333a242f0babd53c344b4d6f8c13b2dbe4ffec9ee4faf5c55",
+                "sourceCommit": "d191609e5435f300e4d7c4350f91de137a635bf5"
+              },
+              "priorSourceBlobSha1": "cc36eb4bc4c0fe9bc41e9484e72d5d7838d1087b",
+              "priorSourceEvidence": {
+                "contentFingerprint": "0af3dc73d70bc274893828900737ae5ffe51c2ed75b6c69763d76f0ece54fac7",
+                "sourceFingerprint": "b35cad880069931be2bf10ea8115615d41b6dfd247c5e9a9475467f0e9f87486",
+                "textFingerprint": "634bf0af1bbd110adf08903b9047628647e3cdbeed2e15323131782a8ff3c330"
+              },
+              "questionUid": "qid_v1_3a11cc36936f44309e32083304c6dd5c756f4bbb4530803d19e84a977d3ec6ef",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "ffb252056dbfeb140a75da9c198c752155b3fd25505df15d86e3bd73afa5b63a"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "d2a71f1fa9c989d3c5e74b6e1adbe8496aae6d264377c28bb3406e43093a8345"
+                  }
+                ],
+                "sourceGitBlobSha": "2a636d67c7a494408f10724e4065d10140b1ace8"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 20,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "2a636d67c7a494408f10724e4065d10140b1ace8",
+          "sourceAfterSha256": "3fbc277220c6e91671afeea9434ddccc30518e72fd51b90f19ec61f17e5db08e",
+          "sourceArchiveFile": "original/high/h2/2final/19_복성고_2학기_기말_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "19_복성고_2학기_기말_고2_확률과통계",
+    "expectedQuestionCount": 20,
+    "expectedSourceBlobSha1": "2a636d67c7a494408f10724e4065d10140b1ace8",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "contentFingerprint": "ffb252056dbfeb140a75da9c198c752155b3fd25505df15d86e3bd73afa5b63a",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+          "difficultyBucket": 4,
+          "integrationPattern": "CASE_BRANCH",
+          "level": "상",
+          "primaryMethod": "정규밀도 대칭성과 표준화(부호조건 확인 필요)",
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "rpmL1": "통계",
+          "rpmL2": "확률분포",
+          "rpmL3": "정규분포",
+          "rpmL4": "정규분포 확률",
+          "rpmPrimaryRecordId": "H2-PS-RPM-027",
+          "sourceFingerprint": "d2a71f1fa9c989d3c5e74b6e1adbe8496aae6d264377c28bb3406e43093a8345",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률분포",
+          "standardUnitKey": "H15-PS-05",
+          "subUnit": "확률분포",
+          "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+          "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [
+            "COND_POSITIVE"
+          ],
+          "contentFingerprint": "0af3dc73d70bc274893828900737ae5ffe51c2ed75b6c69763d76f0ece54fac7",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 4,
+          "integrationPattern": "CASE_BRANCH",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+          "rpmL1": null,
+          "rpmL2": null,
+          "rpmL3": null,
+          "rpmL4": null,
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "b35cad880069931be2bf10ea8115615d41b6dfd247c5e9a9475467f0e9f87486",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "",
+          "standardUnitKey": "H15-PS-05",
+          "subUnit": "",
+          "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+          "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-54fcc3728612-67e19e84.json",
+            "sha256": "516f13e55c36f7b2289370e739c98e4edf50e0af5d0c2c45b4c45dcd09040513"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "b35cad880069931be2bf10ea8115615d41b6dfd247c5e9a9475467f0e9f87486"
+        },
+        "questionUid": "qid_v1_3a11cc36936f44309e32083304c6dd5c756f4bbb4530803d19e84a977d3ec6ef",
+        "reason": "밀도 대칭 중심 m=11. 표준화 후 (2/σ,6/σ) 확률이 소수점 4자리로 0.2417인 유일한 자연수 σ=4이다. 이에 a=1/4, b=−11/4.",
+        "sourceOrdinal": 17,
+        "sourceReview": {
+          "reviewCommit": "d37d669b3b5afcda3f7ee0267666bc94ac0aeeb3",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "recordId": "H2-PS-RPM-027",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          "curriculum": "2015",
+          "majorUnit": "통계",
+          "midUnit": "확률분포",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      }
+    ],
+    "requestId": "legacy-direct-older-high-b0191-ps-17-03-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/2final/19_복성고_2학기_기말_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_3a11cc36936f44309e32083304c6dd5c756f4bbb4530803d19e84a977d3ec6ef",
+      "sourceOrdinal": 17,
+      "sourceReviewSha256": "6431f3f4c6910b38f83a89072d10840c0981cee9f1f117df9504269cce1a95b0",
+      "fingerprintRepairSha256": "ccf7ababd7b32efdb6ae86482c09308891faffc3ece3dc092997c5f40b579ec7",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

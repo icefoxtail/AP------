@@ -1,12 +1,13 @@
 (function (root, factory) {
-  const api = factory();
+  const api = factory(typeof module === 'object' && module.exports ? require('./archive2-core.js') : root.Archive2Core);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ProblemBankMeta = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (core) {
   'use strict';
   // A derived view of existing authorities, never a new taxonomy or approval ledger.
   const VERSION = 'PROBLEM_BANK_META_VIEW_V1';
   const queryCandidatesByIndex = new WeakMap();
+  const strictViewsByTypeAmendment = new WeakMap();
   const FIELDS = Object.freeze(['rpmL1', 'rpmL2', 'rpmL3', 'rpmL4',
     'secondaryConceptKeys', 'crossConceptKeys', 'conditionKeys', 'integrationPattern',
     'problemTypeKey', 'templateKey', 'difficultyBucket', 'nativeCurriculum', 'nativeL1', 'nativeL2', 'nativeL3', 'nativeL4']);
@@ -378,6 +379,10 @@
         status === 'CONFIRMED' ? 'CONFIRMED' :
         Array.isArray(value) && value.length === 0 || value === 'NONE' ? 'RECORDED_NOT_APPLICABLE' : 'RECORDED';
     }
+    // Native RPM labels and the registered basic search path are independent.
+    if (!generated && registeredProjection && !metaPipelineRegistration) {
+      for (const field of ['L1', 'L2']) if (known(record[field])) view[field] = record[field];
+    }
     for (const field of ['standardCourse', 'standardUnitKey', 'standardUnit', 'subUnitKey', 'subUnit', 'rpmL4Namespace',
       'rpmPrimaryRecordId', 'familyKey', 'variantGroupKey', 'templateFamilyKey']) {
       view[field] = m[field] ?? record[field] ?? q[field] ?? null;
@@ -425,6 +430,12 @@
     // and image, but its answer/solution bytes changed after approval (labelled, never EXACT).
     view.metaBindingMode = displayProjection?.sourceBinding?.bindingMode || null;
     view.metaViewVersion = VERSION;
+    if (!generated && core?.hasCurrentTypeAmendment?.(record)) {
+      const directView = { ...view, problemTypeKey: record.metaHintPT, templateKey: record.metaHintTPL,
+        metaStatus: { ...view.metaStatus, problemTypeKey: 'CONFIRMED', templateKey: 'CONFIRMED' } };
+      if (view.verifiedEligible) strictViewsByTypeAmendment.set(directView, view);
+      return directView;
+    }
     return view;
   }
   const projectOriginal = record => project(record, false, null, []);
@@ -487,7 +498,8 @@
       }
       if (smallest) candidates = smallest;
     }
-    return candidates.filter(r => {
+    const profileCandidates = profile === 'VERIFIED' ? candidates.map(row => strictViewsByTypeAmendment.get(row) || row) : candidates;
+    return profileCandidates.filter(r => {
       if (profile === 'VERIFIED' ? !r.verifiedEligible : !r.directSelectable) return false;
       for (const field of ['sourceKind', 'standardCourse', 'standardUnitKey', 'subUnitKey', 'rpmSemanticStatus',
         'storageBucketKey', 'L1', 'L2', 'L3', 'L4', 'rpmL1', 'rpmL2', 'rpmL3', 'rpmL4',

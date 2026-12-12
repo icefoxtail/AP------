@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "protocol-older-b0313-sh11-02-fresh-intake-20261212",
+  "requestSha256": "b233a03246876a77f04147db60db8284c8af2b010740b03b58db1a61d40d5e3f",
+  "sourceArchiveFile": "original/middle/m2/2final/20_신흥중_2학기_기말_중2_기출.js",
+  "sourceBlobSha1": "ff53785a0ea9440656eb6659aaa14b5aa57a3f34",
+  "sourceRawSha256": "d681292d03c9384fc6d5e6b5556b7f2e05bb044dffb1f721029d86776863ecac",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 24,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex exact current circumcenter review with independent corroboration",
+      "evidenceRefs": [
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-review2-20261212/author.json",
+          "sha256": "cc2fc34dc70e897c756b67ec6da49a2464a45061ee1e09a52501d8df71c5870a"
+        },
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-review2-20261212/independent.json",
+          "sha256": "c181f4a6ad55be1fa4309b6964306a9c709ce1c7890d8b9f05e18a7b00053309"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
+          "sha256": "d8bee9e806e3481432b94a02c1ff95ee22bf3dbe71c66cb73d162dabddde2542"
+        },
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-fresh-intake-20261212/author.json",
+          "sha256": "8f03eee6a9c114dbb8f98c08a79b03e172f936ef25033941adeaecd840c13ffd"
+        },
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-fresh-intake-20261212/independent.json",
+          "sha256": "1c9a543831399a947e5b2258a648c98085ca5ea8e04ee863c7a05884c85923c8"
+        },
+        {
+          "path": "docs/operations/m2s2-four-slot-native-holds-20261115/E048/review.json",
+          "sha256": "46aa00f1f280e826326b1ae62227a660947232e8eea1bbe5bc7ca659a80dd047"
+        }
+      ],
+      "metadataReviewed": true,
+      "reviewPassCount": 2,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "L1": "삼각형의 성질",
+                "L2": "삼각형의 외심과 내심",
+                "L3": "삼각형의 외심·내심",
+                "L4": "삼각형의 외심",
+                "conceptClusterKey": "M2-05-TRIANGLE_PROPERTIES",
+                "conditionKeys": [],
+                "contentFingerprint": "d6d7e4d88b57ee094f16c598578313a0f76eb136432c1004799cd0fb56ea589f",
+                "courseKey": "M2-2",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "OA=OB=OC에서 밑각을 옮기고 ABC의 내각합을 세워 x를 구한다.",
+                "difficultyBoundaryFlag": "NONE",
+                "difficultyBucket": 2,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "NONE",
+                "legacyLevelCompatibility": "NORMAL",
+                "level": "중",
+                "primaryMethod": "외심의 등거리로 세 이등변삼각형 각 연결",
+                "problemTypeKey": "PT_TRIANGLE_CENTERS",
+                "sourceFingerprint": "d27f8bba6408944326fa60a614cd919d771afe032585979cafc30edfa2c6eeb3",
+                "standardCourse": "중2 수학",
+                "standardUnit": "도형의 성질",
+                "standardUnitKey": "M2-05",
+                "subUnit": "삼각형의 성질",
+                "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+                "templateKey": "TPL_TRIANGLE_CIRCUMCENTER"
+              },
+              "assets": [
+                {
+                  "exists": true,
+                  "file": "archive/assets/images/20_신흥중_2학기_기말_중2_기출/q11-problem.svg",
+                  "sha256": "5337c44f596f44c05ae27993e927d0e748750b405f854c304503fcc1ff4565f0"
+                },
+                {
+                  "exists": true,
+                  "file": "archive/assets/images/20_신흥중_2학기_기말_중2_기출/q11-solution.svg",
+                  "sha256": "222d20d3c5b7fae266efeeb4ac3d435f2be818c4674acf8c1de3a7b1f93d8b6e"
+                }
+              ],
+              "decisiveStep": "OA=OB=OC에서 밑각을 옮기고 ABC의 내각합을 세워 x를 구한다.",
+              "fieldReview": {
+                "classification": "외심의 반지름이 같으므로 중심각 BOC=120°, AOC=80°, AOB=160°이며 x=10°. 2015 M2-2 삼각형의 외심과 내심 D2.",
+                "difficulty": "외심의 등거리와 중심각 합이 직접 연결되는 D2."
+              },
+              "primaryMethod": "외심의 등거리로 세 이등변삼각형 각 연결",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "ff8f9d6f3b3a35cae6f3a0646b8c873bef08edb4c5bfa10ab6ca3b61c16ad35e",
+                "metadataRowSha256": "3dfb0f5db17c012a4b8eae792f415cb9b9a2a979cb9518c480e1d2b8c704f273",
+                "sourceCommit": "b21bbf5e768254bd6ba01a012d3e3989cbc89d20"
+              },
+              "priorSourceBlobSha1": "9d5efa4b80cac803283530dcf676efedfdff8486",
+              "priorSourceEvidence": {
+                "contentFingerprint": "c5ab82dd148661f3c47060937b107f4c7a4c3b8b87a32a3219032bd649e675c7",
+                "sourceFingerprint": "d7ef48817c3f2af6980a83cf9ad44e6f9dcbcf6cc7747309e1bedacdb2406b99",
+                "textFingerprint": "5d12e4f924bc122627195730da7fb9cbbbeadbeb9ba464e2724dc55a0b5131d0"
+              },
+              "questionUid": "qid_v1_a040c14783d9dc0bcbdd9a6fab5dee601d0812460dc1e4c51e54ce0c796fdb84",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "d27f8bba6408944326fa60a614cd919d771afe032585979cafc30edfa2c6eeb3"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "d6d7e4d88b57ee094f16c598578313a0f76eb136432c1004799cd0fb56ea589f"
+                  }
+                ],
+                "sourceGitBlobSha": "ff53785a0ea9440656eb6659aaa14b5aa57a3f34",
+                "textBindingFingerprint": "5d12e4f924bc122627195730da7fb9cbbbeadbeb9ba464e2724dc55a0b5131d0"
+              },
+              "sourceOrdinal": 11
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex older_middle independent scope reviewer",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "ff53785a0ea9440656eb6659aaa14b5aa57a3f34",
+          "sourceAfterSha256": "d681292d03c9384fc6d5e6b5556b7f2e05bb044dffb1f721029d86776863ecac",
+          "sourceArchiveFile": "original/middle/m2/2final/20_신흥중_2학기_기말_중2_기출.js"
+        },
+        "review": {
+          "author": "Codex scope36 independent request author",
+          "items": [
+            {
+              "after": {
+                "L1": "삼각형의 성질",
+                "L2": "삼각형의 외심과 내심",
+                "L3": "삼각형의 외심·내심",
+                "L4": "삼각형의 외심",
+                "conceptClusterKey": "M2-05-TRIANGLE_PROPERTIES",
+                "conditionKeys": [],
+                "contentFingerprint": "d6d7e4d88b57ee094f16c598578313a0f76eb136432c1004799cd0fb56ea589f",
+                "courseKey": "M2-2",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "OA=OB=OC에서 밑각을 옮기고 ABC의 내각합을 세워 x를 구한다.",
+                "difficultyBoundaryFlag": "NONE",
+                "difficultyBucket": 2,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "NONE",
+                "legacyLevelCompatibility": "NORMAL",
+                "level": "중",
+                "primaryMethod": "외심의 등거리로 세 이등변삼각형 각 연결",
+                "problemTypeKey": "PT_TRIANGLE_CENTERS",
+                "sourceFingerprint": "d27f8bba6408944326fa60a614cd919d771afe032585979cafc30edfa2c6eeb3",
+                "standardCourse": "중2 수학",
+                "standardUnit": "도형의 성질",
+                "standardUnitKey": "M2-05",
+                "subUnit": "삼각형의 성질",
+                "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+                "templateKey": "TPL_TRIANGLE_CIRCUMCENTER"
+              },
+              "assets": [
+                {
+                  "exists": true,
+                  "file": "archive/assets/images/20_신흥중_2학기_기말_중2_기출/q11-problem.svg",
+                  "sha256": "5337c44f596f44c05ae27993e927d0e748750b405f854c304503fcc1ff4565f0"
+                },
+                {
+                  "exists": true,
+                  "file": "archive/assets/images/20_신흥중_2학기_기말_중2_기출/q11-solution.svg",
+                  "sha256": "222d20d3c5b7fae266efeeb4ac3d435f2be818c4674acf8c1de3a7b1f93d8b6e"
+                }
+              ],
+              "decisiveStep": "OA=OB=OC에서 밑각을 옮기고 ABC의 내각합을 세워 x를 구한다.",
+              "fieldReview": {
+                "classification": "그림의 ∠OBC=30°, ∠OCA=50°이다. 외심의 세 반지름으로 OBC, OCA, OAB가 이등변이라 A=x+50°, B=x+30°, C=80°이고 x=10°다.",
+                "difficulty": "외심의 등거리에서 세 이등변삼각형 각을 연결하는 정형 2단계로 D2다."
+              },
+              "primaryMethod": "외심의 등거리로 세 이등변삼각형 각 연결",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "ff8f9d6f3b3a35cae6f3a0646b8c873bef08edb4c5bfa10ab6ca3b61c16ad35e",
+                "metadataRowSha256": "3dfb0f5db17c012a4b8eae792f415cb9b9a2a979cb9518c480e1d2b8c704f273",
+                "sourceCommit": "b21bbf5e768254bd6ba01a012d3e3989cbc89d20"
+              },
+              "priorSourceBlobSha1": "9d5efa4b80cac803283530dcf676efedfdff8486",
+              "priorSourceEvidence": {
+                "contentFingerprint": "c5ab82dd148661f3c47060937b107f4c7a4c3b8b87a32a3219032bd649e675c7",
+                "sourceFingerprint": "d7ef48817c3f2af6980a83cf9ad44e6f9dcbcf6cc7747309e1bedacdb2406b99",
+                "textFingerprint": "5d12e4f924bc122627195730da7fb9cbbbeadbeb9ba464e2724dc55a0b5131d0"
+              },
+              "questionUid": "qid_v1_a040c14783d9dc0bcbdd9a6fab5dee601d0812460dc1e4c51e54ce0c796fdb84",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "d27f8bba6408944326fa60a614cd919d771afe032585979cafc30edfa2c6eeb3"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "d6d7e4d88b57ee094f16c598578313a0f76eb136432c1004799cd0fb56ea589f"
+                  }
+                ],
+                "sourceGitBlobSha": "ff53785a0ea9440656eb6659aaa14b5aa57a3f34",
+                "textBindingFingerprint": "5d12e4f924bc122627195730da7fb9cbbbeadbeb9ba464e2724dc55a0b5131d0"
+              },
+              "sourceOrdinal": 11
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex older_middle independent scope reviewer",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "ff53785a0ea9440656eb6659aaa14b5aa57a3f34",
+          "sourceAfterSha256": "d681292d03c9384fc6d5e6b5556b7f2e05bb044dffb1f721029d86776863ecac",
+          "sourceArchiveFile": "original/middle/m2/2final/20_신흥중_2학기_기말_중2_기출.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "20_신흥중_2학기_기말_중2_기출",
+    "expectedQuestionCount": 24,
+    "expectedSourceBlobSha1": "ff53785a0ea9440656eb6659aaa14b5aa57a3f34",
+    "items": [
+      {
+        "after": {
+          "L1": "삼각형의 성질",
+          "L2": "삼각형의 외심과 내심",
+          "L3": "삼각형의 외심·내심",
+          "L4": "삼각형의 외심",
+          "conceptClusterKey": "M2-05-TRIANGLE_PROPERTIES",
+          "conditionKeys": [],
+          "contentFingerprint": "d6d7e4d88b57ee094f16c598578313a0f76eb136432c1004799cd0fb56ea589f",
+          "courseKey": "M2-2",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "OA=OB=OC에서 밑각을 옮기고 ABC의 내각합을 세워 x를 구한다.",
+          "difficultyBoundaryFlag": "NONE",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "integrationPattern": "NONE",
+          "legacyLevelCompatibility": "NORMAL",
+          "level": "중",
+          "primaryMethod": "외심의 등거리로 세 이등변삼각형 각 연결",
+          "problemTypeKey": "PT_TRIANGLE_CENTERS",
+          "sourceFingerprint": "d27f8bba6408944326fa60a614cd919d771afe032585979cafc30edfa2c6eeb3",
+          "standardCourse": "중2 수학",
+          "standardUnit": "도형의 성질",
+          "standardUnitKey": "M2-05",
+          "subUnit": "삼각형의 성질",
+          "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+          "templateKey": "TPL_TRIANGLE_CIRCUMCENTER"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [],
+          "contentFingerprint": "c5ab82dd148661f3c47060937b107f4c7a4c3b8b87a32a3219032bd649e675c7",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBoundaryFlag": "NONE",
+          "difficultyBucket": 2,
+          "difficultyConfidence": "medium",
+          "integrationPattern": "NONE",
+          "legacyLevelCompatibility": "NORMAL",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_TRIANGLE_CENTERS",
+          "sourceFingerprint": "d7ef48817c3f2af6980a83cf9ad44e6f9dcbcf6cc7747309e1bedacdb2406b99",
+          "standardCourse": "중2 수학",
+          "standardUnit": "삼각형과 사각형의 성질",
+          "standardUnitKey": "M2-05",
+          "subUnit": "도형의 성질",
+          "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+          "templateKey": "TPL_TRIANGLE_CIRCUMCENTER"
+        },
+        "evidenceRefs": [
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-review2-20261212/author.json",
+            "sha256": "cc2fc34dc70e897c756b67ec6da49a2464a45061ee1e09a52501d8df71c5870a"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-review2-20261212/independent.json",
+            "sha256": "c181f4a6ad55be1fa4309b6964306a9c709ce1c7890d8b9f05e18a7b00053309"
+          },
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
+            "sha256": "d8bee9e806e3481432b94a02c1ff95ee22bf3dbe71c66cb73d162dabddde2542"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-fresh-intake-20261212/author.json",
+            "sha256": "8f03eee6a9c114dbb8f98c08a79b03e172f936ef25033941adeaecd840c13ffd"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0313-sh11-02-fresh-intake-20261212/independent.json",
+            "sha256": "1c9a543831399a947e5b2258a648c98085ca5ea8e04ee863c7a05884c85923c8"
+          },
+          {
+            "path": "docs/operations/m2s2-four-slot-native-holds-20261115/E048/review.json",
+            "sha256": "46aa00f1f280e826326b1ae62227a660947232e8eea1bbe5bc7ca659a80dd047"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "d7ef48817c3f2af6980a83cf9ad44e6f9dcbcf6cc7747309e1bedacdb2406b99"
+        },
+        "questionUid": "qid_v1_a040c14783d9dc0bcbdd9a6fab5dee601d0812460dc1e4c51e54ce0c796fdb84",
+        "reason": "그림의 ∠OBC=30°, ∠OCA=50°이다. 외심의 세 반지름으로 OBC, OCA, OAB가 이등변이라 A=x+50°, B=x+30°, C=80°이고 x=10°다.",
+        "sourceOrdinal": 11,
+        "sourceReview": {
+          "reviewCommit": "dc7b9967a6a6e467fc60aefd639b9fd02a3c1076",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
+            "recordId": "M2-RPM-065",
+            "sha256": "d8bee9e806e3481432b94a02c1ff95ee22bf3dbe71c66cb73d162dabddde2542"
+          },
+          "curriculum": "2015",
+          "majorUnit": "삼각형의 성질",
+          "midUnit": "삼각형의 외심과 내심",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "M2-2"
+        }
+      }
+    ],
+    "requestId": "protocol-older-b0313-sh11-02-fresh-intake-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/middle/m2/2final/20_신흥중_2학기_기말_중2_기출.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_a040c14783d9dc0bcbdd9a6fab5dee601d0812460dc1e4c51e54ce0c796fdb84",
+      "sourceOrdinal": 11,
+      "sourceReviewSha256": "fd582a084eaf647081a13009c13457d4f548d272c48efc8afcaa0b9fc8d5b2ba",
+      "fingerprintRepairSha256": "e3ab6dba978971e310fe547122266b5d192e229fedb766e81731c1971d2139cc",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

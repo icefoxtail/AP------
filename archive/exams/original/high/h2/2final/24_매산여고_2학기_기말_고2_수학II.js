@@ -319,12 +319,13 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "속도 그래프와 시간축 사이의 부호 있는 넓이가 위치의 변화량이다. 출발점은 원점이므로\n$\\displaystyle x(t)=\\int_0^t v(s)\\,ds$이다.\n\n그림에서 $0\\le t\\le3$에서는 속도가 양수이고,\n$t=3$ 이후 $t=5$까지는 음수이다.\n$t=3$에서 위치가 가장 크며, 그 값이 $3$이다.\n\n높이를 $a$라고 하면 $0$에서 $3$까지의 넓이는\n$\\displaystyle x(3)=\\dfrac12\\cdot2\\cdot a+\\dfrac12\\cdot1\\cdot a$\n$=\\dfrac32a$이다.\n$\\dfrac32a=3$에서 $a=2$이다.\n\n$3$부터 $5$까지는 시간축 아래 두 삼각형의 넓이를 빼야 한다.\n$\\displaystyle\\int_3^5v(t)\\,dt$\n$\\displaystyle=-\\dfrac12\\cdot1\\cdot2-\\dfrac12\\cdot1\\cdot2$\n$=-2$이다.\n\n따라서\n$x(5)=x(3)-2=3-2=1$이므로\n정답은 ①이다.",
+    "solution": "속도 그래프와 시간축 사이의 부호 있는 넓이가 위치의 변화량이다. 출발점은 원점이므로\n$\\displaystyle x(t)=\\int_0^t v(s)\\,ds$이다.\n\n$0\\lt t\\lt3$과 $5\\lt t\\lt6$에서 속도는 양수이고, $3\\lt t\\lt5$에서는 음수이다.\n그래프의 부호 있는 넓이로 구한 위치는 $x(0)=0$, $x(3)=\\dfrac32a$, $x(5)=\\dfrac12a$, $x(6)=a$이다.\n위치는 각 구간에서 단조이고 모두 음이 아니므로, 원점에서 가장 먼 위치는 $x(3)=3$이다.\n\n높이를 $a$라고 하면 $0$에서 $3$까지의 넓이는\n$\\displaystyle x(3)=\\dfrac12\\cdot2\\cdot a+\\dfrac12\\cdot1\\cdot a$\n$=\\dfrac32a$이다.\n$\\dfrac32a=3$에서 $a=2$이다.\n\n$3$부터 $5$까지는 시간축 아래 두 삼각형의 넓이를 빼야 한다.\n$\\displaystyle\\int_3^5v(t)\\,dt$\n$\\displaystyle=-\\dfrac12\\cdot1\\cdot2-\\dfrac12\\cdot1\\cdot2$\n$=-2$이다.\n\n따라서\n$x(5)=x(3)-2=3-2=1$이므로\n정답은 ①이다.",
     "subUnitKey": "H15-M2-09-INTEGRAL_APPLICATION",
     "subUnit": "적분의 활용",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "image": "assets/images/24_매산여고_2학기_기말_고2_수학II/q11.png",
+    "imageAlt": "가로축이 t, 세로축이 v(t)인 그래프. (0, 0), (2, a), (4, -a), (6, a)를 이 순서로 선분으로 연결한다. 가로축과 만나는 중간 지점은 t=3과 t=5이다.",
     "solutionImage": "assets/images/24_매산여고_2학기_기말_고2_수학II/q11-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 속도 v(t) 그래프에서 시간축과 만나는 t=3, t=5와 꺾임점 t=2, 4를 표시하고, 시간축 위 두 삼각형(넓이 2, 1)은 파란색, 아래 두 삼각형(넓이 -1, -1)은 주황색으로 칠한 그림. t=3에서의 위치 x(3)=3도 적혀 있다.",
     "solutionImageCaption": "a=2일 때 t=0부터 3까지 부호 있는 넓이는 2+1=3이므로 x(3)=3이고, 3부터 5까지는 -1-1=-2이므로 x(5)=3-2=1이다. 정답 ①",
@@ -345,7 +346,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
-    "content": "곡선 $y=x|x-3|$와 $x$축 및 직선 $x=6$으로 둘러싸인 도형의 넓이를 구하면? [4.1점]",
+    "content": "곡선 $y=x|x-3|$와 $x$축 및 직선 $x=6$으로 둘러싸인 도형의 넓이를 구하면? [4.1점]<br><b>편집 주</b> $0\\le x\\le6$에서 곡선과 $x$축 사이에 생기는 두 부분의 넓이의 합을 구한다.",
     "choices": [
       "$3$",
       "$9$",

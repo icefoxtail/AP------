@@ -475,6 +475,9 @@ window.questionBank = [
     "solutionImageCaption": "cos_params",
     "solutionImageSize": "full",
     "solutionImageStatus": "asset_verified",
+    "image": "assets/images/23_한영고_1학기_중간_고2_대수/q13-problem.svg",
+    "imageAlt": "코사인 곡선의 최댓값은 3, 최솟값은 −1이다. x가 5π/8과 25π/8인 곳에서 연속으로 최댓값을 갖는다.",
+    "imageSize": "full",
     "content": "함수 $y = a \\cos b(x-c\\pi) + d$ 의 그래프를 보고 $5ab + 8cd$ 의 값을 구하시오. (단, $a>0, b>0, 0<c<1$) [4.5점]",
     "choices": [
       "9",
@@ -486,10 +489,11 @@ window.questionBank = [
     "answer": "③",
     "category": "삼각함수 그래프의 해석",
     "originalCategory": "삼각함수 그래프의 해석",
-    "standardCourse": "대수",
-    "standardUnitKey": "H22-A-04",
+    "standardCourse": "수학I",
+    "standardUnitKey": "H15-M1-06",
     "standardUnit": "삼각함수",
-    "standardUnitOrder": 4,
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "questionType": "",
     "layoutTag": "grid",
     "tags": [
@@ -505,7 +509,7 @@ window.questionBank = [
     "wide": false,
     "solution": "<b>[Logical Anchor]</b> 그래프의 마루(최대)와 골(최소)의 좌표를 통해 계수를 결정함.\\n$i)  a, d  결정$\\n최댓값 $M = 3$, 최솟값 $m = -1$ 이므로\\n$a = \\frac{M-m}{2} = \\frac{4}{2} = 2, \\ d = \\frac{M+m}{2} = \\frac{2}{2} = 1$\\n$ii) 주기 및  b  결정$\\n그래프에서 연속된 마루의 $x$좌표 차이를 조사하거나 주기를 파악함.\\n주기 $T = \\frac{5}{2}\\pi \\implies \\frac{2\\pi}{b} = \\frac{5}{2}\\pi \\implies b = \\frac{4}{5}$\\n$iii) 평행이동  c  결정$\\n첫 마루의 $x$좌표가 $\\frac{5}{8}\\pi$ 이므로 $x-c\\pi = 0$ 지점을 대조함.\\n$c = \\frac{5}{8}$\\n$iv) 최종 계산$\\n$5ab + 8cd = 5(2)(\\frac{4}{5}) + 8(\\frac{5}{8})(1) = 8 + 5 = 13$\\n$\\therefore 13$",
     "level": "중",
-    "subUnitKey": "H22-A-04-TRIGONOMETRIC_GRAPH",
+    "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate"
@@ -667,7 +671,7 @@ window.questionBank = [
   },
   {
     "id": 18,
-    "content": "[단답형 4] (가) $5^{a} = k^{b} = 7^{c}$, (나) $\\log b = \\log(5ac) - \\log(a+2c)$ 일 때, $k^{5}$ 의 값을 구하시오. [6점]",
+    "content": "[단답형 4] (가) $5^{a} = k^{b} = 7^{c}$, (나) $\\log b = \\log(5ac) - \\log(a+2c)$ 일 때, $k^{5}$의 값을 구하시오. (단, $k>0$이다.) [6점]",
     "choices": [
       " ",
       " ",
@@ -693,7 +697,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "<b>[Logical Anchor]</b> 지수 식을 상수로 두어 역수 관계를 유도한 후 로그 조건과 연립함.\\n$i) 역수 합 도출$\\n$b = \\frac{5ac}{a+2c} \\implies \\frac{1}{b} = \\frac{a+2c}{5ac} = \\frac{1}{5c} + \\frac{2}{5a}$\\n$ii) 로그 변환$\\n$5^a = k^b = 7^c = T$ 라 하면,\\n$a = \\log_5 T \\implies \\frac{1}{a} = \\log_T 5$\\n$b = \\log_k T \\implies \\frac{1}{b} = \\log_T k$\\n$c = \\log_7 T \\implies \\frac{1}{c} = \\log_T 7$\\n$iii) 관계식 대입$\\n$\\log_T k = \\frac{1}{5}\\log_T 7 + \\frac{2}{5}\\log_T 5$\\n$\\log_T k = \\log_T ( 7^{\\frac{1}{5}} \\cdot 5^{\\frac{2}{5}} ) = \\log_T ( 7 \\cdot 25 )^{\\frac{1}{5}} = \\log_T (175)^{\\frac{1}{5}}$\\n$k = (175)^{\\frac{1}{5}} \\implies k^5 = 175$\\n$\\therefore 175$",
+    "solution": "(나)의 로그가 정의되므로 $b>0$, $ac>0$, $a+2c>0$이다. $a,c$는 부호가 같고 $a+2c>0$이므로 $a,c>0$이다.\\n$i) 역수 합 도출$\\n$b = \\frac{5ac}{a+2c} \\implies \\frac{1}{b} = \\frac{a+2c}{5ac} = \\frac{1}{5c} + \\frac{2}{5a}$\\n$ii) 로그 변환$\\n$5^a = k^b = 7^c = T$라 하면 $T>1$이다. $k>0$이고 $k^b=T>1$이므로 $k\\ne 1$이다.\\n$a = \\log_5 T \\implies \\frac{1}{a} = \\log_T 5$\\n$b = \\log_k T \\implies \\frac{1}{b} = \\log_T k$\\n$c = \\log_7 T \\implies \\frac{1}{c} = \\log_T 7$\\n$iii) 관계식 대입$\\n$\\log_T k = \\frac{1}{5}\\log_T 7 + \\frac{2}{5}\\log_T 5$\\n$\\log_T k = \\log_T ( 7^{\\frac{1}{5}} \\cdot 5^{\\frac{2}{5}} ) = \\log_T ( 7 \\cdot 25 )^{\\frac{1}{5}} = \\log_T (175)^{\\frac{1}{5}}$\\n$k = (175)^{\\frac{1}{5}} \\implies k^5 = 175$\\n$\\therefore 175$",
     "level": "중",
     "subUnitKey": "H22-A-01-EXPONENT_LOG",
     "subUnit": "exponent log",

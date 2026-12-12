@@ -59,6 +59,22 @@ test("what a teacher screen reads survives the trimming; the proof paths and has
   assert.deepEqual(c.metadataAssignmentEvidence, sample()[2].metadataAssignmentEvidence, "a question the resolver reads keeps its whole value");
 });
 
+test("a reviewed revision keeps its source binding for ordinary unit search", () => {
+  const scope = { curriculumKey: "2015", courseKey: "수학(상)", L1: "다항식", L2: "다항식의 연산" };
+  const binding = { questionUid: "question-a", sourceFile: "original/high/h1/example.js", sourceOrdinal: 1,
+    sourceFingerprint: SHA("1"), assignmentFingerprint: SHA("2") };
+  const record = { ...binding, sourceStatus: "VERIFIED", sourceIntegrityStatus: "VERIFIED", identityStatus: "VERIFIED",
+    sourceGradeStatus: "VALID", metaProjection: { ...scope, displayOnly: true, projectionStatus: "DISPLAY_ONLY_SOURCE_BOUND",
+      sourceBinding: { ...binding, reviewedTextRevision: SHA("3"), evidenceRefs: ["private.json"] },
+      evidenceByField: { standardUnitKey: { status: "approved_source" }, subUnitKey: { status: "approved_source" } } } };
+  const [slim] = evidenceFor([record], new Set()).slimmed.records;
+  assert.equal(slim.metaProjection.sourceBinding.evidenceRefs, undefined);
+  assert.equal(core.matches(slim, scope, { useMode: "general" }), true);
+  assert.equal(core.matches(slim, scope), false);
+  assert.equal(core.matches({ ...slim, assignmentFingerprint: SHA("4") }, scope, { useMode: "general" }), false);
+  assert.equal(core.matches({ ...slim, sourceIssueHold: true }, scope, { useMode: "general" }), false);
+});
+
 test("an evidence file that does not belong to the catalog is refused", () => {
   const { text, decoded } = evidenceFor(sample(), new Set());
   assert.throws(() => lib.mergeEvidence(decoded, () => text + " "), /CATALOG_EVIDENCE_SHA256_MISMATCH/);

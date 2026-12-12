@@ -229,6 +229,10 @@ window.questionBank = [
     "solutionImageSize": "full"
   },
   {
+    "solutionImage": "assets/images/26_삼산중_1학기_중간_중3_유사2/q6-solution.svg",
+    "solutionImageAlt": "수직선의 다섯 점은 왼쪽부터 1/4, 1/2, 1, 5/4, 25/16이다. 1/4의 제곱근은 원래 수보다 크고 25/16의 제곱근은 원래 수보다 작으며 두 제곱근은 모두 원래 수와 1 사이에 놓인다.",
+    "solutionImageCaption": "예를 들어 a=1/4, b=25/16이면 a, √a, 1, √b, b는 차례로 1/4, 1/2, 1, 5/4, 25/16이다. 제곱근은 각각 원래 수와 1 사이에 놓인다.",
+    "solutionImageSize": "full",
     "id": 6,
     "category": "실수와 그 계산",
     "standardCourse": "중3-1",

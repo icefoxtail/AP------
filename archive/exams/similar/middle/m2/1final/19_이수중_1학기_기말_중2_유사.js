@@ -116,7 +116,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x + y = 5 \\ x - y = 1 \\end{cases}$의 해는?",
+    "content": "연립방정식 $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$의 해는?",
     "choices": [
       "$x = 1, ; y = 4$",
       "$x = 2, ; y = 3$",
@@ -162,7 +162,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 3(x - y) = 3 - a \\ x + 2y = 14 \\end{cases}$의 해를 구했더니 $y$의 값이 $x$의 값의 $3$배이었다. 이때, $a$의 값은?",
+    "content": "연립방정식 $\\begin{cases} 3(x - y) = 3 - a \\\\ x + 2y = 14 \\end{cases}$의 해를 구했더니 $y$의 값이 $x$의 값의 $3$배이었다. 이때, $a$의 값은?",
     "choices": [
       "$12$",
       "$15$",
@@ -209,7 +209,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 0.2x - 0.1y = -0.8 \\ \\dfrac{x}{2} + \\dfrac{y}{4} = 0 \\end{cases}$의 해를 $(p, q)$라고 할 때, $pq$의 값을 구하면?",
+    "content": "연립방정식 $\\begin{cases} 0.2x - 0.1y = -0.8 \\\\ \\dfrac{x}{2} + \\dfrac{y}{4} = 0 \\end{cases}$의 해를 $(p, q)$라고 할 때, $pq$의 값을 구하면?",
     "choices": [
       "$8$",
       "$4$",
@@ -773,7 +773,7 @@ window.questionBank = [
       "일차함수와 일차방정식의 관계"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} ax + y = 5 \\ x - by = -7 \\end{cases}$에서 두 일차방정식의 그래프의 교점의 좌표가 $(2, -3)$일 때, $a + b$의 값은?",
+    "content": "연립방정식 $\\begin{cases} ax + y = 5 \\\\ x - by = -7 \\end{cases}$에서 두 일차방정식의 그래프의 교점의 좌표가 $(2, -3)$일 때, $a + b$의 값은?",
     "choices": [
       "$-2$",
       "$-1$",
@@ -909,7 +909,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 3x + 2y = 12 \\ x - 3y = -7 \\end{cases}$의 해를 구하고, 해를 구하는 풀이과정을 쓰시오.",
+    "content": "연립방정식 $\\begin{cases} 3x + 2y = 12 \\\\ x - 3y = -7 \\end{cases}$의 해를 구하고, 해를 구하는 풀이과정을 쓰시오.",
     "choices": [],
     "answer": "$x = 2, ; y = 3$",
     "solution": "둘째 식의 양변에 $3$을 곱하면 $3x - 9y = -21$ 첫째 식에서 이 식을 빼면 $11y = 33 \\implies y = 3$ $x - 3(3) = -7 \\implies x = 2$ $\\therefore x = 2, ; y = 3$",

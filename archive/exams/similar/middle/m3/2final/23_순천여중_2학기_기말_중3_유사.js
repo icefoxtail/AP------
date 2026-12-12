@@ -591,7 +591,7 @@ window.questionBank = [
     "wide": false,
     "points": 5,
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
-    "content": "다음은 학생 $8$명이 줄넘기 이단뛰기를 성공한 횟수를 조사한 자료이다. 이 자료의 최빈값이 $10$회일 때, 중앙값을 구하면? [5점]\n\n<div class=\"box\">\n<p style=\"text-align:right;\">(단위: 회)</p>\n<p>$7,\\quad 10,\\quad 5,\\quad 13,\\quad x,\\quad 9,\\quad 10,\\quad 7$</p>\n</div>",
+    "content": "다음은 학생 $8$명이 줄넘기 이단뛰기를 성공한 횟수를 조사한 자료이다. 이 자료의 유일한 최빈값이 $10$회일 때, 중앙값을 구하면? [5점]\n\n<div class=\"box\">\n<p style=\"text-align:right;\">(단위: 회)</p>\n<p>$7,\\quad 10,\\quad 5,\\quad 13,\\quad x,\\quad 9,\\quad 10,\\quad 7$</p>\n</div>",
     "choices": [
       "$7.5$회",
       "$8$회",

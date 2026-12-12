@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "protocol-older-middle-b0341-hy22-02-current-20261212",
+  "requestSha256": "a30c662d625b8d51de25e12541e06552123c3d686858bbf96d3ddda41e630fcc",
+  "sourceArchiveFile": "original/middle/m2/2mid/24_향림중_2학기_중간_중2_수학.js",
+  "sourceBlobSha1": "5e1be6d95a2f8bf3bd55321278b8ac5c889ea545",
+  "sourceRawSha256": "2791bea28224dc0294e1114f89ec7524881923c4d6d491e3dca6aa9e0730f929",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 24,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex closeout independent review",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.parent-labels.json",
+          "sha256": "0eb5014e86f510359e7a5d68572874a6344f0b3a8147f846fb84c9e707a32fbf"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fef2b6027f27-8c95c5a1.json",
+          "sha256": "6cf2b1d9016b3efcc2be2819ee22d024592a0a40bcabee51a3e9b93743867591"
+        },
+        {
+          "path": "archive/assets/images/24_향림중_2학기_중간_중2_수학/q22-problem-visual-v2.svg",
+          "sha256": "53e1b8388ab984ac536a0d8b333c6a986f3ddb8e533e2db9be7d3658ed96db69"
+        },
+        {
+          "path": "archive/assets/images/24_향림중_2학기_중간_중2_수학/q22-solution.svg",
+          "sha256": "e066142da1879e07ab8e78f798d617e77c19f8c75579fbe83e05af66303ecb5e"
+        }
+      ],
+      "metadataReviewed": true,
+      "reviewPassCount": 2,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [
+                  "COND_RANGE"
+                ],
+                "contentFingerprint": "323fffb459f49a0b1e807a4ff65c3162aa7a920fb724ccb9bfee2aefcc023588",
+                "courseKey": "M2-1",
+                "crossConceptKeys": [
+                  "CC_SPEED_DISTANCE_TIME",
+                  "CC_AREA"
+                ],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "점 Q가 A에 도착하는6초까지 이동 거리를x와3x로 나타내고, 사다리꼴 넓이8x+72가96이 되는x=3을 구한다.",
+                "difficultyBucket": 3,
+                "difficultyConfidence": "high",
+                "integrationPattern": "SEQUENTIAL",
+                "level": "상",
+                "primaryMethod": "등속 이동점이 만드는 넓이의 일차함수 모델",
+                "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+                "sourceFingerprint": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025",
+                "standardCourse": "중2 수학",
+                "standardUnit": "일차함수와 그래프",
+                "standardUnitKey": "M2-04",
+                "subUnit": "일차함수와 일차방정식의 관계",
+                "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+                "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA"
+              },
+              "before": {
+                "L1": null,
+                "L2": null,
+                "L3": null,
+                "L4": null,
+                "conditionKeys": null,
+                "contentFingerprint": "1cfffcdd1f2f038134458f0441b86ebee2b16a5feeaff4ebafe6b288093e4095",
+                "courseKey": null,
+                "crossConceptKeys": null,
+                "curriculum": null,
+                "curriculumKey": null,
+                "decisiveStep": null,
+                "difficultyBucket": 3,
+                "difficultyConfidence": "medium",
+                "integrationPattern": null,
+                "level": null,
+                "primaryMethod": null,
+                "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+                "sourceFingerprint": "3f355192e02d261d9523112c95a3200909e451ad8dc5e08ab557e26adb76b743",
+                "standardCourse": "중2 수학",
+                "standardUnit": "일차함수와 그래프",
+                "standardUnitKey": "M2-04",
+                "subUnit": "일차함수와 일차방정식의 관계",
+                "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+                "templateKey": ""
+              },
+              "decisiveStep": "Q가 A까지 가는 최대 시간은 18/3=6초이다. DQ=3x, PC=18−x와 높이 8에서 y=(18+2x)×4=72+8x. y=96이면 x=3초이고 0<x≤6이다.",
+              "fieldReview": {
+                "classification": "현행 그림의 직사각형은 18×8이고 PC=18−x, DQ=3x이다. 0<x≤6이고 y=72+8x이므로 y=96에서 x=3초다. M2-04 일차함수와 일차방정식의 관계에 속한다.",
+                "difficulty": "속력으로 두 길이를 표현하고 사다리꼴 넓이의 일차함수를 만든 뒤 시간을 구한다. 기존 넓이·속력과 범위의 순차 결합이며 난이도 3."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fef2b6027f27-8c95c5a1.json",
+                  "sha256": "6cf2b1d9016b3efcc2be2819ee22d024592a0a40bcabee51a3e9b93743867591"
+                },
+                "identityRowSha256": "4d31fd4cf2f0cdaec66d9b9fec1589ab0e7d192038d80b63f5024112929bf860",
+                "metadataRowSha256": "2f142e1d294cd0d7275198cb91975b970bf263836f475d2d9bca396f5b630674",
+                "sourceCommit": "543990c276a2cf196a82f1163e2c98c733e18e96"
+              },
+              "priorSourceBlobSha1": "ed037b1decc9fcabdb6cb34ec9d38b8e5ba1d497",
+              "priorSourceEvidence": {
+                "contentFingerprint": "1cfffcdd1f2f038134458f0441b86ebee2b16a5feeaff4ebafe6b288093e4095",
+                "sourceFingerprint": "3f355192e02d261d9523112c95a3200909e451ad8dc5e08ab557e26adb76b743",
+                "textFingerprint": "eaf058ade094448e26a3c2e1897650a47fe80a92dd1105a5c1ec1835fa790a5b"
+              },
+              "questionUid": "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "323fffb459f49a0b1e807a4ff65c3162aa7a920fb724ccb9bfee2aefcc023588"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025"
+                  }
+                ],
+                "sourceGitBlobSha": "5e1be6d95a2f8bf3bd55321278b8ac5c889ea545"
+              },
+              "sourceOrdinal": 22
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex closeout independent review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "5e1be6d95a2f8bf3bd55321278b8ac5c889ea545",
+          "sourceAfterSha256": "2791bea28224dc0294e1114f89ec7524881923c4d6d491e3dca6aa9e0730f929",
+          "sourceArchiveFile": "original/middle/m2/2mid/24_향림중_2학기_중간_중2_수학.js"
+        },
+        "review": {
+          "author": "Codex older-middle protocol author",
+          "items": [
+            {
+              "after": {
+                "conditionKeys": [
+                  "COND_RANGE"
+                ],
+                "contentFingerprint": "323fffb459f49a0b1e807a4ff65c3162aa7a920fb724ccb9bfee2aefcc023588",
+                "courseKey": "M2-1",
+                "crossConceptKeys": [
+                  "CC_SPEED_DISTANCE_TIME",
+                  "CC_AREA"
+                ],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "점 Q가 A에 도착하는6초까지 이동 거리를x와3x로 나타내고, 사다리꼴 넓이8x+72가96이 되는x=3을 구한다.",
+                "difficultyBucket": 3,
+                "difficultyConfidence": "high",
+                "integrationPattern": "SEQUENTIAL",
+                "level": "상",
+                "primaryMethod": "등속 이동점이 만드는 넓이의 일차함수 모델",
+                "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+                "sourceFingerprint": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025",
+                "standardCourse": "중2 수학",
+                "standardUnit": "일차함수와 그래프",
+                "standardUnitKey": "M2-04",
+                "subUnit": "일차함수와 일차방정식의 관계",
+                "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+                "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA"
+              },
+              "before": {
+                "L1": null,
+                "L2": null,
+                "L3": null,
+                "L4": null,
+                "conditionKeys": null,
+                "contentFingerprint": "1cfffcdd1f2f038134458f0441b86ebee2b16a5feeaff4ebafe6b288093e4095",
+                "courseKey": null,
+                "crossConceptKeys": null,
+                "curriculum": null,
+                "curriculumKey": null,
+                "decisiveStep": null,
+                "difficultyBucket": 3,
+                "difficultyConfidence": "medium",
+                "integrationPattern": null,
+                "level": null,
+                "primaryMethod": null,
+                "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+                "sourceFingerprint": "3f355192e02d261d9523112c95a3200909e451ad8dc5e08ab557e26adb76b743",
+                "standardCourse": "중2 수학",
+                "standardUnit": "일차함수와 그래프",
+                "standardUnitKey": "M2-04",
+                "subUnit": "일차함수와 일차방정식의 관계",
+                "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+                "templateKey": ""
+              },
+              "decisiveStep": "Q가 A까지 가는 최대 시간은 18/3=6초이다. DQ=3x, PC=18−x와 높이 8에서 y=(18+2x)×4=72+8x. y=96이면 x=3초이고 0<x≤6이다.",
+              "fieldReview": {
+                "classification": "움직인 거리로 사다리꼴 두 밑변의 일차식을 세우고 넓이 조건과 연립",
+                "difficulty": "공식 판정 3단계. Q가 A까지 가는 최대 시간은 18/3=6초이다. DQ=3x, PC=18−x와 높이 8에서 y=(18+2x)×4=72+8x. y=96이면 x=3초이고 0<x≤6이다."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fef2b6027f27-8c95c5a1.json",
+                  "sha256": "6cf2b1d9016b3efcc2be2819ee22d024592a0a40bcabee51a3e9b93743867591"
+                },
+                "identityRowSha256": "4d31fd4cf2f0cdaec66d9b9fec1589ab0e7d192038d80b63f5024112929bf860",
+                "metadataRowSha256": "2f142e1d294cd0d7275198cb91975b970bf263836f475d2d9bca396f5b630674",
+                "sourceCommit": "543990c276a2cf196a82f1163e2c98c733e18e96"
+              },
+              "priorSourceBlobSha1": "ed037b1decc9fcabdb6cb34ec9d38b8e5ba1d497",
+              "priorSourceEvidence": {
+                "contentFingerprint": "1cfffcdd1f2f038134458f0441b86ebee2b16a5feeaff4ebafe6b288093e4095",
+                "sourceFingerprint": "3f355192e02d261d9523112c95a3200909e451ad8dc5e08ab557e26adb76b743",
+                "textFingerprint": "eaf058ade094448e26a3c2e1897650a47fe80a92dd1105a5c1ec1835fa790a5b"
+              },
+              "questionUid": "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "323fffb459f49a0b1e807a4ff65c3162aa7a920fb724ccb9bfee2aefcc023588"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025"
+                  }
+                ],
+                "sourceGitBlobSha": "5e1be6d95a2f8bf3bd55321278b8ac5c889ea545"
+              },
+              "sourceOrdinal": 22
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex closeout independent review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "5e1be6d95a2f8bf3bd55321278b8ac5c889ea545",
+          "sourceAfterSha256": "2791bea28224dc0294e1114f89ec7524881923c4d6d491e3dca6aa9e0730f929",
+          "sourceArchiveFile": "original/middle/m2/2mid/24_향림중_2학기_중간_중2_수학.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "24_향림중_2학기_중간_중2_수학",
+    "expectedQuestionCount": 24,
+    "expectedSourceBlobSha1": "5e1be6d95a2f8bf3bd55321278b8ac5c889ea545",
+    "items": [
+      {
+        "after": {
+          "conditionKeys": [
+            "COND_RANGE"
+          ],
+          "contentFingerprint": "323fffb459f49a0b1e807a4ff65c3162aa7a920fb724ccb9bfee2aefcc023588",
+          "courseKey": "M2-1",
+          "crossConceptKeys": [
+            "CC_SPEED_DISTANCE_TIME",
+            "CC_AREA"
+          ],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "점 Q가 A에 도착하는6초까지 이동 거리를x와3x로 나타내고, 사다리꼴 넓이8x+72가96이 되는x=3을 구한다.",
+          "difficultyBucket": 3,
+          "difficultyConfidence": "high",
+          "integrationPattern": "SEQUENTIAL",
+          "level": "상",
+          "primaryMethod": "등속 이동점이 만드는 넓이의 일차함수 모델",
+          "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+          "sourceFingerprint": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025",
+          "standardCourse": "중2 수학",
+          "standardUnit": "일차함수와 그래프",
+          "standardUnitKey": "M2-04",
+          "subUnit": "일차함수와 일차방정식의 관계",
+          "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+          "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.parent-labels.json",
+          "sha256": "0eb5014e86f510359e7a5d68572874a6344f0b3a8147f846fb84c9e707a32fbf"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conditionKeys": null,
+          "contentFingerprint": "1cfffcdd1f2f038134458f0441b86ebee2b16a5feeaff4ebafe6b288093e4095",
+          "courseKey": null,
+          "crossConceptKeys": null,
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 3,
+          "difficultyConfidence": "medium",
+          "integrationPattern": null,
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+          "sourceFingerprint": "3f355192e02d261d9523112c95a3200909e451ad8dc5e08ab557e26adb76b743",
+          "standardCourse": "중2 수학",
+          "standardUnit": "일차함수와 그래프",
+          "standardUnitKey": "M2-04",
+          "subUnit": "일차함수와 일차방정식의 관계",
+          "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+          "templateKey": ""
+        },
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.parent-labels.json",
+            "sha256": "0eb5014e86f510359e7a5d68572874a6344f0b3a8147f846fb84c9e707a32fbf"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fef2b6027f27-8c95c5a1.json",
+            "sha256": "6cf2b1d9016b3efcc2be2819ee22d024592a0a40bcabee51a3e9b93743867591"
+          },
+          {
+            "path": "archive/assets/images/24_향림중_2학기_중간_중2_수학/q22-problem-visual-v2.svg",
+            "sha256": "53e1b8388ab984ac536a0d8b333c6a986f3ddb8e533e2db9be7d3658ed96db69"
+          },
+          {
+            "path": "archive/assets/images/24_향림중_2학기_중간_중2_수학/q22-solution.svg",
+            "sha256": "e066142da1879e07ab8e78f798d617e77c19f8c75579fbe83e05af66303ecb5e"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "3f355192e02d261d9523112c95a3200909e451ad8dc5e08ab557e26adb76b743"
+        },
+        "questionUid": "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
+        "reason": "Q가 A까지 가는 최대 시간은 18/3=6초이다. DQ=3x, PC=18−x와 높이 8에서 y=(18+2x)×4=72+8x. y=96이면 x=3초이고 0<x≤6이다.",
+        "sourceOrdinal": 22,
+        "sourceReview": {
+          "reviewCommit": "60ede1aea2a1f50edf304dac75fe1df164411f3d",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "registryChanges": [
+      {
+        "after": {
+          "aliases": [],
+          "canonicalLabelKo": "움직이는 두 점과 사다리꼴 넓이",
+          "definition": "직사각형의 서로 마주 보는 두 변을 따라 움직이는 점으로 생기는 사다리꼴의 두 밑변을 시간의 일차식으로 표현한다. 넓이의 일차함수를 세우고 필요한 시간이나 넓이를 결정한다.",
+          "internalSkeleton": "직사각형의 서로 마주 보는 두 변을 따라 움직이는 점으로 생기는 사다리꼴의 두 밑변을 시간의 일차식으로 표현한다. 넓이의 일차함수를 세우고 필요한 시간이나 넓이를 결정한다.",
+          "ownerPack": "MIDDLE2",
+          "parentProblemTypeKey": "PT_M2_LINEAR_FUNCTION",
+          "sourceUnit": "M2-04",
+          "status": "ACTIVE",
+          "supportingItemCount": 1,
+          "supportingQuestionUids": [
+            "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f"
+          ],
+          "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA"
+        },
+        "before": null,
+        "collection": "templates",
+        "evidenceRefs": [
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.parent-labels.json",
+            "sha256": "0eb5014e86f510359e7a5d68572874a6344f0b3a8147f846fb84c9e707a32fbf"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fef2b6027f27-8c95c5a1.json",
+            "sha256": "6cf2b1d9016b3efcc2be2819ee22d024592a0a40bcabee51a3e9b93743867591"
+          },
+          {
+            "path": "archive/assets/images/24_향림중_2학기_중간_중2_수학/q22-problem-visual-v2.svg",
+            "sha256": "53e1b8388ab984ac536a0d8b333c6a986f3ddb8e533e2db9be7d3658ed96db69"
+          },
+          {
+            "path": "archive/assets/images/24_향림중_2학기_중간_중2_수학/q22-solution.svg",
+            "sha256": "e066142da1879e07ab8e78f798d617e77c19f8c75579fbe83e05af66303ecb5e"
+          }
+        ],
+        "match": {
+          "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA"
+        },
+        "path": "archive/data/meta-foundation/canonical/packs/middle2/taxonomy.json"
+      }
+    ],
+    "requestId": "protocol-older-middle-b0341-hy22-02-current-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/middle/m2/2mid/24_향림중_2학기_중간_중2_수학.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
+      "sourceOrdinal": 22,
+      "sourceReviewSha256": "2a4eb238d6beed4c286bd3549de86105f0e480d16442f359608eba88da9bb041",
+      "fingerprintRepairSha256": "490396803dd07c647bef7f5dcba16ec5d7bc77f0ec3d00f5d389c1fc4b9e9149",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

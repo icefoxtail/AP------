@@ -591,24 +591,23 @@
               "value": 60,
               "label": "60",
               "factRole": "GIVEN"
-            },
-            {
-              "id": "rightCross",
-              "refs": [
-                "A",
-                "E",
-                "D"
-              ],
-              "value": 90,
-              "noLabel": true,
-              "factRole": "GIVEN"
             }
           ]
         },
         "hiddenPointNames": [
           "E"
         ],
-        "hiddenPointStyle": "NONE"
+        "hiddenPointStyle": "NONE",
+        "rightAngles": [
+          {
+            "id": "rightCross",
+            "refs": [
+              "A",
+              "E",
+              "D"
+            ]
+          }
+        ]
       }
     },
     {
@@ -992,28 +991,27 @@
               "value": 60,
               "label": "60",
               "factRole": "GIVEN"
-            },
-            {
-              "id": "rightCross",
-              "refs": [
-                "A",
-                "E",
-                "D"
-              ],
-              "value": 90,
-              "noLabel": true,
-              "factRole": "GIVEN"
             }
           ]
         },
         "hiddenPointNames": [
           "E"
         ],
-        "hiddenPointStyle": "NONE"
+        "hiddenPointStyle": "NONE",
+        "rightAngles": [
+          {
+            "id": "rightCross",
+            "refs": [
+              "A",
+              "E",
+              "D"
+            ]
+          }
+        ]
       }
     }
   ],
-  "caption": "네 점 A, B, C, D의 원 위 공존 여부를 판별하기 위한 원본 다섯 보기 도형",
+  "caption": "네 점이 한 원 위에 있는지 판별하는 다섯 보기",
   "sourceQuote": "다음 그림에서 네 점 $A$, $B$, $C$, $D$가 한 원 위에 있는 것은? [4점]",
   "sourceConditions": [
     {
@@ -1022,9 +1020,18 @@
       "mappedTo": [
         "panels"
       ]
+    },
+    {
+      "id": "second-choice-angle",
+      "condition": "보기 ②에서 각 ADC는 75도, 각 ACD는 40도, 각 DBC는 65도이다.",
+      "mappedTo": [
+        "panels.1.plan.planeMarks.angles"
+      ]
     }
   ],
   "newVisualInformation": [
     "각 보기의 선분·교차 직각·주어진 각도만 배치하고 정답 표시는 넣지 않음"
-  ]
+  ],
+  "figureRole": "problem",
+  "accessibilityDescription": "① 각 BAC는 70도, 각 BDC는 75도. ② 각 ADC는 75도, 각 ACD는 40도, 각 DBC는 65도. ③ AC와 BD는 수직이고, 각 ABD는 35도, 각 BDC는 60도. ④ 각 BAC와 각 ACB는 55도, 각 ADB는 35도. ⑤ AC와 BD는 수직이고, 각 BAC는 25도, 각 ACD는 60도."
 }

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "archive-standard-scope-amendment-review-v1",
+  "role": "AUTHOR",
+  "reviewer": "codex-exec-type-check",
+  "sourceArchiveFile": "original/middle/m2/2final/22_연향중_2학기_기말_중2_기출.js",
+  "records": [
+    {
+      "questionUid": "qid_v1_e8cf38e9a17b419579c8a3a7041d51c952a1fb5228bd31d3e519558889f6b9f6",
+      "sourceOrdinal": 21,
+      "textBindingFingerprint": "e434685564be4a061143b68a5035111d3c4116fd36fcd96567ceca5e1edea054",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06"
+      },
+      "before": {
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음"
+      },
+      "after": {
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-TRIANGLE_SIMILARITY",
+        "subUnit": "삼각형의 닮음 조건과 대응변의 길이"
+      },
+      "rationale": "접은 결과 AE=AD=10이고 AB=6, 따라서 BE=8, CE=2다. 직각 두 개와 AE⊥EF, AB⊥CE에 의해 AA로 △ABE∼△ECF이고, 대응변 AB:EC=AE:EF에서 EF=10/3이다. 닮음 조건과 대응변의 길이가 실제 요구이므로 M2-06-TRIANGLE_SIMILARITY를 선택하고 기존 승인 PT/TPL을 유지한다."
+    }
+  ],
+  "provenance": {
+    "sourceBlobSha1": "f4c9cbd6d5a4d96402fb6b0126f81a3eb1a63484",
+    "sourceRawSha256": "d7bd21e09edac9aac7b6f81681cbed04c7667e395af4529364b65184955c54b6",
+    "sourceMetadataShard": "archive/data/question-metadata/v1/aa46c012d02780169d1cc9b6c9260aca9371597c2c7ff36ca26a7936529fcfbf.json",
+    "sourceCount": 23,
+    "priorScopeStateSha256": "679e876e4d932a24ff09a1de1c0bb1052a92bc413439e40416f1f05075bd1917",
+    "priorTypeStateSha256": "ca52caa7aa1bcd2978174b5001edbf1d3a39fd8c83c5fe86e6cbd7ca150048d0",
+    "studentSha256": "c83cec4d11edc635e7cc5024552c4f53f2744589c1537b383fb445741880b5d1",
+    "assets": [
+      {
+        "path": "archive/assets/images/22_연향중_2학기_기말_중2_기출/q21.png",
+        "sha256": "9f23dfb0945f7918f853a67946c29272b2da761bc5d3d31d1f08ef6638fcacd4"
+      }
+    ],
+    "authorities": {
+      "scopeMaster": {
+        "path": "archive/data/master_tables/js_archive_tag_master.json",
+        "keys": [
+          [
+            "M2-06",
+            "도형의 닮음",
+            "active"
+          ],
+          [
+            "M2-06-TRIANGLE_SIMILARITY",
+            "삼각형의 닮음 조건과 대응변의 길이",
+            "active"
+          ]
+        ]
+      },
+      "typeDefinition": {
+        "path": "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+        "pt": {
+          "key": "PT_TRIANGLE_SIMILARITY",
+          "label": "삼각형의 닮음",
+          "definition": "AA·SAS·SSS 등 삼각형의 닮음 성립 또는 판정 자체가 decisive step인 유형.",
+          "status": "ACTIVE"
+        },
+        "tpl": {
+          "key": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+          "label": "삼각형 닮음의 활용",
+          "definition": "성립한 삼각형 닮음으로 길이·넓이 등 목표값을 계산한다.",
+          "status": "ACTIVE",
+          "parent": "PT_TRIANGLE_SIMILARITY"
+        }
+      },
+      "activeBinding": {
+        "path": "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+        "sha256": "a7d48c8dce5d6b18236b528517db53dd7d0f1031a96be51c986aa2f16871e6e5",
+        "ownerPack": "MIDDLE_GEOMETRY",
+        "priorSupport": false
+      },
+      "courseAliasRelation": "same",
+      "rpmEvidence": {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
+        "rows": [
+          [
+            "M2-RPM-238",
+            "DIRECT_ACTIVE",
+            "ACTIVE",
+            {
+              "majorUnit": "도형의 닮음과 피타고라스 정리",
+              "midUnit": "도형의 닮음",
+              "l3": "닮음의 활용",
+              "l4": "길이"
+            }
+          ]
+        ]
+      }
+    }
+  }
+}

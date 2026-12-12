@@ -70,7 +70,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 3x + 2y = 5 \\ 5x - 3y = 21 \\end{cases}$의 해 $x$, $y$의 합 $x + y$는?",
+    "content": "연립일차방정식 $\\begin{cases} 3x + 2y = 5 \\\\ 5x - 3y = 21 \\end{cases}$의 해 $x$, $y$의 합 $x + y$는?",
     "choices": [
       "$-3$",
       "$-2$",
@@ -118,10 +118,10 @@ window.questionBank = [
     "wide": false,
     "content": "다음 중 해가 무수히 많은 연립일차방정식은?",
     "choices": [
-      "$\\begin{cases} -3x + 6y = 9 \\ 3 - 2y = -x \\end{cases}$",
-      "$\\begin{cases} 2x - y = 3 \\ 3x + 4y = -1 \\end{cases}$",
-      "$\\begin{cases} 4x - 2y = 5 \\ 8x - 4y = 7 \\end{cases}$",
-      "$\\begin{cases} 3x - 6y = -3 \\ -6x + 12y = 5 \\end{cases}$",
+      "$\\begin{cases} -3x + 6y = 9 \\\\ 3 - 2y = -x \\end{cases}$",
+      "$\\begin{cases} 2x - y = 3 \\\\ 3x + 4y = -1 \\end{cases}$",
+      "$\\begin{cases} 4x - 2y = 5 \\\\ 8x - 4y = 7 \\end{cases}$",
+      "$\\begin{cases} 3x - 6y = -3 \\\\ -6x + 12y = 5 \\end{cases}$",
       "$2x + 3y = 5x - 6y = 7$"
     ],
     "answer": "①",
@@ -209,7 +209,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 4x - ay = b \\ ax + 2y = 12 - b \\end{cases}$의 해가 $(2, -5)$라고 할 때, $a + b$는?",
+    "content": "연립일차방정식 $\\begin{cases} 4x - ay = b \\\\ ax + 2y = 12 - b \\end{cases}$의 해가 $(2, -5)$라고 할 때, $a + b$는?",
     "choices": [
       "$12$",
       "$14$",
@@ -256,7 +256,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "다음 두 연립일차방정식의 해가 같을 때, $a + b$의 값을 구하면? $$\\begin{cases} ax - 2y = 28 \\ y = 10 - 3x \\end{cases} \\qquad \\begin{cases} -2x + by = 12 \\ 5x + 2y = 14 \\end{cases}$$",
+    "content": "다음 두 연립일차방정식의 해가 같을 때, $a + b$의 값을 구하면? $$\\begin{cases} ax - 2y = 28 \\\\ y = 10 - 3x \\end{cases} \\qquad \\begin{cases} -2x + by = 12 \\\\ 5x + 2y = 14 \\end{cases}$$",
     "choices": [
       "$-3$",
       "$-1$",
@@ -303,7 +303,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 4x - 3y = -15 \\ ax + y = 21 \\end{cases}$을 만족시키는 $y$의 값이 $x$의 값의 $3$배라고 할 때, $a$의 값은?",
+    "content": "연립일차방정식 $\\begin{cases} 4x - 3y = -15 \\\\ ax + y = 21 \\end{cases}$을 만족시키는 $y$의 값이 $x$의 값의 $3$배라고 할 때, $a$의 값은?",
     "choices": [
       "$1$",
       "$2$",
@@ -455,7 +455,7 @@ window.questionBank = [
       "연립일차방정식의 활용"
     ],
     "wide": false,
-    "content": "어느 학교의 올해 학생 수는 $470$명이다. 작년과 비교하여 남학생은 $10%$ 증가하고, 여학생은 $15%$ 감소하여 총 $30$명이 감소하였다. 올해 남학생은 몇 명인가?",
+    "content": "어느 학교의 올해 학생 수는 $470$명이다. 작년과 비교하여 남학생은 $10\\%$ 증가하고, 여학생은 $15\\%$ 감소하여 총 $30$명이 감소하였다. 올해 남학생은 몇 명인가?",
     "choices": [
       "$180$명",
       "$185$명",
@@ -810,7 +810,7 @@ window.questionBank = [
       "일차부등식"
     ],
     "wide": false,
-    "content": "다음 연립일차부등식을 만족하는 정수 중에서 가장 큰 정수를 $M$, 가장 작은 정수를 $m$이라고 할 때, $M + m$의 값은? $$\\begin{cases} 4x - 3 < 3(x + 2) \\ \\dfrac{x - 1}{2} + 1.5 \\le \\dfrac{2x + 3}{3} \\end{cases}$$",
+    "content": "다음 연립일차부등식을 만족하는 정수 중에서 가장 큰 정수를 $M$, 가장 작은 정수를 $m$이라고 할 때, $M + m$의 값은? $$\\begin{cases} 4x - 3 < 3(x + 2) \\\\ \\dfrac{x - 1}{2} + 1.5 \\le \\dfrac{2x + 3}{3} \\end{cases}$$",
     "choices": [
       "$5$",
       "$6$",
@@ -910,7 +910,7 @@ window.questionBank = [
       "일차부등식"
     ],
     "wide": false,
-    "content": "연립일차부등식 $\\begin{cases} 5x - 3 < 3(x + 3) \\ x + a \\le 3x + 6 \\end{cases}$을 동시에 만족하는 정수 $x$의 값이 $2$개일 때, $a$의 값의 범위는?",
+    "content": "연립일차부등식 $\\begin{cases} 5x - 3 < 3(x + 3) \\\\ x + a \\le 3x + 6 \\end{cases}$을 동시에 만족하는 정수 $x$의 값이 $2$개일 때, $a$의 값의 범위는?",
     "choices": [
       "$10 < a \\le 12$",
       "$12 \\le a < 14$",
@@ -1014,7 +1014,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} ax - 8y = -4 \\ 2x + by = 1 \\end{cases}$의 해가 무수히 많을 때, $a + b$의 값을 구하시오.",
+    "content": "연립일차방정식 $\\begin{cases} ax - 8y = -4 \\\\ 2x + by = 1 \\end{cases}$의 해가 무수히 많을 때, $a + b$의 값을 구하시오.",
     "choices": [],
     "answer": "$-6$",
     "solution": "해가 무수히 많으려면 $\\dfrac{a}{2} = \\dfrac{-8}{b} = \\dfrac{-4}{1} = -4$ $a = -8, ; b = 2$ $\\therefore a + b = -8 + 2 = -6$",

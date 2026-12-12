@@ -81,6 +81,20 @@
 4. 출력되는 공개 파일은 compact와 `archive/data/item-4slot-receipts/v1/<고유ID>.json`뿐이다. 작성자 원문, 인용 문자열, 비공개 review 파일을 복사하거나 PR에 첨부하지 않는다. 공개 영수증의 reviewer/decision/input digest/허용 범위를 확인하고, compact의 receipt SHA가 실제 파일과 같은지 재조회한다.
 5. 공식 `validate-4slot`, `item-4slot-data` 및 runtime builder/consumer를 필요한 범위에 실행한다. `NOT_SUBMITTED`는 등록 성공 수에 넣지 않는다. 25문항 중 1문항이면 1등록/24미제출/전체 완료 아님으로 보고한다. 공개 CI는 현재 source의 span 해시를 검증하므로 비공개 파일이나 Drive 접근을 요구하지 않는다. PR CI, 실제 main 등록 인덱스, Pages 반영은 각각 별도 결과로 기록한다.
 
+### 5-2. 기존 전체 compact의 문항별 재결속
+
+기존 등록 문항의 해설이나 자산을 고쳤을 때 해당 UID의 4칸을 검토한 판본에 연결한다. 작성자와 독립 검토자는 같은 현행 소스·UID·용어 사전·기존 벡터와 자산을 확인한다. 용어 배열을 정정할 때는 두 사람이 같은 정정 벡터와 네 칸의 근거 인용을 확인한다.
+
+```sh
+node tools/4slot/import-4slot.cjs --accepted-existing-item-rebind <private-input> --reviewer <독립검토자> --dry-run
+```
+
+`PASS_REGISTERED_ITEM_REBIND` 확인 후 `--dry-run`을 빼고 발급한다. Git에는 `archive/data/item-4slot-receipts/rebind-v1/` 안의 새 영수증을 커밋한다. 기존 compact·영수증과 같은 시험지의 다른 UID는 이 경로에서 보존한다. 공개 빌드는 영수증이 가리키는 현행 판본과 인용 해시를 대조하며, 별도 검토 보류가 걸린 문항에는 적용하지 않는다. 게시 전에는 발급한 UID가 공식 인덱스에 `REGISTERED`로 나타나는지와 기존 활성 문항의 연속성을 확인한다.
+
+### 5-3. 연향중 E066 13번 원문 근거 보류 해제
+
+`import-4slot.cjs --accepted-m2s2-source-hold-resolution <비공개 입력> --reviewer <독립검토자> --dry-run`은 연향중 E066 13번의 기존 대응 관계 보류를 검증한다. 작성자와 독립 검토자가 확인한 현행 발문·해설 인용, 문제·해설 그림의 엔진 산출물과 학생 화면을 대조한다. 검증 뒤 `--dry-run`을 빼면 `item-4slot-receipts/m2s2-source-hold-resolution-v1/`에 그 UID의 영수증이 추가된다. 전체 compact와 나머지 23문항의 등록·대기 상태는 기존 근거를 따른다.
+
 ## 6. 보고 형식 (짧게)
 
 - 검수한 시험지 수, 표본으로 본 문항 번호(시험지별), 반려한 시험지와 사유.

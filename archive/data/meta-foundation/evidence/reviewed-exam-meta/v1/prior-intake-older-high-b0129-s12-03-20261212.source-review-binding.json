@@ -1,0 +1,537 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "prior-intake-older-high-b0129-s12-03-20261212",
+  "requestSha256": "465961f0cc16b76f4e6504037d2fbb5ba91c3ac82491dbdca531c34b3e3777dd",
+  "sourceArchiveFile": "original/high/h2/1final/23_복성고_1학기_기말_고2_확률과통계.js",
+  "sourceBlobSha1": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c",
+  "sourceRawSha256": "09611e82a05e34b6c32cc85f5ca4a0f755664d8f6e3238e10f0ebc682f3693da",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 20,
+  "partialUidCount": 2,
+  "sourceReviewUidCount": 2,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high probability review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+          "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+                "conditionKeys": [],
+                "contentFingerprint": "46737b96002c2421da35d1fb796623e79e900500f40f7d42ddd30cb889ce1d1c",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "내일 비가 오거나 오지 않는 두 경로에 대해 0.4²+0.6×0.1=11/50을 구한다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "CASE_BRANCH",
+                "level": "중",
+                "primaryMethod": "조건부확률이 적용되는 두 경로의 확률을 더한다.",
+                "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+                "rpmL1": "확률",
+                "rpmL2": "조건부확률",
+                "rpmL3": "조건부확률",
+                "rpmL4": "조건부확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-066",
+                "sourceFingerprint": "baa444b5e68d2aab136d8fed4c48d03c68106c774850922459cc2b20da905b3e",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "조건부확률",
+                "standardUnitKey": "H15-PS-04",
+                "subUnit": "조건부확률",
+                "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+                "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE"
+              },
+              "fieldReview": {
+                "classification": "내일 날씨만 다음 날에 영향을 주므로 P(비,비)=0.4·0.4와 P(맑음,비)=0.6·0.1을 합한다. 22/100=11/50, 답 61. 조건부확률 분기로 정확히 구분된다.",
+                "difficulty": "조건부확률의 두 경로를 각각 곱한 뒤 더하고 기약분수로 바꾸므로 난이도 3."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "1ea38391dbdd2f6797a9b1c33e995f6ee96ea291cebcf9de3a40394bce8abc1b",
+                "metadataRowSha256": "0bba8502f3b5c4f06c46d8c0413bef246bb248fc2700d164607fffc8bece91fa",
+                "sourceCommit": "f5068049fcef6f9fb70a00388f77d1a92d8526fb"
+              },
+              "priorSourceBlobSha1": "b0e601419a415f8bd6038e7d86d152f3d7e861c9",
+              "priorSourceEvidence": {
+                "contentFingerprint": "273a8c1449b61c65f4a371709518c5b88ea976eaa2c1261f23469b18c56043bc",
+                "sourceFingerprint": "dbd7cc4785aea34d3a4daeede9ae868fcfe4679ae7e4f17afb699529ab770266",
+                "textFingerprint": "bfe6f372d895c18577d5dc6ad9b7572451b5e250c9a66f2e532bd4ae2a9ad871"
+              },
+              "questionUid": "qid_v1_fd7428189bff22dee930911702a337d771d51493b042d0c4cfa2711581536004",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "46737b96002c2421da35d1fb796623e79e900500f40f7d42ddd30cb889ce1d1c"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "baa444b5e68d2aab136d8fed4c48d03c68106c774850922459cc2b20da905b3e"
+                  }
+                ],
+                "sourceGitBlobSha": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c"
+              },
+              "sourceOrdinal": 12
+            },
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [
+                  "COND_ITERATION_COUNT"
+                ],
+                "contentFingerprint": "b0dc6165008083f31b66e211f389f9f5a70177e72084ddd9cf08196f7b0da499",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [
+                  "CC_COMBINATORICS_COUNTING"
+                ],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "6번째를 마지막 불량품으로 고정하고 앞 다섯 위치의 두 자리를 고른다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "NONE",
+                "level": "중",
+                "primaryMethod": "검사 순서에서 불량품의 위치를 조합으로 센다.",
+                "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+                "rpmL1": "확률",
+                "rpmL2": "확률의 뜻과 활용",
+                "rpmL3": "확률의 기본",
+                "rpmL4": "확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-012",
+                "sourceFingerprint": "ef5963017822fa2f520b7dcbdc55f26cebbd8f71fbc129b1af7519cfd76a81f9",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+              },
+              "fieldReview": {
+                "classification": "서로 다른 검사 순서에서 불량품 위치 3개는 C(10,3)개다. 마지막 자리를 6번으로 고정한 조합 수 C(5,2)=10. 1/12이며 등확률 위치 계산이다.",
+                "difficulty": "마지막 불량품의 자리 고정으로 표본공간의 분자 수를 정하므로 난이도 3."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "2814775a03dcf7841c9c72463bcc450e68380210fdbea9a80de576a5b573b5fe",
+                "metadataRowSha256": "af143e1c9ba47dec9c3cf8f49f3a16ef0c7da3030cead20c5307799989341b0d",
+                "sourceCommit": "9c94e80e04e65e1a442b8393f66182409ed83540"
+              },
+              "priorSourceBlobSha1": "2f14f72ce3b8c36e59d5ea9890ed5b3404936040",
+              "priorSourceEvidence": {
+                "contentFingerprint": "b76bf96675baa38b31565044bb16f8dee1359d92fe22756f7dd4ed6b791596ce",
+                "sourceFingerprint": "3ff248201bb86d241e302f42fb669eba75434115c846caaccd43ebd485bf911a",
+                "textFingerprint": "fff88b57387234db59060133db0c405a79a582d2c8f60fd8f1a0d16b3f01659e"
+              },
+              "questionUid": "qid_v1_bb03a62f9b0f27a4eca28e94cd84828ded530c3f88cb7dc4cb1d75d8104d80c3",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "b0dc6165008083f31b66e211f389f9f5a70177e72084ddd9cf08196f7b0da499"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "ef5963017822fa2f520b7dcbdc55f26cebbd8f71fbc129b1af7519cfd76a81f9"
+                  }
+                ],
+                "sourceGitBlobSha": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 20,
+          "reviewedQuestionCount": 2,
+          "reviewer": "Codex root independent older-high probability review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c",
+          "sourceAfterSha256": "09611e82a05e34b6c32cc85f5ca4a0f755664d8f6e3238e10f0ebc682f3693da",
+          "sourceArchiveFile": "original/high/h2/1final/23_복성고_1학기_기말_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+                "conditionKeys": [],
+                "contentFingerprint": "46737b96002c2421da35d1fb796623e79e900500f40f7d42ddd30cb889ce1d1c",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "내일 비가 오거나 오지 않는 두 경로에 대해 0.4²+0.6×0.1=11/50을 구한다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "CASE_BRANCH",
+                "level": "중",
+                "primaryMethod": "조건부확률이 적용되는 두 경로의 확률을 더한다.",
+                "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+                "rpmL1": "확률",
+                "rpmL2": "조건부확률",
+                "rpmL3": "조건부확률",
+                "rpmL4": "조건부확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-066",
+                "sourceFingerprint": "baa444b5e68d2aab136d8fed4c48d03c68106c774850922459cc2b20da905b3e",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "조건부확률",
+                "standardUnitKey": "H15-PS-04",
+                "subUnit": "조건부확률",
+                "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+                "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE"
+              },
+              "decisiveStep": "내일 비가 오거나 오지 않는 두 경로에 대해 0.4²+0.6×0.1=11/50을 구한다.",
+              "fieldReview": {
+                "classification": "오늘 비 조건에서 내일 비/맑음으로 나눈 뒤 모레 비 확률을 곱한다. 두 경로가 배반이므로 합은 0.22이고 11+50=61, ⑤다.",
+                "difficulty": "조건부확률의 두 경로를 각각 곱한 뒤 더하고 기약분수로 바꾸므로 난이도 3."
+              },
+              "primaryMethod": "조건부확률이 적용되는 두 경로의 확률을 더한다.",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "1ea38391dbdd2f6797a9b1c33e995f6ee96ea291cebcf9de3a40394bce8abc1b",
+                "metadataRowSha256": "0bba8502f3b5c4f06c46d8c0413bef246bb248fc2700d164607fffc8bece91fa",
+                "sourceCommit": "f5068049fcef6f9fb70a00388f77d1a92d8526fb"
+              },
+              "priorSourceBlobSha1": "b0e601419a415f8bd6038e7d86d152f3d7e861c9",
+              "priorSourceEvidence": {
+                "contentFingerprint": "273a8c1449b61c65f4a371709518c5b88ea976eaa2c1261f23469b18c56043bc",
+                "sourceFingerprint": "dbd7cc4785aea34d3a4daeede9ae868fcfe4679ae7e4f17afb699529ab770266",
+                "textFingerprint": "bfe6f372d895c18577d5dc6ad9b7572451b5e250c9a66f2e532bd4ae2a9ad871"
+              },
+              "questionUid": "qid_v1_fd7428189bff22dee930911702a337d771d51493b042d0c4cfa2711581536004",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "46737b96002c2421da35d1fb796623e79e900500f40f7d42ddd30cb889ce1d1c"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "baa444b5e68d2aab136d8fed4c48d03c68106c774850922459cc2b20da905b3e"
+                  }
+                ],
+                "sourceGitBlobSha": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c"
+              },
+              "sourceOrdinal": 12
+            },
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [
+                  "COND_ITERATION_COUNT"
+                ],
+                "contentFingerprint": "b0dc6165008083f31b66e211f389f9f5a70177e72084ddd9cf08196f7b0da499",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [
+                  "CC_COMBINATORICS_COUNTING"
+                ],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "6번째를 마지막 불량품으로 고정하고 앞 다섯 위치의 두 자리를 고른다.",
+                "difficultyBucket": 3,
+                "integrationPattern": "NONE",
+                "level": "중",
+                "primaryMethod": "검사 순서에서 불량품의 위치를 조합으로 센다.",
+                "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+                "rpmL1": "확률",
+                "rpmL2": "확률의 뜻과 활용",
+                "rpmL3": "확률의 기본",
+                "rpmL4": "확률 계산",
+                "rpmPrimaryRecordId": "H2-PS-RPM-012",
+                "sourceFingerprint": "ef5963017822fa2f520b7dcbdc55f26cebbd8f71fbc129b1af7519cfd76a81f9",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+              },
+              "decisiveStep": "6번째를 마지막 불량품으로 고정하고 앞 다섯 위치의 두 자리를 고른다.",
+              "fieldReview": {
+                "classification": "검사 순서는 균등 무작위다. 세 불량품 위치 조합 120개 중 6번째가 마지막인 조건은 앞 다섯 자리에서 두 개를 골라 10개이므로 1/12, ②다.",
+                "difficulty": "마지막 불량품의 자리 고정으로 표본공간의 분자 수를 정하므로 난이도 3."
+              },
+              "primaryMethod": "검사 순서에서 불량품의 위치를 조합으로 센다.",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "identityRowSha256": "2814775a03dcf7841c9c72463bcc450e68380210fdbea9a80de576a5b573b5fe",
+                "metadataRowSha256": "af143e1c9ba47dec9c3cf8f49f3a16ef0c7da3030cead20c5307799989341b0d",
+                "sourceCommit": "9c94e80e04e65e1a442b8393f66182409ed83540"
+              },
+              "priorSourceBlobSha1": "2f14f72ce3b8c36e59d5ea9890ed5b3404936040",
+              "priorSourceEvidence": {
+                "contentFingerprint": "b76bf96675baa38b31565044bb16f8dee1359d92fe22756f7dd4ed6b791596ce",
+                "sourceFingerprint": "3ff248201bb86d241e302f42fb669eba75434115c846caaccd43ebd485bf911a",
+                "textFingerprint": "fff88b57387234db59060133db0c405a79a582d2c8f60fd8f1a0d16b3f01659e"
+              },
+              "questionUid": "qid_v1_bb03a62f9b0f27a4eca28e94cd84828ded530c3f88cb7dc4cb1d75d8104d80c3",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "b0dc6165008083f31b66e211f389f9f5a70177e72084ddd9cf08196f7b0da499"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "ef5963017822fa2f520b7dcbdc55f26cebbd8f71fbc129b1af7519cfd76a81f9"
+                  }
+                ],
+                "sourceGitBlobSha": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c"
+              },
+              "sourceOrdinal": 17
+            }
+          ],
+          "questionCount": 20,
+          "reviewedQuestionCount": 2,
+          "rootIntegrator": "Codex root independent older-high probability review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c",
+          "sourceAfterSha256": "09611e82a05e34b6c32cc85f5ca4a0f755664d8f6e3238e10f0ebc682f3693da",
+          "sourceArchiveFile": "original/high/h2/1final/23_복성고_1학기_기말_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "23_복성고_1학기_기말_고2_확률과통계",
+    "expectedQuestionCount": 20,
+    "expectedSourceBlobSha1": "9e2d27bfc7c0fa56c7ac878466b2cea71594055c",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+          "conditionKeys": [],
+          "contentFingerprint": "46737b96002c2421da35d1fb796623e79e900500f40f7d42ddd30cb889ce1d1c",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "내일 비가 오거나 오지 않는 두 경로에 대해 0.4²+0.6×0.1=11/50을 구한다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "CASE_BRANCH",
+          "level": "중",
+          "primaryMethod": "조건부확률이 적용되는 두 경로의 확률을 더한다.",
+          "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+          "rpmL1": "확률",
+          "rpmL2": "조건부확률",
+          "rpmL3": "조건부확률",
+          "rpmL4": "조건부확률 계산",
+          "rpmPrimaryRecordId": "H2-PS-RPM-066",
+          "sourceFingerprint": "baa444b5e68d2aab136d8fed4c48d03c68106c774850922459cc2b20da905b3e",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "조건부확률",
+          "standardUnitKey": "H15-PS-04",
+          "subUnit": "조건부확률",
+          "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+          "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [],
+          "contentFingerprint": "273a8c1449b61c65f4a371709518c5b88ea976eaa2c1261f23469b18c56043bc",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 3,
+          "integrationPattern": "CASE_BRANCH",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+          "rpmL1": null,
+          "rpmL2": null,
+          "rpmL3": null,
+          "rpmL4": null,
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "dbd7cc4785aea34d3a4daeede9ae868fcfe4679ae7e4f17afb699529ab770266",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "조건부확률",
+          "standardUnitKey": "H15-PS-04",
+          "subUnit": "조건부확률",
+          "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+          "templateKey": "TPL_CONDITIONAL_BRANCH_REVERSE"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "dbd7cc4785aea34d3a4daeede9ae868fcfe4679ae7e4f17afb699529ab770266"
+        },
+        "questionUid": "qid_v1_fd7428189bff22dee930911702a337d771d51493b042d0c4cfa2711581536004",
+        "reason": "오늘 비 조건에서 내일 비/맑음으로 나눈 뒤 모레 비 확률을 곱한다. 두 경로가 배반이므로 합은 0.22이고 11+50=61, ⑤다.",
+        "sourceOrdinal": 12,
+        "sourceReview": {
+          "reviewCommit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "recordId": "H2-PS-RPM-066",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          "curriculum": "2015",
+          "majorUnit": "확률",
+          "midUnit": "조건부확률",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      },
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+          "conditionKeys": [
+            "COND_ITERATION_COUNT"
+          ],
+          "contentFingerprint": "b0dc6165008083f31b66e211f389f9f5a70177e72084ddd9cf08196f7b0da499",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [
+            "CC_COMBINATORICS_COUNTING"
+          ],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "6번째를 마지막 불량품으로 고정하고 앞 다섯 위치의 두 자리를 고른다.",
+          "difficultyBucket": 3,
+          "integrationPattern": "NONE",
+          "level": "중",
+          "primaryMethod": "검사 순서에서 불량품의 위치를 조합으로 센다.",
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "rpmL1": "확률",
+          "rpmL2": "확률의 뜻과 활용",
+          "rpmL3": "확률의 기본",
+          "rpmL4": "확률 계산",
+          "rpmPrimaryRecordId": "H2-PS-RPM-012",
+          "sourceFingerprint": "ef5963017822fa2f520b7dcbdc55f26cebbd8f71fbc129b1af7519cfd76a81f9",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [
+            "COND_ITERATION_COUNT"
+          ],
+          "contentFingerprint": "b76bf96675baa38b31565044bb16f8dee1359d92fe22756f7dd4ed6b791596ce",
+          "courseKey": null,
+          "crossConceptKeys": [
+            "CC_COMBINATORICS_COUNTING"
+          ],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 3,
+          "integrationPattern": "NONE",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "rpmL1": null,
+          "rpmL2": null,
+          "rpmL3": null,
+          "rpmL4": null,
+          "rpmPrimaryRecordId": null,
+          "sourceFingerprint": "3ff248201bb86d241e302f42fb669eba75434115c846caaccd43ebd485bf911a",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+          },
+          {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "3ff248201bb86d241e302f42fb669eba75434115c846caaccd43ebd485bf911a"
+        },
+        "questionUid": "qid_v1_bb03a62f9b0f27a4eca28e94cd84828ded530c3f88cb7dc4cb1d75d8104d80c3",
+        "reason": "검사 순서는 균등 무작위다. 세 불량품 위치 조합 120개 중 6번째가 마지막인 조건은 앞 다섯 자리에서 두 개를 골라 10개이므로 1/12, ②다.",
+        "sourceOrdinal": 17,
+        "sourceReview": {
+          "reviewCommit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "crosswalkRef": {
+            "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-probability-statistics.json",
+            "recordId": "H2-PS-RPM-012",
+            "sha256": "b600b9e662bf5f509ef61ce87b662cc7db9ce99007ee926c8ce7321d2d143c6a"
+          },
+          "curriculum": "2015",
+          "majorUnit": "확률",
+          "midUnit": "확률의 뜻과 활용",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "확률과통계"
+        }
+      }
+    ],
+    "requestId": "prior-intake-older-high-b0129-s12-03-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/1final/23_복성고_1학기_기말_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_fd7428189bff22dee930911702a337d771d51493b042d0c4cfa2711581536004",
+      "sourceOrdinal": 12,
+      "sourceReviewSha256": "e58d1326f9630929cfd537b8b9b3d2d3e3bf0b1ae2a5dc6c8a53b207edd96723",
+      "fingerprintRepairSha256": "727c6fc5c85e45728d216eedc7a3d183fd6921f4b9ddbc83dd6d29f7b7e9b592",
+      "nativeParentBindingSha256": null
+    },
+    {
+      "questionUid": "qid_v1_bb03a62f9b0f27a4eca28e94cd84828ded530c3f88cb7dc4cb1d75d8104d80c3",
+      "sourceOrdinal": 17,
+      "sourceReviewSha256": "830ba2d59e31ce79465eb2305e8fa1b76159e469037a250c1ec6a5fda049f05f",
+      "fingerprintRepairSha256": "2e612334601d40fc421aff460208ed3f9c87c028a9348f3e4586f1ae96b9cc19",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

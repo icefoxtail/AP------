@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "w2-text30-96dac2b4-q18",
+  "requestSha256": "b5059d7f84d2a7e8db0361575324999bcc582564a8329a6f37a1cae57a79e501",
+  "examUid": "23_매산고_1학기_중간_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+  "sourceBlobSha1": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+  "sourceRawSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "codex-exec-w2-rebind-text30",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+        "sha256": "5df5799da1fc2f061c18957f9f5ab432cf7d6afed4bf12658fa1dbb056f95b60"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.parent-labels.json",
+        "sha256": "a81839276d08275beca371d06dd61c7c32be9cac5f72198e8f2ef6e9414f39b5"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+        "sourceAfterBlob": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+        "sourceAfterSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+        "questionCount": 20,
+        "reviewedQuestionCount": 1,
+        "author": "icefoxtail (published source correction commits)",
+        "rootIntegrator": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+            "sourceOrdinal": 18,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "끝항 −yz²를 −y²z로 교정했다. 현행 식이 (x−z)(x−y)²=20이다. 제곱약수 1은 x−z=20과 인접 소수 조건에 모순이며, 제곱약수 4에서 x−z=5, |x−y|=2이므로 (x,y,z)=(7,5,2), 합 14. 기존 분류는 현행 인수분해 의도에 맞지만 원래 식은 대입하면 50이다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+            },
+            "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+            "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+            "after": {
+              "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+              "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+              "standardCourse": "수학(상)",
+              "standardUnitKey": "H15-SA-03",
+              "subUnitKey": "H15-SA-03-FACTORIZATION",
+              "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+              "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+              "difficultyBucket": 3,
+              "crossConceptKeys": [
+                "CC_CUBIC_FACTOR_NATURAL_BOUND"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "INTERDEPENDENT",
+              "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+              "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다."
+            },
+            "priorSourceBlobSha1": "135396479fea0812337ba41f21c57b7fe0c030dd",
+            "priorApprovalRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+              "sha256": "5df5799da1fc2f061c18957f9f5ab432cf7d6afed4bf12658fa1dbb056f95b60"
+            },
+            "correctionCommit": "7d181d6c41b8da175753f0be3842884434b1b065",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+              "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d",
+              "textFingerprint": "036dc05603e32938c5e9500d3c17e8e202ea29ece291cb805996b66e1bdffb5d"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0"
+                }
+              ]
+            },
+            "correctionAuthor": "icefoxtail <icefoxtail@gmail.com>",
+            "repairAudit": [
+              {
+                "path": "worklists/uid-solution-meta-fixes-round3-20261209/repairs/1f044-high-001.jsonl",
+                "line": 6,
+                "commit": "7d181d6c41b8da175753f0be3842884434b1b065"
+              }
+            ]
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+        "sourceAfterBlob": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+        "sourceAfterSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+        "questionCount": 20,
+        "reviewedQuestionCount": 1,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "items": [
+          {
+            "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+            "sourceOrdinal": 18,
+            "priorSourceBlobSha1": "135396479fea0812337ba41f21c57b7fe0c030dd",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+              "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d",
+              "textFingerprint": "036dc05603e32938c5e9500d3c17e8e202ea29ece291cb805996b66e1bdffb5d"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0"
+                }
+              ]
+            },
+            "after": {
+              "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+              "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+              "standardCourse": "수학(상)",
+              "standardUnitKey": "H15-SA-03",
+              "subUnitKey": "H15-SA-03-FACTORIZATION",
+              "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+              "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+              "difficultyBucket": 3,
+              "crossConceptKeys": [
+                "CC_CUBIC_FACTOR_NATURAL_BOUND"
+              ],
+              "conditionKeys": [],
+              "integrationPattern": "INTERDEPENDENT",
+              "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+              "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다."
+            },
+            "fieldReview": {
+              "classification": "끝항 −yz²를 −y²z로 교정했다. 현행 식이 (x−z)(x−y)²=20이다. 제곱약수 1은 x−z=20과 인접 소수 조건에 모순이며, 제곱약수 4에서 x−z=5, |x−y|=2이므로 (x,y,z)=(7,5,2), 합 14. 기존 분류는 현행 인수분해 의도에 맞지만 원래 식은 대입하면 50이다.",
+              "difficulty": "결정 단계에 근거해 기존 승인 난이도 3을 현행 문항에서도 유지한다."
+            },
+            "independentRootMathProof": true
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+      "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-03",
+      "standardUnit": "인수분해",
+      "subUnitKey": "H15-SA-03-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "H15-SA-03-FACTORIZATION",
+      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+      "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.16:exam-final_qa-v2:w2-text30-96dac2b4-q18",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.source-review-binding.json"
+      ],
+      "difficultyConfidence": "low",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
+      "crossConceptKeys": [
+        "CC_CUBIC_FACTOR_NATURAL_BOUND"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "level": "상",
+      "rpmL1": "다항식",
+      "rpmL2": "인수분해",
+      "rpmL3": "인수분해의 활용",
+      "rpmL4": "조건식",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+      "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+      "L1": "다항식",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해",
+      "L4": "인수분해 구조의 활용",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+      "legacyQKey": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js_18",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+      "sourceOrdinal": 18,
+      "metadataBefore": {
+        "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa",
+        "contentFingerprint": "e876fc69fa1702bb264d8a1f453f3510f095665823b5f3343b0021b39f7cbb8d"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "dcd49cd4ff58f67463cbd33ce464835b04eab1cc706b746bdbf56659193e58aa"
+      },
+      "after": {
+        "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+        "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "4dc5fb9f07cf33920dacf2d1ded95539a510998a",
+        "reviewedSourceBlobSha1": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+        "reviewedSourceSha256": "595e405fe0f0bb1660cbfd77ecabe006ccde3dfa1755d155c261a0466226ec16",
+        "reviewCommitSourceBlobSha1": "96dac2b461374f9d145f69f2100f46c2337f7b4c",
+        "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+        "sourceOrdinal": 18,
+        "reviewer": "codex-exec-w2-rebind-text30",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "f4f553994f062b73577ad3e0de12046c4f8d02f97f23c1c5d84377f48cc99dc1",
+        "targetedCorrection": {
+          "reviewSha256": "87ab372eb399e318f4d76705804f48d3b089fe0bc1ecc24238c9259cc9692f5c",
+          "independentReviewSha256": "c8400f41a002e63b2b4bdbc300cb9159c0086aa04e9884252a1604b41f301d11",
+          "priorApprovalRef": {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+            "sha256": "5df5799da1fc2f061c18957f9f5ab432cf7d6afed4bf12658fa1dbb056f95b60"
+          },
+          "priorSourceBlobSha1": "135396479fea0812337ba41f21c57b7fe0c030dd"
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_5aaed46ff2b300febc268a031c6f40c9de09a6e31be7d7051e4b303c7a52e6e0",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+      "contentFingerprint": "ed5d20c2c122dc9c75bcb8d7a552224ee5d780c2a9e33a49d9de1cab17513e59",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-03",
+      "standardUnit": "인수분해",
+      "subUnitKey": "H15-SA-03-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "H15-SA-03-FACTORIZATION",
+      "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+      "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:H1_FOUNDATION@1.0.16:exam-final_qa-v2:w2-text30-96dac2b4-q18",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-afae2b14e236-f7c6a511.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.source-review-binding.json"
+      ],
+      "difficultyConfidence": "low",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
+      "crossConceptKeys": [
+        "CC_CUBIC_FACTOR_NATURAL_BOUND"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "level": "상",
+      "rpmL1": "다항식",
+      "rpmL2": "인수분해",
+      "rpmL3": "인수분해의 활용",
+      "rpmL4": "조건식",
+      "rpmSemanticStatus": "FINAL",
+      "primaryMethod": "다항식을 묶어서 (x−z)(x−y)²으로 인수분해하고 소수 조건과 약수를 이용한다.",
+      "decisiveStep": "제곱약수 1은 불가능하고 4에서 |x−y|=2, x−z=5이므로 (x,y,z)=(7,5,2), 합 14이다.",
+      "L1": "다항식",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해",
+      "L4": "인수분해 구조의 활용",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h1/1mid/23_매산고_1학기_중간_고1_유사.js#18",
+      "approvedSourceFingerprint": "3671317de432e20d5f27a0f07fa9fabd8701488a4da15068a6a93b969918d9d0",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/h1-foundation-v1.json",
+      "sha256": "8e3fd1b51373878098aa76c4504a6ce5adfc71d3740455ab374eab020a0988e9"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "3106892e6e61939debfafb7c1edf23d5aff1ee8ece466d795bcb14dd4f568824"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-text30-96dac2b4-q18.source-review-binding.json",
+      "sha256": "ad13c2aaf954d50be6616c28a997d8c1873ef0ad2b5fbd862a6a750d7d9021bf"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 20
+}

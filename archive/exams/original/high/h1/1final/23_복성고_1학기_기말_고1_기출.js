@@ -729,6 +729,10 @@ window.questionBank = [
     "solutionImageCaption": "AB를 보는 원주각이 45°이므로 중심각은 90°이고 중심은 AB의 수직이등분선 위에 두 개 있다. 두 중심 C₁, C₂의 좌표를 구하고 원점과의 거리 OC를 각각 비교한다. 더 큰 값이 k의 최댓값이다. 정답은 10이다."
   },
   {
+    "image": "assets/images/23_복성고_1학기_기말_고1_기출/q21-problem.svg",
+    "imageAlt": "가로가 x, 세로가 y인 직사각형에 길이 13인 대각선을 그렸다. 한 꼭짓점에는 직각 표시가 있으며 가로와 세로의 실제 길이는 표시하지 않았다.",
+    "imageCaption": "둘레가 34 cm이고 대각선이 13 cm인 직사각형. 이웃하는 두 변은 x cm와 y cm이다.",
+    "imageSize": "full",
     "id": 21,
     "level": "상",
     "category": "여러 가지 방정식",

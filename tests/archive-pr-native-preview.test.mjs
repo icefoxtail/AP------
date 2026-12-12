@@ -2814,6 +2814,27 @@ test('type-only direct judgment is previewed as its own kind with the registrar 
   assert.equal(f.validate(proof).reusable,true);f.assertShadowsRemoved();
 });
 
+test('standard scope amendment preview requires scoped registrar replay and consumer counts', t => {
+  const f = fixture(t, { partial: true, directType: true, mutateRequest: req => {
+    req.fieldScope = 'STANDARD_SCOPE_ONLY';
+    req.approval.standardScopeAmendment = true;
+  } });
+  assert.equal(f.selected()[0].kind, 'standard-scope-amendment');
+  f.hook.result = (phase, result) => ({ ...result, fieldScope: 'STANDARD_SCOPE_ONLY',
+    standardScopeAmendments: 1, newMetadataApprovals: 0, typeApprovals: 0,
+    ...(phase === 'projection' ? { consumerSearchStatus: 'STANDARD_SCOPE_RECEIPT_VERIFIED' } : {}) });
+  const counts = { changed: 1, checked: 1, passed: 1, skippedUnchanged: 0 };
+  const exam = { ...counts, file: REQUEST, kind: 'standard-scope-amendment', sourceFile: 'original/native.js',
+    approvalCreated: false, newMetadataApprovals: 0, expectedQuestionCount: 24, standardScopeAmendments: 1 };
+  f.hook.consumerResult = { status: 'PASS', counts, exams: [exam], failures: [], unobservedFields: [], assignmentPending: [] };
+  const proof = f.produce();
+  assert.equal(proof.status, 'PASS');
+  assert.equal(f.validate(proof).reusable, true);
+  exam.standardScopeAmendments = 0;
+  assert.throws(() => f.validate(proof), /CONSUMER_NOT_PASS/);
+  f.assertShadowsRemoved();
+});
+
 test('type-only direct judgment request passes the shadow re-verification because the shadow carries the head decision document',t=>{
   assert.ok(SHADOW_RESTORE_PATHS.includes(DECISION_DOCUMENT), 'the restore list reads the registrar constant');
   const f=fixture(t,{partial:true,directType:true,decisionDoc:true});

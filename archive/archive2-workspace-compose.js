@@ -188,7 +188,7 @@
     const metaByUid = new Map((metaIndex || []).map(row => [row.questionUid || row.uid, row]));
     const seen = new Set(), placed = [], byUnit = new Map();
     for (const entry of index.views[grade] || []) {
-      if (entry.unclassified || !entry.unitKey || !entry.uid || seen.has(entry.uid)) continue;
+      if (entry.historicalSource || entry.unclassified || !entry.unitKey || !entry.uid || seen.has(entry.uid)) continue;
       seen.add(entry.uid);
       const wrapped = Quick.wrapRecord(entry.record, middle, index, metaByUid);
       placed.push([entry, wrapped]);

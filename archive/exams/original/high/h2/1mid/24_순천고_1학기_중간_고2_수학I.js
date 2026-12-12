@@ -598,7 +598,7 @@ window.questionBank = [
     "id": 13,
     "score": 4.2,
     "type": "multiple_choice",
-    "question": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" /></div>",
+    "question": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" alt=\"빗금 친 부분의 경계는 선분 OA 전체, O에서 반원 C의 접점까지의 선분 OB 일부, 접점에서 A까지의 반원 C의 호이다.\" /></div>",
     "choices": [
       "$\\frac{5}{3}\\pi - 2\\sqrt{3}$",
       "$2\\sqrt{3} + \\frac{2}{3}\\pi$",
@@ -615,7 +615,7 @@ window.questionBank = [
       "부채꼴의 호의 길이와 넓이",
       "도형"
     ],
-    "content": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" /></div>",
+    "content": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" alt=\"빗금 친 부분의 경계는 선분 OA 전체, O에서 반원 C의 접점까지의 선분 OB 일부, 접점에서 A까지의 반원 C의 호이다.\" /></div>",
     "level": "상",
     "category": "부채꼴의 호의 길이와 넓이",
     "originalCategory": "삼각함수",
@@ -643,7 +643,7 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "sourceQid": 13,
-    "questionUid": "qid_v1_7b2c3665bd62c8c61449363de80f9970ecfe418e420f68cd6b353043b8dbadcc",
+    "questionUid": "qid_v1_218ad7bd835c6e0a0f920856f843e7d153579e9e8cdeb71b06557db44a634856",
     "solutionImage": "assets/images/24_순천고_1학기_중간_고2_수학I/q13.png",
     "solutionImageAlt": "원본 부채꼴OAB 안에서 지름EA인 반원이OB에 접한다. 음영은 반원에만 한정되지 않고 O에서 접점으로 이어지는 삼각형 부분까지 포함한다.",
     "solutionImageCaption": "원본 음영의 경계는 O에서 접점까지의 접선, 접점에서 A까지의 원호, 선분 AO이다. 접점을T, 반원의 중심을M이라 하면 음영은 직각삼각형 OMT와 중심각120°인 부채꼴 MTA의 합이다. 반지름2, OM=4이므로 T2=2√3+4π/3이다."

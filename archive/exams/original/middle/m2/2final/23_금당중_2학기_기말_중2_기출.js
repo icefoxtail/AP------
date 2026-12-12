@@ -452,7 +452,7 @@ window.questionBank = [
     ],
     "wide": false,
     "imageAlt": "그림의 조건: 두 직선의 공통 교점은 (1, −2)이다.",
-    "image": "assets/images/23_금당중_2학기_기말_중2_기출/q9.png",
+    "image": "assets/images/23_금당중_2학기_기말_중2_기출/q9-problem-v2.svg",
     "content": "아래 그림은 두 일차방정식 $x-ay=3$과 $bx+y=2$의 그래프를 각각 그린 것이다. 두 수 $a$와 $b$에 대하여 $a-b$의 값을 구하면? [4점]",
     "choices": [
       "$-3$",

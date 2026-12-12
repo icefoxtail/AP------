@@ -437,7 +437,7 @@ window.questionBank = [
       "객관식",
       "무리수"
     ],
-    "content": "$0$이 아닌 세 실수 $x$, $y$, $z$가 $\\sqrt{x}\\sqrt{y}=\\sqrt{xy}$, $\\dfrac{\\sqrt{z}}{\\sqrt{x}}=\\sqrt{\\dfrac{z}{x}}$, $0<x\\le y$를 만족할 때, $|x-y|-|y+z|-\\sqrt{(x-y-z)^2}$를 간단히 하면? [4점]",
+    "content": "세 양수 $x$, $y$, $z$가 $\\sqrt{x}\\sqrt{y}=\\sqrt{xy}$, $\\dfrac{\\sqrt{z}}{\\sqrt{x}}=\\sqrt{\\dfrac{z}{x}}$, $0<x\\le y$를 만족할 때, $|x-y|-|y+z|-\\sqrt{(x-y-z)^2}$를 간단히 하면? [4점]",
     "choices": [
       "$-y$",
       "$-y-z$",

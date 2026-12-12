@@ -220,7 +220,7 @@
       {
         "id": "shadedRing",
         "fill": "LIGHT",
-      "pattern": "HATCH",
+        "pattern": "HATCH",
         "shapes": [
           {
             "loop": {
@@ -270,8 +270,8 @@
     "width": 720,
     "height": 550
   },
-  "caption": "반지름 5의 외접원에서 반지름 2의 내접원을 뺀 음영",
-  "accessibilityDescription": "큰 원 내부에서 작은 내접원의 둥근 구멍만 남기고 음영 처리한다. 내접원 자체와 삼각형 내부에는 불필요한 별도 면칠을 하지 않는다.",
+  "caption": "직각삼각형과 두 원의 색칠 부분",
+  "accessibilityDescription": "직각삼각형 ABC의 세 꼭짓점을 지나는 외접원 안에서, 중심이 I인 내접원의 내부를 제외한 부분에 빗금이 그어져 있다.",
   "sourceQuote": "9. 다음 그림과 같이 $\\triangle\\mathrm{ABC}",
   "sourceConditions": [
     {
@@ -303,5 +303,10 @@
   ],
   "newVisualInformation": [
     "원본 스캔의 빗금은 의미 있는 음영이다. 엔진 기본은 무채움으로 두고 딱 한 개의 원환 영역만 지정한다."
-  ]
+  ],
+  "hiddenPointNames": [
+    "O",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE"
 }

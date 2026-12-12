@@ -2,6 +2,8 @@
 // 작업 브랜치의 4칸 증거 파일을 main용 compact 파일로 바꿔 넣는다.
 // 사용: node tools/4slot/import-4slot.cjs --from-ref origin/work/4slot-annotate-v1 --reviewer <이름>
 //        [--only <시험지 경로>...] [--sampled <시험지 경로>=<번호,번호>] [--at YYYY-MM-DD] [--dry-run]
+// 기존 전체 compact의 단일 문항 재결속: --accepted-existing-item-rebind <비공개 입력> --reviewer <이름> [--dry-run]
+// E066 13번 원문 검토 보류 해제: --accepted-m2s2-source-hold-resolution <비공개 입력> --reviewer <이름> [--dry-run]
 // 절차와 이유: docs/operations/JS_Archive_4Slot_Review_and_Main_Import_CURRENT_v1.md
 // 쓰는 곳: archive/data/item-4slot/<시험지 경로 .js → .4slot.json>. 시험지 JS·question_metadata.json·등록기는 건드리지 않는다.
 // 실제 가져오기는 --only가 필수다(검수를 통과한 시험지만). --only 없이는 --dry-run으로 목록만 본다.
@@ -32,6 +34,14 @@ function parseArgs(argv) {
     else if (a === '--at') o.at = argv[++i];
     else if (a === '--dry-run') o.dryRun = true;
     else if (a === '--accepted-private-input') o.privateInput = argv[++i];
+    else if (a === '--accepted-m2s2-source-hold-resolution') {
+      o.sourceHoldResolutionInput = argv[++i];
+      if (!o.sourceHoldResolutionInput || o.sourceHoldResolutionInput.startsWith('--')) throw new Error(a + ' <input> is required');
+    }
+    else if (a === '--accepted-existing-item-rebind') {
+      o.registeredItemRebindInput = argv[++i];
+      if (!o.registeredItemRebindInput || o.registeredItemRebindInput.startsWith('--')) throw new Error(a + ' <input> is required');
+    }
     else if (a === '--request-id') o.requestId = argv[++i];
     else if (a === '--expected-compact-sha256') o.expectedCompactSha256 = argv[++i];
     else if (a === '--only') { while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) o.only.push(argv[++i]); }
@@ -110,6 +120,26 @@ function importPrivatePartial(options) {
 
 function main() {
   const o = parseArgs(process.argv.slice(2));
+  if (o.sourceHoldResolutionInput) {
+    if (o.registeredItemRebindInput || o.privateInput || o.fromRef || o.only.length || o.sampled.size || o.at || o.requestId || o.expectedCompactSha256) {
+      throw new Error('M2S2 source hold resolution cannot be combined with other import modes');
+    }
+    const { importM2S2SourceHoldResolution } = require('./import-m2s2-source-hold-resolution.cjs');
+    const summary = importM2S2SourceHoldResolution({ root: REPO_ROOT, inputPath: o.sourceHoldResolutionInput, reviewer: o.reviewer, write: !o.dryRun });
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
+  if (o.registeredItemRebindInput) {
+    if (o.privateInput || o.fromRef || o.only.length || o.sampled.size || o.at || o.requestId || o.expectedCompactSha256) {
+      throw new Error('existing item rebind cannot be combined with other import modes');
+    }
+    const { importRegisteredItemRebind } = require('./import-registered-item-rebind.cjs');
+    const { publicReceipt, ...summary } = importRegisteredItemRebind({
+      root: REPO_ROOT, inputPath: o.registeredItemRebindInput, reviewer: o.reviewer, write: !o.dryRun,
+    });
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
   if (o.privateInput) {
     if (o.fromRef || o.only.length || o.sampled.size || o.at) throw new Error('private partial intake cannot be combined with the Git full-exam import options');
     const {output, publicReceipt, ...summary} = importPrivatePartial({root:REPO_ROOT,inputPath:o.privateInput,reviewer:o.reviewer,requestId:o.requestId,expectedCompactSha256:o.expectedCompactSha256,write:!o.dryRun});
@@ -189,7 +219,9 @@ function main() {
   process.exit(0);
 }
 
+// The runtime's continuity validators use compactItem during CLI intake.
+module.exports = { examKey, compactItem, serialize, importPrivatePartial };
+
 if (require.main === module) {
   try { main(); } catch (e) { console.error('ERROR ' + e.message); process.exit(2); }
 }
-module.exports = { examKey, compactItem, serialize, importPrivatePartial };

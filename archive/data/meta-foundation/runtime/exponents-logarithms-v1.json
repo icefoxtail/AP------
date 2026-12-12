@@ -7025,6 +7025,131 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
+      "sourceArchiveFile": "original/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I.js",
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "sourceFingerprint": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde",
+      "contentFingerprint": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0",
+      "standardCourse": "수학I",
+      "standardUnitKey": "H15-M1-03",
+      "standardUnit": "지수함수",
+      "standardUnitOrder": 1,
+      "subUnitKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+      "subUnit": "지수함수의 활용",
+      "conceptClusterKey": "H15-M1-03-EXPONENTIAL_FUNCTION_APPLICATION",
+      "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
+      "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "metaDebtFields": [
+        "problemTypeKey",
+        "templateKey"
+      ],
+      "metaDebtReason": "problemTypeKey: Current RPM primary semantics remain FINAL. Exhaustive global ACTIVE PT/TPL label, definition, description, and alias lookup by the verified primaryMethod/decisiveStep found no unique semantically supported problemTypeKey key; exact active binding lookup for H15-M1-01/H15-M1-01-EXPONENT returned zero candidates. Preserve null problemTypeKey as exact projection evidence debt; broad lexical hits are not assignments. | templateKey: Current RPM primary semantics remain FINAL. Exhaustive global ACTIVE PT/TPL label, definition, description, and alias lookup by the verified primaryMethod/decisiveStep found no unique semantically supported templateKey key; exact active binding lookup for H15-M1-01/H15-M1-01-EXPONENT returned zero candidates. Preserve null templateKey as exact projection evidence debt; broad lexical hits are not assignments.",
+      "metaDebtReasons": [
+        {
+          "field": "problemTypeKey",
+          "reason": "Current RPM primary semantics remain FINAL. Exhaustive global ACTIVE PT/TPL label, definition, description, and alias lookup by the verified primaryMethod/decisiveStep found no unique semantically supported problemTypeKey key; exact active binding lookup for H15-M1-01/H15-M1-01-EXPONENT returned zero candidates. Preserve null problemTypeKey as exact projection evidence debt; broad lexical hits are not assignments."
+        },
+        {
+          "field": "templateKey",
+          "reason": "Current RPM primary semantics remain FINAL. Exhaustive global ACTIVE PT/TPL label, definition, description, and alias lookup by the verified primaryMethod/decisiveStep found no unique semantically supported templateKey key; exact active binding lookup for H15-M1-01/H15-M1-01-EXPONENT returned zero candidates. Preserve null templateKey as exact projection evidence debt; broad lexical hits are not assignments."
+        }
+      ],
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_POSITIVE",
+        "COND_NATURAL_NUMBER",
+        "COND_RANGE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:EXPONENTS_LOGARITHMS@1.0.4:exam-final_qa-v2:legacy-direct-older-high-b0178-d19-02-20261212",
+      "approvalEvidence": [
+        "archive/analysis/source-only-h2-1mid-20261011/24_팔마고_1학기_중간_고2_수학I/R1/R1.evidence.bound.meta-fallback-current.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0178-d19-02-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0178-d19-02-20261212.source-review-binding.json"
+      ],
+      "subUnitConfidence": "candidate_evidence",
+      "subUnitClassificationDepth": "complete_candidate",
+      "tags": [],
+      "reviewStatus": "reviewed_pass",
+      "defaultSelectable": false,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-70e23d2c57ea-a848e130",
+        "judge": "dots",
+        "rationale": "로그가 지수인 등식을 로그로 정리하여 a를 정수지수 매개변수로 나타내고 상한에서 가능한 값을 곱한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학I",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "00103cdf276b64b01e554c3d1d318e8c0b41a700eb4ee5c26bbf3832c51d1052",
+        "judgedContentFingerprint": "4fec172986e70d4e8449df2bdc740700aa2d76bdea63bcd39d01516ba511dec0",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "ffae0b1d6a566c4dee42311e7a89a7425ae46163f15cc09773a4d2c472a9695c",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-70e23d2c57ea-a848e130.json",
+        "priorType": {
+          "problemTypeKey": null,
+          "templateKey": null,
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학I",
+      "primaryMethod": "지수와 로그를 변환해 양의 정수 지수의 범위를 구한다.",
+      "decisiveStep": "a=3^(n/2)이고 a≤27에서 n≤6이다. 지수 합은 21/2이다.",
+      "level": "중",
+      "L1": "지수함수와 로그함수",
+      "L2": "지수함수",
+      "L3": "지수부등식의 로그 환원",
+      "L4": "미지 지수 포함 부등식을 로그 치환해 자연수 개수",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "EXPONENTS_LOGARITHMS",
+      "metaFoundationPackVersion": "1.0.4",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "sourceIdentity": "original/high/h2/1mid/24_팔마고_1학기_중간_고2_수학I.js#19",
+      "approvedSourceFingerprint": "641d1f2c1600c332db890e6100978f1f1a30b1e845212b0ab0fc2067e3345cde",
+      "legacyLevel": "중",
+      "runtimeSelectable": false
+    },
+    {
       "questionUid": "qid_v1_ac9092b80bbe3b5d6b1a8247050e595d350f23fb6d9c203f2c242e05cb99251e",
       "sourceArchiveFile": "original/high/h2/1mid/24_매산여고_1학기_중간_고2_수학I.js",
       "sourceOrdinal": 19,
@@ -7763,78 +7888,6 @@
       "defaultSelectable": true,
       "sourceIdentity": "original/high/h2/1mid/21_순천고_1학기_중간_고2_수학I.js#13",
       "approvedSourceFingerprint": "48f128d49d5f90c66040f38b73c413ac58cdad879ce4016ef16ce3dedfb9a8b0",
-      "runtimeSelectable": true
-    },
-    {
-      "questionUid": "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
-      "sourceArchiveFile": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js",
-      "sourceOrdinal": 6,
-      "sourceQuestionNo": "6",
-      "sourceFingerprint": "e3d9e2df243bfa46e6043302cf62200f2f758deb8611823370b5433e4821e47f",
-      "contentFingerprint": "2d6fd8bfd092068313887bc54455821cdfa869457f712e6bccba889e8fb8cde4",
-      "standardCourse": "수학I",
-      "standardUnitKey": "H15-M1-01",
-      "standardUnit": "지수의 뜻과 성질",
-      "subUnitKey": "H15-M1-01-EXPONENT",
-      "subUnit": "지수의 뜻과 성질",
-      "conceptClusterKey": "",
-      "problemTypeKey": "PT_ROOT_INTEGER_FEASIBILITY",
-      "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT",
-      "crossConceptKeys": [],
-      "secondaryConceptKeys": [],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "tagConfidence": "independent_review2",
-      "tagStatus": "reviewed_pass",
-      "reviewStatus": "reviewed_pass",
-      "metadataStatus": "approved_semantic_review",
-      "fieldStatus": {
-        "standardUnit": "approved_review2",
-        "subUnit": "approved_review2",
-        "concept": "approved_review2",
-        "problemType": "approved_review2",
-        "template": "approved_review2",
-        "difficulty": "approved_review2",
-        "crossConcept": "approved_review2",
-        "condition": "approved_review2",
-        "integrationPattern": "approved_review2"
-      },
-      "metadataRevision": "meta-foundation:EXPONENTS_LOGARITHMS@1.0.3:exam-review2-v2:luna-cls-5daff0a8f246-6de7b33e",
-      "approvalEvidence": [
-        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
-        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-5daff0a8f246-6de7b33e.json"
-      ],
-      "difficultyBucket": 2,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "B12",
-      "legacyLevelCompatibility": "UNKNOWN",
-      "curriculum": "2015",
-      "curriculumKey": "2015",
-      "courseKey": "수학I",
-      "rpmL1": "지수함수와 로그함수",
-      "rpmL2": "지수",
-      "rpmL3": "거듭제곱근",
-      "rpmL4": "실수 조건",
-      "rpmSemanticStatus": "FINAL",
-      "primaryMethod": "등차수열의 합 Sₙ=n/2(2a₁+(n−1)d)에 n=10,40을 넣어 두 식을 연립한다.",
-      "decisiveStep": "a₁+9d/2=4, a₁+39d/2=1/2에서 a₁과 d를 얻고 a₂=a₁+d를 계산한다.",
-      "L1": "지수함수와 로그함수",
-      "L2": "지수",
-      "L3": "거듭제곱근의 정수 조건",
-      "L4": "거듭제곱근의 정수해 경우의 수",
-      "metadataApprovalType": "REVIEW2",
-      "foundationTaxonomyStatus": "CONFIRMED",
-      "projectionStatus": "REUSE",
-      "metaFoundationStatus": "ACTIVE",
-      "metaFoundationPackId": "EXPONENTS_LOGARITHMS",
-      "metaFoundationPackVersion": "1.0.3",
-      "metaFoundationHoldReason": null,
-      "l3Disposition": "ASSIGNED",
-      "l4Disposition": "ASSIGNED",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": true,
-      "sourceIdentity": "original/high/h2/1mid/19_매산고_1학기_중간_고2_수학I.js#6",
-      "approvedSourceFingerprint": "e3d9e2df243bfa46e6043302cf62200f2f758deb8611823370b5433e4821e47f",
       "runtimeSelectable": true
     },
     {
@@ -11127,7 +11180,7 @@
       "templateKey": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 17
+      "supportingItemCount": 16
     },
     {
       "curriculumKey": "2015",
@@ -11192,7 +11245,7 @@
       "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2015",
@@ -11319,7 +11372,8 @@
     "reviewedExam_luna-cls-f13039778d0f-0fb4484f": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-f13039778d0f-0fb4484f.json",
     "reviewedExam_luna-cls-1c2b74635271-7da4ee4c": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-1c2b74635271-7da4ee4c.json",
     "reviewedExam_luna-cls-d228c3fdbdad-82eb11b1": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-d228c3fdbdad-82eb11b1.json",
-    "reviewedExam_luna-cls-69e413aebf3b-6a4f919a": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-69e413aebf3b-6a4f919a.json"
+    "reviewedExam_luna-cls-69e413aebf3b-6a4f919a": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-69e413aebf3b-6a4f919a.json",
+    "reviewedExam_legacy-direct-older-high-b0178-d19-02-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0178-d19-02-20261212.json"
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
@@ -11378,10 +11432,11 @@
       },
       {
         "key": "PT_EXPONENTIAL_INEQUALITY",
-        "count": 2,
+        "count": 3,
         "questionUids": [
           "qid_v1_5e93c4ba8219aa894d91a2430175d7342327a26ca251c44c5d2ebc4e15bf58ff",
-          "qid_v1_625bff3c48b169e1f0ca903833736b5fb4b7b631e7af4aa8c22ffdc77ea823e3"
+          "qid_v1_625bff3c48b169e1f0ca903833736b5fb4b7b631e7af4aa8c22ffdc77ea823e3",
+          "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80"
         ]
       },
       {
@@ -11530,7 +11585,7 @@
       },
       {
         "key": "PT_ROOT_INTEGER_FEASIBILITY",
-        "count": 17,
+        "count": 16,
         "questionUids": [
           "qid_v1_0b67357eebb664a30864541dbc01935bad6e2baba37f0de622a3a3efc623b8aa",
           "qid_v1_27af56a439c9affcbef16a7ad6178fbb0e448650c6afcdc5a68f8f1e5bf27d2a",
@@ -11542,7 +11597,6 @@
           "qid_v1_a5226f0cb0eef90ebdee0a541cd46c60957902a85e25cdbd0dc8a0d3ced6a700",
           "qid_v1_b52d68d9792693dd734baae42708085b237c9e19e9aab33df8acaae98d6fc45f",
           "qid_v1_bc9a3bc742d8ac5e399a76d563cdc57fa9c9e6ebb59c5fb09380f478d82430db",
-          "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
           "qid_v1_c53abc8bf7034a472bc2d773edfb7ee05ee397175f5a5eca066995bc0ea4f5f3",
           "qid_v1_cfbf8130587ffa48d297ab178bcf6c8277db0ab0ededa4cdeb4bb7e16c7c7fcb",
           "qid_v1_ee84d77d1499114185267eac1961b9e1be45ca460cf714bb2c144c76ef8947ab",
@@ -11829,7 +11883,7 @@
       },
       {
         "key": "TPL_ROOT_INTEGER_EXPONENT_CASE_COUNT",
-        "count": 17,
+        "count": 16,
         "questionUids": [
           "qid_v1_0b67357eebb664a30864541dbc01935bad6e2baba37f0de622a3a3efc623b8aa",
           "qid_v1_27af56a439c9affcbef16a7ad6178fbb0e448650c6afcdc5a68f8f1e5bf27d2a",
@@ -11841,7 +11895,6 @@
           "qid_v1_a5226f0cb0eef90ebdee0a541cd46c60957902a85e25cdbd0dc8a0d3ced6a700",
           "qid_v1_b52d68d9792693dd734baae42708085b237c9e19e9aab33df8acaae98d6fc45f",
           "qid_v1_bc9a3bc742d8ac5e399a76d563cdc57fa9c9e6ebb59c5fb09380f478d82430db",
-          "qid_v1_bd517938a5928e0b1e8a12d570c81d8c3685044e32324625a2655d83efc52f8b",
           "qid_v1_c53abc8bf7034a472bc2d773edfb7ee05ee397175f5a5eca066995bc0ea4f5f3",
           "qid_v1_cfbf8130587ffa48d297ab178bcf6c8277db0ab0ededa4cdeb4bb7e16c7c7fcb",
           "qid_v1_ee84d77d1499114185267eac1961b9e1be45ca460cf714bb2c144c76ef8947ab",
@@ -11852,9 +11905,10 @@
       },
       {
         "key": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_5e93c4ba8219aa894d91a2430175d7342327a26ca251c44c5d2ebc4e15bf58ff"
+          "qid_v1_5e93c4ba8219aa894d91a2430175d7342327a26ca251c44c5d2ebc4e15bf58ff",
+          "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80"
         ]
       }
     ],
@@ -12218,7 +12272,7 @@
       },
       {
         "key": "COND_NATURAL_NUMBER",
-        "count": 17,
+        "count": 18,
         "questionUids": [
           "qid_v1_3aac586fea0b922c4b43ff6eefbf18be6839922e9be873b640205fb5863c5370",
           "qid_v1_3f7255c2d69d7a2d4f298ec2b96ce24eb7aa39bb4efbbf46a8181dbd8313b52f",
@@ -12231,6 +12285,7 @@
           "qid_v1_914be8c19c2737c8e4bc106b0f22737c15078d7428ae90f8b4b214ccb6d2add6",
           "qid_v1_93d247649b9fbb6b9662e3441088c5b1c7f50ccf90a33a94eb12b7ae868b40b3",
           "qid_v1_a5226f0cb0eef90ebdee0a541cd46c60957902a85e25cdbd0dc8a0d3ced6a700",
+          "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
           "qid_v1_ac9092b80bbe3b5d6b1a8247050e595d350f23fb6d9c203f2c242e05cb99251e",
           "qid_v1_cd7e0e89832bd2246a9e209040ca35b6cdc54a855812197885f934061fd0ea37",
           "qid_v1_cee716a2718cc0ac8c86ab52d5179d05b51da5422a2533739b6875897289c8b0",
@@ -12248,7 +12303,7 @@
       },
       {
         "key": "COND_POSITIVE",
-        "count": 19,
+        "count": 20,
         "questionUids": [
           "qid_v1_198b8099a2fb827512081862390e837c163603cec79debb630ad8e134a0dc338",
           "qid_v1_1cbeaface782f7114d0a1e0e3e118a422188aa1ad987e8b6341eb6704be83aac",
@@ -12262,6 +12317,7 @@
           "qid_v1_88807f92467a86df2f773551ae4d0c61a1c090f24bcdd5cdc722a86573d7e61b",
           "qid_v1_8f838ff81d0016d03899baf1278762b4fc66c02f765a9007501451472c810c98",
           "qid_v1_93d247649b9fbb6b9662e3441088c5b1c7f50ccf90a33a94eb12b7ae868b40b3",
+          "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
           "qid_v1_b4406121196a87964066a0e8ef552a056f5dadba949c262da33c43ed19104829",
           "qid_v1_bbf025f8f23424cf7525164df9370f35331b28541f43d3a4d92e6ad4ea0b1460",
           "qid_v1_cb650b8f4e8f9463b94f40764a3b76664f9bd9e1a65015a36d4a02c26a30a807",
@@ -12273,7 +12329,7 @@
       },
       {
         "key": "COND_RANGE",
-        "count": 18,
+        "count": 19,
         "questionUids": [
           "qid_v1_1b48404841329f0b422ea12c4a53093706abfe9dc4218476da56e8d319052662",
           "qid_v1_2b1ccddf6980388aa40355a56cb6995b7cb8c4776c98465a08d06c58bff2edad",
@@ -12287,6 +12343,7 @@
           "qid_v1_88807f92467a86df2f773551ae4d0c61a1c090f24bcdd5cdc722a86573d7e61b",
           "qid_v1_a169176a356e4008d6cd5f8b611cff8ade9d6f82e58ad04d6103846aad50cafb",
           "qid_v1_a5226f0cb0eef90ebdee0a541cd46c60957902a85e25cdbd0dc8a0d3ced6a700",
+          "qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80",
           "qid_v1_ac9092b80bbe3b5d6b1a8247050e595d350f23fb6d9c203f2c242e05cb99251e",
           "qid_v1_cee716a2718cc0ac8c86ab52d5179d05b51da5422a2533739b6875897289c8b0",
           "qid_v1_e1d152c8500eaf3b892abf27a32d1a300a093c13a90fefead3b2b04d17649607",

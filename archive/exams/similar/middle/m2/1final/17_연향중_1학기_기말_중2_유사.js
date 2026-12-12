@@ -160,7 +160,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 2x - 3y = -5 \\ 5x + 3y = 19 \\end{cases}$의 해를 $x = a$, $y = b$라고 할 때, $a + b$의 값은?",
+    "content": "연립일차방정식 $\\begin{cases} 2x - 3y = -5 \\\\ 5x + 3y = 19 \\end{cases}$의 해를 $x = a$, $y = b$라고 할 때, $a + b$의 값은?",
     "choices": [
       "$5$",
       "$3$",
@@ -206,7 +206,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 4x - 3y = 6 \\ y = -3x + 11 \\end{cases}$의 해가 일차방정식 $3x + ay - 15 = 0$을 만족할 때, 상수 $a$의 값은?",
+    "content": "연립일차방정식 $\\begin{cases} 4x - 3y = 6 \\\\ y = -3x + 11 \\end{cases}$의 해가 일차방정식 $3x + ay - 15 = 0$을 만족할 때, 상수 $a$의 값은?",
     "choices": [
       "$-3$",
       "$-1$",
@@ -253,7 +253,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 3x - 9y = -6 & \\cdots\\cdots \\text{㉠} \\ -x + (2k - 1)y = 2 & \\cdots\\cdots \\text{㉡} \\end{cases}$의 해가 무수히 많을 때, 상수 $k$의 값은?",
+    "content": "연립일차방정식 $\\begin{cases} 3x - 9y = -6 & \\cdots\\cdots \\text{㉠} \\\\ -x + (2k - 1)y = 2 & \\cdots\\cdots \\text{㉡} \\end{cases}$의 해가 무수히 많을 때, 상수 $k$의 값은?",
     "choices": [
       "$-2$",
       "$-\\dfrac{1}{2}$",
@@ -299,7 +299,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 2x - 3y = 12 \\ ax - 5y = 15 \\end{cases}$를 만족시키는 $x$, $y$의 비가 $5 : 2$일 때, 상수 $a$의 값은?",
+    "content": "연립일차방정식 $\\begin{cases} 2x - 3y = 12 \\\\ ax - 5y = 15 \\end{cases}$를 만족시키는 $x$, $y$의 비가 $5 : 2$일 때, 상수 $a$의 값은?",
     "choices": [
       "$3$",
       "$1$",
@@ -345,7 +345,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 4x + 3y = 7 & \\cdots\\cdots \\text{㉠} \\ 3x - 2y = 5 & \\cdots\\cdots \\text{㉡} \\end{cases}$에서 $x$를 소거하기 위한 식은?",
+    "content": "연립일차방정식 $\\begin{cases} 4x + 3y = 7 & \\cdots\\cdots \\text{㉠} \\\\ 3x - 2y = 5 & \\cdots\\cdots \\text{㉡} \\end{cases}$에서 $x$를 소거하기 위한 식은?",
     "choices": [
       "$3 \\times \\text{㉠} + 4 \\times \\text{㉡}$",
       "$3 \\times \\text{㉠} - 4 \\times \\text{㉡}$",
@@ -391,7 +391,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "민준이는 연립일차방정식 $\\begin{cases} 2x - 3y = 8 \\ 5x - 4y = 13 \\end{cases}$을 풀 때, $5x - 4y = 13$의 $13$을 다른 수로 잘못 보고 풀어서 $y = 4$가 되었다. $13$을 어떤 수로 잘못 보았는가?",
+    "content": "민준이는 연립일차방정식 $\\begin{cases} 2x - 3y = 8 \\\\ 5x - 4y = 13 \\end{cases}$을 풀 때, $5x - 4y = 13$의 $13$을 다른 수로 잘못 보고 풀어서 $y = 4$가 되었다. $13$을 어떤 수로 잘못 보았는가?",
     "choices": [
       "$16$",
       "$22$",
@@ -662,7 +662,7 @@ window.questionBank = [
       "일차부등식"
     ],
     "wide": false,
-    "content": "연립부등식 $\\begin{cases} 4x + 5 \\ge x - 1 \\ 6x - 3 < 5x + a \\end{cases}$의 해가 없을 때, 상수 $a$의 값의 범위는?",
+    "content": "연립부등식 $\\begin{cases} 4x + 5 \\ge x - 1 \\\\ 6x - 3 < 5x + a \\end{cases}$의 해가 없을 때, 상수 $a$의 값의 범위는?",
     "choices": [
       "$a < -5$",
       "$a \\ge -5$",
@@ -706,7 +706,7 @@ window.questionBank = [
       "일차부등식"
     ],
     "wide": false,
-    "content": "연립부등식 $\\begin{cases} 1.3x - 3 \\le 0.8x + 2.5 \\ 6 - \\dfrac{x - 8}{3} < 1.5x - 0.5 \\end{cases}$의 해가 $a < x \\le b$일 때, $a - b$의 값은?",
+    "content": "연립부등식 $\\begin{cases} 1.3x - 3 \\le 0.8x + 2.5 \\\\ 6 - \\dfrac{x - 8}{3} < 1.5x - 0.5 \\end{cases}$의 해가 $a < x \\le b$일 때, $a - b$의 값은?",
     "choices": [
       "$-8$",
       "$-6$",
@@ -750,7 +750,7 @@ window.questionBank = [
       "일차부등식의 활용"
     ],
     "wide": false,
-    "content": "$24%$의 소금물 $400\\text{ g}$과 $8%$의 소금물을 섞어서 농도가 $16%$ 이상 $20%$ 이하인 소금물을 만들려고 한다. 이때 $8%$의 소금물은 몇 $\\text{g}$ 이상 몇 $\\text{g}$ 이하로 섞어야 하는가?",
+    "content": "$24\\%$의 소금물 $400\\text{ g}$과 $8\\%$의 소금물을 섞어서 농도가 $16\\%$ 이상 $20\\%$ 이하인 소금물을 만들려고 한다. 이때 $8\\%$의 소금물은 몇 $\\text{g}$ 이상 몇 $\\text{g}$ 이하로 섞어야 하는가?",
     "choices": [
       "$\\dfrac{400}{3}\\text{ g}$ 이상 $400\\text{ g}$ 이하",
       "$\\dfrac{200}{3}\\text{ g}$ 이상 $400\\text{ g}$ 이하",
@@ -840,7 +840,7 @@ window.questionBank = [
       "일차부등식"
     ],
     "wide": false,
-    "content": "연립부등식 $\\begin{cases} 4x - 3 < 3(x + a) \\ 5x - 2 \\ge 8 \\end{cases}$를 만족시키는 정수 $x$의 개수가 $4$개일 때, 상수 $a$의 값의 범위는?",
+    "content": "연립부등식 $\\begin{cases} 4x - 3 < 3(x + a) \\\\ 5x - 2 \\ge 8 \\end{cases}$를 만족시키는 정수 $x$의 개수가 $4$개일 때, 상수 $a$의 값의 범위는?",
     "choices": [
       "$\\dfrac{2}{3} \\le a < 1$",
       "$\\dfrac{1}{3} < a \\le \\dfrac{2}{3}$",
@@ -930,7 +930,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립일차방정식 $\\begin{cases} 3x - 2y = -1 \\ 2x + 5y = a + 7 \\end{cases}$을 만족시키는 $x$, $y$의 합이 $8$일 때, 상수 $a$의 값을 구하시오.",
+    "content": "연립일차방정식 $\\begin{cases} 3x - 2y = -1 \\\\ 2x + 5y = a + 7 \\end{cases}$을 만족시키는 $x$, $y$의 합이 $8$일 때, 상수 $a$의 값을 구하시오.",
     "choices": [],
     "answer": "$24$",
     "solution": "$x + y = 8$이므로 $y = 8 - x$를 $3x - 2y = -1$에 대입하면 $3x - 2(8 - x) = -1$ $3x - 16 + 2x = -1 \\implies 5x = 15 \\implies x = 3$ $y = 8 - 3 = 5$ $x = 3$, $y = 5$를 $2x + 5y = a + 7$에 대입하면 $2(3) + 5(5) = a + 7 \\implies 6 + 25 = a + 7 \\implies a = 24$ $\\therefore 24$",

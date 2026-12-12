@@ -696,7 +696,7 @@ window.questionBank = [
     "id": 17,
     "questionNumber": 17,
     "questionType": "객관식",
-    "content": "17. 아래 그림과 같이 직사각형 모양으로 연결된 도로망이 있다. 이 도로망을 따라 A지점에서 출발하여 B지점까지 최단 거리로 가는 경로 중에서 임의로 한 경로를 택할 때, 택한 경로에서 진행 방향을 바꾼 횟수를 확률변수 $X$라 하자. $P(X=1)+P(X=3)+P(X=5)=\\frac{q}{p}$일 때, $p+q$의 값을 구하면? (단, $p$와 $q$는 서로소인 자연수이다.) [4.9점]\n\n<img src=\"assets/images/22_순천고_2학기_중간_고2_확률과통계/q17.png\" style=\"max-width:300px; display:block; margin:10px auto;\" />",
+    "content": "17. 아래 그림과 같이 직사각형 모양으로 연결된 도로망이 있다. 이 도로망을 따라 A지점에서 출발하여 B지점까지 최단 거리로 가는 경로 중에서 임의로 한 경로를 택할 때, 택한 경로에서 진행 방향을 바꾼 횟수를 확률변수 $X$라 하자. $P(X=1)+P(X=3)+P(X=5)=\\frac{q}{p}$일 때, $p+q$의 값을 구하면? (단, $p$와 $q$는 서로소인 자연수이다.) [4.9점]\n\n<img src=\"assets/images/22_순천고_2학기_중간_고2_확률과통계/q17.png\" style=\"max-width:300px; display:block; margin:10px auto;\" alt=\"가로 4칸, 세로 3칸의 직사각형 격자 도로망. A는 왼쪽 아래 꼭짓점이고 B는 오른쪽 위 꼭짓점이다.\" />",
     "choices": [
       "$7$",
       "$8$",

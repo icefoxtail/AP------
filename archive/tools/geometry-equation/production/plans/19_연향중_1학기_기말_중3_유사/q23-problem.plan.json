@@ -1,22 +1,105 @@
 {
-  "capability":"multi-curve-figure-v1","figureRole":"problem",
-  "graphPlan":{"family":"multi-curve","viewport":[-1,3,-1,8],
-    "curves":[{"id":"line","kind":"LINE","coefficients":["6","-3"],"domain":["0","2"],"label":"y=-3x+6"}],
-    "axisTickValues":{"x":["2"],"y":["6"]},
-    "overlays":{"points":[
-      {"id":"O","x":"0","y":"0","coordinates":false},
-      {"id":"P","x":"1/2","y":"9/2","coordinates":false},
-      {"id":"Q","x":"1/2","y":"0","coordinates":false},
-      {"id":"R","x":"0","y":"9/2","coordinates":false}
-    ],"segments":[
-      {"id":"OQ","from":"O","to":"Q"},{"id":"QP","from":"Q","to":"P"},
-      {"id":"PR","from":"P","to":"R"},{"id":"RO","from":"R","to":"O"}]}},
-  "caption":"문제: 직선 위의 임의의 P와 두 좌표축에 내린 수선으로 이루어진 직사각형 ORPQ.",
-  "accessibilityDescription":"원점 O, 직선 위의 P, x축의 Q, y축의 R을 차례로 이은 직사각형이다. P의 좌표는 표기하지 않았다.",
-  "sourceQuote":"직선 $y = -3x + 6$ 위의 점 $\\mathrm{P}$에서",
-  "sourceConditions":[
-    {"id":"line","condition":"직선 y=-3x+6","mappedTo":["graphPlan.curves[0]"]},
-    {"id":"shape","condition":"P는 직선 위의 임의 점으로 도식 좌표 (1/2,9/2)는 예시이며 해답 최대점이 아님","mappedTo":["graphPlan.overlays.points","graphPlan.overlays.segments"]}
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      3,
+      -1,
+      8
+    ],
+    "curves": [
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "label": "y=-3x+6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "1/2",
+          "y": "9/2",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "1/2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "9/2",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OQ",
+          "from": "O",
+          "to": "Q"
+        },
+        {
+          "id": "QP",
+          "from": "Q",
+          "to": "P"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "RO",
+          "from": "R",
+          "to": "O"
+        }
+      ]
+    }
+  },
+  "caption": "직선 위의 점 P에서 두 좌표축으로 내린 수선",
+  "accessibilityDescription": "제1사분면에 있는 점 P에서 가로축 쪽으로 내린 수선의 발이 Q이고 세로축 쪽 수선의 발이 R이다. O, R, P, Q를 차례로 이으면 두 변이 좌표축을 따라가는 직사각형이 된다.",
+  "sourceQuote": "직선 $y = -3x + 6$ 위의 점 $\\mathrm{P}$에서",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "직선 y=-3x+6",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "shape",
+      "condition": "P는 직선 위의 임의 점으로 도식 좌표 (1/2,9/2)는 예시이며 해답 최대점이 아님",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
   ],
-  "newVisualInformation":["수선의 발 Q, R과 직사각형 ORPQ의 구조; 최대 좌표는 비노출"]
+  "newVisualInformation": [
+    "직선 위의 점 P에서 두 좌표축으로 내린 수선"
+  ]
 }

@@ -883,6 +883,11 @@ window.questionBank = [
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
+    "image": "assets/images/21_왕의중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "위로 열린 포물선의 가장 낮은 곳을 A라고 한다. 포물선이 세로축을 지나는 점 B는 원점 O 위에 있고, A와 B, B와 O, O와 A를 이어 삼각형을 그렸다.",
+    "imageCaption": "포물선의 꼭짓점과 세로축 위의 두 점을 이은 삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q20-problem.plan.json",
     "id": 20,
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
