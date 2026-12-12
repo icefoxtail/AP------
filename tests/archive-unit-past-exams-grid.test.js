@@ -60,9 +60,16 @@ test('전부 모드: 고른 칸의 문항 합계와 같고, 한 문항은 한 �
 });
 
 test('칸마다 N문항: 칸마다 N 이하, 모자란 칸은 있는 만큼만 넣고 shortages에 기록하며 예외가 없다', () => {
-  const grid = core.countGrid(units);
   const N = 15;
-  const result = core.buildSelectionPapers(SELECTION, { units, perCell: N });
+  // 운영 자료의 모든 칸에 15문항 이상이 있어도 실제 선택을 유지하며 부족한 칸도 검증한다.
+  const shortage = { ...units[0], key: 'shortage', selectableRecords: [
+    { sourceFile: 'original/high/h1/1mid/25_shortage.js', sourceOrdinal: 1, id: 1, difficultyBucket: 2 }
+  ] };
+  const withShortage = [...units, shortage];
+  const grid = core.countGrid(withShortage);
+  const selection = [...SELECTION, { unitKey: shortage.key, step: 2 }];
+  const result = core.buildSelectionPapers(selection, { units: withShortage, perCell: N });
+  assert.ok(result.shortages.some(item => item.unitKey === shortage.key && item.got === 1 && item.wanted === N));
   for (const cell of result.cells) {
     assert.ok(cell.got <= N);
     assert.equal(cell.got, Math.min(N, grid[cell.unitKey][cell.step]));

@@ -26,10 +26,18 @@ export const QUESTION_META_PATH = 'archive/question-meta.js';
 export const FOUNDATION_RUNTIME_PATH = 'archive/meta-foundation-runtime.js';
 export const SIDECAR_PATH = 'archive/data/question_metadata.json';
 
+// 단원별 기출의 보충 자료 판정에 필요한 개념어만 전송한다. 본문·보기는 전송하지 않는다.
+export function unitCue(value) {
+  const text = String(value || '');
+  const tokens = text.match(/\\(?:sin|cos|tan|cot|log|sim)|삼각함수|호도법|동경|일반각|로그|확률|적어도|서로 영향|다시 넣|동시에 일어|여사건|독립|차례로|몇 가지|경우의 수|방법의 수|몇 개|인수분해|공통인수|인수가|인수인|접현각|내접사각형|접선과 현|원주각|최대공약수|최소공배수|공약수|공배수|서로소|약수|소수|소인수|거듭제곱|계산|연산|곱셈|덧셈|뺄셈|나눗셈|역수|절댓값|수직선|유리수|정수|일차방정식|연립방정식|방정식|정비례|반비례|합동|작도|꼬인|위치 관계|맞꼭지각|반직선|반지름|부채꼴|원주|중심각|활꼴|호의 길이|다각형|각형|내각|외각|대각선|부피|겉넓이|옆넓이|전개도|다면체|회전체|상대도수|중앙값|최빈값|대푯값|도수|히스토그램|줄기와 잎|다항식|기울기|절편|평행선|평행사변형|평행|두 점|외심|내심|내접원|외접원|사다리꼴|직사각형|정사각형|마름모|무게중심|피타고라스|빗변|닮음|분모의 유리화|무리수|실수의 대소|제곱근|전개|근의 공식|최댓값|최솟값|최대|최소|넓이|높이|현의 길이|접선의 길이|산점도|상관관계|상자그림|분산|표준편차|편차|산포도|평균/g) || [];
+  if (/x\^2\s*[+-]\s*(?:\d+|[a-z])?x/.test(text)) tokens.push('x^2+x');
+  return [...new Set(tokens)].join(' ') || null;
+}
+
 // question-index.js columns the screen reads (unit-past-exams.js, unit-past-exams-core.js, archive2-unit-tree.js). The text columns
 // (contentText, choicesText, tags) and the image flags are never read there; the exam header columns (school ... examType) are per exam.
 export const INDEX_COLUMNS = Object.freeze([
-  'id', 'standardUnit', 'standardUnitKey', 'subUnitKey', 'subUnit', 'level', 'school', 'schoolKey', 'examYear', 'semester', 'examType',
+  'id', 'standardUnit', 'standardUnitKey', 'subUnitKey', 'subUnit', 'level', 'school', 'schoolKey', 'examYear', 'semester', 'examType', 'grade', 'unitCue',
 ]);
 // Fields of the merged metadata row that joinApprovedMetadata and validateMetaFoundationSelection read (tests/archive2-catalog-shards-unit-past
 // .test.js keeps this list in step with the screen). metadataStatus is written onto the joined row but nothing reads it.
@@ -119,6 +127,7 @@ export async function unitPastExtras(root, ctx) {
     const key = `${normFile(row.sourceFile)}#${row.sourceOrdinal}`;
     if (!recordByKey.has(key)) throw new Error(`question-index.js row has no catalog record: ${key}`);
     if (indexByKey.has(key)) throw new Error(`question-index.js lists a question twice: ${key}`);
+    if (!row.sourceFile.startsWith('original/')) row.unitCue = unitCue(row.contentText);
     indexByKey.set(key, row);
     // a row the screen's join would find by question number only is not representable here (never happens today)
     if (!metaByKey.has(key)) {

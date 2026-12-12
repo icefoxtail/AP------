@@ -1422,7 +1422,7 @@
     if (Number.isFinite(per) && per >= 1) G.perCell = Math.min(GRID_PER_CELL_MAX, per);
     if (GRID_ORDERS.some(([id]) => id === stored.order)) G.order = stored.order;
     if (stored.pool && typeof stored.pool === 'object') {
-      G.pool.mode = stored.pool.mode === 'mix' ? 'mix' : 'fill';
+      G.pool.mode = ['mix', 'textbook', 'practice'].includes(stored.pool.mode) ? stored.pool.mode : 'fill';
       if (Array.isArray(stored.pool.tiers)) G.pool.tiers = new Set(GRID_POOL_TIERS.filter(tier => stored.pool.tiers.includes(tier)));
     }
   }
@@ -1456,11 +1456,9 @@
     if (!api) return null;
     try {
       // 소단원 행은 기출이 비어도 보충 문항을 고를 수 있어야 한다. 출처·난이도별 숫자는 표에서 따로 센다.
-      const units = core.getProfile(profileId).id.startsWith('h')
-        ? catalog.units.map(unit => unit.supplementRecords.length
+      const units = catalog.units.map(unit => unit.supplementRecords.length
           ? { ...unit, selectableRecords: unit.selectableRecords.concat(unit.supplementRecords) }
-          : unit)
-        : catalog.units;
+          : unit);
       return api.createTree(profileId, units, { progression: window.UnitPastProgression });
     } catch (error) { console.warn('[unit-past] 중단원 목록을 만들지 못해 대단원만 보입니다.', error); return null; }
   }
@@ -1484,7 +1482,10 @@
   // 단원 기출이 이보다 적으면 단원 줄에 "기출 부족"을 보인다(문제지 한 권 기준).
   const GRID_SHORT_ORIGINALS = 20;
   const GRID_FILL_TO = 20; // 기출 먼저 + 있는 만큼 전부: 한 권을 이만큼까지 채운다(core POOL_FILL_TO_DEFAULT와 같다)
-  function gridPoolOptions() { return G.pool.tiers.size ? { mode: G.pool.mode, tiers: GRID_POOL_TIERS.filter(tier => G.pool.tiers.has(tier)) } : null; }
+  function gridBookMode() { return G.pool.mode === 'textbook' || G.pool.mode === 'practice'; }
+  function gridPoolOptions() {
+    if (gridBookMode()) return core.normalizePoolOptions(G.pool);
+    return G.pool.tiers.size ? { mode: G.pool.mode, tiers: GRID_POOL_TIERS.filter(tier => G.pool.tiers.has(tier)) } : null; }
   function gridPoolKey() { const pool = gridPoolOptions(); return pool ? `${pool.mode}:${pool.tiers.join(',')}` : 'original'; }
   function gridCountOptions(tree, excluded, sourceFilter) {
     const options = {};
@@ -1519,7 +1520,7 @@
   function gridApplyCounts() {
     const entry = G.entry;
     if (!entry) { G.counts = {}; G.sourceFilter = null; return; }
-    G.sourceFilter = gridMakeSourceFilter();
+    G.sourceFilter = gridBookMode() ? null : gridMakeSourceFilter();
     const excluded = core.normalizeExcludedTypeKeys(G.typeOff);
     const sourceKey = G.sourceFilter && G.sourceFilter.active ? G.sourceFilter.key : '';
     const poolKey = gridPoolKey();
@@ -1587,7 +1588,9 @@
   // 받기에 실패한 학년: 클릭마다 다시 요청하지 않고 출처 칸에 안내와 "다시 시도"를 둔다(gridSupplementRetry).
   const supplementFailed = new Set();
   function gridNeedsSupplements() {
-    if (!G.pool.tiers.size || !state.catalog) return false;
+    if (!state.catalog) return false;
+    if (gridBookMode()) return true;
+    if (!G.pool.tiers.size) return false;
     if (state.catalog.units.some(unit => unit.course === G.course && (unit.selectableCount || 0) < GRID_SHORT_ORIGINALS)) return true;
     const result = G.result;
     if (!result || !G.cells.size) return false;
@@ -1809,6 +1812,7 @@
     if (!row) return '';
     const bySource = row.bySource || { original: row.total };
     const originals = bySource.original || 0;
+    if (gridBookMode()) return `<div class="ug-unit-src">교과서 ${bySource.textbook || 0}${bySource.similar ? ' · 같은 유형 유사 ' + bySource.similar : ''}</div>`;
     const parts = [`기출 ${originals.toLocaleString()}`];
     for (const tier of GRID_POOL_TIERS) if (bySource[tier]) parts.push(`${GRID_TIER_LABELS[tier]} ${bySource[tier].toLocaleString()}`);
     const short = originals < GRID_SHORT_ORIGINALS;
@@ -1941,7 +1945,7 @@
   }
   function gridOptionsNow() {
     const group = G.src.mode === 'school' && G.src.schools.length >= 2 ? ` · ${(GRID_GROUPS.find(([id]) => id === G.src.group) || GRID_GROUPS[0])[1]}` : '';
-    const pool = !G.pool.tiers.size ? '기출만' : G.pool.mode === 'mix' ? '기출과 섞어서' : '기출 먼저';
+    const pool = G.pool.mode === 'textbook' ? '교과서만' : G.pool.mode === 'practice' ? '교과서 + 같은 유형 유사' : !G.pool.tiers.size ? '기출만' : G.pool.mode === 'mix' ? '기출과 섞어서' : '기출 먼저';
     return `${G.amount === 'each' ? `칸마다 ${G.perCell}문항씩` : '있는 만큼 전부'} · ${pool} · ${(GRID_ORDERS.find(([id]) => id === G.order) || GRID_ORDERS[0])[1]}${group}`;
   }
   // 위 머리·요약·권 목록 머리가 같은 말을 쓴다: 학교·연도·시험 조건 · 단원 · 단계.
@@ -1955,7 +1959,7 @@
   function gridSelectedTotal() {
     let sum = 0;
     // 기출 먼저(fill)면 칸의 기출 밖 수(extra)는 모자랄 때만 쓰므로 "전부"에 넣지 않는다(실제 문항 수는 뽑은 결과가 정한다).
-    const fill = G.pool.tiers.size && G.pool.mode !== 'mix';
+    const fill = G.pool.tiers.size && G.pool.mode === 'fill';
     for (const key of G.cells) {
       const parsed = gridParseKey(key);
       const row = gridCountsOf(parsed.unitKey, parsed.childKey);
@@ -1983,7 +1987,7 @@
     for (const unit of state.catalog?.units || []) {
       if (!scopes.has(unit.key)) continue;
       const only = scopes.get(unit.key);
-      for (const record of unit.selectableRecords || []) if (!only || (G.tree && only.has(G.tree.childKeyOf(unit.key, record)))) records.push(record);
+      for (const record of (gridBookMode() ? core.bookRecords(unit, G.pool.mode) : unit.selectableRecords || [])) if (!only || (G.tree && only.has(G.tree.childKeyOf(unit.key, record)))) records.push(record);
     }
     return records;
   }
@@ -2670,13 +2674,15 @@
     const mode = G.pool.mode;
     const radio = (value, text) => `<label class="ug-radio"><input type="radio" name="ug-pool-mode" value="${value}"${mode === value ? ' checked' : ''} onchange="UnitPastExams.gridSetPoolMode('${value}')"><span>${text}</span></label>`;
     const chips = GRID_POOL_TIERS.map(tier => `<button type="button" class="ug-tier${G.pool.tiers.has(tier) ? ' is-on' : ''}" aria-pressed="${G.pool.tiers.has(tier) ? 'true' : 'false'}" onclick="UnitPastExams.gridTogglePoolTier('${tier}')">${GRID_TIER_LABELS[tier]}</button>`).join('');
-    const help = !G.pool.tiers.size ? '기출만 씁니다.' : mode === 'mix'
+    const help = gridBookMode() ? (mode === 'textbook'
+      ? '교과서 문항만 뽑습니다. 학교·연도·시험 조건은 적용하지 않습니다.'
+      : '같은 단원에서 교과서와 세부 유형이 일치하는 유사 문항을 함께 뽑습니다. 학교·연도·시험 조건은 적용하지 않습니다.') : !G.pool.tiers.size ? '기출만 씁니다.' : mode === 'mix'
       ? '켠 출처를 기출과 섞어 고릅니다. 같은 유형은 겹치지 않게, 원본과 그 유사 문항은 한 문제지에 같이 넣지 않습니다.'
       : '기출을 먼저 쓰고, 모자란 만큼만 켠 출처에서 차례로 채웁니다(칸마다 N문항이면 칸마다, 전부면 한 권 20문항까지).';
-    const failed = G.pool.tiers.size && supplementFailed.has(G.profileId)
+    const failed = (gridBookMode() || G.pool.tiers.size) && supplementFailed.has(G.profileId)
       ? `<p class="ug-types-help">기출 밖 문항을 더 받아 오지 못했습니다. 지금은 받아 둔 문항만 씁니다.</p><button type="button" class="ug-link-btn" data-focus="g:supretry" onclick="UnitPastExams.gridSupplementRetry()">다시 시도</button>`
       : '';
-    return `<fieldset class="ug-amount ug-pool"><legend>출처</legend>${radio('fill', '기출 먼저')}${radio('mix', '섞어서')}<div class="ug-tiers" role="group" aria-label="기출 밖 출처"><span class="ug-tier is-on is-fixed">기출</span>${chips}</div><p class="ug-amount-help">${help}</p>${failed}</fieldset>`;
+    return `<fieldset class="ug-amount ug-pool"><legend>출처</legend>${radio('fill', '기출 먼저')}${radio('mix', '섞어서')}${radio('textbook', '교과서만')}${radio('practice', '교과서 + 같은 유형 유사')}<div${gridBookMode() ? ' hidden style="display:none"' : ''} class="ug-tiers" role="group" aria-label="기출 밖 출처"><span class="ug-tier is-on is-fixed">기출</span>${chips}</div><p class="ug-amount-help">${help}</p>${failed}</fieldset>`;
   }
   function gridPoolChanged() {
     gridApplyCounts();
@@ -2684,7 +2690,7 @@
     gridRefresh();
   }
   function gridSetPoolMode(mode) {
-    const next = mode === 'mix' ? 'mix' : 'fill';
+    const next = ['mix', 'textbook', 'practice'].includes(mode) ? mode : 'fill';
     if (G.pool.mode === next) return;
     G.pool.mode = next;
     gridPoolChanged();

@@ -122,3 +122,26 @@ test('교재 파일은 폴더 과목 이름의 학년에만 들어간다(다른 
   assert.ok(!core.isSupplementFileInScope('textbooks/비상교육_미적분1/a.js', 'm3'));
   assert.deepEqual(core.getProfileGrades(core.getProfile('h2')), ['고2', '고3']);
 });
+
+test('교과서만 고르면 부족한 칸에도 다른 자료가 들어오지 않고 연습 모드는 같은 세부 유형만 더한다', () => {
+  const book = supplement('textbooks/비상교육_대수/단원/평가.js', 1, { templateKey: 'T1' });
+  const same = supplement('similar/high/h2/1mid/학교_유사.js', 1, { templateKey: 'T1' });
+  const unit = unitWith([rec('original/high/h2/1mid/학교.js', 1)], [
+    book, same, supplement('similar/high/h2/1mid/다른학교_유사.js', 1, { templateKey: 'T2' }),
+    supplement('textbooks/백발백중_공통수학2/a.js', 1, { templateKey: 'T1' }),
+    supplement('types/high/h2/x.js', 1, { templateKey: 'T1' })
+  ]);
+  for (const mode of ['textbook', 'practice']) {
+    const options = { units: [unit], pool: { mode, tiers: ALL_TIERS.tiers } };
+    const expected = mode === 'textbook' ? [book] : [book, same];
+    assert.equal(core.countGrid([unit], options).U1.total, expected.length);
+    for (const perCell of [null, 20]) {
+      const result = core.buildSelectionPapers([{ unitKey: 'U1', step: 3 }], { ...options, perCell });
+      assert.deepEqual(ids(result).sort(), expected.map(core.getRecordIdentity).sort());
+    }
+  }
+  const empty = unitWith(unit.selectableRecords, [same]);
+  for (const mode of ['textbook', 'practice']) {
+    assert.equal(core.countGrid([empty], { pool: { mode } }).U1.total, 0);
+  }
+});
