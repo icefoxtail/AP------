@@ -598,7 +598,7 @@ window.questionBank = [
     "id": 13,
     "score": 4.2,
     "type": "multiple_choice",
-    "question": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" /></div>",
+    "question": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" alt=\"빗금 친 부분의 경계는 선분 OA 전체, O에서 반원 C의 접점까지의 선분 OB 일부, 접점에서 A까지의 반원 C의 호이다.\" /></div>",
     "choices": [
       "$\\frac{5}{3}\\pi - 2\\sqrt{3}$",
       "$2\\sqrt{3} + \\frac{2}{3}\\pi$",
@@ -615,7 +615,7 @@ window.questionBank = [
       "부채꼴의 호의 길이와 넓이",
       "도형"
     ],
-    "content": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" /></div>",
+    "content": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" alt=\"빗금 친 부분의 경계는 선분 OA 전체, O에서 반원 C의 접점까지의 선분 OB 일부, 접점에서 A까지의 반원 C의 호이다.\" /></div>",
     "level": "상",
     "category": "부채꼴의 호의 길이와 넓이",
     "originalCategory": "삼각함수",

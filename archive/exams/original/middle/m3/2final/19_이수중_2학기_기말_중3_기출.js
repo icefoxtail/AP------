@@ -633,6 +633,7 @@ window.questionBank = [
       "중심각"
     ],
     "image": "assets/images/19_이수중_2학기_기말_중3_기출/q13.png",
+    "imageAlt": "원 위의 오른쪽 위 점에서 왼쪽 위 점과 왼쪽 아래 점에 각각 이은 두 선분 사이의 각이 x이다. 왼쪽 위 점과 오른쪽 아래 점을 잇는 선분은 중심 O를 지난다. 중심 O에서 왼쪽 아래 점과 오른쪽 아래 점으로 향하는 두 반지름 사이에 110°가 표시되어 있다.",
     "category": "원의 성질",
     "originalCategory": "원의 성질",
     "questionType": "객관식",
