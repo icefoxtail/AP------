@@ -94,3 +94,24 @@ test('공통수학2의 복합 문항은 소재와 구별하여 풀이에 필요�
     assert.deepEqual(progression.resolve({ questionUid }, previous), { unit, name });
   }
 });
+
+test('고2 통합 과목에서 복합 기출은 뒤에 필요한 진도 한 곳에서만 선택된다', () => {
+  const samples = [
+    ['qid_v1_5f8dbcade683af6526cc9c42b049e3ab46ae5082c94edc537ebf1ebd05123310', 'H22-A-02', 'TPL_FUNCTION_EXTREMUM_INTERVAL_ENDPOINT', 'H22-A-04', '삼각함수의 그래프'], // 22_금당고_1학기_기말_고2_수학I.js 7번
+    ['qid_v1_56773cb1a20c1ad80ba149186c1a7cd628f4b21b76f2adeff2cada9293cf67ba', 'H22-A-01', 'TPL_H22A_06_GEOMETRIC_SEQUENCE_119', 'H22-A-06', '등비수열'], // 23_강남여고_1학기_기말_고2_수학I.js 22번
+    ['qid_v1_ab4af5ebae2833dcef66e7ef493b4ae8e828a529380c3e4be5291f4d46db2a80', 'H22-A-02', 'TPL_VARIABLE_EXPONENT_LOG_INEQUALITY', 'H22-A-01', '로그'], // 24_팔마고_1학기_중간_고2_수학I.js 19번
+    ['qid_v1_75143d414fcc01633ff9cf7435f63e2305c67e7d2b58e6540ba57d2fab5e5b88', 'H22-M1-05', 'TPL_EXTREMA_STRUCTURE_COUNT', 'H22-M1-07', '정적분으로 정의된 함수'], // 26_제일고_2학기_기말_고2_미적분I_기출.js 18번
+    ['qid_v1_f59769accbc62654327aad63ae47d1b4002b7f82d3b9ef6794baa55fbdf53d5a', 'H22-PS-03', 'TPL_DISCRETE_RANDOM_VARIABLE_DISTRIBUTION', 'H22-PS-05', '확률변수와 기댓값'], // 22_팔마고_1학기_기말_고2_확률과통계.js 20번
+    ['qid_v1_9bf16bc9930d62ee70677bfc1ea346d1665b579d797b26cdf1597956d3f5c83c', 'H22-PS-01', '', 'H22-PS-04', '조건부확률의 계산과 활용'], // 23_팔마고_1학기_중간_고2_확률과통계.js 21번
+    ['qid_v1_7b785283faa0cb202ddc0176272bc05cb8a4374da48b6914177681e0c1ce1e66', 'H22-GE-05', 'TPL_GEO_PLANE_VECTOR_PARAMETER', 'H22-GE-07', '벡터의 내적'], // 22_매산고_1학기_기말_고2_기하.js 15번
+    ['qid_v1_4c191f0dc0153a226a8ddf4a34468db488bf5b1b10d8973b29d9d15a642d96a3', 'H22-M2-04', 'TPL_TANGENT_CONSTRUCTION', 'H22-M2-05', '몫의 미분법'], // 25_금당고_2학기_중간_고2_미적분.js 13번
+    ['qid_v1_e269601fd35d55213982dda163e6fa1f476396f98117b794b9448ad7df3e4f52', 'H22-M2-04', '', 'H22-M2-06', '속도와 가속도'], // 16_매산고_2학기_중간_고2_기하와벡터_기출.js 9번
+  ];
+  for (const [questionUid, previous, templateKey, unit, name] of samples) {
+    const record = Object.freeze({ questionUid, templateKey });
+    assert.deepEqual(progression.resolve(record, previous), { unit, name });
+    if (previous === 'H22-A-01' || unit === 'H22-A-01') {
+      assert.equal(core.algebraUnit(record, previous), unit);
+    }
+  }
+});
