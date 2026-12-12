@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "archive-type-amendment-review-v1",
+  "role": "INDEPENDENT",
+  "reviewer": "codex-exec-type-check-w0-231-independent-20261212",
+  "sourceArchiveFile": "original/high/h2/1mid/25_순천고_1학기_중간_고2_확률과통계.js",
+  "records": [
+    {
+      "questionUid": "qid_v1_cdea1c4fbf686ef25797181171c095948628f05236f88a6a590a8c128d9ded0f",
+      "sourceOrdinal": 12,
+      "textBindingFingerprint": "cd43c9c7c9e3561f2f88ad43a8b7a0ebafb8308c3225d24704f3e02c56331052",
+      "before": {
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_COUNTING_ARRANGEMENT_PATH"
+      },
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "확률과 통계",
+        "standardUnitKey": "H15-PS-01",
+        "subUnitKey": "H15-PS-01-COMBINATION"
+      },
+      "rationale": "그림의 최단 이동은 오른쪽 7회와 위쪽 4회이다. 막힌 도로는 건너뛰고 각 교차점에서 왼쪽과 아래쪽으로부터 오는 경로 수를 더하면 맨 위 줄의 x=2,…,7에서 6, 22, 38, 54, 70, 87을 얻는다. 통행 제한을 반영한 교차점의 유입 경로 누적이 결정적이므로 격자 경로 템플릿에 해당한다."
+    }
+  ],
+  "reviewEvidence": {
+    "order": "STEM_CHOICES_AND_CURRENT_PNG_FIRST_THEN_MATH_AND_AUTHORITY_THEN_AUTHOR_COMPARISON",
+    "source": {
+      "path": "archive/exams/original/high/h2/1mid/25_순천고_1학기_중간_고2_확률과통계.js",
+      "gitBlobSha1": "946bfd211f4863a43ea503213a4ee4a0e59b0d56",
+      "sha256": "6cd1dd5cd1d68fdf8c4c136cd359f08956b217ad19e619c18b34e4dc6fe10c72"
+    },
+    "viewedPng": {
+      "path": "archive/assets/images/25_순천고_1학기_중간_고2_확률과통계/q12.png",
+      "gitBlobSha1": "d632f019a2512695b4154b015a206367e4714ac4",
+      "sha256": "5861fa374346bdc17664b50a50e0ffb35ffd74447c793e06008e340967657eea"
+    },
+    "answer": "① 87",
+    "authority": {
+      "taxonomy": "archive/data/meta-foundation/canonical/packs/probability-statistics/taxonomy.json#L2363",
+      "binding": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json#L818"
+    },
+    "adjudication": "ACCEPT_CURRENT_EXACT_PT_TPL_ONLY"
+  }
+}
