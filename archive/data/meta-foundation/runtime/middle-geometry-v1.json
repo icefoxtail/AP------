@@ -211,16 +211,16 @@
     "reviewedExam_protocol-older-b0436-s11-03-fresh-intake-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0436-s11-03-fresh-intake-20261212.json"
   },
   "counts": {
-    "records": 1938,
+    "records": 1939,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1464,
+    "defaultSelectable": 1465,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1372,
+    "automaticEligibleExpected": 1373,
     "catalogUidDirectJoin": 1903,
     "catalogSourceIdentityRepairJoin": 0,
     "taxonomyRows": 216
@@ -2130,7 +2130,7 @@
       "templateKey": "TPL_M2_PYTHAGOREAN_COMPOSITE_APPLICATION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2015",
@@ -113415,6 +113415,120 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a",
+      "sourceArchiveFile": "original/middle/m2/2final/19_동산중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "sourceFingerprint": "3de7878bbe5ce73c5663069832bcb8b7db87a0d6120bfa1b9e5a273fe32a5374",
+      "contentFingerprint": "11fbe3af4e843228499fdabc7da3a8fcd8cd32306c58202ab064a60084d6df09",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+      "subUnit": "피타고라스 정리의 활용",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_COMPOSITE_APPLICATION",
+      "crossConceptKeys": [
+        "CC_CONE_VOLUME"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed",
+        "crossConcept": "registered_main_merge",
+        "integrationPattern": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-b4950ba875d74867-b24f94905260b390d376edbf",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-91a493e47bb7-7f0427b5",
+        "judge": "dots",
+        "rationale": "원뿔의 모선10·반지름6·높이로 만든 직각삼각형에서 h=8을 얻고 부피π×36×8/3=96π를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "3de7878bbe5ce73c5663069832bcb8b7db87a0d6120bfa1b9e5a273fe32a5374",
+        "judgedContentFingerprint": "11fbe3af4e843228499fdabc7da3a8fcd8cd32306c58202ab064a60084d6df09",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "98abaf2838ffd5040e9cdf027c898e46b76ecb4d50c723ab0257ce146a1808a5",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-91a493e47bb7-7f0427b5.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+          "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "level": "중",
+      "primaryMethod": "원뿔 축단면의 높이와 부피",
+      "decisiveStep": "반지름·모선·높이가만드는직각삼각형에서높이를얻어원뿔부피식에넣는다.",
+      "rpmL3": "피타고라스 정리",
+      "rpmL4": "직각삼각형의 변 길이",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리의 활용",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "접기·입체도형과 피타고라스",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.21",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-b4950ba875d74867-b24f94905260b390d376edbf.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/19_동산중_2학기_기말_중2_기출.js#16",
+      "approvedSourceFingerprint": "3de7878bbe5ce73c5663069832bcb8b7db87a0d6120bfa1b9e5a273fe32a5374",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_b4a6d22080439fdce2d2c1abc545ca11c85612bb73ac740eb483db37dcaa1f44",
       "sourceArchiveFile": "original/middle/m3/2mid/21_연향중_2학기_중간_중3_수학.js",
       "sourceOrdinal": 11,
@@ -161623,7 +161737,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1938,
+    "records": 1939,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -162466,7 +162580,7 @@
       },
       {
         "key": "PT_M2_PYTHAGOREAN_RELATION",
-        "count": 96,
+        "count": 97,
         "questionUids": [
           "qid_v1_014c33b1727ee97814a95d997376463b0541564ad8b404457cfaa667087341aa",
           "qid_v1_01c9e1fcaa88d87e7a0c78378f5165bfbc4a38bd1b6200779c08bdfe4dcf4b93",
@@ -162531,6 +162645,7 @@
           "qid_v1_aa378f77305f0002f26f1bbff73c48a8c91831e5bf16125788b4474fa98c90a8",
           "qid_v1_aa77f623cd7caa6d1e19702067514b11758500967131707da1595cf83b8417f2",
           "qid_v1_aef7d39d0048bc7cc66a5cb3ed45a2219aa0033d9b6e3e2a35aed878a9b6b2d7",
+          "qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a",
           "qid_v1_b881fc2ad796f2496dcd50617c288ed52deabb373456f28ff2c66c026c6c84b7",
           "qid_v1_c271a3ea2227bb532af4c36e7187c6617d6a5f8e4fdf403b1fd7b30c17ada9ec",
           "qid_v1_c5c1d8c5480a17ffd2c6a748236e1938ee240a868c787b9d5df8d2369c1880cd",
@@ -164735,13 +164850,14 @@
       },
       {
         "key": "TPL_M2_PYTHAGOREAN_COMPOSITE_APPLICATION",
-        "count": 7,
+        "count": 8,
         "questionUids": [
           "qid_v1_0c46fb87f1d9927bc106130c9bb712ff9550ce004b1b61ae508508ad84ad3a41",
           "qid_v1_41da48beb49a52e512cce60877073cedbe5bb65081e7e9ecdee6eb03d04fb57d",
           "qid_v1_70a153fd0db92774327a2a79647a464cb887d400f870eb8b8280cab9f094b147",
           "qid_v1_73c08c74f83de93f9bdd52128ae2312e88624e354a4a97d1a96a17809aebf4a6",
           "qid_v1_aef7d39d0048bc7cc66a5cb3ed45a2219aa0033d9b6e3e2a35aed878a9b6b2d7",
+          "qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a",
           "qid_v1_c5d36baa0ae65ff091d6a43d1ef1cfc6e56834c5441bc958520af19830730060",
           "qid_v1_f52728bf18c0d1ea1c18d6b40f8872316a43e47d83ac83d5b7fa4745f08c13f9"
         ]
@@ -166406,9 +166522,10 @@
       },
       {
         "key": "CC_CONE_VOLUME",
-        "count": 2,
+        "count": 3,
         "questionUids": [
           "qid_v1_2be27a4324508d19badfbc7eec0fe663cddfccdc17fdb643afec5372d131db9b",
+          "qid_v1_b4950ba875d74867f8939c3ebd0fe88efd7036412ebf0188c78127bc256efa3a",
           "qid_v1_de7f6688202c3e939e55376b2a7b5d5660d99cfa7f7b2837658789543b1d893d"
         ]
       },
