@@ -462,3 +462,94 @@ test("high2 and high3 five-subject semantic mapping remains unchanged", () => {
   assert.equal(core.highSemanticSubjectForCourseKey("미적분"), "CALCULUS_ADVANCED");
   assert.equal(core.highSemanticSubjectForCourseKey("기하와 벡터"), "GEOMETRY");
 });
+
+test("exact historical course discovery survives canonical catalog resolution", () => {
+  const reviewedRows = [
+    {
+      questionUid: "qid_v1_1c3de79bbfcd39420f2b678f914f06278cfd93ecd1a5168cbab01f607447f7b7",
+      sourceFile: "original/high/h2/1mid/23_복성고_1학기_중간_고2_확률과통계.js",
+      sourceOrdinal: 1,
+      year: 2023,
+      sourceFingerprint: "6ad0c9bd8f921849978142e3a534aca575194dec6102e38a59fadd506fd47d1b",
+      assignmentFingerprint: "54ae4fd3bbe6a9f3e90a06e4afa2bd94c4af64006c227b986a06a7c1b4d28ce8",
+      legacyStandardUnitKey: "H15-PS-01",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+    },
+    {
+      questionUid: "qid_v1_163858e6969230c2397963c3147843c1467dfb0337cfc46cf7dc6133ad5635af",
+      sourceFile: "original/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I.js",
+      sourceOrdinal: 5,
+      year: 2022,
+      sourceFingerprint: "b8e87bcc2c4fdfae251bde2986d8a8ac012da65b1e43ac66f05733d49298ca43",
+      assignmentFingerprint: "bff00b2cd343b335b86ac943180c2dcebbdd2748b58d8b390aeca51638c08f44",
+      legacyStandardUnitKey: "H15-M1-03",
+      course: "수학I",
+      subject: "ALGEBRA",
+    },
+  ];
+  const input = reviewedRows.map(({ course, subject, ...identity }) => ({
+    ...identity,
+    contentType: "기출",
+    sourceGrade: "고2",
+    sourceGradeStatus: "VALID",
+    sourceStatus: "VERIFIED",
+    sourceIntegrityStatus: "VERIFIED",
+    identityStatus: "VERIFIED",
+    taxonomyStatus: "UNKNOWN",
+    metaBinding: "text",
+    metaProjectionStatus: "DISPLAY_PROJECTION_UNAVAILABLE",
+    metaProjectionFailureReason: "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING",
+    standardCourse: course,
+    standardUnitKey: identity.legacyStandardUnitKey,
+    unverifiedTaxonomy: { curriculumKey: "", courseKey: course },
+  }));
+  const masterSha = "a".repeat(64);
+  const resources = Object.fromEntries(canonical.REQUIRED_INPUT_PATHS.map(file => [file, { status: "ACTIVE", records: [] }]));
+  Object.assign(resources, {
+    "data/archive2-catalog.json": {
+      records: input,
+      exams: input.map(row => ({ file: row.sourceFile, grade: row.sourceGrade })),
+    },
+    [canonical.CANONICAL_MASTER_PATH]: {
+      records: reviewedRows.map(row => ({ curriculum: "2015", scope: row.course, majorUnit: "대단원", midUnit: "중단원" })),
+    },
+    "data/archive2-canonical-projection-policy.json": {
+      schemaVersion: "archive2-canonical-projection-policy-v1",
+      status: "ACTIVE",
+      canonicalMasterSha256: masterSha,
+      gradeCourseAllowlist: reviewedRows.map(row => ({ grade: "고2", curriculumKey: "2015", courseKey: row.course })),
+    },
+    "data/archive2-item-review-overrides.json": { schemaVersion: "archive2-item-review-override-index-v1", records: [] },
+    "data/basic-scope-parent-links.json": {
+      schemaVersion: "archive2-basic-scope-parent-links-v1", status: "DERIVED_READ_ONLY", authority: { sha256: masterSha },
+    },
+    "data/meta-foundation/compiled/taxonomy_registry.json": { status: "DERIVED_READ_ONLY", problemTypes: [], templates: [] },
+    "data/meta-foundation/compiled/curriculum_bindings.json": { bindings: [] },
+  });
+  const resolved = canonical.resolveCatalog({ versionBundle: {
+    projectionVersion: "historical-discovery-test",
+    files: { [canonical.CANONICAL_MASTER_PATH]: { sha256: masterSha } },
+    resources,
+  } });
+  const general = { useMode: "general", catalog: resolved };
+  const strict = { useMode: "strict", catalog: resolved };
+  for (const [i, row] of resolved.records.entries()) {
+    const { course, subject } = reviewedRows[i];
+    assert.equal(row.standardCourse, "");
+    assert.equal(row.standardUnitKey, "");
+    assert.equal(row.courseKey, "");
+    assert.equal(row.assignmentEvidence, undefined);
+    for (const filter of [{ courseKey: course }, { semanticSubject: subject }]) {
+      const browse = { grade: "고2", curriculumKey: "2015", ...filter };
+      const defaultCurriculum = { ...browse, curriculumKey: "" };
+      assert.equal(core.matches(row, browse, general), true);
+      assert.equal(core.matches(row, defaultCurriculum, general), true);
+      assert.equal(core.matches(row, browse, strict), false);
+      assert.equal(core.matches(row, { ...browse, curriculumKey: "2022" }, general), false);
+      assert.equal(core.matches(row, { ...browse, metaApprovedOnly: true }, general), false);
+      assert.equal(core.matches({ ...row, sourceFingerprint: "changed" }, browse, general), false);
+      assert.equal(core.matches({ ...row, sourceIssueHold: true }, browse, general), false);
+    }
+  }
+});

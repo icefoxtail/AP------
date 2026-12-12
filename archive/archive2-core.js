@@ -1221,8 +1221,9 @@
         record.sourceGradeStatus !== "VALID" || record.sourceStatus !== "VERIFIED" ||
         record.sourceIntegrityStatus !== "VERIFIED" || record.identityStatus !== "VERIFIED" ||
         record.sourceIssueHold === true || record.contentType !== "기출" || record.metaBinding !== "text" ||
-        normalizeCourseIdentity(record.standardCourse) !== identity.course ||
-        record.standardUnitKey !== expected[4] || record.legacyStandardUnitKey !== expected[4] ||
+        normalizeCourseIdentity(record.standardCourse || (allowUnspecifiedCurriculum && record.unverifiedTaxonomy?.courseKey)) !== identity.course ||
+        (record.standardUnitKey || (allowUnspecifiedCurriculum && record.legacyStandardUnitKey)) !== expected[4] ||
+        record.legacyStandardUnitKey !== expected[4] ||
         ["curriculumKey", "courseKey", "L1", "L2"].some(k => hasText(record[k])))
       return null;
     return identity;
@@ -1394,7 +1395,8 @@
     const expected = edition.rows.get(record.questionUid);
     if (!expected || record.sourceOrdinal !== expected[0] ||
         record.assignmentFingerprint !== expected[1] || record.sourceFingerprint !== expected[2] ||
-        record.legacyStandardUnitKey !== expected[3] || record.standardUnitKey !== expected[3] ||
+        record.legacyStandardUnitKey !== expected[3] ||
+        (record.standardUnitKey || (edition.allowUnspecifiedCurriculum && record.legacyStandardUnitKey)) !== expected[3] ||
         record.sourceGrade !== authority.grade || record.sourceGradeStatus !== "VALID" ||
         Number(record.year) !== edition.year || record.contentType !== "기출" ||
         record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
@@ -1402,7 +1404,7 @@
         record.metaBinding !== "text" || record.taxonomyStatus !== "UNKNOWN" ||
         record.metaProjectionStatus !== "DISPLAY_PROJECTION_UNAVAILABLE" ||
         record.metaProjectionFailureReason !== "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING" ||
-        normalizeCourseIdentity(record.standardCourse) !== authority.course ||
+        normalizeCourseIdentity(record.standardCourse || (edition.allowUnspecifiedCurriculum && fallback?.courseKey)) !== authority.course ||
         fallback?.curriculumKey !== "" || normalizeCourseIdentity(fallback.courseKey) !== authority.course ||
         ["curriculumKey", "courseKey", "L1", "L2"].some(key => hasText(record[key])))
       return null;
