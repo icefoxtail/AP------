@@ -95,6 +95,50 @@
         },
         "outputType": "POINT",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "lineBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineCD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lineBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lineCD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -102,7 +146,9 @@
     "A",
     "B",
     "C",
-    "D"
+    "D",
+    "H",
+    "K"
   ],
   "displayLines": [],
   "displayCircles": [],
@@ -142,32 +188,51 @@
         "C"
       ],
       "dashed": true
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sAK",
+      "refs": [
+        "A",
+        "K"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sDK",
+      "refs": [
+        "D",
+        "K"
+      ],
+      "dashed": true
     }
   ],
-  "rightAngles": [],
+  "rightAngles": [
+    {
+      "id": "rightH",
+      "refs": [
+        "A",
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "rightK",
+      "refs": [
+        "A",
+        "K",
+        "D"
+      ]
+    }
+  ],
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "12"
-      },
-      {
-        "id": "length1",
-        "ownerSegment": "s1",
-        "text": "8"
-      },
-      {
-        "id": "length2",
-        "ownerSegment": "s2",
-        "text": "2√7"
-      },
-      {
-        "id": "length3",
-        "ownerSegment": "s3",
-        "text": "2√7"
-      }
-    ],
     "angles": [
       {
         "id": "angle0",
@@ -178,7 +243,8 @@
         ],
         "value": 60,
         "label": "60",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "style": "ARC"
       },
       {
         "id": "angle1",
@@ -189,29 +255,78 @@
         ],
         "value": 120,
         "label": "120",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      }
+    ],
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 10,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "8",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 8,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dCD",
+        "from": "C",
+        "to": "D",
+        "label": "2sqrt(7)",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 5.291502622129181,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dDA",
+        "from": "D",
+        "to": "A",
+        "label": "2sqrt(7)",
+        "unit": "cm",
+        "style": "CURVE",
+        "value": 5.291502622129181,
         "factRole": "GIVEN"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 580,
-    "height": 430
+    "width": 680,
+    "height": 550
   },
-  "caption": "대각선 AC 점선으로 면적을 분할하고 기존 파란색·주황색 면 채움을 제거; 원문 수치 간 거리모순은 미해결",
-  "accessibilityDescription": "대각선 AC 점선으로 면적을 분할하고 기존 파란색·주황색 면 채움을 제거; 원문 수치 간 거리모순은 미해결",
+  "caption": "대각선 AC로 나눈 두 삼각형의 높이 AH와 AK",
+  "accessibilityDescription": "대각선 AC로 나눈 두 삼각형. A에서 BC에 내린 수선의 발은 H, CD의 D 쪽 연장선에 내린 수선의 발은 K이다.",
   "sourceQuote": "다음 그림에서 $\\square\\mathrm{ABCD}$의 넓이를 구하면?",
   "sourceConditions": [
     {
-      "id": "source-geometry",
-      "condition": "대각선 AC 점선으로 면적을 분할하고 기존 파란색·주황색 면 채움을 제거; 원문 수치 간 거리모순은 미해결",
+      "id": "lengths-and-angles",
+      "condition": "AB는 10 cm, BC는 8 cm, AD와 CD는 각각 2√7 cm이고 B와 D의 내각은 각각 60도와 120도이다.",
       "mappedTo": [
-        "mathPlan.nodes",
-        "displaySegments"
+        "planeMarks.dimensions",
+        "planeMarks.angles"
       ]
     }
   ],
   "newVisualInformation": [
-    "대각선 AC 점선으로 면적을 분할하고 기존 파란색·주황색 면 채움을 제거; 원문 수치 간 거리모순은 미해결",
-    "SOURCE_GEOMETRY_CONFLICT: ABC의 조건에서 AC²=112, ADC의 조건에서 AC²=84이므로 원본 수치가 동시에 성립할 수 없다; 엔진의 길이-표식 1:1 물리 검증은 SOURCE_CONFLICT로 유보한다."
-  ]
+    "대각선 AC와 두 삼각형의 높이 AH, AK를 표시한다."
+  ],
+  "figureRole": "solution"
 }
