@@ -1362,7 +1362,13 @@
     ["qid_v1_25c78112fd521e6598c8dc735001466179cdf01353f161a5a86ee07990cf2e4e", [18,"657eea7a4037ae6929318567f958f76bd48847c677e0aca10cebf2c579c5735b","38501d8f4d8123627c9746e733ef75d25e7057fe61253d167aa82f890aa255c0","H15-PS-01"]],
   ]);
   const REVIEWED_HISTORICAL_PROBABILITY_EDITIONS = new Map([
-    ["original/high/h2/1mid/23_복성고_1학기_중간_고2_확률과통계.js", { year: 2023, rows: REVIEWED_BOKSEONG_MID_PROBABILITY_ROWS }],
+    ["original/high/h2/1mid/23_복성고_1학기_중간_고2_확률과통계.js", { year: 2023, allowUnspecifiedCurriculum: true, rows: REVIEWED_BOKSEONG_MID_PROBABILITY_ROWS }],
+    ["original/high/h2/1mid/23_제일고_1학기_중간_고2_확률과통계.js", { year: 2023, allowUnspecifiedCurriculum: true, rows: new Map([
+      ["qid_v1_5ac22d12010425e59f43a41e06bf1f937fedf099b57ac9e1404c2756c14cd96c", [23,"abcbc4ff1986039d020f815009aefee85f733e3a0c98f84a1d5cfa867039165e","a4be0e42b2585e151aec1a73c7e03dd32a03995bf021566cb8f3bb59d98ad8cd","H15-PS-01"]],
+    ]) }],
+    ["original/high/h2/1mid/22_제일고_1학기_중간_고2_확률과통계.js", { year: 2022, allowUnspecifiedCurriculum: true, rows: new Map([
+      ["qid_v1_e05eb376d46013158ddb070bba1b38f9026a79cf1d5e4d6d54affdbe88d23489", [21,"78a08c1f31cf6a2c8d05e1c6b11f039928f186aece13db21ce22e556492350c6","a72858738e39de32034aa020ba4e5f8ba5424e2973f8f48cdb36b2a8d5b150d7","H15-PS-01"]],
+    ]) }],
     ["original/high/h2/1mid/21_효천고_1학기_중간_고2_확률과통계.js", { year: 2021, rows: REVIEWED_HYOCHEON_MID_PROBABILITY_ROWS }],
     ["original/high/h2/1mid/21_순천고_1학기_중간_고2_확률과통계.js", { year: 2021, rows: REVIEWED_SUNCHEON_MID_PROBABILITY_ROWS }],
     [REVIEWED_MAESAN_PROBABILITY_FILE, { year: 2020, rows: REVIEWED_MAESAN_PROBABILITY_ROWS }],
@@ -1372,7 +1378,8 @@
     const authority = REVIEWED_HISTORICAL_PROBABILITY;
     const edition = REVIEWED_HISTORICAL_PROBABILITY_EDITIONS.get(record.sourceFile);
     if (!edition ||
-        filters.curriculumKey !== authority.curriculum ||
+        (filters.curriculumKey !== authority.curriculum &&
+          !(edition.allowUnspecifiedCurriculum && !filters.curriculumKey && (filters.courseKey || filters.semanticSubject))) ||
         (filters.grade && filters.grade !== authority.grade) ||
         (filters.semanticSubject && filters.semanticSubject !== authority.subject) ||
         (filters.courseKey && normalizeCourseIdentity(filters.courseKey) !== authority.course) ||
@@ -1993,10 +2000,11 @@
       ? reviewedCommon2GeneralCurriculum(record, record.unverifiedTaxonomy)
       : "";
     const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record &&
-      (filters.curriculumKey || filters.courseKey)
-      ? reviewedLegacyMath1General(record, filters) || reviewedHistoricalProbabilityGeneral(record, filters) ||
-        reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters) ||
-        reviewedGangnamMidProbabilityGeneral(record, filters)
+      (filters.curriculumKey || filters.courseKey || filters.semanticSubject)
+      ? reviewedHistoricalProbabilityGeneral(record, filters) ||
+        ((filters.curriculumKey || filters.courseKey) && (reviewedLegacyMath1General(record, filters) ||
+          reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters) ||
+          reviewedGangnamMidProbabilityGeneral(record, filters)))
       : null;
     const historicalMiddleSource = options.useMode === "general" &&
       (filters.curriculumKey || filters.semanticSubject === "MIDDLE") ? reviewedHistoricalMiddleSource(record) : null;
