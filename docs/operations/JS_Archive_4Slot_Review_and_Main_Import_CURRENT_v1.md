@@ -91,6 +91,10 @@ node tools/4slot/import-4slot.cjs --accepted-existing-item-rebind <private-input
 
 `PASS_REGISTERED_ITEM_REBIND` 확인 후 `--dry-run`을 빼고 발급한다. Git에는 `archive/data/item-4slot-receipts/rebind-v1/` 안의 새 영수증을 커밋한다. 기존 compact·영수증과 같은 시험지의 다른 UID는 이 경로에서 보존한다. 공개 빌드는 영수증이 가리키는 현행 판본과 인용 해시를 대조하며, 별도 검토 보류가 걸린 문항에는 적용하지 않는다. 게시 전에는 발급한 UID가 공식 인덱스에 `REGISTERED`로 나타나는지와 기존 활성 문항의 연속성을 확인한다.
 
+### 5-3. 연향중 E066 13번 원문 근거 보류 해제
+
+`import-4slot.cjs --accepted-m2s2-source-hold-resolution <비공개 입력> --reviewer <독립검토자> --dry-run`은 연향중 E066 13번의 기존 대응 관계 보류를 검증한다. 작성자와 독립 검토자가 확인한 현행 발문·해설 인용, 문제·해설 그림의 엔진 산출물과 학생 화면을 대조한다. 검증 뒤 `--dry-run`을 빼면 `item-4slot-receipts/m2s2-source-hold-resolution-v1/`에 그 UID의 영수증이 추가된다. 전체 compact와 나머지 23문항의 등록·대기 상태는 기존 근거를 따른다.
+
 ## 6. 보고 형식 (짧게)
 
 - 검수한 시험지 수, 표본으로 본 문항 번호(시험지별), 반려한 시험지와 사유.

@@ -287,4 +287,4 @@ function importRegisteredItemRebind({ root, inputPath, reviewer, write = false }
   };
 }
 
-module.exports = { importRegisteredItemRebind, currentSubject, literalBindings };
+module.exports = { importRegisteredItemRebind, currentSubject, literalBindings, publishReceipt };
