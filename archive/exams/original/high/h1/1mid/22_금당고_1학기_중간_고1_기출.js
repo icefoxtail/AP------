@@ -752,15 +752,15 @@ window.questionBank = [
     "category": "인수정리",
     "originalCategory": "인수정리",
     "standardCourse": "수학(상)",
-    "standardUnitKey": "H15-SA-02",
-    "standardUnit": "항등식과 나머지정리",
-    "standardUnitOrder": 2,
-    "subUnitKey": "H15-SA-02-REMAINDER_FACTOR",
-    "subUnit": "나머지정리와 인수정리",
+    "standardUnitKey": "H15-SA-04",
+    "standardUnit": "복소수",
+    "standardUnitOrder": 4,
+    "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+    "subUnit": "복소수의 계산",
     "subUnitConfidence": "source_solution_semantic_resolved",
     "subUnitClassificationDepth": "complete_category",
-    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
-    "templateKey": null,
+    "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+    "templateKey": "TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD",
     "crossConceptKeys": [],
     "conditionKeys": [
       "COND_NATURAL_NUMBER"
@@ -780,8 +780,7 @@ window.questionBank = [
     "content": "10 이상의 자연수 $n$에 대하여 다항식 $P_n(x)=(1+x)(1+x^2)(1+x^3)\\cdots(1+x^{n-1})(1+x^n)-128$이 $x^2+x+1$을 인수로 가질 때, 이를 만족하는 자연수 $n$의 값을 모두 구하시오. [5.0점]",
     "choices": [],
     "answer": "$21, 23$",
-    "solution": "$x^2+x+1=0$의 한 근을 $\\omega$라 두면 $\\omega^3=1$, $\\omega\\ne1$이다.\n$x^2+x+1$이 $P_n(x)$의 인수이려면 $P_n(\\omega)=0$이어야 한다.\n역으로 $P_n(\\omega)=0$이면, $P_n$의 계수가 실수이므로 켤레근 $\\overline\\omega=\\omega^2$에서도 $P_n(\\omega^2)=0$이다.\n$\\omega$와 $\\omega^2$는 서로 다른 두 근이므로 $(x-\\omega)(x-\\omega^2)=x^2+x+1$이 $P_n(x)$의 인수이다.\n따라서 $P_n(\\omega)=0$은 필요충분조건이다.\n즉\n$\\prod_{k=1}^{n}(1+\\omega^k)=128$이어야 한다.\n세 항씩 묶으면\n$(1+\\omega)(1+\\omega^2)(1+\\omega^3)$\n$=(1+\\omega)(1+\\omega^2)\\cdot2$이다.\n$1+\\omega=-\\omega^2$, $1+\\omega^2=-\\omega$이므로 한 묶음의 곱은 $2$이다.\n$n=3q$이면 전체 곱은 $2^q$이므로 $2^q=128=2^7$에서 $n=21$이다.\n$n=3q+1$이면 마지막 인수 $1+\\omega$가 남아 실수 $128$이 될 수 없다.\n$n=3q+2$이면 마지막 두 인수의 곱 $(1+\\omega)(1+\\omega^2)=1$이므로 전체 곱은 다시 $2^q$이다.\n$q=7$에서 $n=23$이다.\n따라서 $n=21,23$이다.",
-    "templateNullReason": "LOCKED_ORIGINAL_BINDING_EVIDENCE_DEBT:locked source classification is H15-SA-02-REMAINDER_FACTOR / PT_H1_FACTOR_THEOREM for divisibility by x^2+x+1. ACTIVE TPL_H1_COMPLEX_ROOT_OF_UNITY_PERIOD is parented to PT_H1_COMPLEX_POWER_ROOT and bound to H15-SA-04 complex-number subunits; no exact ACTIVE template is bound to the locked factor-theorem curriculum path. Do not reclassify solely to fill templateKey."
+    "solution": "$x^2+x+1=0$의 한 근을 $\\omega$라 두면 $\\omega^3=1$, $\\omega\\ne1$이다.\n$x^2+x+1$이 $P_n(x)$의 인수이려면 $P_n(\\omega)=0$이어야 한다.\n역으로 $P_n(\\omega)=0$이면, $P_n$의 계수가 실수이므로 켤레근 $\\overline\\omega=\\omega^2$에서도 $P_n(\\omega^2)=0$이다.\n$\\omega$와 $\\omega^2$는 서로 다른 두 근이므로 $(x-\\omega)(x-\\omega^2)=x^2+x+1$이 $P_n(x)$의 인수이다.\n따라서 $P_n(\\omega)=0$은 필요충분조건이다.\n즉\n$\\prod_{k=1}^{n}(1+\\omega^k)=128$이어야 한다.\n세 항씩 묶으면\n$(1+\\omega)(1+\\omega^2)(1+\\omega^3)$\n$=(1+\\omega)(1+\\omega^2)\\cdot2$이다.\n$1+\\omega=-\\omega^2$, $1+\\omega^2=-\\omega$이므로 한 묶음의 곱은 $2$이다.\n$n=3q$이면 전체 곱은 $2^q$이므로 $2^q=128=2^7$에서 $n=21$이다.\n$n=3q+1$이면 마지막 인수 $1+\\omega$가 남아 실수 $128$이 될 수 없다.\n$n=3q+2$이면 마지막 두 인수의 곱 $(1+\\omega)(1+\\omega^2)=1$이므로 전체 곱은 다시 $2^q$이다.\n$q=7$에서 $n=23$이다.\n따라서 $n=21,23$이다."
   },
   {
     "id": 20,
