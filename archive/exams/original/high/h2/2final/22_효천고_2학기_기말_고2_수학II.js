@@ -1034,10 +1034,9 @@ window.questionBank = [
     ],
     "wide": false,
     "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
-    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+    "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
     "crossConceptKeys": [
-      "CC_FUNCTION_EXTREMA",
-      "CC_DEFINITE_INTEGRAL"
+      "CC_FUNCTION_EXTREMA"
     ],
     "conditionKeys": [
       "COND_RANGE"

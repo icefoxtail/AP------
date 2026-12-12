@@ -33,16 +33,17 @@
     "reviewedExam_suncheon-h2-2026-2final-calculus1-original-qa-20261211": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h2-2026-2final-calculus1-original-qa-20261211.json",
     "reviewedExam_suncheon-h2-2026-2final-calculus1-similar1-qa-20261211": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h2-2026-2final-calculus1-similar1-qa-20261211.json",
     "reviewedExam_suncheon-h2-2026-2final-calculus1-similar2-qa-20261211": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h2-2026-2final-calculus1-similar2-qa-20261211.json",
-    "reviewedExam_suncheon-h2-2026-2final-calculus1-similar3-qa-20261211": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h2-2026-2final-calculus1-similar3-qa-20261211.json"
+    "reviewedExam_suncheon-h2-2026-2final-calculus1-similar3-qa-20261211": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h2-2026-2final-calculus1-similar3-qa-20261211.json",
+    "reviewedExam_w3-b0201-d18-current-scope-review2-20261212-v2": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0201-d18-current-scope-review2-20261212-v2.json"
   },
   "counts": {
     "canonicalAssignments": 135,
-    "records": 287,
+    "records": 288,
     "taxonomyRows": 30,
-    "defaultSelectable": 286,
+    "defaultSelectable": 287,
     "supplementary": 0,
-    "automaticEligibleExpected": 281,
-    "sourceHold": 5,
+    "automaticEligibleExpected": 186,
+    "sourceHold": 0,
     "difficultyDeferred": 0,
     "difficultyReviewed": 135,
     "catalogUidDirectJoin": 53,
@@ -215,7 +216,7 @@
       "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 9
+      "supportingItemCount": 10
     },
     {
       "curriculumKey": "2015",
@@ -6583,6 +6584,119 @@
       "defaultSelectable": true,
       "sourceIdentity": "similar/high/h2/2final/26_순천고_2학기_기말_고2_미적분I_유사.js#2",
       "approvedSourceFingerprint": "9de87a7176581c7700d91efd36dacfd4daaa418b7525ec57180f62ecfc871b1e",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
+      "sourceArchiveFile": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "c5a9c87687d89938a688312184a8c3be8eab622db3542bb283753c306ea5e50f",
+      "contentFingerprint": "7b97bcf2a3980cab3bc938d869ed16ff0ffe9cdab4ba71ad4148ab290a08d8d7",
+      "standardCourse": "수학II",
+      "standardUnitKey": "H15-M2-08",
+      "standardUnit": "정적분과 함수",
+      "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
+      "subUnit": "정적분과 함수",
+      "conceptClusterKey": "H15-M2-08-DEFINITE_INTEGRAL",
+      "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+      "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
+      "crossConceptKeys": [
+        "CC_FUNCTION_EXTREMA"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_RANGE"
+      ],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "independent_review2",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_review2",
+        "subUnit": "approved_review2",
+        "concept": "approved_review2",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_review2",
+        "crossConcept": "approved_review2",
+        "condition": "approved_review2",
+        "integrationPattern": "approved_review2"
+      },
+      "metadataRevision": "meta-foundation:INTEGRAL_CALCULUS@1.0.4:exam-review2-v2:w3-b0201-d18-current-scope-review2-20261212-v2",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0201-d18-current-scope-review2-20261212-v2.json"
+      ],
+      "difficultyBucket": 5,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-481434587005-d3521b54",
+        "judge": "dots",
+        "rationale": "g'=2x∫f로 정리한 뒤 남는 삼차인수의 부호변화 근 수로 유일 극값 조건을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학II",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "089e90f070807a065d54d351a69edbb85f3c4bff28706bebf275d24012bd9aa4",
+        "judgedContentFingerprint": "7b97bcf2a3980cab3bc938d869ed16ff0ffe9cdab4ba71ad4148ab290a08d8d7",
+        "rowBinding": "content",
+        "textBindingFingerprint": "d02793e846f6bd4e91efd8f7c011050eed840cfc88734358014e3e330eee3e83",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-481434587005-d3521b54.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+          "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
+          "templateKey": "TPL_INTEGRAL_DEFINED_FUNCTION_DIFFERENTIATION",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학II",
+      "L1": "적분",
+      "L2": "정적분",
+      "L3": "정적분과 함수",
+      "L4": "적분으로 정의된 함수의 성질 분석",
+      "level": "상",
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B45",
+      "legacyLevelCompatibility": "NORMAL",
+      "primaryMethod": "적분으로 정의된 함수의 극값 개수",
+      "decisiveStep": "g′=2x²Q, Q와 Q′ 공통근 경계 a=2√6",
+      "rpmL3": "정적분과 함수",
+      "rpmL4": "상한이 변수인 적분",
+      "metadataApprovalType": "REVIEW2",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "INTEGRAL_CALCULUS",
+      "metaFoundationPackVersion": "1.0.4",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2final/22_효천고_2학기_기말_고2_수학II.js#18",
+      "approvedSourceFingerprint": "c5a9c87687d89938a688312184a8c3be8eab622db3542bb283753c306ea5e50f",
+      "legacyLevel": "상",
       "runtimeSelectable": true
     },
     {
@@ -18554,7 +18668,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 287,
+    "records": 288,
     "problemTypes": [
       {
         "key": "PT_AREA_BY_DEFINITE_INTEGRAL",
@@ -18635,7 +18749,7 @@
       },
       {
         "key": "PT_DEFINITE_INTEGRAL_FUNCTION_RELATION",
-        "count": 70,
+        "count": 71,
         "questionUids": [
           "qid_v1_0a6a5b9dcdd4ea988876c89cc3258fcb5aba7aaf273e61c58a318e4f86051399",
           "qid_v1_0b9f8495e610d5553d721f438c92a37b61c70737c586b3b804fc88c4b16646df",
@@ -18665,6 +18779,7 @@
           "qid_v1_4a9dfaf92062b0ebf8b20a4abe8ece681577de79b1674188e18f813c6d696366",
           "qid_v1_4bd18b08f75d2fc6c86d42ebbc71b0d956451b86202893d2a12fe482fdbb7207",
           "qid_v1_4bf7270ed41b3a86767d5a9f1865d64408ce12db72d4fee38f4098eb5384c0f0",
+          "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
           "qid_v1_5483d58c3a165700fedeff85a2410fbcab987feef9edb3b371fa366c34cb218a",
           "qid_v1_5575aec56e67064e909296e4715e6aa964deb745239d87cf50986234c1c6dd58",
           "qid_v1_5b03c8b1175889ff2358d0891b50862c8521f2b7e0133aab586f97f4025ab67d",
@@ -19085,9 +19200,10 @@
       },
       {
         "key": "TPL_INTEGRAL_DEFINED_FUNCTION_ANALYSIS",
-        "count": 9,
+        "count": 10,
         "questionUids": [
           "qid_v1_0f95640cda04fe03ee38576f7d574816cc1a6999d40df6274e48a0741842ec0b",
+          "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
           "qid_v1_5575aec56e67064e909296e4715e6aa964deb745239d87cf50986234c1c6dd58",
           "qid_v1_5b03c8b1175889ff2358d0891b50862c8521f2b7e0133aab586f97f4025ab67d",
           "qid_v1_6321d0a8679962b30da9a535c880e26dd660c3946e86374ccc0d9c5374f69513",
@@ -19509,10 +19625,11 @@
       },
       {
         "key": "CC_FUNCTION_EXTREMA",
-        "count": 12,
+        "count": 13,
         "questionUids": [
           "qid_v1_0a6a5b9dcdd4ea988876c89cc3258fcb5aba7aaf273e61c58a318e4f86051399",
           "qid_v1_2c4ccfb12e0f24060d9c0fadc1e485666b414d872016fd20ffe880a5e5e0c187",
+          "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
           "qid_v1_5442c67e94fe04fc59d1e08b8389acdb259afe85fddfe87e0b1b80ed007d017e",
           "qid_v1_5575aec56e67064e909296e4715e6aa964deb745239d87cf50986234c1c6dd58",
           "qid_v1_5b03c8b1175889ff2358d0891b50862c8521f2b7e0133aab586f97f4025ab67d",
@@ -20169,7 +20286,7 @@
       },
       {
         "key": "COND_RANGE",
-        "count": 28,
+        "count": 29,
         "questionUids": [
           "qid_v1_02e5537129f6391b4d274b3cf989a0acbc74ed46d59197acfb9da82f75d3bad1",
           "qid_v1_034405a42c89b581f100387919c4c25d328fbc0d4115101b98b5be7a4dd412c9",
@@ -20177,6 +20294,7 @@
           "qid_v1_0f95640cda04fe03ee38576f7d574816cc1a6999d40df6274e48a0741842ec0b",
           "qid_v1_22b169b85c8cc079e617dd0497fd39546a3513f64945ec2cc71642fcb16dd0ab",
           "qid_v1_4a511293bd2894d848cabb763634fc274b96e273453019af1d20a0565d393c30",
+          "qid_v1_527c438107740123922d1f8e1d3d46e4b9300ef42a935b4c4030cfd3abc995fc",
           "qid_v1_541bb6385fd9eb86148bb2ffa23f8d7736e63aa11b5c95c06aa15c2d89335ea3",
           "qid_v1_5442c67e94fe04fc59d1e08b8389acdb259afe85fddfe87e0b1b80ed007d017e",
           "qid_v1_5825e456bc9c09cb0fd1ec732a0df192e967e5722be0cd640bc35adeb0c69290",
