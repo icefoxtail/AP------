@@ -175,6 +175,11 @@ test("generated per-source shards and UID buckets carry identical rows that matc
       if (key === "sourceFile") assert.equal(value, row.sourceFile);
       else assert.deepEqual(value, JSON.parse(JSON.stringify(record[key])), uid + " " + key);
     }
+    if (record.metaProjection?.scopeAmendmentProof || record.metaProjection?.sourceBinding?.reviewedTextRevision) {
+      const primaryPaths = [core.generalPathKey(record)];
+      assert.equal(core.generalPathKey(row.record), primaryPaths[0], uid + " general selection path");
+      assert.equal(core.matches(row.record, { primaryPaths }, { useMode: "general" }), true, uid + " general selection replay");
+    }
     assert.deepEqual(row.assignments, JSON.parse(JSON.stringify(
       (catalog.canonicalAuthority.assignmentsByUid[uid] || []).map((assignment) => pickAssignment(assignment)),
     )), uid + " assignments");

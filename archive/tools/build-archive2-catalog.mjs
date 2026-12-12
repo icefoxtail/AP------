@@ -1213,6 +1213,11 @@ for (const [sourceFile, sourceRows] of sourceRecords) {
     const record = Object.fromEntries(mixedRecordFields
       .filter((field) => Object.prototype.hasOwnProperty.call(row, field))
       .map((field) => [field, row[field]]));
+    // The browser and the save validator replay the same source-bound general scope.
+    if (row.metaProjection?.scopeAmendmentProof || row.metaProjection?.sourceBinding?.reviewedTextRevision) {
+      record.metaProjection = row.metaProjection;
+      record.sourceGradeStatus = row.sourceGradeStatus;
+    }
     const mixedRow = {
       questionUid: uid,
       sourceFile,
