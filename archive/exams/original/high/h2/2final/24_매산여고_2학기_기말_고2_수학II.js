@@ -319,7 +319,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "속도 그래프와 시간축 사이의 부호 있는 넓이가 위치의 변화량이다. 출발점은 원점이므로\n$\\displaystyle x(t)=\\int_0^t v(s)\\,ds$이다.\n\n그림에서 $0\\le t\\le3$에서는 속도가 양수이고,\n$t=3$ 이후 $t=5$까지는 음수이다.\n$t=3$에서 위치가 가장 크며, 그 값이 $3$이다.\n\n높이를 $a$라고 하면 $0$에서 $3$까지의 넓이는\n$\\displaystyle x(3)=\\dfrac12\\cdot2\\cdot a+\\dfrac12\\cdot1\\cdot a$\n$=\\dfrac32a$이다.\n$\\dfrac32a=3$에서 $a=2$이다.\n\n$3$부터 $5$까지는 시간축 아래 두 삼각형의 넓이를 빼야 한다.\n$\\displaystyle\\int_3^5v(t)\\,dt$\n$\\displaystyle=-\\dfrac12\\cdot1\\cdot2-\\dfrac12\\cdot1\\cdot2$\n$=-2$이다.\n\n따라서\n$x(5)=x(3)-2=3-2=1$이므로\n정답은 ①이다.",
+    "solution": "속도 그래프와 시간축 사이의 부호 있는 넓이가 위치의 변화량이다. 출발점은 원점이므로\n$\\displaystyle x(t)=\\int_0^t v(s)\\,ds$이다.\n\n$0\\lt t\\lt3$과 $5\\lt t\\lt6$에서 속도는 양수이고, $3\\lt t\\lt5$에서는 음수이다.\n그래프의 부호 있는 넓이로 구한 위치는 $x(0)=0$, $x(3)=\\dfrac32a$, $x(5)=\\dfrac12a$, $x(6)=a$이다.\n위치는 각 구간에서 단조이고 모두 음이 아니므로, 원점에서 가장 먼 위치는 $x(3)=3$이다.\n\n높이를 $a$라고 하면 $0$에서 $3$까지의 넓이는\n$\\displaystyle x(3)=\\dfrac12\\cdot2\\cdot a+\\dfrac12\\cdot1\\cdot a$\n$=\\dfrac32a$이다.\n$\\dfrac32a=3$에서 $a=2$이다.\n\n$3$부터 $5$까지는 시간축 아래 두 삼각형의 넓이를 빼야 한다.\n$\\displaystyle\\int_3^5v(t)\\,dt$\n$\\displaystyle=-\\dfrac12\\cdot1\\cdot2-\\dfrac12\\cdot1\\cdot2$\n$=-2$이다.\n\n따라서\n$x(5)=x(3)-2=3-2=1$이므로\n정답은 ①이다.",
     "subUnitKey": "H15-M2-09-INTEGRAL_APPLICATION",
     "subUnit": "적분의 활용",
     "subUnitConfidence": "candidate_evidence",
