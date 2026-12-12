@@ -127,7 +127,7 @@ export async function unitPastExtras(root, ctx) {
     const key = `${normFile(row.sourceFile)}#${row.sourceOrdinal}`;
     if (!recordByKey.has(key)) throw new Error(`question-index.js row has no catalog record: ${key}`);
     if (indexByKey.has(key)) throw new Error(`question-index.js lists a question twice: ${key}`);
-    if (!row.sourceFile.startsWith('original/')) row.unitCue = unitCue(row.contentText);
+    // The whole index retains contentText. Only the transport tuple needs a compact cue.
     indexByKey.set(key, row);
     // a row the screen's join would find by question number only is not representable here (never happens today)
     if (!metaByKey.has(key)) {
@@ -155,7 +155,11 @@ export async function unitPastExtras(root, ctx) {
         metaOut = pickFields(meta, META_FIELDS);
         if (metaOut.questionUid === record.questionUid) metaOut.questionUid = true; // the screen puts the record's own uid back
       }
-      return [indexRow ? INDEX_COLUMNS.map((column) => (indexRow[column] === undefined ? null : indexRow[column])) : null, metaOut];
+      if (!indexRow) return [null, metaOut];
+      return [INDEX_COLUMNS.map(column => {
+        if (column === 'unitCue') return record.sourceFile.startsWith('original/') ? null : unitCue(indexRow.contentText);
+        return indexRow[column] ?? null;
+      }), metaOut];
     },
   };
 }

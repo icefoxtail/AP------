@@ -573,6 +573,10 @@
       return { status: 'ignored', reason: IGNORED_IDENTITIES[identity] };
     }
 
+    if (record.textbookDisplayUnitKey && Object.hasOwn(unitByKey, record.textbookDisplayUnitKey) &&
+        archive2Core?.Canonical?.textbookSource?.(sourceFile)?.unitKeys === 'chapter') {
+      return { status: 'classified', unitKey: record.textbookDisplayUnitKey, reason: 'textbook-display-unit' };
+    }
     if (unitByKey[sourceKey]) return { status: 'classified', unitKey: sourceKey, reason: 'h22-direct' };
 
     if (profile.id.startsWith('m')) {
