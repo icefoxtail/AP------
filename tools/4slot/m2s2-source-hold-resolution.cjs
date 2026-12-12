@@ -7,6 +7,14 @@ const rebind = require('./registered-item-rebind.cjs');
 const SOURCE = 'original/middle/m2/2final/18_연향중_2학기_기말_중2_수학.js';
 const UID = 'qid_v1_fd38acbc6175aaf889113ee736396df076128e008d2984a3ff169bc4d2831fcf';
 const ORDINAL = 13;
+const E066 = Object.freeze({ source: SOURCE, uid: UID, ordinal: ORDINAL, exam: 'E066', status: 'SOURCE_CORRESPONDENCE_UNSUPPORTED' });
+const E055 = Object.freeze({
+  source: 'original/middle/m2/2mid/20_금당중_2학기_중간_중2_수학.js',
+  uid: 'qid_v1_5ea7778dbac6e3f48afc272885bbd1807cd92b8ddb2dbd79e4f55f6dc85f02ce',
+  ordinal: 2, exam: 'E055', status: 'SOURCE_HOLD',
+});
+const targets = [E066, E055];
+const targetFor = source => targets.find(target => target.source === source);
 const DIR = 'archive/data/item-4slot-receipts/m2s2-source-hold-resolution-v1';
 const SCHEMA = 'archive-m2s2-source-hold-resolution-v1';
 const BINDING = 'M2S2_SOURCE_HOLD_RESOLUTION';
@@ -17,31 +25,44 @@ const fail = reason => { throw Error('M2S2_SOURCE_HOLD_RESOLUTION_' + reason); }
 function checkScope(context, holdErrors) {
   const { sourceArchiveFile, sourceOrdinal, question, item } = context;
   const hold = item.registrationHold;
-  if (sourceArchiveFile !== SOURCE || sourceOrdinal !== ORDINAL || item.ordinal !== ORDINAL ||
-      (question.questionUid && question.questionUid !== UID) || question.sourceIssueHold === true ||
-      hold?.questionUid !== UID || hold.sourceOrdinal !== ORDINAL ||
-      hold.reason !== 'SOURCE_EVIDENCE_UNRESOLVED' || hold.sourceContentStatus !== 'SOURCE_CORRESPONDENCE_UNSUPPORTED' ||
-      hold.evidence?.nativePath !== 'archive/data/meta-review/m2-s2-20261114/exams/E066/root-acceptance.json' ||
+  const target = targetFor(sourceArchiveFile);
+  if (!target || sourceOrdinal !== target.ordinal || item.ordinal !== target.ordinal ||
+      String(question.id ?? question.number) !== String(target.ordinal) ||
+      (question.questionUid && question.questionUid !== target.uid) || question.sourceIssueHold === true ||
+      hold?.questionUid !== target.uid || hold.sourceOrdinal !== target.ordinal ||
+      hold.ordinal !== target.ordinal || hold.sourceQuestionNo !== String(target.ordinal) ||
+      hold.reason !== 'SOURCE_EVIDENCE_UNRESOLVED' || hold.sourceContentStatus !== target.status ||
       !Array.isArray(holdErrors) || holdErrors.length) fail('NATIVE_HOLD_SCOPE');
+  const refs = { evidence: 'root-acceptance.json', reviewEvidence: 'review.json',
+    independentEvidence: 'independent-sample.json', fourSlotEvidence: 'four-slot.json' };
+  for (const [key, file] of Object.entries(refs)) {
+    const suffix = target.exam + '/' + file;
+    if (hold[key]?.nativePath !== 'archive/data/meta-review/m2-s2-20261114/exams/' + suffix ||
+        hold[key].path !== 'docs/operations/m2s2-four-slot-native-holds-20261115/' + suffix ||
+        hold[key].commit !== 'c28641f67d91bfb27352b11faaef4552f46c45be') fail('NATIVE_HOLD_SCOPE');
+  }
 }
 
 function subjectFor(context) {
-  return rebind.subjectFor(UID, context);
+  const target = targetFor(context.sourceArchiveFile);
+  if (!target) fail('SOURCE_IDENTITY');
+  return rebind.subjectFor(target.uid, context);
 }
 
 function receiptPath(subject) {
-  if (subject.questionUid !== UID || subject.sourceArchiveFile !== SOURCE || subject.sourceOrdinal !== ORDINAL ||
-      subject.sourceDisplayNumber !== ORDINAL || subject.sourceQuestionNo !== String(ORDINAL)) fail('SOURCE_IDENTITY');
-  return `${DIR}/${UID}-${rebind.subjectDigest(subject)}.json`;
+  const target = targetFor(subject.sourceArchiveFile);
+  if (!target || subject.questionUid !== target.uid || subject.sourceOrdinal !== target.ordinal ||
+      subject.sourceDisplayNumber !== target.ordinal || subject.sourceQuestionNo !== String(target.ordinal)) fail('SOURCE_IDENTITY');
+  return `${DIR}/${target.uid}-${rebind.subjectDigest(subject)}.json`;
 }
 
 function collect(root) {
   const dir = P.safe(root, DIR);
   if (!fs.existsSync(dir)) return new Map();
   const entries = new Map();
-  const prefix = UID + '-';
   for (const file of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!file.isFile() || !file.name.startsWith(prefix) || !/^[a-f0-9]{64}\.json$/.test(file.name.slice(prefix.length))) fail('RECEIPT_FILENAME');
+    const prefix = targets.map(t => t.uid + '-').find(p => file.name.startsWith(p));
+    if (!file.isFile() || !prefix || !/^[a-f0-9]{64}\.json$/.test(file.name.slice(prefix.length))) fail('RECEIPT_FILENAME');
     const path = DIR + '/' + file.name;
     const raw = fs.readFileSync(P.safe(root, path));
     entries.set(path, { path, raw, sha256: P.sha(raw) });
@@ -51,16 +72,23 @@ function collect(root) {
 
 function visualPlans(root, context) {
   const { question, assets } = context;
-  const stem = SOURCE.split('/').at(-1).slice(0, -3);
-  const refs = [question.problemImageRef, question.solutionImage];
+  const target = targetFor(context.sourceArchiveFile);
+  if (!target || context.sourceOrdinal !== target.ordinal) fail('SOURCE_IDENTITY');
+  const stem = target.source.split('/').at(-1).slice(0, -3);
+  const refs = [target === E055 ? question.images?.[0] : question.problemImageRef, question.solutionImage];
+  if (target === E055 && (!Array.isArray(question.images) || question.images.length !== 1 ||
+      ![question.content, question.question].every(html => typeof html === 'string' &&
+        html.includes('<img src="' + refs[0] + '"')))) fail('VISUAL_SOURCE_REFS');
   return Object.fromEntries(ROLES.map((role, index) => {
     const src = refs[index];
     const prefix = 'assets/images/' + stem + '/';
     if (typeof src !== 'string' || !src.startsWith(prefix) || !P.SHA.test(assets['archive/' + src] || '') ||
         (index === 0 && !(question.question ?? question.content)?.includes('src="' + src + '"'))) fail('VISUAL_SOURCE_REFS');
     const file = src.slice(prefix.length);
-    if (!(new RegExp('^q13-' + role + '(?:-v[1-9][0-9]*)?\\.svg$')).test(file)) fail('VISUAL_SOURCE_REFS');
-    const planPath = 'archive/tools/geometry-equation/production/plans/' + stem + '/' + file.replace(/\.svg$/, '.plan.json');
+    if (target === E055 ? file !== 'q02-' + role + '.svg' :
+        !(new RegExp('^q13-' + role + '(?:-v[1-9][0-9]*)?\\.svg$')).test(file)) fail('VISUAL_SOURCE_REFS');
+    const planFile = file.replace(/\.svg$/, '.plan.json');
+    const planPath = 'archive/tools/geometry-equation/production/plans/' + stem + '/' + planFile;
     const raw = fs.readFileSync(P.safe(root, planPath));
     const plan = JSON.parse(raw);
     if (plan.capability !== 'construction-spike-v1' || plan.mathPlan?.realization?.recipeId !== 'PLANE_FIGURE_v1') fail('VISUAL_PLAN');
@@ -101,4 +129,4 @@ function verify(root, entry, context, holdErrors) {
   return { ref: { path: entry.path, sha256: entry.sha256 }, observed: Object.values(plans).map(p => [p.plan, p.planSha256]) };
 }
 
-module.exports = { SOURCE, UID, ORDINAL, BINDING, DECISION, SCHEMA, ROLES, checkScope, subjectFor, receiptPath, collect, visualPlans, checkVisualEvidence, verify };
+module.exports = { targetFor, SOURCE, UID, ORDINAL, BINDING, DECISION, SCHEMA, ROLES, checkScope, subjectFor, receiptPath, collect, visualPlans, checkVisualEvidence, verify };
