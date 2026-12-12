@@ -282,7 +282,7 @@
     const uid = text(record.questionUid);
     const subUnitKey = text(metaByUid?.get(uid)?.subUnitKey) || text(record.subUnitKey);
     // High-school grouping reads only the sub-unit key through the shared tree.
-    if (!middle) return subUnitKey === record.subUnitKey ? record : { subUnitKey, sub_unit_key: record.sub_unit_key };
+    if (!middle) return subUnitKey === record.subUnitKey ? record : { questionUid: uid, subUnitKey, sub_unit_key: record.sub_unit_key };
     const wrapped = Object.create(record);
     wrapped.subUnitKey = subUnitKey;
     const entry = index?.byUid?.get(uid);

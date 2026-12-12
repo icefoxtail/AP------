@@ -212,3 +212,14 @@ test('restorePaperQuestions: 한 문항을 못 찾아도 나머지는 복원하�
   assert.equal(restored.missing[0].questionNo, 2);
   assert.equal(restored.missing[0].code, 'QUESTION_NOT_FOUND');
 });
+
+test('삭제할 수 없는 var examData도 다음 원본으로 넘어갈 때 비운다', async () => {
+  const loader = createLoader({
+    'old.js': 'Object.defineProperty(window, "examData", { configurable: false, writable: true, value: [{id: 1}] });',
+    'empty.js': 'window.other = true;',
+    'next.js': 'window.examData = [{id: 2}];'
+  });
+  assert.deepEqual(ids(await loader.load('old.js')), [1]);
+  await assert.rejects(loader.load('empty.js'), /문항 배열/);
+  assert.deepEqual(ids(await loader.load('next.js')), [2]);
+});

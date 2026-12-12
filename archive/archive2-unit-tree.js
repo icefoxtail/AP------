@@ -26,7 +26,7 @@
 
   const GROUPS_SCHEMA = 'archive2-subunit-groups-v1';
   const GROUPS_URL = 'data/archive2-subunit-groups.json';
-  const GROUPS_VERSION = '20261116-unit-tree-1';
+  const GROUPS_VERSION = '20261212-algebra-1';
   // 고등: 묶음에 못 넣은 문항, 중등: 중단원을 정할 수 없는 문항이 가는 한 줄.
   const NONE_KEY = '__none__';
   const MIDDLE_NONE_NAME = '중단원 미지정';
@@ -155,9 +155,10 @@
     let hasOther = false;
     for (const group of scope.groups) {
       const keys = (group.keys || []).map(item => item.subUnitKey).filter(Boolean);
-      const childKey = String(group.groupKey || '').replace(prefix, '');
+      const childKey = group.selectionKey || String(group.groupKey || '').replace(prefix, '');
       const showable = (group.kind === 'subunit' || group.kind === 'moved' || group.kind === 'unit_general') && isDisplayableName(group.label) && /^[\w:.\-]+$/.test(childKey);
       if (showable) {
+        if (group.selectionKey) keys.push(group.selectionKey);
         shown.push({ group, childKey, keys });
         keys.forEach(key => byKey.set(key, childKey));
       } else hasOther = true; // 기타·제외·이름을 못 쓰는 묶음은 "기타" 한 줄로 모은다
@@ -183,7 +184,8 @@
       key: item.childKey, name: nameOf.get(item), section: item.group.section || '', parentKey: item.group.groupKey, rank: index,
       kind: item.group.kind === 'unit_general' ? 'general' : item.group.kind === 'moved' ? 'moved' : 'subunit'
     }));
-    const assign = record => byKey.get(Core.getSubUnitKey(record)) || NONE_KEY;
+    const algebra = unit.key === 'H22-A-01' || unit.key === 'H22-A-04';
+    const assign = record => byKey.get((algebra && Core.algebraSelection(record)) || Core.getSubUnitKey(record)) || NONE_KEY;
     return { children, assign, noneChild: { key: NONE_KEY, name: HIGH_OTHER_NAME, kind: 'other', section: '', parentKey: '', rank: children.length }, keepEmpty: false, hasOther };
   }
 

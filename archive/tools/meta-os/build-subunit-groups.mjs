@@ -191,6 +191,14 @@ export function buildTable({ rules, masterLabels, unitIndex }) {
       else if (!sections.includes(name)) fail("RULES_SECTION_VALUE", `${id} ${key} "${name}"`);
       else group.section = name;
     }
+    // Selection keys are aliases in the current curriculum, not edits to historical metadata.
+    const aliases = new Set();
+    for (const [anchor, key] of Object.entries(scope.selectionKeys || {})) {
+      const group = groups.find(g => g.kind === "subunit" && g.groupKey.endsWith(":" + anchor));
+      if (!group || !key.startsWith(scope.unitKey + "-") || aliases.has(key) || groups.some(g => g.keys.some(k => k.subUnitKey === key)))
+        fail("RULES_SELECTION_KEY", id + " " + key);
+      else { group.selectionKey = key; aliases.add(key); }
+    }
     const keyOf = new Set();
     for (const group of groups) {
       if (keyOf.has(group.groupKey)) fail("RULES_DUPLICATE_GROUP_KEY", group.groupKey);
