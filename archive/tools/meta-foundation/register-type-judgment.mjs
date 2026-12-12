@@ -400,6 +400,33 @@ export function readPriorAmendedType(row, loadReceipt) {
   return typeAmendmentStateSha256(prior) === proof.priorTypeStateSha256 ? prior : null;
 }
 
+// An appended template has a separate approval. Only its issued receipt can
+// explain a missing template in an older direct-judgment receipt.
+function readPriorTemplateAppend(row, recorded, loadReceipt) {
+  const approval = row.templateApproval;
+  const prior = approval?.priorTemplate;
+  if (recorded.templateApproval !== undefined || approval?.schemaVersion !== TEMPLATE_APPROVAL_SCHEMA ||
+      approval.approvalType !== DIRECT_JUDGMENT || approval.reviewPassCount !== 1 || !prior ||
+      !/^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/.test(approval.requestId || "") ||
+      approval.receipt !== "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/" + approval.requestId + ".json" ||
+      ![TYPE_FIELD_STATUS, TEMPLATE_DRAFT_STATUS].includes(approval.grade) ||
+      approval.grade !== row.fieldStatus?.template || !textOf(row.templateKey) ||
+      !empty(prior.templateKey) || (recorded.templateKey ?? null) !== prior.templateKey ||
+      (recorded.fieldStatus?.template ?? null) !== prior.templateStatus) return null;
+  const receipt = loadReceipt(approval.receipt);
+  if (receipt?.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" ||
+      receipt.requestId !== approval.requestId || receipt.sourceArchiveFile !== row.sourceArchiveFile ||
+      receipt.metadataRegistrationStatus !== "REGISTERED" || receipt.fieldScope !== FIELD_SCOPE_TYPE_ONLY ||
+      receipt.newMetadataApprovals !== 0 || !isDirectJudgmentRequest(receipt) || isScopedAmendmentRequest(receipt) ||
+      receipt.approval.metadataReviewed !== true || receipt.approval.reviewPassCount !== 1 ||
+      !Array.isArray(receipt.typeRecords)) return null;
+  const matches = receipt.typeRecords.filter(record => record.questionUid === row.questionUid);
+  if (matches.length !== 1 || digestValue(matches[0]) !== digestValue(typeSlice(row))) return null;
+  const { templateApproval, ...rest } = row;
+  return { ...rest, templateKey: recorded.templateKey,
+    fieldStatus: { ...row.fieldStatus, template: recorded.fieldStatus?.template } };
+}
+
 export function registerTypeJudgment(ctx) {
   const { root, req, write, verifyProjection, metadata, expectedMetadataSha, rows, ids, bank, bytes, blob,
     receiptPath, requestSha256, previous, scopeFields, h } = ctx;
@@ -442,17 +469,20 @@ export function registerTypeJudgment(ctx) {
           !h.sourceUidMatches(question, current, id, patch.sourceOrdinal)) failWith("sub-unit amendment receipt scope/binding drift");
       checkScopeAmendment({ root, req, patch, question, row: current, tables, blob, h, aliases, issued: previous[scopeRecordsField][0] });
     }
+    const loadReceipt = ref => {
+      const full = safePath(root, ref);
+      return fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, "utf8")) : null;
+    };
     for (const record of previous.typeRecords) {
       const patch = patches.get(record.questionUid);
       const current = rows.find(row => row.questionUid === record.questionUid);
       let effective = current;
+      if (current?.templateApproval && record.templateApproval === undefined)
+        effective = readPriorTemplateAppend(current, record, loadReceipt);
       const visited = new Set();
       while (effective && digestValue(typeSlice(effective)) !== digestValue(record) && !visited.has(effective.typeApproval?.requestId)) {
         visited.add(effective.typeApproval?.requestId);
-        effective = readPriorAmendedType(effective, ref => {
-          const full = safePath(root, ref);
-          return fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, "utf8")) : null;
-        });
+        effective = readPriorAmendedType(effective, loadReceipt);
       }
       if (!patch || !effective || digestValue(typeSlice(effective)) !== digestValue(record)) failWith(`registered type metadata drift: ${record.questionUid}`);
       checkTypeKeys(tables, { problemTypeKey: record.problemTypeKey, templateKey: textOf(record.templateKey), scope: (record.templateApproval || record.typeApproval).scope }, h, aliases);

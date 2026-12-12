@@ -945,6 +945,26 @@ test("TPL append: an approved PT with an empty template gets the template alone;
   assert.equal(receiptRecordMatchesRow(rowsAfter[0], recorded), true);
 });
 
+test("TPL append replays its exact prior PT receipt and rejects an unregistered append", t => {
+  const f = fixture(t);
+  const prior = f.request([f.item(1, { problemTypeKey: "PT_A" }), f.item(5, { problemTypeKey: "PT_B" })]);
+  assert.equal(f.run(prior, { write: true }).typeApprovals, 2);
+  const pastApproval = f.rows()[0].typeApproval;
+  const added = f.request([append(f, 1, { problemTypeKey: "PT_A", templateKey: "TPL_A" }, {
+    before: { problemTypeKey: "PT_A", templateKey: "" },
+  })], { requestId: "add-template-to-existing-pt" });
+  assert.equal(f.run(added, { write: true }).typeApprovals, 1);
+  assert.deepEqual(f.rows()[0].typeApproval, pastApproval);
+  assert.equal(f.run(prior, { verifyProjection: true }).consumerSearchStatus, "TYPE_FIELDS_VERIFIED");
+  assert.equal(f.run(added, { verifyProjection: true }).consumerSearchStatus, "TYPE_FIELDS_VERIFIED");
+
+  const receiptPath = f.rows()[0].templateApproval.receipt;
+  const receipt = f.read(receiptPath);
+  receipt.typeRecords[0].sourceOrdinal = 5;
+  f.put(receiptPath, receipt);
+  assert.throws(() => f.run(prior, { verifyProjection: true }), /registered type metadata drift: uid1/);
+});
+
 test("TPL append refuses: judged PT differs from the approved PT, template already present, key missing or another PT's template, stem changed, PT not approved", t => {
   const refuse = (rowOver, after, itemOver, pattern, label) => {
     const f = fixture(t, { rowMutations: { 1: { ...approvedPt, ...rowOver } } }), before = f.bytes();
