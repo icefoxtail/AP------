@@ -86,7 +86,7 @@
 | content | 1496 |
 | choices(배열) | 36 |
 | level | 28728 |
-| standardUnit | 10724 |
+| standardUnit | 10723 |
 | standardUnitKey | 2815 |
 | standardCourse | 4523 |
 | tags | 4762 |
@@ -96,10 +96,10 @@
 
 | 기준 | 수 |
 |------|---:|
-| q.image 보유 | 10488 |
-| content <img> | 1256 |
+| q.image 보유 | 10507 |
+| content <img> | 1254 |
 | content <svg> | 37 |
-| content <table> | 509 |
-| 시각요소 보유(hasImage=true) | 11869 |
+| content <table> | 508 |
+| 시각요소 보유(hasImage=true) | 11886 |
 
 > hasImage 판정은 mixer.html 의 hasVisualAsset 과 동일(image OR content 내부 img/svg/table).
