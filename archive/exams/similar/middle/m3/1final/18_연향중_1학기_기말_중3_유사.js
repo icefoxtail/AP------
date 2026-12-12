@@ -373,6 +373,7 @@ window.questionBank = [
   {
     "id": 9,
     "image": "assets/images/18_연향중_1학기_기말_중3_유사/q09-problem.svg",
+    "imageAlt": "비스듬한 도로의 폭 x m는 땅의 위쪽 변을 따라 가로로 잰 길이이다.",
     "category": "이차방정식의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
