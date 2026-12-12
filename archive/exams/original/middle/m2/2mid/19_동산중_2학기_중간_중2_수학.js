@@ -348,7 +348,7 @@ window.examData = {
   {
     "id": 9,
     "score": 3,
-    "question": "<p>9. 오른쪽 그림에서 점 $\\mathrm{O}$가 $\\triangle\\mathrm{ABC}$의 외심일 때, $\\triangle\\mathrm{ABC}$의 둘레의 길이를 구하면?(3점)</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/q09.png\" /></p>",
+    "question": "<p>9. 오른쪽 그림에서 점 $\\mathrm{O}$가 $\\triangle\\mathrm{ABC}$의 외심일 때, $\\triangle\\mathrm{ABC}$의 둘레의 길이를 구하면?(3점)</p>",
     "choices": [
       "$12\\text{cm}$",
       "$15\\text{cm}$",
@@ -356,16 +356,14 @@ window.examData = {
       "$22\\text{cm}$",
       "$24\\text{cm}$"
     ],
-    "answer": "",
-    "solution": "",
-    "solutionImage": "assets/images/19_동산중_2학기_중간_중2_수학/q9-solution.svg",
-    "solutionImageAlt": "해설 그림: 삼각형 ABC의 변 BC 위에 외심 O가 있고, O에서 변 AB와 AC에 내린 수선과 그 발의 직각 표시가 있다. 두 수선의 길이는 각각 3센티미터와 4센티미터이고, OA=OB=OC와 두 변이 이등분된 표시가 있다.",
-    "solutionImageCaption": "O가 외심이므로 OA=OB=OC이고, O에서 변 AB, AC에 내린 수선은 그 변을 각각 이등분한다. 그림에서 O가 BC 위에 있으므로 BC는 외접원의 지름이고 각 A는 직각이다. 수선의 길이가 3센티미터, 4센티미터이므로 AC=6, AB=8이고 BC=10이다. 따라서 둘레의 길이는 6+8+10=24센티미터이므로 답은 ⑤이다.",
-    "solutionImageSize": "full",
-    "image": "assets/images/19_동산중_2학기_중간_중2_수학/q9-problem.svg",
-    "imageAlt": "19_동산중 9번 발문: 점·선분·주어진 표식을 구분한 도식.",
-    "imageCaption": "19_동산중 9번 발문: 점·선분·주어진 표식을 구분한 도식.",
-    "imageSize": "full"
+    "answer": "⑤",
+    "solution": "외심 $\\mathrm{O}$는 세 변의 수직이등분선이 만나는 점이다. 따라서 그림에서 $\\mathrm{D}$, $\\mathrm{E}$, $\\mathrm{F}$는 각각 $\\overline{\\mathrm{AB}}$, $\\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{CA}}$의 중점이다.\n$\\overline{\\mathrm{AB}}=2\\times3=6\\,\\mathrm{cm}$, $\\overline{\\mathrm{BC}}=2\\times5=10\\,\\mathrm{cm}$, $\\overline{\\mathrm{CA}}=2\\times4=8\\,\\mathrm{cm}$이다.\n따라서 둘레의 길이는 $6+10+8=24\\,\\mathrm{cm}$이다.",
+    "image": "assets/images/19_동산중_2학기_중간_중2_수학/q09.png",
+    "imageAlt": "삼각형 ABC에서 O와 연결된 수선의 발은 AB 위의 D, BC 위의 E, CA 위의 F이다. AD에 3 cm, FC에 4 cm, BE에 5 cm가 표시되어 있다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중2_수학/q09.png",
+    "solutionImageAlt": "삼각형 ABC에서 O와 연결된 수선의 발은 AB 위의 D, BC 위의 E, CA 위의 F이다. AD에 3 cm, FC에 4 cm, BE에 5 cm가 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -1054,13 +1052,3 @@ window.examData = {
   }
 ]
 };
-
-// 9번 시각 자료 원본 대조: 3cm와 4cm는 수선 OD·OF가 아니라
-// 변 위의 분할 길이 AD·FC이다. 설명 대체문구만 바로잡는다.
-{
-  const q9 = window.examData.questions.find((q) => q.id === 9);
-  q9.solutionImageAlt = '삼각형 ABC에서 외심 O는 BC의 중점이며, AB의 중점 D와 AC의 중점 F로 향하는 수선 OD·OF가 그어져 있다. 원본의 AD=3cm, FC=4cm가 변 위에 적혀 있다.';
-  q9.solutionImageCaption = 'AD=DB=3cm이므로 AB=6cm, AF=FC=4cm이므로 AC=8cm이다. O가 BC 위에 있는 외심이므로 ∠A=90°이고 BC=10cm이다. 따라서 둘레는 6+8+10=24cm(⑤)이다.';
-  // 수선에 잘못 3/4cm를 단 구형 SVG 대신 원본 에셋을 임시 표시한다.
-  q9.solutionImage = 'assets/images/19_동산중_2학기_중간_중2_수학/q09.png';
-}
