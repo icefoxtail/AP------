@@ -2234,7 +2234,8 @@
       subUnitKey: safeSubUnitKey,
        subUnit: safeSubUnitKey ? getSubUnitLabel(record) : '',
       difficultyBucket: getDifficultyBucket(record),
-      difficultyStep: getDifficultyStep(record),
+      // 기존 3단계 표기와 분리한다. 메타에 정수 판정이 없으면 같은 원문에서 읽은 값만 쓴다.
+      difficultyStep: getDifficultyStep(record) || parseNumericStep(record.sourceDifficultyBucket),
       legacyDifficultyLabel: getLegacyDifficultyLabel(record),
       problemTypeKey: getProblemTypeKey(record),
       templateKey: getTemplateKey(record),

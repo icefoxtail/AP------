@@ -501,6 +501,7 @@ const index = finalRecords.map(r => ({
     subUnitClassificationDepth: r.subUnitClassificationDepth,
     course: r.course,
     level: r.level,
+    sourceDifficultyBucket: r.sourceDifficultyBucket,
     questionType: r.questionType,
     tags: r.tags,
     hasImage: r.hasImage,

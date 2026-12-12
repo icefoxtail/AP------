@@ -8806,7 +8806,7 @@
     'C-02': [['항등식', /IDENTITY/]],
     'C-03': [['인수분해', /FACTORIZATION/]],
     'C-04': [['복소수의 연산', /COMPLEX_OPERATION/], ['복소수', /COMPLEX_BASIC/]],
-    'C-05': [['이차방정식과 이차함수의 관계', /EQUATION_FUNCTION_RELATION/], ['이차함수의 그래프', /QUADRATIC_FUNCTION_GRAPH/], ['이차방정식의 풀이', /QUADRATIC_EQUATION$/], ['방정식과 부등식의 활용', /QUADRATIC_APPLICATION/]],
+    'C-05': [['이차방정식과 이차함수의 관계', /EQUATION_FUNCTION_RELATION|QUADRATIC_GRAPH_INTERSECTION_ROOT_LOCATION/], ['이차함수의 그래프', /QUADRATIC_FUNCTION_GRAPH/], ['이차방정식의 풀이', /QUADRATIC_EQUATION$/], ['방정식과 부등식의 활용', /QUADRATIC_APPLICATION/]],
     'C-06': [['이차부등식', /QUADRATIC_INEQUALITY/], ['연립부등식', /SYSTEM_INEQUALITY/], ['치환과 연립방정식', /SUBSTITUTION_SYSTEM|SYSTEM_OF_EQUATIONS/], ['방정식의 풀이', /EQUATION_APPLICATION_SUM_SQUARE/], ['여러 가지 부등식', /-INEQUALITY$|HIGHER_INEQUALITY/]],
     'C-07': [['경우의 수', /COUNTING_PRINCIPLE|COUNTING_APPLICATION/]],
     'C-08': [['조합', /COMBINATION/], ['순열', /PERMUTATION/], ['경우의 수', /COUNTING_PRINCIPLE/]],

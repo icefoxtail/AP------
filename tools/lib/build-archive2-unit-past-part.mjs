@@ -37,7 +37,7 @@ export function unitCue(value) {
 // question-index.js columns the screen reads (unit-past-exams.js, unit-past-exams-core.js, archive2-unit-tree.js). The text columns
 // (contentText, choicesText, tags) and the image flags are never read there; the exam header columns (school ... examType) are per exam.
 export const INDEX_COLUMNS = Object.freeze([
-  'id', 'standardUnit', 'standardUnitKey', 'subUnitKey', 'subUnit', 'level', 'school', 'schoolKey', 'examYear', 'semester', 'examType', 'grade', 'unitCue',
+  'id', 'standardUnit', 'standardUnitKey', 'subUnitKey', 'subUnit', 'level', 'school', 'schoolKey', 'examYear', 'semester', 'examType', 'grade', 'unitCue', 'sourceDifficultyBucket',
 ]);
 // Fields of the merged metadata row that joinApprovedMetadata and validateMetaFoundationSelection read (tests/archive2-catalog-shards-unit-past
 // .test.js keeps this list in step with the screen). metadataStatus is written onto the joined row but nothing reads it.
