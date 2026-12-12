@@ -410,20 +410,21 @@ window.examData = {
   },
   {
     "id": 13,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q13-problem-v2.svg",
     "score": 3.5,
-    "question": "다음 그림과 같은 삼각형 $\\text{ABC}$, 삼각형 $\\text{DEF}$가 서로 닮음이라고 할 때, $x+y$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q13.png\" alt=\"두 삼각형 ABC와 DEF가 있다. 삼각형 ABC에서 각 A는 66°, BC의 길이는 5, AB의 길이는 x로 표시되어 있다. 삼각형 DEF에서 각 E는 44°, EF의 길이는 10, DF의 길이는 8이고 각 F의 크기는 y로 표시되어 있다.\">",
+    "question": "두 삼각형에서 $\\triangle ABC\\sim\\triangle DFE$이다. $\\angle A=66^\\circ$, $\\angle E=66^\\circ$, $\\overline{BC}=5$, $\\overline{DF}=\\overline{FE}=10$이다. $\\overline{AB}=x$이고 $\\angle F=y^\\circ$일 때, $x+y$의 값은?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q13-problem-v2.svg\" alt=\"삼각형 ABC에서 각 A는 66도이고, 변 BC는 5, 변 AB는 x이다. 삼각형 DFE에서 각 E는 66도이고, 변 DF와 FE는 각각 10, 각 F는 y도이다.\">",
     "choices": [
       "48",
-      "52",
+      "53",
       "64",
       "70",
       "74"
     ],
-    "answer": "⑤",
-    "solution": "$\\triangle ABC\\sim\\triangle DFE$이고 $\\angle A=\\angle D$, $\\angle B=\\angle F$, $\\angle C=\\angle E$가 대응한다. 길이가 주어진 변끼리 $\\overline{BC}$와 $\\overline{FE}$, $\\overline{AB}$와 $\\overline{DF}$가 대응해야 $x$를 구할 수 있기 때문이다.\n$\\overline{BC}$의 대각이 $\\angle A$, $\\overline{FE}$의 대각이 $\\angle D$이므로 $\\angle D=\\angle A=66^\\circ$이다.\n$\\triangle DEF$에서 $y=180-66-44=70$이다.\n닮음비는 $\\overline{BC}:\\overline{FE}=5:10=1:2$이다.\n$\\overline{AB}:\\overline{DF}=1:2$이므로 $x:8=1:2$, $x=4$이다.\n$x+y=4+70=74$이다.\n정답은 ⑤이다.",
-    "solutionImage": "assets/images/18_연향중_2학기_기말_중2_수학/q13-solution.svg",
-    "solutionImageAlt": "두 삼각형이 닮음이므로 대응하는 각은 같다. 각 A와 각 D(분홍색), 각 B와 각 F(보라색), 각 C와 각 E(초록색)가 대응한다. 대응하는 변 BC와 FE(주황색), AB와 DF(파란색)의 길이의 비가 같으므로 x를 구할 수 있다.",
-    "solutionImageCaption": "두 삼각형이 닮음이므로 대응하는 각은 같다. 각 A와 각 D(분홍색), 각 B와 각 F(보라색), 각 C와 각 E(초록색)가 대응한다. 대응하는 변 BC와 FE(주황색), AB와 DF(파란색)의 길이의 비가 같으므로 x를 구할 수 있다.",
+    "answer": "②",
+    "solution": "닮음의 대응 순서에서 $\\overline{BC}$는 $\\overline{FE}$에, $\\overline{AB}$는 $\\overline{DF}$에 대응한다.\n닮음비가 $\\overline{BC}:\\overline{FE}=5:10=1:2$이므로 $x:10=1:2$에서 $x=5$이다.\n\n각 $A$에 대응하는 각은 $D$이므로 $\\angle D=66^\\circ$이다. $\\angle E=66^\\circ$이므로 $y=180-66-66=48$이다.\n따라서 $x+y=5+48=53$이고, 정답은 ②이다.",
+    "solutionImage": "assets/images/18_연향중_2학기_기말_중2_수학/q13-solution-v2.svg",
+    "solutionImageAlt": "파란색 변 AB와 DF의 길이는 각각 5와 10이다. 주황색 변 BC와 FE의 길이도 각각 5와 10이다. 각 A, D, E는 각각 66도이고 각 F는 48도이다.",
+    "solutionImageCaption": "대응하는 변의 길이의 비는 1:2이다. 각 D와 각 E가 각각 66도이므로 각 F는 48도이다.",
     "solutionImageSize": "full"
   },
   {
