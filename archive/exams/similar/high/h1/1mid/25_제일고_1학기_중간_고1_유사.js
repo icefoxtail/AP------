@@ -38,7 +38,7 @@ window.questionBank = [
     "standardUnitKey": "H15-SA-02",
     "standardUnit": "항등식과 나머지정리",
     "standardUnitOrder": 2,
-    "questionType": "",
+    "questionType": "단답형",
     "layoutTag": "grid",
     "tags": [],
     "wide": false,
