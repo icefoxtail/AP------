@@ -284,10 +284,13 @@ test("a standard scope amendment keeps prior approvals and sets only the exact s
     subUnitKey: "OLD_SUB", subUnit: "옛 소단원" };
   const after = { standardCourse: COURSE, standardUnitKey: "UNIT_X", standardUnit: "단원",
     subUnitKey: "SUB_X", subUnit: "소단원" };
-  const f = fixture(t, { rowMutations: { 4: { ...before, metadataStatus: "approved_partial_with_explicit_holds",
-    reviewStatus: "reviewed_hold", fieldStatus: { standardUnit: "approved_source", subUnit: "approved_source",
-      problemType: "approved_review2", template: "approved_review2" } } } });
+  const f = fixture(t, { rowMutations: { 4: { ...before, metadataStatus: "registration_pending_semantic_review",
+    reviewStatus: "review_required", fieldStatus: { standardUnit: "approved_source", subUnit: "approved_source",
+      problemType: TYPE_FIELD_STATUS, template: TYPE_FIELD_STATUS } } } });
   Object.assign(f.questions[3], after);
+  const metadata = f.read(META);
+  metadata.records[3].typeApproval = { approvalType: DIRECT_JUDGMENT, textBindingFingerprint: textFingerprint(f.questions[3]) };
+  f.put(META, metadata);
   const text = "window.questions = " + JSON.stringify(f.questions) + ";\n";
   f.put("archive/exams/" + SOURCE, text);
   const tax = f.read(f.base + "/taxonomy.json");
@@ -310,6 +313,11 @@ test("a standard scope amendment keeps prior approvals and sets only the exact s
   const extra = structuredClone(req);
   extra.items[0].after.L2 = "별도 권한";
   assert.throws(() => f.run(extra, { write: true }), /source-embedded scope/);
+  metadata.records[3].typeApproval.textBindingFingerprint = "f".repeat(64);
+  f.put(META, metadata);
+  assert.throws(() => f.run(req), /requires existing source field approval/);
+  metadata.records[3].typeApproval.textBindingFingerprint = item.textBindingFingerprint;
+  f.put(META, metadata);
   assert.equal(isTypeBatchRequest(req), false);
   const result = f.run(req, { write: true });
   assert.equal(result.standardScopeAmendments, 1);

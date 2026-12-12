@@ -318,10 +318,15 @@ function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h,
         unit.labelKo !== after.standardUnit)
       fail("standard scope requires an unassigned canonical parent and an exact same-subject master unit");
   }
-  if (row.metadataStatus !== "approved_partial_with_explicit_holds" || row.metadataApprovalType || row.typeApproval?.amendment ||
-      !TYPE_FIELDS.every(key => textOf(row[key])) ||
+  const fp = textFingerprint(question);
+  const pendingScope = standardScope && row.metadataStatus === "registration_pending_semantic_review" &&
+    row.reviewStatus === "review_required" && !row.registrationUpdateState &&
+    ["standardUnit", "subUnit"].every(field => row.fieldStatus?.[field] === "approved_source") &&
+    row.typeApproval?.approvalType === DIRECT_JUDGMENT && row.typeApproval.textBindingFingerprint === fp;
+  if ((!pendingScope && row.metadataStatus !== "approved_partial_with_explicit_holds") ||
+      row.metadataApprovalType || row.typeApproval?.amendment || !TYPE_FIELDS.every(key => textOf(row[key])) ||
       !["standardUnit", "subUnit", "problemType", "template"].every(field => approvedType(row.fieldStatus?.[field])))
-    fail("requires a partial source approval and existing approved type pair");
+    fail("requires existing source field approval and an approved type pair");
   const prior = issued ? { ...row, ...patch.before } : row;
   if (subUnitAmendmentStateSha256(prior) !== spec.priorScopeStateSha256)
     fail("prior row or protected values changed");
@@ -335,7 +340,6 @@ function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h,
   if (!tables.bindings.has(JSON.stringify([scope.curriculum, scope.standardCourse, scope.standardUnitKey,
     patch.after.subUnitKey, row.problemTypeKey]))) fail("requires an ACTIVE type binding in the exact replacement scope");
   if (spec.rpmLabels) checkRpmDisplayLabels({ root, spec, patch, row, scope, aliases, h, fail });
-  const fp = textFingerprint(question);
   if (!fp || fp !== patch.textBindingFingerprint) fail("current text binding does not match");
   const reviewSchema = standardScope ? STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA : SUBUNIT_AMENDMENT_REVIEW_SCHEMA;
   const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema, h, fail });
