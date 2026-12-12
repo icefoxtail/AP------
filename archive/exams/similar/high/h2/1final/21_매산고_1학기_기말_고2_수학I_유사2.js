@@ -609,16 +609,16 @@ window.questionBank = [
       "객관식",
       "삼각함수"
     ],
-    "content": "$\\overline{\\mathrm{AB}} = 5$, $\\overline{\\mathrm{BC}} = 8$, $\\overline{\\mathrm{AC}} = 7$인 삼각형 $\\mathrm{ABC}$에서 선분 $\\mathrm{BC}$를 한 변으로 하는 정사각형 $\\mathrm{BDEC}$를 삼각형 $\\mathrm{ABC}$의 바깥쪽에 만들었다. 삼각형 $\\mathrm{ADC}$의 넓이가 $a + b\\sqrt{19}$일 때, $a + b$의 값은? (단, $a, b$는 유리수이다.)",
+    "content": "$\\overline{\\mathrm{AB}} = 5$, $\\overline{\\mathrm{BC}} = 8$, $\\overline{\\mathrm{AC}} = 7$인 삼각형 $\\mathrm{ABC}$에서 선분 $\\mathrm{BC}$를 한 변으로 하는 정사각형 $\\mathrm{BDEC}$를 삼각형 $\\mathrm{ABC}$의 바깥쪽에 만들었다. 삼각형 $\\mathrm{ADC}$의 넓이가 $a + b\\sqrt3$일 때, $a + b$의 값은? (단, $a, b$는 유리수이다.)",
     "choices": [
-      "$22$",
-      "$24$",
       "$26$",
       "$28$",
-      "$30$"
+      "$30$",
+      "$32$",
+      "$34$"
     ],
     "answer": "④",
-    "solution": "변 $\\mathrm{BC}$를 $x$축 위에 두고 $\\mathrm{B}(0, 0)$, $\\mathrm{C}(8, 0)$, $\\mathrm{D}(0, -8)$이라 하자.\n점 $\\mathrm{A}(u,h)$ ($h>0$)에 대하여 $u^2+h^2=25$, $(u-8)^2+h^2=49$이다. 두 번째 식에서 첫 번째 식을 빼면 $64-16u=24$여서 $u=\\dfrac52$이다. 이를 첫 번째 식에 대입하면 $h=\\dfrac{3\\sqrt{19}}{2}$이다.\n삼각형 $\\mathrm{ADC}$의 넓이는 $\\triangle\\mathrm{ABC} + \\triangle\\mathrm{BCD} - \\triangle\\mathrm{ABD}$이므로\n$$S = \\dfrac{1}{2}(8)\\left(\\dfrac{3\\sqrt{19}}{2}\\right) + \\dfrac{1}{2}(8)(8) - \\dfrac{1}{2}(8)\\left(\\dfrac{5}{2}\\right) = 6\\sqrt{19} + 32 - 10 = 22 + 6\\sqrt{19}$$\n따라서 $a = 22$, $b = 6$이므로 $a + b = 28$이다.",
+    "solution": "변 $\\mathrm{BC}$를 $x$축 위에 두고 $\\mathrm{B}(0,0)$, $\\mathrm{C}(8,0)$, $\\mathrm{D}(0,-8)$이라 하자.\n점 $\\mathrm{A}(u,h)$ ($h>0$)에 대하여 $u^2+h^2=25$, $(u-8)^2+h^2=49$이다.\n두 번째 식에서 첫 번째 식을 빼면 $64-16u=24$이므로 $u=\\dfrac52$이다.\n따라서 $h^2=25-\\dfrac{25}{4}=\\dfrac{75}{4}$이고 $h=\\dfrac{5\\sqrt3}{2}$이다.\n삼각형 $\\mathrm{ADC}$의 넓이는 $\\triangle\\mathrm{ABC}+\\triangle\\mathrm{BCD}-\\triangle\\mathrm{ABD}$의 넓이이므로\n$$S=\\frac12\\cdot8\\cdot\\frac{5\\sqrt3}{2}+\\frac12\\cdot8\\cdot8-\\frac12\\cdot8\\cdot\\frac52=10\\sqrt3+32-10=22+10\\sqrt3$$\n따라서 $a=22$, $b=10$이므로 $a+b=32$이다. 정답은 ④이다.",
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
