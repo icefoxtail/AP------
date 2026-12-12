@@ -1,9 +1,9 @@
 {
   "schemaVersion": "meta-foundation-runtime-overlay-v1",
   "status": "ACTIVE",
-  "runtimeVersion": "MIDDLE1@1.0.19/reviewed-exam-v2",
+  "runtimeVersion": "MIDDLE1@1.0.20/reviewed-exam-v2",
   "packId": "MIDDLE1",
-  "packVersion": "1.0.19",
+  "packVersion": "1.0.20",
   "generatedFrom": {
     "canonicalPack": "archive/data/meta-foundation/canonical/packs/middle1",
     "compiledTaxonomySha256": "469c5f232c70181f44955b87c3c13e1b6609fe69db3d496b2e9a37febeaad64b",
@@ -30,10 +30,12 @@
     "reviewedExam_middle16-reviewed-parent-11ff6f3aa9a4299597aa": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-11ff6f3aa9a4299597aa.json",
     "reviewedExam_middle16-reviewed-parent-34aa0a07d7ce0ae9415d": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-34aa0a07d7ce0ae9415d.json",
     "reviewedExam_middle16-reviewed-parent-7cb65812eccfc1c2fcdd": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-7cb65812eccfc1c2fcdd.json",
-    "reviewedExam_middle16-reviewed-parent-9d6e8e4f0f8453df4054": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-9d6e8e4f0f8453df4054.json"
+    "reviewedExam_middle16-reviewed-parent-9d6e8e4f0f8453df4054": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-9d6e8e4f0f8453df4054.json",
+    "reviewedExam_protocol-older-middle-b0251-s05-03-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0251-s05-03-current-20261212.json",
+    "reviewedExam_protocol-older-middle-b0257-d12-02-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0257-d12-02-current-20261212.json"
   },
   "counts": {
-    "records": 831,
+    "records": 832,
     "mapped": 577,
     "semanticHold": 254,
     "routeOut": 2,
@@ -29783,49 +29785,89 @@
       "sourceArchiveFile": "original/middle/m1/2final/23_연향중_2학기_기말_중1_기출.js",
       "sourceOrdinal": 12,
       "sourceQuestionNo": "12",
-      "sourceIdentity": "original/middle/m1/2final/23_연향중_2학기_기말_중1_기출.js#12",
-      "sourceFingerprint": "02070bf56547515566cadf07fddde5d44657360645407bbbdcf3d25b9afed792",
-      "approvedSourceFingerprint": "02070bf56547515566cadf07fddde5d44657360645407bbbdcf3d25b9afed792",
-      "resolverSourceFingerprint": "sha256:28c7a3e1863c4b19484ec80fb1601a5ff95b0a33098efad6c4ca56940f302b3a",
+      "sourceFingerprint": "d3ec9e3fec446807512f748da9e78e66b56c2b4955032e55c3a2fd046b6e3949",
+      "contentFingerprint": "532c6388b8807462014a379ba5f53a63d463797a245582bb7fc83d49e192b206",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-08",
+      "standardUnit": "통계",
+      "subUnitKey": "M1-08-DATA_ORGANIZATION",
+      "subUnit": "자료의 정리",
+      "conceptClusterKey": "M1-08-DATA_INTERPRETATION",
+      "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+      "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
+      "difficultyBucket": 1,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "canonical": "r2e_adjudicated",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE1@1.0.20:exam-final_qa-v2:protocol-older-middle-b0257-d12-02-current-20261212",
+      "approvalEvidence": [
+        "archive/data/r2e-input/middle1/evidence/B21/META_LEDGER.json",
+        "R2E_STATE_BRANCH:m1-b01-b31-r2e-20260927/B21/R2E_META_RECEIPT.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0257-d12-02-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0257-d12-02-current-20261212.source-review-binding.json"
+      ],
+      "archiveSourceFingerprint": "02070bf56547515566cadf07fddde5d44657360645407bbbdcf3d25b9afed792",
+      "approvedSourceFingerprint": "d3ec9e3fec446807512f748da9e78e66b56c2b4955032e55c3a2fd046b6e3949",
       "curriculum": "2015",
       "curriculumKey": "2015",
       "courseKey": "M1-2",
-      "standardCourse": "중1 수학",
-      "standardUnitKey": "M1-08",
-      "standardUnit": "자료의 정리와 해석",
-      "subUnitKey": "M1-08-DATA_INTERPRETATION",
-      "subUnit": "자료의 해석",
-      "L1": "자료의 정리와 해석",
-      "L2": "자료의 해석",
-      "L3": "자료의 순서 통계량 해석",
-      "L4": "자료의 순서 통계량 해석 — 기본 풀이 골격",
-      "problemTypeKey": "PT_M1_DATA_ORDER_AND_VALUE",
-      "templateKey": "TPL_M1_DATA_ORDER_AND_VALUE_CORE",
-      "l3Disposition": "EXISTING_L3_REUSE",
-      "l4Disposition": "ASSIGNED",
       "crossConceptKeys": [],
-      "secondaryConceptKeys": [],
       "conditionKeys": [],
-      "integrationPattern": "SEQUENTIAL",
-      "difficultyBucket": 1,
+      "integrationPattern": "NONE",
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevel": "하",
       "legacyLevelCompatibility": "NORMAL",
-      "resolverEvidenceSha": "sha256:d6d2951324c96cbcaa7482c433639153546f0a2365f13ccaeb4d8f2c1155aa7f",
-      "difficultyEvidenceSha": "sha256:813cc641b2f3c602dd626dc0ad1310100a93ef94a5704fa55d5f7d9c0055cb9c",
+      "L1": "통계",
+      "L2": "자료의 정리와 해석",
+      "L3": "도수분포표·다각형의 누적 해석",
+      "L4": "줄기·잎 그림의 자료 해석",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
       "foundationTaxonomyStatus": "CONFIRMED",
+      "rpmPathStatus": "DIRECT_ACTIVE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "runtimeSelectable": true,
       "reviewStatus": "reviewed_pass",
-      "metadataStatus": "approved_r2e_final",
-      "metadataRevision": "archive-metadata-v1-phase1b-20260825",
+      "semanticDisposition": "CONFIRMED",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE1",
-      "metaFoundationPackVersion": "1.0.1",
-      "catalogIdentityRepairVerified": true,
-      "rawQuestionHash": "1288140cb720a42bbf41b910688ec3d4731fd647094b41105d5e2c6ed7fcf6e1"
+      "metaFoundationPackVersion": "1.0.20",
+      "integrationReason": "SEQUENTIAL: 줄기별 빈도 비교; 30대 잎 5개 최대",
+      "resolverEvidenceSha": "sha256:d6d2951324c96cbcaa7482c433639153546f0a2365f13ccaeb4d8f2c1155aa7f",
+      "difficultyEvidenceSha": "sha256:813cc641b2f3c602dd626dc0ad1310100a93ef94a5704fa55d5f7d9c0055cb9c",
+      "resolverSourceFingerprint": "sha256:28c7a3e1863c4b19484ec80fb1601a5ff95b0a33098efad6c4ca56940f302b3a",
+      "l4ReviewStatus": "EXACT_MATCH",
+      "l4GapReason": null,
+      "canonicalState": "CANONICAL_PATH_MATCH",
+      "status": "DIRECT_TAGGED",
+      "statusReason": "R2E final M1-RPM-113; DIRECT_ACTIVE; active canonical binding and solution template verified.",
+      "decisiveStep": "2~6 줄기의 잎 수는 각각 4, 5, 4, 3, 2개이다. 최대 도수의 3 줄기는 30대(②)이다. M1-RPM-108의 자료 정리·해석 단원에 귀속되는 현행 문항 등록을 제안한다.",
+      "primaryMethod": "줄기별 빈도 비교",
+      "level": "하",
+      "rpmPrimaryPath": {
+        "majorUnit": "통계",
+        "midUnit": "자료의 정리와 해석",
+        "l3": "도수분포",
+        "l4": "도수분포표"
+      },
+      "metadataApprovalType": "FINAL_QA",
+      "projectionStatus": "REUSE",
+      "metaFoundationHoldReason": null,
+      "sourceIdentity": "original/middle/m1/2final/23_연향중_2학기_기말_중1_기출.js#12",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_bdb9d3bbc904d9ae1bc39e408002ef43155c4f853dee344645c378b4b9a20270",
@@ -30515,6 +30557,107 @@
       "runtimeSelectable": false,
       "metadataRevision": "meta-foundation:MIDDLE1@1.0.1:B01-B16",
       "metaFoundationPackVersion": "1.0.1"
+    },
+    {
+      "questionUid": "qid_v1_c0b4774512374f645bff46542bd827fea52485c17856a7009aaa73be685cced1",
+      "sourceArchiveFile": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "Q05",
+      "sourceFingerprint": "5aa9800296a152c8ac096fc8c7853b029e35e146309a75eb1d54e00dce7ddda5",
+      "contentFingerprint": "9f1d01b79ea75d60f9919555a2ef42b8d1ad20a6200e058b1755b7e7b7b1e130",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-03",
+      "standardUnit": "문자와 식",
+      "subUnitKey": "M1-03-LINEAR_EQUATION",
+      "subUnit": "일차방정식",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M1_LINEAR_EQUATION_SOLVING",
+      "templateKey": "TPL_M1_LINEAR_EQUATION_TRANSFORMATION_AUDIT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE1@1.0.20:exam-final_qa-v2:protocol-older-middle-b0251-s05-03-current-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0251-s05-03-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0251-s05-03-current-20261212.source-review-binding.json"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-f510a08e8be0-f5f95534",
+        "judge": "dots",
+        "rationale": "양변에 6을 더하면 x/3만 남는 세 번째 식을 선택하고 3을 곱한다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "74a05d4ee1b70aaf6cf8cba322cde6b0b1fea860e6e83ae88fd82f4f17333ce6",
+        "judgedContentFingerprint": "9f1d01b79ea75d60f9919555a2ef42b8d1ad20a6200e058b1755b7e7b7b1e130",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "b20e43ba77705feabc894156ccbf69a5739dd9216458c2dc3c68ecac59cff19c",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-f510a08e8be0-f5f95534.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M1-1",
+      "decisiveStep": "각 식의 양변에 6을 더하고 3을 곱하면 ③만 다른 조작 없이 x=3 꼴이 된다. ④는 x−6+18=27, 즉 x+12=27 꼴로 남는다.",
+      "primaryMethod": "등식 양변에 같은 수를 더하고 같은 수를 곱해 목표 꼴 판정",
+      "L1": "문자와 식",
+      "L2": "일차방정식의 풀이",
+      "L3": "일차방정식의 성질·풀이",
+      "L4": "등식 변형 확인",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE1",
+      "metaFoundationPackVersion": "1.0.20",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js#5",
+      "approvedSourceFingerprint": "5aa9800296a152c8ac096fc8c7853b029e35e146309a75eb1d54e00dce7ddda5",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_c106eb02342dafd699290ae4ba21e9b0bbd143a3fa71634891cef3cde072f817",
@@ -41450,7 +41593,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 831,
+    "records": 832,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_VALUE_SIGN_EXTREMES",
@@ -41885,12 +42028,11 @@
       },
       {
         "key": "PT_M1_DATA_ORDER_AND_VALUE",
-        "count": 4,
+        "count": 3,
         "questionUids": [
           "qid_v1_0fa0ce2f6b7bfcd1e05980240e24be42175203a2fead5c6bfbf61c694a472d5d",
           "qid_v1_2a0dc12bb587e2431735aa4d110107e87c55362325fcdd1f5fd484a9f17d3637",
-          "qid_v1_82345647fa297c0c23bd664577a1af0170833b5eed2f34cc0761046b839f1c98",
-          "qid_v1_bd8854c848f4b0e5f69ae7893e3419e7c8166b3aa40f334ba41a8b1e09d91973"
+          "qid_v1_82345647fa297c0c23bd664577a1af0170833b5eed2f34cc0761046b839f1c98"
         ]
       },
       {
@@ -41910,7 +42052,7 @@
       },
       {
         "key": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
-        "count": 70,
+        "count": 71,
         "questionUids": [
           "qid_v1_027a631c46234f5c80c1f5b14fca7ce841243cc3d8c633261e1436fe0da85628",
           "qid_v1_0b946b9bea39302c3f3659014b4f2d3f951a0701fa02027356672308b8a0f887",
@@ -41964,6 +42106,7 @@
           "qid_v1_b26ca04b33e53815f07557f414dbf13946b1af4376df3d2f6625ab9944cd8bdc",
           "qid_v1_b8d5afc2daca8678766e809d4b271eda60b3ca9e392ffd8b96eab0d2da9b930f",
           "qid_v1_b910779e3a8500213b5d38fe7080016cb82b9807e814195c9684eda49557d559",
+          "qid_v1_bd8854c848f4b0e5f69ae7893e3419e7c8166b3aa40f334ba41a8b1e09d91973",
           "qid_v1_c3af40b206248b9a436eecb4479a458de78da2d319aaf575c2c5498a6cca8a73",
           "qid_v1_c49784354b3d3bc8402dc49a2ccef34a6d6a4a38a656f710c895509825c957eb",
           "qid_v1_c95b03832a0d77169051750ff04e194afcc58c074c34d9dade75f1e2cf59ece3",
@@ -42079,12 +42222,13 @@
       },
       {
         "key": "PT_M1_LINEAR_EQUATION_SOLVING",
-        "count": 5,
+        "count": 6,
         "questionUids": [
           "qid_v1_13e2eac8fb571a990e58082dd8da83a4e8e903655c974e591bcd17cc6a822522",
           "qid_v1_553b57b364c7ebc98905d8268bc248b500f3e8a62855de1769b6328dfff6fdb2",
           "qid_v1_63b7882e55688be203b1ad8541fae9d3c18e60e6678a855ea676afdeab51497b",
           "qid_v1_9670b98fc8cec71dd9d7d31514c4870c73ca1584b14b331ee75fb5560eebf8ac",
+          "qid_v1_c0b4774512374f645bff46542bd827fea52485c17856a7009aaa73be685cced1",
           "qid_v1_d94fa7d473fa39559b5a1313bb6169d669806c4ff8226d1adff023029cbc88eb"
         ]
       },
@@ -43555,12 +43699,11 @@
       },
       {
         "key": "TPL_M1_DATA_ORDER_AND_VALUE_CORE",
-        "count": 4,
+        "count": 3,
         "questionUids": [
           "qid_v1_0fa0ce2f6b7bfcd1e05980240e24be42175203a2fead5c6bfbf61c694a472d5d",
           "qid_v1_2a0dc12bb587e2431735aa4d110107e87c55362325fcdd1f5fd484a9f17d3637",
-          "qid_v1_82345647fa297c0c23bd664577a1af0170833b5eed2f34cc0761046b839f1c98",
-          "qid_v1_bd8854c848f4b0e5f69ae7893e3419e7c8166b3aa40f334ba41a8b1e09d91973"
+          "qid_v1_82345647fa297c0c23bd664577a1af0170833b5eed2f34cc0761046b839f1c98"
         ]
       },
       {
@@ -43660,7 +43803,7 @@
       },
       {
         "key": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
-        "count": 13,
+        "count": 14,
         "questionUids": [
           "qid_v1_027a631c46234f5c80c1f5b14fca7ce841243cc3d8c633261e1436fe0da85628",
           "qid_v1_1b11f39f4173ca2c7a0191b0b8e33ef92e7eba5e2abdfe8e5f1eb3c34be36c1d",
@@ -43673,6 +43816,7 @@
           "qid_v1_a7a7395d929b75658cea095b9a7b67e13fc80ae6efc54cb8b5d2396bbe1de829",
           "qid_v1_acf35b6e00c03b547244fcd40f086883e6272662e84b724a9a71b9b3ffc04eb4",
           "qid_v1_af55d2a402f61ccbfeeae46f541fe42961d4aa9870761356cc0d086976aab65d",
+          "qid_v1_bd8854c848f4b0e5f69ae7893e3419e7c8166b3aa40f334ba41a8b1e09d91973",
           "qid_v1_d0d33729415b37d2b2572b4b109070da587473b37a9f99aaa93e1f3b82f0f5cf",
           "qid_v1_fdad1270463d29885e902964eaf9714d090a6370cea7a82ee93852320d845df1"
         ]
@@ -43843,8 +43987,9 @@
       },
       {
         "key": "TPL_M1_LINEAR_EQUATION_TRANSFORMATION_AUDIT",
-        "count": 1,
+        "count": 2,
         "questionUids": [
+          "qid_v1_c0b4774512374f645bff46542bd827fea52485c17856a7009aaa73be685cced1",
           "qid_v1_d94fa7d473fa39559b5a1313bb6169d669806c4ff8226d1adff023029cbc88eb"
         ]
       },

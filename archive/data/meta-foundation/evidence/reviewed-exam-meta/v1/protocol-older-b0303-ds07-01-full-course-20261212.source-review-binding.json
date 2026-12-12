@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "protocol-older-b0303-ds07-01-full-course-20261212",
+  "requestSha256": "5eab68f3ede8a931c13ad5ae8aed15948c4187a03f85b91966b4d8414c4ed61b",
+  "sourceArchiveFile": "original/middle/m2/1mid/22_동산중_1학기_중간_중2_수학.js",
+  "sourceBlobSha1": "7a56d694bf1287c9f1b54b3e89800bc546fd570e",
+  "sourceRawSha256": "37c43f9d1b2fe3de778e73dc0eab8582639ace3f4c4162ed73f3bfd1204b0170",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 25,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex exact-shard current course and independent template review",
+      "evidenceRefs": [
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-template-20261212/author.json",
+          "sha256": "b1a0c0af4d6e05d2cc5c0de0f4ba5063e835c63605bad00e513ca067d7735813"
+        },
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-template-20261212/independent.json",
+          "sha256": "cd1920684117a1029f4b9371620a8d2af06325a2343e2ae33f95b6f180a4766c"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fda048d43f26-ae0537a8.json",
+          "sha256": "1b76754419723cf71f0b995adc9819b14f97c0dc07ca0116f3c1068df3e454d2"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-full-course-20261212/author.json",
+          "sha256": "5a46a8e8722c828176bb238fba854328a65de7830e710cfdccfa7a80b7107315"
+        },
+        {
+          "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-full-course-20261212/independent.json",
+          "sha256": "d00b984456730a328326e2951bc4e122e7afad27dea6f6249cb8fb604142ef8f"
+        }
+      ],
+      "metadataReviewed": true,
+      "reviewPassCount": 2,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "L1": "유리수와 순환소수",
+                "L2": "유리수와 순환소수",
+                "L3": "순환소수",
+                "L4": "두 계산의 오류로 순환소수 복원",
+                "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+                "conditionKeys": [],
+                "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+                "courseKey": "M2-1",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "그대로 읽은 분자는 43의 배수, 분모는 99의 배수여야 한다. 기약분수인 보기 중 43/99만 두 조건을 만족한다.",
+                "difficultyBoundaryFlag": "B23",
+                "difficultyBucket": 3,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "NONE",
+                "legacyLevelCompatibility": "UNKNOWN",
+                "primaryMethod": "두 오독 소수를 기약분수로 고친 뒤 보존된 성분의 배수 조건을 원래 기약분수에 적용한다.",
+                "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+                "sourceFingerprint": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9",
+                "standardCourse": "중2 수학",
+                "standardUnit": "수와 식",
+                "standardUnitKey": "M2-01",
+                "subUnit": "유리수와 순환소수",
+                "subUnitKey": "M2-01-REPEATING_DECIMAL",
+                "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES"
+              },
+              "decisiveStep": "그대로 읽은 분자는 43의 배수, 분모는 99의 배수여야 한다. 기약분수인 보기 중 43/99만 두 조건을 만족한다.",
+              "fieldReview": {
+                "classification": "두 오류 결과는 26/99와 43/90이다. 하나는 원래 분모, 하나는 원래 분자가 보존되어 실제 기약분수의 분모는 99의 배수, 분자는 43의 배수다. 그 조건을 갖는 보기 43/99만 참이다. 두 성분 조건의 복원과 보기 검증이 결정적이므로 이 템플릿과 D3가 맞는다.",
+                "difficulty": "D3: 두 오독 소수를 각각 분수로 바꾸고 보존된 분자와 분모의 두 배수 조건을 보기별로 동시에 확인한다."
+              },
+              "primaryMethod": "두 오독 소수를 기약분수로 고친 뒤 보존된 성분의 배수 조건을 원래 기약분수에 적용한다.",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fda048d43f26-ae0537a8.json",
+                  "sha256": "1b76754419723cf71f0b995adc9819b14f97c0dc07ca0116f3c1068df3e454d2"
+                },
+                "identityRowSha256": "4d1e955cf0286bc1f4429eb605d1810f5dd055a644c15293c2e1dc370c15763a",
+                "metadataRowSha256": "aa7fdd9f35843b73efef66ea81dfa53915ea4e695a5f580b6f893c8b120a0df5",
+                "sourceCommit": "78eb8fd591523a135f53747b21d1080e86221a44"
+              },
+              "priorSourceBlobSha1": "972c560ca9f5f507995bceac70bb27f18204ffe1",
+              "priorSourceEvidence": {
+                "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+                "sourceFingerprint": "1a0127b322b811508bfe1dded7fb4090f9ad1cc2170c793c6866a305f2cc7cd8",
+                "textFingerprint": "af82e2b8dc9a9b03b9d685c82a98df064d40d90c92814e6bef246ec360ebcbc2"
+              },
+              "questionUid": "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3"
+                  }
+                ],
+                "sourceGitBlobSha": "7a56d694bf1287c9f1b54b3e89800bc546fd570e",
+                "textBindingFingerprint": "af82e2b8dc9a9b03b9d685c82a98df064d40d90c92814e6bef246ec360ebcbc2"
+              },
+              "sourceOrdinal": 7
+            }
+          ],
+          "questionCount": 25,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex older_middle independent scope reviewer",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "7a56d694bf1287c9f1b54b3e89800bc546fd570e",
+          "sourceAfterSha256": "37c43f9d1b2fe3de778e73dc0eab8582639ace3f4c4162ed73f3bfd1204b0170",
+          "sourceArchiveFile": "original/middle/m2/1mid/22_동산중_1학기_중간_중2_수학.js"
+        },
+        "review": {
+          "author": "Codex scope36 independent request author",
+          "items": [
+            {
+              "after": {
+                "L1": "유리수와 순환소수",
+                "L2": "유리수와 순환소수",
+                "L3": "순환소수",
+                "L4": "두 계산의 오류로 순환소수 복원",
+                "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+                "conditionKeys": [],
+                "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+                "courseKey": "M2-1",
+                "crossConceptKeys": [],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "그대로 읽은 분자는 43의 배수, 분모는 99의 배수여야 한다. 기약분수인 보기 중 43/99만 두 조건을 만족한다.",
+                "difficultyBoundaryFlag": "B23",
+                "difficultyBucket": 3,
+                "difficultyConfidence": "medium",
+                "integrationPattern": "NONE",
+                "legacyLevelCompatibility": "UNKNOWN",
+                "primaryMethod": "두 오독 소수를 기약분수로 고친 뒤 보존된 성분의 배수 조건을 원래 기약분수에 적용한다.",
+                "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+                "sourceFingerprint": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9",
+                "standardCourse": "중2 수학",
+                "standardUnit": "수와 식",
+                "standardUnitKey": "M2-01",
+                "subUnit": "유리수와 순환소수",
+                "subUnitKey": "M2-01-REPEATING_DECIMAL",
+                "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES"
+              },
+              "decisiveStep": "그대로 읽은 분자는 43의 배수, 분모는 99의 배수여야 한다. 기약분수인 보기 중 43/99만 두 조건을 만족한다.",
+              "fieldReview": {
+                "classification": "올바른 기약분수의 분자는 43의 배수, 분모는 99의 배수다. 보기마다 순환소수를 기약분수로 나타내면 43/99인 ③만 조건을 만족한다.",
+                "difficulty": "D3: 두 오독 소수를 각각 분수로 바꾸고 보존된 분자와 분모의 두 배수 조건을 보기별로 동시에 확인한다."
+              },
+              "primaryMethod": "두 오독 소수를 기약분수로 고친 뒤 보존된 성분의 배수 조건을 원래 기약분수에 적용한다.",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fda048d43f26-ae0537a8.json",
+                  "sha256": "1b76754419723cf71f0b995adc9819b14f97c0dc07ca0116f3c1068df3e454d2"
+                },
+                "identityRowSha256": "4d1e955cf0286bc1f4429eb605d1810f5dd055a644c15293c2e1dc370c15763a",
+                "metadataRowSha256": "aa7fdd9f35843b73efef66ea81dfa53915ea4e695a5f580b6f893c8b120a0df5",
+                "sourceCommit": "78eb8fd591523a135f53747b21d1080e86221a44"
+              },
+              "priorSourceBlobSha1": "972c560ca9f5f507995bceac70bb27f18204ffe1",
+              "priorSourceEvidence": {
+                "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+                "sourceFingerprint": "1a0127b322b811508bfe1dded7fb4090f9ad1cc2170c793c6866a305f2cc7cd8",
+                "textFingerprint": "af82e2b8dc9a9b03b9d685c82a98df064d40d90c92814e6bef246ec360ebcbc2"
+              },
+              "questionUid": "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3"
+                  }
+                ],
+                "sourceGitBlobSha": "7a56d694bf1287c9f1b54b3e89800bc546fd570e",
+                "textBindingFingerprint": "af82e2b8dc9a9b03b9d685c82a98df064d40d90c92814e6bef246ec360ebcbc2"
+              },
+              "sourceOrdinal": 7
+            }
+          ],
+          "questionCount": 25,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex older_middle independent scope reviewer",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "7a56d694bf1287c9f1b54b3e89800bc546fd570e",
+          "sourceAfterSha256": "37c43f9d1b2fe3de778e73dc0eab8582639ace3f4c4162ed73f3bfd1204b0170",
+          "sourceArchiveFile": "original/middle/m2/1mid/22_동산중_1학기_중간_중2_수학.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "22_동산중_1학기_중간_중2_수학",
+    "expectedQuestionCount": 25,
+    "expectedSourceBlobSha1": "7a56d694bf1287c9f1b54b3e89800bc546fd570e",
+    "items": [
+      {
+        "after": {
+          "L1": "유리수와 순환소수",
+          "L2": "유리수와 순환소수",
+          "L3": "순환소수",
+          "L4": "두 계산의 오류로 순환소수 복원",
+          "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+          "conditionKeys": [],
+          "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+          "courseKey": "M2-1",
+          "crossConceptKeys": [],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "그대로 읽은 분자는 43의 배수, 분모는 99의 배수여야 한다. 기약분수인 보기 중 43/99만 두 조건을 만족한다.",
+          "difficultyBoundaryFlag": "B23",
+          "difficultyBucket": 3,
+          "difficultyConfidence": "medium",
+          "integrationPattern": "NONE",
+          "legacyLevelCompatibility": "UNKNOWN",
+          "primaryMethod": "두 오독 소수를 기약분수로 고친 뒤 보존된 성분의 배수 조건을 원래 기약분수에 적용한다.",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "sourceFingerprint": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9",
+          "standardCourse": "중2 수학",
+          "standardUnit": "수와 식",
+          "standardUnitKey": "M2-01",
+          "subUnit": "유리수와 순환소수",
+          "subUnitKey": "M2-01-REPEATING_DECIMAL",
+          "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [],
+          "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+          "courseKey": null,
+          "crossConceptKeys": [],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBoundaryFlag": "B23",
+          "difficultyBucket": 3,
+          "difficultyConfidence": "medium",
+          "integrationPattern": "",
+          "legacyLevelCompatibility": "UNKNOWN",
+          "primaryMethod": null,
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "sourceFingerprint": "1a0127b322b811508bfe1dded7fb4090f9ad1cc2170c793c6866a305f2cc7cd8",
+          "standardCourse": "",
+          "standardUnit": "",
+          "standardUnitKey": "",
+          "subUnit": "",
+          "subUnitKey": "",
+          "templateKey": ""
+        },
+        "evidenceRefs": [
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-template-20261212/author.json",
+            "sha256": "b1a0c0af4d6e05d2cc5c0de0f4ba5063e835c63605bad00e513ca067d7735813"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-template-20261212/independent.json",
+            "sha256": "cd1920684117a1029f4b9371620a8d2af06325a2343e2ae33f95b6f180a4766c"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fda048d43f26-ae0537a8.json",
+            "sha256": "1b76754419723cf71f0b995adc9819b14f97c0dc07ca0116f3c1068df3e454d2"
+          },
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-full-course-20261212/author.json",
+            "sha256": "5a46a8e8722c828176bb238fba854328a65de7830e710cfdccfa7a80b7107315"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-full-course-20261212/independent.json",
+            "sha256": "d00b984456730a328326e2951bc4e122e7afad27dea6f6249cb8fb604142ef8f"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "1a0127b322b811508bfe1dded7fb4090f9ad1cc2170c793c6866a305f2cc7cd8"
+        },
+        "questionUid": "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4",
+        "reason": "올바른 기약분수의 분자는 43의 배수, 분모는 99의 배수다. 보기마다 순환소수를 기약분수로 나타내면 43/99인 ③만 조건을 만족한다.",
+        "sourceOrdinal": 7,
+        "sourceReview": {
+          "reviewCommit": "2db36311861ad2fe117dc59b6cea8900307bf0af",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        },
+        "targetParentRef": {
+          "curriculum": "2015",
+          "majorUnit": "유리수와 순환소수",
+          "midUnit": "유리수와 순환소수",
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "scope": "M2-1"
+        }
+      }
+    ],
+    "registryChanges": [
+      {
+        "after": {
+          "aliases": [],
+          "canonicalLabelKo": "두 계산의 오류로 순환소수 복원",
+          "definition": "분자 또는 분모를 각각 잘못 읽어 얻은 두 순환소수를 분수로 바꾼 뒤, 기약분수의 가능한 분자·분모를 조합하여 옳은 보기를 확인한다.",
+          "internalSkeleton": "분자 또는 분모를 각각 잘못 읽어 얻은 두 순환소수를 분수로 바꾼 뒤, 기약분수의 가능한 분자·분모를 조합하여 옳은 보기를 확인한다.",
+          "ownerPack": "MIDDLE2",
+          "parentProblemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "status": "ACTIVE",
+          "supportingItemCount": 1,
+          "supportingQuestionUids": [
+            "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4"
+          ],
+          "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES"
+        },
+        "before": null,
+        "collection": "templates",
+        "evidenceRefs": [
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-template-20261212/author.json",
+            "sha256": "b1a0c0af4d6e05d2cc5c0de0f4ba5063e835c63605bad00e513ca067d7735813"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-template-20261212/independent.json",
+            "sha256": "cd1920684117a1029f4b9371620a8d2af06325a2343e2ae33f95b6f180a4766c"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fda048d43f26-ae0537a8.json",
+            "sha256": "1b76754419723cf71f0b995adc9819b14f97c0dc07ca0116f3c1068df3e454d2"
+          },
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-full-course-20261212/author.json",
+            "sha256": "5a46a8e8722c828176bb238fba854328a65de7830e710cfdccfa7a80b7107315"
+          },
+          {
+            "path": ".archive-meta-register/evidence/protocol-older-b0303-ds07-01-full-course-20261212/independent.json",
+            "sha256": "d00b984456730a328326e2951bc4e122e7afad27dea6f6249cb8fb604142ef8f"
+          }
+        ],
+        "match": {
+          "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES"
+        },
+        "path": "archive/data/meta-foundation/canonical/packs/middle2/taxonomy.json"
+      }
+    ],
+    "requestId": "protocol-older-b0303-ds07-01-full-course-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/middle/m2/1mid/22_동산중_1학기_중간_중2_수학.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4",
+      "sourceOrdinal": 7,
+      "sourceReviewSha256": "45dca1cd4140342f7e88bfd23e9b247fecaf138022e245fadd4e764d6abfbbd2",
+      "fingerprintRepairSha256": "27849c5dcb3d71d0d95a0e4b3984f8e78c6d7396cbbb83af73598f2e6ce39a1d",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

@@ -2,10 +2,10 @@
   "schemaVersion": "meta-foundation-runtime-v1",
   "status": "ACTIVE",
   "packId": "MIDDLE2",
-  "packVersion": "1.0.13",
-  "runtimeVersion": "MIDDLE2@1.0.13/reviewed-exam-v2",
+  "packVersion": "1.0.18",
+  "runtimeVersion": "MIDDLE2@1.0.18/reviewed-exam-v2",
   "counts": {
-    "records": 75
+    "records": 81
   },
   "records": [
     {
@@ -866,6 +866,217 @@
       "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE"
     },
     {
+      "questionUid": "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4",
+      "sourceArchiveFile": "original/middle/m2/1mid/22_동산중_1학기_중간_중2_수학.js",
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "sourceFingerprint": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9",
+      "contentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-01",
+      "standardUnit": "수와 식",
+      "subUnitKey": "M2-01-REPEATING_DECIMAL",
+      "subUnit": "유리수와 순환소수",
+      "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.18:exam-final_qa-v2:protocol-older-b0303-ds07-01-full-course-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0303-ds07-01-full-course-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0303-ds07-01-full-course-20261212.source-review-binding.json"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-fda048d43f26-ae0537a8",
+        "judge": "dots",
+        "rationale": "두 순환소수를26/99와43/90으로 바꾸어 올바른 분자43과분모99를 결합해0.4343…를 얻는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1a0127b322b811508bfe1dded7fb4090f9ad1cc2170c793c6866a305f2cc7cd8",
+        "judgedContentFingerprint": "8fce4308beb84f4be17616165486998f71d5c85b88af10f256780c798b3af4a3",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "af82e2b8dc9a9b03b9d685c82a98df064d40d90c92814e6bef246ec360ebcbc2",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fda048d43f26-ae0537a8.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수",
+      "L3": "순환소수",
+      "L4": "두 계산의 오류로 순환소수 복원",
+      "primaryMethod": "두 오독 소수를 기약분수로 고친 뒤 보존된 성분의 배수 조건을 원래 기약분수에 적용한다.",
+      "decisiveStep": "그대로 읽은 분자는 43의 배수, 분모는 99의 배수여야 한다. 기약분수인 보기 중 43/99만 두 조건을 만족한다.",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.18",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/1mid/22_동산중_1학기_중간_중2_수학.js#7",
+      "approvedSourceFingerprint": "dcf28ab5eea3d5946200570142ad9649c85cc1688d8a3db62a26c419d759f4e9",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_1e46ebb50849b86b58bd4371d0844ea6ba205b91a6c2277012ffd05fb4738324",
+      "sourceArchiveFile": "original/middle/m2/1final/26_동산중_1학기_기말_중2_기출.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "sourceFingerprint": "df6cab53f053aa1a88af7cf316c74969eab2c2c39e5b94f3b1ff5141015e380f",
+      "contentFingerprint": "ffe5dcadc52ed8ff2761e7012be7a107bdbff55e364d900402b27d35b828ba1e",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-03",
+      "standardUnit": "연립일차방정식",
+      "subUnitKey": "M2-03-SIMULTANEOUS_LINEAR_EQUATION",
+      "subUnit": "연립일차방정식",
+      "conceptClusterKey": "M2-03-SIMULTANEOUS_LINEAR_EQUATION",
+      "problemTypeKey": "PT_M2_SYSTEM_OF_EQUATIONS_GRAPH_INTERSECTION",
+      "templateKey": "TPL_M2_SYSTEM_OF_EQUATIONS_GRAPH_INTERSECTION_COEFFICIENT",
+      "difficultyBucket": 2,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.16:exam-final_qa-v2:protocol-older-middle-b0294-ds20-02-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0294-ds20-02-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0294-ds20-02-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-34172a0896f4-53a99789",
+        "judge": "dots",
+        "rationale": "그림에 표시된 교점(2,3)을 두 발문식에 대입해 a=-1,b=2,합1을 구한다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request",
+          "rowCourse": "중2",
+          "courseRelation": "alias"
+        },
+        "judgedSourceFingerprint": "df6cab53f053aa1a88af7cf316c74969eab2c2c39e5b94f3b1ff5141015e380f",
+        "judgedContentFingerprint": "ffe5dcadc52ed8ff2761e7012be7a107bdbff55e364d900402b27d35b828ba1e",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "adc082460be63c076d3ba0bdc8c7d6508104fdd94b055894ee33f9209330d1a7",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-34172a0896f4-53a99789.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "M2-1",
+      "decisiveStep": "(2,3)을 대입해 a=-1,b=2",
+      "primaryMethod": "그래프 교점을 연립방정식의 해로 읽어 계수 결정",
+      "level": "중",
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "rpmPrimaryPath": {
+        "majorUnit": "연립일차방정식",
+        "midUnit": "연립일차방정식",
+        "l3": "해와 계수",
+        "l4": "해가 주어진 연립방정식"
+      },
+      "L1": "연립일차방정식",
+      "L2": "연립일차방정식",
+      "L3": "연립방정식의 해와 그래프 교점",
+      "L4": "교점 조건",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/1final/26_동산중_1학기_기말_중2_기출.js#20",
+      "approvedSourceFingerprint": "df6cab53f053aa1a88af7cf316c74969eab2c2c39e5b94f3b1ff5141015e380f",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_1ea93c8f6e39dec082dec838c07cd44187b0fe2e169005b68a65e6d29fba82a8",
       "sourceArchiveFile": "original/middle/m2/2final/23_금당중_2학기_기말_중2_기출.js",
       "sourceOrdinal": 2,
@@ -1026,6 +1237,110 @@
       ],
       "sourceIdentity": "original/middle/m2/2final/23_금당중_2학기_기말_중2_기출.js#10",
       "approvedSourceFingerprint": "23be476060c67939511fd4fb3da3404cf57e50500fea7c5a9817c10478613453",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+      "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+      "contentFingerprint": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-01",
+      "standardUnit": "수와 식",
+      "subUnitKey": "M2-01-REPEATING_DECIMAL",
+      "subUnit": "유리수와 순환소수",
+      "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+      "difficultyBucket": 2,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.14:exam-final_qa-v2:protocol-older-middle-b0302-s04-02-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7b0dfcbe99a8-fbd4dcee",
+        "judge": "dots",
+        "rationale": "부등식을3<x<6으로 통분해 정수분자4,5를 찾고 두 분수 모두 약분 후 인수3이 분모에 남음을 확인한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a7b7bb4478678d9f2e9e22825ab08778183563aa3c3bdd79ccc41fbacc27a131",
+        "judgedContentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+        "rowBinding": "content",
+        "textBindingFingerprint": "28c6a4e87038f6b9600fbb3607882c0302a23edd71e3231d1c2e13e8f8537857",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+      "primaryMethod": "범위에 들어가는 정수 분자를 나열하고 약분한 분모의 소인수로 유한소수 여부 판정",
+      "level": "중",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_RANGE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수",
+      "L3": "유한소수",
+      "L4": "고정 분모 분수의 유한소수 분류",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.14",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js#4",
+      "approvedSourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
       "legacyLevel": "중",
       "runtimeSelectable": true
     },
@@ -2214,6 +2529,113 @@
       "difficultyConfidence": "medium",
       "difficultyBoundaryFlag": "B12",
       "legacyLevelCompatibility": "NORMAL"
+    },
+    {
+      "questionUid": "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
+      "sourceArchiveFile": "original/middle/m2/2mid/24_향림중_2학기_중간_중2_수학.js",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "sourceFingerprint": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025",
+      "contentFingerprint": "323fffb459f49a0b1e807a4ff65c3162aa7a920fb724ccb9bfee2aefcc023588",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-04",
+      "standardUnit": "일차함수와 그래프",
+      "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+      "subUnit": "일차함수와 일차방정식의 관계",
+      "conceptClusterKey": "M2-04-LINEAR_FUNCTION_EQUATION",
+      "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+      "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.15:exam-final_qa-v2:protocol-older-middle-b0341-hy22-02-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-fef2b6027f27-8c95c5a1",
+        "judge": "dots",
+        "rationale": "속력으로 PC=18−x,DQ=3x를 정해 높이8인 사다리꼴 넓이 y=8x+72를 만들고96을 대입한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "123a7d971f5479a3024d1d2c402fecd2ee7ede759029ee02deb962fa678ecb3f",
+        "judgedContentFingerprint": "7ab5290391d7e2ac4004d16f9480d88e4b8fd0458a8448dc0972841f957636d6",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "eaf058ade094448e26a3c2e1897650a47fe80a92dd1105a5c1ec1835fa790a5b",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-fef2b6027f27-8c95c5a1.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "decisiveStep": "점 Q가 A에 도착하는6초까지 이동 거리를x와3x로 나타내고, 사다리꼴 넓이8x+72가96이 되는x=3을 구한다.",
+      "primaryMethod": "등속 이동점이 만드는 넓이의 일차함수 모델",
+      "level": "상",
+      "crossConceptKeys": [
+        "CC_SPEED_DISTANCE_TIME",
+        "CC_AREA"
+      ],
+      "conditionKeys": [
+        "COND_RANGE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "L1": "일차함수",
+      "L2": "일차함수와 일차방정식의 관계",
+      "L3": "일차함수",
+      "L4": "움직이는 두 점과 사다리꼴 넓이",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/2mid/24_향림중_2학기_중간_중2_수학.js#22",
+      "approvedSourceFingerprint": "bbcebddd01d638f76f396a3c063dfb5d1736dbb68a200d4d6bdf2029dfaa9025",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_680ac4c8e457cbee91c4b21ad0eae80a4a54ec8254e22d7106eeb28315245b55",
@@ -3646,6 +4068,109 @@
       "legacyLevelCompatibility": "NORMAL"
     },
     {
+      "questionUid": "qid_v1_b53adb23b084344a941bceb0fa49a8b964c4c1e1dd8f01f0c9d213ba23f47051",
+      "sourceArchiveFile": "original/middle/m2/1mid/19_부산해운대여중_1학기_중간_중2_수학.js",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "sourceFingerprint": "bdbc227349d30787054b71de438044038bd87a875e907fd0005c92916f75130f",
+      "contentFingerprint": "bf4438a897c8a958698bcd97dc6fd59c8d845f810a8077362b1f900c649433bf",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-02",
+      "standardUnit": "일차부등식",
+      "subUnitKey": "M2-02-LINEAR_INEQUALITY_WORD",
+      "subUnit": "일차부등식의 활용",
+      "conceptClusterKey": "M2-02-LINEAR_INEQUALITY_WORD",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+      "templateKey": "TPL_M2_LINEAR_INEQUALITY_MINIMUM_SALES_QUANTITY",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.17:exam-final_qa-v2:protocol-older-b0297-hd16-02-full-course-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0297-hd16-02-full-course-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0297-hd16-02-full-course-20261212.source-review-binding.json"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-a1c3d28afd9c-2c56eafb",
+        "judge": "dots",
+        "rationale": "하루 판매량 x에 대해 2·3000·0.7x≥1500000을 풀어 최소 정수 358을 얻는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "11b00cf0d355ee63ae675ae0fd425d89597178ce4b7bca093ac83e73d78a35b6",
+        "judgedContentFingerprint": "bf4438a897c8a958698bcd97dc6fd59c8d845f810a8077362b1f900c649433bf",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8c7a7f68d677efb51634d6e65dbec64d954ec7df3f9cb46583f5857eb2d81f95",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-a1c3d28afd9c-2c56eafb.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "L1": "일차부등식과 연립일차방정식",
+      "L2": "일차부등식의 활용",
+      "L3": "일차부등식",
+      "L4": "목표 금액을 채우는 최소 판매량",
+      "primaryMethod": "한 그릇의 순기부금과 이틀 동안의 판매분에 목표 금액의 하한을 적용한다.",
+      "decisiveStep": "이틀간 기부금 4200x원에 4200x≥1500000을 적용하고 최소 자연수 358을 구한다.",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.17",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/1mid/19_부산해운대여중_1학기_중간_중2_수학.js#16",
+      "approvedSourceFingerprint": "bdbc227349d30787054b71de438044038bd87a875e907fd0005c92916f75130f",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_bc95af86af3c755c0bd8ad7ea0ea301edb4d1a1d719b1cc66e4579baf62f1ef2",
       "sourceArchiveFile": "original/middle/m2/1final/23_순천여중_1학기_기말_중2_수학.js",
       "sourceOrdinal": 7,
@@ -3821,6 +4346,113 @@
       "defaultSelectable": true,
       "sourceIdentity": "original/middle/m2/2final/22_풍덕중_2학기_기말_중2_기출.js#4",
       "approvedSourceFingerprint": "dbe60af8658968d9915864bdac8844dba4ce3b3d3748f83eed919cab193c09b2",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_c46f4f225979a329fa4f253bbb57f8cd2406fd68c7d5d8c1f73b05305af4c637",
+      "sourceArchiveFile": "original/middle/m2/1mid/21_금당중_1학기_중간_중2_기출.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "a50a9d9399ae14e963131fa62c875492ce7bf909f599c43b044db4ab3a7a3b9a",
+      "contentFingerprint": "52a32ce9a5716f4544977a5622c2c149931cd3b6162ff4b2ab0e9603f22814a3",
+      "standardCourse": "중2-1",
+      "standardUnitKey": "M2-02",
+      "standardUnit": "일차부등식",
+      "subUnitKey": "M2-02-LINEAR_INEQUALITY",
+      "subUnit": "일차부등식",
+      "conceptClusterKey": "M2-02-LINEAR_INEQUALITY",
+      "problemTypeKey": "PT_M2_INEQUALITY_PROPERTIES_TRUE_FALSE",
+      "templateKey": "TPL_M2_EVALUATE_INEQUALITY_TRANSFORMATION_PROPERTIES",
+      "difficultyBucket": 2,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.16:exam-final_qa-v2:protocol-older-b0300-gd13-01-fresh-intake-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0300-gd13-01-fresh-intake-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0300-gd13-01-fresh-intake-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4f74d5394c49-49d0a5b3",
+        "judge": "dots",
+        "rationale": "그림에서 a<b<0<d<c를 읽고 양수 d제곱과 음수 ad를 비교해 ⑤가 거짓임을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2-1",
+          "curriculumSource": "request",
+          "rowCourse": "중2 수학",
+          "courseRelation": "alias"
+        },
+        "judgedSourceFingerprint": "a82c3e94931a8970fb3a07507a71cb5e3dffd56126ac49b3ad1699caf23dfcfc",
+        "judgedContentFingerprint": "06b435ee6f9802d2f95833fe5a685317095f6eda42f61ab85800fcfccc4972cc",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "ed47f192e99e924b4037e4a9e1d47fc61d88bc188f871eaa59bd7cd4d7105950",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4f74d5394c49-49d0a5b3.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "L1": "일차부등식과 연립일차방정식",
+      "L2": "일차부등식",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_NEGATIVE",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "NONE",
+      "level": "중",
+      "L3": "부등식 성질 적용의 옳고 그름 판별",
+      "L4": "부등식 변형 성질 검증 절차",
+      "primaryMethod": "수직선에서 읽은 계수의 부호에 따라 부등식에 양수 또는 음수를 곱하고 나눈다.",
+      "decisiveStep": "수직선에서 a<b<0<c<d이므로 d²는 양수이고 ad는 음수여서 ⑤가 거짓이다.",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/1mid/21_금당중_1학기_중간_중2_기출.js#13",
+      "approvedSourceFingerprint": "a50a9d9399ae14e963131fa62c875492ce7bf909f599c43b044db4ab3a7a3b9a",
       "legacyLevel": "중",
       "runtimeSelectable": true
     },
@@ -6377,6 +7009,32 @@
     {
       "curriculumKey": "2015",
       "courseKey": "M2-1",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수",
+      "L3": "유한소수",
+      "L4": "고정 분모 분수의 유한소수 분류",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수",
+      "L3": "순환소수",
+      "L4": "두 계산의 오류로 순환소수 복원",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
       "L1": "일차부등식과 연립일차방정식",
       "L2": "연립일차방정식",
       "L3": "연립방정식과 공통근",
@@ -6528,7 +7186,7 @@
       "templateKey": "TPL_M2_EVALUATE_INEQUALITY_TRANSFORMATION_PROPERTIES",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2015",
@@ -6604,6 +7262,19 @@
       "L4": "사용 후 잔량 부등식 모델링 절차",
       "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_WORD_PROBLEM_WATER_TANK",
       "templateKey": "TPL_M2_SOLVE_WATER_TANK_CAPACITY_INEQUALITY_DESCRIPTIVE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "L1": "일차부등식과 연립일차방정식",
+      "L2": "일차부등식의 활용",
+      "L3": "일차부등식",
+      "L4": "목표 금액을 채우는 최소 판매량",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+      "templateKey": "TPL_M2_LINEAR_INEQUALITY_MINIMUM_SALES_QUANTITY",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 1
@@ -6912,6 +7583,19 @@
       "courseKey": "M2-1",
       "L1": "일차함수",
       "L2": "일차함수와 일차방정식의 관계",
+      "L3": "일차함수",
+      "L4": "움직이는 두 점과 사다리꼴 넓이",
+      "problemTypeKey": "PT_M2_LINEAR_FUNCTION",
+      "templateKey": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "L1": "일차함수",
+      "L2": "일차함수와 일차방정식의 관계",
       "L3": "두 운동 그래프의 교점으로 만나는 시각",
       "L4": "운동 그래프 교점 서술 절차",
       "problemTypeKey": "PT_M2_LINEAR_FUNCTIONS_GRAPH_INTERSECTION_APPLICATION",
@@ -6968,6 +7652,19 @@
       "L4": "y축 평행 직선의 방정식 구성 절차",
       "problemTypeKey": "PT_M2_LINEAR_EQUATION_PARALLEL_TO_Y_AXIS",
       "templateKey": "TPL_M2_FIND_VERTICAL_LINE_EQUATION_FROM_POINT",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "M2-1",
+      "L1": "연립일차방정식",
+      "L2": "연립일차방정식",
+      "L3": "연립방정식의 해와 그래프 교점",
+      "L4": "교점 조건",
+      "problemTypeKey": "PT_M2_SYSTEM_OF_EQUATIONS_GRAPH_INTERSECTION",
+      "templateKey": "TPL_M2_SYSTEM_OF_EQUATIONS_GRAPH_INTERSECTION_COEFFICIENT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 1
@@ -7054,6 +7751,12 @@
     {
       "curriculumKey": "2015",
       "courseKey": "M2-1",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수"
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
       "L1": "일차부등식과 연립일차방정식",
       "L2": "연립일차방정식"
     },
@@ -7092,6 +7795,12 @@
       "courseKey": "중2 수학",
       "L1": "일차함수",
       "L2": "일차함수와 일차방정식의 관계"
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "M2-1",
+      "L1": "연립일차방정식",
+      "L2": "연립일차방정식"
     },
     {
       "curriculumKey": "2022",
@@ -7136,11 +7845,17 @@
     "reviewedExam_middle-audit-repair-34c2-m2-e035-q12-current-native-reassessment": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle-audit-repair-34c2-m2-e035-q12-current-native-reassessment.json",
     "reviewedExam_middle-audit-repair-34c2-m2-e035-q18-current-native-reassessment": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle-audit-repair-34c2-m2-e035-q18-current-native-reassessment.json",
     "reviewedExam_m2s2-e032-unchanged4-source-preserve-26fc-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e032-unchanged4-source-preserve-26fc-20261116.json",
-    "reviewedExam_w3-suncheon-girls-m2-final-current-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-suncheon-girls-m2-final-current-review2-20261212.json"
+    "reviewedExam_w3-suncheon-girls-m2-final-current-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-suncheon-girls-m2-final-current-review2-20261212.json",
+    "reviewedExam_protocol-older-middle-b0302-s04-02-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.json",
+    "reviewedExam_protocol-older-middle-b0341-hy22-02-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0341-hy22-02-current-20261212.json",
+    "reviewedExam_protocol-older-middle-b0294-ds20-02-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0294-ds20-02-current-20261212.json",
+    "reviewedExam_protocol-older-b0300-gd13-01-fresh-intake-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0300-gd13-01-fresh-intake-20261212.json",
+    "reviewedExam_protocol-older-b0297-hd16-02-full-course-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0297-hd16-02-full-course-20261212.json",
+    "reviewedExam_protocol-older-b0303-ds07-01-full-course-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0303-ds07-01-full-course-20261212.json"
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 75,
+    "records": 81,
     "problemTypes": [
       {
         "key": "PT_FUNCTION_GRAPH_GEOMETRY",
@@ -7231,6 +7946,13 @@
         ]
       },
       {
+        "key": "PT_M2_FINITE_DECIMAL",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798"
+        ]
+      },
+      {
         "key": "PT_M2_FUNCTION_AND_LINEAR_FUNCTION_IDENTIFICATION",
         "count": 1,
         "questionUids": [
@@ -7246,8 +7968,9 @@
       },
       {
         "key": "PT_M2_INEQUALITY_PROPERTIES_TRUE_FALSE",
-        "count": 2,
+        "count": 3,
         "questionUids": [
+          "qid_v1_c46f4f225979a329fa4f253bbb57f8cd2406fd68c7d5d8c1f73b05305af4c637",
           "qid_v1_e6656b739caebfe23069d55ce0764d317a83c0dd5c7a8fa7636ca0abb6af6704",
           "qid_v1_fc830b51bc963544c673ec6b6560afb6356e63c2fa6eb3b6a65bfaa5baef7d4e"
         ]
@@ -7285,6 +8008,13 @@
           "qid_v1_43e1fda6dcb1db1c657a86ab1e7669b0990593a621a6c7399d1281ef2055f569",
           "qid_v1_4590e2a67002547c3215c175c640a22ae1b95a38d3f2d9dfe78cbfc10ece3729",
           "qid_v1_9ec4baa4cded9d949b8ca60ced0a095a03b5d438f48f1a57fde1cc7dfeb956d6"
+        ]
+      },
+      {
+        "key": "PT_M2_LINEAR_FUNCTION",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f"
         ]
       },
       {
@@ -7342,6 +8072,13 @@
         "count": 1,
         "questionUids": [
           "qid_v1_9e07b7ff3d15b31beec74f3989cb65194ce32196b4ec21c64ae498b915746ccf"
+        ]
+      },
+      {
+        "key": "PT_M2_LINEAR_INEQUALITY",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_b53adb23b084344a941bceb0fa49a8b964c4c1e1dd8f01f0c9d213ba23f47051"
         ]
       },
       {
@@ -7422,6 +8159,13 @@
         ]
       },
       {
+        "key": "PT_M2_REPEATING_DECIMAL",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4"
+        ]
+      },
+      {
         "key": "PT_M2_SYSTEM_OF_EQUATIONS_ADDITION_SUBTRACTION_METHOD",
         "count": 1,
         "questionUids": [
@@ -7451,8 +8195,9 @@
       },
       {
         "key": "PT_M2_SYSTEM_OF_EQUATIONS_GRAPH_INTERSECTION",
-        "count": 1,
+        "count": 2,
         "questionUids": [
+          "qid_v1_1e46ebb50849b86b58bd4371d0844ea6ba205b91a6c2277012ffd05fb4738324",
           "qid_v1_56b755eede5cba871ec09993d68d5b94ed1f309054536ed4d571abfb92daae99"
         ]
       },
@@ -7664,8 +8409,9 @@
       },
       {
         "key": "TPL_M2_EVALUATE_INEQUALITY_TRANSFORMATION_PROPERTIES",
-        "count": 2,
+        "count": 3,
         "questionUids": [
+          "qid_v1_c46f4f225979a329fa4f253bbb57f8cd2406fd68c7d5d8c1f73b05305af4c637",
           "qid_v1_e6656b739caebfe23069d55ce0764d317a83c0dd5c7a8fa7636ca0abb6af6704",
           "qid_v1_fc830b51bc963544c673ec6b6560afb6356e63c2fa6eb3b6a65bfaa5baef7d4e"
         ]
@@ -7769,12 +8515,40 @@
         ]
       },
       {
+        "key": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798"
+        ]
+      },
+      {
+        "key": "TPL_M2_LINEAR_FUNCTION_TRAPEZOID_MOTION_AREA",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f"
+        ]
+      },
+      {
+        "key": "TPL_M2_LINEAR_INEQUALITY_MINIMUM_SALES_QUANTITY",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_b53adb23b084344a941bceb0fa49a8b964c4c1e1dd8f01f0c9d213ba23f47051"
+        ]
+      },
+      {
         "key": "TPL_M2_MATCH_LINEAR_EQUATION_GRAPH_FROM_INTERCEPTS",
         "count": 3,
         "questionUids": [
           "qid_v1_43e1fda6dcb1db1c657a86ab1e7669b0990593a621a6c7399d1281ef2055f569",
           "qid_v1_4590e2a67002547c3215c175c640a22ae1b95a38d3f2d9dfe78cbfc10ece3729",
           "qid_v1_9ec4baa4cded9d949b8ca60ced0a095a03b5d438f48f1a57fde1cc7dfeb956d6"
+        ]
+      },
+      {
+        "key": "TPL_M2_REPEATING_DECIMAL_RECONSTRUCT_FRACTION_CHOICES",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_1db2243ba8fef76e33d1c771d3fdaffed65efd7519a07bdcea44af6ec3481be4"
         ]
       },
       {
@@ -7870,6 +8644,13 @@
         ]
       },
       {
+        "key": "TPL_M2_SYSTEM_OF_EQUATIONS_GRAPH_INTERSECTION_COEFFICIENT",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_1e46ebb50849b86b58bd4371d0844ea6ba205b91a6c2277012ffd05fb4738324"
+        ]
+      },
+      {
         "key": "TPL_RELATION_MULTIPLE_POSITION",
         "count": 1,
         "questionUids": [
@@ -7911,6 +8692,13 @@
           "qid_v1_e6095f2fb6f3bff7f906c5fbd830fb9efeb5d5d1d98fae2fca15732221f25fd2",
           "qid_v1_f3595d71c3560f2a7b7078c21faf762b93703f3a8bc0e5804b6621974d8e4574",
           "qid_v1_fe62e7955ce2dadfea717c48f2c728ddd6f27435d5817aa607b5e2f7a3b01431"
+        ]
+      },
+      {
+        "key": "CC_AREA",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f"
         ]
       },
       {
@@ -8334,8 +9122,9 @@
       },
       {
         "key": "CC_SPEED_DISTANCE_TIME",
-        "count": 1,
+        "count": 2,
         "questionUids": [
+          "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
           "qid_v1_6e7f80ca0d802690305d56d21c5efa020588439d2494098acaf7167fb9a6ecfb"
         ]
       },
@@ -8407,16 +9196,33 @@
         ]
       },
       {
-        "key": "COND_NEGATIVE",
+        "key": "COND_NATURAL_NUMBER",
         "count": 1,
         "questionUids": [
-          "qid_v1_a4b3418a5df90ae608ef84ba58fe6f667ea8dabb8c4f0ba10140bb31d04ba3b4"
+          "qid_v1_b53adb23b084344a941bceb0fa49a8b964c4c1e1dd8f01f0c9d213ba23f47051"
+        ]
+      },
+      {
+        "key": "COND_NEGATIVE",
+        "count": 2,
+        "questionUids": [
+          "qid_v1_a4b3418a5df90ae608ef84ba58fe6f667ea8dabb8c4f0ba10140bb31d04ba3b4",
+          "qid_v1_c46f4f225979a329fa4f253bbb57f8cd2406fd68c7d5d8c1f73b05305af4c637"
+        ]
+      },
+      {
+        "key": "COND_POSITIVE",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_c46f4f225979a329fa4f253bbb57f8cd2406fd68c7d5d8c1f73b05305af4c637"
         ]
       },
       {
         "key": "COND_RANGE",
-        "count": 2,
+        "count": 4,
         "questionUids": [
+          "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+          "qid_v1_615edb4d04c6389f7a3caf3bdb6d7c9f92269cc6a20313d92b662ad1cc827a1f",
           "qid_v1_680ac4c8e457cbee91c4b21ad0eae80a4a54ec8254e22d7106eeb28315245b55",
           "qid_v1_dae274cb2ec304a5e2bd854ac3d05b7af18ff8a9a2720fed024df2b6cae9efdb"
         ]

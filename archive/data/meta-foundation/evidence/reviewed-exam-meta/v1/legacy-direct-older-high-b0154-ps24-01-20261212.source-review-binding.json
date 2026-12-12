@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "archive-reviewed-source-binding-v1",
+  "requestId": "legacy-direct-older-high-b0154-ps24-01-20261212",
+  "requestSha256": "3d3e56dc2d9135f545f25e2fe45be30245c1be2be36fcc4b59d2b3614408bcc4",
+  "sourceArchiveFile": "original/high/h2/1mid/21_제일고_1학기_중간_고2_확률과통계.js",
+  "sourceBlobSha1": "f2107d01ce6a147a46b0e4785c084b47dced1a3d",
+  "sourceRawSha256": "3b898cdaace4adad552b48f5ab24ff30a4cad5a762307b2e03eba3bb56a2eff0",
+  "scope": "PARTIAL_UIDS",
+  "expectedQuestionCount": 24,
+  "partialUidCount": 1,
+  "sourceReviewUidCount": 1,
+  "requestSnapshot": {
+    "approval": {
+      "approvedBy": "Codex root independent older-high review",
+      "evidenceRefs": [
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-0ac71a0f53a7-975b2c01.parent-labels.json",
+          "sha256": "46533dc2635e24cde44a0652de20b44c47016e736434e32b64a12b6424ec1388"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-8306f147255d-d1a39c26.json",
+          "sha256": "c4f4afb794e943b64a1961127b60ac1042bb2815dd0e819dfbead360ecfbd919"
+        }
+      ],
+      "metadataReviewed": true,
+      "targetedSourceCorrection": {
+        "independent": {
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [
+                  "COND_INTEGER",
+                  "COND_DIVISIBILITY"
+                ],
+                "contentFingerprint": "5b8a2913d1b69a3208ec08d7243251c67600ed011180c184f883622a929f0120",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [
+                  "CC_NUMBER_DIVISOR_MULTIPLE"
+                ],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "3|n 또는 4|n, 공통 12|n 포함배제",
+                "difficultyBucket": 4,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "상",
+                "primaryMethod": "인수분해와 배수 확률",
+                "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+                "sourceFingerprint": "da72ae4ee854c75f3197ce1b1f600713c65c0ba648604188c3fe076b4c91b75d",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION"
+              },
+              "fieldReview": {
+                "classification": "3 또는 4로 나눠 떨어지는 정수 사건의 합을 구한다. 3의 배수 10, 4의 배수 7, 공통 2개를 빼 15, 확률 1/2.",
+                "difficulty": "인수분해와 정수근 존재 번역 뒤 합사건의 정확한 표본수를 결정하는 수준, D4."
+              },
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-8306f147255d-d1a39c26.json",
+                  "sha256": "c4f4afb794e943b64a1961127b60ac1042bb2815dd0e819dfbead360ecfbd919"
+                },
+                "identityRowSha256": "7e04f3e3c23ac67f0d1420d27b593b1668287bd679687cf6ddb41b76b66a4e62",
+                "metadataRowSha256": "2e0d5f6ce283cbb3884b5d13393ba59f6c21c5a304592746bc05012098c4bc05",
+                "sourceCommit": "a7f8ebfa9c734ef3f8c525f6bedded3f80136f30"
+              },
+              "priorSourceBlobSha1": "2f36010b1f4d13407f74cae42567febdf38388f2",
+              "priorSourceEvidence": {
+                "contentFingerprint": "6494fec5526df26d5df1df07226218c22b36af6c3ac536528eeba510265461c9",
+                "sourceFingerprint": "f9d9459aa72030ebb1f3c3eefee53158934a8c117e2b1d2a52f3d277beb2fe33",
+                "textFingerprint": "6330beb5f9f4353bd1ba401fa596cb8fac7d7ec8951b0eabc736d482bb2f5e8f"
+              },
+              "questionUid": "qid_v1_aa8d98928110dee7b44a54111f80d00328ec61da9fb27f1595b05dd843bba5fb",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "5b8a2913d1b69a3208ec08d7243251c67600ed011180c184f883622a929f0120"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "da72ae4ee854c75f3197ce1b1f600713c65c0ba648604188c3fe076b4c91b75d"
+                  }
+                ],
+                "sourceGitBlobSha": "f2107d01ce6a147a46b0e4785c084b47dced1a3d"
+              },
+              "sourceOrdinal": 24
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "reviewer": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "f2107d01ce6a147a46b0e4785c084b47dced1a3d",
+          "sourceAfterSha256": "3b898cdaace4adad552b48f5ab24ff30a4cad5a762307b2e03eba3bb56a2eff0",
+          "sourceArchiveFile": "original/high/h2/1mid/21_제일고_1학기_중간_고2_확률과통계.js"
+        },
+        "review": {
+          "author": "Codex older high current correction review",
+          "items": [
+            {
+              "after": {
+                "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+                "conditionKeys": [
+                  "COND_INTEGER",
+                  "COND_DIVISIBILITY"
+                ],
+                "contentFingerprint": "5b8a2913d1b69a3208ec08d7243251c67600ed011180c184f883622a929f0120",
+                "courseKey": "확률과통계",
+                "crossConceptKeys": [
+                  "CC_NUMBER_DIVISOR_MULTIPLE"
+                ],
+                "curriculum": "2015",
+                "curriculumKey": "2015",
+                "decisiveStep": "3|n 또는 4|n, 공통 12|n 포함배제",
+                "difficultyBucket": 4,
+                "integrationPattern": "SEQUENTIAL",
+                "level": "상",
+                "primaryMethod": "인수분해와 배수 확률",
+                "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+                "sourceFingerprint": "da72ae4ee854c75f3197ce1b1f600713c65c0ba648604188c3fe076b4c91b75d",
+                "standardCourse": "확률과 통계",
+                "standardUnit": "확률의 뜻과 활용",
+                "standardUnitKey": "H15-PS-03",
+                "subUnit": "확률의 뜻과 활용",
+                "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+                "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION"
+              },
+              "decisiveStep": "3|n 또는 4|n, 공통 12|n 포함배제",
+              "fieldReview": {
+                "classification": "(3x−n)(4x−n)=0이므로 두 포함 조건은 3|n 또는 4|n이다. 겹치는 12의 배수 두 개를 빼 10+7−2=15, 확률 1/2.",
+                "difficulty": "인수분해와 정수근 존재 번역 뒤 합사건의 정확한 표본수를 결정하는 수준, D4."
+              },
+              "primaryMethod": "인수분해와 배수 확률",
+              "priorIntake": {
+                "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+                "directTypeReceiptRef": {
+                  "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-8306f147255d-d1a39c26.json",
+                  "sha256": "c4f4afb794e943b64a1961127b60ac1042bb2815dd0e819dfbead360ecfbd919"
+                },
+                "identityRowSha256": "7e04f3e3c23ac67f0d1420d27b593b1668287bd679687cf6ddb41b76b66a4e62",
+                "metadataRowSha256": "2e0d5f6ce283cbb3884b5d13393ba59f6c21c5a304592746bc05012098c4bc05",
+                "sourceCommit": "a7f8ebfa9c734ef3f8c525f6bedded3f80136f30"
+              },
+              "priorSourceBlobSha1": "2f36010b1f4d13407f74cae42567febdf38388f2",
+              "priorSourceEvidence": {
+                "contentFingerprint": "6494fec5526df26d5df1df07226218c22b36af6c3ac536528eeba510265461c9",
+                "sourceFingerprint": "f9d9459aa72030ebb1f3c3eefee53158934a8c117e2b1d2a52f3d277beb2fe33",
+                "textFingerprint": "6330beb5f9f4353bd1ba401fa596cb8fac7d7ec8951b0eabc736d482bb2f5e8f"
+              },
+              "questionUid": "qid_v1_aa8d98928110dee7b44a54111f80d00328ec61da9fb27f1595b05dd843bba5fb",
+              "rpmDecision": "CORRECT",
+              "sourceEvidence": {
+                "fingerprints": [
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QBODY",
+                    "value": "5b8a2913d1b69a3208ec08d7243251c67600ed011180c184f883622a929f0120"
+                  },
+                  {
+                    "algo": "sha256-canonical-json-v1",
+                    "scope": "QFULL",
+                    "value": "da72ae4ee854c75f3197ce1b1f600713c65c0ba648604188c3fe076b4c91b75d"
+                  }
+                ],
+                "sourceGitBlobSha": "f2107d01ce6a147a46b0e4785c084b47dced1a3d"
+              },
+              "sourceOrdinal": 24
+            }
+          ],
+          "questionCount": 24,
+          "reviewedQuestionCount": 1,
+          "rootIntegrator": "Codex root independent older-high review",
+          "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+          "scope": "PARTIAL_UIDS",
+          "sourceAfterBlob": "f2107d01ce6a147a46b0e4785c084b47dced1a3d",
+          "sourceAfterSha256": "3b898cdaace4adad552b48f5ab24ff30a4cad5a762307b2e03eba3bb56a2eff0",
+          "sourceArchiveFile": "original/high/h2/1mid/21_제일고_1학기_중간_고2_확률과통계.js"
+        }
+      },
+      "type": "FINAL_QA"
+    },
+    "examUid": "21_제일고_1학기_중간_고2_확률과통계",
+    "expectedQuestionCount": 24,
+    "expectedSourceBlobSha1": "f2107d01ce6a147a46b0e4785c084b47dced1a3d",
+    "items": [
+      {
+        "after": {
+          "conceptClusterKey": "H15-PS-03-PROBABILITY_BASIC",
+          "conditionKeys": [
+            "COND_INTEGER",
+            "COND_DIVISIBILITY"
+          ],
+          "contentFingerprint": "5b8a2913d1b69a3208ec08d7243251c67600ed011180c184f883622a929f0120",
+          "courseKey": "확률과통계",
+          "crossConceptKeys": [
+            "CC_NUMBER_DIVISOR_MULTIPLE"
+          ],
+          "curriculum": "2015",
+          "curriculumKey": "2015",
+          "decisiveStep": "3|n 또는 4|n, 공통 12|n 포함배제",
+          "difficultyBucket": 4,
+          "integrationPattern": "SEQUENTIAL",
+          "level": "상",
+          "primaryMethod": "인수분해와 배수 확률",
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "sourceFingerprint": "da72ae4ee854c75f3197ce1b1f600713c65c0ba648604188c3fe076b4c91b75d",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION"
+        },
+        "basicScopeParentRef": {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-0ac71a0f53a7-975b2c01.parent-labels.json",
+          "sha256": "46533dc2635e24cde44a0652de20b44c47016e736434e32b64a12b6424ec1388"
+        },
+        "before": {
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "conceptClusterKey": "",
+          "conditionKeys": [
+            "COND_INTEGER",
+            "COND_DIVISIBILITY"
+          ],
+          "contentFingerprint": "6494fec5526df26d5df1df07226218c22b36af6c3ac536528eeba510265461c9",
+          "courseKey": null,
+          "crossConceptKeys": [
+            "CC_NUMBER_DIVISOR_MULTIPLE"
+          ],
+          "curriculum": null,
+          "curriculumKey": null,
+          "decisiveStep": null,
+          "difficultyBucket": 4,
+          "integrationPattern": "SEQUENTIAL",
+          "level": null,
+          "primaryMethod": null,
+          "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+          "sourceFingerprint": "f9d9459aa72030ebb1f3c3eefee53158934a8c117e2b1d2a52f3d277beb2fe33",
+          "standardCourse": "확률과 통계",
+          "standardUnit": "확률의 뜻과 활용",
+          "standardUnitKey": "H15-PS-03",
+          "subUnit": "확률의 뜻과 활용",
+          "subUnitKey": "H15-PS-03-PROBABILITY_BASIC",
+          "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION"
+        },
+        "evidenceRefs": [
+          {
+            "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+            "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-0ac71a0f53a7-975b2c01.parent-labels.json",
+            "sha256": "46533dc2635e24cde44a0652de20b44c47016e736434e32b64a12b6424ec1388"
+          },
+          {
+            "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-8306f147255d-d1a39c26.json",
+            "sha256": "c4f4afb794e943b64a1961127b60ac1042bb2815dd0e819dfbead360ecfbd919"
+          }
+        ],
+        "identityBefore": {
+          "sourceFingerprint": "f9d9459aa72030ebb1f3c3eefee53158934a8c117e2b1d2a52f3d277beb2fe33"
+        },
+        "questionUid": "qid_v1_aa8d98928110dee7b44a54111f80d00328ec61da9fb27f1595b05dd843bba5fb",
+        "reason": "(3x−n)(4x−n)=0이므로 두 포함 조건은 3|n 또는 4|n이다. 겹치는 12의 배수 두 개를 빼 10+7−2=15, 확률 1/2.",
+        "sourceOrdinal": 24,
+        "sourceReview": {
+          "reviewCommit": "d37d669b3b5afcda3f7ee0267666bc94ac0aeeb3",
+          "schemaVersion": "archive-reviewed-source-reassessment-v1",
+          "targetedCorrection": true
+        }
+      }
+    ],
+    "requestId": "legacy-direct-older-high-b0154-ps24-01-20261212",
+    "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+    "scope": "PARTIAL_UIDS",
+    "sourceArchiveFile": "original/high/h2/1mid/21_제일고_1학기_중간_고2_확률과통계.js"
+  },
+  "records": [
+    {
+      "questionUid": "qid_v1_aa8d98928110dee7b44a54111f80d00328ec61da9fb27f1595b05dd843bba5fb",
+      "sourceOrdinal": 24,
+      "sourceReviewSha256": "59661ea3f8acdf7dc26f4a8e59041ea84827b8bd762c21c5cb71e1a71a0e9af9",
+      "fingerprintRepairSha256": "ee1754ef55a6279774543111049f2a1c26175e32604cb4c683e9c9f187f7869e",
+      "nativeParentBindingSha256": null
+    }
+  ]
+}

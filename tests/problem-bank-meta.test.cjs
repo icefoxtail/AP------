@@ -50,6 +50,75 @@ test('indexed Meta query preserves complete scan results and ordering', () => {
     assert.deepEqual(indexed,scanned,JSON.stringify(filters));
   }
 });
+test('current type amendments update the direct problem bank and display facets', () => {
+  const amendment = {metaBinding:'text', metaHintStatus:'-AA', metaHintTypeAmendment:'issued-type-correction',
+    metaHintPT:'PT_NEW', metaHintTPL:'TPL_NEW'};
+  const oldPair = {problemTypeKey:'PT_OLD', templateKey:'TPL_OLD'};
+  const withStrictPair = {questionUid:'qid_v1_amended_strict', ...oldPair, ...amendment};
+  const rows = meta.buildIndex([withStrictPair, {questionUid:'qid_v1_amended_unassigned', ...amendment}]);
+  assert.deepEqual(meta.query(rows,{problemTypeKey:'PT_NEW',templateKey:'TPL_NEW'}).map(row=>row.uid),
+    ['qid_v1_amended_strict','qid_v1_amended_unassigned']);
+  assert.deepEqual(meta.query(rows,oldPair),[]);
+  assert.equal(rows[1].verifiedEligible,false);
+  assert.equal(rows[1].metaStatus.templateKey,'CONFIRMED');
+  assert.equal(core.metaFacetMatches(withStrictPair,{metaPT:'PT_NEW',metaTPL:'TPL_NEW',metaApprovedOnly:true}),true);
+  assert.equal(core.metaFacetMatches(withStrictPair,{metaPT:'PT_OLD'}),false);
+  assert.equal(withStrictPair.problemTypeKey,'PT_OLD');
+
+  for (const patch of [{metaHintTypeAmendment:''}, {metaHintTypeAmendment:true}, {metaBinding:''}, {metaHintStatus:'-AP'}, {metaHintTPL:''}]) {
+    const unchanged = {...withStrictPair,...patch};
+    assert.equal(meta.projectOriginal(unchanged).problemTypeKey,'PT_OLD');
+    assert.equal(core.metaFacetsOf(unchanged).pt,'PT_OLD');
+  }
+});
+test('a type amendment preserves the verified problem-bank view', () => {
+  const strict = Object.fromEntries(meta.FIELDS.map(field=>[field,'RECORDED']));
+  Object.assign(strict,{questionUid:'qid_v1_verified', difficultyBucket:3, secondaryConceptKeys:[], crossConceptKeys:[],
+    conditionKeys:[], problemTypeKey:'PT_OLD', templateKey:'TPL_OLD', metaFinalSha256:'final', sourceShardGitSha:'shard',
+    metaReviewEvidenceSha256:'review', metaVerification:{status:'VERIFIED_CURRENT_SOURCE',sourceBound:true,reviewBytesBound:true,
+      metaFinalSha256:'final',sourceShardGitSha:'shard',reviewEvidenceSha256:'review'}});
+  const oldPair = {problemTypeKey:'PT_OLD',templateKey:'TPL_OLD'};
+  const newPair = {problemTypeKey:'PT_NEW',templateKey:'TPL_NEW'};
+  const rows = meta.buildIndex([{...strict,metaBinding:'text',metaHintStatus:'-AA',metaHintTypeAmendment:'issued-type-correction',
+    metaHintPT:newPair.problemTypeKey,metaHintTPL:newPair.templateKey}]);
+  assert.equal(meta.query(rows,newPair).length,1);
+  assert.equal(meta.query(rows,newPair,{profile:'VERIFIED'}).length,0);
+  const verified = meta.query(rows,oldPair,{profile:'VERIFIED'});
+  assert.equal(verified.length,1);
+  assert.equal(verified[0].problemTypeKey,'PT_OLD');
+  assert.equal(verified[0].templateKey,'TPL_OLD');
+  assert.equal(verified[0].metaStatus.problemTypeKey,'RECORDED');
+});
+test('type binding repairs use the issued curriculum only for the exact source scope', async () => {
+  const {typeAmendmentDisplayRequestId} = await import('../archive/tools/meta-foundation/type-amendment-display.mjs');
+  const {subUnitAmendmentStateSha256,typeAmendmentStateSha256,typeSlice} =
+    await import('../archive/tools/meta-foundation/register-type-judgment.mjs');
+  const {textFingerprint} = await import('../archive/tools/meta-foundation/text-binding-lib.mjs');
+  const question = {content:'Current stem',standardCourse:'Course',standardUnitKey:'UNIT',subUnitKey:'SUB'};
+  const protectedRow = {questionUid:'qid_v1_binding_repair',sourceArchiveFile:'original/test.js',sourceOrdinal:1,
+    standardCourse:question.standardCourse,standardUnitKey:question.standardUnitKey,subUnitKey:question.subUnitKey,
+    fieldStatus:{problemType:'approved_direct_judgment',template:'approved_direct_judgment'}};
+  const scope = {curriculum:'2015',standardCourse:question.standardCourse};
+  const values = {problemTypeKey:'PT',templateKey:'TPL',typeApproval:{scope}};
+  const requestId = 'exact-type-binding-repair';
+  const approval = {scope,requestId,reviewPassCount:2,approvalType:'DIRECT_JUDGMENT',
+    receipt:`archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/${requestId}.json`,
+    textBindingFingerprint:textFingerprint(question),
+    amendment:{bindingRepair:{path:'prior-receipt.json'},priorValues:values,
+      unchangedRowSha256:subUnitAmendmentStateSha256(protectedRow),
+      priorTypeStateSha256:typeAmendmentStateSha256({...protectedRow,...values})}};
+  const metadata = {...protectedRow,...values,typeApproval:approval};
+  const receipt = {schemaVersion:'archive-reviewed-exam-meta-registration-v2',requestId,
+    sourceArchiveFile:protectedRow.sourceArchiveFile,fieldScope:'TYPE_ONLY',metadataRegistrationStatus:'REGISTERED',
+    newMetadataApprovals:0,approval:{type:'DIRECT_JUDGMENT',typeAmendment:true,reviewPassCount:2},typeRecords:[typeSlice(metadata)]};
+  const hint = {metaHintStatus:'-AA',metaHintPT:'PT',metaHintTPL:'TPL'};
+  const bindings = [{...scope,standardUnitKey:'UNIT',subUnitKey:'SUB',problemTypeKey:'PT',status:'ACTIVE'}];
+  const marker = (source, issued=receipt) => typeAmendmentDisplayRequestId(metadata,source,hint,bindings,()=>issued);
+  assert.equal(marker(question),requestId);
+  assert.equal(marker({...question,subUnitKey:'OTHER'}),'');
+  assert.equal(marker({...question,curriculum:'2022'}),'');
+  assert.equal(marker(question,null),'');
+});
 test('source availability, user disablement and Meta verification are independent axes', () => {
   assert.equal(meta.projectGenerated(approved,null,['ALITE-TEST']).directSelectable,false);
   assert.equal(meta.projectGenerated({...approved,reviewStatus:'HOLD'}).directSelectable,true);

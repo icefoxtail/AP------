@@ -52,7 +52,7 @@ import { NATIVE_BASIC_PARENT_SCHEMA } from "./reviewed-native-basic-parent.mjs";
 import { BINDING_COURSE_CORRECTION_SCHEMA, BINDING_COURSE_CORRECTION_SCHEMA_V2, verifyBindingCourseCorrectionWithConsumer } from "./register-binding-course-correction.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, FIELD_SCOPE_STANDARD_ONLY, FIELD_SCOPE_SUBUNIT_ONLY, FIELD_SCOPE_TYPE_ONLY, TYPE_FIELD_STATUS, isScopeAmendmentRequest, isStandardScopeAmendmentRequest, isTypeAmendmentRequest } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, FIELD_SCOPE_STANDARD_ONLY, FIELD_SCOPE_SUBUNIT_ONLY, FIELD_SCOPE_TYPE_ONLY, TEMPLATE_DRAFT_STATUS, TYPE_FIELD_STATUS, isScopeAmendmentRequest, isStandardScopeAmendmentRequest, isTypeAmendmentRequest } from "./register-type-judgment.mjs";
 import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged } from "./text-binding-lib.mjs";
 
 const require = createRequire(import.meta.url);
@@ -573,11 +573,9 @@ function checkRow(consumer, unit, row) {
   return out;
 }
 
-// Direct type judgment: the official registrar replay proves the registered type fields; the consumer must then show them as
-// approved facets. A row whose stored fingerprints no longer match the current question (binding "stale") is displayed only when its
-// stem and choices are provably unchanged ("text": rebind record, "type": this judgment's own text/content fingerprint, see
-// docs/agents/metadata.md "메타 결속 지문 범위"); otherwise its type is recorded but not displayed by design, reported, not failed.
-export function checkSubUnitAmendmentConsumer(consumer, unit, row) {
+// A scope-only receipt feeds direct search through its source-bound display
+// projection. Canonical item scope still requires a separate assignment.
+export function checkSubUnitAmendmentConsumer(consumer, unit, row, receiptSha256) {
   const resolved = consumer.resolvedBySource.get(normalizeFile(unit.sourceFile) + "#" + row.ordinal);
   const page = consumer.pageByUid.get(row.uid);
   if (!resolved || resolved.questionUid !== row.uid) return { reason: "UID_MISMATCH", detail: "source ordinal did not resolve to the reviewed UID" };
@@ -586,10 +584,21 @@ export function checkSubUnitAmendmentConsumer(consumer, unit, row) {
     rpmL2, rpmL3, rpmL4, previousRpmL2, ...labels } = row.expect;
   const rpmFilters = rpmL2 ? { rpmL2, rpmL3, rpmL4 } : {};
   const filters = { subUnitKey, ...(standardCourse ? { standardCourse, standardUnitKey } : {}) };
-  if (!Object.entries(filters).every(([field, expected]) => resolved[field] === expected && page[field] === expected) ||
-      !Object.entries(labels).every(([field, expected]) => resolved[field] === expected) ||
-      !Object.entries(rpmFilters).every(([field, expected]) => page[field] === expected))
-    return { reason: "VALUE_MISMATCH", detail: "resolved and direct scope must match the exact registered keys and labels" };
+  const projection = resolved.metaProjection;
+  const proof = projection?.scopeAmendmentProof;
+  const item = unit.request.items[0];
+  const exactDisplay = projection?.projectionStatus === "DISPLAY_ONLY_SOURCE_BOUND" && projection.displayOnly === true &&
+    projection.sourceBinding?.bindingMode === "REVIEWED_SCOPE_AMENDMENT" && proof?.requestId === unit.request.requestId &&
+    proof?.textBindingFingerprint === item.textBindingFingerprint && proof?.receiptSha256 === receiptSha256 &&
+    /^[a-f0-9]{64}$/.test(receiptSha256 || "") &&
+    Object.entries(item.scope).every(([field, expected]) => projection[field === "curriculum" ? "curriculumKey" : field] === expected);
+  if (!exactDisplay ||
+      !Object.entries({ ...filters, ...labels, ...rpmFilters }).every(([field, expected]) =>
+        projection[field] === expected && page[field] === expected))
+    return { reason: "VALUE_MISMATCH", detail: "the issued scope and the direct search must show the exact reviewed keys and labels" };
+  if (resolved.assignmentEvidence?.reviewEvidence?.reference === RECEIPTS.slice("archive/".length) + proof.requestId + ".json" ||
+      resolved.assignmentEvidence?.reviewEvidence?.reference === RECEIPTS + proof.requestId + ".json")
+    return { reason: "VALUE_MISMATCH", detail: "a display-only scope receipt cannot grant canonical assignment" };
   const hits = query => consumer.ProblemBankMeta.query(consumer.inventory, query).some(item => item.uid === row.uid);
   if (!hits({ ...filters, ...rpmFilters }) || hits({ subUnitKey: previousSubUnitKey }) ||
       (previousRpmL2 && hits({ rpmL2: previousRpmL2 })))
@@ -597,8 +606,9 @@ export function checkSubUnitAmendmentConsumer(consumer, unit, row) {
   return { uid: row.uid };
 }
 
-function checkTypeRow(consumer, unit, row) {
+function checkTypeRow(consumer, unit, row, appendedTemplate) {
   const key = `${normalizeFile(unit.sourceFile)}#${Number(row.ordinal)}`;
+  const expect = appendedTemplate ? { ...row.expect, ...appendedTemplate } : row.expect;
   const resolved = consumer.resolvedBySource.get(key);
   if (!resolved) return { reason: "ROW_MISSING_IN_RESOLVED_CATALOG", detail: key };
   const out = { uid: resolved.questionUid };
@@ -606,23 +616,51 @@ function checkTypeRow(consumer, unit, row) {
   const typeConflicts = (resolved.metadataConflicts || []).filter(field => ["problemTypeKey", "templateKey", "foundationTaxonomy"].includes(field));
   if (typeConflicts.length) return { ...out, reason: "METADATA_CONFLICT", detail: typeConflicts.join(",") };
   if (!consumer.pageByUid.get(resolved.questionUid)) return { ...out, reason: "NOT_IN_PROBLEM_BANK_INDEX" };
-  if (!resolved.metaBinding) return row.expect.previousType
-    ? { ...out, reason: "VALUE_MISMATCH", detail: "current text binding for amended type is missing" }
+  if (!resolved.metaBinding) return expect.previousType || appendedTemplate
+    ? { ...out, reason: "VALUE_MISMATCH", detail: "current text binding for the corrected type is missing" }
     : { ...out, typeNotDisplayed: resolved.metaBinding || "stale" };
   const status = String(resolved.metaHintStatus || "");
   const mismatches = [];
-  if (!same(resolved.metaHintPT, row.expect.problemTypeKey)) mismatches.push(`problemTypeKey: request ${JSON.stringify(row.expect.problemTypeKey)} != consumer ${JSON.stringify(resolved.metaHintPT ?? null)}`);
-  if (!same(resolved.metaHintTPL || "", row.expect.templateKey)) mismatches.push(`templateKey: request ${JSON.stringify(row.expect.templateKey)} != consumer ${JSON.stringify(resolved.metaHintTPL ?? null)}`);
+  if (!same(resolved.metaHintPT, expect.problemTypeKey)) mismatches.push(`problemTypeKey: request ${JSON.stringify(expect.problemTypeKey)} != consumer ${JSON.stringify(resolved.metaHintPT ?? null)}`);
+  if (!same(resolved.metaHintTPL || "", expect.templateKey)) mismatches.push(`templateKey: request ${JSON.stringify(expect.templateKey)} != consumer ${JSON.stringify(resolved.metaHintTPL ?? null)}`);
   if (status[1] !== "A") mismatches.push(`PT facet is not approved (metaHintStatus=${JSON.stringify(status)})`);
-  if (row.expect.templateKey && status[2] !== (row.expect.templateDraft ? "P" : "A")) mismatches.push(`TPL facet is not ${row.expect.templateDraft ? "a draft" : "approved"} (metaHintStatus=${JSON.stringify(status)})`);
-  if (row.expect.previousType) {
+  if (expect.templateKey && status[2] !== (expect.templateDraft ? "P" : "A")) mismatches.push(`TPL facet is not ${expect.templateDraft ? "a draft" : "approved"} (metaHintStatus=${JSON.stringify(status)})`);
+  if (appendedTemplate) {
+    const facets = require("../../archive2-core.js").metaFacetsOf(resolved);
+    if (facets?.pt !== expect.problemTypeKey || facets.tpl !== expect.templateKey ||
+        facets.ptStatus !== "approved" || facets.tplStatus !== (expect.templateDraft ? "pending" : "approved"))
+      mismatches.push("appended template and its approved parent must match the live archive facets");
+  }
+  if (expect.previousType) {
     const page = consumer.pageByUid.get(resolved.questionUid);
     for (const field of ["problemTypeKey", "templateKey"]) {
-      const expected = row.expect[field];
+      const expected = expect[field];
       if (page[field] !== expected) mismatches.push(`amended ${field} is not shown in the direct problem bank: ${JSON.stringify(page[field] ?? null)}`);
     }
   }
   return mismatches.length ? { ...out, reason: "VALUE_MISMATCH", detail: mismatches.join("; ") } : out;
+}
+
+function authorizedTemplateAppend(unit, row, candidates, replay) {
+  // The predecessor receipt preserves the empty TPL. Only an exact successor
+  // request replay binds the successor receipt's request digest and current row.
+  if (row.expect.templateKey || row.expect.previousType) return null;
+  const prior = unit.request.items.find(item => item.questionUid === row.uid);
+  for (const candidate of candidates) {
+    if (candidate === unit || candidate.sourceFile !== unit.sourceFile || candidate.exam !== unit.exam ||
+        candidate.expectedQuestionCount !== unit.expectedQuestionCount) continue;
+    const item = candidate.request.items.find(item => item.questionUid === row.uid && item.sourceOrdinal === row.ordinal);
+    const templateKey = typeof item?.after?.templateKey === "string" ? item.after.templateKey.trim() : "";
+    if (item?.templateOnly !== true || !templateKey || item.textBindingFingerprint !== prior.textBindingFingerprint ||
+        item.before?.problemTypeKey !== row.expect.problemTypeKey || item.after.problemTypeKey !== row.expect.problemTypeKey) continue;
+    try {
+      const proof = replay(candidate);
+      if (proof.status === "PASS" && proof.replay === true && proof.fieldScope === FIELD_SCOPE_TYPE_ONLY &&
+          proof.typeApprovals === candidate.rows.length && proof.newMetadataApprovals === 0 && !proof.plannedPaths.length)
+        return { templateKey, templateDraft: item.templateGrade === TEMPLATE_DRAFT_STATUS };
+    } catch { /* The successor keeps its own replay failure in the report. */ }
+  }
+  return null;
 }
 
 function preservedNativeRows(root, unit, consumer) {
@@ -719,6 +757,27 @@ export function verifyChangedUidConsumerApproval({ root, requestPaths = [], scop
       const reason = error instanceof UnitError ? error.reason : "REQUEST_UNREADABLE";
       result.failures.push({ exam: file, qid: "-", uid: "-", reason, detail: error.detail || error.message });
     }
+  }
+  const templateAppendUnits = new Map();
+  for (const { unit } of units) {
+    if (unit.kind !== "direct-type-judgment" || !unit.request.items.some(item => item.templateOnly === true)) continue;
+    const id = unit.request.requestId;
+    const candidates = templateAppendUnits.get(id) || [];
+    candidates.push(unit);
+    templateAppendUnits.set(id, candidates);
+  }
+  const directReplays = new Map();
+  function replayDirectType(unit) {
+    if (!directReplays.has(unit)) {
+      try {
+        directReplays.set(unit, { proof: registerReviewedExamV2({ root, request: unit.request, write: false, verifyProjection: true }) });
+      } catch (error) {
+        directReplays.set(unit, { error });
+      }
+    }
+    const { proof, error } = directReplays.get(unit);
+    if (error) throw error;
+    return proof;
   }
   let consumer = null;
   if (units.length) {
@@ -844,21 +903,33 @@ export function verifyChangedUidConsumerApproval({ root, requestPaths = [], scop
       if (scopeAmendment) summary[countField] = 0;
       else { summary.directTypeApprovals = 0; summary.typeNotDisplayed = 0; }
       summary.expectedQuestionCount = unit.expectedQuestionCount;
+      let replay, scopeReceiptSha256;
       try {
-        const replay = registerReviewedExamV2({ root, request: unit.request, write: false, verifyProjection: true });
+        replay = scopeAmendment
+          ? registerReviewedExamV2({ root, request: unit.request, write: false, verifyProjection: true })
+          : replayDirectType(unit);
         const matchingScope = scopeAmendment
           ? replay.fieldScope === fieldScope && replay[countField] === rows.length && replay.typeApprovals === 0
           : replay.fieldScope === FIELD_SCOPE_TYPE_ONLY && replay.typeApprovals === rows.length;
         if (replay.status !== "PASS" || replay.replay !== true || !matchingScope ||
             replay.newMetadataApprovals !== 0 || replay.plannedPaths.length) throw Error("direct judgment replay/scope mismatch");
+        if (scopeAmendment) {
+          const bytes = fs.readFileSync(path.join(root, RECEIPTS, unit.request.requestId + ".json"));
+          scopeReceiptSha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+        }
       } catch (error) {
         summary.checked = rows.length; result.counts.checked += rows.length;
         result.failures.push({ exam: unit.exam, qid: rows[0]?.ordinal ?? "-", uid: rows[0]?.uid ?? "-", reason: "VALUE_MISMATCH", detail: "official direct judgment replay failed: " + error.message });
         continue;
       }
+      const successors = new Map(replay.templateAppendSuccessors?.map(proof => [proof.questionUid, proof.requestId]));
       for (const row of rows) {
         summary.checked++; result.counts.checked++;
-        const checked = scopeAmendment ? checkSubUnitAmendmentConsumer(consumer, unit, row) : checkTypeRow(consumer, unit, row);
+        const successorId = successors.get(row.uid);
+        const appendedTemplate = successorId && authorizedTemplateAppend(unit, row, templateAppendUnits.get(successorId) || [], replayDirectType);
+        const checked = scopeAmendment ? checkSubUnitAmendmentConsumer(consumer, unit, row, scopeReceiptSha256)
+          : successorId && !appendedTemplate ? { reason: "VALUE_MISMATCH", detail: `exact issued template append request is required: ${successorId}` }
+          : checkTypeRow(consumer, unit, row, appendedTemplate);
         if (checked.reason) result.failures.push({ exam: unit.exam, qid: row.ordinal, uid: checked.uid || row.uid || "-", reason: checked.reason, detail: checked.detail || "" });
         else {
           summary.passed++; result.counts.passed++;

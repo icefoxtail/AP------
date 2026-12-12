@@ -12,11 +12,15 @@ import { loadRegisteredLeaves, prepareRegisteredLeaves, validLeafSource } from "
 import problemBankMeta from "../problem-bank-meta.js";
 import examSourceReader from "../exam-source-reader.js";
 import { classifyMetaBinding, loadRebinds, rebindHolds, textFingerprint } from "./meta-foundation/text-binding-lib.mjs";
+import { typeAmendmentDisplayRequestId } from "./meta-foundation/type-amendment-display.mjs";
 import { movedAnchorOwners, isShiftedJudgment } from "./meta-foundation/shifted-judgment-lib.mjs";
 import { createUnitHinter } from "./unit-hint-lib.mjs";
 import { isMetadataConflict } from "./metadata-conflict-field.mjs";
 import { SOURCE_QUALITY_HOLD_FIELDS, loadSourceQualityHolds, applySourceQualityHold } from "./source-quality-holds.mjs";
 import { applyAssignment, loadToc as loadMiddleToc, readAssignments as readMiddleParentAssignments } from "./middle-parent-assignments-lib.mjs";
+import {
+  addReviewedCourseOption, currentReviewedMiddleFilterScope, loadScopeAmendmentDisplay, reviewedMiddleFirstFinalScopes,
+} from "./meta-foundation/scope-amendment-display.mjs";
 import {
   buildMixedSourceShard,
   buildMixedUidBucket,
@@ -117,6 +121,10 @@ const coreMetaFilterOptions = {
   standardUnits: standardUnitFilterOptions,
   subUnits: subUnitFilterOptions,
 };
+const projectReviewedScope = loadScopeAmendmentDisplay({
+  root, tags: coreMetaTagMaster, bindings: foundationBindings.bindings,
+  gradeCourses: projectionPolicy.gradeCourseAllowlist || [], scopeParents: basicScopeLinks.records || [],
+});
 const foundationProblemTypes = new Set(foundationTaxonomy.problemTypes.map((r) => r.problemTypeKey));
 const foundationTemplates = new Map(foundationTaxonomy.templates.map((r) => [r.templateKey, r]));
 const foundationCrossConcepts = new Set(foundationConcepts.concepts.map((r) => r.conceptKey));
@@ -593,6 +601,9 @@ for (const exam of exams) {
     const shifted = validJoin && !bindingKind && isShiftedJudgment(movedOwners, assignmentFingerprint, id.questionUid);
     if (shifted) { hintStats.shifted++; hintStats.shiftedList.push(id.questionUid + " " + file + "#" + ordinal); }
     const metaHint = shifted ? {} : buildMetaHint(meta, bindingKind || (validJoin ? "stale" : ""));
+    const typeAmendment = bindingKind ? typeAmendmentDisplayRequestId(meta, question, metaHint,
+      foundationBindings.bindings, relativePath => fs.existsSync(path.join(root, relativePath))
+        ? JSON.parse(read(relativePath)) : null) : "";
     const assignmentResult = identityStatus === "VERIFIED" && sourceGradeEvidence.status === "VALID"
       ? verifiedBasicAssignment({
           id,
@@ -688,6 +699,7 @@ for (const exam of exams) {
       taxonomyStatus: registrationPending ? "UNKNOWN" : (node ? "CONFIRMED" : "UNKNOWN"),
       ...(metaBinding ? { metaBinding } : {}),
       ...metaHint,
+      ...(typeAmendment ? { metaHintTypeAmendment: typeAmendment } : {}),
       ...(foundationScoped ? { foundationTaxonomyStatus: meta?.foundationTaxonomyStatus === "HOLD" ? "HOLD" : (foundationValid === true ? "CONFIRMED" : (meta?.foundationTaxonomyStatus || "HOLD")) } : {}),
       metadataConflicts,
       gradeConflict: sourceGradeEvidence.status !== "VALID",
@@ -759,6 +771,14 @@ for (const exam of exams) {
       "sourceDefectCandidate", "basicSemanticDisposition", "semanticDisposition"])
       if (record[field] === undefined && question[field] !== undefined) record[field] = question[field];
     applySourceQualityHold(record, sourceQualityHolds);
+    if (validJoin) {
+      const reviewedScope = projectReviewedScope({ record, question, meta, questionCount: bank.length });
+      if (reviewedScope) {
+        record.metaProjection = reviewedScope;
+        record.metaProjectionStatus = reviewedScope.projectionStatus;
+        record.metaProjectionFailureReason = "";
+      }
+    }
     examRecords.push(record);
     records.push(record);
   }
@@ -787,9 +807,43 @@ if (leafOnly) {
     catalogAssemblies: 0, ...result }));
   process.exit(0);
 }
+const registryIndex = JSON.parse(read("archive/data/meta-foundation/canonical/registry_index.json"));
+const runtimeInputPaths = core.Canonical.runtimeInputPathsFromManifest((registryIndex.activePacks || []).filter(p => p.status === "ACTIVE").map(p => ({
+  path: `data/meta-foundation/runtime/${p.id.toLowerCase().replaceAll("_", "-")}-v1.json`,
+}))).filter(runtimePath => fs.existsSync(path.join(root, "archive", runtimePath)));
+const runtimePacks = runtimeInputPaths.map((runtimePath) => JSON.parse(read("archive/" + runtimePath)));
+const middlePack = runtimePacks.find(pack => pack.packId === "MIDDLE2");
+const middleProofPaths = new Set(core.Canonical.reviewedRegistrationProofPaths([middlePack]));
+const middleReviewedReceipts = new Map();
+const reviewedMiddleScopes = reviewedMiddleFirstFinalScopes({
+  activePack: middlePack,
+  activeVersion: foundationTaxonomy.sourcePacks?.find(pack => pack.packId === "MIDDLE2")?.version,
+  metadataByUid: metaByUid,
+  readReceipt: receiptPath => {
+    if (!middleProofPaths.has(receiptPath)) return null;
+    if (!middleReviewedReceipts.has(receiptPath))
+      middleReviewedReceipts.set(receiptPath, JSON.parse(read("archive/" + receiptPath)));
+    return middleReviewedReceipts.get(receiptPath);
+  },
+});
+// Direct search filters use the displayed course name. Add only course labels
+// backed by verified scope or by an exact reviewed first-final assignment.
+const standardUnitOptionByKey = new Map(standardUnitFilterOptions.map(option => [option.standardUnitKey, option]));
+const subUnitOptionByKey = new Map(subUnitFilterOptions.map(option => [option.subUnitKey, option]));
 // 단원 힌트(metaHintUnit)는 문항이 다 만들어진 뒤 싣는다: 여러 단원에 걸친 PT는 "같은 학년에서 같은 PT를 가진, 이미 단원이 정해진 문항"이 가장 많은 단원을
 // 따르므로(unit-hint-lib.mjs) 먼저 그 문항 수를 세고, 그다음 힌트를 정한다. 센 값은 이 자리에서만 쓰고 저장하지 않는다(힌트 없이 통합 단원 층이 정한 단원만 센다).
 for (const record of records) {
+  const scope = record.metaProjection;
+  if (scope?.scopeAmendmentProof) {
+    addReviewedCourseOption(standardUnitOptionByKey.get(scope.standardUnitKey), scope);
+    addReviewedCourseOption(subUnitOptionByKey.get(scope.subUnitKey), scope);
+  } else {
+    const reviewed = currentReviewedMiddleFilterScope(record, reviewedMiddleScopes);
+    if (reviewed) {
+      addReviewedCourseOption(standardUnitOptionByKey.get(reviewed.standardUnitKey), reviewed, true);
+      addReviewedCourseOption(subUnitOptionByKey.get(reviewed.subUnitKey), reviewed, true);
+    }
+  }
   const grade = record.effectiveBrowseGrade || record.sourceGrade;
   if (!record.metaHintPT || !unitHinter.hasRule(grade)) continue;
   const entry = unifiedUnits.classify({ ...record, metaHintUnit: "" }).entry;
@@ -946,19 +1000,12 @@ const overrideIndex = {
 };
 const overrideIndexText = JSON.stringify(overrideIndex) + "\n";
 const overrideIndexTarget = path.join(root, "archive/data/archive2-item-review-overrides.json");
-const registryIndex = JSON.parse(read("archive/data/meta-foundation/canonical/registry_index.json"));
-const runtimeInputPaths = core.Canonical.runtimeInputPathsFromManifest((registryIndex.activePacks || []).filter(p => p.status === "ACTIVE").map(p => ({
-  path: `data/meta-foundation/runtime/${p.id.toLowerCase().replaceAll("_", "-")}-v1.json`,
-}))).filter(runtimePath => fs.existsSync(path.join(root, "archive", runtimePath)));
-const runtimePacks = runtimeInputPaths.map((runtimePath) =>
-  JSON.parse(read("archive/" + runtimePath)),
-);
 // The catalog the screens and the Worker download keeps only what they read; the review/evidence values it drops go to
 // archive2-catalog-evidence.json (see archive2-catalog-evidence.cjs). resolveCatalog reads metadataAssignmentEvidence
 // in full only for a question a registration receipt or a review override names, so those keep the whole value.
 const fullEvidenceUids = new Set(overrideRecords.map((row) => row.questionUid).filter(Boolean));
 for (const receiptPath of core.Canonical.reviewedRegistrationProofPaths(runtimePacks)) {
-  const receipt = JSON.parse(read("archive/" + receiptPath));
+  const receipt = middleReviewedReceipts.get(receiptPath) || JSON.parse(read("archive/" + receiptPath));
   for (const row of receipt.appliedRecords || []) if (row?.questionUid) fullEvidenceUids.add(row.questionUid);
 }
 const slimmed = catalogEvidence.slimRecords(records, { fullEvidenceUids });

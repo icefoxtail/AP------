@@ -1723,13 +1723,19 @@
   const META_FACET_KEYS = Object.freeze(["metaL3", "metaPT", "metaTPL", "metaApprovedOnly"]);
   const META_STATUS_LABEL = Object.freeze({ approved: "승인", pending: "검토 대기" });
   const facetStatusOf = (code) => (code === "A" ? "approved" : code === "P" ? "pending" : "");
+  // Only the catalog builder can attest to the issued, current TYPE_ONLY amendment.
+  const hasCurrentTypeAmendment = record =>
+    typeof record?.metaHintTypeAmendment === "string" && !!record.metaHintTypeAmendment && record.metaBinding === "text" &&
+    text(record.metaHintStatus).slice(1) === "AA" && !!text(record.metaHintPT) && !!text(record.metaHintTPL);
   const metaFacetCache = new WeakMap();
   function metaFacetsOf(record) {
     if (!record || typeof record !== "object") return null;
     if (metaFacetCache.has(record)) return metaFacetCache.get(record);
     const code = text(record.metaHintStatus);
-    // Canonically validated values (the strict path) are approved by construction and win.
-    const strictPt = text(record.problemTypeKey), strictTpl = text(record.templateKey);
+    // A current, issued type correction takes precedence in display facets.
+    const amended = hasCurrentTypeAmendment(record);
+    const strictPt = amended ? "" : text(record.problemTypeKey);
+    const strictTpl = amended ? "" : text(record.templateKey);
     const hintL3 = text(record.metaHintL3);
     const pt = strictPt || text(record.metaHintPT);
     const tpl = strictTpl || text(record.metaHintTPL);
@@ -2620,6 +2626,7 @@
     advancedFilterValue,
     META_FACET_KEYS,
     META_STATUS_LABEL,
+    hasCurrentTypeAmendment,
     metaFacetsOf,
     metaFacetPasses,
     metaFacetMatches,

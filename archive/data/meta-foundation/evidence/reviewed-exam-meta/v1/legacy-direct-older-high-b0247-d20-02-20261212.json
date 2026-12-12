@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "legacy-direct-older-high-b0247-d20-02-20261212",
+  "requestSha256": "98f3934ea3b679d4fa98f987ca75cfa6d90251022542e343ab334e1a10c2c6bb",
+  "examUid": "26_순천여고_2학기_중간_고2_미적분I",
+  "sourceArchiveFile": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
+  "sourceBlobSha1": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+  "sourceRawSha256": "d0e4925597d8ede3ebad7da0589bb14c8a8202f218b8d74873849e5403d6a465",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "Codex root independent older-high review",
+    "evidenceRefs": [
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+      },
+      {
+        "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-math2-calculus1.json",
+        "sha256": "015dab076b4d09e66459c4c5d5207d1ba24be29c47a78cc0560b071788778722"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cd8f7e2d3977-bf5ade77.json",
+        "sha256": "dd534f59741792767bfa44de7799d984e80f6eb681a42e3affaa5f625c7f0a10"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
+        "sourceAfterBlob": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+        "sourceAfterSha256": "d0e4925597d8ede3ebad7da0589bb14c8a8202f218b8d74873849e5403d6a465",
+        "questionCount": 23,
+        "reviewedQuestionCount": 1,
+        "author": "Codex older high current correction review",
+        "rootIntegrator": "Codex root independent older-high review",
+        "items": [
+          {
+            "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+            "sourceOrdinal": 20,
+            "after": {
+              "sourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a",
+              "contentFingerprint": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39",
+              "curriculum": "2022",
+              "curriculumKey": "2022",
+              "standardCourse": "미적분I",
+              "courseKey": "미적분I",
+              "standardUnitKey": "H22-M1-05",
+              "standardUnit": "도함수의 활용",
+              "subUnitKey": "H22-M1-05-ROOT_COUNT",
+              "subUnit": "방정식의 근의 개수와 그래프",
+              "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+              "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+              "integrationPattern": "INTERDEPENDENT",
+              "conditionKeys": [
+                "COND_INTEGER"
+              ],
+              "crossConceptKeys": [
+                "CC_QUADRATIC_FUNCTION"
+              ],
+              "difficultyBucket": 5,
+              "primaryMethod": "정의역이 잘린 포물선과 수평선의 교점 수를 높이별로 계산",
+              "decisiveStep": "4개의 교점은 −6<k<−2에서만 가능하고 a=−8에서 반대쪽 극한의 교점수 차이가 4가 된다.",
+              "conceptClusterKey": "H22-M1-05-ROOT_COUNT",
+              "rpmPrimaryRecordId": "H2-M2-RPM-124",
+              "rpmL1": "미분",
+              "rpmL2": "도함수의 활용",
+              "rpmL3": "방정식·부등식",
+              "rpmL4": "근의 개수",
+              "level": "상"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "95591c9d974df0f58bf84fe397a41579b6276640",
+              "metadataRowSha256": "85ec80ffcd8df49787c75e10cdbb54ddc6cc29e7aec89e1d4505850c050dc6e4",
+              "identityRowSha256": "6383eef08013bb4eaa7296b6189e8aa0d6fe1432de8aa3686f0280bfd1b01861",
+              "directTypeReceiptRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cd8f7e2d3977-bf5ade77.json",
+                "sha256": "dd534f59741792767bfa44de7799d984e80f6eb681a42e3affaa5f625c7f0a10"
+              }
+            },
+            "priorSourceBlobSha1": "072176ede9b47a709ddb097f9045546694efe126",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "83587290f5f70060d32643126516d6d4d175f50416f613f091065322094e6bcc",
+              "contentFingerprint": "2a06d3929c45ba586737d1140423afdd03533f36f3e8b5361ae88c25b27e03c5",
+              "textFingerprint": "1edd1ee1ac975aa90011ba3f50d2b254926c67a90bdc94952d74891563d537c4"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a"
+                }
+              ]
+            },
+            "rpmDecision": "CORRECT",
+            "primaryMethod": "정의역이 잘린 포물선과 수평선의 교점 수를 높이별로 계산",
+            "decisiveStep": "4개의 교점은 −6<k<−2에서만 가능하고 a=−8에서 반대쪽 극한의 교점수 차이가 4가 된다.",
+            "fieldReview": {
+              "classification": "구간별 반열린 포물선의 근을 각 정의역에 대입해 교점수를 센다. k=−5,−4,−3에서 h(−8)=0, lim(t→8−)h(t)=4이며 다른 정수 k의 h는 최대 3이다. M m=(−3)(−5)=15.",
+              "difficulty": "열린 끝과 꼭짓점을 각각 판정해 극한에서의 교점 수를 동시에 대조해야 하므로 D5."
+            }
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
+        "sourceAfterBlob": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+        "sourceAfterSha256": "d0e4925597d8ede3ebad7da0589bb14c8a8202f218b8d74873849e5403d6a465",
+        "questionCount": 23,
+        "reviewedQuestionCount": 1,
+        "reviewer": "Codex root independent older-high review",
+        "items": [
+          {
+            "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+            "sourceOrdinal": 20,
+            "after": {
+              "sourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a",
+              "contentFingerprint": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39",
+              "curriculum": "2022",
+              "curriculumKey": "2022",
+              "standardCourse": "미적분I",
+              "courseKey": "미적분I",
+              "standardUnitKey": "H22-M1-05",
+              "standardUnit": "도함수의 활용",
+              "subUnitKey": "H22-M1-05-ROOT_COUNT",
+              "subUnit": "방정식의 근의 개수와 그래프",
+              "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+              "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+              "integrationPattern": "INTERDEPENDENT",
+              "conditionKeys": [
+                "COND_INTEGER"
+              ],
+              "crossConceptKeys": [
+                "CC_QUADRATIC_FUNCTION"
+              ],
+              "difficultyBucket": 5,
+              "primaryMethod": "정의역이 잘린 포물선과 수평선의 교점 수를 높이별로 계산",
+              "decisiveStep": "4개의 교점은 −6<k<−2에서만 가능하고 a=−8에서 반대쪽 극한의 교점수 차이가 4가 된다.",
+              "conceptClusterKey": "H22-M1-05-ROOT_COUNT",
+              "rpmPrimaryRecordId": "H2-M2-RPM-124",
+              "rpmL1": "미분",
+              "rpmL2": "도함수의 활용",
+              "rpmL3": "방정식·부등식",
+              "rpmL4": "근의 개수",
+              "level": "상"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "95591c9d974df0f58bf84fe397a41579b6276640",
+              "metadataRowSha256": "85ec80ffcd8df49787c75e10cdbb54ddc6cc29e7aec89e1d4505850c050dc6e4",
+              "identityRowSha256": "6383eef08013bb4eaa7296b6189e8aa0d6fe1432de8aa3686f0280bfd1b01861",
+              "directTypeReceiptRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cd8f7e2d3977-bf5ade77.json",
+                "sha256": "dd534f59741792767bfa44de7799d984e80f6eb681a42e3affaa5f625c7f0a10"
+              }
+            },
+            "priorSourceBlobSha1": "072176ede9b47a709ddb097f9045546694efe126",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "83587290f5f70060d32643126516d6d4d175f50416f613f091065322094e6bcc",
+              "contentFingerprint": "2a06d3929c45ba586737d1140423afdd03533f36f3e8b5361ae88c25b27e03c5",
+              "textFingerprint": "1edd1ee1ac975aa90011ba3f50d2b254926c67a90bdc94952d74891563d537c4"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a"
+                }
+              ]
+            },
+            "fieldReview": {
+              "classification": "부호가 바뀌는 경계 x=k 앞뒤와 두 꼭짓점에서 계수의 변화를 세면 −5,−4,−3에서만 h가 4에 도달하고 a=−8에 조건이 성립한다. 답 15이며 그래프의 실근 개수와 경계 극한을 이용한다.",
+              "difficulty": "열린 끝과 꼭짓점을 각각 판정해 극한에서의 교점 수를 동시에 대조해야 하므로 D5."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+      "sourceArchiveFile": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": 20,
+      "sourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a",
+      "contentFingerprint": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39",
+      "standardCourse": "미적분I",
+      "standardUnitKey": "H22-M1-05",
+      "standardUnit": "도함수의 활용",
+      "subUnitKey": "H22-M1-05-ROOT_COUNT",
+      "subUnit": "방정식의 근의 개수와 그래프",
+      "conceptClusterKey": "H22-M1-05-ROOT_COUNT",
+      "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+      "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+      "crossConceptKeys": [
+        "CC_QUADRATIC_FUNCTION"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER"
+      ],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:DERIVATIVE@1.0.6:exam-final_qa-v2:legacy-direct-older-high-b0247-d20-02-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0247-d20-02-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0247-d20-02-20261212.source-review-binding.json"
+      ],
+      "difficultyBucket": 5,
+      "difficultyConfidence": "low",
+      "difficultyBoundaryFlag": "B45",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-cd8f7e2d3977-bf5ade77",
+        "judge": "dots",
+        "rationale": "구간별 포물선과 수평선의 교점 수를 높이에 따라 나눠 h의 좌극한 및 값 차이를 센다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b520851de87fec52509fd6ea834e76724996c28df738f601d52b756d5defe083",
+        "judgedContentFingerprint": "2a06d3929c45ba586737d1140423afdd03533f36f3e8b5361ae88c25b27e03c5",
+        "rowBinding": "content",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cd8f7e2d3977-bf5ade77.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "미적분I",
+      "primaryMethod": "정의역이 잘린 포물선과 수평선의 교점 수를 높이별로 계산",
+      "decisiveStep": "4개의 교점은 −6<k<−2에서만 가능하고 a=−8에서 반대쪽 극한의 교점수 차이가 4가 된다.",
+      "rpmPrimaryRecordId": "H2-M2-RPM-124",
+      "rpmL1": "미분",
+      "rpmL2": "도함수의 활용",
+      "rpmL3": "방정식·부등식",
+      "rpmL4": "근의 개수",
+      "level": "상",
+      "L1": "미분",
+      "L2": "도함수의 활용",
+      "L3": "방정식·부등식에의 활용",
+      "L4": "극값을 이용한 실근 개수 판정",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "DERIVATIVE",
+      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+      "legacyQKey": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js_20",
+      "sourceArchiveFile": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": 20,
+      "sourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+      "sourceOrdinal": 20,
+      "metadataBefore": {
+        "sourceFingerprint": "83587290f5f70060d32643126516d6d4d175f50416f613f091065322094e6bcc",
+        "contentFingerprint": "2a06d3929c45ba586737d1140423afdd03533f36f3e8b5361ae88c25b27e03c5"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "83587290f5f70060d32643126516d6d4d175f50416f613f091065322094e6bcc"
+      },
+      "after": {
+        "sourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a",
+        "contentFingerprint": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "2879de1561b75eec516a07b7697d6d46c103b22f",
+        "reviewedSourceBlobSha1": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+        "reviewedSourceSha256": "d0e4925597d8ede3ebad7da0589bb14c8a8202f218b8d74873849e5403d6a465",
+        "reviewCommitSourceBlobSha1": "ee74b64e55db77f8fd77d794a83783f9969ca6fc",
+        "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+        "sourceOrdinal": 20,
+        "reviewer": "Codex root independent older-high review",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "418391c4230cc81a8418a2815d42f05c6b64b75a4ebe432880331c80c96bd3d6",
+        "targetedCorrection": {
+          "reviewSha256": "49af30c29eb1f6bddc0f69ab7566c5c42640768557b96cdd71a3d11be28a6a64",
+          "independentReviewSha256": "b1f5d1a7f83212e013a46d5c143f5d2d7d5c606208ff5a2f8556652f3b08c934",
+          "priorSourceBlobSha1": "072176ede9b47a709ddb097f9045546694efe126",
+          "priorIntake": {
+            "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+            "sourceCommit": "95591c9d974df0f58bf84fe397a41579b6276640",
+            "metadataRowSha256": "85ec80ffcd8df49787c75e10cdbb54ddc6cc29e7aec89e1d4505850c050dc6e4",
+            "identityRowSha256": "6383eef08013bb4eaa7296b6189e8aa0d6fe1432de8aa3686f0280bfd1b01861",
+            "directTypeReceiptRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cd8f7e2d3977-bf5ade77.json",
+              "sha256": "dd534f59741792767bfa44de7799d984e80f6eb681a42e3affaa5f625c7f0a10"
+            }
+          }
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_5661336f9eeaf5f75453231687cd7da00b2f04f59e6fd5ad0aa961a906dbbec1",
+      "sourceArchiveFile": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "sourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a",
+      "contentFingerprint": "957ad5f23512d6d709d9012aefa8382117a5e19ae2935560e8d842c2bbfd2e39",
+      "standardCourse": "미적분I",
+      "standardUnitKey": "H22-M1-05",
+      "standardUnit": "도함수의 활용",
+      "subUnitKey": "H22-M1-05-ROOT_COUNT",
+      "subUnit": "방정식의 근의 개수와 그래프",
+      "conceptClusterKey": "H22-M1-05-ROOT_COUNT",
+      "problemTypeKey": "PT_DERIVATIVE_EQUATION_INEQUALITY",
+      "templateKey": "TPL_ROOT_COUNT_BY_EXTREMA",
+      "crossConceptKeys": [
+        "CC_QUADRATIC_FUNCTION"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER"
+      ],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:DERIVATIVE@1.0.6:exam-final_qa-v2:legacy-direct-older-high-b0247-d20-02-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0247-d20-02-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0247-d20-02-20261212.source-review-binding.json"
+      ],
+      "difficultyBucket": 5,
+      "difficultyConfidence": "low",
+      "difficultyBoundaryFlag": "B45",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-cd8f7e2d3977-bf5ade77",
+        "judge": "dots",
+        "rationale": "구간별 포물선과 수평선의 교점 수를 높이에 따라 나눠 h의 좌극한 및 값 차이를 센다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "미적분I",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b520851de87fec52509fd6ea834e76724996c28df738f601d52b756d5defe083",
+        "judgedContentFingerprint": "2a06d3929c45ba586737d1140423afdd03533f36f3e8b5361ae88c25b27e03c5",
+        "rowBinding": "content",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-cd8f7e2d3977-bf5ade77.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "미적분I",
+      "primaryMethod": "정의역이 잘린 포물선과 수평선의 교점 수를 높이별로 계산",
+      "decisiveStep": "4개의 교점은 −6<k<−2에서만 가능하고 a=−8에서 반대쪽 극한의 교점수 차이가 4가 된다.",
+      "rpmPrimaryRecordId": "H2-M2-RPM-124",
+      "rpmL1": "미분",
+      "rpmL2": "도함수의 활용",
+      "rpmL3": "방정식·부등식",
+      "rpmL4": "근의 개수",
+      "level": "상",
+      "L1": "미분",
+      "L2": "도함수의 활용",
+      "L3": "방정식·부등식에의 활용",
+      "L4": "극값을 이용한 실근 개수 판정",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "DERIVATIVE",
+      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js#20",
+      "approvedSourceFingerprint": "73f3f17a50e4d52a2234997ce1b00d065116a6becedfcaef2935db4400f3e29a",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/derivative-v1.json",
+      "sha256": "a79f82a249c908fe57c7489a09777b20d146848116193ebff495f3fecc0d5abc"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "6550a62219e89c34b1d13889f6866baf459609d8222c6715f46326458ea8b437"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0247-d20-02-20261212.source-review-binding.json",
+      "sha256": "c886ff8305042b3c8c9882a5ad94c466ee0072d67365cbd256e517837a222a92"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 23
+}

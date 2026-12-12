@@ -145,9 +145,11 @@ function assertRequestShape(req, h) {
     if (amendment) {
       const spec = type ? item.typeAmendment : item.standardScopeAmendment ?? item.subUnitAmendment;
       const priorHash = type ? spec?.priorTypeStateSha256 : spec?.priorScopeStateSha256;
-      const expectedKeys = standardScope && spec?.rpmLabels ? 4 : 3;
+      const bindingRepair = type && spec?.bindingRepair === true;
+      const expectedKeys = bindingRepair ? 5 : standardScope && spec?.rpmLabels ? 4 : 3;
       if (!spec || Object.keys(spec).length !== expectedKeys || !/^[a-f0-9]{64}$/.test(priorHash || "") ||
           !spec.authorReviewRef || !spec.independentReviewRef ||
+          (bindingRepair && (!spec.priorApprovalRef || req.items.length !== 1 || req.registryChanges?.length !== 1)) ||
           item.templateOnly !== undefined || item.templateGrade !== undefined)
         fail("amendment requires prior state and two reviews: " + item.questionUid);
     }
@@ -216,15 +218,57 @@ function checkTypeKeys(tables, { problemTypeKey, templateKey, scope }, h, aliase
   if (!inScope) h.fail(`binding ownerPack scope missing: ${scope.curriculum}/${scope.standardCourse}/${problemTypeKey}`);
 }
 
+function checkTypeCourse(row, scope, problemTypeKey, h, aliases) {
+  const uid = row.questionUid;
+  if (!scope || !["2015", "2022"].includes(scope.curriculum) || !textOf(scope.standardCourse))
+    h.fail(`scope.curriculum (2015|2022) and scope.standardCourse required: ${uid}`);
+  const rowCurriculum = textOf(row.curriculum) || textOf(row.curriculumKey);
+  const rowCourse = textOf(row.standardCourse) || textOf(row.courseKey);
+  // Reach is limited to content at or below the exam's grade.
+  const courseRelation = rowCourse ? aliases.relation(rowCourse, scope.standardCourse) ||
+    aliases.reach(rowCourse, scope.standardCourse, { sourceArchiveFile: row.sourceArchiveFile, problemTypeKey }) : "";
+  if (rowCourse && !courseRelation) h.fail(`course mismatch: ${uid} row=${rowCourse} judged=${scope.standardCourse}`);
+  if (rowCurriculum && rowCurriculum !== scope.curriculum && !["successor", "reach"].includes(courseRelation))
+    h.fail(`curriculum mismatch: ${uid} row=${rowCurriculum} judged=${scope.curriculum}`);
+  return { rowCurriculum, rowCourse, courseRelation };
+}
+
+function checkTemplateAppendReplay({ req, previous, patch, record, current, question, id, h, aliases }) {
+  const approval = record.templateApproval;
+  const fingerprint = textFingerprint(question);
+  const grade = patch.templateGrade || TYPE_FIELD_STATUS;
+  const receiptMatches = previous.requestId === req.requestId && previous.examUid === req.examUid &&
+    previous.typeApprovals === previous.typeRecords.length && h.eq(previous.approval, req.approval);
+  const sourceMatches = record.sourceArchiveFile === req.sourceArchiveFile && record.sourceOrdinal === patch.sourceOrdinal &&
+    id?.sourceArchiveFile === req.sourceArchiveFile && id.sourceOrdinal === patch.sourceOrdinal &&
+    h.sourceUidMatches(question, current, id, patch.sourceOrdinal) &&
+    fingerprint && fingerprint === patch.textBindingFingerprint && fingerprint === approval?.textBindingFingerprint;
+  const valuesMatch = approvedType(record.fieldStatus?.problemType) && textOf(record.templateKey) &&
+    record.problemTypeKey === textOf(patch.after?.problemTypeKey) && record.templateKey === textOf(patch.after?.templateKey) &&
+    record.problemTypeKey === patch.before?.problemTypeKey && Object.hasOwn(patch.before, "templateKey") && empty(patch.before.templateKey) &&
+    approval?.priorTemplate && empty(approval.priorTemplate.templateKey);
+  const approvalMatches = approval?.schemaVersion === TEMPLATE_APPROVAL_SCHEMA && approval.approvalType === DIRECT_JUDGMENT &&
+    approval.reviewPassCount === 1 && approval.requestId === req.requestId &&
+    approval.receipt === `archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/${req.requestId}.json` &&
+    approval.grade === grade && record.fieldStatus?.template === grade &&
+    approval.scope?.curriculum === patch.scope?.curriculum && approval.scope?.standardCourse === patch.scope?.standardCourse &&
+    h.eq(approval.decisionRef, req.approval.decisionRef) && h.eq(approval.resultSource, req.approval.resultSource);
+  if (!(receiptMatches && sourceMatches && valuesMatch && approvalMatches))
+    h.fail(`registered template append proof drift: ${patch.questionUid}`);
+  checkTypeCourse(current, patch.scope, record.problemTypeKey, h, aliases);
+}
+
 function checkAmendment({ root, req, patch, question, row, tables, h, replay = false }) {
   const uid = patch.questionUid;
   const fail = message => h.fail(`type amendment ${message}: ${uid}`);
   const spec = patch.typeAmendment;
   const typeApproval = row.typeApproval;
   const before = replay ? typeApproval?.amendment?.priorValues : amendmentBefore(row);
+  const bindingRepair = spec.bindingRepair === true;
   if (!before || !TYPE_FIELDS.every(key => before[key] === patch.before?.[key]) ||
       !TYPE_FIELDS.every(key => textOf(patch.after?.[key]) && textOf(patch.after[key]) === patch.after[key]) ||
-      TYPE_FIELDS.every(key => before[key] === patch.after[key])) fail("requires an exact, nonempty change");
+      TYPE_FIELDS.every(key => before[key] === patch.after[key]) !== bindingRepair)
+    fail("requires an exact, nonempty change or an unchanged pair with a binding repair");
   // An existing template-only receipt asserts its attached PT/TPL together. Its separate
   // templateApproval cannot be superseded without a matching amendment contract.
   if (before.templateApproval !== undefined) fail("existing template-append approval needs a separate correction");
@@ -238,7 +282,8 @@ function checkAmendment({ root, req, patch, question, row, tables, h, replay = f
     status: "ACTIVE", problemTypes: tables.pt, templates: tables.tpl, activePacks: tables.packs,
   });
   if (canonical.status !== "PASS") fail(canonical.errors.join(", "));
-  const scope = { curriculum: textOf(row.curriculum) || textOf(row.curriculumKey),
+  const scope = { curriculum: textOf(row.curriculum) || textOf(row.curriculumKey) ||
+      (bindingRepair ? textOf(before.typeApproval?.scope?.curriculum) : ""),
     standardCourse: textOf(row.standardCourse) || textOf(row.courseKey),
     standardUnitKey: row.standardUnitKey, subUnitKey: row.subUnitKey };
   if (!Object.values(scope).every(textOf) || !h.eq(scope, patch.scope)) fail("must keep the exact course/unit/sub-unit");
@@ -248,9 +293,30 @@ function checkAmendment({ root, req, patch, question, row, tables, h, replay = f
   }
   const fp = textFingerprint(question);
   if (!fp || fp !== patch.textBindingFingerprint) fail("current text binding does not match");
+  if (bindingRepair) {
+    const approval = before.typeApproval, ref = spec.priorApprovalRef;
+    const bound = refs => refs.some(entry => h.eq(entry, ref));
+    if (!approval || !/^[a-f0-9]{64}$/.test(approval.textBindingFingerprint || "") || approval.textBindingFingerprint === fp ||
+        approval.scope?.curriculum !== scope.curriculum || approval.scope?.standardCourse !== scope.standardCourse ||
+        ["standardCourse", "standardUnitKey", "subUnitKey"].some(key => question[key] !== scope[key]) ||
+        (question.curriculum && question.curriculum !== scope.curriculum) ||
+        !/^archive\/data\/meta-foundation\/evidence\/reviewed-exam-meta\/v1\/[\w-]+\.json$/.test(ref.path || "") ||
+        ref.path !== approval.receipt || !bound(req.approval.evidenceRefs) || !bound(patch.evidenceRefs))
+      fail("binding repair requires changed text, exact source scope and the issued prior approval");
+    const bytes = fs.readFileSync(h.safePath(root, ref.path));
+    if (sha256(bytes) !== ref.sha256) fail("binding repair prior approval SHA mismatch");
+    const receipt = JSON.parse(bytes.toString("utf8"));
+    const matches = (receipt.typeRecords || []).filter(record => record.questionUid === uid);
+    if (receipt.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || receipt.requestId !== approval.requestId ||
+        receipt.sourceArchiveFile !== req.sourceArchiveFile || receipt.metadataRegistrationStatus !== "REGISTERED" ||
+        receipt.fieldScope !== FIELD_SCOPE_TYPE_ONLY || receipt.approval?.type !== DIRECT_JUDGMENT ||
+        matches.length !== 1 || digestValue(matches[0]) !== digestValue(typeSlice(prior)))
+      fail("binding repair prior receipt does not cover the exact approved type");
+  }
   const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema: TYPE_AMENDMENT_REVIEW_SCHEMA, h, fail });
   const proof = { priorTypeStateSha256: spec.priorTypeStateSha256, priorValues: before,
-    unchangedRowSha256: digestValue(withoutAmendmentValues(row)), reviewers };
+    unchangedRowSha256: digestValue(withoutAmendmentValues(row)), reviewers,
+    ...(bindingRepair ? { bindingRepair: spec.priorApprovalRef } : {}) };
   if (replay && (!h.eq(proof, typeApproval.amendment) ||
       !TYPE_FIELDS.every(key => patch.after[key] === row[key]))) fail("registered proof or protected row drift");
   return proof;
@@ -281,6 +347,28 @@ function checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema
   if (compact(reviewers[0].reviewer).toLowerCase() === compact(reviewers[1].reviewer).toLowerCase())
     fail("reviewers must be distinct");
   return reviewers;
+}
+
+// An issued scope receipt contains the same exact inputs as the original
+// witness check. Reuse that check when deriving a current display projection.
+export function verifyIssuedScopeAmendmentReviews({ root, receipt, proof, safePath }) {
+  if (!Array.isArray(proof.reviewers) || proof.reviewers.length !== 2 ||
+      !Array.isArray(receipt.approval?.evidenceRefs) ||
+      proof.reviewers.some(witness => !witness?.ref?.path || !/^[a-f0-9]{64}$/.test(witness.ref.sha256 || ""))) return false;
+  const [authorReviewRef, independentReviewRef] = proof.reviewers.map(witness => witness.ref);
+  const reviewSchema = receipt.fieldScope === FIELD_SCOPE_STANDARD_ONLY
+    ? STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA : SUBUNIT_AMENDMENT_REVIEW_SCHEMA;
+  const eq = (a, b) => digestValue(a) === digestValue(b);
+  const fail = message => { throw new Error(message); };
+  try {
+    const actual = checkAmendmentReviews({ root, req: receipt,
+      patch: { ...proof, evidenceRefs: [authorReviewRef, independentReviewRef] },
+      spec: { authorReviewRef, independentReviewRef }, scope: proof.scope,
+      fp: proof.textBindingFingerprint, reviewSchema, h: { eq, safePath }, fail });
+    return eq(actual, proof.reviewers);
+  } catch {
+    return false;
+  }
 }
 
 function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h, issued, aliases }) {
@@ -473,24 +561,31 @@ export function registerTypeJudgment(ctx) {
       const full = safePath(root, ref);
       return fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, "utf8")) : null;
     };
+    const templateAppendSuccessors = [];
     for (const record of previous.typeRecords) {
       const patch = patches.get(record.questionUid);
       const current = rows.find(row => row.questionUid === record.questionUid);
       let effective = current;
-      if (current?.templateApproval && record.templateApproval === undefined)
+      if (current?.templateApproval && record.templateApproval === undefined) {
         effective = readPriorTemplateAppend(current, record, loadReceipt);
+        if (effective && verifyProjection) templateAppendSuccessors.push({ questionUid: record.questionUid, requestId: current.templateApproval.requestId });
+      }
       const visited = new Set();
       while (effective && digestValue(typeSlice(effective)) !== digestValue(record) && !visited.has(effective.typeApproval?.requestId)) {
         visited.add(effective.typeApproval?.requestId);
         effective = readPriorAmendedType(effective, loadReceipt);
       }
       if (!patch || !effective || digestValue(typeSlice(effective)) !== digestValue(record)) failWith(`registered type metadata drift: ${record.questionUid}`);
+      if (patch.templateOnly) checkTemplateAppendReplay({
+        req, previous, patch, record, current, question: bank[patch.sourceOrdinal - 1], id: ids.get(patch.questionUid), h, aliases,
+      });
       checkTypeKeys(tables, { problemTypeKey: record.problemTypeKey, templateKey: textOf(record.templateKey), scope: (record.templateApproval || record.typeApproval).scope }, h, aliases);
       if (amendment) checkAmendment({ root, req, patch, question: bank[patch.sourceOrdinal - 1], row: effective, tables, h, replay: true });
     }
     return { status: "PASS", requestId: req.requestId, totalQuestions: patches.size, ...scopeFields, fieldScope: req.fieldScope, replay: true,
       plannedPaths: [], typeApprovals: previous.typeRecords.length, ...amendmentCounts, newMetadataApprovals: 0,
       consumerSearchStatus: verifyProjection ? (scopeAmendment ? (standardScope ? "STANDARD_SCOPE_RECEIPT_VERIFIED" : "SUBUNIT_RECEIPT_VERIFIED") : "TYPE_FIELDS_VERIFIED") : "NOT_RUN", browserStatus: "NOT_RUN",
+      ...(templateAppendSuccessors.length ? { templateAppendSuccessors } : {}),
       ...(verifyProjection ? { consumerLanes: consumerFields } : {}) };
   }
   if (verifyProjection) failWith("registration receipt required before --verify-projection");
@@ -567,16 +662,7 @@ export function registerTypeJudgment(ctx) {
     // A receipt on the row's OTHER fields stays replayable: receiptRecordMatchesRow (reviewed-exam-registration-v2.mjs) leaves the type fields
     // out of that comparison when the receipt recorded no type. A row whose type is already approved was refused above.
     const scope = patch.scope;
-    if (!scope || !["2015", "2022"].includes(scope.curriculum) || !textOf(scope.standardCourse)) failWith(`scope.curriculum (2015|2022) and scope.standardCourse required: ${uid}`);
-    const rowCurriculum = textOf(current.curriculum) || textOf(current.curriculumKey);
-    const rowCourse = textOf(current.standardCourse) || textOf(current.courseKey);
-    // Row course vs judged course: equal, another spelling of it, the same subject of the other curriculum, or (alias data) a key of a grade
-    // at or below the exam's ("reach": units moved between grades, prerequisite content; never a key above the exam's grade).
-    const courseRelation = rowCourse ? aliases.relation(rowCourse, scope.standardCourse) ||
-      aliases.reach(rowCourse, scope.standardCourse, { sourceArchiveFile: current.sourceArchiveFile, problemTypeKey }) : "";
-    if (rowCourse && !courseRelation) failWith(`course mismatch: ${uid} row=${rowCourse} judged=${scope.standardCourse}`);
-    // A successor course lives in the other curriculum, so the row's own curriculum is not compared with the binding's then.
-    if (rowCurriculum && rowCurriculum !== scope.curriculum && !["successor", "reach"].includes(courseRelation)) failWith(`curriculum mismatch: ${uid} row=${rowCurriculum} judged=${scope.curriculum}`);
+    const { rowCurriculum, rowCourse, courseRelation } = checkTypeCourse(current, scope, problemTypeKey, h, aliases);
     checkTypeKeys(tables, { problemTypeKey, templateKey, scope }, h, aliases);
     // Source binding: the judgment was made on the current question text; the row's own fingerprints are tagged, not rewritten.
     const fp = h.sourceFingerprints(q), judgedText = textFingerprint(q);

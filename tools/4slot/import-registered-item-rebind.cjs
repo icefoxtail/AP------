@@ -63,7 +63,7 @@ function readPrivate(root, inputPath) {
   return { envelope, author, review };
 }
 
-function priorRegisteredItem(row, subject, item, readPublic) {
+function priorRegisteredItem(row, subject, item, readPublic, readSourceBlob) {
   const matches = value => ['format', ...P.SLOTS, 'candidates'].every(key => P.eq(row[key], value[key]));
   if (matches(item)) return true;
   const ref = row.registeredItemRebindRef;
@@ -75,10 +75,18 @@ function priorRegisteredItem(row, subject, item, readPublic) {
   const priorSubject = { ...subject, source: proof.source, assets: proof.assets };
   if (proof.schemaVersion !== receipt.SCHEMA || proof.acceptance?.decision !== receipt.REVISED_DECISION ||
       ref.path !== receipt.receiptPath(priorSubject) || Object.keys(priorSubject).some(key => !P.eq(proof[key], priorSubject[key]))) return false;
-  return matches(receipt.effectiveItem(item, proof.replacementItem, proof.acceptance.decision));
+  let priorQuestion;
+  if (proof.replacementItem?.format !== item.format) {
+    const previousSource = readSourceBlob(proof.source);
+    if (!previousSource) return false;
+    priorQuestion = P.loadBank(previousSource)[subject.sourceOrdinal - 1];
+    if (!priorQuestion || sourceIdentityNumber(priorQuestion) !== subject.sourceQuestionNo ||
+        runtime.payloadHash(priorQuestion) !== proof.source.payloadSha256) return false;
+  }
+  return matches(receipt.effectiveItem(item, proof.replacementItem, proof.acceptance.decision, priorQuestion));
 }
 
-function requirePriorRegistration(index, subject, item, readPublic) {
+function requirePriorRegistration(index, subject, item, readPublic, readSourceBlob) {
   const { questionUid, sourceArchiveFile, sourceOrdinal, sourceQuestionNo, sourceDisplayNumber, priorCompact, dictionary } = subject;
   if (index.schemaVersion !== runtime.SCHEMA || index.authority !== 'MAIN_MERGED_REVIEWED_COMPACT') fail('PRIOR_INDEX_AUTHORITY');
   const files = index.files.filter(row => row.path === priorCompact.path);
@@ -98,7 +106,7 @@ function requirePriorRegistration(index, subject, item, readPublic) {
       row.questionUid !== questionUid || row.sourceArchiveFile !== sourceArchiveFile || row.compactPath !== priorCompact.path ||
       row.sourceOrdinal !== sourceOrdinal || row.sourceQuestionNo !== sourceQuestionNo ||
       row.sourceDisplayNumber !== sourceDisplayNumber || row.dictionaryVersion !== dictionary.version ||
-      !priorRegisteredItem(row, subject, item, readPublic)) fail('PRIOR_REGISTERED_VECTOR_MISMATCH');
+      !priorRegisteredItem(row, subject, item, readPublic, readSourceBlob)) fail('PRIOR_REGISTERED_VECTOR_MISMATCH');
 }
 
 function currentSubject(root, requested) {
@@ -164,7 +172,11 @@ function currentSubject(root, requested) {
     assets: Object.fromEntries(runtime.assetRefs(question).map(relative => [relative, readPublic(relative).ref.sha256])),
   };
   const index = json(git(root, ['show', `${head}:${runtime.OUTPUT}`]));
-  requirePriorRegistration(index, subject, item, readPublic);
+  requirePriorRegistration(index, subject, item, readPublic, ref => {
+    if (!/^[a-f0-9]{40}$/.test(ref?.gitBlobSha || '') || !P.SHA.test(ref.sha256 || '')) return null;
+    const raw = git(root, ['cat-file', 'blob', ref.gitBlobSha]);
+    return P.blob(raw) === ref.gitBlobSha && P.sha(raw) === ref.sha256 ? raw : null;
+  });
   function assertCurrent() {
     if (git(root, ['rev-parse', '--verify', 'HEAD']).toString().trim() !== head ||
         [...observed].some(([relative, digest]) => P.sha(regularBytes(P.safe(root, relative))) !== digest)) fail('INPUT_CHANGED_DURING_IMPORT');
@@ -249,7 +261,7 @@ function importRegisteredItemRebind({ root, inputPath, reviewer, write = false }
   const current = currentSubject(root, proposal.subject);
   if (!P.eq(proposal.subject, current.subject) || !P.eq(acceptance.subject, current.subject)) fail('SUBJECT_MISMATCH');
   if (!P.eq(proposal.replacementItem, acceptance.replacementItem)) fail('INDEPENDENT_REPLACEMENT_MISMATCH');
-  const effectiveItem = receipt.effectiveItem(current.item, proposal.replacementItem, acceptance.decision);
+  const effectiveItem = receipt.effectiveItem(current.item, proposal.replacementItem, acceptance.decision, current.question);
   if (revised && runtime.validateItem(effectiveItem, current.dict).length) fail('REPLACEMENT_DICTIONARY_OR_ITEM');
   const quoteBindings = literalBindings(proposal.quotes, effectiveItem, current.question);
   P.verifyBindings(acceptance.quoteBindings, effectiveItem, current.question);

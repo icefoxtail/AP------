@@ -44,14 +44,17 @@
     "reviewedExam_suncheon-h1-2026-2final-similar1-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar1-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar2-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar2-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar3-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar3-meta-qa-20261212.json",
-    "reviewedExam_w3-b0019-historical-scope-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0019-historical-scope-review2-20261212.json"
+    "reviewedExam_w3-b0019-historical-scope-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0019-historical-scope-review2-20261212.json",
+    "reviewedExam_protocol-older-high-b0453-s18-01-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0453-s18-01-20261212.json",
+    "reviewedExam_older-high-b0467-q24-rpm-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/older-high-b0467-q24-rpm-20261212.json",
+    "reviewedExam_protocol-older-high-b0094-g17-g18-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0094-g17-g18-20261212.json"
   },
   "counts": {
-    "records": 549,
+    "records": 550,
     "taxonomyRows": 188,
-    "defaultSelectable": 546,
+    "defaultSelectable": 547,
     "supplementary": 0,
-    "automaticEligibleExpected": 160,
+    "automaticEligibleExpected": 163,
     "sourceHold": 0
   },
   "ownedScopes": [
@@ -116,7 +119,7 @@
       "templateKey": "TT_CIRCLE_REFLECTION_CENTER_RELATION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 4
+      "supportingItemCount": 5
     },
     {
       "curriculumKey": "2015",
@@ -467,7 +470,7 @@
       "templateKey": "TT_SHORTEST_MULTI_LINE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 3
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2015",
@@ -1182,7 +1185,7 @@
       "templateKey": "TPL_RELATION_PARALLEL_PERP_COMBINED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 5
+      "supportingItemCount": 6
     },
     {
       "curriculumKey": "2015",
@@ -5134,6 +5137,112 @@
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "GEOMETRY_EQUATIONS",
       "metaFoundationPackVersion": "1.0.7"
+    },
+    {
+      "questionUid": "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
+      "sourceArchiveFile": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae",
+      "contentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-12",
+      "standardUnit": "도형의 이동",
+      "subUnitKey": "H15-SA-12-REFLECTION",
+      "subUnit": "대칭이동",
+      "conceptClusterKey": "H15-SA-12-REFLECTION",
+      "problemTypeKey": "PT_MOVE_CIRCLE_REFLECTION",
+      "templateKey": "TT_CIRCLE_REFLECTION_CENTER_RELATION",
+      "crossConceptKeys": [
+        "CC_REFLECTION",
+        "CC_DISTANCE_FORMULA"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NONZERO",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-final_qa-v2:protocol-older-high-b0453-s18-01-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0453-s18-01-20261212.json"
+      ],
+      "difficultyBucket": 3,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4818833143f7-45df20d7",
+        "judge": "DOT 4번 고1 A",
+        "rationale": "원 Q의 대칭 이동 중심까지 거리 5에서 a를 구하고 서로 다른 원 조건에서 a=2를 제외한다. 동일 TPL RPM 없음. 현재 같은 PT 아래 결정 단계가 일치하는 TPL 없음.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7e79626b0e89965b980ff2d5519eeae05ca73f66bbbf09fc782ce360d907458a",
+        "judgedContentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1520563a045fe85c909fb23542a9733393277c0e9e018c2064d3642411431f0f",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4818833143f7-45df20d7.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_EQUATION",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "도형의 방정식",
+      "L2": "도형의 이동",
+      "L3": "원의 대칭이동",
+      "L4": "대칭이동한 원의 중심과 위치 관계",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "GEOMETRY_EQUATIONS",
+      "metaFoundationPackVersion": "1.0.7",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js#18",
+      "approvedSourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_1c8f1b9a7e81e6735586cc77c34cd629197804419b287eb75a74679b172e0f4c",
@@ -10198,47 +10307,6 @@
       "runtimeSelectable": true
     },
     {
-      "questionUid": "qid_v1_4adaf865112d2b3b327a18e38bbd13e87b97ff7dd2148266745aa882501ea493",
-      "sourceArchiveFile": "original/high/h1/2mid/21_복성고_2학기_중간_고1_기출.js",
-      "sourceOrdinal": 18,
-      "sourceQuestionNo": "18",
-      "curriculumKey": "2015",
-      "courseKey": "수학(상)",
-      "standardCourse": "수학(상)",
-      "standardUnitKey": "H15-SA-12",
-      "standardUnit": "도형의 이동",
-      "standardUnitOrder": 12,
-      "subUnitKey": "H15-SA-12-REFLECTION",
-      "problemTypeKey": "PT_MOVE_REFLECTION_SHORTEST",
-      "templateKey": "TT_SHORTEST_MULTI_LINE",
-      "L1": "도형의 방정식",
-      "L2": "도형의 이동",
-      "L3": "대칭이동을 이용한 최단거리",
-      "L4": "여러 대칭이동을 이용한 최단거리",
-      "crossConceptKeys": [
-        "CC_DISTANCE_TWO_POINTS"
-      ],
-      "secondaryConceptKeys": [
-        "CC_DISTANCE_TWO_POINTS"
-      ],
-      "conditionKeys": [],
-      "integrationPattern": "REINTERPRETATION",
-      "level": "상",
-      "difficultyBucket": 4,
-      "difficultyConfidence": "medium",
-      "difficultyBoundaryFlag": "B34",
-      "legacyLevelCompatibility": "NORMAL",
-      "metaFoundationCurriculumApplicability": "CORE_OR_SOURCE_VALID",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": true,
-      "reviewStatus": "reviewed_pass",
-      "metadataStatus": "META_FOUNDATION_CANONICAL",
-      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7",
-      "metaFoundationStatus": "ACTIVE",
-      "metaFoundationPackId": "GEOMETRY_EQUATIONS",
-      "metaFoundationPackVersion": "1.0.7"
-    },
-    {
       "questionUid": "qid_v1_4b1830f512268d0ac02a5f8b9d299eac39808a177d19f37698a7f9baffe23a91",
       "sourceArchiveFile": "original/high/h1/1final/21_제일고_1학기_기말_고1_기출.js",
       "sourceOrdinal": 2,
@@ -10690,37 +10758,133 @@
       "sourceArchiveFile": "original/high/h1/2mid/21_복성고_2학기_중간_고1_기출.js",
       "sourceOrdinal": 17,
       "sourceQuestionNo": "17",
-      "curriculumKey": "2015",
-      "courseKey": "수학(상)",
+      "sourceFingerprint": "562447b1c2b2513599fc965b7ae3941bdc4d4945119cca1fc576a1ab0698fa5c",
+      "contentFingerprint": "c8aa65adf587ab62bbfa32a9dab5b4b21e6fbf9da0e049f2f2f44514944b5b6f",
       "standardCourse": "수학(상)",
       "standardUnitKey": "H15-SA-10",
       "standardUnit": "직선의 방정식",
-      "standardUnitOrder": 10,
       "subUnitKey": "H15-SA-10-DISTANCE_ANGLE",
+      "subUnit": "직선 사이의 거리와 각",
+      "conceptClusterKey": "H15-SA-10-DISTANCE_ANGLE",
       "problemTypeKey": "PT_POINT_LINE_DISTANCE",
       "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT",
+      "difficultyBucket": 3,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "canonical": "mother_final",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-final_qa-v2:protocol-older-high-b0094-g17-g18-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1/H15-SA-10/metadata_candidate.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1-direct-tagging/mother-final-candidate.json",
+        "HIGH1_METADATA_RELEASE_REPORT.md",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0094-g17-g18-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0094-g17-g18-20261212.source-review-binding.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
       "L1": "도형의 방정식",
       "L2": "직선의 방정식",
       "L3": "점과 직선 사이의 거리",
       "L4": "점과 직선 사이의 거리 구하기",
-      "crossConceptKeys": [],
       "secondaryConceptKeys": [],
-      "conditionKeys": [],
-      "integrationPattern": "REINTERPRETATION",
-      "level": "중",
-      "difficultyBucket": 3,
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevelCompatibility": "NORMAL",
-      "metaFoundationCurriculumApplicability": "CORE_OR_SOURCE_VALID",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": true,
+      "legacyLevel": "중",
+      "legacyStandardUnitKey": "H15-SA-10",
+      "legacySubUnitKey": "H15-SA-10-EQUATION_BASIC",
+      "legacySubUnit": "방정식의 풀이",
       "reviewStatus": "reviewed_pass",
-      "metadataStatus": "META_FOUNDATION_CANONICAL",
-      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7",
+      "difficultyReason": "Mother final source-grounded difficulty adjudication.",
+      "canonicalRaw": {
+        "L1": "도형의 방정식",
+        "L2": "직선의 방정식",
+        "L3": "점과 직선 사이의 거리",
+        "L4": "거리 공식"
+      },
+      "primaryConcept": "두 직선 위 원점거리 최솟값",
+      "primaryConceptReason": "Mother canonical alias normalization matched the exact RPM v1.0 master path.",
+      "decisiveSolutionStep": null,
+      "canonicalState": "CANONICAL_PATH_MATCH",
+      "l4ReviewStatus": "EXACT_MATCH",
+      "l4GapReason": null,
+      "status": "DIRECT_TAGGED",
+      "statusReason": "The source minimizes distance from the origin to either line; B's distance-formula L4 and difficulty 2 are more exact.",
+      "sourceMetadataVerification": "MOTHER_SOURCE_BOUND_FINAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-f2ddd3787531-ee0814bc",
+        "judge": "dots",
+        "rationale": "곱이 0인 조건을 두 직선으로 나누고 원점까지 수선거리 제곱 64/5,16/5 중 작은 값을 고른다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "cbf5babe8dac9a35b356b5afcd95478ded4657d4caa320dce7ea86c03502df83",
+        "judgedContentFingerprint": "2e3a06b73dc241c012c01bc1549ebd572183a9b88e19e8a75e0db388096e8fd8",
+        "rowBinding": "content",
+        "textBindingFingerprint": "707efc186e50c7aa0a5ffc2a2e02efaeee0370a1b51f5a35962d17bb28bd219b",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-f2ddd3787531-ee0814bc.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "approved_semantic_review",
+          "templateStatus": "approved_semantic_review"
+        }
+      },
+      "curriculum": "2015",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER"
+      ],
+      "integrationPattern": "REINTERPRETATION",
+      "primaryMethod": "두 직선의 합집합에 속한 점에서 원점까지 거리 제곱을 비교한다.",
+      "decisiveStep": "각 직선에 점과 직선 사이 거리 공식을 쓰면 제곱 거리 64/5,16/5 중 16/5가 최소다.",
+      "level": "중",
+      "rpmPrimaryRecordId": "H1-RPM-064",
+      "rpmL1": "도형의 방정식",
+      "rpmL2": "직선의 방정식",
+      "rpmL3": "점과 직선 사이의 거리",
+      "rpmL4": "거리 공식",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "GEOMETRY_EQUATIONS",
-      "metaFoundationPackVersion": "1.0.7"
+      "metaFoundationPackVersion": "1.0.7",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "sourceIdentity": "original/high/h1/2mid/21_복성고_2학기_중간_고1_기출.js#17",
+      "approvedSourceFingerprint": "562447b1c2b2513599fc965b7ae3941bdc4d4945119cca1fc576a1ab0698fa5c",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_4f41ae72948658ad565ba185e479950b34c800a0cdd0ccc740aee7b83dbf3847",
@@ -25335,6 +25499,90 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_e1be0ea60486cd4ee4746d0eccf583ca7fcde736bcd032f9a316008adc3cadec",
+      "sourceArchiveFile": "similar/high/h1/1final/23_강남여고_1학기_기말_고1_유사.js",
+      "sourceOrdinal": 24,
+      "sourceQuestionNo": "24",
+      "sourceFingerprint": "1404f167f16074e43b753075b2b12be75351f06d57e34ee4d172953aae2b9943",
+      "contentFingerprint": "e78794c2c4ea017265064eee373080fac5bd55857c12c96dd431032e9a6bfc0f",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-10",
+      "standardUnit": "직선의 방정식",
+      "subUnitKey": "H15-SA-10-PARALLEL_PERPENDICULAR",
+      "subUnit": "두 직선의 평행과 수직",
+      "conceptClusterKey": "H15-SA-10-PARALLEL_PERPENDICULAR",
+      "problemTypeKey": "PT_LINE_RELATION",
+      "templateKey": "TPL_RELATION_PARALLEL_PERP_COMBINED",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-final_qa-v2:older-high-b0467-q24-rpm-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/older-high-b0467-q24-rpm-20261212.json"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "도형의 방정식",
+      "L2": "직선의 방정식",
+      "rpmPrimaryRecordId": "H1-RPM-307",
+      "rpmPrimaryPath": {
+        "L1": "도형의 방정식",
+        "L2": "직선의 방정식",
+        "L3": "두 직선의 위치 관계",
+        "L4": "평행과 수직의 결합 조건",
+        "parentChain": [
+          "도형의 방정식",
+          "직선의 방정식",
+          "두 직선의 위치 관계",
+          "평행과 수직의 결합 조건"
+        ],
+        "crosswalkRecordIds": [
+          "H1-RPM-307"
+        ]
+      },
+      "level": "상",
+      "L3": "두 직선의 위치 관계",
+      "L4": "평행과 수직 조건",
+      "rpmL1": "도형의 방정식",
+      "rpmL2": "직선의 방정식",
+      "rpmL3": "두 직선의 위치 관계",
+      "rpmL4": "평행과 수직의 결합 조건",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "GEOMETRY_EQUATIONS",
+      "metaFoundationPackVersion": "1.0.7",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h1/1final/23_강남여고_1학기_기말_고1_유사.js#24",
+      "approvedSourceFingerprint": "1404f167f16074e43b753075b2b12be75351f06d57e34ee4d172953aae2b9943",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_e2bb65b85cf22d1b15b45de8faf8b8747962f811df72736a428d30e9a9e8e76b",
       "sourceArchiveFile": "original/high/h1/1final/21_제일고_1학기_기말_고1_기출.js",
       "sourceOrdinal": 13,
@@ -28837,7 +29085,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 549,
+    "records": 550,
     "problemTypes": [
       {
         "key": "PT_AREA_BISECTING_LINE",
@@ -29293,7 +29541,7 @@
       },
       {
         "key": "PT_LINE_RELATION",
-        "count": 36,
+        "count": 37,
         "questionUids": [
           "qid_v1_06f512b311b44be6ed2ade3ad124eb76e53cb1dddc01bd945ef8811161afc194",
           "qid_v1_0bca49c7c74a2251fb57877b94e1528f8fae44095bc8456905f69e27a8c028f9",
@@ -29326,6 +29574,7 @@
           "qid_v1_c6957b0356cad2c395930a68bbf2c121e63e02b84a8f4ab5696bb0d346cb7b71",
           "qid_v1_d56de383ca8dfaed2ad0cb9a8355160790a41c332785576dfae61b6aaaf97849",
           "qid_v1_dfb6c2e36d70740a3df42b321f07e1266e4bc02bc46e3024aac30ffcdab62062",
+          "qid_v1_e1be0ea60486cd4ee4746d0eccf583ca7fcde736bcd032f9a316008adc3cadec",
           "qid_v1_e2bb65b85cf22d1b15b45de8faf8b8747962f811df72736a428d30e9a9e8e76b",
           "qid_v1_f0374fce49932d1b267fe8fadd1b8efb0f670b7b6fd89ad6cbc5073c2eafa4a3",
           "qid_v1_fd2ae95c621e348769f260bb6e3c12d91dd3518770ff62ef6afc5bf7b9f8535b",
@@ -29335,9 +29584,10 @@
       },
       {
         "key": "PT_MOVE_CIRCLE_REFLECTION",
-        "count": 8,
+        "count": 9,
         "questionUids": [
           "qid_v1_0acb91673f43cfaaa06840e90f8f7f5f56106e27e84bcb8b638e03bdd0fb9746",
+          "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
           "qid_v1_1d24e2c783f6bc8dc745f13481a593ea216a95f45ecd7875e65d1294a550c07a",
           "qid_v1_1e0c28d49227938852652872e217220707208e6acbe8b463412513d06d98ca3a",
           "qid_v1_29c46aaf6390455bc6e83a4ace0dea945b0e101724dc49a678fb973334f80203",
@@ -29511,13 +29761,12 @@
       },
       {
         "key": "PT_MOVE_REFLECTION_SHORTEST",
-        "count": 15,
+        "count": 14,
         "questionUids": [
           "qid_v1_02ae81088bede0e4dba03093f9dc6c986f3c8d17255070024a8f83eb482bfc25",
           "qid_v1_1bafffd2f3dfc630cd2a36aecaf37c7916c54aa982340fadbd421f4dc82e5b18",
           "qid_v1_2597a381665e0f2c61f3171ce8630b60c538e4017d9e20e44c68b7c9f383e4c4",
           "qid_v1_3904d93a26b02f90221332d7d997efe20a41f27d4cfe9620b170c77ea46e6f25",
-          "qid_v1_4adaf865112d2b3b327a18e38bbd13e87b97ff7dd2148266745aa882501ea493",
           "qid_v1_50a1254f692780935186c7defc4267ef94060ae1560918c5c0c569f94d7f2613",
           "qid_v1_805c738b9626f9f37f9b7d7090d1febaaf1b8cf88b6a7195b9d6201c7c859f72",
           "qid_v1_8d919556ac89cd7624bd00541df458ab788cefabb07a22467c2a13f8a8585709",
@@ -30513,7 +30762,7 @@
       },
       {
         "key": "TPL_RELATION_PARALLEL_PERP_COMBINED",
-        "count": 8,
+        "count": 9,
         "questionUids": [
           "qid_v1_622186fc515015b95bc383606f368f9fa9807b69d79e6864667fe55497d481ba",
           "qid_v1_63302370bdfa6a03272a2bd30cee3be43382c383062cb203793ce1ded0d036a1",
@@ -30522,6 +30771,7 @@
           "qid_v1_8d85d4dcd1b111ef18af2bede5958e174238660c20110c9a05a915e61831c32a",
           "qid_v1_99855351817a134d5ed6f9c2876f6305f801fc70446af3db35f64c561d425922",
           "qid_v1_b290b129ada0fef16860a658913cf66495c0e58e35aee292d5295d443714f0a4",
+          "qid_v1_e1be0ea60486cd4ee4746d0eccf583ca7fcde736bcd032f9a316008adc3cadec",
           "qid_v1_ff5dedbf92494c4493ed2b7163fa91d676e8649c2f0f0745dfacad3e221d7635"
         ]
       },
@@ -30614,8 +30864,9 @@
       },
       {
         "key": "TT_CIRCLE_REFLECTION_CENTER_RELATION",
-        "count": 5,
+        "count": 6,
         "questionUids": [
+          "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
           "qid_v1_1d24e2c783f6bc8dc745f13481a593ea216a95f45ecd7875e65d1294a550c07a",
           "qid_v1_4f41ae72948658ad565ba185e479950b34c800a0cdd0ccc740aee7b83dbf3847",
           "qid_v1_6a1010cc752fff6200644c4c802b2919316096a4f7ecca1443e052cf936a1eff",
@@ -30880,9 +31131,8 @@
       },
       {
         "key": "TT_SHORTEST_MULTI_LINE",
-        "count": 3,
+        "count": 2,
         "questionUids": [
-          "qid_v1_4adaf865112d2b3b327a18e38bbd13e87b97ff7dd2148266745aa882501ea493",
           "qid_v1_cc6aa4dfa392254542ce1615d9d635273455d783c603a79b03a39a71bc61703d",
           "qid_v1_eb4f3a8d3c3f288536192177154d0862a252bc3a6440bd5202f7229d39cf4859"
         ]
@@ -31124,8 +31374,9 @@
       },
       {
         "key": "CC_DISTANCE_FORMULA",
-        "count": 4,
+        "count": 5,
         "questionUids": [
+          "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
           "qid_v1_3904d93a26b02f90221332d7d997efe20a41f27d4cfe9620b170c77ea46e6f25",
           "qid_v1_4360208121c9d54fe9e6e869631a0965accd1567a85b3a58a9840a99c110112b",
           "qid_v1_c1f844a5a6f2708cab2111d6a71b20b657bbbb383722173fa24ecd5002cc9050",
@@ -31134,7 +31385,7 @@
       },
       {
         "key": "CC_DISTANCE_TWO_POINTS",
-        "count": 42,
+        "count": 41,
         "questionUids": [
           "qid_v1_02ae81088bede0e4dba03093f9dc6c986f3c8d17255070024a8f83eb482bfc25",
           "qid_v1_0303fcdceaa62c455ce285e18e3a640b0c158dcf0d8120bec99225a5c3f53029",
@@ -31149,7 +31400,6 @@
           "qid_v1_424b4bd7cd47d039bba3d1791c144eff5e11296ee097acf94fd5d9a835b84cfd",
           "qid_v1_427b3cc67c32a212ff10fdb6193e5de70847dfff4c2e4537f86495843c37884f",
           "qid_v1_458a1e0657ead69e5d853f4067b4b74222a08d8803b5e83f8a22f628e6f02a38",
-          "qid_v1_4adaf865112d2b3b327a18e38bbd13e87b97ff7dd2148266745aa882501ea493",
           "qid_v1_4b208fc31ded7804235d384c7e7ce0bc83a81487cc1e2281bf79eede0748d520",
           "qid_v1_4f41ae72948658ad565ba185e479950b34c800a0cdd0ccc740aee7b83dbf3847",
           "qid_v1_50a1254f692780935186c7defc4267ef94060ae1560918c5c0c569f94d7f2613",
@@ -31496,9 +31746,10 @@
       },
       {
         "key": "CC_REFLECTION",
-        "count": 7,
+        "count": 8,
         "questionUids": [
           "qid_v1_047ad035972e00c097cd3b09efa782f88dd837687bff8d56880083479237c0f6",
+          "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
           "qid_v1_29c2bcfd6b1c750fedcfef604cc0428a96119d038c6c7466e24b140be88f8882",
           "qid_v1_3b3893e042c19a032fb618b434cc0a168cd47c3397472371bdca864708976304",
           "qid_v1_3da50747618288f61b900079752fb33ba847fdfc7012b54e6364bc63bc904df4",
@@ -31714,11 +31965,12 @@
       },
       {
         "key": "COND_NATURAL_NUMBER",
-        "count": 7,
+        "count": 8,
         "questionUids": [
           "qid_v1_200d92bc0556f5f3ee9c95db7d7389e8116e05cb4a01cfb519ff35379ae63500",
           "qid_v1_21396a42b8979ce5de1a97fc849097bf8e391c4e27edcb6be5d3caedb41fd78e",
           "qid_v1_3648d9c122d0d70723bf7e277aa9871d706388a77bafb408200d455170210ed3",
+          "qid_v1_4f16e91965a3bfaa121ba990d891a70f8fc935d83500d6b10d234bec32efb8ed",
           "qid_v1_c2696f2bcdc98ac2cdb6a30feb6aad5847860a5c965a795d48aff0321f2ec759",
           "qid_v1_caf2ea2881399ca27341b962451c1f79aee035e5581823907fccbd3c787e7ae6",
           "qid_v1_d4e424c451c3e9b3eaf277ed1796ec5acb268b4263d02a56ae52325e8e45db33",
@@ -31736,9 +31988,10 @@
       },
       {
         "key": "COND_NONZERO",
-        "count": 4,
+        "count": 5,
         "questionUids": [
           "qid_v1_06f512b311b44be6ed2ade3ad124eb76e53cb1dddc01bd945ef8811161afc194",
+          "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
           "qid_v1_21396a42b8979ce5de1a97fc849097bf8e391c4e27edcb6be5d3caedb41fd78e",
           "qid_v1_5b902822d286819e4c1fd1562603fce054be0ddae33057ce012d61dd708f5a38",
           "qid_v1_5ce5cf150075a984529301ce4ad6c893300df444125cb07491bc68985f12399c"
@@ -31746,8 +31999,9 @@
       },
       {
         "key": "COND_POSITIVE",
-        "count": 18,
+        "count": 19,
         "questionUids": [
+          "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
           "qid_v1_35673026619e3decfa4c2f237da14c6c9fae2155f2c6103339befedc45c244dc",
           "qid_v1_432f715c1ecb2d487ffa187535ac53fe686cc735551b3ee7919c1399e2724dfc",
           "qid_v1_65d61f91159289916a954fe80fa23b773468055944aad59e2885e1956fcdbbe2",

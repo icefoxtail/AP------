@@ -42,12 +42,15 @@ function collect(root) {
   });
 }
 
-function effectiveItem(priorItem, replacementItem, decision) {
+function effectiveItem(priorItem, replacementItem, decision, question) {
   if (decision === DECISION && replacementItem === undefined) return priorItem;
   if (decision !== REVISED_DECISION || replacementItem === undefined) fail('REPLACEMENT_DECISION');
   const protectedFields = ['ordinal', 'format', 'candidates'];
   P.keys(replacementItem, [...protectedFields, ...P.SLOTS], 'REGISTERED_ITEM_REBIND_REPLACEMENT_FIELDS');
-  if (protectedFields.some(key => !P.eq(replacementItem[key], priorItem[key]))) fail('REPLACEMENT_PROTECTED_FIELD');
+  const writtenFormatCorrection = priorItem.format === '단일 정답' && replacementItem.format === '서술' &&
+    question?.questionType === '서술형' && Array.isArray(question.choices) && question.choices.length === 0;
+  if (protectedFields.some(key => !P.eq(replacementItem[key], priorItem[key]) &&
+      (key !== 'format' || !writtenFormatCorrection))) fail('REPLACEMENT_PROTECTED_FIELD');
   if (P.SLOTS.some(slot => !Array.isArray(replacementItem[slot])) ||
       P.SLOTS.every(slot => P.eq(replacementItem[slot], priorItem[slot]))) fail('REPLACEMENT_SLOT_SCOPE');
   return replacementItem;
@@ -78,7 +81,7 @@ function verify(entry, context) {
       !UTC.test(acceptance.reviewedAtUtc || '') || !Number.isFinite(Date.parse(acceptance.reviewedAtUtc)) ||
       !P.SHA.test(acceptance.authorSha256 || '') || !P.SHA.test(acceptance.independentReviewSha256 || '') ||
       acceptance.authorSha256 === acceptance.independentReviewSha256) fail('INDEPENDENT_ACCEPTANCE');
-  const item = effectiveItem(context.item, proof.replacementItem, acceptance.decision);
+  const item = effectiveItem(context.item, proof.replacementItem, acceptance.decision, context.question);
   P.verifyBindings(proof.quoteBindings, item, context.question);
   return { ref: { path: entry.path, sha256: entry.sha256 }, item };
 }

@@ -207,19 +207,20 @@
     "reviewedExam_m2s2-e021-q8-current-native-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e021-q8-current-native-20261116.json",
     "reviewedExam_protocol-w3-1813-shinheung-m1-q23-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-1813-shinheung-m1-q23-current-20261212.json",
     "reviewedExam_protocol-older-b0289-gd-16-02-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0289-gd-16-02-review2-20261212.json",
-    "reviewedExam_protocol-older-b0313-sh11-02-fresh-intake-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0313-sh11-02-fresh-intake-20261212.json"
+    "reviewedExam_protocol-older-b0313-sh11-02-fresh-intake-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0313-sh11-02-fresh-intake-20261212.json",
+    "reviewedExam_protocol-older-b0436-s11-03-fresh-intake-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0436-s11-03-fresh-intake-20261212.json"
   },
   "counts": {
-    "records": 1902,
+    "records": 1903,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1417,
+    "defaultSelectable": 1418,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1325,
+    "automaticEligibleExpected": 1326,
     "catalogUidDirectJoin": 1901,
     "catalogSourceIdentityRepairJoin": 0,
     "taxonomyRows": 212
@@ -1180,7 +1181,7 @@
       "templateKey": "TPL_TRIG_APPLICATION_CHAINED_MEASURE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 92
+      "supportingItemCount": 93
     },
     {
       "curriculumKey": "2015",
@@ -139826,6 +139827,122 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_e498bfea360a95d6ac2fdf4ab8574b034e028d72e4342915ad4e2598363cb2a7",
+      "sourceArchiveFile": "original/middle/m3/2mid/22_팔마중_2학기_중간_중3_수학.js",
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "sourceFingerprint": "76d5d25f566f1189113e59e18263deed2f7cbfc6171bc0d01e1dc954d28fb155",
+      "contentFingerprint": "aab8ca3b0ac0f34c271c1f9a279b0eeaf50fc4a0a6da32a7fb3d89cbbf52050e",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-05",
+      "standardUnit": "삼각비",
+      "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+      "subUnit": "삼각비의 활용",
+      "conceptClusterKey": "M3-05-TRIG_RATIO_APPLICATION",
+      "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+      "templateKey": "TPL_TRIG_APPLICATION_CHAINED_MEASURE",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_AREA"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.21:exam-final_qa-v2:protocol-older-b0436-s11-03-fresh-intake-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0436-s11-03-fresh-intake-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0436-s11-03-fresh-intake-20261212.source-review-binding.json"
+      ],
+      "difficultyBucket": 2,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-e1514238fd45-a4fc9bb2",
+        "judge": "dots",
+        "rationale": "대각선으로 나뉜 네 삼각형의 넓이를 합쳐 1/2·AC·BD·sin60°=30을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8a7b76908b3ea490bb553cf6791985868d2bd755f264c91076c400ab3e92b430",
+        "judgedContentFingerprint": "8fa3d96bbf0b623672ea4993d6e659b78ebb10a388f78be17d9626239c3f9e1c",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8e93f88fadc61ccd42924ec50b7adad46d7f12588f1d78e15241163b57e92d56",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-e1514238fd45-a4fc9bb2.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+          "templateKey": "TPL_TRIG_APPLICATION_DIRECT_MEASURE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M3-2",
+      "L1": "삼각비",
+      "L2": "삼각비의 활용",
+      "level": "중",
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "L3": "삼각비의 활용",
+      "L4": "삼각비 연쇄 측정",
+      "primaryMethod": "대각선으로 나눈 두 삼각형의 높이를 대각선의 수직 성분으로 합쳐 대각선 곱과 끼인각 사인으로 사각형 넓이를 계산한다.",
+      "decisiveStep": "대각선으로 나눈 두 삼각형의 높이를 대각선의 수직 성분으로 합쳐 대각선 곱과 끼인각 사인으로 사각형 넓이를 계산한다.",
+      "rpmPrimaryPath": "삼각비 > 삼각비의 활용 > 평면도형 > 다각형의 길이·넓이",
+      "rpmPrimaryRecordId": "M3-RPM-062",
+      "rpmL1": "삼각비",
+      "rpmL2": "삼각비의 활용",
+      "rpmL3": "평면도형",
+      "rpmL4": "다각형의 길이·넓이",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.21",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m3/2mid/22_팔마중_2학기_중간_중3_수학.js#11",
+      "approvedSourceFingerprint": "76d5d25f566f1189113e59e18263deed2f7cbfc6171bc0d01e1dc954d28fb155",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_e49ecc22a009f7354624b3679fa28f6ec644bcb58a4e91116b249812c894421a",
       "sourceArchiveFile": "original/middle/m2/2mid/25_삼산중_2학기_중간_중2_수학.js",
       "sourceOrdinal": 8,
@@ -157263,7 +157380,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1902,
+    "records": 1903,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -159086,7 +159203,7 @@
       },
       {
         "key": "PT_TRIG_RATIO_APPLICATION",
-        "count": 247,
+        "count": 248,
         "questionUids": [
           "qid_v1_005f7ceb61b19bd61ed690382bf94d6bb2f6c35fdd9e2b6457b5f7b463f8774e",
           "qid_v1_0168e3d4f2ae8423b14d94a5723690b45683406e07f36ef0a44ac4f5206445e4",
@@ -159306,6 +159423,7 @@
           "qid_v1_e0892f318c7fa758ca77d863ca849fc1e1dafc7b3ac71a3de1424d46f97a4945",
           "qid_v1_e1c1f3b573713fe27e6a4c3c9065b3e4fc34fa6d7ff5e5b80bdac09b69eccd62",
           "qid_v1_e26da364b1cbb884709630b719550f581da6167cafc9c6ddeadec9fba3c24e26",
+          "qid_v1_e498bfea360a95d6ac2fdf4ab8574b034e028d72e4342915ad4e2598363cb2a7",
           "qid_v1_e4ba2b9da32f044d69365ba770f627de7a5c507022acc721246243608a99f94a",
           "qid_v1_e53b04a03bdf1c7327c16e57feae1db89e04158b384dbcbd71910c0c8763ca5c",
           "qid_v1_e583ae5cf335ebbab4013293bc1503be955cc182c4c62d4d9359dee2571e05f9",
@@ -161142,7 +161260,7 @@
       },
       {
         "key": "TPL_TRIG_APPLICATION_CHAINED_MEASURE",
-        "count": 133,
+        "count": 134,
         "questionUids": [
           "qid_v1_005f7ceb61b19bd61ed690382bf94d6bb2f6c35fdd9e2b6457b5f7b463f8774e",
           "qid_v1_064a62112d4ebbf3711db2bd012a799fcc2c89eb06538487606ce85919f24554",
@@ -161263,6 +161381,7 @@
           "qid_v1_de7f6688202c3e939e55376b2a7b5d5660d99cfa7f7b2837658789543b1d893d",
           "qid_v1_e0892f318c7fa758ca77d863ca849fc1e1dafc7b3ac71a3de1424d46f97a4945",
           "qid_v1_e26da364b1cbb884709630b719550f581da6167cafc9c6ddeadec9fba3c24e26",
+          "qid_v1_e498bfea360a95d6ac2fdf4ab8574b034e028d72e4342915ad4e2598363cb2a7",
           "qid_v1_e4ba2b9da32f044d69365ba770f627de7a5c507022acc721246243608a99f94a",
           "qid_v1_e53b04a03bdf1c7327c16e57feae1db89e04158b384dbcbd71910c0c8763ca5c",
           "qid_v1_e8ab52161b0fd0f2ee407fcdeb2969363da34a0bf6706cf9c06d2488d87a6c58",
@@ -163413,7 +163532,7 @@
       },
       {
         "key": "CC_TRIANGLE_AREA",
-        "count": 112,
+        "count": 113,
         "questionUids": [
           "qid_v1_05daec14579c8b0ad326ad3ba39d161c8ff6564afc7d2ba08840126422e57601",
           "qid_v1_0a9c48e55c5a0d94082e2fe352c1a9d450ad0c16db0baccd66889876f74c34e6",
@@ -163510,6 +163629,7 @@
           "qid_v1_d9968d176d96ec9c965904f72aed8cb396f8cb6d7398605e61e920471eeef409",
           "qid_v1_dd7e975ddeb63d1c416534dd51dc690c6dfb6e35e3d576bf8364b504e84a2440",
           "qid_v1_de4fac88f4d698894be503f3de503378196069a66a58ffef4916eaa4e7988b02",
+          "qid_v1_e498bfea360a95d6ac2fdf4ab8574b034e028d72e4342915ad4e2598363cb2a7",
           "qid_v1_e4ba2b9da32f044d69365ba770f627de7a5c507022acc721246243608a99f94a",
           "qid_v1_e4cdcc335b86bc3b3e649a63474085b132647ffde9e09f245728cdc1bf8b156c",
           "qid_v1_e845b26b4e7f8961dbfa059f13f631d4007d7f66691a32af73d9559b6b94753c",

@@ -120,6 +120,34 @@ test('registered item rebind renews and revises four slots for one exact indepen
  f.bank[1].solution += ' changed again';
  f.sync();
  assert.deepEqual(pending(currentIndex(index)), [[1, 'STALE_STUDENT_PAYLOAD'], ...pending(renewed)]);
+
+ f.bank[0].questionType = '서술형';
+ f.bank[0].choices = [];
+ f.bank[1].solution = 'Compute y';
+ f.sync();
+ const beforeWrittenReceipt = currentIndex(index);
+ const written = issue({ ...revised, format: '서술' });
+ const writtenIndex = currentIndex(index);
+ const writtenRow = consumer.createIndex(writtenIndex).get(uid(1));
+ assert.equal(writtenRow.format, '서술');
+ assert.equal(writtenRow.registeredItemRebindRef.path, written.file);
+ assert.deepEqual(writtenIndex.records.find(row => row.questionUid === uid(2)), beforeWrittenReceipt.records.find(row => row.questionUid === uid(2)));
+ assert.deepEqual(fs.readFileSync(path.join(f.root, rel)), priorCompact);
+});
+test('registered item format correction requires an exact written-response source and a reviewed slot change', () => {
+ const { effectiveItem, DECISION, REVISED_DECISION } = require('../tools/4slot/registered-item-rebind.cjs');
+ const prior = { ordinal: 1, format: '단일 정답', given: [1], goal: [2], method: [3], condition: [], candidates: [] };
+ const replacement = { ...prior, format: '서술', condition: [1] };
+ const written = { questionType: '서술형', choices: [] };
+ assert.deepEqual(effectiveItem(prior, replacement, REVISED_DECISION, written), replacement);
+ for (const question of [undefined, { questionType: '서술형' }, { ...written, choices: ['a'] }, { ...written, questionType: '객관식' }]) {
+   assert.throws(() => effectiveItem(prior, replacement, REVISED_DECISION, question), /REPLACEMENT_PROTECTED_FIELD/);
+ }
+ for (const change of [{ ordinal: 2 }, { candidates: ['new'] }, { format: '단답' }]) {
+   assert.throws(() => effectiveItem(prior, { ...replacement, ...change }, REVISED_DECISION, written), /REPLACEMENT_PROTECTED_FIELD/);
+ }
+ assert.throws(() => effectiveItem(prior, { ...prior, format: '서술' }, REVISED_DECISION, written), /REPLACEMENT_SLOT_SCOPE/);
+ assert.throws(() => effectiveItem(prior, replacement, DECISION, written), /REPLACEMENT_DECISION/);
 });
 test('one registered renderer sidecar preserves unrelated payload and asset baselines',t=>{
  const adapter=require('../tools/4slot/registered-renderer-continuity.cjs'),original=adapter.verify;

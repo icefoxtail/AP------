@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "protocol-older-high-b0453-s18-01-20261212",
+  "requestSha256": "b0906e784daa792f4941f5e810f90b85875f0eb084c41cdf57b31dd12ca182c7",
+  "examUid": "21_금당고_1학기_기말_고1_유사",
+  "sourceArchiveFile": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js",
+  "sourceBlobSha1": "2f78fdce17b6488ffb609f67ca88bb09d467de62",
+  "sourceRawSha256": "5eef8de6841b7a17b679ada1366e40a9d2df24026360d5f81303df20b4417873",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "Codex current correction-protocol review",
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/protocol-older-high-reassignment/protocol-older-high-b0453-s18-01-20261212.current-math.json",
+        "sha256": "003a713a47d844ab4c7d4a205793c819c3ccd38d0339bd8979097a43f7c551d2"
+      },
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+      },
+      {
+        "path": ".archive-meta-register/evidence/protocol-older-high-reassignment/protocol-older-high-b0453-s18-01-20261212.independent.json",
+        "sha256": "b45edf136f6e1d7d8239ad62fc37883e415e1751df5c30fccddd496b78be9d40"
+      }
+    ]
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
+      "sourceArchiveFile": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": 18,
+      "sourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae",
+      "contentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-12",
+      "standardUnit": "도형의 이동",
+      "subUnitKey": "H15-SA-12-REFLECTION",
+      "subUnit": "대칭이동",
+      "conceptClusterKey": "H15-SA-12-REFLECTION",
+      "problemTypeKey": "PT_MOVE_CIRCLE_REFLECTION",
+      "templateKey": "TT_CIRCLE_REFLECTION_CENTER_RELATION",
+      "crossConceptKeys": [
+        "CC_REFLECTION",
+        "CC_DISTANCE_FORMULA"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NONZERO",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-final_qa-v2:protocol-older-high-b0453-s18-01-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0453-s18-01-20261212.json"
+      ],
+      "difficultyBucket": 3,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4818833143f7-45df20d7",
+        "judge": "DOT 4번 고1 A",
+        "rationale": "원 Q의 대칭 이동 중심까지 거리 5에서 a를 구하고 서로 다른 원 조건에서 a=2를 제외한다. 동일 TPL RPM 없음. 현재 같은 PT 아래 결정 단계가 일치하는 TPL 없음.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7e79626b0e89965b980ff2d5519eeae05ca73f66bbbf09fc782ce360d907458a",
+        "judgedContentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1520563a045fe85c909fb23542a9733393277c0e9e018c2064d3642411431f0f",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4818833143f7-45df20d7.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_EQUATION",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "도형의 방정식",
+      "L2": "도형의 이동",
+      "L3": "원의 대칭이동",
+      "L4": "대칭이동한 원의 중심과 위치 관계",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "GEOMETRY_EQUATIONS",
+      "metaFoundationPackVersion": "1.0.7",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
+      "legacyQKey": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js_18",
+      "sourceArchiveFile": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": 18,
+      "sourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
+      "sourceOrdinal": 18,
+      "metadataBefore": {
+        "sourceFingerprint": "7e79626b0e89965b980ff2d5519eeae05ca73f66bbbf09fc782ce360d907458a",
+        "contentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "7e79626b0e89965b980ff2d5519eeae05ca73f66bbbf09fc782ce360d907458a"
+      },
+      "after": {
+        "sourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae",
+        "contentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23"
+      },
+      "rebind": {
+        "priorSourceBlobSha1": "ef0c53aa651dd86ca7524c2d96f36ae3df60676b",
+        "priorContentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23"
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_1bb3bcf66521f1035d53fa6fe5d485bf9502c99c1f629d482c60cef37db2775c",
+      "sourceArchiveFile": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae",
+      "contentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-12",
+      "standardUnit": "도형의 이동",
+      "subUnitKey": "H15-SA-12-REFLECTION",
+      "subUnit": "대칭이동",
+      "conceptClusterKey": "H15-SA-12-REFLECTION",
+      "problemTypeKey": "PT_MOVE_CIRCLE_REFLECTION",
+      "templateKey": "TT_CIRCLE_REFLECTION_CENTER_RELATION",
+      "crossConceptKeys": [
+        "CC_REFLECTION",
+        "CC_DISTANCE_FORMULA"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NONZERO",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "reviewStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-final_qa-v2:protocol-older-high-b0453-s18-01-20261212",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0453-s18-01-20261212.json"
+      ],
+      "difficultyBucket": 3,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4818833143f7-45df20d7",
+        "judge": "DOT 4번 고1 A",
+        "rationale": "원 Q의 대칭 이동 중심까지 거리 5에서 a를 구하고 서로 다른 원 조건에서 a=2를 제외한다. 동일 TPL RPM 없음. 현재 같은 PT 아래 결정 단계가 일치하는 TPL 없음.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7e79626b0e89965b980ff2d5519eeae05ca73f66bbbf09fc782ce360d907458a",
+        "judgedContentFingerprint": "4a106d2668115bb51220abc53b718a98e09f1f4f083ff3d5be82f9bf86122a23",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1520563a045fe85c909fb23542a9733393277c0e9e018c2064d3642411431f0f",
+        "resultSource": {
+          "branch": "codex/apmath-meta-line4-20261208",
+          "commit": "9762365ef8d1e7c5dd0cfb14cc3dc171b0ab4d0f",
+          "file": "docs/operations/apmath-meta-line4-20261208/item-decisions.tsv"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4818833143f7-45df20d7.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_EQUATION",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "도형의 방정식",
+      "L2": "도형의 이동",
+      "L3": "원의 대칭이동",
+      "L4": "대칭이동한 원의 중심과 위치 관계",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "GEOMETRY_EQUATIONS",
+      "metaFoundationPackVersion": "1.0.7",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js#18",
+      "approvedSourceFingerprint": "588ef3c66f5d13e21fd715bbde83542160c43db735a1cec869a17ca3b288d8ae",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/geometry-equations-v1.json",
+      "sha256": "eaba2462dfc3c54bc6fc8ba99a8c164444d6256dcf5e9883716f193ac9e10f09"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "50b6792496ed2767ec5b54f4f4d5ab19c9931d376edf179dac21cf7ed8cb2556"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 22
+}

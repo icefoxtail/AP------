@@ -24,6 +24,9 @@ import { validateM2Family3ProblemContinuity } from "./reviewed-m2-family3-proble
 import { validateM2E023SolutionDisplayContinuity } from "./reviewed-m2-e023-solution-display-continuity.mjs";
 import { validateM3Q5CompleteGivenApplication, M3_Q5_COMPLETE_GIVEN_SCHEMA } from "./reviewed-m3-e052-q5-complete-given.mjs";
 import { bindReviewedM2NativeRpmCourse } from "./reviewed-m2-native-rpm-course.mjs";
+import { contentFingerprint, sourceFingerprint, textFingerprint } from "./text-binding-lib.mjs";
+import { SHARD_DIR, shardKey } from "./question-metadata-format.mjs";
+import { typeSlice } from "./register-type-judgment.mjs";
 
 const fail = message => { throw new Error(`source reassessment: ${message}`); };
 const sha256 = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -44,6 +47,10 @@ const studentPayload = question => Object.fromEntries(REASSESSED_STUDENT_FIELDS.
   [key, Object.hasOwn(question, key) ? question[key] : null]));
 const DIFFICULTY_FIELDS = ["level", "difficultyBucket", "difficultyConfidence", "difficultyBoundaryFlag", "legacyLevelCompatibility"];
 const DERIVED_FIELDS = new Set(["sourceFingerprint", "contentFingerprint", "L1", "L2", "L3", "L4"]);
+const TARGETED_CORRECTION_REVIEW = "archive-targeted-source-meta-correction-review-v1";
+const TARGETED_CORRECTION_INDEPENDENT = "archive-targeted-source-meta-correction-independent-review-v1";
+const LEGACY_INTAKE_STATUSES = new Set(["registration_pending_semantic_review", "approved_partial_with_explicit_holds"]);
+const LEGACY_INTAKE_APPROVED_FIELDS = new Set(["approved_source", "approved_classification", "approved_direct_judgment"]);
 
 function repositoryPath(root, relative) {
   if (!text(relative) || relative.includes("\\") || relative.includes("\0") || path.isAbsolute(relative) ||
@@ -69,8 +76,304 @@ function bankFromBytes(bytes) {
   } catch { fail("reviewed source has no valid question bank"); }
 }
 
+function readBoundCorrectionEvidence({ root, request, patch, ref, committed }) {
+  const full = repositoryPath(root, ref?.path);
+  const inEvidence = refs => refs?.some(e => e.path === ref.path && e.sha256 === ref.sha256);
+  if (!SHA256.test(ref.sha256 || "") || !inEvidence(request.approval.evidenceRefs) || !inEvidence(patch.evidenceRefs) ||
+      !fs.existsSync(full) || sha256(fs.readFileSync(full)) !== ref.sha256)
+    fail("targeted correction evidence must bind the approval and item");
+  const bytes = git(root, ["show", `${committed}:${ref.path}`]);
+  if (sha256(bytes) !== ref.sha256) fail("targeted correction evidence differs from its Git commit");
+  try { return JSON.parse(bytes); } catch { fail("invalid targeted correction evidence JSON"); }
+}
+
+function verifyTargetedPriorLegacyR2eRuntime({ root, patch, intake, row, ref }) {
+  const reject = () => fail("targeted prior R2E authority does not match the recorded legacy runtime");
+  const packId = row.metaFoundationPackId;
+  if (!/^[A-Z][A-Z0-9_]*$/.test(packId || "") || Object.keys(ref).length !== 2 ||
+      ref.path !== `archive/data/meta-foundation/runtime/${packId.toLowerCase().replaceAll("_", "-")}-v1.json` ||
+      !SHA256.test(ref.rowSha256 || "") || row.reviewStatus !== "reviewed_pass" ||
+      row.metaFoundationStatus !== "ACTIVE" ||
+      !["canonical", "problemType", "template"].every(field => row.fieldStatus?.[field] === "r2e_adjudicated"))
+    reject();
+  const evidence = Array.isArray(row.approvalEvidence) ? row.approvalEvidence : [];
+  const batchMatches = pattern => evidence.flatMap(value => typeof value === "string" ? (pattern.exec(value)?.slice(1) || []) : []);
+  const ledgerBatches = batchMatches(/^archive\/data\/r2e-input\/[a-z0-9-]+\/evidence\/(B\d+)\/META_LEDGER\.json$/);
+  const stateBatches = batchMatches(/^R2E_STATE_BRANCH:[^/]+\/(B\d+)\/R2E_META_RECEIPT\.json$/);
+  if (ledgerBatches.length !== 1 || stateBatches.length !== 1 || ledgerBatches[0] !== stateBatches[0]) reject();
+  git(root, ["merge-base", "--is-ancestor", intake.commit, patch.sourceReview.reviewCommit]);
+  const doc = JSON.parse(git(root, ["show", `${intake.commit}:${ref.path}`]));
+  if (doc.schemaVersion !== "meta-foundation-runtime-overlay-v1" || doc.status !== "ACTIVE" ||
+      doc.packId !== packId || !Array.isArray(doc.records)) reject();
+  const matches = doc.records.filter(runtime => runtime.questionUid === row.questionUid ||
+    (runtime.sourceArchiveFile === row.sourceArchiveFile && runtime.sourceOrdinal === row.sourceOrdinal));
+  const runtime = matches[0];
+  const fields = ["questionUid", "sourceArchiveFile", "sourceOrdinal", "sourceQuestionNo", "sourceFingerprint",
+    "curriculumKey", "courseKey", "standardCourse", "standardUnitKey", "subUnitKey", "problemTypeKey", "templateKey",
+    "L1", "L2", "L3", "L4", "difficultyBucket", "difficultyConfidence", "difficultyBoundaryFlag",
+    "reviewStatus", "metadataStatus", "metadataRevision", "metaFoundationStatus", "metaFoundationPackId", "metaFoundationPackVersion"];
+  if (matches.length !== 1 || sha256(stable(runtime)) !== ref.rowSha256 ||
+      fields.some(field => !equal(runtime[field], row[field])) ||
+      runtime.approvedSourceFingerprint !== row.sourceFingerprint || runtime.catalogIdentityRepairVerified !== true ||
+      ![runtime.resolverEvidenceSha, runtime.difficultyEvidenceSha].every(digest => /^sha256:[0-9a-f]{64}$/.test(digest || "")))
+    reject();
+}
+
+
+function verifyTargetedPriorHighOne({ root, request, patch, intake, row, shard, ref }) {
+  const reject = () => fail("targeted prior high-school authority differs from its recorded release");
+  if (!/^original\/high\/h1\//.test(request.sourceArchiveFile) ||
+      !SHA1.test(ref.enrollmentCommit || "") || !SHA256.test(ref.rowSha256 || "")) reject();
+  git(root, ["merge-base", "--is-ancestor", ref.enrollmentCommit, intake.commit]);
+  git(root, ["merge-base", "--is-ancestor", intake.commit, patch.sourceReview.reviewCommit]);
+  const select = (records, denominator) => {
+    if (!Array.isArray(records) || records.length !== denominator) reject();
+    const matches = records.filter(record => record.questionUid === row.questionUid ||
+      (record.sourceArchiveFile === row.sourceArchiveFile && record.sourceOrdinal === row.sourceOrdinal));
+    const selected = matches[0];
+    if (matches.length !== 1 || selected.questionUid !== row.questionUid ||
+        selected.sourceArchiveFile !== row.sourceArchiveFile || selected.sourceOrdinal !== row.sourceOrdinal ||
+        selected.sourceFingerprint !== row.sourceFingerprint || sha256(stable(selected)) !== ref.rowSha256) reject();
+    return selected;
+  };
+
+  if (ref.kind === "H1_FOUNDATION_PROMOTION") {
+    const evidenceDir = "archive/data/meta-foundation/evidence/high1/v1";
+    const promotionPath = evidenceDir + "/promotion_receipt.json";
+    const assignmentPath = evidenceDir + "/item_metadata_assignments_1170.json";
+    const runtimePath = "archive/data/meta-foundation/runtime/h1-foundation-v1.json";
+    if (Object.keys(ref).length !== 4 || !SHA256.test(ref.promotionSha256 || "") ||
+        intake.directTypeReceiptRef || row.reviewStatus !== "reviewed_pass" ||
+        row.metaFoundationStatus !== "ACTIVE" || row.metaFoundationPackId !== "H1_FOUNDATION" ||
+        ![promotionPath, assignmentPath].every(file => row.approvalEvidence?.includes(file))) reject();
+    const promotionBytes = git(root, ["show", ref.enrollmentCommit + ":" + promotionPath]);
+    if (sha256(promotionBytes) !== ref.promotionSha256) reject();
+    const promotion = JSON.parse(promotionBytes);
+    if (promotion.schemaVersion !== "h1-foundation-promotion-receipt-v1" ||
+        promotion.status !== "VALIDATED_READY_FOR_BRANCH_CHECKPOINT" || promotion.packId !== "H1_FOUNDATION" ||
+        promotion.packVersion !== "1.0.0" || promotion.denominator !== 1170 ||
+        promotion.runtimeFile !== runtimePath || !promotion.evidenceFiles?.includes(assignmentPath) ||
+        promotion.validationStatus !== "PASS" || promotion.archive2ExamSelectionPipeline !== "PASS") reject();
+    const assignments = JSON.parse(git(root, ["show", ref.enrollmentCommit + ":" + assignmentPath]));
+    const runtime = JSON.parse(git(root, ["show", ref.enrollmentCommit + ":" + runtimePath]));
+    if (assignments.packId !== promotion.packId || assignments.packVersion !== promotion.packVersion ||
+        runtime.schemaVersion !== "meta-foundation-runtime-overlay-v1" || runtime.status !== "ACTIVE" ||
+        runtime.packId !== promotion.packId || runtime.packVersion !== promotion.packVersion) reject();
+    const assigned = select(assignments.items, promotion.denominator);
+    const projected = select(runtime.records, promotion.denominator);
+    if (!equal(assigned, projected) || assigned.reviewStatus !== "reviewed_pass" ||
+        assigned.runtimeSelectable !== true || !equal(assigned.holdReasons, []) ||
+        !["curriculum", "standardCourse", "standardUnitKey", "subUnitKey", "problemTypeKey",
+          "templateKey", "difficultyBucket", "metadataRevision"].every(field => equal(assigned[field], row[field]))) reject();
+    return;
+  }
+
+  const reportPath = "HIGH1_METADATA_RELEASE_REPORT.md";
+  if (ref.kind !== "H1_MOTHER_RELEASE" || Object.keys(ref).length !== 5 ||
+      !SHA1.test(ref.releaseReportCommit || "") || !SHA256.test(ref.releaseReportSha256 || "") ||
+      !intake.directTypeReceiptRef || row.reviewStatus !== "MOTHER_FINAL" ||
+      row.metadataRevision !== "metadata-foundation-h1-mother-final-20260917" ||
+      row.sourceMetadataVerification !== "MOTHER_SOURCE_BOUND_FINAL" ||
+      !row.approvalEvidence?.includes(reportPath)) reject();
+  git(root, ["merge-base", "--is-ancestor", ref.releaseReportCommit, ref.enrollmentCommit]);
+  const report = git(root, ["show", ref.releaseReportCommit + ":" + reportPath]);
+  if (sha256(report) !== ref.releaseReportSha256 ||
+      !["# HIGH1 Metadata Foundation Release Report", "Release scope: HIGH1 only",
+        "| Source key ↔ production metadata 1:1 | PASS |",
+        "| Production metadata semantic diff vs Mother final | 0 |",
+        "archive/data/question_metadata.json"].every(line => report.includes(line))) reject();
+  const enrolled = select(JSON.parse(git(root, ["show", ref.enrollmentCommit + ":" + shard])), request.expectedQuestionCount);
+  const withoutLaterType = ({ problemTypeKey, templateKey, typeApproval, fieldStatus, ...rest }) => {
+    const { problemType, template, ...otherFieldStatus } = fieldStatus || {};
+    return { ...rest, fieldStatus: otherFieldStatus };
+  };
+  if (enrolled.typeApproval || !equal(withoutLaterType(enrolled), withoutLaterType(row))) reject();
+}
+
+function readTargetedPriorIntake({ root, request, patch, item, sourcePath }) {
+  const intake = item.priorIntake;
+  const typeRef = intake?.directTypeReceiptRef;
+  const legacyR2eRef = intake?.legacyR2eRuntimeRef;
+  const legacyHighOne = intake?.legacyHighOne;
+  if (!intake || item.priorApprovalRef !== undefined || !SHA1.test(intake.commit || "") ||
+      !SHA1.test(intake.sourceCommit || "") || !SHA256.test(intake.metadataRowSha256 || "") ||
+      !SHA256.test(intake.identityRowSha256 || "") || legacyR2eRef && (typeRef || legacyHighOne) ||
+      Object.keys(intake).length !== 4 + Number(Boolean(typeRef)) + Number(Boolean(legacyR2eRef)) + Number(Boolean(legacyHighOne)) ||
+      !/^qid_v1_[a-f0-9]{64}$/.test(patch.questionUid) ||
+      git(root, ["rev-parse", `${intake.sourceCommit}:${sourcePath}`]).toString().trim() !== item.priorSourceBlobSha1)
+    fail("targeted prior intake requires original tracked source, metadata and identity");
+  const shard = `${SHARD_DIR}/${shardKey(request.sourceArchiveFile)}`;
+  const rows = JSON.parse(git(root, ["show", `${intake.commit}:${shard}`]));
+  const matches = rows.filter(row => row.questionUid === patch.questionUid || row.sourceOrdinal === patch.sourceOrdinal);
+  const row = matches[0];
+  let recognizedStatus = LEGACY_INTAKE_STATUSES.has(row?.metadataStatus);
+  if (legacyR2eRef) recognizedStatus = row?.metadataStatus === "approved_r2e_final";
+  if (legacyHighOne) recognizedStatus = legacyHighOne.kind === "H1_FOUNDATION_PROMOTION"
+    ? row?.metadataStatus === "approved_full" : row?.metadataStatus === "MOTHER_FINAL";
+  const approvedLegacyField = status => LEGACY_INTAKE_APPROVED_FIELDS.has(status) ||
+    legacyHighOne?.kind === "H1_FOUNDATION_PROMOTION" && status === "approved_semantic_review";
+  if (rows.length !== request.expectedQuestionCount || matches.length !== 1 ||
+      row.questionUid !== patch.questionUid || row.sourceArchiveFile !== request.sourceArchiveFile ||
+      row.sourceOrdinal !== patch.sourceOrdinal || !recognizedStatus ||
+      row.metadataApprovalType || row.templateApproval || Boolean(row.typeApproval) !== Boolean(typeRef) ||
+      Object.values(row.fieldStatus || {}).some(status => /^approved/i.test(status) && !approvedLegacyField(status)) ||
+      sha256(stable(row)) !== intake.metadataRowSha256)
+    fail("targeted prior intake must be the exact recorded pending or partially approved row");
+  // Read only the selected tuple from the historical compact identity JSON.
+  // The registrar independently checks the live identity before writing.
+  const pattern = `[{]"questionUid":"${patch.questionUid}"[^{}]*[}]`;
+  const identity = JSON.parse(git(root, ["grep", "-E", "-o", "-h", "-e", pattern, intake.commit,
+    "--", "archive/data/question_identity_map.json"]).toString().trim());
+  if (identity.questionUid !== patch.questionUid || identity.sourceArchiveFile !== request.sourceArchiveFile ||
+      identity.sourceOrdinal !== patch.sourceOrdinal || identity.sourceFingerprint !== row.sourceFingerprint ||
+      sha256(stable(identity)) !== intake.identityRowSha256)
+    fail("targeted prior intake identity does not match the recorded pending row");
+  if (legacyR2eRef) verifyTargetedPriorLegacyR2eRuntime({ root, patch, intake, row, ref: legacyR2eRef });
+  if (legacyHighOne) verifyTargetedPriorHighOne({ root, request, patch, intake, row, shard, ref: legacyHighOne });
+  if (typeRef) {
+    const approval = row.typeApproval;
+    const receipt = readBoundCorrectionEvidence({ root, request, patch, ref: typeRef, committed: patch.sourceReview.reviewCommit });
+    const records = Array.isArray(receipt.typeRecords) ? receipt.typeRecords : [];
+    const typeRows = records.filter(record => record.questionUid === patch.questionUid || record.sourceOrdinal === patch.sourceOrdinal);
+    if (typeRef.path !== approval.receipt ||
+        typeRef.path !== `archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/${approval.requestId}.json` ||
+        receipt.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || receipt.metadataRegistrationStatus !== "REGISTERED" ||
+        receipt.fieldScope !== "TYPE_ONLY" || receipt.approval?.type !== "DIRECT_JUDGMENT" || receipt.requestId !== approval.requestId ||
+        receipt.sourceArchiveFile !== request.sourceArchiveFile || receipt.typeApprovals !== records.length ||
+        typeRows.length !== 1 || !equal(typeRows[0], typeSlice(row)) ||
+        row.fieldStatus?.problemType !== "approved_direct_judgment" ||
+        (row.templateKey && row.fieldStatus?.template !== "approved_direct_judgment") ||
+        !SHA1.test(receipt.sourceBlobSha1 || ""))
+      fail("targeted prior intake direct judgment does not match the issued type record");
+    const typedSource = git(root, ["cat-file", "blob", receipt.sourceBlobSha1]);
+    const typedBank = bankFromBytes(typedSource), typed = typedBank[patch.sourceOrdinal - 1];
+    const legacyWithoutText = ["stale", "content"].includes(approval.rowBinding) && !Object.hasOwn(approval, "textBindingFingerprint");
+    if (!typed || typedBank.length !== request.expectedQuestionCount || sha256(typedSource) !== receipt.sourceRawSha256 ||
+        sourceFingerprint(typed) !== approval.judgedSourceFingerprint ||
+        contentFingerprint(typed) !== approval.judgedContentFingerprint ||
+        (!legacyWithoutText && textFingerprint(typed) !== approval.textBindingFingerprint))
+      fail("targeted prior intake direct judgment does not reproduce the reviewed source");
+  }
+  return row;
+}
+
+function loadTargetedCorrection({ root, request, patch }) {
+  const spec = patch.sourceReview;
+  const { review, independent } = request.approval?.targetedSourceCorrection || {};
+  if (spec.schemaVersion !== "archive-reviewed-source-reassessment-v1" || spec.targetedCorrection !== true ||
+      !SHA1.test(spec.reviewCommit || "") || request.registrationMode !== undefined ||
+      Object.keys(spec).some(key => !["schemaVersion", "reviewCommit", "targetedCorrection"].includes(key)) ||
+      !request.items?.length || request.items.some(item => item.sourceReview?.targetedCorrection !== true ||
+        item.sourceReview.reviewCommit !== spec.reviewCommit))
+    fail("targeted correction requires separate independent evidence and fresh metadata approval");
+  if (review?.schemaVersion !== TARGETED_CORRECTION_REVIEW || independent?.schemaVersion !== TARGETED_CORRECTION_INDEPENDENT ||
+      !text(review.author) || !text(independent.reviewer) || review.author.trim() === independent.reviewer.trim() ||
+      review.rootIntegrator !== independent.reviewer)
+    fail("targeted correction requires a distinct author and independent reviewer");
+  if (git(root, ["rev-parse", "--verify", `${spec.reviewCommit}^{commit}`]).toString().trim() !== spec.reviewCommit)
+    fail("targeted correction must name the exact source commit");
+  const sourcePath = `archive/exams/${request.sourceArchiveFile}`;
+  repositoryPath(root, sourcePath);
+  const committedBlob = git(root, ["rev-parse", `${spec.reviewCommit}:${sourcePath}`]).toString().trim();
+  const committedBytes = git(root, ["cat-file", "blob", committedBlob]);
+  const sourceSha256 = sha256(committedBytes);
+  const selected = request.items.map(({ questionUid, sourceOrdinal }) => [questionUid, sourceOrdinal]).sort();
+  if (new Set(selected.map(([uid]) => uid)).size !== selected.length ||
+      new Set(selected.map(([, ordinal]) => ordinal)).size !== selected.length ||
+      selected.some(([uid, ordinal]) => !text(uid) || !Number.isInteger(ordinal) || ordinal < 1 || ordinal > request.expectedQuestionCount))
+    fail("targeted correction selected UID or ordinal is invalid");
+  for (const document of [review, independent]) {
+    if (document.scope !== "PARTIAL_UIDS" || document.sourceArchiveFile !== request.sourceArchiveFile ||
+        document.sourceAfterBlob !== committedBlob || document.sourceAfterBlob !== request.expectedSourceBlobSha1 ||
+        document.sourceAfterSha256 !== sourceSha256 ||
+        document.questionCount !== request.expectedQuestionCount || document.reviewedQuestionCount !== selected.length ||
+        !Array.isArray(document.items) || !equal(document.items.map(({ questionUid, sourceOrdinal }) => [questionUid, sourceOrdinal]).sort(), selected))
+      fail("targeted correction source or selected UID inventory differs");
+  }
+  const proposed = review.items.find(r => r.questionUid === patch.questionUid);
+  const checked = independent.items.find(r => r.questionUid === patch.questionUid);
+  if (!proposed || !checked || !text(checked.fieldReview?.classification) || !text(checked.fieldReview?.difficulty) ||
+      !["after", "priorSourceBlobSha1", "priorSourceEvidence", "sourceEvidence", "priorIntake"].every(key => equal(proposed[key], checked[key])) ||
+      !SHA1.test(proposed.priorSourceBlobSha1 || "") || proposed.priorSourceBlobSha1 === committedBlob)
+    fail("targeted correction independent decision or prior source differs");
+  let priorRow;
+  if (proposed.priorIntake !== undefined) {
+    priorRow = readTargetedPriorIntake({ root, request, patch, item: proposed, sourcePath });
+  } else {
+    const priorReceipt = readBoundCorrectionEvidence({ root, request, patch, ref: proposed.priorApprovalRef, committed: spec.reviewCommit });
+    const priorItem = Array.isArray(priorReceipt.appliedRecords)
+      ? priorReceipt.appliedRecords.filter(r => r.questionUid === patch.questionUid && r.sourceOrdinal === patch.sourceOrdinal) : [];
+    if (priorReceipt.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || priorReceipt.metadataRegistrationStatus !== "REGISTERED" ||
+        priorReceipt.sourceArchiveFile !== request.sourceArchiveFile || priorReceipt.sourceBlobSha1 !== proposed.priorSourceBlobSha1 ||
+        priorItem.length !== 1 || !/^approved(?:_|$)/.test(priorItem[0].metadataStatus || ""))
+      fail("targeted correction prior registration receipt does not cover the item");
+    priorRow = priorItem[0];
+  }
+  const priorBank = bankFromBytes(git(root, ["cat-file", "blob", proposed.priorSourceBlobSha1]));
+  const prior = priorBank[patch.sourceOrdinal - 1];
+  if (!prior || priorBank.length !== request.expectedQuestionCount)
+    fail("targeted correction prior source denominator or ordinal differs");
+  const priorProof = { sourceFingerprint: sourceFingerprint(prior), contentFingerprint: contentFingerprint(prior), textFingerprint: textFingerprint(prior) };
+  if (!priorProof.textFingerprint || !equal(priorProof, proposed.priorSourceEvidence) ||
+      ["sourceFingerprint", "contentFingerprint"].some(key => priorProof[key] !== priorRow[key] || priorProof[key] !== patch.before[key]) ||
+      patch.identityBefore?.sourceFingerprint !== priorProof.sourceFingerprint ||
+      !proposed.sourceEvidence || !Object.hasOwn(patch.after, "contentFingerprint"))
+    fail("targeted correction prior source fingerprints do not reproduce the approved item");
+  if (!["standardCourse", "standardUnitKey", "subUnitKey", "problemTypeKey", "templateKey", "difficultyBucket",
+    "crossConceptKeys", "conditionKeys", "integrationPattern", "primaryMethod", "decisiveStep"].every(key => Object.hasOwn(proposed.after || {}, key)) ||
+    ["sourceFingerprint", "contentFingerprint"].some(key => !SHA256.test(proposed.after?.[key] || "") || proposed.after[key] !== patch.after[key]) ||
+    !Number.isInteger(proposed.after.difficultyBucket) || proposed.after.difficultyBucket < 1 || proposed.after.difficultyBucket > 5 ||
+    !text(proposed.after.primaryMethod) || !text(proposed.after.decisiveStep))
+    fail("targeted correction requires complete current semantic decision");
+  const bank = bankFromBytes(committedBytes);
+  if (bank.length !== request.expectedQuestionCount) fail("targeted correction reviewed source denominator differs");
+  const targetedCorrection = {
+    reviewSha256: sha256(stable(review)), independentReviewSha256: sha256(stable(independent)),
+    priorSourceBlobSha1: proposed.priorSourceBlobSha1,
+    ...(proposed.priorIntake ? { priorIntake: proposed.priorIntake } : { priorApprovalRef: proposed.priorApprovalRef })
+  };
+  return { spec, review, sourceBlob: committedBlob, sourceSha256, committedBlob,
+    reviewedBank: bank, committedBank: bank, rows: new Map(review.items.map(row => [row.sourceOrdinal, row])),
+    reviewer: independent.reviewer, targetedCorrection };
+}
+
+function validateTargetedCurrent({ loaded, row, patch, question, metadata, final, supportedFields, decision, payload, issuedSourceReview }) {
+  const intake = loaded.targetedCorrection.priorIntake;
+  if (intake && (issuedSourceReview
+    ? !equal(issuedSourceReview.targetedCorrection?.priorIntake, intake)
+    : sha256(stable(metadata)) !== intake.metadataRowSha256))
+    fail("targeted prior intake no longer matches the live pending row");
+  const ordinal = patch.sourceOrdinal;
+  const source = loaded.committedBank[ordinal - 1];
+  if (!equal(payload, studentPayload(source))) fail("current student payload differs from the reviewed source");
+  const evidence = row.sourceEvidence;
+  const fingerprints = { QFULL: sourceFingerprint(question), QBODY: contentFingerprint(question) };
+  if (decision !== "CORRECT" || evidence.sourceGitBlobSha !== loaded.sourceBlob ||
+      !Array.isArray(evidence.fingerprints) || evidence.fingerprints.length !== 2 ||
+      Object.entries(fingerprints).some(([scope, value]) => evidence.fingerprints.filter(f =>
+        f.scope === scope && f.algo === "sha256-canonical-json-v1" && f.value === value).length !== 1))
+    fail("targeted current source fingerprints or correction decision do not match");
+  for (const [key, value] of Object.entries(row.after)) {
+    if ((supportedFields && !supportedFields.has(key)) || !equal(final[key] ?? null, value ?? null))
+      fail(`targeted current reviewed value mismatch: ${key}`);
+    if (["primaryMethod", "decisiveStep", ...REVIEWED_RPM_FIELDS].includes(key) &&
+        Object.hasOwn(question, key) && !equal(question[key], value))
+      fail(`targeted current source guidance differs from the reviewed value: ${key}`);
+  }
+  for (const [key, value] of Object.entries(patch.after))
+    if (!DERIVED_FIELDS.has(key) && !equal(value, metadata[key] ?? null) && !Object.hasOwn(row.after, key))
+      fail(`targeted current change lacks reviewed authority: ${key}`);
+  return { schemaVersion: patch.sourceReview.schemaVersion, nativeSchemaVersion: loaded.review.schemaVersion,
+    reviewCommit: loaded.spec.reviewCommit, reviewedSourceBlobSha1: loaded.sourceBlob, reviewedSourceSha256: loaded.sourceSha256,
+    reviewCommitSourceBlobSha1: loaded.committedBlob, questionUid: patch.questionUid, sourceOrdinal: ordinal,
+    reviewer: loaded.reviewer, decision, studentPayloadSha256: sha256(stable(payload)), targetedCorrection: loaded.targetedCorrection,
+    scope: "METADATA_SOURCE_BINDING_ONLY", newMathematicalQa: true };
+}
+
 function loadReview({ root, request, patch, cache }) {
   const spec = patch.sourceReview, ref = spec?.reviewRef;
+  if (spec?.targetedCorrection !== undefined || request.approval?.targetedSourceCorrection !== undefined)
+    return loadTargetedCorrection({ root, request, patch });
   if (spec?.schemaVersion !== "archive-reviewed-source-reassessment-v1" || !SHA1.test(spec.reviewCommit || "") ||
       !SHA256.test(ref?.sha256 || "")) fail("explicit commit and SHA-bound native review required");
   const localPath = repositoryPath(root, ref.path), reviewPath = spec.reviewPath;
@@ -220,6 +523,8 @@ export function validateReviewedSourceReassessment({ root, request, patch, metad
       kind !== "SOURCE_IMAGE_CROP_NONBLOCKING_METADATA";
   })) fail("native review retains an explicit source/content/difficulty hold");
   const payload = studentPayload(question);
+  if (loaded.targetedCorrection)
+    return validateTargetedCurrent({ loaded, row, patch, question, metadata, final, supportedFields, decision, payload, issuedSourceReview });
   const q5CompleteGiven = validateM3Q5CompleteGivenApplication({ root, request, patch, native: loaded, row,
     metadata, question, final, canonicalBefore, canonicalAfter, studentPayload, cache });
   if (q5CompleteGiven) {

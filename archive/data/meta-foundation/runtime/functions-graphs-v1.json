@@ -126,15 +126,16 @@
     "reviewedExam_suncheon-h1-2026-2final-similar2-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar2-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar3-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar3-meta-qa-20261212.json",
     "reviewedExam_native-older-high-b0133-mi09-02-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/native-older-high-b0133-mi09-02-20261212.json",
-    "reviewedExam_protocol-w3-hanyeong23-q13-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.json"
+    "reviewedExam_protocol-w3-hanyeong23-q13-current-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-w3-hanyeong23-q13-current-20261212.json",
+    "reviewedExam_protocol-older-high-b0098-ms17-01-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0098-ms17-01-20261212.json"
   },
   "counts": {
     "canonicalAssignments": 523,
-    "records": 820,
-    "taxonomyRows": 222,
-    "defaultSelectable": 809,
+    "records": 821,
+    "taxonomyRows": 223,
+    "defaultSelectable": 810,
     "supplementary": 0,
-    "automaticEligibleExpected": 440,
+    "automaticEligibleExpected": 441,
     "sourceHold": 0,
     "catalogUnregisteredExcluded": 0
   },
@@ -1282,6 +1283,19 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 6
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "수학(하)",
+      "L1": "함수",
+      "L2": "함수",
+      "L3": "정의역·공역·치역",
+      "L4": "정의역·치역의 매개변수 조건",
+      "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+      "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
     },
     {
       "curriculumKey": "2015",
@@ -15794,6 +15808,138 @@
       "sourceIdentity": "types/middle/m1/중1_1학기_정비례와반비례_전체_pro.js#68",
       "approvedSourceFingerprint": "707aac649d8607b5efaa4a992493793d45463f0e8340c126df219ae24ee019df",
       "legacyLevel": "하",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_3be1a2621ad257a10cf4f8eb2549bf72d80d34196140a307d5bc93a41f6259cc",
+      "sourceArchiveFile": "original/high/h1/2mid/22_매산고_2학기_중간_고1_기출.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "sourceFingerprint": "c0cdc0506a064b14853a2c5d2046499653caed64fe55afcc77adc6d51a7a6539",
+      "contentFingerprint": "dd0b3911be0d1c245965caedd0d2c1628d86dc9e7dbf2740aa59a827c48e20e9",
+      "standardCourse": "수학(하)",
+      "standardUnitKey": "H15-SB-03",
+      "standardUnit": "함수",
+      "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+      "subUnit": "함수의 뜻과 대응",
+      "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+      "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+      "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
+      "difficultyBucket": 5,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "canonical": "mother_final",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:FUNCTIONS_GRAPHS@1.0.16:exam-final_qa-v2:protocol-older-high-b0098-ms17-01-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1/H15-SET/metadata_candidate.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1-direct-tagging/mother-final-candidate.json",
+        "HIGH1_METADATA_RELEASE_REPORT.md",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0098-ms17-01-20261212.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "수학(하)",
+      "L1": "함수",
+      "L2": "함수",
+      "L3": "정의역·공역·치역",
+      "L4": "정의역·치역의 매개변수 조건",
+      "secondaryConceptKeys": [
+        "부분집합"
+      ],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "legacyLevel": "상",
+      "legacyStandardUnitKey": "H15-SB-01",
+      "legacySubUnitKey": "H15-SB-01-SET_BASIC",
+      "legacySubUnit": "집합의 뜻과 표현",
+      "reviewStatus": "reviewed_pass",
+      "difficultyReason": "Mother final source-grounded difficulty adjudication.",
+      "canonicalRaw": {
+        "L1": "함수",
+        "L2": "함수",
+        "L3": "함수의 성질",
+        "L4": "일대일함수"
+      },
+      "primaryConcept": "함수값 집합의 중복 최소화",
+      "primaryConceptReason": "Mother canonical alias normalization matched the exact RPM v1.0 master path.",
+      "decisiveSolutionStep": null,
+      "canonicalState": "CANONICAL_PATH_MATCH",
+      "l4ReviewStatus": "EXACT_MATCH",
+      "l4GapReason": null,
+      "status": "DIRECT_TAGGED",
+      "statusReason": "The source analyzes collisions of a(n−a) and minimizes the value-set size; A's function-property path is grounded and B is UNKNOWN.",
+      "sourceMetadataVerification": "MOTHER_SOURCE_BOUND_FINAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4af6bebee93e-f007161f",
+        "judge": "dots",
+        "rationale": "서로 다른 입력이 같은 출력을 내는 조건 a+b=n으로 1~20을 모두 쌍짓는 n=21을 찾아 치역 원소수를 최소화한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(하)",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "c42fbc52e94d2a51080994ddb7815892544ca74c0bcfa0458784b353ba970edf",
+        "judgedContentFingerprint": "dd0b3911be0d1c245965caedd0d2c1628d86dc9e7dbf2740aa59a827c48e20e9",
+        "rowBinding": "content",
+        "textBindingFingerprint": "a501035e244aac9861eeac6e709c895b89f780879e653f1601152549bf460e26",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4af6bebee93e-f007161f.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "approved_semantic_review",
+          "templateStatus": "approved_semantic_review"
+        }
+      },
+      "curriculum": "2015",
+      "level": "상",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "rpmPrimaryRecordId": "H1-RPM-101",
+      "rpmL1": "함수",
+      "rpmL2": "함수",
+      "rpmL3": "함수의 뜻",
+      "rpmL4": "정의역·공역·치역",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "FUNCTIONS_GRAPHS",
+      "metaFoundationPackVersion": "1.0.16",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "sourceIdentity": "original/high/h1/2mid/22_매산고_2학기_중간_고1_기출.js#17",
+      "approvedSourceFingerprint": "c0cdc0506a064b14853a2c5d2046499653caed64fe55afcc77adc6d51a7a6539",
       "runtimeSelectable": true
     },
     {
@@ -52684,7 +52830,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 820,
+    "records": 821,
     "problemTypes": [
       {
         "key": "PT_COMPOSITE_FUNCTION_ANALYSIS",
@@ -52803,7 +52949,7 @@
       },
       {
         "key": "PT_DOMAIN_RANGE_SURJECTIVITY",
-        "count": 32,
+        "count": 33,
         "questionUids": [
           "qid_v1_03e2d1b84d101dd85718f19b06a9b38ee6cd54fe2e5c740e98a982f41694d6a8",
           "qid_v1_054817e96b027bf35381db41e77883cb22c4debb6e627180e130216d49c2c36d",
@@ -52814,6 +52960,7 @@
           "qid_v1_2bbda364de0965a66058d47c79330345d70c7a3506d226b6aff6b3edb4fe0453",
           "qid_v1_2c8c6a1c7dfc73a8e519776e61316cdb69a582049dcc47f78f896f432e6635fd",
           "qid_v1_344ea01b2ba10863d1f0f9fda681a8737455ff8738b86caa58c7b0493ee4db4c",
+          "qid_v1_3be1a2621ad257a10cf4f8eb2549bf72d80d34196140a307d5bc93a41f6259cc",
           "qid_v1_438c05bb435a0b7b15f8fa7e6cb4daa78df2c62d8075f49b50311cbdc1ba3c6f",
           "qid_v1_55c4887a72d930eda373bcf7802391960c29b4a69f6f581d40795706daa094c2",
           "qid_v1_6f76d81b6acb28421ef2a6eb282a7f878e797e3d15a525bc7bba8f7b1951c9b3",
@@ -54069,9 +54216,10 @@
       },
       {
         "key": "TPL_FUNCTION_DOMAIN_RANGE_PARAMETER",
-        "count": 6,
+        "count": 7,
         "questionUids": [
           "qid_v1_2bbda364de0965a66058d47c79330345d70c7a3506d226b6aff6b3edb4fe0453",
+          "qid_v1_3be1a2621ad257a10cf4f8eb2549bf72d80d34196140a307d5bc93a41f6259cc",
           "qid_v1_894c0f89bf7227369fd6639c0956fca6bb3115a81240d13642ce9e37bc50bb43",
           "qid_v1_aaa191840746dacdc9920cd811b859baa01eec0bcccda30bce399d7fc5b63ff9",
           "qid_v1_b313f415294cf86b292d300287a74b7d151cd18d82a09d4956d37fcfcf1ebff0",
@@ -56664,11 +56812,12 @@
       },
       {
         "key": "COND_NATURAL_NUMBER",
-        "count": 14,
+        "count": 15,
         "questionUids": [
           "qid_v1_076d9c111bf1b45c3cc590a4c3f974fb5f2f100653d41c4587b1d0cc9ff9379f",
           "qid_v1_16ff13c7c97ef1d86b011191020c2194e5b52aeb056b83e660aaef49f62b6cae",
           "qid_v1_27632105268a82ce670ed5f11e3500fa0ca922ffe655792b5e1642976fc670be",
+          "qid_v1_3be1a2621ad257a10cf4f8eb2549bf72d80d34196140a307d5bc93a41f6259cc",
           "qid_v1_3f626d66b5efb294b39c1b78b5b5319696c80c5117f682fc1808554071ab1cea",
           "qid_v1_5f6d92dfefc7a7e5c1a5442882711d90081b47313705f50c664d989e3d5ee481",
           "qid_v1_9afbe7bbc52dd441a33e0dc601c5fb402272d3348b74e42bbd6f09404d70af8f",

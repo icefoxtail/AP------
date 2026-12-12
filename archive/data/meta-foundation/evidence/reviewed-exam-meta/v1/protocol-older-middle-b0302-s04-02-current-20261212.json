@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "protocol-older-middle-b0302-s04-02-current-20261212",
+  "requestSha256": "4fca94dd00e4d8414b7f6ad63d2d8fa55a966ca5c8a6af86a5e0b58593515698",
+  "examUid": "21_풍덕중_1학기_중간_중2_기출",
+  "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+  "sourceBlobSha1": "f080d45f8824efaf12d311813b047aade4be1fa9",
+  "sourceRawSha256": "83e857b474764e70377c43cdcbf5a24c3235923969c0adc7f9600fb9701a9682",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "reviewPassCount": 2,
+    "approvedBy": "Codex closeout independent review",
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.parent-labels.json",
+        "sha256": "1c6c48ca007e4c41f779cdd50913734fb4417f14608569c7f74875c90fc5ee4d"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+        "sha256": "5a9512fd5768def2f62f978c1bcee9bbe1e718b97a85a29b95e475ea92d30ed4"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+        "sourceAfterBlob": "f080d45f8824efaf12d311813b047aade4be1fa9",
+        "sourceAfterSha256": "83e857b474764e70377c43cdcbf5a24c3235923969c0adc7f9600fb9701a9682",
+        "questionCount": 24,
+        "reviewedQuestionCount": 1,
+        "author": "Codex older-middle protocol author",
+        "rootIntegrator": "Codex closeout independent review",
+        "items": [
+          {
+            "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+            "sourceOrdinal": 4,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "범위에 들어가는 정수 분자를 나열하고 약분한 분모의 소인수로 유한소수 여부 판정",
+              "difficulty": "공식 판정 2단계. 3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다."
+            },
+            "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+            "before": {
+              "curriculum": null,
+              "curriculumKey": null,
+              "standardCourse": "중2 수학",
+              "courseKey": null,
+              "standardUnitKey": "M2-01",
+              "standardUnit": "수와 식",
+              "subUnitKey": "M2-01-REPEATING_DECIMAL",
+              "subUnit": "유리수와 순환소수",
+              "difficultyBucket": 2,
+              "decisiveStep": null,
+              "primaryMethod": null,
+              "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+              "templateKey": "",
+              "sourceFingerprint": "7baf11cf1b997c84f7233a277a6a10ab8b4c32e63c3ff6538b4bebbdac7a025e",
+              "contentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+              "level": null,
+              "crossConceptKeys": null,
+              "conditionKeys": null,
+              "integrationPattern": null,
+              "difficultyConfidence": "high",
+              "L1": null,
+              "L2": null,
+              "L3": null,
+              "L4": null
+            },
+            "after": {
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "standardCourse": "중2 수학",
+              "courseKey": "M2-1",
+              "standardUnitKey": "M2-01",
+              "standardUnit": "수와 식",
+              "subUnitKey": "M2-01-REPEATING_DECIMAL",
+              "subUnit": "유리수와 순환소수",
+              "difficultyBucket": 2,
+              "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+              "primaryMethod": "범위에 들어가는 정수 분자를 나열하고 약분한 분모의 소인수로 유한소수 여부 판정",
+              "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+              "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+              "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+              "contentFingerprint": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634",
+              "level": "중",
+              "crossConceptKeys": [],
+              "conditionKeys": [
+                "COND_RANGE"
+              ],
+              "integrationPattern": "SEQUENTIAL",
+              "difficultyConfidence": "high"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "02df90558ca36e8cfd02e24f4d8f445e06624f67",
+              "metadataRowSha256": "64b4ae0effacf3795b57fea540c19e7c964e36877c8b890896b76f3051a8dc61",
+              "identityRowSha256": "ea4dedd39b30bdc5b72e570f4786afbb058172e67b9fb9d2bd73f6dc06fab4d0",
+              "directTypeReceiptRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+                "sha256": "5a9512fd5768def2f62f978c1bcee9bbe1e718b97a85a29b95e475ea92d30ed4"
+              }
+            },
+            "priorSourceBlobSha1": "f829ec4f4ed06e3bb56e590de62bcec837eba0de",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "7baf11cf1b997c84f7233a277a6a10ab8b4c32e63c3ff6538b4bebbdac7a025e",
+              "contentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+              "textFingerprint": "28c6a4e87038f6b9600fbb3607882c0302a23edd71e3231d1c2e13e8f8537857"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "f080d45f8824efaf12d311813b047aade4be1fa9",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+        "sourceAfterBlob": "f080d45f8824efaf12d311813b047aade4be1fa9",
+        "sourceAfterSha256": "83e857b474764e70377c43cdcbf5a24c3235923969c0adc7f9600fb9701a9682",
+        "questionCount": 24,
+        "reviewedQuestionCount": 1,
+        "items": [
+          {
+            "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+            "sourceOrdinal": 4,
+            "rpmDecision": "CORRECT",
+            "fieldReview": {
+              "classification": "가능한 x는 4와 5다. 두 분수를 약분해도 분모에 3이 남으므로 답은 ②다. 2015 M2-01 유리수와 순환소수의 유한소수 판정이다.",
+              "difficulty": "범위를 정수 분자로 바꾸고 분모의 소인수를 판정하는 난이도 2."
+            },
+            "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+            "before": {
+              "curriculum": null,
+              "curriculumKey": null,
+              "standardCourse": "중2 수학",
+              "courseKey": null,
+              "standardUnitKey": "M2-01",
+              "standardUnit": "수와 식",
+              "subUnitKey": "M2-01-REPEATING_DECIMAL",
+              "subUnit": "유리수와 순환소수",
+              "difficultyBucket": 2,
+              "decisiveStep": null,
+              "primaryMethod": null,
+              "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+              "templateKey": "",
+              "sourceFingerprint": "7baf11cf1b997c84f7233a277a6a10ab8b4c32e63c3ff6538b4bebbdac7a025e",
+              "contentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+              "level": null,
+              "crossConceptKeys": null,
+              "conditionKeys": null,
+              "integrationPattern": null,
+              "difficultyConfidence": "high",
+              "L1": null,
+              "L2": null,
+              "L3": null,
+              "L4": null
+            },
+            "after": {
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "standardCourse": "중2 수학",
+              "courseKey": "M2-1",
+              "standardUnitKey": "M2-01",
+              "standardUnit": "수와 식",
+              "subUnitKey": "M2-01-REPEATING_DECIMAL",
+              "subUnit": "유리수와 순환소수",
+              "difficultyBucket": 2,
+              "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+              "primaryMethod": "범위에 들어가는 정수 분자를 나열하고 약분한 분모의 소인수로 유한소수 여부 판정",
+              "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+              "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+              "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+              "contentFingerprint": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634",
+              "level": "중",
+              "crossConceptKeys": [],
+              "conditionKeys": [
+                "COND_RANGE"
+              ],
+              "integrationPattern": "SEQUENTIAL",
+              "difficultyConfidence": "high"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "02df90558ca36e8cfd02e24f4d8f445e06624f67",
+              "metadataRowSha256": "64b4ae0effacf3795b57fea540c19e7c964e36877c8b890896b76f3051a8dc61",
+              "identityRowSha256": "ea4dedd39b30bdc5b72e570f4786afbb058172e67b9fb9d2bd73f6dc06fab4d0",
+              "directTypeReceiptRef": {
+                "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+                "sha256": "5a9512fd5768def2f62f978c1bcee9bbe1e718b97a85a29b95e475ea92d30ed4"
+              }
+            },
+            "priorSourceBlobSha1": "f829ec4f4ed06e3bb56e590de62bcec837eba0de",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "7baf11cf1b997c84f7233a277a6a10ab8b4c32e63c3ff6538b4bebbdac7a025e",
+              "contentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+              "textFingerprint": "28c6a4e87038f6b9600fbb3607882c0302a23edd71e3231d1c2e13e8f8537857"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "f080d45f8824efaf12d311813b047aade4be1fa9",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793"
+                }
+              ]
+            }
+          }
+        ],
+        "reviewer": "Codex closeout independent review"
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/taxonomy.json",
+      "collection": "templates",
+      "match": {
+        "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR"
+      },
+      "before": null,
+      "after": {
+        "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+        "parentProblemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "canonicalLabelKo": "고정 분모 분수의 유한소수 분류",
+        "definition": "고정 분모를 가진 분수에서 범위 조건에 맞는 정수 분자를 나열한다. 약분한 분모의 소인수로 유한소수 여부를 구분하여 필요한 개수를 센다.",
+        "internalSkeleton": "고정 분모를 가진 분수에서 범위 조건에 맞는 정수 분자를 나열한다. 약분한 분모의 소인수로 유한소수 여부를 구분하여 필요한 개수를 센다.",
+        "aliases": [],
+        "supportingQuestionUids": [
+          "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798"
+        ],
+        "supportingItemCount": 1,
+        "sourceUnit": "M2-01",
+        "status": "ACTIVE",
+        "ownerPack": "MIDDLE2"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.parent-labels.json",
+          "sha256": "1c6c48ca007e4c41f779cdd50913734fb4417f14608569c7f74875c90fc5ee4d"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+          "sha256": "5a9512fd5768def2f62f978c1bcee9bbe1e718b97a85a29b95e475ea92d30ed4"
+        }
+      ]
+    }
+  ],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+      "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+      "contentFingerprint": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-01",
+      "standardUnit": "수와 식",
+      "subUnitKey": "M2-01-REPEATING_DECIMAL",
+      "subUnit": "유리수와 순환소수",
+      "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+      "difficultyBucket": 2,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.14:exam-final_qa-v2:protocol-older-middle-b0302-s04-02-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7b0dfcbe99a8-fbd4dcee",
+        "judge": "dots",
+        "rationale": "부등식을3<x<6으로 통분해 정수분자4,5를 찾고 두 분수 모두 약분 후 인수3이 분모에 남음을 확인한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a7b7bb4478678d9f2e9e22825ab08778183563aa3c3bdd79ccc41fbacc27a131",
+        "judgedContentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+        "rowBinding": "content",
+        "textBindingFingerprint": "28c6a4e87038f6b9600fbb3607882c0302a23edd71e3231d1c2e13e8f8537857",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+      "primaryMethod": "범위에 들어가는 정수 분자를 나열하고 약분한 분모의 소인수로 유한소수 여부 판정",
+      "level": "중",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_RANGE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수",
+      "L3": "유한소수",
+      "L4": "고정 분모 분수의 유한소수 분류",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.14",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+      "legacyQKey": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js_4",
+      "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+      "sourceOrdinal": 4,
+      "metadataBefore": {
+        "sourceFingerprint": "7baf11cf1b997c84f7233a277a6a10ab8b4c32e63c3ff6538b4bebbdac7a025e",
+        "contentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "7baf11cf1b997c84f7233a277a6a10ab8b4c32e63c3ff6538b4bebbdac7a025e"
+      },
+      "after": {
+        "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+        "contentFingerprint": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "60ede1aea2a1f50edf304dac75fe1df164411f3d",
+        "reviewedSourceBlobSha1": "f080d45f8824efaf12d311813b047aade4be1fa9",
+        "reviewedSourceSha256": "83e857b474764e70377c43cdcbf5a24c3235923969c0adc7f9600fb9701a9682",
+        "reviewCommitSourceBlobSha1": "f080d45f8824efaf12d311813b047aade4be1fa9",
+        "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+        "sourceOrdinal": 4,
+        "reviewer": "Codex closeout independent review",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "323311147c284a6dcfeea3a1bdd0738e04bf08fe4682bad5c325dea8c201c121",
+        "targetedCorrection": {
+          "reviewSha256": "c0c6fc8540f02bf3fe8078bf042a107bf22ed236833a1bdf4c6aa88809911136",
+          "independentReviewSha256": "c752c2b063dccfcff8e197ba6817120a34489cf492a70a3f709b2bf7fabc2ba4",
+          "priorSourceBlobSha1": "f829ec4f4ed06e3bb56e590de62bcec837eba0de",
+          "priorIntake": {
+            "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+            "sourceCommit": "02df90558ca36e8cfd02e24f4d8f445e06624f67",
+            "metadataRowSha256": "64b4ae0effacf3795b57fea540c19e7c964e36877c8b890896b76f3051a8dc61",
+            "identityRowSha256": "ea4dedd39b30bdc5b72e570f4786afbb058172e67b9fb9d2bd73f6dc06fab4d0",
+            "directTypeReceiptRef": {
+              "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+              "sha256": "5a9512fd5768def2f62f978c1bcee9bbe1e718b97a85a29b95e475ea92d30ed4"
+            }
+          }
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_2f4b4212b540fa8b2587b7e37e2d8a3a386eaed3a7c19becf520684da8a5c798",
+      "sourceArchiveFile": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+      "contentFingerprint": "371267572fedd2497ac54289ddc95ef0a10d680dd1d6c3b452181d63b3266634",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-01",
+      "standardUnit": "수와 식",
+      "subUnitKey": "M2-01-REPEATING_DECIMAL",
+      "subUnit": "유리수와 순환소수",
+      "conceptClusterKey": "M2-01-REPEATING_DECIMAL",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "TPL_M2_FINITE_DECIMAL_COUNT_FIXED_DENOMINATOR",
+      "difficultyBucket": 2,
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:MIDDLE2@1.0.14:exam-final_qa-v2:protocol-older-middle-b0302-s04-02-current-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.source-review-binding.json"
+      ],
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7b0dfcbe99a8-fbd4dcee",
+        "judge": "dots",
+        "rationale": "부등식을3<x<6으로 통분해 정수분자4,5를 찾고 두 분수 모두 약분 후 인수3이 분모에 남음을 확인한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a7b7bb4478678d9f2e9e22825ab08778183563aa3c3bdd79ccc41fbacc27a131",
+        "judgedContentFingerprint": "68314bde929ba846ee8d1a4491815c79dd884795573dae06cdf954b650421ae5",
+        "rowBinding": "content",
+        "textBindingFingerprint": "28c6a4e87038f6b9600fbb3607882c0302a23edd71e3231d1c2e13e8f8537857",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7b0dfcbe99a8-fbd4dcee.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "M2-1",
+      "decisiveStep": "3<x<6이므로 x는 4, 5. 4/12와 5/12를 약분해도 분모에 소인수 3이 남아 둘 다 유한소수가 아니다. 답은 ②이다.",
+      "primaryMethod": "범위에 들어가는 정수 분자를 나열하고 약분한 분모의 소인수로 유한소수 여부 판정",
+      "level": "중",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_RANGE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "L1": "유리수와 순환소수",
+      "L2": "유리수와 순환소수",
+      "L3": "유한소수",
+      "L4": "고정 분모 분수의 유한소수 분류",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE2",
+      "metaFoundationPackVersion": "1.0.14",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/middle/m2/1mid/21_풍덕중_1학기_중간_중2_기출.js#4",
+      "approvedSourceFingerprint": "b403f21125e41190a133b8ee877b7f429ae74374016c57b94b4c77f7f5cb9793",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+      "sha256": "95933338a960913069e6799c569b43dc868502e0d9b4fc509ad6378dbcf9ee1a"
+    },
+    {
+      "path": "archive/data/meta-foundation/compiled/meta_foundation_compiled.json",
+      "sha256": "e231f2470d670be7bebf62a7a814b6cdc6cf8e5e7a539ee7f7e42ef9580e5524"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/registry_index.json",
+      "sha256": "4a0f19e8f11645004940c3d26be5deded9c1141a7d061439f17f77fc2322cc55"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/taxonomy.json",
+      "sha256": "410a5e34620142351fa732caa60c82f87bbed2b8d41fee33a3032445047eca80"
+    },
+    {
+      "path": "archive/data/meta-foundation/canonical/packs/middle2/pack.json",
+      "sha256": "149d4a3a53bff10ea5fa90737431a7c254c9e25da41522571054ba72a6f7deef"
+    },
+    {
+      "path": "archive/data/meta-foundation/runtime/middle2-v1.json",
+      "sha256": "4339182eb4678a1b05686bb26a2b25ba8fba76dd2d763a9bc40c00d35a9507b8"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "afddc2eaa5e675099247c4b4afe4f35f33f88bd20e903e0fd042d81427795e26"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-middle-b0302-s04-02-current-20261212.source-review-binding.json",
+      "sha256": "54e49176a50055dfe360c5d6f6dc906c69e910bec6d1285abb95e5c3e16e730c"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

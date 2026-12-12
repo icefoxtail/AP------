@@ -9,12 +9,18 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { registerReviewedExamV2, receiptRecordMatchesRow } from "../archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs";
+import { checkSubUnitAmendmentConsumer, verifyChangedUidConsumerApproval } from "../archive/tools/meta-foundation/verify-changed-uid-consumer-approval.mjs";
 import { DIRECT_JUDGMENT, TYPE_FIELD_STATUS, DECISION_DOCUMENT, TYPE_AMENDMENT_REVIEW_SCHEMA, STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA, SUBUNIT_AMENDMENT_REVIEW_SCHEMA, subUnitAmendmentStateSha256, typeAmendmentStateSha256 } from "../archive/tools/meta-foundation/register-type-judgment.mjs";
 import { classifyMetaBinding, textFingerprint } from "../archive/tools/meta-foundation/text-binding-lib.mjs";
 import { createTypeBatch, isTypeBatchRequest } from "../archive/tools/meta-foundation/register-type-batch.mjs";
 import { questionMetadataText, SHARD_DIR, shardKey, splitMetadataFile, syncMetadataShards } from "../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { registerRequests, loadTypeBatchRuntime } from "../tools/ci/register-reviewed-meta-requests.mjs";
 import { isMetadataConflict } from "../archive/tools/metadata-conflict-field.mjs";
+import {
+  addReviewedCourseOption, currentReviewedMiddleFilterScope, loadScopeAmendmentDisplay, reviewedMiddleFirstFinalScopes,
+} from "../archive/tools/meta-foundation/scope-amendment-display.mjs";
+import canonical from "../archive/archive2-canonical.js";
+import ProblemBankMeta from "../archive/problem-bank-meta.js";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CANON = "archive/data/meta-foundation/canonical";
@@ -258,6 +264,65 @@ test("a two-review type amendment changes only approved type values and preserve
   assert.equal(receiptRecordMatchesRow(f.rows()[3], row, f.read), false);
 });
 
+test("a binding repair reconfirms one unchanged type on revised text and replays the old receipt", t => {
+  const f = fixture(t, { rowMutations: { 1: { standardUnitKey: "UNIT_X", subUnitKey: "SUB_NEW" } } });
+  const after = { problemTypeKey: "PT_A", templateKey: "TPL_A" };
+  const prior = f.request([f.item(1, after)]);
+  const taxonomy = f.read(`${f.base}/taxonomy.json`);
+  taxonomy.templates.find(template => template.templateKey === "TPL_A").ownerPack = "TEST_PACK";
+  f.put(`${f.base}/taxonomy.json`, taxonomy);
+  const master = f.read(MASTER);
+  master.push({ key: "SUB_NEW", keyType: "subUnitKey", parentKey: "UNIT_X", standardUnitKey: "UNIT_X", labelKo: "새 소단원", status: "active" });
+  f.put(MASTER, master);
+  f.run(prior, { write: true });
+  const priorApprovalPath = `archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/${prior.requestId}.json`;
+  const priorBytes = fs.readFileSync(path.join(f.root, priorApprovalPath));
+  const priorApprovalRef = { path: priorApprovalPath, sha256: hash(priorBytes) };
+  const scope = { curriculum: "2022", standardCourse: COURSE, standardUnitKey: "UNIT_X", subUnitKey: "SUB_NEW" };
+  const updatedQuestions = structuredClone(f.questions);
+  Object.assign(updatedQuestions[0], scope, { content: "같은 풀이, 표본 모형을 명시한 학생용 지문" });
+  const updatedText = `window.questions = ${JSON.stringify(updatedQuestions)};\n`;
+  f.put(`archive/exams/${SOURCE}`, updatedText);
+  const item = f.item(1, after, { before: after, scope, textBindingFingerprint: textFingerprint(updatedQuestions[0]) });
+  const witness = (role, reviewer) => {
+    const file = `docs/binding-repair-${role}.json`;
+    const record = Object.fromEntries(["questionUid", "sourceOrdinal", "textBindingFingerprint", "before", "after", "scope", "rationale"]
+      .map(key => [key, item[key]]));
+    const document = { schemaVersion: TYPE_AMENDMENT_REVIEW_SCHEMA, role, reviewer, sourceArchiveFile: SOURCE, records: [record] };
+    f.put(file, document);
+    return { path: file, sha256: hash(j(document)) };
+  };
+  const authorReviewRef = witness("AUTHOR", "fixture author");
+  const independentReviewRef = witness("INDEPENDENT", "fixture current review");
+  const before = f.rows()[0];
+  item.typeAmendment = { bindingRepair: true, priorTypeStateSha256: typeAmendmentStateSha256(before), authorReviewRef, independentReviewRef, priorApprovalRef };
+  item.evidenceRefs = [authorReviewRef, independentReviewRef, priorApprovalRef];
+  const match = { ...scope, problemTypeKey: after.problemTypeKey };
+  const registryChanges = [{ path: `${f.base}/bindings.json`, collection: "bindings", match, before: null,
+    after: { ...match, subUnitLabelKo: "새 소단원", ownerPack: "TEST_PACK", status: "ACTIVE", supportingItemCount: 1, supportingQuestionUids: ["uid1"] },
+    evidenceRefs: item.evidenceRefs }];
+  const request = f.request([item], { requestId: "type-binding-repair", expectedSourceBlobSha1: blob(updatedText), registryChanges });
+  request.approval = { ...request.approval, typeAmendment: true, reviewPassCount: 2, evidenceRefs: item.evidenceRefs };
+  const withoutBinding = structuredClone(request);
+  delete withoutBinding.registryChanges;
+  assert.throws(() => f.run(withoutBinding, { write: true }), /amendment requires prior state/);
+  const withoutRepair = structuredClone(request);
+  delete withoutRepair.items[0].typeAmendment.bindingRepair;
+  delete withoutRepair.items[0].typeAmendment.priorApprovalRef;
+  assert.throws(() => f.run(withoutRepair, { write: true }), /requires an exact, nonempty change/);
+  f.put(`archive/exams/${SOURCE}`, updatedText.replace("SUB_NEW", "SUB_X"));
+  assert.throws(() => f.run(request, { write: true }), /requires changed text, exact source scope/);
+  f.put(`archive/exams/${SOURCE}`, updatedText);
+  assert.equal(f.run(request, { write: true }).registryChangeCount, 1);
+  const current = f.rows()[0];
+  assert.deepEqual({ ...current, typeApproval: before.typeApproval }, before);
+  assert.equal(current.typeApproval.textBindingFingerprint, item.textBindingFingerprint);
+  assert.deepEqual(current.typeApproval.amendment.bindingRepair, priorApprovalRef);
+  assert.deepEqual(fs.readFileSync(path.join(f.root, priorApprovalPath)), priorBytes);
+  assert.equal(f.run(prior).replay, true);
+  assert.equal(f.run(request, { verifyProjection: true }).replay, true);
+});
+
 test("a reviewed sub-unit amendment only corrects the two legacy scope values", t => {
   const before = { subUnitKey: "SUB_OLD", subUnit: "옛 소단원" };
   const after = { subUnitKey: "SUB_X", subUnit: "소단원" };
@@ -317,11 +382,12 @@ test("a reviewed sub-unit amendment only corrects the two legacy scope values", 
 });
 
 test("a standard scope amendment keeps prior approvals and sets only the exact source display scope", t => {
+  const uid = "qid_v1_" + hash(SOURCE + "#4");
   const before = { standardCourse: COURSE, standardUnitKey: "OLD", standardUnit: "옛 단원",
     subUnitKey: "OLD_SUB", subUnit: "옛 소단원" };
   const after = { standardCourse: COURSE, standardUnitKey: "UNIT_X", standardUnit: "단원",
     subUnitKey: "SUB_X", subUnit: "소단원" };
-  const f = fixture(t, { rowMutations: { 4: { ...before, metadataStatus: "registration_pending_semantic_review",
+  const f = fixture(t, { rowMutations: { 4: { ...before, questionUid: uid, metadataStatus: "registration_pending_semantic_review",
     reviewStatus: "review_required", fieldStatus: { standardUnit: "approved_source", subUnit: "approved_source",
       problemType: TYPE_FIELD_STATUS, template: TYPE_FIELD_STATUS } } } });
   Object.assign(f.questions[3], after);
@@ -334,7 +400,7 @@ test("a standard scope amendment keeps prior approvals and sets only the exact s
   tax.templates.find(tpl => tpl.templateKey === "TPL_A").ownerPack = "TEST_PACK";
   f.put(f.base + "/taxonomy.json", tax);
   const initial = f.rows();
-  const item = f.item(4, after, { before, scope: { curriculum: "2022", standardCourse: COURSE, standardUnitKey: "UNIT_X" } });
+  const item = f.item(4, after, { questionUid: uid, before, scope: { curriculum: "2022", standardCourse: COURSE, standardUnitKey: "UNIT_X" } });
   const evidenceRefs = ["AUTHOR", "INDEPENDENT"].map(role => {
     const name = "docs/standard-" + role + ".json";
     const doc = { schemaVersion: STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA, role, reviewer: "fixture-" + role,
@@ -361,6 +427,48 @@ test("a standard scope amendment keeps prior approvals and sets only the exact s
   assert.equal(result.newMetadataApprovals, 0);
   assert.deepEqual(f.rows(), initial.map(row => row.questionUid === item.questionUid ? { ...row, ...after } : row));
   assert.equal(f.run(req, { verifyProjection: true }).replay, true);
+
+  const course = { grade: "중1", curriculumKey: "2022", courseKey: "M1-1" };
+  const project = loadScopeAmendmentDisplay({ root: f.root, tags: f.read(MASTER),
+    bindings: f.read(f.base + "/bindings.json").bindings, gradeCourses: [course],
+    scopeParents: [{ ...course, standardUnitKey: "UNIT_X" }],
+  });
+  const question = f.questions[3];
+  const record = { questionUid: uid, sourceFile: SOURCE, sourceOrdinal: 4,
+    sourceGrade: "중1", sourceGradeStatus: "VALID", identityStatus: "VERIFIED", sourceIntegrityStatus: "VERIFIED",
+    sourceStatus: "HOLD", canonicalAssignmentReasons: ["assignment_missing"],
+    ...fingerprints(question), assignmentFingerprint: fingerprints(question).contentFingerprint };
+  const inputs = { record, question, meta: f.rows()[3], questionCount: f.questions.length };
+  const projection = project(inputs);
+  assert.equal(projection.courseKey, "M1-1");
+  assert.equal(projection.subUnitKey, "SUB_X");
+  assert.equal(project({ ...inputs, question: { ...question, solution: "수정한 해설" } }).subUnitKey, "SUB_X");
+  assert.equal(project({ ...inputs, question: { ...question, content: "다른 발문" } }), null);
+  assert.equal(project({ ...inputs, question: { ...question, subUnitKey: "OLD_SUB" } }), null);
+  assert.equal(project({ ...inputs, meta: { ...inputs.meta, difficultyBucket: 5 } }), null);
+  assert.equal(project({ ...inputs, record: { ...record, sourceIssueHold: true } }), null);
+
+  const issued = "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/" + req.requestId + ".json";
+  const receiptSha256 = hash(fs.readFileSync(path.join(f.root, issued)));
+  const unit = { sourceFile: SOURCE, request: req };
+  const target = { uid, ordinal: 4, expect: { ...after, previousSubUnitKey: before.subUnitKey } };
+  const consumerFor = row => {
+    const inventory = ProblemBankMeta.buildIndex([row], []);
+    return { ProblemBankMeta, inventory, pageByUid: new Map(inventory.map(page => [page.uid, page])),
+      resolvedBySource: new Map([[SOURCE + "#4", row]]) };
+  };
+  const resolved = { ...record, metaProjection: projection };
+  const consumer = consumerFor(resolved);
+  assert.deepEqual(checkSubUnitAmendmentConsumer(consumer, unit, target, receiptSha256), { uid });
+  assert.equal(checkSubUnitAmendmentConsumer(consumer, unit, target, "0".repeat(64)).reason, "VALUE_MISMATCH");
+  assert.equal(checkSubUnitAmendmentConsumer(consumerFor({ ...record, ...after }), unit, target, receiptSha256).reason, "VALUE_MISMATCH");
+  assert.equal(checkSubUnitAmendmentConsumer(consumerFor({ ...resolved, assignmentEvidence: {
+    reviewEvidence: { reference: issued },
+  } }), unit, target, receiptSha256).reason, "VALUE_MISMATCH");
+  assert.equal(ProblemBankMeta.query(consumer.inventory, { standardCourse: COURSE, subUnitKey: "SUB_X" }, { profile: "VERIFIED" }).length, 0);
+
+  f.put(evidenceRefs[1].path, { changed: true });
+  assert.equal(project(inputs), null);
 });
 
 test("explicit hold counters are recomputed, row-level counters are not touched", t => {
@@ -374,6 +482,41 @@ test("explicit hold counters are recomputed, row-level counters are not touched"
   assert.equal(after.counts.explicitProblemTypeHolds, after.records.filter(r => r.fieldStatus.problemType === "manual_review_pending").length);
   assert.equal(after.counts.explicitTemplateHolds, after.records.filter(r => r.fieldStatus.template === "manual_review_pending").length);
   assert.equal(after.counts.records, 5);
+});
+
+test("the reviewed first-semester source adds its display course to exact filter options", () => {
+  const metadata = {
+    questionUid: "qid_v1_" + "a".repeat(64), sourceArchiveFile: "original/middle/m2/1final/fixture.js",
+    sourceOrdinal: 2, sourceFingerprint: "b".repeat(64), contentFingerprint: "c".repeat(64),
+    curriculumKey: "2015", courseKey: "M2-1", standardCourse: "중2 수학",
+    standardUnitKey: "M2-03", standardUnit: "연립일차방정식",
+    subUnitKey: "M2-03-SIMULTANEOUS_LINEAR_EQUATION", subUnit: "연립일차방정식",
+    metadataApprovalType: "REVIEW2", metadataStatus: "approved_semantic_review", reviewStatus: "reviewed_pass",
+    fieldStatus: { standardUnit: "approved_review2", subUnit: "approved_review2" },
+    approvalEvidence: ["archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/fixture.json"],
+  };
+  const runtime = { ...metadata, runtimeSelectable: true };
+  const receipt = { schemaVersion: "archive-reviewed-exam-meta-registration-v2",
+    metadataRegistrationStatus: "REGISTERED", sourceArchiveFile: metadata.sourceArchiveFile,
+    approval: { type: "REVIEW2", metadataReviewed: true, reviewPassCount: 2 },
+    appliedRecords: [metadata], runtimeRecords: [runtime] };
+  const config = { activePack: { status: "ACTIVE", packId: "MIDDLE2", packVersion: "1.0.0", records: [runtime] },
+    activeVersion: "1.0.0", metadataByUid: new Map([[metadata.questionUid, metadata]]), readReceipt: () => receipt };
+  const matches = reviewedMiddleFirstFinalScopes(config);
+  const row = { ...metadata, sourceFile: metadata.sourceArchiveFile, assignmentFingerprint: metadata.contentFingerprint,
+    sourceGrade: "중2", sourceGradeStatus: "VALID", sourceStatus: "VERIFIED", identityStatus: "VERIFIED", sourceIntegrityStatus: "VERIFIED" };
+  const reviewed = currentReviewedMiddleFilterScope(row, matches);
+  assert.equal(reviewed, metadata);
+  assert.equal(currentReviewedMiddleFilterScope({ ...row, sourceFingerprint: "d".repeat(64) }, matches), null);
+  assert.equal(currentReviewedMiddleFilterScope({ ...row, sourceIssueHold: true }, matches), null);
+  assert.equal(reviewedMiddleFirstFinalScopes({ ...config, readReceipt: () => null }).size, 0);
+  assert.equal(reviewedMiddleFirstFinalScopes({ ...config, activeVersion: "1.0.1" }).size, 0);
+  const withSemester = { standardCourses: ["M2-1", "M2-2"] }, otherSemester = { standardCourses: ["M2-2"] };
+  addReviewedCourseOption(withSemester, reviewed, true);
+  addReviewedCourseOption(withSemester, reviewed, true);
+  addReviewedCourseOption(otherSemester, reviewed, true);
+  assert.deepEqual(withSemester.standardCourses, ["M2-1", "M2-2", "중2 수학"]);
+  assert.deepEqual(otherSemester.standardCourses, ["M2-2"]);
 });
 
 test("a type judgment without a template key replays and verifies (absent key is not drift)", t => {
@@ -1000,6 +1143,87 @@ test("TPL append replays its exact prior PT receipt and rejects an unregistered 
   receipt.typeRecords[0].sourceOrdinal = 5;
   f.put(receiptPath, receipt);
   assert.throws(() => f.run(prior, { verifyProjection: true }), /registered type metadata drift: uid1/);
+});
+
+test("TPL append Consumer counts both receipts and requires the exact successor before using its live facets", t => {
+  const f = fixture(t);
+  const prior = f.request([f.item(1, { problemTypeKey: "PT_A" })]);
+  f.run(prior, { write: true });
+  const next = f.request([append(f, 1, { problemTypeKey: "PT_A", templateKey: "TPL_A" }, {
+    before: { problemTypeKey: "PT_A", templateKey: "" },
+  })], { requestId: "append-after-pt-only" });
+  f.put("prior.json", prior);
+  f.put("next.json", next);
+  const resources = JSON.parse(fs.readFileSync(path.join(repo, "tests/fixtures/archive-gangnam-v2-consumer.json"), "utf8")).resources;
+  const catalog = resources["data/archive2-catalog.json"];
+  const consumerRow = { questionUid: "uid1", sourceFile: SOURCE, sourceOrdinal: 1, sourceQuestionNo: 1,
+    sourceGrade: "중1", metaBinding: "row", metaHintPT: "PT_A", metaHintStatus: "-A-" };
+  catalog.records = [consumerRow];
+  catalog.exams = [{ file: SOURCE, grade: "중1", qCount: 5 }];
+  catalog.sourceHashes = [[SOURCE, hash(f.text)]];
+  f.put("archive/data/generated-lite-consumer/v1/index.json", { records: [] });
+  const refresh = () => {
+    const files = Object.entries(resources).map(([relative, value]) => {
+      const bytes = JSON.stringify(value);
+      f.put(`archive/${relative}`, bytes);
+      return { path: relative, sha256: hash(bytes) };
+    });
+    f.put("archive/data/archive2-canonical-input-manifest.json", {
+      schemaVersion: "archive2-canonical-input-manifest-v1", resolverVersion: canonical.RESOLVER_VERSION, files,
+      projectionVersion: "archive2-canonical-v1:" + hash(canonical.projectionManifestPayload(files, canonical.RESOLVER_VERSION)),
+    });
+  };
+  const check = (...requestPaths) => verifyChangedUidConsumerApproval({ root: f.root, requestPaths });
+  refresh();
+  const before = check("prior.json");
+  assert.deepEqual(before.failures, []);
+  assert.deepEqual(before.counts, { changed: 1, checked: 1, passed: 1, skippedUnchanged: 0 });
+
+  f.run(next, { write: true });
+  Object.assign(consumerRow, { metaHintTPL: "TPL_A", metaHintStatus: "-AA" });
+  refresh();
+  for (const files of [["prior.json", "next.json"], ["next.json", "prior.json"]]) {
+    const out = check(...files);
+    assert.deepEqual(out.failures, []);
+    assert.deepEqual(out.counts, { changed: 2, checked: 2, passed: 2, skippedUnchanged: 0 });
+  }
+  assert.match(check("prior.json").failures[0].detail, /exact issued template append request is required/);
+
+  const receiptPath = f.rows()[0].templateApproval.receipt;
+  const receipt = f.read(receiptPath);
+  for (const [field, badValue] of Object.entries({ requestSha256: "0".repeat(64), sourceArchiveFile: "fixture/another.js",
+    expectedQuestionCount: 1, typeRecords: [{ ...receipt.typeRecords[0], questionUid: "uid2" }] })) {
+    f.put(receiptPath, { ...receipt, [field]: badValue });
+    const out = check("prior.json", "next.json");
+    assert.equal(out.status, "FAIL", field);
+    assert.deepEqual(out.counts, { changed: 2, checked: 2, passed: 0, skippedUnchanged: 0 }, field);
+  }
+  fs.unlinkSync(path.join(f.root, receiptPath));
+  assert.equal(check("prior.json", "next.json").counts.passed, 0, "a missing receipt authorizes neither row");
+  f.put(receiptPath, receipt);
+
+  const metadata = f.read(META);
+  const draft = entry => ({ ...entry, fieldStatus: { ...entry.fieldStatus, template: "draft_single_model" },
+    templateApproval: { ...entry.templateApproval, grade: "draft_single_model" } });
+  f.put(META, { ...metadata, records: [draft(metadata.records[0]), ...metadata.records.slice(1)] });
+  f.put(receiptPath, { ...receipt, typeRecords: [draft(receipt.typeRecords[0])] });
+  assert.equal(check("prior.json", "next.json").counts.passed, 0, "metadata and its receipt cannot change the authored grade");
+  f.put(META, metadata);
+  f.put(receiptPath, receipt);
+
+  editSource(f, 1, { solution: "해설만 수정" });
+  assert.equal(check("prior.json", "next.json").counts.passed, 2);
+  editSource(f, 1, { content: "발문 변경" });
+  assert.equal(check("prior.json", "next.json").counts.passed, 0, "the live stem must match both requests");
+  f.put(`archive/exams/${SOURCE}`, f.text);
+
+  for (const wrong of [{ metaHintTPL: "TPL_B" }, { metaHintStatus: "-AP" }, { metaHintPT: "PT_B" }]) {
+    Object.assign(consumerRow, { metaHintPT: "PT_A", metaHintTPL: "TPL_A", metaHintStatus: "-AA" }, wrong);
+    refresh();
+    const out = check("prior.json", "next.json");
+    assert.equal(out.counts.passed, 0, JSON.stringify(wrong));
+    assert.ok(out.failures.every(row => row.reason === "VALUE_MISMATCH"), JSON.stringify(out.failures));
+  }
 });
 
 test("TPL append refuses: judged PT differs from the approved PT, template already present, key missing or another PT's template, stem changed, PT not approved", t => {

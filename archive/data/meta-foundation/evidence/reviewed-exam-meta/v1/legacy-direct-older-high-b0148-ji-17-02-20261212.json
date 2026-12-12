@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "legacy-direct-older-high-b0148-ji-17-02-20261212",
+  "requestSha256": "90ea1fc3a50ef709e3d088331d26852904549854e084a64baa327d3fddc03a92",
+  "examUid": "20_제일고_1학기_중간_고2_확률과통계",
+  "sourceArchiveFile": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js",
+  "sourceBlobSha1": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+  "sourceRawSha256": "cf00f252bfff3e2e70a2383d9189463de2bb1bb8618082153b60e7821a686f9d",
+  "approval": {
+    "type": "FINAL_QA",
+    "metadataReviewed": true,
+    "approvedBy": "Codex root independent older-high review",
+    "evidenceRefs": [
+      {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "sha256": "90bfca3906e42489c0eb08615ada78f6247163a523d0f241f3eaf1db256a067e"
+      }
+    ],
+    "targetedSourceCorrection": {
+      "review": {
+        "schemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js",
+        "sourceAfterBlob": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+        "sourceAfterSha256": "cf00f252bfff3e2e70a2383d9189463de2bb1bb8618082153b60e7821a686f9d",
+        "questionCount": 21,
+        "reviewedQuestionCount": 1,
+        "author": "Codex older high current correction review",
+        "rootIntegrator": "Codex root independent older-high review",
+        "items": [
+          {
+            "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+            "sourceOrdinal": 17,
+            "after": {
+              "sourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49",
+              "contentFingerprint": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62",
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "standardCourse": "확률과 통계",
+              "courseKey": "확률과통계",
+              "standardUnitKey": "H15-PS-03",
+              "standardUnit": "확률의 뜻과 활용",
+              "subUnitKey": "H15-PS-03-PROBABILITY_APPLICATION",
+              "subUnit": "확률의 활용",
+              "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+              "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+              "integrationPattern": "NONE",
+              "conditionKeys": [
+                "COND_INTEGER",
+                "COND_NATURAL_NUMBER",
+                "COND_RANGE"
+              ],
+              "crossConceptKeys": [],
+              "difficultyBucket": 3,
+              "primaryMethod": "인수분해하여 정수근 조건을 배수 사건으로 바꾼다.",
+              "decisiveStep": "2 또는 5의 배수를 포함배제로 세면 14+5−2=17이다.",
+              "conceptClusterKey": "H15-PS-03-PROBABILITY_APPLICATION",
+              "level": "중"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "5fe453fe74c2db518876cee01ea9bd16e3162086",
+              "metadataRowSha256": "664f31b470457198a7f81deac56856872c74d982077b3bceea277c61f1e30c07",
+              "identityRowSha256": "d257771b20c03755fa9cfd88cfd4f4777d1da8849b256189b83537b9c8f12302"
+            },
+            "priorSourceBlobSha1": "ad1620834107834e8aabbf32f75d631f346e393d",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "dc0a3559ba22488e92604b34a76e100954af06253594240fa004b9984209ba80",
+              "contentFingerprint": "d75547c28fded89877e3ddcb15967c7553cf4067b9ad292fdc303c58b05182f2",
+              "textFingerprint": "073a874cbe70cf47f1d1f814d0b00738816c57535cd58aa7b5211ef20b19f17b"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49"
+                }
+              ]
+            },
+            "rpmDecision": "CORRECT",
+            "primaryMethod": "인수분해하여 정수근 조건을 배수 사건으로 바꾼다.",
+            "decisiveStep": "2 또는 5의 배수를 포함배제로 세면 14+5−2=17이다.",
+            "fieldReview": {
+              "classification": "(2x−n)(5x−n)=0, n이 2 또는 5의 배수면 정수해가 있다. 28에서 14+5−2=17, 답 17/28.",
+              "difficulty": "이차식을 인수분해하고 두 배수의 겹침을 한 번 빼는 단계의 결합, D3."
+            }
+          }
+        ]
+      },
+      "independent": {
+        "schemaVersion": "archive-targeted-source-meta-correction-independent-review-v1",
+        "scope": "PARTIAL_UIDS",
+        "sourceArchiveFile": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js",
+        "sourceAfterBlob": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+        "sourceAfterSha256": "cf00f252bfff3e2e70a2383d9189463de2bb1bb8618082153b60e7821a686f9d",
+        "questionCount": 21,
+        "reviewedQuestionCount": 1,
+        "reviewer": "Codex root independent older-high review",
+        "items": [
+          {
+            "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+            "sourceOrdinal": 17,
+            "after": {
+              "sourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49",
+              "contentFingerprint": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62",
+              "curriculum": "2015",
+              "curriculumKey": "2015",
+              "standardCourse": "확률과 통계",
+              "courseKey": "확률과통계",
+              "standardUnitKey": "H15-PS-03",
+              "standardUnit": "확률의 뜻과 활용",
+              "subUnitKey": "H15-PS-03-PROBABILITY_APPLICATION",
+              "subUnit": "확률의 활용",
+              "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+              "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+              "integrationPattern": "NONE",
+              "conditionKeys": [
+                "COND_INTEGER",
+                "COND_NATURAL_NUMBER",
+                "COND_RANGE"
+              ],
+              "crossConceptKeys": [],
+              "difficultyBucket": 3,
+              "primaryMethod": "인수분해하여 정수근 조건을 배수 사건으로 바꾼다.",
+              "decisiveStep": "2 또는 5의 배수를 포함배제로 세면 14+5−2=17이다.",
+              "conceptClusterKey": "H15-PS-03-PROBABILITY_APPLICATION",
+              "level": "중"
+            },
+            "priorIntake": {
+              "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+              "sourceCommit": "5fe453fe74c2db518876cee01ea9bd16e3162086",
+              "metadataRowSha256": "664f31b470457198a7f81deac56856872c74d982077b3bceea277c61f1e30c07",
+              "identityRowSha256": "d257771b20c03755fa9cfd88cfd4f4777d1da8849b256189b83537b9c8f12302"
+            },
+            "priorSourceBlobSha1": "ad1620834107834e8aabbf32f75d631f346e393d",
+            "priorSourceEvidence": {
+              "sourceFingerprint": "dc0a3559ba22488e92604b34a76e100954af06253594240fa004b9984209ba80",
+              "contentFingerprint": "d75547c28fded89877e3ddcb15967c7553cf4067b9ad292fdc303c58b05182f2",
+              "textFingerprint": "073a874cbe70cf47f1d1f814d0b00738816c57535cd58aa7b5211ef20b19f17b"
+            },
+            "sourceEvidence": {
+              "sourceGitBlobSha": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+              "fingerprints": [
+                {
+                  "scope": "QBODY",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62"
+                },
+                {
+                  "scope": "QFULL",
+                  "algo": "sha256-canonical-json-v1",
+                  "value": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49"
+                }
+              ]
+            },
+            "fieldReview": {
+              "classification": "두 근 중 하나가 정수일 조건 n∈2ℕ∪5ℕ이다. 1~28 중 해당 값은 중복을 한 번만 세 17개, 답 17/28.",
+              "difficulty": "이차식을 인수분해하고 두 배수의 겹침을 한 번 빼는 단계의 결합, D3."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "appliedRecords": [
+    {
+      "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+      "sourceArchiveFile": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "sourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49",
+      "contentFingerprint": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-03",
+      "standardUnit": "확률의 뜻과 활용",
+      "standardUnitOrder": 3,
+      "subUnitKey": "H15-PS-03-PROBABILITY_APPLICATION",
+      "subUnit": "확률의 활용",
+      "conceptClusterKey": "H15-PS-03-PROBABILITY_APPLICATION",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER",
+        "COND_NATURAL_NUMBER",
+        "COND_RANGE"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:legacy-direct-older-high-b0148-ji-17-02-20261212",
+      "approvalEvidence": [
+        "archive/analysis/source-only-h2-1mid-20261011/20_제일고_1학기_중간_고2_확률과통계/R1/R1.evidence.bound.meta-registration-current.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0148-ji-17-02-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0148-ji-17-02-20261212.source-review-binding.json"
+      ],
+      "subUnitConfidence": "candidate_evidence",
+      "subUnitClassificationDepth": "complete_candidate",
+      "tags": [
+        "객관식",
+        "확률"
+      ],
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "primaryMethod": "인수분해하여 정수근 조건을 배수 사건으로 바꾼다.",
+      "decisiveStep": "2 또는 5의 배수를 포함배제로 세면 14+5−2=17이다.",
+      "level": "중",
+      "L1": "확률",
+      "L2": "확률의 뜻과 활용",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "확률의 뜻·기본 계산",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true
+    }
+  ],
+  "appliedIdentityRecords": [
+    {
+      "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+      "legacyQKey": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js_17",
+      "sourceArchiveFile": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "sourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49"
+    }
+  ],
+  "fingerprintRepairs": [
+    {
+      "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+      "sourceOrdinal": 17,
+      "metadataBefore": {
+        "sourceFingerprint": "dc0a3559ba22488e92604b34a76e100954af06253594240fa004b9984209ba80",
+        "contentFingerprint": "d75547c28fded89877e3ddcb15967c7553cf4067b9ad292fdc303c58b05182f2"
+      },
+      "identityBefore": {
+        "sourceFingerprint": "dc0a3559ba22488e92604b34a76e100954af06253594240fa004b9984209ba80"
+      },
+      "after": {
+        "sourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49",
+        "contentFingerprint": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62"
+      },
+      "sourceReview": {
+        "schemaVersion": "archive-reviewed-source-reassessment-v1",
+        "nativeSchemaVersion": "archive-targeted-source-meta-correction-review-v1",
+        "reviewCommit": "2879de1561b75eec516a07b7697d6d46c103b22f",
+        "reviewedSourceBlobSha1": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+        "reviewedSourceSha256": "cf00f252bfff3e2e70a2383d9189463de2bb1bb8618082153b60e7821a686f9d",
+        "reviewCommitSourceBlobSha1": "4465d8aa0d5d2352654f4e62df083582a8f44a31",
+        "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+        "sourceOrdinal": 17,
+        "reviewer": "Codex root independent older-high review",
+        "decision": "CORRECT",
+        "studentPayloadSha256": "056385afc02f54e792de8cffb556dab14a10e31a1e4e347487631ceb28214054",
+        "targetedCorrection": {
+          "reviewSha256": "eb2d5cf557a29d4175c0542839c1db8b9a1e4abec866356c23782d5532d03a2d",
+          "independentReviewSha256": "f9d0a96aaecec317eb01abe9e58ef441498f77c165f4dbc8ea072bba94c0b00f",
+          "priorSourceBlobSha1": "ad1620834107834e8aabbf32f75d631f346e393d",
+          "priorIntake": {
+            "commit": "6e17c6c1fd4ed5f96a06a4f990ebec5da6b7e1da",
+            "sourceCommit": "5fe453fe74c2db518876cee01ea9bd16e3162086",
+            "metadataRowSha256": "664f31b470457198a7f81deac56856872c74d982077b3bceea277c61f1e30c07",
+            "identityRowSha256": "d257771b20c03755fa9cfd88cfd4f4777d1da8849b256189b83537b9c8f12302"
+          }
+        },
+        "scope": "METADATA_SOURCE_BINDING_ONLY",
+        "newMathematicalQa": true
+      }
+    }
+  ],
+  "runtimeRecords": [
+    {
+      "questionUid": "qid_v1_5ce655e93f1e335065af110714c2cbf260c0fa505a1b131b0eda980308a70adc",
+      "sourceArchiveFile": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "sourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49",
+      "contentFingerprint": "b0b5809a0ead3a895c2ac6eb7fb82e925f458490d577b71aecc6e15aa49ddf62",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-03",
+      "standardUnit": "확률의 뜻과 활용",
+      "standardUnitOrder": 3,
+      "subUnitKey": "H15-PS-03-PROBABILITY_APPLICATION",
+      "subUnit": "확률의 활용",
+      "conceptClusterKey": "H15-PS-03-PROBABILITY_APPLICATION",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "crossConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER",
+        "COND_NATURAL_NUMBER",
+        "COND_RANGE"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "approved_final_qa",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_final_qa",
+        "subUnit": "approved_final_qa",
+        "concept": "approved_final_qa",
+        "problemType": "approved_final_qa",
+        "template": "approved_final_qa",
+        "difficulty": "approved_final_qa",
+        "crossConcept": "approved_final_qa",
+        "condition": "approved_final_qa",
+        "integrationPattern": "approved_final_qa"
+      },
+      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.15:exam-final_qa-v2:legacy-direct-older-high-b0148-ji-17-02-20261212",
+      "approvalEvidence": [
+        "archive/analysis/source-only-h2-1mid-20261011/20_제일고_1학기_중간_고2_확률과통계/R1/R1.evidence.bound.meta-registration-current.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0148-ji-17-02-20261212.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0148-ji-17-02-20261212.source-review-binding.json"
+      ],
+      "subUnitConfidence": "candidate_evidence",
+      "subUnitClassificationDepth": "complete_candidate",
+      "tags": [
+        "객관식",
+        "확률"
+      ],
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과통계",
+      "primaryMethod": "인수분해하여 정수근 조건을 배수 사건으로 바꾼다.",
+      "decisiveStep": "2 또는 5의 배수를 포함배제로 세면 14+5−2=17이다.",
+      "level": "중",
+      "L1": "확률",
+      "L2": "확률의 뜻과 활용",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "확률의 뜻·기본 계산",
+      "reviewStatus": "reviewed_pass",
+      "metadataApprovalType": "FINAL_QA",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.15",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "sourceIdentity": "original/high/h2/1mid/20_제일고_1학기_중간_고2_확률과통계.js#17",
+      "approvedSourceFingerprint": "a310325accb8d2522e2329953375a5565c9a267fd3410e8f712bfc5ceec69f49",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    }
+  ],
+  "outputDigests": [
+    {
+      "path": "archive/data/meta-foundation/runtime/probability-statistics-v1.json",
+      "sha256": "3ef2fc89fddf96675f7be5c6b81644770fae40246fc924107ab3f8206d83515c"
+    },
+    {
+      "path": "archive/data/question_identity_map.json",
+      "sha256": "5bb811125a84e644718c1e55894689da99866025b4c68eaee917b2bd735ecafe"
+    },
+    {
+      "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/legacy-direct-older-high-b0148-ji-17-02-20261212.source-review-binding.json",
+      "sha256": "e03802100f4c7e7474d507ba9d38c1f3abd8c4ccfb24d7f24118607108bef177"
+    }
+  ],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 21
+}
