@@ -1,0 +1,408 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "40",
+              "denominator": "11"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "32",
+                  "denominator": "11"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "80",
+              "denominator": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "125",
+              "denominator": "121"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "100",
+                  "denominator": "121"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "20",
+                  "denominator": "11"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "sFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rightD",
+      "refs": [
+        "B",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "rightE",
+      "refs": [
+        "F",
+        "E",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "equalHypotenuses",
+        "count": 1,
+        "segments": [
+          "sBE",
+          "sCF"
+        ]
+      },
+      {
+        "id": "equalLegs",
+        "count": 2,
+        "segments": [
+          "sBD",
+          "sEC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "lengthAF",
+        "from": "A",
+        "to": "F",
+        "label": "3",
+        "style": "CURVE",
+        "value": 3,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthBE",
+        "from": "B",
+        "to": "E",
+        "label": "5",
+        "style": "CURVE",
+        "value": 5,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthCF",
+        "from": "F",
+        "to": "C",
+        "label": "5",
+        "style": "CURVE",
+        "value": 5,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "angleB",
+        "refs": [
+          "D",
+          "B",
+          "E"
+        ],
+        "value": 62.964308210587724,
+        "noLabel": true,
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "angleC",
+        "refs": [
+          "F",
+          "C",
+          "E"
+        ],
+        "value": 62.964308210587724,
+        "noLabel": true,
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "triangleBDE",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "B",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "triangleCFE",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "C",
+              "F",
+              "E"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 510
+  },
+  "caption": "합동인 직각삼각형 BDE와 CFE",
+  "accessibilityDescription": "직각삼각형 BDE와 CFE에서 빗변 BE와 CF, 직각변 BD와 CE의 길이가 각각 같다. 두 삼각형의 B와 C에 대응 각호가 있고, AC 위의 AF=3과 FC=5가 표시되어 있다.",
+  "sourceQuote": "$ED\\perp AB$이고 $FE\\perp BC$이므로 $\\triangle BDE$와 $\\triangle CFE$는 각각 $D$와 $E$가 직각이다. 두 직각삼각형의 빗변 $BE$, $CF$의 길이가 같고 한 직각변 $BD$, $CE$의 길이가 같으므로 $\\triangle BDE\\cong\\triangle CFE$ (RHS)이다.\\n대응하는 각이 같으므로 $\\angle DBE=\\angle FCE$이다. $D$는 $AB$ 위, $F$는 $AC$ 위, $E$는 $BC$ 위에 있으므로 $\\angle ABC=\\angle ACB$이다.\\n따라서 $\\overline{AB}=\\overline{AC}$이고, $\\overline{CF}=\\overline{BE}=5$이므로 $\\overline{AB}=\\overline{AF}+\\overline{FC}=3+5=8$이다. 따라서 정답은 ②이다.",
+  "sourceConditions": [
+    {
+      "id": "right-and-equal",
+      "condition": "ED는 AB에, FE는 BC에 수직이고 BE와 CF, BD와 CE의 길이가 각각 같다.",
+      "mappedTo": [
+        "rightAngles",
+        "planeMarks.equalLengths"
+      ]
+    },
+    {
+      "id": "given-lengths",
+      "condition": "AF의 길이는 3, BE의 길이는 5이다.",
+      "mappedTo": [
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    {
+      "id": "matching-angle-pair",
+      "description": "합동인 두 직각삼각형의 대응 각을 같은 호로 표시한다.",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "figureRole": "solution"
+}

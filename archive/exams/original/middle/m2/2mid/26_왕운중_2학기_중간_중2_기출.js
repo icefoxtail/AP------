@@ -327,7 +327,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "다음 $\\triangle ABC$의 변 $AC$ 위의 점 $F$에서 변 $BC$에 내린 수선의 발을 $E$라고 하고, 점 $E$에서 변 $AB$에 내린 수선의 발을 $D$라고 하자. $\\overline{BE}=\\overline{CF}$, $\\overline{BD}=\\overline{CE}$, $\\angle C=50^\\circ$, $\\overline{AF}=3$, $\\overline{BE}=5$일 때, $\\overline{AB}$의 길이는? [5점]",
+    "content": "다음 $\\triangle ABC$의 변 $AC$ 위의 점 $F$에서 변 $BC$에 내린 수선의 발을 $E$라고 하고, 점 $E$에서 변 $AB$에 내린 수선의 발을 $D$라고 하자. $\\overline{BE}=\\overline{CF}$, $\\overline{BD}=\\overline{CE}$, $\\overline{AF}=3$, $\\overline{BE}=5$일 때, $\\overline{AB}$의 길이는? [5점]",
     "choices": [
       "$6$",
       "$8$",
@@ -336,7 +336,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "$BE=CF$, $BD=CE$이고 $ED\\perp AB$, $FE\\perp BC$이므로 직각삼각형 $BDE$와 $CEF$는 RHS 합동이다. 따라서 $\\angle B=\\angle C=50^\\circ$이다. 그러므로 $AB=AC$이고, $AC=AF+FC=3+5=8$이므로 $AB=8$이다. 정답은 ②.",
+    "solution": "$ED\\perp AB$이고 $FE\\perp BC$이므로 $\\triangle BDE$와 $\\triangle CFE$는 각각 $D$와 $E$가 직각이다. 두 직각삼각형의 빗변 $BE$, $CF$의 길이가 같고 한 직각변 $BD$, $CE$의 길이가 같으므로 $\\triangle BDE\\cong\\triangle CFE$ (RHS)이다.\\n대응하는 각이 같으므로 $\\angle DBE=\\angle FCE$이다. $D$는 $AB$ 위, $F$는 $AC$ 위, $E$는 $BC$ 위에 있으므로 $\\angle ABC=\\angle ACB$이다.\\n따라서 $\\overline{AB}=\\overline{AC}$이고, $\\overline{CF}=\\overline{BE}=5$이므로 $\\overline{AB}=\\overline{AF}+\\overline{FC}=3+5=8$이다. 따라서 정답은 ②이다.",
     "sourceQuestionNo": "5",
     "displayNo": "5",
     "sourceOrdinal": 5,
@@ -371,13 +371,14 @@ window.questionBank = [
     "curriculum": "2022",
     "tagConfidence": "approved_final_qa",
     "tagStatus": "reviewed_pass",
-    "image": "assets/images/26_왕운중_2학기_중간_중2_기출/q005_visual.png",
-    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_기출/q5-solution.svg",
-    "solutionImageAlt": "해설 그림: 직각삼각형 BDE와 CEF에서 BE=CF, BD=CE 눈금과 ∠B=∠C=50°를 표시하고, AC 위에 AF=3, FC=5 길이를 나타내어 AC=AF+FC임을 보인 그림",
-    "solutionImageCaption": "BE=CF, BD=CE로 두 직각삼각형이 합동이므로 ∠B=∠C이고 AC=AF+FC이다.",
+    "image": "assets/images/26_왕운중_2학기_중간_중2_기출/q5-protocol-problem.svg",
+    "imageAlt": "삼각형 ABC의 변 AB, BC, CA에 각각 D, E, F가 있다. ED는 AB와, FE는 BC와 수직이다. 같은 눈금으로 BE와 CF, BD와 CE를 짝지었으며 AF=3, BE=5가 표시되어 있다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_기출/q5-protocol-solution.svg",
+    "solutionImageAlt": "직각삼각형 BDE와 CFE에서 빗변 BE와 CF, 직각변 BD와 CE의 길이가 각각 같다. 두 삼각형의 B와 C에 대응 각호가 있고, AC 위의 AF=3과 FC=5가 표시되어 있다.",
+    "solutionImageCaption": "빗변과 한 직각변의 길이가 각각 같아 두 직각삼각형이 합동이다. B와 C의 각이 같으므로 AB=AC=AF+FC이다.",
     "solutionImageSize": "medium",
     "primaryMethod": "RHS 합동 후 이등변삼각형 역성질",
-    "decisiveStep": "BDE≅CEF에서 B=C를 얻고 AB=AC=AF+FC로 환산한다."
+    "decisiveStep": "BDE≅CFE에서 B와 C의 각이 같으므로 AB=AC이고, AC=AF+FC로 계산한다."
   },
   {
     "id": 6,
