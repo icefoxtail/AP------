@@ -858,8 +858,8 @@ window.questionBank = [
     "subUnit": "지수함수의 활용",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "problemTypeKey": null,
-    "templateKey": null,
+    "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
+    "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY",
     "crossConceptKeys": [],
     "conditionKeys": [
       "COND_POSITIVE",
