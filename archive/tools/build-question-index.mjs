@@ -210,7 +210,9 @@ function normalizeExamYear(value) {
 function isProductionExamRelativePath(relativePath) {
     const normalized = normalizePath(relativePath);
     return /^(?:original|similar|types)\//.test(normalized)
-        || /^textbooks\/[^/]+\/[^/]+\.js$/.test(normalized);
+        || /^textbooks\/[^/]+\/[^/]+\.js$/.test(normalized)
+        // 중첩 교재는 등록된 경로가 정본이다. 이전 출판사 폴더에 남은 사본은 중복 색인하지 않는다.
+        || (/^textbooks\/(?:[^/]+\/){2,}[^/]+\.js$/.test(normalized) && metaByFile.has(normalized));
 }
 
 function assertDbSourceParity(examFiles, dbExams) {
@@ -239,12 +241,12 @@ function assertDbSourceParity(examFiles, dbExams) {
  * 인덱스 대상 시험지 파일 수집.
  *
  * 정합성 기준(SCOPE): production(original/similar/types) 및 명시 등록된
- * 교과서(textbooks/<book>/<title>.js) JS만 인덱싱한다.
+ * 교과서(textbooks/<book>/…/<title>.js) JS만 인덱싱한다.
  * test-fixtures 및 기타 보조 폴더는 제외하고, DB와 source 파일 집합이
  * 정확히 일치하지 않으면 fail-closed 한다.
  *   - 외부 교재 문제은행 중 db.js에 등록되지 않은 파일과 미추적 *_pro.js
  *     드래프트는 정식 아카이브가 아니므로 제외한다.
- *   - textbook 경로는 위의 한 단계 교재 폴더 규칙과 db.js 등록으로 제한한다.
+ *   - textbook 경로는 교재 폴더 아래의 하위 폴더까지 포함하고 db.js 등록을 대조한다.
  * git 사용 불가 환경에서는 같은 production 경로 규칙으로 디렉터리를 순회한다.
  */
 function getTrackedExamFiles() {
@@ -499,6 +501,7 @@ const index = finalRecords.map(r => ({
     subUnitClassificationDepth: r.subUnitClassificationDepth,
     course: r.course,
     level: r.level,
+    sourceDifficultyBucket: r.sourceDifficultyBucket,
     questionType: r.questionType,
     tags: r.tags,
     hasImage: r.hasImage,
@@ -585,7 +588,7 @@ function listExamples(items) {
 // ---- question-index-report.md ----
 const reportMd = `# question-index 생성 리포트
 
-- 인덱싱 범위(SCOPE): ${report.scope} (git 등재 시험지만; textbook 교재은행·미추적 _pro 드래프트 제외)
+- 인덱싱 범위(SCOPE): ${report.scope} (git 등재 시험지만; 등록 교과서 하위 폴더 포함, 미추적 _pro 드래프트 제외)
 - 시험지 수(db.js): ${report.dbExamCount}
 - 시험지 파일 수: ${report.examFileCount}
 - 원본 문항 수(중복 제거 전): ${report.sourceQuestionCount}
@@ -698,7 +701,7 @@ const auditMd = `# question-index 데이터 정합성 감사 (PHASE 4.5)
 - 생성기: archive/tools/build-question-index.mjs
 - 인덱싱 범위(SCOPE): ${report.scope}
   - git 버전관리에 등재된 시험지 JS만 인덱싱(${report.examFileCount}파일).
-  - 교과서 파일은 \`textbooks/<book>/<title>.js\` 경로와 db.js의 명시 등록이 모두 있을 때만 포함한다.
+  - 교과서 파일은 \`textbooks/<book>/…/<title>.js\` 경로와 db.js의 명시 등록이 모두 있을 때만 포함한다.
   - DB 미등록 교재 파일과 미추적 _pro 드래프트는 제외한다.
 - 공식 마스터 키 수: ${OFFICIAL_KEYS.size} (중등 23 + H22 56 + H15 64)
 - 원본 문항 수: ${report.sourceQuestionCount}

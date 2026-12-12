@@ -172,7 +172,11 @@ test('권 제목은 교사가 읽어 내용을 아는 이름이다', () => {
   const single = core.buildSelectionPapers([{ unitKey: KEYS[1], step: 2 }], { units });
   assert.equal(single.papers.length >= 1, true);
   assert.match(single.papers[0].title, /^함수 · 2단계/);
-  const odd = core.buildSelectionPapers([{ unitKey: KEYS[0], step: 1 }, { unitKey: KEYS[0], step: 3 }, { unitKey: KEYS[0], step: 'none' }], { units });
+  // 실제 미지정 문항이 모두 복구된 경우에도 미지정이 섞인 제목을 검사한다.
+  const mixed = units.map(unit => unit.key !== KEYS[0] ? unit : { ...unit, selectableRecords: [...unit.selectableRecords,
+    { sourceFile: 'original/high/h1/1mid/25_missing.js', sourceOrdinal: 1, id: 1, mappedUnitKey: unit.key }
+  ] });
+  const odd = core.buildSelectionPapers([{ unitKey: KEYS[0], step: 1 }, { unitKey: KEYS[0], step: 3 }, { unitKey: KEYS[0], step: 'none' }], { units: mixed });
   assert.match(odd.papers[0].title, /^명제 · 1·3단계 · 단계 미지정/);
 });
 
