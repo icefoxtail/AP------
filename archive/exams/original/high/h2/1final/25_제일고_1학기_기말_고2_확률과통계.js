@@ -507,7 +507,7 @@ window.questionBank = [
       "기출"
     ],
     "wide": false,
-    "content": "다음은 $A$팀, $B$팀과의 농구 챔피언 결정전 진행에 관한 설명이다. $A$팀이 5차전에서 최종 우승할 확률은? (4.1점)<br><div class=\"note-box\" style=\"border:1.5px solid #333; border-radius:6px; padding:8px 10px; margin:8px 0; background:#fff;\">(가) 매 경기에는 무승부는 없고, 먼저 3승을 거둔 팀이 최종 우승을 하게 된다.<br>(나) $A$팀이 $B$팀을 이길 확률은 $\\dfrac{1}{3}$이다.</div>",
+    "content": "다음은 $A$팀, $B$팀과의 농구 챔피언 결정전 진행에 관한 설명이다. $A$팀이 5차전에서 최종 우승할 확률은? (4.1점)<br><div class=\"note-box\" style=\"border:1.5px solid #333; border-radius:6px; padding:8px 10px; margin:8px 0; background:#fff;\">(가) 매 경기에는 무승부는 없고, 먼저 3승을 거둔 팀이 최종 우승을 하게 된다.<br>(나) 매 경기에서 $A$팀이 $B$팀을 이길 확률은 $\\dfrac{1}{3}$이고, 각 경기의 승패는 서로 독립이다.</div>",
     "choices": [
       "$\\dfrac{2}{27}$",
       "$\\dfrac{8}{81}$",
@@ -516,7 +516,7 @@ window.questionBank = [
       "$\\dfrac{14}{81}$"
     ],
     "answer": "②",
-    "solution": "[확률 모형] 각 경기에서 $A$팀의 승률을 $\\dfrac13$로 두고 경기 결과를 서로 독립으로 해석한다. 한 경기의 승률만으로는 5차전까지의 승패 흐름이 정해지지 않는다.\n[키포인트] 5차전에서 우승하려면 4차전까지 2승 2패이고 5차전을 이겨야 한다.\n1단계: 처음 4경기에서 $A$팀이 정확히 2승 2패를 할 확률은 ${}_{4}C_{2}(\\dfrac{1}{3})^2(\\dfrac{2}{3})^2$이다.\n2단계: 5차전에서 $A$팀이 이길 확률 $\\dfrac{1}{3}$을 곱하면 ${}_{4}C_{2}(\\dfrac{1}{3})^2(\\dfrac{2}{3})^2\\cdot\\dfrac{1}{3}=6\\cdot\\dfrac{1}{9}\\cdot\\dfrac{4}{9}\\cdot\\dfrac{1}{3}=\\dfrac{8}{81}$이다.\n따라서 독립 모형에서 답은 ②이다.",
+    "solution": "[확률 모형] 매 경기에서 $A$팀의 승률은 $\\dfrac13$이고 경기 결과는 서로 독립이다.\n[키포인트] 5차전에서 우승하려면 4차전까지 2승 2패이고 5차전을 이겨야 한다.\n1단계: 처음 4경기에서 $A$팀이 정확히 2승 2패를 할 확률은 ${}_{4}C_{2}(\\dfrac{1}{3})^2(\\dfrac{2}{3})^2$이다.\n2단계: 5차전에서 $A$팀이 이길 확률 $\\dfrac{1}{3}$을 곱하면 ${}_{4}C_{2}(\\dfrac{1}{3})^2(\\dfrac{2}{3})^2\\cdot\\dfrac{1}{3}=6\\cdot\\dfrac{1}{9}\\cdot\\dfrac{4}{9}\\cdot\\dfrac{1}{3}=\\dfrac{8}{81}$이다.\n따라서 정답은 ②이다.",
     "image": "",
     "examId": "25_제일고_1학기_기말_고2_확률과통계",
     "sourceQuestionNo": "15",
