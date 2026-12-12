@@ -26,7 +26,7 @@
 
   const GROUPS_SCHEMA = 'archive2-subunit-groups-v1';
   const GROUPS_URL = 'data/archive2-subunit-groups.json';
-  const GROUPS_VERSION = '20261212-algebra-1';
+  const GROUPS_VERSION = '20261213-geometry-1';
   // 고등: 묶음에 못 넣은 문항, 중등: 중단원을 정할 수 없는 문항이 가는 한 줄.
   const NONE_KEY = '__none__';
   const MIDDLE_NONE_NAME = '중단원 미지정';

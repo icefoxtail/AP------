@@ -33,7 +33,7 @@ const APMS_QF_FEATURES = Object.freeze([
     { id: 'schedule',   label: '일정',             hint: '시험·학사 일정',         roles: ['admin', 'teacher'], markers: ['openExamScheduleModal'],   keywords: ['일정', '일정관리', '시험일정', '학사일정', '달력', '캘린더'] },
     { id: 'material',   label: '수업자료',         hint: '수업자료·오답 자료',     roles: ['teacher'],          markers: ['openStudyMaterialWrongCenter'], keywords: ['수업자료', '자료', '학습자료'] },
     { id: 'vault',      label: '시험지 보관함',    hint: '시험지 만들기·보관',     roles: ['teacher'],          markers: ['assessment-mvp.html'],     keywords: ['시험지', '시험지보관함', '보관함', '출제', '출력'] },
-    { id: 'archive',    label: '아카이브',         hint: '기출 자료실',            roles: ['admin'],            markers: ['openDashboardArchiveWindow'], keywords: ['아카이브', '기출', '기출문제', '자료실'] },
+    { id: 'archive',    label: '아카이브',         hint: '기출 자료실',            roles: ['admin', 'teacher'], markers: ['archive/workspace.html'], keywords: ['아카이브', '기출', '기출문제', '자료실'] },
     { id: 'playground', label: '도형·함수 실험실', hint: '도형 실험',              roles: ['admin', 'teacher'], markers: ['playground/index.html'],   keywords: ['도형', '함수', '실험실', '도형실험실', '그래프'] },
     { id: 'report',     label: '출제 결과 상담',     hint: '시험별 학생 상담지', roles: ['admin', 'teacher'], markers: ['ArchiveCounselCenter.open'], keywords: ['출제결과', '시험상담', '리포트', '리포트센터', '기말 상담'] },
     { id: 'school',     label: '학교성적',         hint: '학교 시험 성적',         roles: ['teacher'],          markers: ['openSchoolExamLedger'],    keywords: ['학교성적', '내신', '학교시험', '성적표'] },
@@ -311,7 +311,7 @@ const APMS_QF_RUNNERS = {
     vault: () => window.open(typeof appendArchiveSessionToUrlForUi === 'function'
         ? appendArchiveSessionToUrlForUi('../archive/assessment/assessment-mvp.html')
         : '../archive/assessment/assessment-mvp.html', '_blank', 'noopener'),
-    archive: () => apmsQfCall('openDashboardArchiveWindow', [], '아카이브'),
+    archive: () => window.open(appendArchiveSessionToUrlForUi('../archive/workspace.html'), '_blank', 'noopener'),
     playground: () => window.open('./playground/index.html', '_blank', 'noopener'),
     report: () => {
         if (window.ArchiveCounselCenter) return window.ArchiveCounselCenter.open();
