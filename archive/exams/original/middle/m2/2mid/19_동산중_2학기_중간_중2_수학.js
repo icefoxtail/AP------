@@ -594,7 +594,7 @@ window.examData = {
       "$30\\text{cm}$"
     ],
     "answer": "",
-    "solution": "",
+    "solution": "평행사변형에서 두 대각선은 서로를 이등분하므로 $\\overline{\\mathrm{AO}}=4\\,\\mathrm{cm}$, $\\overline{\\mathrm{OD}}=6\\,\\mathrm{cm}$이다. 마주 보는 변의 길이는 같으므로 $\\overline{\\mathrm{AD}}=10\\,\\mathrm{cm}$이다.\n그런데 $\\overline{\\mathrm{AO}}+\\overline{\\mathrm{OD}}=\\overline{\\mathrm{AD}}$여서 세 점은 일직선 위에 놓인다. 원지의 길이 조건으로는 삼각형 $\\mathrm{AOD}$가 성립하지 않는다.\n원답안의 ② $20\\,\\mathrm{cm}$는 세 길이의 합이다.",
     "curriculum": "2015",
     "standardCourse": "중2 수학",
     "problemTypeKey": "PT_QUADRILATERAL_PROPERTIES",
@@ -621,11 +621,7 @@ window.examData = {
       "l4": "평행사변형의 대각선 성질"
     },
     "primaryMethod": "대각선의 이등분과 대변 길이",
-    "decisiveStep": "AO,OD를 각각 대각선의 절반으로 읽고 AD=BC를 써 세 변을 더하는 형식이다.",
-    "solutionImage": "assets/images/19_동산중_2학기_중간_중2_수학/q15-solution.svg",
-    "solutionImageAlt": "해설 그림: 평행사변형 ABCD의 두 대각선이 점 O에서 만나고, 선분 AO와 OD에 각각 4와 6, 변 BC와 AD에 10이 표시되어 있다.",
-    "solutionImageCaption": "평행사변형의 두 대각선은 서로 다른 것을 이등분하므로 AO=AC/2=4cm이고 OD=BD/2=6cm이다. 또 AD=BC=10cm이므로 삼각형 AOD의 둘레의 길이는 4+6+10=20cm이다. 따라서 답은 ②이다.",
-    "solutionImageSize": "full"
+    "decisiveStep": "AO,OD를 각각 대각선의 절반으로 읽고 AD=BC를 써 세 변을 더하는 형식이다."
   },
   {
     "id": 16,
