@@ -61049,22 +61049,22 @@ window.mainDB = {
       "subject": "수학",
       "contentType": "기출",
       "qCount": 24,
-      "rangeStartUnitKey": "M2-08",
-      "rangeStartUnit": "확률",
-      "rangeStartUnitOrder": 8,
-      "rangeEndUnitKey": "M2-08",
-      "rangeEndUnit": "확률",
-      "rangeEndUnitOrder": 8,
+      "rangeStartUnitKey": "M2-06",
+      "rangeStartUnit": "도형의 닮음",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M2-07",
+      "rangeEndUnit": "피타고라스 정리",
+      "rangeEndUnitOrder": 7,
       "courseRanges": [
         {
           "standardCourse": "중2 수학",
           "courseCode": "M2",
-          "rangeStartUnitKey": "M2-08",
-          "rangeStartUnit": "확률",
-          "rangeStartUnitOrder": 8,
-          "rangeEndUnitKey": "M2-08",
-          "rangeEndUnit": "확률",
-          "rangeEndUnitOrder": 8
+          "rangeStartUnitKey": "M2-06",
+          "rangeStartUnit": "도형의 닮음",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M2-07",
+          "rangeEndUnit": "피타고라스 정리",
+          "rangeEndUnitOrder": 7
         }
       ],
       "primaryStandardCourse": "중2 수학"
