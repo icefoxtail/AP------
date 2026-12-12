@@ -400,7 +400,7 @@ window.questionBank = [
       "무리수",
       "순환소수제곱근"
     ],
-    "content": "&lt;보기&gt; 중에서 무리수인 것을 모두 찾으면? [3점]<div class='box'>ㄱ. $\\sqrt{25}$ &nbsp;&nbsp;&nbsp;&nbsp; ㄴ. $\\sqrt{0.\\dot{1}}$ &nbsp;&nbsp;&nbsp;&nbsp; ㄷ. $3\\sqrt{5}$<br>ㄹ. $\\sqrt{2.\\dot{6}}$ &nbsp;&nbsp;&nbsp;&nbsp; ㅁ. $\\sqrt{6} - 2$ &nbsp;&nbsp;&nbsp;&nbsp; ㅂ. $\\sqrt{20} - 2\\sqrt{5}$</div>",
+    "content": "보기 중에서 무리수인 것을 모두 찾으면? [3점]<div class='box'>ㄱ. $\\sqrt{25}$ &nbsp;&nbsp;&nbsp;&nbsp; ㄴ. $\\sqrt{0.\\dot{1}}$ &nbsp;&nbsp;&nbsp;&nbsp; ㄷ. $3\\sqrt{5}$<br>ㄹ. $\\sqrt{2.\\dot{6}}$ &nbsp;&nbsp;&nbsp;&nbsp; ㅁ. $\\sqrt{6} - 2$ &nbsp;&nbsp;&nbsp;&nbsp; ㅂ. $\\sqrt{20} - 2\\sqrt{5}$</div>",
     "choices": [
       "ㄱ, ㄷ, ㅁ",
       "ㄴ, ㄷ, ㅁ",

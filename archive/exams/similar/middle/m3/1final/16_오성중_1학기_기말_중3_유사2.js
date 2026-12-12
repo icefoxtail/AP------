@@ -218,7 +218,7 @@ window.questionBank = [
       "인수분해"
     ],
     "wide": false,
-    "content": "<보기> 중 $42.5^2 - 2 \\times 42.5 \\times 12.5 + 12.5^2$을 계산하는 가장 알맞은 인수분해 공식은? (단, $a \\ne b$) [4.2점]\n\n<보기> ㄱ. $a^2 + 2ab + b^2 = (a + b)^2$ ㄴ. $a^2 - b^2 = (a + b)(a - b)$ ㄷ. $x^2 + (a + b)x + ab = (x + a)(x + b)$ ㄹ. $acx^2 + (ad + bc)x + bd = (ax + b)(cx + d)$ ㅁ. $a^2 - 2ab + b^2 = (a - b)^2$",
+    "content": "보기 중 $42.5^2 - 2 \\times 42.5 \\times 12.5 + 12.5^2$을 계산하는 가장 알맞은 인수분해 공식은? (단, $a \\ne b$) [4.2점]\n\n<보기> ㄱ. $a^2 + 2ab + b^2 = (a + b)^2$ ㄴ. $a^2 - b^2 = (a + b)(a - b)$ ㄷ. $x^2 + (a + b)x + ab = (x + a)(x + b)$ ㄹ. $acx^2 + (ad + bc)x + bd = (ax + b)(cx + d)$ ㅁ. $a^2 - 2ab + b^2 = (a - b)^2$",
     "choices": [
       "ㄱ",
       "ㄴ",

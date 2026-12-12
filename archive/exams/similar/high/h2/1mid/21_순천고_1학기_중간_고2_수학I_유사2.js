@@ -857,7 +857,7 @@ window.questionBank = [
       "삼각함수의 그래프"
     ],
     "wide": false,
-    "content": "<보기>에서 임의의 실수 $x$에 대하여 $$f(x) = f(-x), \\qquad f(2 + x) = f(2 - x)$$ 를 만족시키는 함수만을 있는 대로 고른 것은?\n\n<보기> ㄱ. $f(x) = -\\cos\\left(\\frac{\\pi}{2}x + \\frac{\\pi}{2}\\right)$ ㄴ. $f(x) = \\left|4\\tan\\left(\\pi x - \\frac{\\pi}{2}\\right)\\right|$ ㄷ. $f(x) = 3\\sin\\left(\\pi x - \\frac{\\pi}{2}\\right)$",
+    "content": "보기에서 임의의 실수 $x$에 대하여 $$f(x) = f(-x), \\qquad f(2 + x) = f(2 - x)$$ 를 만족시키는 함수만을 있는 대로 고른 것은?\n\n<보기> ㄱ. $f(x) = -\\cos\\left(\\frac{\\pi}{2}x + \\frac{\\pi}{2}\\right)$ ㄴ. $f(x) = \\left|4\\tan\\left(\\pi x - \\frac{\\pi}{2}\\right)\\right|$ ㄷ. $f(x) = 3\\sin\\left(\\pi x - \\frac{\\pi}{2}\\right)$",
     "choices": [
       "ㄱ",
       "ㄴ",
