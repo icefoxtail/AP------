@@ -71,7 +71,7 @@
     <script src="native_print.js?v=20261119.1"></script>
     <script src="archive-data-delivery.js?v=20261208-r2-data-1"></script>
     <script src="archive-asset-base.js?v=20261110-teacher-copy-1"></script>
-    <script src="exam-display-title.js?v=20261123-korean-titles-1"></script>
+    <script src="exam-display-title.js?v=20261213-subject-fallback"></script>
     <script src="student-svg-refresh.js?v=1"></script>
     <script src="js/ap-table-engine.js?v=20261109-ap-table-1"></script>
     <script src="render-text.js?v=20261129-solution-chunks-1"></script>
@@ -3343,7 +3343,15 @@ if (window.APCommonFastRuntime?.isAvailable() && new URLSearchParams(location.se
             if (intent.type === 'HEADER_CHANGE') state.printHeaderOptions = mixerSourceAdapter.normalizePrintHeaderOptions({ ...state.printHeaderOptions, ...intent.payload.header });
             if (mixerSourceAdapter.isQrSolutionMode()) state.mode = 'sol';
         },
-        prepareState(state) { if (!Array.isArray(state.data) || !state.data.length) throw Error('INVALID_MIXED_SOURCE'); },
+        async prepareState(state, ctx, committed) {
+            if (!Array.isArray(state.data) || !state.data.length) throw Error('INVALID_MIXED_SOURCE');
+            // A discarded staging page can still be loading fonts for the document.
+            // Settle them before the host revalidates the still-visible snapshot.
+            if (ctx.intentType === 'MODE_CHANGE' && state.mode === committed?.mode &&
+                document.fonts?.status === 'loading') {
+                await window.APRenderLoop.fontsReady(document);
+            }
+        },
         createBuild: createMixerSourceAdapter,
         commit: mixerSourceAdapter.commitState,
         finalize: mixerSourceAdapter.finalizeState,

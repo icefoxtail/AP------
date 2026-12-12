@@ -86,11 +86,11 @@
           {
             title: "선생님이 낸 오답 클리닉",
             lines: [
-              "아래 **학습 기록 · 오답 복습**을 누르고 **오답 클리닉**을 고르세요.",
+              "**내 오답노트**를 누르고 **오답 클리닉**을 고르세요.",
               "선생님이 보낸 문제·정답·해설을 보고, 다시 틀린 번호를 체크해 저장합니다.",
               "이 체크는 시험 제출과 따로 저장돼요."
             ],
-            action: { label: "단추 보기", targets: [{ sel: ".portal-more-entry", hint: "오답 클리닉·수업자료 오답은 여기서 열어요." }] }
+            action: { label: "단추 보기", targets: [{ sel: '[data-portal-feature="wrong-notebook"]', hint: "내 오답노트에서 오답 클리닉을 열어요." }] }
           },
           {
             title: "학습 플래너와 실험실",
@@ -104,8 +104,8 @@
         tour: [
           { sel: '[data-portal-feature="exams"]', text: "**내 시험지**에서 시험지를 풀고 틀린 번호를 제출해요." },
           { sel: "#student-portal-omr-home-section", text: "**최근 시험지**를 여기서 바로 이어 할 수 있어요." },
-          { sel: '[data-portal-feature="wrong-notebook"]', text: "틀린 문제는 **내 오답노트**에 모여요." },
-          { sel: ".portal-more-entry", text: "선생님이 낸 **오답 클리닉**은 여기를 눌러 찾아요." }
+          { sel: '[data-portal-feature="wrong-notebook"]', text: "**내 오답노트**에서 틀린 문제를 모아 보고 선생님이 낸 **오답 클리닉**을 열어요." },
+          { sel: '[data-portal-feature="planner"]', text: "**학습 플래너**에서 오늘의 계획과 공부 시간을 확인해요." }
         ]
       },
       "omr-list": {

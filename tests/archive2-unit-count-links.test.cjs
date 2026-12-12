@@ -34,19 +34,27 @@ test('the reported empty middle1 units count their existing questions without in
     const expectedUnits = authorizedUnits(data, filters);
     let nonemptyUnits = 0;
     for (const label of labels) {
-      const target = scopes.find(s => s.basicScope && s.L2 === label);
+      const targets = scopes.filter(s => s.basicScope && s.L2 === label);
       const expected = expectedUnits.get(label) || new Set();
       if (!expected.size) {
-        assert.equal(target, undefined, `${curriculumKey || 'all'} ${label} has no authorized rows to display`);
+        assert.equal(targets.length, 0, `${curriculumKey || 'all'} ${label} has no authorized rows to display`);
         continue;
       }
       nonemptyUnits += 1;
-      assert.ok(target, label);
-      assert.equal(target.count, expected.size, `${curriculumKey || 'all'} ${label}`);
-      assert.equal(target.scopeQuestionUids.length, expected.size);
-      assert.deepEqual(new Set(target.scopeQuestionUids), expected);
-      if (curriculumKey)
-        assert.ok(target.scopeQuestionUids.every(uid => data.records.find(r => r.questionUid === uid).curriculumKey === curriculumKey));
+      // 같은 이름이라도 통합 승인 전에는 교육과정별로 표시한다. 합계와 각 줄을 모두 검증한다.
+      assert.ok(targets.length, label);
+      assert.equal(new Set(targets.map(target => target.label)).size, targets.length);
+      const uids = targets.flatMap(target => target.scopeQuestionUids);
+      assert.equal(uids.length, expected.size, label);
+      assert.deepEqual(new Set(uids), expected);
+      for (const target of targets) {
+        assert.equal(target.count, target.scopeQuestionUids.length);
+        assert.ok(target.count > 0);
+        const curriculum = curriculumKey || target.label.match(/ · (2015|2022)$/)?.[1];
+        if (targets.length > 1) assert.ok(curriculum, target.label);
+        if (curriculum)
+          assert.ok(target.scopeQuestionUids.every(uid => data.records.find(r => r.questionUid === uid).curriculumKey === curriculum));
+      }
     }
     assert.ok(nonemptyUnits > 0, `${curriculumKey || 'all'} has eligible rows in the tested units`);
   }
@@ -116,12 +124,38 @@ test('solid measurement selection, school restriction and original source restor
   } finally { global.document = previousDocument; global.fetch = previousFetch; }
 });
 
+function approvedStatisticsRecord(data) {
+  const authority = data.canonicalAuthority;
+  const record = data.records.find(row => row.sourceGrade === '중1' && row.curriculumKey === '2022' &&
+    row.metaBinding === 'text' && row.L2 === '대푯값' &&
+    authority.assignmentsByUid[row.questionUid]?.some(a => a.store === 'question_metadata+basic_scope_parent_links'));
+  assert.ok(record, '승인된 대푯값 수동 연결이 필요하다');
+  return record;
+}
+
 test('manual statistics links require the approved text binding and original grade, and quality holds remain excluded', async () => {
   const { data } = await liveCatalog();
   const authority = data.canonicalAuthority;
   const parent = record => core.basicScopeParent(record, data.basicScopeLinks, authority);
-  const median = data.records.find(r => r.sourceFile.includes('25_연향중_2학기_기말_중1') && r.sourceOrdinal === 18);
-  assert.ok(median);
+  const original = data.records.find(r => r.sourceFile.includes('25_연향중_2학기_기말_중1') && r.sourceOrdinal === 18);
+  assert.ok(original);
+  const oldFingerprint = original.metadataAssignmentEvidence.assignmentFingerprint;
+  if (original.assignmentFingerprint !== oldFingerprint) {
+    const { approvedTextRevision, textFingerprint, loadRebinds } = await import('../archive/tools/meta-foundation/text-binding-lib.mjs');
+    const root = path.resolve(__dirname, '..');
+    const bank = source.evaluate(fs.readFileSync(path.join(root, 'archive/exams', original.sourceFile), 'utf8'), original.sourceFile);
+    const question = bank[original.sourceOrdinal - 1];
+    assert.equal(original.assignmentFingerprint, await core.Canonical.assignmentFingerprint(question));
+    const revision = approvedTextRevision(loadRebinds(root), { uid: original.questionUid, anchorFp: oldFingerprint,
+      currentTextFp: textFingerprint(question), sourceFile: original.sourceFile, sourceOrdinal: original.sourceOrdinal });
+    assert.equal(revision?.edit, 'format');
+    assert.equal(revision.family, 'B');
+    assert.equal(parent({ ...original, assignmentFingerprint: oldFingerprint }), null, '기존 연향중 18번의 낡은 연결은 허용하지 않는다');
+  }
+  assert.equal(parent(original)?.L2, '대푯값');
+  assert.equal(parent(original)?.grade, '중1');
+  assert.equal(parent({ ...original, sourceGrade: '고1' }), null);
+  const median = approvedStatisticsRecord(data);
   assert.equal(parent(median)?.L2, '대푯값');
   assert.equal(parent({ ...median, assignmentFingerprint: 'changed' }), null);
   assert.equal(parent({ ...median, sourceGrade: '고1' }), null);
@@ -135,7 +169,7 @@ test('manual statistics links require the approved text binding and original gra
 test('frozen papers keep their original source ranges when display scope keys have changed', async () => {
   const { data } = await liveCatalog();
   const app = workspace({ grade: '중1', curriculumKey: '2022' }, data);
-  const median = data.records.find(r => r.sourceFile.includes('25_연향중_2학기_기말_중1') && r.sourceOrdinal === 18);
+  const median = approvedStatisticsRecord(data);
   const oldPath = core.pathKey(median, 4);
   app.state.scopes = ['scope-previous-자료의정리와해석-자료의해석-2022'];
   app.state.rows = [{ id: 'previous', paths: [oldPath], count: 1 }];

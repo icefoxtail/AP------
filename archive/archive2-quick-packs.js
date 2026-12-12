@@ -1,7 +1,7 @@
 /* 빠른 평가의 "준비된 평가지" 구역 (2026-11-19).
    시험지 보관함(assessment/assessment-mvp.html)에 있던 완성된 평가팩(중간·기말·모의고사)을 빠른 평가 화면 안에서
    쓴다. 단원평가 팩은 즉석 조립(소단원·중단원 평가)과 겹치고 진단평가는 즉석 조립 상품으로 만들어져서 이 구역에 넣지 않는다(자료 파일에는 그대로 있고 옛 보관함 화면이 연다). 즉석 조립(5분·소단원·중단원·종합 평가)과 같은 화면에서 "준비된 문항으로 평가 한 장을 뽑아 출제"하는 일을 한다.
-   - 구역은 닫힌 채로 시작한다. 열 때만 공용 코드(assessment/assessment-pack-core.js)와 팩 자료 파일 2개(합쳐 3.5MB)를 받는다.
+   - 구역은 닫힌 채로 시작한다. 열 때 공용 코드(클리닉과 공유)와 팩 자료 파일 2개(합쳐 3.5MB)를 받는다.
      빠른 평가의 첫 화면은 이 파일(작은 표시·로드 담당)만 더 받는다.
    - 시험지 확인·정답·해설은 보관함과 같은 mixed_engine 출력(같은 키, 같은 packId 대체), 출제는 보관함과 같은 출제 패널 경로다
      (같은 MIXED 키 assessment_<팩>_<해시>, pack_id·pack_hash). 그 로직은 공용 코드 하나를 두 화면이 같이 쓴다.
@@ -15,10 +15,10 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  const CORE_SRC = "assessment/assessment-pack-core.js?v=20261119-pack-core-1";
+  const CORE_SRC = "assessment/assessment-pack-core.js?v=20261203.1";
   const PACK_SOURCES = [
-    { src: "assessment/assessment-packs-1sem.generated.js", required: true },
-    { src: "assessment/assessment-packs-2sem-final-mock.generated.js", required: false },
+    { src: "assessment/assessment-packs-1sem.generated.js", globalName: "APMATH_ASSESSMENT_PACKS_1SEM", required: true },
+    { src: "assessment/assessment-packs-2sem-final-mock.generated.js", globalName: "APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL", required: false },
   ];
   const ANALYSIS_PATH = "assessment/assessment-analysis.html";
   // 탭 이름(자료의 category 이름 → 화면 이름). 모의고사 category 이름은 공용 코드가 가진다.
@@ -43,16 +43,31 @@
       doc().head.appendChild(script);
     });
   }
-  // 공용 코드와 팩 자료를 이 구역을 열 때 처음 한 번만 받는다. 실패하면 다시 시도할 수 있다(상태를 error로 둔다).
+  // 클리닉도 평가팩이 포함된 시험을 열면 같은 스크립트 요청을 쓴다.
+  let coreRequest = null;
+  function ensureCore() {
+    if (root.AssessmentPackCore) return Promise.resolve(root.AssessmentPackCore);
+    if (!coreRequest) {
+      coreRequest = loadScript(CORE_SRC).then(() => {
+        if (!root.AssessmentPackCore) throw new Error("assessment pack core unavailable");
+        return root.AssessmentPackCore;
+      }).finally(() => { coreRequest = null; });
+    }
+    return coreRequest;
+  }
+  // 팩 자료는 이 구역을 열 때 처음 한 번만 받는다. 실패하면 다시 시도할 수 있다(상태를 error로 둔다).
   function ensureLoaded() {
     if (state.status === "ready") return Promise.resolve();
     if (loading) return loading;
     state.status = "loading";
     loading = (async () => {
       try {
-        if (!root.AssessmentPackCore) await loadScript(CORE_SRC);
-        await Promise.all(PACK_SOURCES.map((source) => loadScript(source.src).catch((error) => { if (source.required) throw error; })));
-        const Core = root.AssessmentPackCore;
+        const Core = await ensureCore();
+        await Promise.all(PACK_SOURCES.map(async (source) => {
+          if (Array.isArray(root[source.globalName]?.packs)) return;
+          try { await loadScript(source.src); }
+          catch (error) { if (source.required) throw error; }
+        }));
         state.data = Core.mergeData(root.APMATH_ASSESSMENT_PACKS_1SEM, root.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL);
         state.packs = shownPacks(state.data.packs);
         if (!state.packs.length) throw new Error("no packs");
@@ -222,5 +237,5 @@
     else bind();
   }
 
-  return { markup, state, shownPacks, ensureLoaded, refresh, cardMarkup, listMarkup, bodyMarkup, tabList, bind, _setCore: (value) => { core = value; } };
+  return { markup, state, shownPacks, ensureCore, ensureLoaded, refresh, cardMarkup, listMarkup, bodyMarkup, tabList, bind, _setCore: (value) => { core = value; } };
 });

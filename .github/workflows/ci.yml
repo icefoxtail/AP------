@@ -352,6 +352,11 @@ jobs:
           test -f tools/git-history-rewrite-policy.v1.json || { echo "Active Git history rewrite policy receipt is missing; refusing to skip ancestry protection." >&2; exit 2; }
           node tools/check-git-growth.mjs --base "$base_ref" --head HEAD
 
+      # Clock lint and static glyph audits use the engine's pinned font, Node modules and Python observers.
+      - name: Install geometry test dependencies
+        if: steps.scope.outputs.mode == 'full'
+        run: node archive/tools/geometry-equation/production/setup-spikes.mjs
+
       - name: Run tests
         env:
           ARCHIVE_PR_REGISTRATION_PROOF: ${{ steps.registration_proof.outputs.proof_file }}

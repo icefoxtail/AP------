@@ -122,11 +122,18 @@ async function runChunk({snap, items, workRoot, tag, env, lockDir, slots, log, i
   } finally { slot.release(); }
 }
 
+// Linux Chrome creates its own private directory under TMPDIR for SingletonSocket.
+// sockaddr_un.sun_path has 108 bytes including the terminator. Long checkout paths can
+// prevent Chrome from starting, leaving per-launch errors instead of comparable renders.
+export function chromeTempDir(tmp, platform = process.platform) {
+  return platform === 'linux' && Buffer.byteLength(tmp + '/.com.google.Chrome.XXXXXX/SingletonSocket') >= 108 ? '/tmp' : tmp;
+}
+
 export function childEnv({cacheRoot, depsDir}) {
   const tmp = mkdirp(path.join(cacheRoot, 'tmp'));
   const chrome = resolveChrome();
   const env = {
-    ...process.env, TEMP: tmp, TMP: tmp, TMPDIR: tmp, PYTHONIOENCODING: 'utf-8',
+    ...process.env, TEMP: tmp, TMP: tmp, TMPDIR: chromeTempDir(tmp), PYTHONIOENCODING: 'utf-8',
     PYTHONPATH: path.join(depsDir, 'python'), GEOMETRY_WORKER_TIMEOUT_MS: process.env.GEOMETRY_WORKER_TIMEOUT_MS || '30000'
   };
   if (chrome && !env.GEOMETRY_BROWSER_EXECUTABLE) env.GEOMETRY_BROWSER_EXECUTABLE = chrome;

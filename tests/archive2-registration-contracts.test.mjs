@@ -4,6 +4,8 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { approvedTextRevision, loadRebinds, textFingerprint } from "../archive/tools/meta-foundation/text-binding-lib.mjs";
+import sourceBank from "../archive/archive2-source.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -51,21 +53,35 @@ test("catalog assignment evidence follows the problem fingerprint, not the full 
     "answer/solution-only source changes must not revoke an otherwise current L1/L2 assignment");
 });
 
-test("reviewed path-and-ordinal scope links materialize verified UID assignments", () => {
+test("reviewed path-and-ordinal scope links materialize verified UID assignments", async () => {
   const sourceLinks = JSON.parse(read("archive/data/basic-scope-source-links.json"));
   const middle1Links = sourceLinks.records.filter((link) =>
     link.grade === "중1" && link.curriculumKey === "2022" && link.courseKey === "M1-2");
   assert.equal(middle1Links.filter(link => link.L1 === "통계").length, 16,
     "fixture covers the manually reviewed statistics links");
 
+  const rebinds = loadRebinds(root);
+  const projected = JSON.parse(read("archive/data/basic-scope-parent-links.json")).records;
   for (const link of middle1Links) {
     const record = catalog.records.find((row) =>
       row.sourceFile === link.sourceFile && row.sourceOrdinal === link.sourceOrdinal);
     assert.ok(record, `${link.sourceFile}#${link.sourceOrdinal} resolves to a current catalog record`);
     assert.equal(record.identityStatus, "VERIFIED");
     assert.equal(record.sourceGrade, link.grade);
-    assert.equal(record.assignmentFingerprint, link.sourceBodyFingerprint,
-      "the reviewed L1/L2 link and current source agree on the classification fingerprint");
+    const question = sourceBank.evaluate(read("archive/exams/" + link.sourceFile), link.sourceFile)[link.sourceOrdinal - 1];
+    assert.equal(record.assignmentFingerprint, await core.Canonical.assignmentFingerprint(question));
+    const parents = projected.filter(row => row.sourceFile === link.sourceFile && row.sourceOrdinal === link.sourceOrdinal);
+    assert.equal(parents.length, 1);
+    assert.equal(parents[0].sourceBodyFingerprint, record.assignmentFingerprint);
+    assert.equal(parents[0].assignmentFingerprint, record.assignmentFingerprint);
+    if (record.assignmentFingerprint !== link.sourceBodyFingerprint) {
+      const revision = approvedTextRevision(rebinds, { uid: record.questionUid, anchorFp: link.sourceBodyFingerprint,
+        currentTextFp: textFingerprint(question), sourceFile: link.sourceFile, sourceOrdinal: link.sourceOrdinal });
+      assert.equal(revision?.edit, "format");
+      assert.equal(revision.family, "B");
+      assert.equal(parents[0].reboundFromAssignmentFingerprint, revision.fp);
+      assert.equal(parents[0].sourceFingerprint, await sourceBank.fingerprint(question));
+    }
     // The approved classification's own fingerprint is evidence-file content (the downloaded catalog keeps it only where resolveCatalog reads it).
     assert.equal(completeByUid.get(record.questionUid)?.metadataAssignmentEvidence?.assignmentFingerprint, link.sourceBodyFingerprint,
       "the approved metadata classification joins through the same source identity");
@@ -89,7 +105,7 @@ test("reviewed path-and-ordinal scope links materialize verified UID assignments
 
 test("normal registration sync closes the catalog and parents once and independently checks the results", () => {
   const source = read("archive/build_db.py");
-  const start = source.indexOf("def run_archive_registration_sync():");
+  const start = source.indexOf("def run_archive_registration_sync(metadata_only=False):");
   assert.ok(start >= 0, "registration sync entrypoint exists");
   const sync = source.slice(start);
   const runtimeRename = sync.indexOf("sync-runtime-source-path-renames.mjs");

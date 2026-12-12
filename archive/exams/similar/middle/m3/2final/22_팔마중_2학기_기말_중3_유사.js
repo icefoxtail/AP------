@@ -871,7 +871,7 @@ window.questionBank = [
     "wide": false,
     "points": 4,
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
-    "content": "&lt;보기&gt;에서 여름철 에어컨 사용 시간과 전기 요금 사이의 상관관계와 같은 상관관계를 갖는 것만을 있는 대로 고른 것은? [4점]<br><br><div style=\"border:1px solid #444;padding:8px 12px;margin:4px 0;\">&lt;보기&gt;<br>ㄱ. 자동차의 주행 거리와 소모된 연료의 양<br>ㄴ. 산의 높이와 기온<br>ㄷ. 일정한 거리를 이동할 때 속력과 걸린 시간<br>ㄹ. 운동 시간과 소모된 열량<br>ㅁ. 가게의 하루 손님 수와 매출액</div>",
+    "content": "보기에서 여름철 에어컨 사용 시간과 전기 요금 사이의 상관관계와 같은 상관관계를 갖는 것만을 있는 대로 고른 것은? [4점]<br><br><div style=\"border:1px solid #444;padding:8px 12px;margin:4px 0;\">&lt;보기&gt;<br>ㄱ. 자동차의 주행 거리와 소모된 연료의 양<br>ㄴ. 산의 높이와 기온<br>ㄷ. 일정한 거리를 이동할 때 속력과 걸린 시간<br>ㄹ. 운동 시간과 소모된 열량<br>ㅁ. 가게의 하루 손님 수와 매출액</div>",
     "choices": [
       "ㄱ, ㄴ, ㄷ",
       "ㄱ, ㄷ, ㄹ",

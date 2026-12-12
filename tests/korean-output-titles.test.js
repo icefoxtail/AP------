@@ -128,10 +128,9 @@ test('apmath 목록·상태·OMR·클리닉: 파일 이름 키 대신 한글 제
 test('오답 출력: 한 명이면 "이시온 오답 · 시험 제목", 여러 명이면 "반 이름 오답", 선생님이 고친 제목은 그대로, 해설·정답 꼬리', () => {
   const source = read('apmath/wrong_print_engine.html');
   const state = { payload: null, mode: 'exam' };
-  const fns = loadFunctions(source, ['readableExamLabel', 'getWrongDocumentTitle', 'isAutoWrongHeaderTitle', 'getRenderHeaderTitle', 'getPrintHeaderOptions', 'shouldApplyPrintHeader'], {
+  const fns = loadFunctions(source, ['readableExamLabel', 'getWrongDocumentTitle', 'isAutoWrongHeaderTitle', 'getRenderHeaderTitle', 'getPrintHeaderOptions', 'shouldApplyPrintHeader', 'clampText', 'normalizePrintHeaderOptions', 'getDefaultPrintHeaderOptions'], {
     window: { ExamDisplayTitle: require('../archive/exam-display-title.js') },
     state,
-    normalizePrintHeaderOptions: opts => opts || {},
   });
   const one = {
     mode: 'student', className: '중3 월수', printTitle: '중3 월수 오답 클리닉', headerOptions: { title: '중3 월수 학생별 오답 클리닉', applyToSolution: true, applyToAnswer: true },
@@ -144,9 +143,11 @@ test('오답 출력: 한 명이면 "이시온 오답 · 시험 제목", 여러 �
   assert.equal(fns.getWrongDocumentTitle(many, 'exam'), '중3 월수 오답');
   const edited = { ...one, headerOptions: { title: '기말 대비 오답 모음' } };
   assert.equal(fns.getWrongDocumentTitle(edited, 'exam'), '기말 대비 오답 모음');
-  // 시험지 머리글: 자동 기본 제목이면 학생 이름 제목, 고친 제목이면 그대로
+  // 문서 제목에는 학생 이름을 쓰지만 시험지의 자동 머리글에는 이름을 노출하지 않는다.
   state.payload = one;
-  assert.equal(fns.getRenderHeaderTitle('exam', '이시온 오답'), '이시온 오답');
+  assert.equal(fns.getRenderHeaderTitle('exam', '이시온 오답'), '오답 클리닉');
+  assert.equal(fns.getRenderHeaderTitle('sol', '이시온 오답 해설'), '이시온 오답 해설');
+  assert.equal(fns.getRenderHeaderTitle('ans', '이시온 오답 정답'), '이시온 오답 정답');
   state.payload = edited;
   assert.equal(fns.getRenderHeaderTitle('exam', '이시온 오답'), '기말 대비 오답 모음');
   for (const text of [fns.getWrongDocumentTitle(one, 'exam'), fns.getWrongDocumentTitle(many, 'exam')]) assert.ok(!internalLeft(text), text);

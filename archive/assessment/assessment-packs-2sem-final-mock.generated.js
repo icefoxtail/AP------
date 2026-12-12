@@ -14560,8 +14560,8 @@ window.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL = {
    },
    "skillMix": {
     "삼각형의 닮음": 3,
-    "평행선 사이의 선분의 길이의 비": 4,
-    "삼각형의 무게중심": 3,
+    "평행선 사이의 선분의 길이의 비": 3,
+    "삼각형의 무게중심": 4,
     "피타고라스 정리": 4,
     "경우의 수": 5,
     "확률": 5
@@ -14841,11 +14841,11 @@ window.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL = {
      "_qKey": "original/middle/m2/2final/25_삼산중_2학기_기말_중2_기출.js_19",
      "_assessmentPackId": "MOCK_2026_2SEM_FINAL_M2_S1_05",
      "_assessmentSkill": "M2-06-PARALLEL_LENGTH_RATIO",
-     "_assessmentTypeKey": "MOCK_M2_S1_G2",
-     "_assessmentDomain": "평행선 사이의 선분의 길이의 비",
+     "_assessmentTypeKey": "MOCK_M2_S1_G3",
+     "_assessmentDomain": "삼각형의 무게중심",
      "_scopeId": "M2-S1",
-     "_scopeGroup": "평행선 사이의 선분의 길이의 비",
-     "_scopeL2": "평행선 사이의 선분의 길이의 비"
+     "_scopeGroup": "삼각형의 무게중심",
+     "_scopeL2": "삼각형의 무게중심"
     },
     {
      "id": 12,

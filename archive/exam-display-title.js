@@ -67,7 +67,10 @@
   function displaySubjectOfExam(exam) {
     const row = exam || {};
     const course = String(row.primaryStandardCourse || (row.courseRanges && row.courseRanges[0] && row.courseRanges[0].standardCourse) || '').trim();
-    return displaySubjectOf(row.subject, { fallback: course });
+    // Some similar exams carry their subject in topic only. Keep the raw catalog fields intact.
+    const subject = displaySubjectOf(row.subject, { fallback: course }) || displaySubjectOf(row.topic);
+    if (subject || !row.file) return subject;
+    return /^[중고][1-3]$/.test(row.grade) ? row.grade + ' 수학' : '수학';
   }
 
   // ---- 보이는 제목 한 벌 (2026-11-23, 원장님 지시: 출력물 제목은 어디서나 한글 제목) ----

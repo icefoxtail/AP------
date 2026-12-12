@@ -1,3 +1,4 @@
+import { gitBash } from "../tools/ci/git-push-derived-with-retry.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ const problemBankMeta = workflow('problem-bank-meta.yml');
 const compatibility = workflow('archive-reviewed-exam-meta-register.yml');
 const legacy = workflow('archive-reviewed-apply.yml');
 const assistant = workflow('archive-registration-assistant.yml');
-const bash = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
+const bash = gitBash();
 
 test('registration assistant diagnoses one SVG source blocker without copying arbitrary logs into issues', () => {
   const finding = classifyRegistrationFailure('secret=DO_NOT_COPY SVG_STUDENT_LANGUAGE_CONTRACT_FAIL:assets/images/21_팔마중/q23.svg:SVG_SCALE_GUIDANCE_FORBIDDEN@title\\n');
@@ -352,10 +353,10 @@ test('runner-dependent evidence paths are initialized in executing steps, not un
     const block = job(workflowText, id);
     assert.doesNotMatch(block.split('    steps:')[0], /\$\{\{[^}]*runner\./);
     fs.writeFileSync(envFile, '');
-    const result = f.run(shell(step(block, /name: Initialize runner evidence paths/)), { RUNNER_TEMP: temp, GITHUB_ENV: envFile });
+    const result = f.run(shell(step(block, /name: Initialize runner evidence paths/)), { RUNNER_TEMP: temp, GITHUB_ENV: envFile, GITHUB_RUN_ID: '98765', GITHUB_RUN_ATTEMPT: '3' });
     assert.equal(result.status, 0, result.stderr);
     const expected = `${variable}=${temp}/${suffix}\n` +
-      (id === 'build' ? `ARCHIVE_PUBLIC_DATA_DIR=${temp}/archive-public-data--\n` : '');
+      (id === 'build' ? `ARCHIVE_PUBLIC_DATA_DIR=${temp}/archive-public-data-98765-3\n` : '');
     assert.equal(fs.readFileSync(envFile, 'utf8'), expected);
   }
 });

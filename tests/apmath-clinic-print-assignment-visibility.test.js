@@ -43,18 +43,42 @@ assert(
 const wsShell = fs.readFileSync(path.join(root, 'apmath', 'js', 'ws-clinic-shell.js'), 'utf8');
 const wsSimilar = fs.readFileSync(path.join(root, 'apmath', 'js', 'ws-clinic-similar.js'), 'utf8');
 
-// 2026-11-02(M7): 클리닉 2버튼 메뉴·반 고르기 모달은 반 전환 탭 + 보기 탭(오답 출력 | 유사문항) 작업 화면 하나로 바뀌었다.
-// 옛 열기 함수는 호출처가 있어 얇은 래퍼로 남고, 모두 같은 작업 화면을 연다.
+// 반 선택은 아카이브 클리닉으로 이동한다. 반·학생·출제 회차가 같은 화면으로 전달되는지 실제 진입 함수를 실행한다.
+{
+  const vm = require('node:vm');
+  const opened = [];
+  const ctx = vm.createContext({
+    URLSearchParams, appendArchiveSessionToUrl: url => url + '&session=fixture',
+    window: { location: { assign: url => opened.push(url) } }
+  });
+  const entry = name => clinicPrint.match(new RegExp('function ' + name + '\\([^]*?\\n\\}'))[0];
+  vm.runInContext([entry('openClinicCenter'), entry('openClinicClassPicker')].join('\n'), ctx);
+  assert.strictEqual(ctx.openClinicClassPicker(), true);
+  assert.strictEqual(ctx.openClinicCenter('반 & 1', { studentId: 's+2', assignmentId: 'A', sessionIds: ['r1','r2'], issue: true }), true);
+  assert.strictEqual(opened.length, 2);
+  const [picker, selected] = opened.map(url => new URL(url, 'https://example.org/apmath/'));
+  for (const target of [picker, selected]) {
+    assert.strictEqual(target.pathname, '/archive/workspace.html');
+    assert.strictEqual(target.searchParams.get('view'), 'clinic');
+    assert.strictEqual(target.searchParams.get('session'), 'fixture');
+  }
+  assert.strictEqual(picker.searchParams.has('clinic_class'), false);
+  assert.strictEqual(selected.searchParams.get('clinic_class'), '반 & 1');
+  assert.strictEqual(selected.searchParams.get('clinic_student'), 's+2');
+  assert.strictEqual(selected.searchParams.get('clinic_assignment'), 'A');
+  assert.strictEqual(selected.searchParams.get('clinic_sessions'), 'r1,r2');
+  assert.strictEqual(selected.searchParams.get('issue'), '1');
+}
 assert(
   clinicPrint.includes('function openClinicClassPicker') &&
     clinicPrint.includes('function openClinicCenter') &&
-    clinicPrint.includes('return wsClinicOpen(classId)') &&
+    clinicPrint.includes("return openClinicCenter('')") &&
     !clinicPrint.includes('clinic-print-menu-btn') &&
     !clinicPrint.includes('clinic-print-class-btn') &&
     wsShell.includes('function wsClinicGetClassTabs') &&
     wsShell.includes('wsClinicSwitchClass') &&
     wsShell.includes("['print', '오답 출력'], ['similar', '유사문항']"),
-  'sidebar clinic entry should open one workspace with class tabs and wrong-print / similar-question view tabs (no menu or class-picker modal)'
+  'clinic entry should use the workspace, preserving the print and similar tabs without legacy picker modals'
 );
 
 assert(
@@ -110,7 +134,7 @@ assert(
     wrongEngine.indexOf('</title>') > -1 &&
     wrongEngine.indexOf('<script>') > wrongEngine.indexOf('</title>') &&
     wrongEngine.includes('<span id="ctrl-title">AP Math 오답 클리닉</span>') &&
-    wrongEngine.includes('data-mode="exam">문제지</button>') &&
+    wrongEngine.includes('data-mode="exam">시험지</button>') &&
     wrongEngine.includes('data-mode="sol">해설지</button>') &&
     wrongEngine.includes('data-mode="ans">정답표</button>') &&
     wrongEngine.includes('인쇄 / PDF 저장</button>'),

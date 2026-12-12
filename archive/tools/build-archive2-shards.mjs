@@ -54,26 +54,23 @@ export const SLIM_DROPPED_COLUMNS = Object.freeze([
   "approvedSourceFingerprint", // approval bookkeeping of the registrar, not a screen value
   "canonicalAssignmentReasons", // build-time diagnosis text
   "canonicalProjectionVersion", // identical on every row; the index carries it once
-  "metaProjectionFailureReason", // build-time diagnosis text
   "rawQuestionHash",
   "rawTaxonomy",
   "sourceGradeReason",
-  "sourceGradeStatus",
   "sourceQualityHold",
   "sourceReviewStatus",
-  "taxonomyStatus",
 ]);
 
 // Nested evidence objects keep their shape but lose sub-keys no screen script reads
 // (e.g. metadataAssignmentEvidence.evidenceRefs is 4.9 MB of proof file paths).
 export const SLIM_DROPPED_NESTED = Object.freeze({
-  metadataAssignmentEvidence: Object.freeze(["assignmentFingerprint", "evidenceDigest", "evidenceRefs", "registrationUpdateReviewProof"]),
+  metadataAssignmentEvidence: Object.freeze(["evidenceDigest", "evidenceRefs", "registrationUpdateReviewProof"]),
   metaProjection: Object.freeze(["parentBinding"]),
 });
-// Same idea one level deeper (metaProjection.sourceBinding is 5.9 MB; the card reads only
-// catalogSourceJsSha256 and bindingMode from it).
+// Same idea one level deeper (metaProjection.sourceBinding is 5.9 MB; keep
+// catalogSourceJsSha256, bindingMode and assignmentFingerprint from it).
 export const SLIM_DROPPED_NESTED_DEEP = Object.freeze({
-  "metaProjection.sourceBinding": Object.freeze(["approvedSourceFingerprint", "assignmentFingerprint", "evidenceRefs", "registrationReview", "sourceRawSha256"]),
+  "metaProjection.sourceBinding": Object.freeze(["approvedSourceFingerprint", "evidenceRefs", "registrationReview", "sourceRawSha256"]),
 });
 
 // Columns that are kept no matter what a static scan finds (validators and resolvers read them by

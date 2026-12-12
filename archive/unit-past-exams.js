@@ -1147,7 +1147,7 @@
   const ShardsApi = window.Archive2CatalogShards || null;
   const SHARDS_OFF = !ShardsApi || ShardsApi.shardsDisabled(String(window.location && window.location.search || '')) === true;
   const SHARD_NOTICE = '문항 목록을 불러오는 중입니다.';
-  const QUESTION_META_SRC = 'question-meta.js?v=archive-metadata-v1-phase1b-20260826b';
+  const QUESTION_META_SRC = 'question-meta.js?v=archive-metadata-v1-exam-meta-1';
   const FOUNDATION_RUNTIME_SRC = 'meta-foundation-runtime.js?v=20261110-first-paint-1';
   const shard = { tried: false, broken: false, loader: null, common: null, joined: new Set(), queue: Promise.resolve(), token: 0 };
   const shardsOn = () => !SHARDS_OFF && !shard.broken;

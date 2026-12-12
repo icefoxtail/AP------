@@ -28,9 +28,12 @@
     pick: null, // { classId, students:Set, exams:Set, mode, showMore, title, titleEdited, previewId, previewOpen, busy, error }
   };
   const Core = () => window.ClinicIssueCore;
-  const assessmentSources = (sessions = []) => window.AssessmentPackCore?.loadAssignedSourceRows(
-    sessions.map(Core().getSessionArchiveFile), window, new URL("./", location.href).href
-  ) || [];
+  async function assessmentSources(sessions = []) {
+    const files = sessions.map(Core().getSessionArchiveFile);
+    if (!files.some(file => String(file).includes("MIXED:assessment_"))) return [];
+    const packs = window.AssessmentPackCore || await window.Archive2QuickPacks.ensureCore();
+    return packs.loadAssignedSourceRows(files, window, new URL("./", location.href).href);
+  }
 
   const remember = (key, value) => { try { if (value) localStorage.setItem(key, value); } catch { /* 저장이 막힌 환경 */ } };
   const recall = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };

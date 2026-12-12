@@ -23,7 +23,20 @@ assert(runtime.taxonomyRows.length >= 19, `integral taxonomy rows shrank: ${runt
 // These join fields record the promotion-time identity repair and remain immutable provenance.
 assert.strictEqual(runtime.counts.catalogUidDirectJoin, 53);
 assert.strictEqual(runtime.counts.catalogSourceIdentityRepairJoin, 73);
-assert.strictEqual(runtime.records.filter((row) => row.catalogIdentityRepairVerified === true).length, runtime.counts.catalogSourceIdentityRepairJoin);
+// The original 73 repairs include Maesan Q18. Its reviewed move to DERIVATIVE
+// must retain the UID, source tuple and signed-off runtime row in exactly one pack.
+const transferUid = "qid_v1_0a6a5b9dcdd4ea988876c89cc3258fcb5aba7aaf273e61c58a318e4f86051399";
+const transferPath = "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/native-older-high-b0204-s18-02-20261212.json";
+const transfer = readJson(transferPath);
+assert.strictEqual(transfer.metadataRegistrationStatus, "REGISTERED");
+const moved = readJson("archive/data/meta-foundation/runtime/derivative-v1.json").records.filter(row => row.questionUid === transferUid);
+assert.strictEqual(moved.length, 1);
+assert.deepStrictEqual(moved, transfer.runtimeRecords.filter(row => row.questionUid === transferUid));
+assert.strictEqual(moved[0].sourceArchiveFile, "original/high/h2/2final/23_매산여고_2학기_기말_고2_수학II.js");
+assert.strictEqual(moved[0].sourceOrdinal, 18);
+assert(moved[0].approvalEvidence.includes(transferPath));
+assert(!runtime.records.some(row => row.questionUid === transferUid));
+assert.strictEqual(runtime.records.filter(row => row.catalogIdentityRepairVerified === true).length + moved.length, runtime.counts.catalogSourceIdentityRepairJoin);
 const supplementaryRows = runtime.records.filter((row) => row.curriculumApplicability === "SUPPLEMENTARY_OUTSIDE_CORE");
 assert(supplementaryRows.every((row) => row.defaultSelectable === false), "supplementary rows must not be default selectable");
 assert.strictEqual(runtime.records.filter((row) => row.defaultSelectable === true).length, runtime.counts.defaultSelectable);

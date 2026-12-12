@@ -168,7 +168,10 @@ test('student exact deep links call the Assignment-scoped endpoint while ordinar
   assert.equal(listUrl.searchParams.get('student_id'), 'student-a');
   assert.equal(listUrl.searchParams.has('assignment_id'), false);
   const worker = fs.readFileSync(require.resolve('../apmath/worker-backup/worker/routes/student-portal.js'), 'utf8');
-  assert.match(worker, /loadStudentClassExamAssignments\(\s*env,\s*verified\.student\.id,\s*150,\s*exactAssignmentId/);
+  assert.match(worker, /const STUDENT_EXAM_LIST_LIMIT = 150;/);
+  assert.match(worker, /loadStudentClassExamAssignments\(\s*env,\s*verified\.student\.id,\s*STUDENT_EXAM_LIST_LIMIT,\s*exactAssignmentId,\s*allowedClassIds,/);
+  assert.ok(worker.includes("exactAssignmentId ? 'AND cea.id = ?' : ''"));
+  assert.ok(worker.includes("exactAssignmentId ? 'LIMIT 1' : notebook ? 'LIMIT ? OFFSET ?' : 'LIMIT ?'"));
 });
 
 test('student app, manifest, service worker, and version endpoint advance together', () => {
