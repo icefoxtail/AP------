@@ -238,6 +238,17 @@ export function nativeReviewReceipt({nativeSource,question,previous,current,iden
   // The LOCKED RPM master is add-only: a receipt may pin an older Git revision that the current master still contains.
   const boundEvidence=ref=>{
     const bytes=boundRead(ref.path);
+    // A reviewed approval can directly cite an earlier type judgment. The
+    // judgment's receipt and the ledger it authenticates must both survive.
+    if(ref.path.startsWith(NATIVE_RECEIPTS)&&ref.path.endsWith('.json')) {
+      const proof=JSON.parse(bytes);
+      if(proof?.schemaVersion==='archive-reviewed-exam-meta-registration-v2'&&proof.approval?.type==='DIRECT_JUDGMENT') {
+        const refs=proof.approval.evidenceRefs;
+        if(ref.path!==NATIVE_RECEIPTS+proof.requestId+'.json'||!Array.isArray(refs)||!refs.length||
+          !refs.every(item=>/^[a-f0-9]{64}$/.test(item.sha256||'')&&sha256(boundRead(item.path))===item.sha256))
+          throw Error('NATIVE_TYPE_JUDGMENT_EVIDENCE_DRIFT');
+      }
+    }
     return ref.path===RPM_MASTER_PATH?lockedMasterEvidenceBytes({root,pinnedSha256:ref.sha256,currentBytes:bytes}):bytes;
   };
   for(const receiptPath of Array.isArray(current.approvalEvidence)?current.approvalEvidence:[]) {
