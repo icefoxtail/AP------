@@ -211,19 +211,19 @@
     "reviewedExam_protocol-older-b0436-s11-03-fresh-intake-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-b0436-s11-03-fresh-intake-20261212.json"
   },
   "counts": {
-    "records": 1939,
+    "records": 1940,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1465,
+    "defaultSelectable": 1466,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1373,
+    "automaticEligibleExpected": 1374,
     "catalogUidDirectJoin": 1903,
     "catalogSourceIdentityRepairJoin": 0,
-    "taxonomyRows": 216
+    "taxonomyRows": 217
   },
   "ownedScopes": [
     {
@@ -363,6 +363,12 @@
       "courseKey": "중2 수학",
       "L1": "피타고라스 정리",
       "L2": "피타고라스 정리의 활용"
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "중2-2",
+      "L1": "사각형의 성질",
+      "L2": "여러 가지 사각형"
     },
     {
       "curriculumKey": "2015",
@@ -2157,6 +2163,19 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 6
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "중2-2",
+      "L1": "사각형의 성질",
+      "L2": "여러 가지 사각형",
+      "L3": "평행사변형이 직사각형이 되는 조건 선별",
+      "L4": "직사각형 조건과 마름모 조건 구별 절차",
+      "problemTypeKey": "PT_MG_PARALLELOGRAM_TO_RECTANGLE_CONDITIONS",
+      "templateKey": "TPL_MG_SELECT_NON_RECTANGLE_CONDITIONS_FOR_PARALLELOGRAM",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
     },
     {
       "curriculumKey": "2015",
@@ -100488,6 +100507,113 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_9d4e31a91012ac3106ff6701d4434fa122e4e287113953b1a8248a622bfab9c2",
+      "sourceArchiveFile": "original/middle/m2/2final/20_연향중_2학기_기말_중2_수학.js",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "sourceFingerprint": "87b9e7f8c8be4618de5b18f43d2121c385384da817cd0bb142100f9c2d0eddfe",
+      "contentFingerprint": "321a2aac2173bf1a21fbb70362b97ddd12886512f0cdc9cd54950694fc133f85",
+      "standardCourse": "중2-2",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
+      "subUnit": "사각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_MG_PARALLELOGRAM_TO_RECTANGLE_CONDITIONS",
+      "templateKey": "TPL_MG_SELECT_NON_RECTANGLE_CONDITIONS_FOR_PARALLELOGRAM",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "registered_main_merge",
+        "subUnit": "registered_main_merge",
+        "concept": "registered_main_merge",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "manual_review_pending",
+        "integrationPattern": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-9d4e31a91012ac31-f533933fdc955f2e14b062a9",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevelCompatibility": "UNKNOWN",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-d6cdb261242f-530cc90e",
+        "judge": "dots",
+        "rationale": "한 내각90도 또는 대각선길이동일은 직사각형 조건이고 이웃변같음·수직대각선은 마름모 조건임을 구별하여 ㄱㄹ을 고른다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2-2",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "015f55b6e319fe0472b69a501b4f7a10cc123cb4e92632a0e3c5bdedfd30191e",
+        "judgedContentFingerprint": "321a2aac2173bf1a21fbb70362b97ddd12886512f0cdc9cd54950694fc133f85",
+        "rowBinding": "content",
+        "textBindingFingerprint": "766e708d4802f6ba31a05c07e118ad8d7d0e8c462e2d1be0e650f8fb37087314",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-d6cdb261242f-530cc90e.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_QUADRILATERAL_PROPERTIES",
+          "templateKey": "TPL_SPECIAL_QUADRILATERALS",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "primaryMethod": "직사각형 판정과 반대각선 복원",
+      "decisiveStep": "직각 조건 또는 같은 반대각선에서 두 대각선 전체의 같음을 확인해 직사각형을 판정한다.",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중2-2",
+      "L1": "사각형의 성질",
+      "L2": "여러 가지 사각형",
+      "L3": "평행사변형이 직사각형이 되는 조건 선별",
+      "L4": "직사각형 조건과 마름모 조건 구별 절차",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.21",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-9d4e31a91012ac31-f533933fdc955f2e14b062a9.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/20_연향중_2학기_기말_중2_수학.js#8",
+      "approvedSourceFingerprint": "87b9e7f8c8be4618de5b18f43d2121c385384da817cd0bb142100f9c2d0eddfe",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_9d910d2bf5e2d195e25dd27d89ec5d4fb40c23145756682a8364528000479431",
       "sourceArchiveFile": "original/middle/m2/2final/19_동산중_2학기_기말_중2_기출.js",
       "sourceOrdinal": 9,
@@ -161737,7 +161863,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1939,
+    "records": 1940,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -162733,9 +162859,10 @@
       },
       {
         "key": "PT_MG_PARALLELOGRAM_TO_RECTANGLE_CONDITIONS",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_57a15c359d0e1be6119b2006116f66c9eef6c21e85b8b63beca84b67d23ab70a"
+          "qid_v1_57a15c359d0e1be6119b2006116f66c9eef6c21e85b8b63beca84b67d23ab70a",
+          "qid_v1_9d4e31a91012ac3106ff6701d4434fa122e4e287113953b1a8248a622bfab9c2"
         ]
       },
       {
@@ -165040,9 +165167,10 @@
       },
       {
         "key": "TPL_MG_SELECT_NON_RECTANGLE_CONDITIONS_FOR_PARALLELOGRAM",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_57a15c359d0e1be6119b2006116f66c9eef6c21e85b8b63beca84b67d23ab70a"
+          "qid_v1_57a15c359d0e1be6119b2006116f66c9eef6c21e85b8b63beca84b67d23ab70a",
+          "qid_v1_9d4e31a91012ac3106ff6701d4434fa122e4e287113953b1a8248a622bfab9c2"
         ]
       },
       {
