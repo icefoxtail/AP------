@@ -307,7 +307,7 @@ window.questionBank = [
     "choices": [
       "$\\sqrt{10}$초",
       "$2\\sqrt{3}$초",
-      "초",
+      "$4$초",
       "$2\\sqrt{5}$초",
       "$2\\sqrt{6}$초"
     ],
@@ -645,9 +645,9 @@ window.questionBank = [
     "choices": [
       "-3",
       "-1",
-      "",
-      "",
-      ""
+      "0",
+      "1",
+      "3"
     ],
     "answer": "①",
     "category": "인수분해",
