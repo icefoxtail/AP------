@@ -4136,7 +4136,7 @@ function clinicPrintReadableExamTitle(raw) {
 
 function clinicPrintEnsureExamDisplayTitle() {
     try {
-        return clinicPrintLoadArchive2Script('exam-display-title', '../archive/exam-display-title.js?v=20261123-korean-titles-1', 'ExamDisplayTitle').catch(() => null);
+        return clinicPrintLoadArchive2Script('exam-display-title', '../archive/exam-display-title.js?v=20261213-subject-fallback', 'ExamDisplayTitle').catch(() => null);
     } catch (error) {
         return Promise.resolve(null);
     }

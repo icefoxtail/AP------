@@ -139,8 +139,22 @@ test('manual statistics links require the approved text binding and original gra
   const parent = record => core.basicScopeParent(record, data.basicScopeLinks, authority);
   const original = data.records.find(r => r.sourceFile.includes('25_연향중_2학기_기말_중1') && r.sourceOrdinal === 18);
   assert.ok(original);
-  if (original.assignmentFingerprint !== original.metadataAssignmentEvidence.assignmentFingerprint)
-    assert.equal(parent(original), null, '기존 연향중 18번의 낡은 연결은 허용하지 않는다');
+  const oldFingerprint = original.metadataAssignmentEvidence.assignmentFingerprint;
+  if (original.assignmentFingerprint !== oldFingerprint) {
+    const { approvedTextRevision, textFingerprint, loadRebinds } = await import('../archive/tools/meta-foundation/text-binding-lib.mjs');
+    const root = path.resolve(__dirname, '..');
+    const bank = source.evaluate(fs.readFileSync(path.join(root, 'archive/exams', original.sourceFile), 'utf8'), original.sourceFile);
+    const question = bank[original.sourceOrdinal - 1];
+    assert.equal(original.assignmentFingerprint, await core.Canonical.assignmentFingerprint(question));
+    const revision = approvedTextRevision(loadRebinds(root), { uid: original.questionUid, anchorFp: oldFingerprint,
+      currentTextFp: textFingerprint(question), sourceFile: original.sourceFile, sourceOrdinal: original.sourceOrdinal });
+    assert.equal(revision?.edit, 'format');
+    assert.equal(revision.family, 'B');
+    assert.equal(parent({ ...original, assignmentFingerprint: oldFingerprint }), null, '기존 연향중 18번의 낡은 연결은 허용하지 않는다');
+  }
+  assert.equal(parent(original)?.L2, '대푯값');
+  assert.equal(parent(original)?.grade, '중1');
+  assert.equal(parent({ ...original, sourceGrade: '고1' }), null);
   const median = approvedStatisticsRecord(data);
   assert.equal(parent(median)?.L2, '대푯값');
   assert.equal(parent({ ...median, assignmentFingerprint: 'changed' }), null);
