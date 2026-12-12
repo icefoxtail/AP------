@@ -43,12 +43,13 @@
     "reviewedExam_suncheon-h1-2026-2final-original-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-original-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar1-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar1-meta-qa-20261212.json",
     "reviewedExam_suncheon-h1-2026-2final-similar2-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar2-meta-qa-20261212.json",
-    "reviewedExam_suncheon-h1-2026-2final-similar3-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar3-meta-qa-20261212.json"
+    "reviewedExam_suncheon-h1-2026-2final-similar3-meta-qa-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/suncheon-h1-2026-2final-similar3-meta-qa-20261212.json",
+    "reviewedExam_w3-b0019-historical-scope-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0019-historical-scope-review2-20261212.json"
   },
   "counts": {
     "records": 549,
     "taxonomyRows": 188,
-    "defaultSelectable": 547,
+    "defaultSelectable": 546,
     "supplementary": 0,
     "automaticEligibleExpected": 160,
     "sourceHold": 0
@@ -1090,7 +1091,7 @@
       "templateKey": "TPL_LINE_TWO_POINTS",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 6
+      "supportingItemCount": 7
     },
     {
       "curriculumKey": "2015",
@@ -1558,7 +1559,7 @@
       "templateKey": "TPL_AREA_POINT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 4
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2015",
@@ -24809,41 +24810,144 @@
       "sourceArchiveFile": "original/high/h1/1final/22_제일고_1학기_기말_고1_기출.js",
       "sourceOrdinal": 6,
       "sourceQuestionNo": "6",
+      "sourceFingerprint": "f9691655ecdbc006cef89c92a8ac89fd42a7185579380db01aba20b82563185f",
+      "contentFingerprint": "72a11ce3862762d9f7910a43438040b181dd406ea5543e1dc741da408c0ea8e8",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-10",
+      "standardUnit": "직선의 방정식",
+      "subUnitKey": "H15-SA-10-LINE_EQUATION",
+      "subUnit": "직선의 방정식",
+      "conceptClusterKey": "H15-SA-10-LINE_EQUATION",
+      "problemTypeKey": "PT_LINE_EQUATION",
+      "templateKey": "TPL_LINE_TWO_POINTS",
+      "difficultyBucket": 2,
+      "tagConfidence": "independent_review2",
+      "tagStatus": "reviewed_pass",
+      "metadataStatus": "approved_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_review2",
+        "subUnit": "approved_review2",
+        "concept": "approved_review2",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_review2",
+        "canonical": "mother_final",
+        "crossConcept": "approved_review2",
+        "condition": "approved_review2",
+        "integrationPattern": "approved_review2"
+      },
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-review2-v2:w3-b0019-historical-scope-review2-20261212",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1/H22-GEOMETRY_EQUATIONS/metadata_candidate.json",
+        "archive/_generated/intelligence/phase3/metadata-foundation-h1-direct-tagging/mother-final-candidate.json",
+        "HIGH1_METADATA_RELEASE_REPORT.md",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0019-historical-scope-review2-20261212.json"
+      ],
       "curriculumKey": "2015",
       "courseKey": "수학(상)",
-      "standardCourse": "수학(상)",
-      "standardUnitKey": "H15-SA-09",
-      "standardUnit": "평면좌표",
-      "standardUnitOrder": 9,
-      "subUnitKey": "H15-SA-09-GEOMETRY_EQUATION",
-      "problemTypeKey": "PT_COORD_TRIANGLE_AREA",
-      "templateKey": "TPL_AREA_POINT",
       "L1": "도형의 방정식",
-      "L2": "평면좌표",
-      "L3": "좌표를 이용한 삼각형의 넓이",
-      "L4": "넓이 조건으로 점의 좌표 구하기",
-      "crossConceptKeys": [
-        "CC_LINE_EQUATION"
-      ],
-      "secondaryConceptKeys": [
-        "CC_LINE_EQUATION"
-      ],
-      "conditionKeys": [],
-      "integrationPattern": "INTERDEPENDENT",
-      "level": "중",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "medium",
-      "difficultyBoundaryFlag": "B34",
-      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
-      "metaFoundationCurriculumApplicability": "CORE_OR_SOURCE_VALID",
+      "L2": "직선의 방정식",
+      "L3": "직선의 방정식 구하기",
+      "L4": "두 점을 지나는 직선",
+      "secondaryConceptKeys": [],
       "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": true,
+      "defaultSelectable": false,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "STRONG_CONFLICT",
+      "legacyLevel": "상",
+      "legacyStandardUnitKey": "H22-C2-01",
+      "legacySubUnitKey": "H22-C2-01-GEOMETRY_EQUATION",
+      "legacySubUnit": "도형의 방정식",
       "reviewStatus": "reviewed_pass",
-      "metadataStatus": "META_FOUNDATION_CANONICAL",
-      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7",
+      "difficultyReason": "직선식과 좌표 넓이비 및 부호 조건을 함께 구조화한다.",
+      "canonicalRaw": {
+        "L1": "도형의 방정식",
+        "L2": "평면좌표",
+        "L3": null,
+        "L4": null
+      },
+      "primaryConcept": null,
+      "primaryConceptReason": "직선식과 좌표 삼각형 넓이비가 결정적이나 exact 공통수학2 좌표 넓이 L4가 없다.",
+      "decisiveSolutionStep": null,
+      "canonicalState": "FOUNDATION_DEFECT_CANDIDATE",
+      "l4ReviewStatus": "FOUNDATION_DEFECT_CANDIDATE",
+      "l4GapReason": "직선식과 좌표 삼각형 넓이비가 결정적이나 exact 공통수학2 좌표 넓이 L4가 없다.",
+      "status": "FOUNDATION_DEFECT_CANDIDATE",
+      "statusReason": "직선식과 좌표 삼각형 넓이비가 결정적이나 exact 공통수학2 좌표 넓이 L4가 없다.",
+      "sourceMetadataVerification": "MOTHER_SOURCE_BOUND_FINAL",
+      "firstPassEvidence": {
+        "conceptCount": 2,
+        "conditionInterpretation": "high",
+        "strategyChoice": true,
+        "nonRoutineTransformation": true,
+        "caseBranching": true,
+        "rangeConstraint": true,
+        "integerConstraint": false,
+        "existenceCheck": false,
+        "decisiveInsight": true,
+        "executionBurden": "high",
+        "sourcePayloadSha256": "cf51ea3eb0dce170820642e90337c53ca4efcd6e805bd12d38b8c9139f3401e1",
+        "visualEvidenceReviewed": "NO_PROBLEM_IMAGE"
+      },
+      "foundationDefectCandidate": true,
+      "foundationDefectReason": "직선식과 좌표 삼각형 넓이비가 결정적이나 exact 공통수학2 좌표 넓이 L4가 없다.",
+      "taxonomyDisposition": "FOUNDATION_DEFECT_CANDIDATE",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4ac087f83bf0-42e54eec",
+        "judge": "dots",
+        "rationale": "두 점 A(0,4),B(3,1)을 지나는 직선을 y=-x+4로 구하면 그 위 C의 a+b는 4로 고정된다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "공통수학2",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "875d6832e2ff79f46665585603ef4377b5e5e5725a32f81aa159e5251d15f2a2",
+        "judgedContentFingerprint": "72a11ce3862762d9f7910a43438040b181dd406ea5543e1dc741da408c0ea8e8",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "b58038803d26b6ad8cebab0c8074481c1b0c971afa04cc91782abf999a970985",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4ac087f83bf0-42e54eec.json",
+        "priorType": {
+          "problemTypeKey": null,
+          "templateKey": "",
+          "problemTypeStatus": "approved_semantic_review",
+          "templateStatus": "approved_semantic_review"
+        }
+      },
+      "curriculum": "2015",
+      "crossConceptKeys": [
+        "CC_AREA_RATIO"
+      ],
+      "conditionKeys": [
+        "COND_NEGATIVE"
+      ],
+      "integrationPattern": "NONE",
+      "level": "상",
+      "metadataApprovalType": "REVIEW2",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "GEOMETRY_EQUATIONS",
-      "metaFoundationPackVersion": "1.0.7"
+      "metaFoundationPackVersion": "1.0.7",
+      "metaFoundationHoldReason": null,
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "sourceIdentity": "original/high/h1/1final/22_제일고_1학기_기말_고1_기출.js#6",
+      "approvedSourceFingerprint": "f9691655ecdbc006cef89c92a8ac89fd42a7185579380db01aba20b82563185f",
+      "runtimeSelectable": false
     },
     {
       "questionUid": "qid_v1_dd2734a38a9c5e9e0a7d0384d347f2225036b1d943dff887e678cc480b6f7f8c",
@@ -29080,13 +29184,12 @@
       },
       {
         "key": "PT_COORD_TRIANGLE_AREA",
-        "count": 6,
+        "count": 5,
         "questionUids": [
           "qid_v1_0677e4cbcd0b5e7cce72dfe64c562361a87837bf3bd80778d65c7d09665ead91",
           "qid_v1_1e2b3a3d1f55b9e03253ba354fbc0f217bd8758adbf907b8cc9efe0d5c7dbea1",
           "qid_v1_35583d47fb5734c66881a9e8ac018ede973588a4e2a9c08f2122e065ac358834",
           "qid_v1_9168a38086c63de88b51baa0d877f8095f1a4612d618e230dfdb28ee22e59fe0",
-          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
           "qid_v1_f7263d8d6c439be133acc3e7a61c0d958d8dbd517b16cb09c0273d4bad83011d"
         ]
       },
@@ -29125,7 +29228,7 @@
       },
       {
         "key": "PT_LINE_EQUATION",
-        "count": 36,
+        "count": 37,
         "questionUids": [
           "qid_v1_05d9a725108d3a7af1502c15a390ec45c0c73924c728c34daaebb6fbbd6fa19f",
           "qid_v1_14e9077f7fa49cbb56fe1fcec2964f039e3551ccf1630eb7bd94d035d4b00755",
@@ -29160,6 +29263,7 @@
           "qid_v1_cb25555dd7e08c4ddb6ada91b265de21b1f7958d8d2db5ea624c439e0b1d64b6",
           "qid_v1_d2fa38485ceb11923c5a86b493b21fcfceb626c5886fb4cb070f989dee640a89",
           "qid_v1_db04f2562535bb06570a97a66c6564d3d7bd6f712cea087149ad0cb32a3eed0b",
+          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
           "qid_v1_f207d428678802912ccee7c388a4dccdfcadb68150be497373a0a488eae69860",
           "qid_v1_fd5e08b331922454fa9b8524f4af2e0e99582d5801d2b149b3949ef287af6cc6",
           "qid_v1_ff90bed0314190d78e7485506acf7ab0a95eae9620530d17c8e3360c188407e2"
@@ -29957,12 +30061,11 @@
       },
       {
         "key": "TPL_AREA_POINT",
-        "count": 4,
+        "count": 3,
         "questionUids": [
           "qid_v1_0677e4cbcd0b5e7cce72dfe64c562361a87837bf3bd80778d65c7d09665ead91",
           "qid_v1_1e2b3a3d1f55b9e03253ba354fbc0f217bd8758adbf907b8cc9efe0d5c7dbea1",
-          "qid_v1_9168a38086c63de88b51baa0d877f8095f1a4612d618e230dfdb28ee22e59fe0",
-          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd"
+          "qid_v1_9168a38086c63de88b51baa0d877f8095f1a4612d618e230dfdb28ee22e59fe0"
         ]
       },
       {
@@ -30326,7 +30429,7 @@
       },
       {
         "key": "TPL_LINE_TWO_POINTS",
-        "count": 8,
+        "count": 9,
         "questionUids": [
           "qid_v1_206d88b6741cd436f63ba0bd35151543d87a40a8bf992a9d0c8473d86558a4c8",
           "qid_v1_2be507d90c2150b04fde5892933e9fa34e982210e2cf52c79b5a6758899c0ac8",
@@ -30335,6 +30438,7 @@
           "qid_v1_7d54c0e0e9769d5cbfbc8647d60c04f1b107d363acec487b44c4c114220cc13c",
           "qid_v1_970b2078f0e7917a798628c715ad4b8ab9bc3e8c0ea2571e3140451a7e8c87eb",
           "qid_v1_d2fa38485ceb11923c5a86b493b21fcfceb626c5886fb4cb070f989dee640a89",
+          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
           "qid_v1_ff90bed0314190d78e7485506acf7ab0a95eae9620530d17c8e3360c188407e2"
         ]
       },
@@ -30868,6 +30972,13 @@
         ]
       },
       {
+        "key": "CC_AREA_RATIO",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd"
+        ]
+      },
+      {
         "key": "CC_CENTROID",
         "count": 1,
         "questionUids": [
@@ -31111,14 +31222,13 @@
       },
       {
         "key": "CC_LINE_EQUATION",
-        "count": 7,
+        "count": 6,
         "questionUids": [
           "qid_v1_1e2b3a3d1f55b9e03253ba354fbc0f217bd8758adbf907b8cc9efe0d5c7dbea1",
           "qid_v1_21396a42b8979ce5de1a97fc849097bf8e391c4e27edcb6be5d3caedb41fd78e",
           "qid_v1_2a8e04709fdabe794ae45bd165679b2b514bf3d25dcfe485c5ecb37449d29e44",
           "qid_v1_4ec7cd798e4119ab088fd43252d0a783ce59757477f1209e26e909d97408761c",
           "qid_v1_c714107d0e3d49f83bd04e844d4b1639eb35a8edf18cd59c028fd4937bf2207f",
-          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
           "qid_v1_f61b4a4b1556239bab26f4422dc176f18dcf5c23354f1f2264f4b61d9d566216"
         ]
       },
@@ -31617,10 +31727,11 @@
       },
       {
         "key": "COND_NEGATIVE",
-        "count": 2,
+        "count": 3,
         "questionUids": [
           "qid_v1_30df95bef25efec06ed2600eca1f26a1af63e9cab4c1222faa248e95d8e1faca",
-          "qid_v1_97306ad6ecab79ebbff4692e245a25d251dfb08d5ad965723e40678e8968ad2d"
+          "qid_v1_97306ad6ecab79ebbff4692e245a25d251dfb08d5ad965723e40678e8968ad2d",
+          "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd"
         ]
       },
       {

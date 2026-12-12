@@ -152,6 +152,43 @@ test("PT only is accepted: a draft template is cleared and the template status s
   assert.equal(r2.typeApproval.priorType.templateKey, "TPL_OLD_DRAFT");
 });
 
+test("a selected REVIEW2 retains the same issued type and the full prior TYPE_ONLY replay", t => {
+  const f = fixture(t);
+  const selectedType = { problemTypeKey: "PT_A", templateKey: "TPL_A" };
+  const priorRequest = f.request([1, 2].map(ordinal => f.item(ordinal, selectedType)));
+  assert.equal(f.run(priorRequest, { write: true }).typeApprovals, 2);
+  const priorReceiptPath = "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/" + priorRequest.requestId + ".json";
+  const ref = { path: priorReceiptPath, sha256: hash(fs.readFileSync(path.join(f.root, priorReceiptPath))) };
+  const evidenceRefs = [...f.evidenceRefs, ref];
+  const oldRows = f.rows(), prior = oldRows[0];
+  const standard = { curriculum: "2022", curriculumKey: "2022", standardUnitKey: "UNIT_X", standardUnit: "단원",
+    subUnitKey: "SUB_X", subUnit: "소단원" };
+  const item = { questionUid: prior.questionUid, sourceOrdinal: 1, retainDirectTypeJudgment: ref, evidenceRefs,
+    before: Object.fromEntries(Object.keys(standard).map(key => [key, prior[key] ?? null])),
+    after: standard, reason: "같은 유형으로 승인한 현행 발문 정본 범위 검수" };
+  const req = f.request([item], { requestId: "review2-retains-prior-type", approval: {
+    type: "REVIEW2", metadataReviewed: true, reviewPassCount: 2, approvedBy: "fixture-reviewers", evidenceRefs } });
+  delete req.fieldScope;
+  const wrong = structuredClone(req);
+  Object.assign(wrong.items[0].after, { problemTypeKey: "PT_B", templateKey: "TPL_B" });
+  Object.assign(wrong.items[0].before, selectedType);
+  assert.throws(() => f.run(wrong, { write: true }), /retained direct type scope, keys, or current text mismatch/);
+  assert.equal(f.run(req, { write: true }).status, "PASS");
+  const updated = f.rows();
+  assert.equal(updated[0].metadataApprovalType, "REVIEW2");
+  assert.equal(updated[0].fieldStatus.standardUnit, "approved_review2");
+  assert.equal(updated[0].fieldStatus.problemType, prior.fieldStatus.problemType);
+  assert.equal(updated[0].fieldStatus.template, prior.fieldStatus.template);
+  assert.deepEqual(updated[0].typeApproval, prior.typeApproval);
+  assert.deepEqual(updated.slice(1), oldRows.slice(1));
+  const receipt = f.read("archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/" + req.requestId + ".json");
+  assert.deepEqual(receipt.retainedDirectTypeJudgments, [{ questionUid: "uid1", sourceOrdinal: 1, priorReceiptRef: ref }]);
+  assert.equal(f.run(req).replay, true);
+  const oldReplay = f.run(priorRequest, { verifyProjection: true });
+  assert.equal(oldReplay.replay, true);
+  assert.equal(oldReplay.typeApprovals, 2);
+});
+
 test("a two-review type amendment changes only approved type values and preserves the reviewed hold", t => {
   const f = fixture(t, { rowMutations: { 4: { curriculum: "2022", standardUnitKey: "UNIT_X", subUnitKey: "SUB_X",
     reviewStatus: "reviewed_hold", metadataStatus: "approved_full_with_selectability_hold", defaultSelectable: false,

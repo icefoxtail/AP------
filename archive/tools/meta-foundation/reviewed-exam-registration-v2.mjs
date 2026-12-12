@@ -24,7 +24,7 @@ import { REVIEWED_SOURCE_BINDING_OPT_INS, reviewedSourceBindingItems, reviewedSo
 import { restoreReviewedReplayCanonicalBefore } from "./reviewed-replay-registry-context.mjs";
 import { hasNativeReviewedSourceClaim, validateNativeReviewedSourceReuse } from "./native-reviewed-source-reuse.mjs";
 import { loadActiveMetaRegistry } from "./active-registry.mjs";
-import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged } from "./text-binding-lib.mjs";
+import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged, textFingerprint } from "./text-binding-lib.mjs";
 import { activeBindingContext, nativeReviewReceipt } from "./auto-register-merged-source.mjs";
 import { loadApprovedRendererPreservation, planApprovedRendererRecord, buildApprovedRendererBinding, verifyApprovedRendererReceipt } from "./native-approved-renderer-preservation.mjs";
 import { validateRpmPrimaryProvenance, fillRpmFromRecordId } from "./reviewed-rpm-provenance.mjs";
@@ -33,7 +33,7 @@ import { isPartialSubsetPreservation, validatePartialSubsetPreservation } from "
 import { isUnambiguousLegacySourceUidAlias } from "../intelligence/question-identity-contract.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, nativeAuthorityHoldState, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, isScopedAmendmentRequest, isStandardScopeAmendmentRequest, isSubUnitAmendmentRequest, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, isScopedAmendmentRequest, isStandardScopeAmendmentRequest, isSubUnitAmendmentRequest, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment, typeSlice } from "./register-type-judgment.mjs";
 
 const CANON = "archive/data/meta-foundation/canonical";
 const INDEX = `${CANON}/registry_index.json`;
@@ -2133,6 +2133,36 @@ export function receiptRecordMatchesRow(current, record, loadTypeReceipt) {
   return eq(withoutTypeLane(current), withoutTypeLane(record));
 }
 
+// A selected REVIEW2 can retain an already-issued direct type record when it
+// independently confirms the same keys on the same text. The original type
+// receipt must still replay across its whole set; no replay exception is needed.
+function retainDirectTypeJudgment({ req, patch, current, final, question, read, evidenceRefs }) {
+  const ref = patch.retainDirectTypeJudgment;
+  const prior = current.typeApproval;
+  const uid = current.questionUid;
+  const boundRef = refs => refs.some(item => eq(item, ref));
+  if (req.scope !== "PARTIAL_UIDS" || req.approval.type !== "REVIEW2" || req.registryChanges?.length ||
+      !ref || Object.keys(ref).length !== 2 || !boundRef(req.approval.evidenceRefs) || !boundRef(patch.evidenceRefs) ||
+      prior?.approvalType !== DIRECT_JUDGMENT || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/.test(prior.requestId || "") ||
+      prior.reviewPassCount !== 1 || prior.amendment || current.templateApproval ||
+      ref.path !== prior.receipt || ref.path !== RECEIPTS + "/" + prior.requestId + ".json" ||
+      !current.problemTypeKey || !current.templateKey ||
+      current.problemTypeKey !== final.problemTypeKey || current.templateKey !== final.templateKey ||
+      !["problemType", "template"].every(field => current.fieldStatus?.[field] === "approved_direct_judgment") ||
+      !prior.textBindingFingerprint || prior.textBindingFingerprint !== textFingerprint(question))
+    fail("retained direct type scope, keys, or current text mismatch: " + uid);
+  evidenceRefs([ref]);
+  const receipt = read(ref.path);
+  const records = receipt.typeRecords?.filter(record => record.questionUid === uid);
+  if (receipt.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" || receipt.fieldScope !== "TYPE_ONLY" ||
+      receipt.metadataRegistrationStatus !== "REGISTERED" || receipt.approval?.type !== DIRECT_JUDGMENT ||
+      receipt.approval.reviewPassCount !== 1 || receipt.requestId !== prior.requestId ||
+      receipt.sourceArchiveFile !== req.sourceArchiveFile || receipt.typeApprovals !== receipt.typeRecords?.length ||
+      receipt.newMetadataApprovals !== 0 || records?.length !== 1 || !eq(records[0], typeSlice(current)))
+    fail("retained direct type receipt does not match the registered row: " + uid);
+  return { questionUid: uid, sourceOrdinal: current.sourceOrdinal, priorReceiptRef: ref };
+}
+
 // typeBatch (register-type-batch.mjs): lets a run of DIRECT_JUDGMENT requests in one process share the parsed metadata/identity map and
 // the registry tables and write question_metadata.json once. Ignored for every other request and for dry runs/verification.
 export function registerReviewedExamV2({ root, request: req, write = false, verifyProjection = false, projectionPhase = null, typeBatch = null }) {
@@ -2554,6 +2584,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         registry: approvedRendererRegistry, runtimeOwner: ancestor.current.metaFoundationPackId });
       return context.reason ? null : nativeReviewReceipt({ ...ancestor, registry: approvedRendererRegistry, ...context });
     } }) : null;
+  const retainedDirectTypeJudgments = [];
   for (let i = 0; i < bank.length; i++) {
     const current = rows[i];
     let patch = patches.get(current.questionUid);
@@ -2803,13 +2834,17 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
       req.approval.type === "META_PIPELINE_AUDIT" ? "meta_pipeline_audit" : "approved_final_qa";
     const fieldApproval = req.approval.type === "REVIEW2" ? "approved_review2" :
       req.approval.type === "META_PIPELINE_AUDIT" ? "approved_meta_pipeline_audit" : "approved_final_qa";
+    const retainedType = patch.retainDirectTypeJudgment === undefined ? null :
+      retainDirectTypeJudgment({ req, patch, current, final, question: q, read, evidenceRefs });
     const sopV12Variant = metaPipelineAudit?.inputAuditVariant === "sop_v12_corrective_review";
     const approvedFields = req.approval.type === "META_PIPELINE_AUDIT"
       ? ["standardUnit", "subUnit", "concept", "problemType", "template", "crossConcept",
         ...(sopV12Variant ? [] : ["condition"]),
         ...(metaPipelineAudit?.inputAuditVariant === "source_drive_flat_v3" && final.difficultyBucket !== current.difficultyBucket ? ["difficulty"] : [])]
       : ["standardUnit", "subUnit", "concept", "problemType", "template", "crossConcept", "condition", "integrationPattern", "difficulty"];
-    const fieldStatus = { ...(current.fieldStatus || {}), ...Object.fromEntries(approvedFields.map(k => [k, fieldApproval])) };
+    const fieldStatus = { ...(current.fieldStatus || {}), ...Object.fromEntries(approvedFields
+      .filter(field => !retainedType || !["problemType", "template"].includes(field)).map(field => [field, fieldApproval])) };
+    if (retainedType) retainedDirectTypeJudgments.push(retainedType);
     const targetedRecovery = metaPipelineAudit?.targetedRecovery?.questionUid === current.questionUid
       ? metaPipelineAudit.targetedRecovery : null;
     if (targetedRecovery) {
@@ -2988,6 +3023,7 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         difficultyRequestSnapshot: { ...auditPreservation.difficultyRef, rawUtf8: auditPreservation.difficultyBytes.toString("utf8") },
         solutionFingerprintRepairs: fingerprintRepairs.length, newMetadataApprovals: 0, preservedMetadataApprovals: applied.length } } : {}),
     ...(approvedRendererBinding ? { approvedRendererPreservation: approvedRendererBinding } : {}),
+    ...(retainedDirectTypeJudgments.length ? { retainedDirectTypeJudgments } : {}),
     ...(rpmPrimaryBindings.length ? { rpmPrimaryBindings } : {}),
     ...(reportTags.length ? { reportTags } : {}),
     ...(nativeParentBindings.length ? { nativeParentBindings } : {}),

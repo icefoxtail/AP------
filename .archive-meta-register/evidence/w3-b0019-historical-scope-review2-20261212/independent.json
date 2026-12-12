@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "archive-current-single-uid-review2-assessment-v1",
+  "role": "INDEPENDENT",
+  "reviewer": "codex-root-independent-b0019-review2",
+  "sourceArchiveFile": "original/high/h1/1final/22_제일고_1학기_기말_고1_기출.js",
+  "sourceOrdinal": 6,
+  "questionUid": "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
+  "sourceBeforeBlob": "231f2d43f87847d3a81448550640961cd4c94aed",
+  "sourceAfterBlob": "32afb2bfad3e1f55fec48599df56325665e78d1d",
+  "textBindingFingerprint": "b58038803d26b6ad8cebab0c8074481c1b0c971afa04cc91782abf999a970985",
+  "sourceDenominator": 22,
+  "currentAnswer": "④",
+  "approvedMetadata": {
+    "curriculum": "2015",
+    "standardCourse": "수학(상)",
+    "standardUnitKey": "H15-SA-10",
+    "subUnitKey": "H15-SA-10-LINE_EQUATION",
+    "problemTypeKey": "PT_LINE_EQUATION",
+    "templateKey": "TPL_LINE_TWO_POINTS",
+    "standardUnit": "직선의 방정식",
+    "subUnit": "직선의 방정식",
+    "curriculumKey": "2015",
+    "courseKey": "수학(상)",
+    "L1": "도형의 방정식",
+    "L2": "직선의 방정식",
+    "L3": "직선의 방정식 구하기",
+    "L4": "두 점을 지나는 직선",
+    "conceptClusterKey": "H15-SA-10-LINE_EQUATION",
+    "crossConceptKeys": [
+      "CC_AREA_RATIO"
+    ],
+    "conditionKeys": [
+      "COND_NEGATIVE"
+    ],
+    "integrationPattern": "NONE",
+    "level": "상",
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "legacyLevelCompatibility": "STRONG_CONFLICT"
+  },
+  "rationale": "A(0,4), B(3,1)에서 x+y=4로 C(a,b)의 a+b=4가 직접 ④다. 독립 존재검산으로 C=(-1.5,5.5). O에서 같은 높이이므로 BC/AC=3이며 a<0이다. 2015 직선의 방정식 중 두 점을 지나는 직선이 중심이다. 종전 평면좌표 넓이 주 유형은 정답을 결정하지 않으므로 이 UID의 대표 런타임에서 교체한다. CC_AREA_RATIO와 COND_NEGATIVE는 동일높이 넓이비·음수 쪽 위치의 존재 확인이며 필수 결합은 없으므로 NONE. 익숙한 직선식에서 곧바로 값이 나오므로 D2 high/NONE, 기존 level 상과의 강한 충돌은 과거 표기의 차이로 기록한다.",
+  "supersededRuntime": {
+    "ownerFile": "archive/data/meta-foundation/runtime/geometry-equations-v1.json",
+    "questionUid": "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
+    "oldRecordSha256": "14c32248fb65fb43433b6899735acec2c0d3ccac8f0e97f64c678b4ff67f2e22",
+    "previousScope": [
+      "2015",
+      "수학(상)",
+      "H15-SA-09",
+      "H15-SA-09-GEOMETRY_EQUATION"
+    ],
+    "previousType": [
+      "PT_COORD_TRIANGLE_AREA",
+      "TPL_AREA_POINT"
+    ],
+    "disposition": "SUPERSEDE_THIS_UID_RUNTIME_AFTER_CURRENT_REVIEW",
+    "preserveAllOtherUids": true
+  },
+  "retainedDirectTypeApproval": {
+    "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4ac087f83bf0-42e54eec.json",
+    "priorTypeSlice": {
+      "questionUid": "qid_v1_dccb083387df8d64a7c5899ea23f7100d190323189f21f3b6243077a1ddcb1cd",
+      "sourceArchiveFile": "original/high/h1/1final/22_제일고_1학기_기말_고1_기출.js",
+      "sourceOrdinal": 6,
+      "problemTypeKey": "PT_LINE_EQUATION",
+      "templateKey": "TPL_LINE_TWO_POINTS",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-4ac087f83bf0-42e54eec",
+        "judge": "dots",
+        "rationale": "두 점 A(0,4),B(3,1)을 지나는 직선을 y=-x+4로 구하면 그 위 C의 a+b는 4로 고정된다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "공통수학2",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "875d6832e2ff79f46665585603ef4377b5e5e5725a32f81aa159e5251d15f2a2",
+        "judgedContentFingerprint": "72a11ce3862762d9f7910a43438040b181dd406ea5543e1dc741da408c0ea8e8",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "b58038803d26b6ad8cebab0c8074481c1b0c971afa04cc91782abf999a970985",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-4ac087f83bf0-42e54eec.json",
+        "priorType": {
+          "problemTypeKey": null,
+          "templateKey": "",
+          "problemTypeStatus": "approved_semantic_review",
+          "templateStatus": "approved_semantic_review"
+        }
+      }
+    },
+    "retainedOnSameText": true
+  }
+}
