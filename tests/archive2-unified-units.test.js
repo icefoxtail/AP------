@@ -27,7 +27,7 @@ function joinedUnitIndex(data, index, metadata = { records: [] }) {
   const source = read('unit-past-exams.js');
   const end = source.indexOf('  function loadQuestionFile(');
   assert.ok(end > 0, 'unit-page metadata join must remain available');
-  const context = { window: { UnitPastExamsCore: UnitCore, Archive2Core: core,
+  const context = { window: { UnitPastExamsCore: UnitCore, Archive2Core: core, Archive2UnifiedUnits: Unified,
     ARCHIVE2_FINAL_CATALOG: data, ARCHIVE_QUESTION_METADATA: metadata } };
   vm.runInNewContext(source.slice(0, end) + '\n globalThis.joinUnitIndex = joinApprovedMetadata;\n})();', context);
   return context.joinUnitIndex(index);

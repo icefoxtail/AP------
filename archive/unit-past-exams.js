@@ -150,7 +150,11 @@
         // facets: the recorded concept/type/template of the question from the catalog's
         // content-bound usable-meta lane (null when the record has none or is not bound).
         const eligibility = archive2.generalUseEligibility(found);
-        return { ...eligibility,
+        // A chapter number is local to the textbook. Use the same display route as
+        // the paper builder, including its reviewed UID and source fingerprint.
+        const chapter = archive2.Canonical?.textbookSource?.(found.sourceFile)?.unitKeys === 'chapter';
+        const textbookDisplayUnitKey = chapter ? window.Archive2UnifiedUnits?.classify(found)?.entry?.unitKey : '';
+        return { ...eligibility, textbookDisplayUnitKey,
           // The join runs once per set of rows, before a grade is chosen: the question's own grade decides (a chosen grade must not change it).
           rpmParentResolution: core.resolveRpmParent(found, ''),
           // 카탈로그가 승인된 유형으로 싣는 단원 힌트. 원본·정본 판정이 없는 문항을 채울 때만 읽는다(unit-past-exams-core.js fillUnclassifiedRecord).
@@ -189,6 +193,7 @@
         : null;
       const useFields = useGate ? { generalUseEligible: useGate.ok, generalUseReasons: useGate.reasons,
         rpmParentResolution: useGate.rpmParentResolution, metaHintUnit: useGate.metaHintUnit,
+        ...(useGate.textbookDisplayUnitKey ? { textbookDisplayUnitKey: useGate.textbookDisplayUnitKey } : {}),
         ...(!file.startsWith('original/') && !record.difficultyBucket && useGate.difficultyBucket ? { difficultyBucket: useGate.difficultyBucket } : {}),
         ...(!file.startsWith('original/') && !core.getQuestionUid(record) && useGate.questionUid ? { questionUid: useGate.questionUid } : {}) } : {};
       // S14: with the final catalog, concept/type/template come ONLY from its content-bound
