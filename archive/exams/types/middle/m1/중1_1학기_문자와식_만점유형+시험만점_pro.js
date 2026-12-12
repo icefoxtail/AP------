@@ -1376,7 +1376,7 @@ window.questionBank = [
     ],
     "answer": "④",
     "answerStatus": "hand_solved_book_numbered",
-    "solution": "$a-1=b+1$ → $a=b+2$\n④ $\\dfrac a4=\\dfrac{b+2}{4}=\\dfrac b4+\\dfrac12$\n① $a+2=b+4$, ② $2a=2b+4$, ③ $5a-1=5b+9$, ⑤ $\\dfrac{a-1}{c}=\\dfrac{b+1}{c}\\neq\\dfrac{1-b}{c}$는 불성립\n따라서 ④",
+    "solution": "$a-1=b+1$ → $a=b+2$\n④ $\\dfrac a4=\\dfrac{b+2}{4}=\\dfrac b4+\\dfrac12$\n① $a+2=b+4$, ② $2a=2b+4$, ③ $5a-1=5b+9$, ⑤ $b=1$, $a=3$, $c=1$이면 좌변은 $2$, 우변은 $0$이므로 항상 성립하지 않는다.\n따라서 ④",
     "solutionStatus": "written_compact_v1",
     "reviewStatus": "content_filled_from_md",
     "level": "하",
