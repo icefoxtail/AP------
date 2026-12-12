@@ -39,7 +39,8 @@ import { AUTHORITY_CORRECTION_MODE, isNativeAuthorityCorrection, authorityHoldSe
 import { bindDifficulty5Source, isTextBoundDraft, sourceTextUnchangedSinceRequest } from '../../archive/tools/meta-foundation/register-difficulty5.mjs';
 import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged } from '../../archive/tools/meta-foundation/text-binding-lib.mjs';
 import { isPartialSubsetPreservation, validatePartialSubsetPreservation } from '../../archive/tools/meta-foundation/native-partial-subset-preservation.mjs';
-import { DECISION_DOCUMENT as TYPE_JUDGMENT_DECISION_DOCUMENT } from '../../archive/tools/meta-foundation/register-type-judgment.mjs';
+import { DECISION_DOCUMENT as TYPE_JUDGMENT_DECISION_DOCUMENT, FIELD_SCOPE_STANDARD_ONLY, FIELD_SCOPE_SUBUNIT_ONLY,
+  isScopeAmendmentRequest } from '../../archive/tools/meta-foundation/register-type-judgment.mjs';
 
 export function nativeCommand(program, args, root) {
   const r = spawnSync(program, args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
@@ -73,6 +74,10 @@ function fileRef(root, file) {
 // Git holds the question metadata as per-exam shards; the native plans declare the one logical file they assemble to.
 // A changed shard therefore counts as a change of METADATA (whose recorded hash is the assembled file's).
 const METADATA_SHARDS = 'archive/data/question-metadata/v1/';
+const SCOPE_AMENDMENTS = [
+  { fieldScope: FIELD_SCOPE_SUBUNIT_ONLY, kind: 'subunit-amendment', countField: 'subUnitAmendments', status: 'SUBUNIT_RECEIPT_VERIFIED' },
+  { fieldScope: FIELD_SCOPE_STANDARD_ONLY, kind: 'standard-scope-amendment', countField: 'standardScopeAmendments', status: 'STANDARD_SCOPE_RECEIPT_VERIFIED' },
+];
 const dirty = root => sorted([
   ...git(root, 'diff', '--name-only', '-z', 'HEAD', '--').split('\0'),
   ...git(root, 'ls-files', '--others', '--exclude-standard', '-z').split('\0'),
@@ -928,13 +933,15 @@ function selectFixedNativeRequests({ root, files, headSha, rejectUnsupported, in
           sourceArchiveFile: request.sourceArchiveFile, examUid: request.examUid, expectedQuestionCount: request.expectedQuestionCount } : undefined });
     const sourcePath = `archive/exams/${request.sourceArchiveFile}`;
     const source = fileRef(root, sourcePath), blobSha1 = git(root, 'rev-parse', `${headSha}:${sourcePath}`).trim();
+    const scopeAmendment = isScopeAmendmentRequest(request) ? SCOPE_AMENDMENTS.find(row => row.fieldScope === request.fieldScope) : null;
+    if (isScopeAmendmentRequest(request) && (!scopeAmendment || !partial || request.items.length !== 1)) fail('SCOPE_AMENDMENT_REQUEST');
     // A direct type judgment is bound to each question's stem + choices (the registrar checks the text), not to the file blob.
     // A plain REVIEW2/FINAL_QA request is likewise bound to the stem + choices of its questions (same predicate as the registrar and the consumer gate).
     const textBoundReview = blobSha1 !== request.expectedSourceBlobSha1 && !correction && !preservation && !authorityCorrection &&
       TEXT_BOUND_REVIEW_TYPES.includes(request.approval?.type) &&
       reviewedSourceTextUnchanged({ root, expectedBlobSha1: request.expectedSourceBlobSha1, currentBytes: gitBytes(root, `${headSha}:${sourcePath}`),
         ordinals: selectedItems.map(item => item.sourceOrdinal) }).ok;
-    if ((blobSha1 !== request.expectedSourceBlobSha1 && request.approval?.type !== 'DIRECT_JUDGMENT' && !textBoundReview) || sha(gitBytes(root, `${headSha}:${sourcePath}`)) !== source.sha256) fail('SOURCE_NOT_FIXED');
+    if ((blobSha1 !== request.expectedSourceBlobSha1 && (scopeAmendment || request.approval?.type !== 'DIRECT_JUDGMENT') && !textBoundReview) || sha(gitBytes(root, `${headSha}:${sourcePath}`)) !== source.sha256) fail('SOURCE_NOT_FIXED');
     let bank;
     try {
       const ctx = { window: {}, console: { log() {}, warn() {}, error() {} } };
@@ -960,6 +967,7 @@ function selectFixedNativeRequests({ root, files, headSha, rejectUnsupported, in
       ...(authorityCorrection ? { kind: 'native-authority-withdrawal' } : basicPreservation ? { basicPreservation, kind: basicPreservation.newBasicParent ? 'basic-parent-registration' : 'basic-approval-preservation' }
         : correction ? { kind: 'basic-parent-correction' } : request.registrationMode === 'IDENTITY_FINGERPRINT_ONLY' ? { kind: 'identity-fingerprint-repair' }
         : preservation || rendererPreservation ? { kind: 'native-approval-preservation', preservedApprovalType: request.approval.type }
+        : scopeAmendment ? { kind: scopeAmendment.kind }
         : request.approval?.type === 'DIRECT_JUDGMENT' ? { kind: 'direct-type-judgment' } : {}), source: { ...source, blobSha1 },
       evidence,
       receiptPath: `${RECEIPTS}${request.requestId}.json` });
@@ -1016,6 +1024,9 @@ function resultScopeMatches(result, request) {
       (result.newMetadataApprovals !== 0 || result.withdrawnMetadataApprovals !== request.questionCount)) return false;
   if (request.kind === 'native-approval-preservation' &&
       (result.newMetadataApprovals !== 0 || result.preservedMetadataApprovals !== request.questionCount)) return false;
+  const scopeAmendment = SCOPE_AMENDMENTS.find(row => row.kind === request.kind);
+  if (scopeAmendment && (result.fieldScope !== scopeAmendment.fieldScope || result[scopeAmendment.countField] !== request.questionCount ||
+      result.newMetadataApprovals !== 0 || result.typeApprovals !== 0)) return false;
   // Type-only registration: no new approval, and exactly the selected rows get a direct type judgment.
   if (request.kind === 'direct-type-judgment' &&
       (result.fieldScope !== 'TYPE_ONLY' || result.newMetadataApprovals !== 0 || result.typeApprovals !== request.questionCount)) return false;
@@ -1102,10 +1113,11 @@ export function verifyNativeRequests({ root, requests, run = nativeCommand }) {
   for (const request of requests) {
     const result = registrar(root, request, run, ['--verify-projection']);
     const identityOnly = request.registrationMode === 'IDENTITY_FINGERPRINT_ONLY';
+    const scopeAmendment = SCOPE_AMENDMENTS.find(row => row.kind === request.kind);
     if (!resultScopeMatches(result, request) || result.replay !== true
         || result.consumerSearchStatus !== (request.kind === 'native-authority-withdrawal' ? 'AUTHORITY_WITHDRAWAL_VERIFIED' : identityOnly ? 'IDENTITY_BINDINGS_VERIFIED'
           : request.kind === 'difficulty5-ratings' ? 'STATIC_DIFFICULTY_VALUES_VERIFIED'
-          : request.kind === 'direct-type-judgment' ? 'TYPE_FIELDS_VERIFIED' : 'STATIC_VALUES_VERIFIED')
+          : request.kind === 'direct-type-judgment' ? 'TYPE_FIELDS_VERIFIED' : scopeAmendment?.status || 'STATIC_VALUES_VERIFIED')
         || identityOnly && (result.consumerLanes?.identityBindings !== request.questionCount
           || result.consumerLanes?.newMetadataApprovals !== 0)) fail('PROJECTION_NOT_VERIFIED');
   }
@@ -1121,6 +1133,7 @@ export function verifyNativeRequests({ root, requests, run = nativeCommand }) {
       || !Array.isArray(result.exams) || result.exams.length !== requests.length
       || requests.some(r => {
         const exams = result.exams.filter(e => e.file === r.path);
+        const scopeAmendment = SCOPE_AMENDMENTS.find(row => row.kind === r.kind);
         return exams.length !== 1 || exams[0].kind !== (r.kind || 'reviewed-exam-v2')
           || r.registrationMode === 'IDENTITY_FINGERPRINT_ONLY' && (exams[0].newMetadataApprovals !== 0
             || exams[0].approvalCreated !== false || exams[0].identityBindings !== r.questionCount)
@@ -1130,6 +1143,9 @@ export function verifyNativeRequests({ root, requests, run = nativeCommand }) {
           || r.kind === 'native-approval-preservation' && (exams[0].newMetadataApprovals !== 0 || exams[0].approvalCreated !== false
             || exams[0].preservedMetadataApprovals !== r.questionCount || exams[0].approvalType !== r.preservedApprovalType
             || exams[0].expectedQuestionCount !== r.sourceQuestionCount || exams[0].skippedUnchanged !== 0 || exams[0].changed !== r.questionCount)
+          || scopeAmendment && (exams[0].newMetadataApprovals !== 0 || exams[0].approvalCreated !== false ||
+            exams[0][scopeAmendment.countField] !== r.questionCount || exams[0].expectedQuestionCount !== r.sourceQuestionCount ||
+            exams[0].skippedUnchanged !== 0 || exams[0].changed !== r.questionCount)
           || r.kind === 'direct-type-judgment' && (exams[0].newMetadataApprovals !== 0 || exams[0].approvalCreated !== false
             || !['directTypeApprovals', 'typeNotDisplayed'].every(k => Number.isSafeInteger(exams[0][k]) && exams[0][k] >= 0)
             || exams[0].directTypeApprovals + exams[0].typeNotDisplayed !== r.questionCount

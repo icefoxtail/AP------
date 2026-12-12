@@ -173,7 +173,8 @@ function deriveUnit(root, doc, file, catalogRowsOf) {
         fail("INVALID_REQUEST", "sub-unit amendment requires the exact prior and resulting sub-unit for one UID");
       return { kind: standardScope ? "standard-scope-amendment" : "subunit-amendment", approvalType: DIRECT_JUDGMENT, exam: doc.examUid, sourceFile: doc.sourceArchiveFile,
         expectedBlob: doc.expectedSourceBlobSha1, expectedQuestionCount: doc.expectedQuestionCount, request: doc,
-        rows: [{ ordinal, uid: item.questionUid, unchanged: false, expect: { ...item.after, previousSubUnitKey: item.before.subUnitKey } }] };
+        rows: [{ ordinal, uid: item.questionUid, unchanged: false, expect: { ...item.after, previousSubUnitKey: item.before.subUnitKey,
+          ...(item[spec].rpmLabels ? { previousRpmL2: item.before.rpmL2 } : {}) } }] };
     }
     if (schema === SCHEMA.V2 && doc.approval?.type === DIRECT_JUDGMENT) {
       // Type fields only: the claim is that the consumer now shows the judged PT/TPL as approved facets (metaHint*).
@@ -581,13 +582,17 @@ export function checkSubUnitAmendmentConsumer(consumer, unit, row) {
   const page = consumer.pageByUid.get(row.uid);
   if (!resolved || resolved.questionUid !== row.uid) return { reason: "UID_MISMATCH", detail: "source ordinal did not resolve to the reviewed UID" };
   if (!page || page.directSelectable !== true) return { reason: "NOT_DIRECT_SELECTABLE" };
-  const { subUnitKey, previousSubUnitKey, standardCourse, standardUnitKey, ...labels } = row.expect;
+  const { subUnitKey, previousSubUnitKey, standardCourse, standardUnitKey,
+    rpmL2, rpmL3, rpmL4, previousRpmL2, ...labels } = row.expect;
+  const rpmFilters = rpmL2 ? { rpmL2, rpmL3, rpmL4 } : {};
   const filters = { subUnitKey, ...(standardCourse ? { standardCourse, standardUnitKey } : {}) };
   if (!Object.entries(filters).every(([field, expected]) => resolved[field] === expected && page[field] === expected) ||
-      !Object.entries(labels).every(([field, expected]) => resolved[field] === expected))
+      !Object.entries(labels).every(([field, expected]) => resolved[field] === expected) ||
+      !Object.entries(rpmFilters).every(([field, expected]) => page[field] === expected))
     return { reason: "VALUE_MISMATCH", detail: "resolved and direct scope must match the exact registered keys and labels" };
   const hits = query => consumer.ProblemBankMeta.query(consumer.inventory, query).some(item => item.uid === row.uid);
-  if (!hits(filters) || hits({ subUnitKey: previousSubUnitKey }))
+  if (!hits({ ...filters, ...rpmFilters }) || hits({ subUnitKey: previousSubUnitKey }) ||
+      (previousRpmL2 && hits({ rpmL2: previousRpmL2 })))
     return { reason: "NOT_RETURNED_BY_PAGE_QUERY", detail: "expected the corrected filter to include the UID and the prior filter to exclude it" };
   return { uid: row.uid };
 }

@@ -59,6 +59,7 @@ const ITEM_KEYS = new Set(["questionUid", "sourceOrdinal", "before", "after", "r
 const TYPE_FIELDS = ["problemTypeKey", "templateKey"];
 const SUBUNIT_FIELDS = ["subUnitKey", "subUnit"];
 const STANDARD_SCOPE_FIELDS = ["standardCourse", "standardUnitKey", "standardUnit", ...SUBUNIT_FIELDS];
+const RPM_DISPLAY_FIELDS = ["rpmL2", "rpmL3", "rpmL4"];
 const PLACEHOLDER = /^(?:-|none|null|n\/a|tbd|todo|\?+)$/i;
 const compact = value => String(value ?? "").normalize("NFC").replace(/\s/g, "");
 const empty = value => value === null || value === undefined || value === "";
@@ -123,7 +124,8 @@ function assertRequestShape(req, h) {
   if (approval.subUnitAmendment !== undefined && !subUnit) fail("subUnitAmendment must be true when present");
   if (approval.reviewPassCount !== (amendment ? 2 : 1)) fail(amendment
     ? "scoped amendment reviewPassCount must be 2" : "direct judgment reviewPassCount must be 1");
-  if (scopeType && req.registryChanges?.length) fail("scope amendment requires existing registry keys and bindings");
+  if (req.registryChanges?.length && scopeType && !(standardScope && req.items?.[0]?.standardScopeAmendment?.rpmLabels))
+    fail("scope amendment requires existing registry keys and bindings");
   requireText(approval.approvedBy, "approvedBy");
   requireText(approval.judge, "approval.judge");
   const ref = approval.decisionRef;
@@ -143,7 +145,8 @@ function assertRequestShape(req, h) {
     if (amendment) {
       const spec = type ? item.typeAmendment : item.standardScopeAmendment ?? item.subUnitAmendment;
       const priorHash = type ? spec?.priorTypeStateSha256 : spec?.priorScopeStateSha256;
-      if (!spec || Object.keys(spec).length !== 3 || !/^[a-f0-9]{64}$/.test(priorHash || "") ||
+      const expectedKeys = standardScope && spec?.rpmLabels ? 4 : 3;
+      if (!spec || Object.keys(spec).length !== expectedKeys || !/^[a-f0-9]{64}$/.test(priorHash || "") ||
           !spec.authorReviewRef || !spec.independentReviewRef ||
           item.templateOnly !== undefined || item.templateGrade !== undefined)
         fail("amendment requires prior state and two reviews: " + item.questionUid);
@@ -286,7 +289,8 @@ function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h,
   const label = standardScope ? "standard scope amendment" : "sub-unit amendment";
   const fail = message => h.fail(label + " " + message + ": " + uid);
   const spec = patch.standardScopeAmendment ?? patch.subUnitAmendment;
-  const keys = standardScope ? STANDARD_SCOPE_FIELDS : SUBUNIT_FIELDS;
+  const sourceKeys = standardScope ? STANDARD_SCOPE_FIELDS : SUBUNIT_FIELDS;
+  const keys = spec.rpmLabels ? [...sourceKeys, ...RPM_DISPLAY_FIELDS] : sourceKeys;
   const scope = {
     curriculum: standardScope ? patch.scope?.curriculum : textOf(row.curriculum) || textOf(row.curriculumKey),
     standardCourse: standardScope ? patch.after?.standardCourse : textOf(row.standardCourse) || textOf(row.courseKey),
@@ -299,7 +303,8 @@ function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h,
   if (!["before", "after"].every(side => patch[side] && Object.keys(patch[side]).length === keys.length &&
       keys.every(key => textOf(patch[side][key]) && textOf(patch[side][key]) === patch[side][key])) ||
       patch.before.subUnitKey === patch.after.subUnitKey ||
-      !keys.every(key => row[key] === patch[issued ? "after" : "before"][key] && question[key] === patch.after[key]))
+      !keys.every(key => row[key] === patch[issued ? "after" : "before"][key]) ||
+      !sourceKeys.every(key => question[key] === patch.after[key]))
     fail("requires an exact replacement with the source-embedded scope");
   if (standardScope) {
     const before = patch.before, after = patch.after;
@@ -329,14 +334,41 @@ function checkScopeAmendment({ root, req, patch, question, row, tables, blob, h,
   if (canonical.status !== "PASS") fail(canonical.errors.join(", "));
   if (!tables.bindings.has(JSON.stringify([scope.curriculum, scope.standardCourse, scope.standardUnitKey,
     patch.after.subUnitKey, row.problemTypeKey]))) fail("requires an ACTIVE type binding in the exact replacement scope");
+  if (spec.rpmLabels) checkRpmDisplayLabels({ root, spec, patch, row, scope, aliases, h, fail });
   const fp = textFingerprint(question);
   if (!fp || fp !== patch.textBindingFingerprint) fail("current text binding does not match");
   const reviewSchema = standardScope ? STANDARD_SCOPE_AMENDMENT_REVIEW_SCHEMA : SUBUNIT_AMENDMENT_REVIEW_SCHEMA;
   const reviewers = checkAmendmentReviews({ root, req, patch, spec, scope, fp, reviewSchema, h, fail });
   const proof = { questionUid: uid, sourceOrdinal: patch.sourceOrdinal, before: patch.before, after: patch.after,
-    scope, textBindingFingerprint: fp, priorScopeStateSha256: spec.priorScopeStateSha256, reviewers };
+    scope, textBindingFingerprint: fp, priorScopeStateSha256: spec.priorScopeStateSha256,
+    ...(spec.rpmLabels ? { rpmLabels: spec.rpmLabels } : {}), reviewers };
   if (issued && !h.eq(proof, issued)) fail("registered proof drift");
   return proof;
+}
+
+function checkRpmDisplayLabels({ root, spec, patch, row, scope, aliases, h, fail }) {
+  const { crosswalkFile, sourceRecordId, targetRecordId } = spec.rpmLabels;
+  if (Object.keys(spec.rpmLabels).length !== 3 ||
+      !/^archive\/data\/meta-foundation\/crosswalks\/rpm-primary-v1\.0\/[a-z0-9-]+\.json$/.test(crosswalkFile || "") ||
+      !sourceRecordId || !targetRecordId || sourceRecordId === targetRecordId ||
+      row.rpmProjectionRevision !== "archive-registration-target-source-rpm-projection-v1" ||
+      row.rpmSemanticStatus !== "FINAL" || row.rpmPrimaryPath)
+    fail("RPM label correction requires an existing final display projection and two canonical record IDs");
+  const records = JSON.parse(fs.readFileSync(h.safePath(root, crosswalkFile), "utf8")).records;
+  const activeRecord = id => {
+    const found = records.filter(record => record.id === id && record.mappingStatus === "DIRECT_ACTIVE" && record.bindingStatus === "ACTIVE");
+    if (found.length !== 1) fail("RPM label correction requires two unambiguous active canonical records");
+    return found[0];
+  };
+  const source = activeRecord(sourceRecordId), target = activeRecord(targetRecordId);
+  const rpmPath = target.rpmPath;
+  if (target.curriculum !== scope.curriculum || target.scope !== scope.standardCourse ||
+      target.standardUnitKey !== scope.standardUnitKey || target.subUnitKey !== patch.after.subUnitKey ||
+      source.problemTypeKey !== row.problemTypeKey || source.templateKey !== row.templateKey ||
+      aliases.relation(source.scope, target.scope) !== "successor" || !h.eq(source.rpmPath, rpmPath) ||
+      rpmPath.majorUnit !== row.rpmL1 || rpmPath.midUnit !== patch.after.rpmL2 ||
+      rpmPath.l3 !== patch.after.rpmL3 || rpmPath.l4 !== patch.after.rpmL4)
+    fail("RPM label correction must use the same exact active label path for the retained type and corrected course");
 }
 
 export const typeSlice = row => ({ questionUid: row.questionUid, sourceArchiveFile: row.sourceArchiveFile, sourceOrdinal: row.sourceOrdinal,
@@ -433,20 +465,22 @@ export function registerTypeJudgment(ctx) {
 
   if (batch && registryChanges.length) failWith("a batched direct judgment cannot carry registryChanges");
   const currentPlan = !batch && (amendment || !registryChanges.length) ? h.registryPlan(root, [], h.evidenceRefs) : null;
-  if (isTypeAmendmentRequest(req) && registryChanges.length) {
+  if (amendment && registryChanges.length) {
     const change = registryChanges[0], match = change.match;
     const item = req.items[0], after = change.after;
     const current = h.lookup(currentPlan);
-    const pt = current.pt.get(item.after?.problemTypeKey);
+    const key = standardScope ? rows[item.sourceOrdinal - 1]?.problemTypeKey : item.after?.problemTypeKey;
+    const pt = current.pt.get(key);
     const owner = current.packs.get(pt?.ownerPack);
-    const expected = { ...item.scope, problemTypeKey: pt?.problemTypeKey };
+    const expected = { ...item.scope, ...(standardScope ? { subUnitKey: item.after?.subUnitKey } : {}), problemTypeKey: pt?.problemTypeKey };
     if (registryChanges.length !== 1 || req.items.length !== 1 || !owner ||
         change.path !== owner.base + "/bindings.json" || change.collection !== "bindings" ||
         !eq(match, expected) || !Object.entries(expected).every(([key, value]) => after?.[key] === value) ||
         after.ownerPack !== pt.ownerPack ||
         !eq(after.supportingQuestionUids, [item.questionUid]) || after.supportingItemCount !== 1 ||
+        Object.keys(after || {}).length !== Object.keys(expected).length + 5 ||
         !after.subUnitKey || current.master.get(after.subUnitKey)?.labelKo !== after.subUnitLabelKo)
-      failWith("type amendment permits one reviewed ACTIVE binding for its exact existing replacement type");
+      failWith("amendment permits one reviewed ACTIVE binding for its exact existing type");
   }
   const plan = registryChanges.length ? h.registryPlan(root, registryChanges, h.evidenceRefs) : null;
   const tables = batch ? batch.tables(() => h.lookup(h.registryPlan(root, [], h.evidenceRefs))) : h.lookup(plan || currentPlan);
