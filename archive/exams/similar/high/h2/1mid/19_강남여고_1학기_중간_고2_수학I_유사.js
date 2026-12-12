@@ -690,7 +690,7 @@ window.questionBank = [
       "로그의 뜻과 성질"
     ],
     "wide": false,
-    "content": "두 자연수 $m, n$에 대하여  \n$$f(m) = \\begin{cases} 1 & (m \\ne 2^n) \\\\ \\log_5 m & (m = 2^n) \\end{cases}$$  \n이라 할 때, $f(1) + f(2) + \\cdots + f(49) + f(50) = a + b\\log_5 2$이다. $a + b$의 값은? (단, $a, b$는 자연수이다.)",
+    "content": "자연수 $m$에 대하여  \n$$f(m) = \\begin{cases} 1 & (m\\notin\\{2,2^2,2^3,\\ldots\\}) \\\\ \\log_5 m & (m\\in\\{2,2^2,2^3,\\ldots\\}) \\end{cases}$$  \n이라 할 때, $f(1) + f(2) + \\cdots + f(49) + f(50) = a + b\\log_5 2$이다. $a + b$의 값은? (단, $a, b$는 자연수이다.)",
     "choices": [
       "$60$",
       "$59$",
