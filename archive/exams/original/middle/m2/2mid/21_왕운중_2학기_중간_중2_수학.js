@@ -196,21 +196,13 @@ window.examData = {
       "도형"
     ],
     "wide": false,
-    "content": "<p>5. 오른쪽 그림의 사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=30^\\circ$일 때, $\\angle\\mathrm{ACB}$의 각의 크기와 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구하면? [4점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q05.png\" alt=\"직각삼각형 ABC와 CDE로 이루어진 사다리꼴 ABDE 그림\" /></p>",
-    "question": "<p>5. 오른쪽 그림의 사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=30^\\circ$일 때, $\\angle\\mathrm{ACB}$의 각의 크기와 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구하면? [4점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q05.png\" alt=\"직각삼각형 ABC와 CDE로 이루어진 사다리꼴 ABDE 그림\" /></p>",
-    "choices": [
-      "$30^\\circ, 48$",
-      "$30^\\circ, 100$",
-      "$30^\\circ, 200$",
-      "$40^\\circ, 200$",
-      "$60^\\circ, 200$"
-    ],
-    "image": "assets/images/21_왕운중_2학기_중간_중2_수학/q05.png",
-    "images": [
-      "assets/images/21_왕운중_2학기_중간_중2_수학/q05.png"
-    ],
+    "content": "<p>5. 오른쪽 그림의 사다리꼴 $\\mathrm{ABDE}$에서 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=x^\\circ$일 때, $\\angle\\mathrm{ACB}$의 크기와 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구하면? [4점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q05-problem.svg\" alt=\"B, C, D가 이 순서로 한 직선 위에 있다. AB와 DE는 그 직선에 수직이고, AC와 CE는 서로 수직이며 길이가 같다. AB는 8, DE는 12이고 각 CED에 x가 표시되어 있다.\" /></p>",
+    "question": "<p>5. 오른쪽 그림의 사다리꼴 $\\mathrm{ABDE}$에서 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=x^\\circ$일 때, $\\angle\\mathrm{ACB}$의 크기와 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구하면? [4점]</p><p><img src=\"assets/images/21_왕운중_2학기_중간_중2_수학/q05-problem.svg\" alt=\"B, C, D가 이 순서로 한 직선 위에 있다. AB와 DE는 그 직선에 수직이고, AC와 CE는 서로 수직이며 길이가 같다. AB는 8, DE는 12이고 각 CED에 x가 표시되어 있다.\" /></p>",
+    "choices": ["$x^\\circ, 48$","$x^\\circ, 100$","$x^\\circ, 200$","$(90-x)^\\circ, 200$","$(180-x)^\\circ, 200$"],
+    "image": "assets/images/21_왕운중_2학기_중간_중2_수학/q05-problem.svg",
+    "images": ["assets/images/21_왕운중_2학기_중간_중2_수학/q05-problem.svg"],
     "answer": "③",
-    "solution": "[원문 조건 및 구할 대상]\n그림에서 $\\overline{\\mathrm{AB}} \\perp \\overline{\\mathrm{BD}}$, $\\overline{\\mathrm{ED}} \\perp \\overline{\\mathrm{BD}}$, $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{CE}}$, $\\angle\\mathrm{ACE}=90^\\circ$이고 $\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{DE}}=12$, $\\angle\\mathrm{CED}=30^\\circ$일 때, $\\angle\\mathrm{ACB}$의 크기와 사다리꼴 $\\square\\mathrm{ABDE}$의 넓이를 차례로 구한다.\n\n[핵심 발상/공식/보조선]\n직각삼각형 $\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{CDE}$에서\n$\\angle\\mathrm{B} = \\angle\\mathrm{D} = 90^\\circ$, 빗변 $\\overline{\\mathrm{AC}} = \\overline{\\mathrm{CE}}$이고,\n$\\angle\\mathrm{BAC} + \\angle\\mathrm{ACB} = 90^\\circ$, $\\angle\\mathrm{ACB} + \\angle\\mathrm{ECD} = 90^\\circ$이므로 $\\angle\\mathrm{BAC} = \\angle\\mathrm{ECD}$이다.\n따라서 $\\triangle\\mathrm{ABC} \\equiv \\triangle\\mathrm{CDE}$ ($\\mathrm{RHA}$ 합동)이다.\n\n[연속 등식 및 충분한 중간 계산]\n1단계: $\\angle\\mathrm{ACB}$의 크기 구하기\n합동인 두 직각삼각형에서 대응각의 크기는 같으므로\n$\\angle\\mathrm{ACB} = \\angle\\mathrm{CED} = 30^\\circ$\n2단계: 선분 $\\overline{\\mathrm{BC}}$와 $\\overline{\\mathrm{CD}}$의 길이 구하기\n대응변의 길이가 같으므로\n$\\overline{\\mathrm{BC}} = \\overline{\\mathrm{DE}} = 12$\n$\\overline{\\mathrm{CD}} = \\overline{\\mathrm{AB}} = 8$\n3단계: 사다리꼴의 높이 $\\overline{\\mathrm{BD}}$ 계산\n$\\overline{\\mathrm{BD}} = \\overline{\\mathrm{BC}} + \\overline{\\mathrm{CD}} = 12 + 8 = 20$\n4단계: 사다리꼴 $\\square\\mathrm{ABDE}$의 넓이 계산\n$\\overline{\\mathrm{AB}} \\parallel \\overline{\\mathrm{DE}}$이므로 사각형 $\\mathrm{ABDE}$는 사다리꼴이다.\n$\\text{넓이} = \\frac{1}{2} \\times (\\overline{\\mathrm{AB}} + \\overline{\\mathrm{DE}}) \\times \\overline{\\mathrm{BD}}$\n$= \\frac{1}{2} \\times (8 + 12) \\times 20$\n$= \\frac{1}{2} \\times 20 \\times 20 = 200$\n\n[경우 나눔 및 5개 선지 검토]\n① $30^\\circ, 48$: 넓이 오답\n② $30^\\circ, 100$: 높이를 10으로 오인한 오답\n③ $30^\\circ, 200$: 각도 $30^\\circ$와 넓이 $200$이 모두 정확히 일치하여 정답이다.\n④, ⑤: 각도 오류\n\n[명확한 결론]\n따라서 구하는 각의 크기와 넓이는 $30^\\circ, 200$이므로 정답은 ③이다.",
+    "solution": "그림에서 $B$, $C$, $D$는 한 직선 위에 있다. $AB\\perp BD$, $DE\\perp BD$, $AC=CE$, $\\angle ACE=90^\\circ$이다.\n두 직각삼각형 $ABC$와 $CDE$에서 빗변 $AC$와 $CE$의 길이가 같다. 또 $\\angle BAC+\\angle ACB=90^\\circ$이고, 일직선 위에서 $\\angle ACB+\\angle ACE+\\angle ECD=180^\\circ$이므로 $\\angle ACB+\\angle ECD=90^\\circ$이다. 따라서 $\\angle BAC=\\angle ECD$이므로 두 삼각형은 $\\mathrm{RHA}$ 합동이다.\n대응각에서 $\\angle ACB=\\angle CED=x^\\circ$이고, 대응변에서 $BC=DE=12$, $CD=AB=8$이다. 따라서 사다리꼴의 높이는 $BD=12+8=20$이다.\n사다리꼴 $ABDE$의 넓이는 $\\dfrac12(8+12)\\cdot20=200$이므로 정답은 ③이다.",
     "crossConceptKeys": [
       "CC_POLYGON_AREA"
     ],
@@ -221,7 +213,8 @@ window.examData = {
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "직각삼각형 RHA 대응과 사다리꼴 넓이",
     "decisiveStep": "같은 빗변과 여각 관계로 두 직각삼각형을 합동으로 만들고 대응변을 합쳐 사다리꼴 높이를 정한다.",
-    "imageAlt": "B, C, D가 이 순서로 한 직선 위에 있고 A와 E는 그 직선의 같은 쪽에 있다. AB는 BC에 수직, AC는 CE에 수직, DE는 DC에 수직이다. AB=8, DE=12이며 30도 표시는 E에서 EC와 ED가 이루는 각 CED에 있다."
+    "imageAlt": "B, C, D가 이 순서로 한 직선 위에 있다. AB와 DE는 그 직선에 수직이고, AC와 CE는 서로 수직이며 길이가 같다. AB는 8, DE는 12이고 각 CED에 x가 표시되어 있다.",
+    "imageSize": "full"
   },
   {
     "id": 6,
