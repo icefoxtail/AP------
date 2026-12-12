@@ -784,6 +784,11 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_제일고_1학기_중간_고1_기출/q19-problem.svg",
+    "imageAlt": "가로 a와 세로 b가 같은 밑면에서 만나고, 높이 c는 밑면에 수직인 모서리이다. 한쪽 아래 꼭짓점에서 반대쪽 위 꼭짓점까지 직육면체 안쪽으로 선분을 그었다.",
+    "imageCaption": "직육면체의 세 모서리와 공간대각선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_제일고_1학기_중간_고1_기출/q19-problem.plan.json",
     "questionType": "서술형",
     "tags": [
       "서술형",

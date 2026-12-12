@@ -1072,6 +1072,11 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "image": "assets/images/19_연향중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "제1사분면에 있는 점 P에서 가로축 쪽으로 내린 수선의 발이 Q이고 세로축 쪽 수선의 발이 R이다. O, R, P, Q를 차례로 이으면 두 변이 좌표축을 따라가는 직사각형이 된다.",
+    "imageCaption": "직선 위의 점 P에서 두 좌표축으로 내린 수선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q23-problem.plan.json",
     "category": "이차함수의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

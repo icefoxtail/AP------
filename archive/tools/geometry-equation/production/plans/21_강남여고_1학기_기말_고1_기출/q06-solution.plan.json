@@ -3,23 +3,70 @@
   "numberLine": {
     "variable": "x",
     "rows": [
-      { "kind": "SET", "label": "절댓값 조건", "color": "BLUE", "pieces": [{ "lo": { "value": "-5", "state": "CLOSED" }, "hi": { "value": "7", "state": "CLOSED" } }] },
-      { "kind": "SET", "label": "이차식 조건", "color": "WARM", "pieces": [{ "lo": { "value": "2", "state": "CLOSED" }, "hi": { "value": "8", "state": "CLOSED" } }] },
-      { "kind": "RESULT", "label": "공통 해" },
-      { "kind": "POINTS", "within": 3, "label": "정수해", "points": [
-        { "id": "v2", "value": "2", "hideName": true }, { "id": "v3", "value": "3", "hideName": true },
-        { "id": "v4", "value": "4", "hideName": true }, { "id": "v5", "value": "5", "hideName": true },
-        { "id": "v6", "value": "6", "hideName": true }, { "id": "v7", "value": "7", "hideName": true }
-      ] }
+      {
+        "kind": "SET",
+        "label": "절댓값 조건",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "이차식 조건",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "8",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "정수 해",
+        "integerPoints": true
+      }
     ]
   },
-  "numberLineCaption": { "text": "두 부등식의 교집합과 여섯 정수해" },
-  "caption": "절댓값 부등식은 −5≤x≤7, 이차부등식은 2≤x≤8이다. 공통 구간 2≤x≤7에 속하는 정수는 2, 3, 4, 5, 6, 7이다.",
-  "accessibilityDescription": "같은 눈금의 수직선에서 파란 구간은 −5부터 7, 주황 구간은 2부터 8이다. 공통 구간 2부터 7을 따로 보이고 그 안에 정수 여섯 개를 표시한다.",
+  "numberLineCaption": {
+    "text": "여섯 정수의 합"
+  },
+  "caption": "두 부등식의 해는 각각 −5≤x≤7과 2≤x≤8이다. 교집합의 정수 2, 3, 4, 5, 6, 7을 합하면 27이다.",
+  "accessibilityDescription": "첫 수직선의 파란 구간은 −5부터 7까지이고 둘째 수직선의 주황 구간은 2부터 8까지이다. 공통 구간에서 양 끝점을 포함해 여섯 정수에 점이 찍혀 있다.",
   "sourceConditions": [
-    { "id": "abs", "condition": "|x−1|≤6을 풀면 −5≤x≤7이고 두 끝점이 포함된다.", "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"] },
-    { "id": "quad", "condition": "(x−2)(x−8)≤0을 풀면 2≤x≤8이고 두 끝점이 포함된다.", "mappedTo": ["numberLine.rows[1].pieces[0].lo", "numberLine.rows[1].pieces[0].hi"] },
-    { "id": "intersection", "condition": "두 구간의 교집합은 2≤x≤7이고 정수 여섯 개가 포함된다.", "mappedTo": ["numberLine.rows[2].kind", "numberLine.rows[3].within", "numberLine.rows[3].points"] }
+    {
+      "id": "abs",
+      "condition": "|x−1|≤6 ⇔ −5≤x≤7",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "quadratic",
+      "condition": "(x−2)(x−8)≤0 ⇔ 2≤x≤8",
+      "mappedTo": "numberLine.rows[1]"
+    },
+    {
+      "id": "sum",
+      "condition": "교집합의 정수합은 27",
+      "mappedTo": "numberLine.rows[2]"
+    }
   ],
-  "newVisualInformation": ["두 조건의 겹친 부분을 같은 눈금에서 한눈에 비교한다.", "공통 해의 양 끝점 포함 여부와 정수 여섯 개를 실제 점으로 구별한다."]
+  "newVisualInformation": [
+    "두 집합의 교집합에서 실제 정수 해의 위치를 표시한다."
+  ]
 }
