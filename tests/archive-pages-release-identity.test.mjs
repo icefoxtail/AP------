@@ -365,9 +365,13 @@ for (const mode of ["full", "promisor", "sparse"]) test(`student source projecti
   const f = fixture(t);
   f.git("config", "core.autocrlf", "false");
   const catalog = "archive/data/archive2-catalog.json";
-  f.manifest.files.push(catalog);
+  const fourSlotIndex = "archive/data/item-4slot-index.json";
+  const staleFourSlot = '{"records":[{"registrationStatus":"REGISTERED","goal":[1]}]}\n';
+  const currentFourSlot = '{"records":[{"registrationStatus":"REGISTERED","goal":[2]}]}\n';
+  f.manifest.files.push(catalog, fourSlotIndex);
   f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest));
   f.put(catalog, '{"version":"registered-base"}\n');
+  f.put(fourSlotIndex, staleFourSlot);
   if (mode !== "full")
     f.put(REGISTRATION_LEAF_INDEX, '{"schemaVersion":"stale-registration-leaf-index","sources":[]}\n');
   const effective = '{"version":"effective-leaf"}\n';
@@ -396,6 +400,7 @@ for (const mode of ["full", "promisor", "sparse"]) test(`student source projecti
     "archive/data/archive2-source-verification/mixed-v1/sources/" + "b".repeat(64) + ".json",
     "archive/data/archive2-source-verification/mixed-v1/uid-buckets/a.json",
     "archive/data/basic-scope-parent-links.json",
+    fourSlotIndex,
     "archive/data/meta-foundation/runtime/derivative-v1.json",
     "archive/data/meta-foundation/runtime/integral-calculus-v1.json",
     "archive/data/meta-foundation/runtime/middle-geometry-v1.json",
@@ -410,7 +415,8 @@ for (const mode of ["full", "promisor", "sparse"]) test(`student source projecti
       for (const file of generated) {
         const target = path.join(root, file);
         fs.mkdirSync(path.dirname(target), { recursive: true });
-        fs.writeFileSync(target, file === catalog ? effective : "student projection\n");
+        const content = file === catalog ? effective : file === fourSlotIndex ? currentFourSlot : "student projection\n";
+        fs.writeFileSync(target, content);
       }
     },
   });
@@ -429,9 +435,14 @@ for (const mode of ["full", "promisor", "sparse"]) test(`student source projecti
   await buildPagesSite({ sourceRoot: projectionRoot, manifest: f.manifest, reportPath: packageReport });
   await sealReleaseReceipt({ ...inputs, identityFile, packageReport, gateEvidence });
   assert.equal(fs.readFileSync(path.join(projectionRoot, "_site", catalog), "utf8"), effective);
+  assert.equal(fs.readFileSync(path.join(projectionRoot, "_site", fourSlotIndex), "utf8"), currentFourSlot);
   assert.equal(fs.readFileSync(path.join(f.root, catalog), "utf8"), '{"version":"registered-base"}\n');
+  assert.equal(fs.readFileSync(path.join(f.root, fourSlotIndex), "utf8"), staleFourSlot);
   assert.equal(f.git("status", "--porcelain"), "");
 
+  fs.writeFileSync(path.join(projectionRoot, fourSlotIndex), staleFourSlot);
+  await assert.rejects(computeReleaseIdentity(inputs), /proof no longer matches/);
+  fs.writeFileSync(path.join(projectionRoot, fourSlotIndex), currentFourSlot);
   fs.writeFileSync(path.join(projectionRoot, catalog), '{"version":"poisoned"}\n');
   await assert.rejects(computeReleaseIdentity(inputs), /proof no longer matches/);
   await assert.rejects(sealReleaseReceipt({ ...inputs, identityFile, packageReport, gateEvidence }), /proof no longer matches/);

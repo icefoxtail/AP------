@@ -607,4 +607,24 @@ function run(root=ROOT,{write=false,check=false,report}={}) {
   return result;
 }
 module.exports={build,run,verify,loadBank,blob,sha,payloadHash,assetRefs,identityHash,validateItem,validateCompact,validateRegistrationHold,safe,OUTPUT,SCHEMA,SLOTS};
-if(require.main===module){try{const args=process.argv.slice(2),opt={};let root=ROOT;for(let i=0;i<args.length;i++){const a=args[i];if(a==='--write')opt.write=true;else if(a==='--check')opt.check=true;else if(a==='--report')opt.report=args[++i];else if(a==='--root')root=path.resolve(args[++i]);else throw Error('UNKNOWN_ARGUMENT:'+a);}if(opt.write&&opt.check)throw Error('WRITE_CHECK_MUTUALLY_EXCLUSIVE');console.log(JSON.stringify(run(root,opt),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
+if (require.main === module) {
+  try {
+    const args = process.argv.slice(2), options = {};
+    let root = ROOT, summary = false;
+    for (let i = 0; i < args.length; i++) {
+      const argument = args[i];
+      if (argument === '--write') options.write = true;
+      else if (argument === '--check') options.check = true;
+      else if (argument === '--report') options.report = args[++i];
+      else if (argument === '--root') root = path.resolve(args[++i]);
+      else if (argument === '--summary') summary = true;
+      else throw Error('UNKNOWN_ARGUMENT:' + argument);
+    }
+    if (options.write && options.check) throw Error('WRITE_CHECK_MUTUALLY_EXCLUSIVE');
+    const { sourceFiles, pendingItems, ...result } = run(root, options);
+    console.log(JSON.stringify(summary ? result : { ...result, sourceFiles, pendingItems }, null, 2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
