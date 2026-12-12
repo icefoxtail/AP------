@@ -39,14 +39,40 @@ for (const record of catalog.records || []) {
   if (!recordsByFile.has(record.sourceFile)) recordsByFile.set(record.sourceFile, []);
   recordsByFile.get(record.sourceFile).push(record);
 }
-const expectedCourseMatch = (exam, courseKey) =>
+// 원본 검색은 2025학년도 전에 치른 두 고1 기출의 검토된 교육과정을 따른다.
+const reviewedMathUp = new Set([
+  "original/high/h1/1mid/23_매산여고_1학기_중간_고1_기출.js",
+  "original/high/h1/1mid/24_금당고_1학기_중간_고1_기출.js",
+]);
+// 과목 범위가 비어도 원본 표지를 검토한 고2 수학I 기출은 과목 직접 검색에 포함된다.
+const math1Editions = new Set([
+  "19_매산고_중간", "19_매산여고_중간", "21_금당고_중간", "21_매산고_중간", "21_제일고_중간", "21_효천고_중간", "24_순천여고_중간",
+  "19_강남여고_기말", "20_매산고_기말", "20_매산여고_기말", "21_강남여고_기말", "21_금당고_기말", "22_금당고_기말", "22_순천고_기말", "23_매산고_기말",
+].map(value => {
+  const [year, school, term] = value.split("_");
+  return "original/high/h2/1" + (term === "중간" ? "mid" : "final") + "/" + year + "_" + school + "_1학기_" + term + "_고2_수학I.js";
+}));
+const expectedCourseMatch = (exam, courseKey, curriculumKey = "") =>
+  math1Editions.has(exam.file) ? courseKey === "수학I" :
+  exam.file === "original/high/h2/1mid/24_순천여고_1학기_중간_고2_확률과통계.js"
+    ? curriculumKey === "2015" && core.normalizeCourseIdentity(courseKey) === "확률과통계" :
+  reviewedMathUp.has(exam.file) ? courseKey === "수학(상)" :
+  exam.contentType === "교과서" ? core.normalizeCourseIdentity(exam.primaryStandardCourse) === core.normalizeCourseIdentity(courseKey) :
   (recordsByFile.get(exam.file) || []).some((record) => record.courseKey === courseKey) ||
   (exam.courseRanges || []).some((range) =>
     middleCourseKeysForRange(range).includes(courseKey) ||
     core.normalizeCourseIdentity(range.standardCourse) ===
       core.normalizeCourseIdentity(courseKey),
   );
+// #1911 원본 2쪽 10번으로 확인한 2009 교육과정이 학년별 연도 추정보다 우선한다.
+const reviewedMiddleCurriculum = new Map([
+  ["original/middle/m3/2mid/19_연향중_2학기_중간_중3_수학.js", "2009"],
+]);
 const expectedCurriculumMatch = (exam, curriculumKey) => {
+  if (exam.contentType === "교과서") return curriculumKey === "2022";
+  if (math1Editions.has(exam.file) || exam.file === "original/high/h2/1mid/24_순천여고_1학기_중간_고2_확률과통계.js") return curriculumKey === "2015";
+  if (reviewedMathUp.has(exam.file)) return curriculumKey === "2015";
+  if (reviewedMiddleCurriculum.has(exam.file)) return reviewedMiddleCurriculum.get(exam.file) === curriculumKey;
   if (exam.curriculums?.length) return exam.curriculums.includes(curriculumKey);
   const codes = (exam.courseRanges || []).map((range) =>
     String(range.courseCode || ""),
@@ -93,8 +119,8 @@ test("actual catalog retains exact course intersections for every available grad
             ),
           ),
           files(
-            expected.filter((exam) =>
-              expectedCurriculumMatch(exam, curriculumKey),
+            exams.filter((exam) =>
+              expectedCourseMatch(exam, courseKey, curriculumKey) && expectedCurriculumMatch(exam, curriculumKey),
             ),
           ),
           `${grade} ${courseKey} + ${curriculumKey}`,
@@ -131,22 +157,17 @@ test("middle-school rollout assigns metadata-free exams to one curriculum by gra
   for (const [grade, year, curriculum] of rolloutCases)
     assert.equal(core.middleCurriculumFromYear(grade, year), curriculum);
   for (const exam of fallbackExams) {
-    const expected = middleCurriculumFromYearForTest(exam);
+    const expected = reviewedMiddleCurriculum.get(exam.file) || middleCurriculumFromYearForTest(exam);
     if (!expected) continue;
     assert.equal(
       core.finderMatches(exam, { curriculumKey: expected }, finderIndex),
       true,
       `${exam.file} must match ${expected}`,
     );
-    assert.equal(
-      core.finderMatches(
-        exam,
-        { curriculumKey: expected === "2015" ? "2022" : "2015" },
-        finderIndex,
-      ),
-      false,
-      `${exam.file} must not match the other curriculum`,
-    );
+    for (const curriculumKey of ["2009", "2015", "2022"]) {
+      assert.equal(core.finderMatches(exam, { curriculumKey }, finderIndex), curriculumKey === expected,
+        exam.file + " curriculum " + curriculumKey);
+    }
   }
 });
 

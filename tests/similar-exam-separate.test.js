@@ -173,7 +173,8 @@ test('원내평가 작업 화면: 유사 시험은 제출률 독촉 대신 "유�
   assert.equal(school.count, 1);
   assert.equal(school.targetCount, 2, '기출 줄의 제출 n/m 집계는 그대로');
   const ws = read('apmath/js/ws-exam-workspace.js');
-  assert.match(ws, /exam\.similar\s*\?\s*`[^`]*유사 · 자습용 · 응시 \$\{exam\.count\}명`/);
+  assert.match(ws, /const count = known \? selected\.submittedCount : exam\.count;/);
+  assert.match(ws, /exam\.similar \? `유사 · 자습용 · 응시 \$\{count\}명`/);
   assert.match(read('apmath/js/classroom.js'), /row\.similar \? `유사 · 자습용 · 응시 \$\{row\.submittedCount\}명`/);
 });
 
@@ -200,7 +201,7 @@ test('학생 포털: 유사 시험은 입력은 되지만 "진행 중" 개수·�
   // 카드: 유사는 "유사 · 자습용"으로 조용히, 입력 단추(틀린 번호 체크)는 기출과 같이 남는다.
   assert.match(html, /selfStudy\) statusParts\.push\('유사 · 자습용'\)/);
   assert.match(html, /submissionUnknown \|\| selfStudy \? '' : 'pending'/);
-  assert.match(html, /onclick="renderOmrInput\('\$\{escapeHtml\(exam\.assignment_id\)\}'\)">틀린 번호 체크/);
+  assert.match(html, /onclick="renderOmrInput\('\$\{escapeHtml\(exam\.assignment_id\)\}'\)">\$\{calculation \? 'O\/X 채점' : '틀린 번호 체크'\}/);
   // 학생 포털은 같은 판정 파일을 불러 쓴다(한 곳).
   assert.match(html, /<script src="\.\.\/js\/similar-exam\.js\?v=[^"]+"><\/script>/);
   assert.doesNotMatch(html, /startsWith\('similar\//);

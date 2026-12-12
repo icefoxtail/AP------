@@ -26,6 +26,9 @@ test('실제 과목 이름은 건드리지 않고 꼬리 c만 걷는다', () => 
   assert.equal(displaySubjectOf('대수c'), '대수');
   assert.equal(displaySubjectOf('수학c'), '수학');
   assert.equal(withoutContentMark('22 신흥중 1학기 기말 중3 기출c'), '22 신흥중 1학기 기말 중3 기출');
+  assert.equal(displaySubjectOfExam({ file: 'similar/x.js', subject: '', topic: '미적분I', grade: '고2' }), '미적분I');
+  assert.equal(displaySubjectOfExam({ file: 'similar/x.js', subject: '', grade: '중3' }), '중3 수학');
+  assert.equal(displaySubjectOfExam({ subject: '기하', topic: '미적분I' }), '기하');
   assert.equal(displaySubjectOf(null, { fallback: '수학' }), '수학');
 });
 

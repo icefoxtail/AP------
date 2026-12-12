@@ -1,6 +1,7 @@
 // Reuse an issued native semantic approval only with its independently reviewed
 // current renderer proof. This adapter never creates an approval or changes data.
 import fs from 'node:fs';
+import { lockedMasterEvidenceBytes, RPM_MASTER_PATH } from './rpm-master-add-only.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { REASSESSED_STUDENT_FIELDS, validateReviewedSourceReassessment } from './reviewed-source-reassessment.mjs';
@@ -36,9 +37,11 @@ function claimedRows(receipt, root, identity, ordinal, cache, historicalContext,
   const claims = [];
   for (const ref of receipt.approval.evidenceRefs || []) {
     if (!SHA256.test(ref.sha256 || '')) fail('SHA-bound approval evidence required');
-    const bytes = solutionHistory ? readIssuedSolutionRpmHistoricalEvidence(solutionHistory, receipt, ref)
+    let bytes = solutionHistory ? readIssuedSolutionRpmHistoricalEvidence(solutionHistory, receipt, ref)
       : historicalContext ? readIssuedRpmHistoricalEvidence(historicalContext, receipt, ref)
         : fs.readFileSync(safePath(root, ref.path));
+    if (ref.path === RPM_MASTER_PATH && !solutionHistory && !historicalContext)
+      bytes = lockedMasterEvidenceBytes({ root, pinnedSha256: ref.sha256, currentBytes: bytes });
     if (sha(bytes) !== ref.sha256) fail('current evidence bytes changed');
     const key = `renderer-reuse-claim:${ref.sha256}`;
     if (!cache.has(key)) {

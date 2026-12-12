@@ -16,12 +16,16 @@ const fallbackFixture = fs.readFileSync(path.resolve(__dirname, 'fixtures', 'uni
 test('단원별 기출 페이지는 승인 메타데이터와 출력·출제 모듈을 연결하고 새 틀로 바로 시작한다', () => {
   assert.match(html, /question-meta\.js/);
   assertLoads(html, 'unit-past-exams.css', 'html');
-  // question-index.js is parsed only after the table skeleton is painted: the page preloads it and loads it from the runtime.
-  assertLoads(html, 'question-index.js', 'html');
-  assert.doesNotMatch(html, /<script[^>]*src="question-index\.js/);
-  // The runtime asks for the same address the page preloaded (same ?v=), or the preload would be wasted.
-  const preloadQuery = versionOf(html, 'question-index.js', 'unit-past-exams.html', { tag: 'link' });
-  assert.ok(js.includes(`QUESTION_INDEX_SRC = 'question-index.js${preloadQuery ? '?' + preloadQuery : ''}'`), 'runtime and preload use the same question-index.js address');
+  // 기본 경로는 학년 조각만 받는다. 전체 색인은 첫 그리기와 조각 시도 뒤에만 요청한다.
+  assertLoads(html, 'archive2-catalog-shards.js', 'html');
+  assert.doesNotMatch(html, /<(?:link|script)\b[^>]*(?:href|src)="question-index\.js/);
+  assert.match(js, /renderGridLoading\(app\);\s*await Boot\?\.firstPaint\?\.\(\);[\s\S]*?if \(shardsOn\(\) && await initFromShards\(groupsReady\)\) return;\s*await ensureWholeBundleScripts\(\);\s*try \{ await ensureQuestionIndex\(\);/);
+  assert.match(js, /QUESTION_INDEX_SRC = 'question-index\.js\?v=[\w.-]+';[\s\S]*?return loadScript\(QUESTION_INDEX_SRC\);/);
+  for (const [file, key] of [['question-meta.js', 'QUESTION_META_SRC'], ['meta-foundation-runtime.js', 'FOUNDATION_RUNTIME_SRC']]) {
+    const query = versionOf(html, file, 'unit-past-exams.html', { tag: 'script' });
+    assert.ok(js.includes(key + " = '" + file + '?' + query + "'"), file + ' must use the same version on fallback');
+    assert.ok(js.includes('await loadScript(' + key + ')'));
+  }
   // question-meta.js is shared with engine.html and mixer.html, so its version must match theirs.
   assertLoads(html, 'question-meta.js', 'html');
   assert.ok(html.indexOf('archive2-canonical.js') < html.indexOf('archive2-core.js'), 'canonical core must load before its browser consumer');
@@ -32,9 +36,11 @@ test('단원별 기출 페이지는 승인 메타데이터와 출력·출제 모
   assertLoads(html, 'archive2-core.js', 'html');
   assertLoads(html, 'unit-past-exams-core.js', 'html');
   assertLoads(html, 'unit-past-exams.js', 'html');
-  // Every heavy script is deferred; only the asset base, the login rule and the menu run while the page is parsed.
+  assertLoads(html, 'archive-data-delivery.js', 'html');
+  assert.ok(html.indexOf('archive-data-delivery.js') < html.indexOf('archive-asset-base.js'));
+  // Every heavy script is deferred; only the delivery bootstrap, the asset base, the login rule and the menu run while the page is parsed.
   for (const script of html.match(/<script[^>]*src="[^"]+"[^>]*>/g)) {
-    if (/archive-asset-base|archive2-session|archive2-navigation/.test(script)) assert.doesNotMatch(script, /defer/, script);
+    if (/archive-data-delivery|archive-asset-base|archive2-session|archive2-navigation/.test(script)) assert.doesNotMatch(script, /defer/, script);
     else assert.match(script, /defer/, script);
   }
   assert.match(html, /id="boot-progress"[^>]*hidden/);

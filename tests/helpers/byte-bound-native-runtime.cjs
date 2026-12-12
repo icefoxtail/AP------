@@ -16,6 +16,7 @@ async function createNativeRuntimeVerifier(root, canonicalCatalog) {
     await moduleAt("archive/tools/meta-foundation/auto-register-merged-source.mjs");
   const { loadActiveMetaRegistry, validateActiveMetaFields } =
     await moduleAt("archive/tools/meta-foundation/active-registry.mjs");
+  const { judgeLockedMaster, RPM_MASTER_PATH } = await moduleAt("archive/tools/meta-foundation/rpm-master-add-only.mjs");
   const { isUnambiguousLegacySourceUidAlias } =
     await moduleAt("archive/tools/intelligence/question-identity-contract.mjs");
   const readJson = relative => JSON.parse(fs.readFileSync(path.join(root, relative), "utf8"));
@@ -144,7 +145,14 @@ async function createNativeRuntimeVerifier(root, canonicalCatalog) {
     assert(Array.isArray(receipt.approval.evidenceRefs) && receipt.approval.evidenceRefs.length, label);
     for (const ref of receipt.approval.evidenceRefs) {
       assert(/^[a-f0-9]{64}$/.test(ref.sha256), label);
-      assert.equal(sha256(boundRead(ref.path)), ref.sha256, label + ": evidence bytes drifted");
+      const bytes = boundRead(ref.path);
+      if (ref.path === RPM_MASTER_PATH && sha256(bytes) !== ref.sha256) {
+        // Copies used by the negative tests must still match the working master.
+        assert(bytes.equals(fs.readFileSync(path.join(root, ref.path))), label + ": evidence bytes drifted");
+        const verified = judgeLockedMaster({ root, pinnedSha256: ref.sha256, currentBytes: bytes });
+        assert(verified.ok, label + ": evidence bytes drifted: " + verified.reason);
+        assert.equal(sha256(verified.bytes), ref.sha256, label);
+      } else assert.equal(sha256(bytes), ref.sha256, label + ": evidence bytes drifted");
     }
     assert.equal(receipt.totalQuestions, receipt.appliedRecords.length, label);
     assert.equal(new Set(receipt.appliedRecords.map(row => row.questionUid)).size, receipt.totalQuestions, label);

@@ -125,13 +125,14 @@ test('student class change refreshes the originating classroom roster before the
                     'edit-onboarding-started-at': '', 'edit-student-phone': '', 'edit-parent-phone': '',
                     'edit-guardian-rel': '', 'edit-student-address': '', 'edit-vehicle-info': ''
                 };
+                if (id === 'edit-grade') return { value: values[id], dataset: { originalGrade: '중1' } };
                 if (!(id in values)) return null;
                 const value = values[id];
                 return typeof value === 'boolean' ? { checked: value } : { value };
             },
             querySelectorAll() { return []; }
         },
-        api: { async patch() { return { success: true, student: { id: studentId }, student_enrollments: [], class_student: { student_id: studentId, class_id: 'c2' } }; } },
+        api: { async patch(url, payload) { calls.push([url, payload.expected_grade, payload.grade, payload.class_id]); return { success: true, student: { id: studentId }, student_enrollments: [], class_student: { student_id: studentId, class_id: 'c2' } }; } },
         getStudentProfileEditStudent() { return appState.db.students[0]; },
         getStudentProfileEditClassMapping() { return appState.db.class_students[0]; },
         isStudentNewMember() { return false; },
@@ -162,7 +163,7 @@ test('student class change refreshes the originating classroom roster before the
     vm.runInContext(student.slice(listRefreshStart, listRefreshEnd) + studentEdit.slice(editStart, editEnd), ctx);
 
     await ctx.handleEditStudent(studentId);
-    assert.deepEqual(calls, ['refresh-data', 'render:c1:c2', 'reopen-student']);
+    assert.deepEqual(calls, [['students/s1', '중1', '중2', 'c2'], 'refresh-data', 'render:c1:c2', 'reopen-student']);
 });
 
 test('mobile management controls remain usable as two 44px touch columns', () => {

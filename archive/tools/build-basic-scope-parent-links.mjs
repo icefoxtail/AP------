@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import core from '../archive2-core.js';
+import { approvedTextRevision, loadRebinds, textFingerprint } from './meta-foundation/text-binding-lib.mjs';
 import sourceBank from '../archive2-source.js';
 import catalogEvidence from './archive2-catalog-evidence.cjs';
 
@@ -77,7 +78,7 @@ if (!/^[a-f0-9]{40}$/.test(scoped.expectedSourceBlobSha1 || ''))
   throw new Error('Geumdang reviewed source link blob reference malformed');
 refs.push({ source: scopedPath, sha256: sha(scopedText) });
 const reviewedSourceRecords = [...overrides.records, ...scoped.records];
-const sourceBanks = new Map();
+const sourceBanks = new Map(), changedSourceLinks = [];
 for (const record of reviewedSourceRecords) {
   if (!parents.some(p => p.curriculumKey === record.curriculumKey &&
     core.normalizeCourseIdentity(p.courseKey) === core.normalizeCourseIdentity(record.courseKey) && p.L1 === record.L1 && p.L2 === record.L2))
@@ -90,6 +91,7 @@ for (const record of reviewedSourceRecords) {
   // statement, choice set or visual reference requires a new parent review.
   if (bodyFingerprint !== record.sourceBodyFingerprint) {
     if (scoped.records.includes(record)) throw new Error('Geumdang reviewed source fingerprint drift q' + record.sourceOrdinal);
+    changedSourceLinks.push({ record, question, bodyFingerprint });
     continue;
   }
   records.push({
@@ -331,6 +333,28 @@ for (const link of existingParentLinks.sourceParents || []) {
 // join. The full answer/solution fingerprint remains a separate release gate.
 const itemsBySource = new Map(catalog.records.map(item =>
   [`${core.normalizeFile(item.sourceFile)}#${Number(item.sourceOrdinal)}`, item]));
+// Keep the reviewed source link immutable. Only the latest approved format revision
+// may bridge its exact metadata anchor to a newly computed display fingerprint.
+const formatRevisions = new Map();
+if (changedSourceLinks.length) {
+  const rebinds = loadRebinds(root);
+  for (const { record, question, bodyFingerprint } of changedSourceLinks) {
+    const { sourceFile, sourceOrdinal, sourceBodyFingerprint: anchorFp } = record;
+    const item = itemsBySource.get(core.normalizeFile(sourceFile) + '#' + sourceOrdinal);
+    const evidence = item?.metadataAssignmentEvidence;
+    if (item?.identityStatus !== 'VERIFIED' || !item.questionUid || item.assignmentFingerprint !== bodyFingerprint ||
+        evidence?.questionUid !== item.questionUid || evidence.assignmentFingerprint !== anchorFp ||
+        evidence.sourceFingerprint !== record.sourceFingerprint || evidence.sourceFile !== sourceFile ||
+        evidence.sourceOrdinal !== sourceOrdinal) continue;
+    const revision = approvedTextRevision(rebinds, { uid: item.questionUid, anchorFp,
+      currentTextFp: textFingerprint(question), sourceFile, sourceOrdinal });
+    if (revision?.edit !== 'format' || revision.family !== 'B' || revision.from === revision.text) continue;
+    const link = { ...record, sourceBodyFingerprint: bodyFingerprint, assignmentFingerprint: bodyFingerprint,
+      sourceFingerprint: await sourceBank.fingerprint(question), reboundFromAssignmentFingerprint: anchorFp };
+    formatRevisions.set(link, revision);
+    records.push(link);
+  }
+}
 const reviewedLinksBySource = new Map();
 for (const link of records.filter(row => row.sourceFile && row.sourceOrdinal && row.sourceBodyFingerprint)) {
   const key = `${core.normalizeFile(link.sourceFile)}#${Number(link.sourceOrdinal)}`;
@@ -357,7 +381,9 @@ for (const [sourceKey, link] of reviewedLinksBySource) {
   const bodyFingerprintMatches = Boolean(assignmentFingerprint) &&
     assignmentFingerprint === link.sourceBodyFingerprint &&
     assignmentFingerprint === link.assignmentFingerprint &&
-    assignmentFingerprint === assignmentEvidence.assignmentFingerprint;
+    (assignmentFingerprint === assignmentEvidence.assignmentFingerprint ||
+      (formatRevisions.get(link)?.uid === item.questionUid &&
+       formatRevisions.get(link).fp === assignmentEvidence.assignmentFingerprint));
   const identityMatches = identity?.status === 'VERIFIED' &&
     core.normalizeFile(identity.sourceArchiveFile) === sourceFile &&
     Number(identity.sourceOrdinal) === sourceOrdinal &&

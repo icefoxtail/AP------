@@ -53,9 +53,9 @@ test('the same request and seed select the same questions from the shards of a g
     assert.deepEqual(poolPart.map((r) => r.questionUid), poolFull.map((r) => r.questionUid), `order of the pool of ${grade}`);
     assert.deepEqual([...poolPart].sort(core.compareRecency).slice(0, 60).map((r) => r.questionUid), [...poolFull].sort(core.compareRecency).slice(0, 60).map((r) => r.questionUid), `first replacement candidates of ${grade}`);
     // 2) the same questions are eligible, for the same reasons, with each authority
-    for (const record of poolFull) {
-      const original = full.records.find((candidate) => candidate === record);
-      const slim = poolPart.find((candidate) => candidate.questionUid === original.questionUid);
+    // The UID order was checked above. Pair corresponding rows without rescanning both catalogs for every question.
+    for (const [index, record] of poolFull.entries()) {
+      const slim = poolPart[index];
       if (record.questionUid.slice(-1) !== '0' && record.questionUid.slice(-1) !== '7') continue; // a sample of 1/8 keeps this fast; the equality below is exhaustive in the authority test
       assert.deepEqual(core.basicEligibility(slim, { canonicalAuthority: part.canonicalAuthority }), core.basicEligibility(record, { canonicalAuthority: full.canonicalAuthority }));
       assert.equal(core.advancedEligible(slim, { canonicalAuthority: part.canonicalAuthority }), core.advancedEligible(record, { canonicalAuthority: full.canonicalAuthority }));
@@ -311,7 +311,7 @@ test('학교별 기출: the table in the common file gives the finder the same a
   const uidChars = new Set();
   for (const record of whole.records) {
     const parent = parentOf(record.questionUid);
-    const text = core.normalizeSearch([record.L1, record.L2, record.L3, record.L4, parent?.L1, parent?.L2].filter(Boolean).join(' '));
+    const text = core.normalizeSearch([record.L1, record.L2, record.L3, record.L4, parent?.L1, parent?.L2, unified.byUid.get(record.questionUid)?.historicalSource?.unitLabel].filter(Boolean).join(' '));
     if (text) { if (!byFile.has(record.sourceFile)) byFile.set(record.sourceFile, new Set()); byFile.get(record.sourceFile).add(text); }
     for (const char of core.normalizeSearch(record.questionUid)) uidChars.add(char);
   }

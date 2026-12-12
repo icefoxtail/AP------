@@ -41,14 +41,25 @@ test('reviewed Palma ledger binds each source question to its exact active basic
     assert.equal(link.sourceOrdinal, frozen.sourceOrdinal);
     let sourceFingerprint = frozen.sourceFingerprint;
     let assignmentFingerprint = frozen.sourceBodyFingerprint;
-    if (reviewedVisualQids.has(frozen.qid)) {
+    // readVisualRebind verifies the historical ledger and excludes non-solution edits
+    // after the approved snapshot. A later solution edit (e.g. q20, 683677556b)
+    // changes the full digest even for questions without a replacement figure.
+    if (currentQuestions) {
       const q = currentQuestions[i];
       const body = { content: q.content ?? null, choices: Array.isArray(q.choices) ? q.choices : null };
       const image = q.image ?? null;
       sourceFingerprint = digest({ ...body, answer: q.answer ?? null, solution: q.solution ?? null, image });
-      assignmentFingerprint = digest({ ...body, image });
+      const currentBody = digest({ ...body, image });
+      if (reviewedVisualQids.has(frozen.qid)) assignmentFingerprint = currentBody;
+      else assert.equal(currentBody, frozen.sourceBodyFingerprint, 'reviewed body q' + frozen.qid);
     }
-    assert.equal(link.sourceFingerprint, sourceFingerprint);
+    assert.equal(link.sourceFingerprint, sourceFingerprint, 'active parent q' + frozen.qid);
+    assert.equal(row.sourceFingerprint, sourceFingerprint, 'catalog q' + frozen.qid);
+    assert.equal(row.metadataAssignmentEvidence?.sourceFingerprint, sourceFingerprint, 'metadata evidence q' + frozen.qid);
+    for (const store of [identity, metadata]) {
+      const registered = store.records.find((item) => item.questionUid === frozen.questionUid);
+      assert.equal(registered?.sourceFingerprint, sourceFingerprint, 'registered source q' + frozen.qid);
+    }
     assert.equal(link.assignmentFingerprint, assignmentFingerprint);
     assert.equal(link.L1, frozen.rpmL1);
     assert.equal(link.L2, frozen.rpmL2);

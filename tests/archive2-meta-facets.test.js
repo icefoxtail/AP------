@@ -165,10 +165,20 @@ test('the lane never changes the canonical resolution or the strict approval met
     assert.equal(row.assignmentEvidence?.assignmentFingerprint, row.assignmentFingerprint, 'advanced approval must bind the current problem');
   }
   assert.equal(new Set(data.records.map(row => row.questionUid)).size, data.records.length, 'no duplicate question uid');
-  // every canonically validated type/template is also in the lane with the same value and is 승인
-  for (const row of data.records.filter(candidate => core.advancedEligible(candidate, auth))) {
+  // An issued TYPE_ONLY correction changes the displayed type, while the strict assignment stays intact.
+  const sourceByUid = new Map((await metadata()).records.map(row => [row.questionUid, row]));
+  for (const row of advanced) {
     const facets = core.metaFacetsOf(row);
-    assert.equal(facets.pt, row.problemTypeKey);
+    if (row.metaHintTypeAmendment) {
+      const source = sourceByUid.get(row.questionUid);
+      assert.ok(source.typeApproval?.amendment, row.questionUid);
+      assert.equal(row.metaHintTypeAmendment, source.typeApproval.requestId);
+      assert.equal(row.metaBinding, 'text');
+      assert.equal(facets.pt, source.problemTypeKey);
+      assert.equal(facets.tpl, source.templateKey);
+      assert.equal(facets.tplStatus, 'approved');
+      assert.equal(core.metaFacetsOf({ ...row, metaHintTypeAmendment: '' }).pt, row.problemTypeKey);
+    } else assert.equal(facets.pt, row.problemTypeKey);
     assert.equal(facets.ptStatus, 'approved');
   }
   assert.match(String(data.canonicalProjectionVersion || data.indexVersion), /./);
@@ -252,8 +262,26 @@ test('a row whose stem and choices are confirmed as the same keeps its release s
       assert.ok(!(published.get(row.questionUid).canonicalAssignmentReasons || []).includes('assignment_fingerprint_mismatch'), row.questionUid);
       if (!contentEqual) {
         seen.rowStale++;
-        if (row.metaProjectionStatus === 'DISPLAY_ONLY_SOURCE_BOUND')
-          assert.equal(row.metaProjection.sourceBinding.bindingMode, 'CONTENT_BOUND_SOURCE_REVISED', row.questionUid);
+        if (row.metaProjectionStatus === 'DISPLAY_ONLY_SOURCE_BOUND') {
+          const { sourceBinding: binding, scopeAmendmentProof: proof } = row.metaProjection;
+          if (proof) {
+            assert.equal(binding.bindingMode, 'REVIEWED_SCOPE_AMENDMENT', row.questionUid);
+            for (const field of ['questionUid', 'sourceFile', 'sourceOrdinal', 'sourceFingerprint', 'assignmentFingerprint'])
+              assert.equal(binding[field], row[field], field + ' of ' + row.questionUid);
+            assert.match(proof.requestId, /^[a-zA-Z0-9_-]+$/);
+            const bytes = fs.readFileSync(path.join(root, 'archive/data/meta-foundation/evidence/reviewed-exam-meta/v1', proof.requestId + '.json'));
+            assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), proof.receiptSha256);
+            const receipt = JSON.parse(bytes);
+            assert.equal(receipt.requestId, proof.requestId);
+            assert.equal(receipt.sourceArchiveFile, row.sourceFile);
+            const issued = (receipt.standardScopeRecords || receipt.subUnitRecords)[0];
+            assert.equal(issued.questionUid, row.questionUid);
+            assert.equal(issued.sourceOrdinal, row.sourceOrdinal);
+            assert.equal(issued.textBindingFingerprint, proof.textBindingFingerprint);
+            assert.equal(issued.after.subUnitKey, source.subUnitKey);
+            assert.equal(row.metaProjection.subUnitKey, source.subUnitKey);
+          } else assert.equal(binding.bindingMode, 'CONTENT_BOUND_SOURCE_REVISED', row.questionUid);
+        }
       } else if (!exact) seen.rowSolutionOnly++;
       continue;
     }

@@ -39,6 +39,17 @@ const DEFAULT_ATTEMPTS = 3;
 const HARD_CAP = 6;
 const SUCCESS = new Set(["PUSHED", "ALREADY_CURRENT", "ALREADY_REFLECTED"]);
 
+// Use the Git installation selected by PATH, including portable and per-user installs.
+export function gitBash() {
+  if (process.platform !== "win32") return "bash";
+  const result = spawnSync("git", ["--exec-path"], { encoding: "utf8" });
+  if (result.status === 0 && result.stdout.trim()) {
+    const bash = path.resolve(result.stdout.trim(), "../../../bin/bash.exe");
+    if (fs.existsSync(bash)) return bash;
+  }
+  return "bash";
+}
+
 function parseArgs(argv) {
   const opt = { remote: "origin", branch: "main", maxAttempts: DEFAULT_ATTEMPTS, label: "derived data", verifyCommand: "", summaryFile: "", pathsFile: "", message: "" };
   const names = { "--paths-file": "pathsFile", "--message": "message", "--remote": "remote", "--branch": "branch",
@@ -92,7 +103,8 @@ export function pushDerivedWithRetry(opt, { cwd = process.cwd(), log = console.l
       if (commit.status !== 0) return outcome("COMMIT_FAILED", { error: commit.stderr || commit.stdout });
       attempt.pushed = rev("HEAD");
       if (opt.verifyCommand) {
-        const verified = spawnSync(opt.verifyCommand, { cwd, shell: true, stdio: "inherit",
+        // Workflow verification commands use POSIX variable expansion, including on Git for Windows.
+        const verified = spawnSync(opt.verifyCommand, { cwd, shell: process.platform === "win32" ? gitBash() : true, stdio: "inherit",
           env: { ...process.env, DERIVED_BASE_SHA: attempt.base, DERIVED_HEAD_SHA: attempt.pushed } });
         attempt.verification = { base: attempt.base, head: attempt.pushed, exitCode: verified.status, signal: verified.signal };
         if ((verified.status ?? 1) !== 0) {

@@ -10,8 +10,9 @@ const core = require('../archive/archive2-core.js');
 // Loading the whole generator would rebuild the repository in a unit test.
 const source = fs.readFileSync(path.resolve(__dirname, '../archive/tools/build-archive2-catalog.mjs'), 'utf8');
 const start = source.indexOf('const automaticCountBySource = ');
-const end = source.indexOf('const indexVersion = hash(', start);
-assert.ok(start >= 0 && end > start, 'production automatic-count stage must be identifiable');
+const assignment = source.indexOf('exam.automaticCount = automaticCountBySource.', start);
+const end = source.indexOf(';', assignment) + 1;
+assert.ok(start >= 0 && assignment > start && end > assignment, 'production automatic-count stage must be identifiable');
 const script = new vm.Script(source.slice(start, end), { filename: 'production-catalog-automatic-counts' });
 function aggregate(records, exams) {
   let normalizationCalls = 0;

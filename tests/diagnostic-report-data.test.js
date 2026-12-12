@@ -367,7 +367,9 @@ const View = require(path.join(root, 'archive', 'assessment', 'diagnostic-report
   for (const file of [js, view].map((s) => s.replace(/\/\/.*$/gm, ''))) {
     assert.ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|history\.(push|replace)State|sendBeacon|XMLHttpRequest|location\.(search|hash)\s*=/.test(file), '이름·O/X는 어디에도 저장하지 않는다');
   }
-  assert.strictEqual((js.match(/fetch\(/g) || []).length, 1, 'fetch는 data 자료 읽기 한 곳뿐');
+  assert.match(js, /await \(window\.APArchiveData\?\.fetch \|\| fetch\)\(new URL\(rel, document\.baseURI\), \{ cache: "no-cache" \}\)/);
+  assert.strictEqual((js.match(/\bfetch\b\s*\)?\s*\(/g) || []).length, 1, 'fetch는 data 자료 읽기 한 곳뿐');
+  assert.match(js, /Archive2KeyResolver\.load\(\{ fetchJson \}\)/);
   assert.ok(!/document\.title\s*=/.test(js), '제목에 학생 이름을 넣지 않는다');
   assert.ok(!/\b(PT_|TPL_|bucket|UID)\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), '화면 문구에 내부 용어가 없다');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'archive-pages-release-manifest.json'), 'utf8'));

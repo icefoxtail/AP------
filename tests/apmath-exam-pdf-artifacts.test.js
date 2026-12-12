@@ -60,7 +60,16 @@ assert.ok(examsRoute.includes('await canAccessClass(currentTeacher, d.class_id, 
 assert.ok(examsRoute.includes('assignment = await ensureAssignmentPdf(env, assignment)'), 'issuing an archive exam should generate its PDF');
 assert.ok(examsRoute.includes("assignment?.pdf_status !== 'ready'"), 'failed PDF generation should fail the issuing request');
 assert.ok(examsRoute.includes('[1, 2, 4, 6, 8]'), 'issuing should preserve QPP 8');
-assert.ok(pdfRoute.includes('[1, 2, 4, 6, 8]'), 'PDF rendering should preserve QPP 8');
+const normalizePdfQpp = vm.runInNewContext(
+  '(' + pdfRoute.match(/function normalizePdfQpp\([^)]*\) \{[\s\S]*?\n\}/)[0] + ')',
+  { outputContract: require('../archive/archive2-output-contract.js') }
+);
+for (const qpp of [1, 2, 4, 6, 8]) assert.equal(normalizePdfQpp(String(qpp)), qpp);
+for (const qpp of [16, 32]) {
+  assert.equal(normalizePdfQpp(qpp), 4);
+  assert.equal(normalizePdfQpp(qpp, 'calculation-practice-v1'), qpp);
+}
+assert.ok(pdfRoute.includes('normalizePdfQpp(assignment?.pdf_qpp, mixedPayload?.meta?.sourceKind)'));
 assert.ok(studentRoute.includes("id === 'exam-pdf'"), 'students should have a PDF download endpoint');
 assert.ok(studentRoute.includes('class_exam_assignment_recipients'), 'student PDF access should require assignment membership');
 assert.ok(studentRoute.includes('class_exam_assignment_exclusions'), 'excluded students should not receive the PDF');

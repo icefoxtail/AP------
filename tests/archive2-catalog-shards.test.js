@@ -26,9 +26,12 @@ const built = async () => {
 };
 
 test('two builds write the same bytes, and the written folder matches its index', async (t) => {
-  const { buildCatalogShards } = await lib();
+  const { addCatalogShards } = await site();
   const first = await built();
-  const second = await buildCatalogShards(root);
+  // Exercise the default site builder for the second full build and compare every packaged byte.
+  const second = await addCatalogShards({ root, entries: [], totalBytes: 0, maxBytes: 1_000_000_000, sizeSummary: {} },
+    { manifest: { catalogShards: true }, log: line => assert.fail(line) });
+  assert.equal(second.catalogShards.status, 'BUILT');
   assert.equal(second.entries.length, first.entries.length);
   for (let i = 0; i < first.entries.length; i += 1) {
     assert.equal(second.entries[i].path, first.entries[i].path);
@@ -432,16 +435,20 @@ test('addCatalogShards: off without the manifest flag, skipped (with a warning) 
     assert.equal(logs.length, 1);
     assert.match(logs[0], /^::warning title=Optional catalog shards skipped::/);
   } finally { fs.rmSync(empty, { recursive: true, force: true }); }
-  const ok = await addCatalogShards(base(root), { manifest: { catalogShards: true }, log: (line) => assert.fail(`unexpected warning: ${line}`) });
+  // Reuse the real build already compared against three independent rebuilds.
+  const buildAll = dir => { assert.equal(dir, root); return built(); };
+  const ok = await addCatalogShards(base(root), { buildAll, manifest: { catalogShards: true }, log: (line) => assert.fail(`unexpected warning: ${line}`) });
   assert.equal(ok.catalogShards.status, 'BUILT');
   const shardEntries = ok.entries.filter((entry) => entry.catalogShardInputs);
   assert.ok(shardEntries.length > 1 && shardEntries.every((entry) => entry.path.startsWith('archive/data/archive2-catalog-shards-v1/')));
   assert.ok(ok.entries.some((entry) => entry.path === 'archive/data/archive2-catalog-shards-v1/index.json'));
   assert.equal(ok.totalBytes, 10 + shardEntries.reduce((sum, entry) => sum + entry.bytes, 0));
   const conflict = await addCatalogShards({ ...base(root), entries: [{ path: 'archive/data/archive2-catalog-shards-v1/index.json', bytes: 1 }] },
-    { manifest: { catalogShards: true }, log: () => {} });
+    { buildAll, manifest: { catalogShards: true }, log: () => {} });
   assert.equal(conflict.catalogShards.status, 'SKIPPED');
-  const tooBig = await addCatalogShards({ ...base(root), maxBytes: 1000 }, { manifest: { catalogShards: true }, log: () => {} });
+  assert.match(conflict.catalogShards.reason, /conflicts with a packaged file/);
+  const tooBig = await addCatalogShards({ ...base(root), maxBytes: 1000 }, { buildAll, manifest: { catalogShards: true }, log: () => {} });
+  assert.match(tooBig.catalogShards.reason, /would take the site to/);
   assert.equal(tooBig.catalogShards.status, 'SKIPPED', 'shards never push the site over the Pages limit');
 });
 
