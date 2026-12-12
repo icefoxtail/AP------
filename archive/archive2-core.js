@@ -105,6 +105,7 @@
   }
   // Reviewed source identity is enough for course discovery, not for approval.
   function registeredTextbookIdentity(record) {
+    if (typeof record.sourceFile !== "string" || !record.sourceFile.includes("textbooks")) return null;
     const source = canonical?.textbookSource?.(record.sourceFile);
     if (!source || source.grade !== record.sourceGrade || source.curriculum !== "2022") return null;
     const course = textbookCourseIdentity(source.questionStandardCourse);
@@ -129,8 +130,8 @@
       record.identityStatus === "VERIFIED" && record.sourceIssueHold !== true;
   }
   function reviewedHistoricalQuestionIdentity(record) {
-    if (!REVIEWED_HISTORICAL_EXAMS.has(normalizeFile(record.sourceFile)) ||
-        !historicalQuestionSourceUsable(record) ||
+    if (!historicalQuestionSourceUsable(record) ||
+        !REVIEWED_HISTORICAL_EXAMS.has(normalizeFile(record.sourceFile)) ||
         !/^H15-SA-\d{2}$/.test(text(record.legacyStandardUnitKey)) ||
         normalizeCourseIdentity(record.standardCourse) !== HISTORICAL_MATH_UP.course ||
         (hasText(record.curriculumKey) && record.curriculumKey !== HISTORICAL_MATH_UP.curriculum) ||
@@ -240,15 +241,20 @@
   function subjectProjectionForRecord(record = {}, grade = "", projectionPolicy = null) {
     const sourceGrade = text(record.sourceGrade);
     if (!sourceGrade || (grade && text(grade) !== sourceGrade)) return "";
-    const projection = resolveSubjectProjectionCached(
+    return resolveSubjectProjectionCached(
       record,
       projectionPolicy || record.projectionPolicy || null,
     );
-    if (projection) return projection;
+  }
+  // Source-verified discovery is used by browse and Finder. The canonical
+  // projection above remains the policy's answer for the record itself.
+  function discoverySubjectProjectionForRecord(record, grade, projectionPolicy) {
+    const projection = subjectProjectionForRecord(record, grade, projectionPolicy);
+    if (projection || !record.sourceGrade || (grade && text(grade) !== text(record.sourceGrade))) return projection;
     const historical = reviewedHistoricalQuestionIdentity(record);
     if (historical) return historical.subject;
-    const course = textbookCourseIdentity(registeredTextbookIdentity(record)?.questionStandardCourse);
-    return textbookSubjectForCourse(course);
+    const textbook = registeredTextbookIdentity(record);
+    return textbook ? textbookSubjectForCourse(textbookCourseIdentity(textbook.questionStandardCourse)) : "";
   }
   function browseGradeMatchesRecord(record = {}, grade = "", projectionPolicy = null) {
     const sourceGrade = text(record.sourceGrade),
@@ -256,7 +262,7 @@
     if (!browseGrade || sourceGrade === browseGrade) return true;
     return isHighSemanticSubjectGrade(sourceGrade) &&
       isHighSemanticSubjectGrade(browseGrade) &&
-      Boolean(subjectProjectionForRecord(record, "", projectionPolicy));
+      Boolean(discoverySubjectProjectionForRecord(record, "", projectionPolicy));
   }
   function subjectProjectionLabel(filters = {}) {
     const grade = text(filters.grade);
@@ -274,7 +280,7 @@
     const grade = isHighSemanticSubjectGrade(filters.grade) &&
       isHighSemanticSubjectGrade(record.sourceGrade) ? "" : filters.grade;
     return (
-      subjectProjectionForRecord(record, grade, projectionPolicy) ===
+      discoverySubjectProjectionForRecord(record, grade, projectionPolicy) ===
       text(filters.semanticSubject)
     );
   }
@@ -450,7 +456,7 @@
           curriculumKeys.add(record.curriculumKey);
           hasExplicitRecordCurriculum = true;
         }
-        const subjectProjection = subjectProjectionForRecord(record, "", catalog.projectionPolicy);
+        const subjectProjection = discoverySubjectProjectionForRecord(record, "", catalog.projectionPolicy);
         if (subjectProjection) {
           subjectProjections.add(subjectProjection);
           const subjectCurriculum = record.curriculumKey || historical?.curriculum;
@@ -1851,7 +1857,8 @@
   ]);
   const REVIEWED_GENERAL_COMMON2_EXAMS = Object.freeze(["original/high/h1/2final/25_매산여고_2학기_기말_고1_기출.js","original/high/h1/2mid/25_매산여고_2학기_중간_고1_기출.js","original/high/h1/2mid/25_팔마고_2학기_중간_고1_기출.js"]);
   function reviewedCommon2GeneralCurriculum(record, fallback) {
-    if (fallback?.curriculumKey !== "" ||
+    const expected = REVIEWED_GENERAL_COMMON2_UIDS.get(record.questionUid);
+    if (!expected || fallback?.curriculumKey !== "" ||
         hasText(record.curriculumKey) || hasText(record.courseKey) ||
         hasText(record.L1) || hasText(record.L2) ||
         commonMathCourseKey(fallback.courseKey) !== "공통수학2" ||
@@ -1864,8 +1871,7 @@
         record.metaProjectionStatus !== "DISPLAY_PROJECTION_UNAVAILABLE" ||
         record.metaProjectionFailureReason !== "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING")
       return "";
-    const expected = REVIEWED_GENERAL_COMMON2_UIDS.get(record.questionUid);
-    return expected && record.sourceFile === REVIEWED_GENERAL_COMMON2_EXAMS[expected[0]] &&
+    return record.sourceFile === REVIEWED_GENERAL_COMMON2_EXAMS[expected[0]] &&
       record.sourceOrdinal === expected[1] &&
       record.assignmentFingerprint === expected[2] &&
       record.sourceFingerprint === expected[3] ? "2022" : "";
@@ -1940,7 +1946,8 @@
       filterRecord === record && (filters.curriculumKey || filters.courseKey || filters.semanticSubject)
       ? reviewedCommon2GeneralCurriculum(record, record.unverifiedTaxonomy)
       : "";
-    const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record
+    const reviewedLegacySourceCourse = options.useMode === "general" && filterRecord === record &&
+      (filters.curriculumKey || filters.courseKey)
       ? reviewedLegacyMath1General(record, filters) || reviewedHistoricalProbabilityGeneral(record, filters) ||
         reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters) ||
         reviewedGangnamMidProbabilityGeneral(record, filters)
