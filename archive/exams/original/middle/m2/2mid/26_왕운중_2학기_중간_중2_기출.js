@@ -336,7 +336,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "$ED\\perp AB$이고 $FE\\perp BC$이므로 $\\triangle BDE$와 $\\triangle CFE$는 각각 $D$와 $E$가 직각이다. 두 직각삼각형의 빗변 $BE$, $CF$의 길이가 같고 한 직각변 $BD$, $CE$의 길이가 같으므로 $\\triangle BDE\\cong\\triangle CFE$ (RHS)이다.\\n대응하는 각이 같으므로 $\\angle DBE=\\angle FCE$이다. $D$는 $AB$ 위, $F$는 $AC$ 위, $E$는 $BC$ 위에 있으므로 $\\angle ABC=\\angle ACB$이다.\\n따라서 $\\overline{AB}=\\overline{AC}$이고, $\\overline{CF}=\\overline{BE}=5$이므로 $\\overline{AB}=\\overline{AF}+\\overline{FC}=3+5=8$이다. 따라서 정답은 ②이다.",
+    "solution": "$ED\\perp AB$이고 $FE\\perp BC$이므로 $\\triangle BDE$와 $\\triangle CEF$는 각각 $D$와 $E$가 직각이다. 두 직각삼각형의 빗변 $BE$, $CF$의 길이가 같고 한 직각변 $BD$, $CE$의 길이가 같으므로 $\\triangle BDE\\cong\\triangle CEF$ (RHS)이다.\\n대응하는 각이 같으므로 $\\angle DBE=\\angle FCE$이다. $D$는 $AB$ 위, $F$는 $AC$ 위, $E$는 $BC$ 위에 있으므로 $\\angle ABC=\\angle ACB$이다.\\n따라서 $\\overline{AB}=\\overline{AC}$이고, $\\overline{CF}=\\overline{BE}=5$이므로 $\\overline{AB}=\\overline{AF}+\\overline{FC}=3+5=8$이다. 따라서 정답은 ②이다.",
     "sourceQuestionNo": "5",
     "displayNo": "5",
     "sourceOrdinal": 5,
@@ -374,11 +374,11 @@ window.questionBank = [
     "image": "assets/images/26_왕운중_2학기_중간_중2_기출/q5-protocol-problem.svg",
     "imageAlt": "삼각형 ABC의 변 AB, BC, CA에 각각 D, E, F가 있다. ED는 AB와, FE는 BC와 수직이다. 같은 눈금으로 BE와 CF, BD와 CE를 짝지었으며 AF=3, BE=5가 표시되어 있다.",
     "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_기출/q5-protocol-solution.svg",
-    "solutionImageAlt": "직각삼각형 BDE와 CFE에서 빗변 BE와 CF, 직각변 BD와 CE의 길이가 각각 같다. 두 삼각형의 B와 C에 대응 각호가 있고, AC 위의 AF=3과 FC=5가 표시되어 있다.",
+    "solutionImageAlt": "직각삼각형 BDE와 CEF에서 빗변 BE와 CF, 직각변 BD와 CE의 길이가 각각 같다. 두 삼각형의 B와 C에 대응 각호가 있고, AC 위의 AF=3과 FC=5가 표시되어 있다.",
     "solutionImageCaption": "빗변과 한 직각변의 길이가 각각 같아 두 직각삼각형이 합동이다. B와 C의 각이 같으므로 AB=AC=AF+FC이다.",
     "solutionImageSize": "medium",
     "primaryMethod": "RHS 합동 후 이등변삼각형 역성질",
-    "decisiveStep": "BDE≅CFE에서 B와 C의 각이 같으므로 AB=AC이고, AC=AF+FC로 계산한다."
+    "decisiveStep": "BDE≅CEF에서 B와 C의 각이 같으므로 AB=AC이고, AC=AF+FC로 계산한다."
   },
   {
     "id": 6,
