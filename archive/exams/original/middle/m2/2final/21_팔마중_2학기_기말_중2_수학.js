@@ -751,8 +751,8 @@ window.examData = {
     "solutionImageCaption": "십의 자리에는 0이 올 수 없으므로 십의 자리 숫자로 경우를 나눈다. 십의 자리가 1이면 일의 자리는 1을 뺀 5가지, 2이면 2를 뺀 5가지이다. 십의 자리가 3이면 30 이하이어야 하므로 일의 자리는 0뿐인 1가지이다. 세 경우를 합의 법칙으로 더한다. 정답은 ②이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
-    "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+    "problemTypeKey": "PT_M2_COUNTING",
+    "templateKey": "TPL_M2_COUNTING_DIGIT_RESTRICTIONS",
     "crossConceptKeys": [],
     "conditionKeys": [
       "COND_DISTINCT_DIGITS",
@@ -880,8 +880,8 @@ window.examData = {
     "solutionImageCaption": "x의 값에 따라 경우를 나눈다. x가 1이면 y는 6보다 작은 5가지, x가 2이면 y는 4보다 작은 3가지, x가 3이면 y는 2보다 작은 1가지이다. x가 4 이상이면 만족하는 y가 없다. 세 경우를 합의 법칙으로 더한다. 정답은 ⑤이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-    "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+    "problemTypeKey": "PT_M2_COUNTING",
+    "templateKey": "TPL_M2_COUNTING_ORDERED_PAIRS",
     "crossConceptKeys": [],
     "conditionKeys": [
       "COND_NATURAL_NUMBER",
@@ -943,8 +943,8 @@ window.examData = {
     "solutionImageCaption": "모든 사건의 확률은 0 이상 1 이하이다. 확률이 0인 사건은 절대로 일어날 수 없고 확률이 1인 사건은 반드시 일어난다. 보기에서 합이 13이 되는 경우는 불가능하고, 홀수 또는 짝수가 나오는 경우는 반드시 일어난다. 나머지 보기의 확률은 0과 1 사이이다. 정답은 ②이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_CERTAIN_IMPOSSIBLE",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -1066,8 +1066,8 @@ window.examData = {
     "solutionImageCaption": "방정식의 해는 4에서 b를 뺀 값을 a로 나눈 수이므로 b가 3 이하여야 하고 a는 4에서 b를 뺀 값의 약수여야 한다. b가 1이면 a는 3의 약수 1, 3의 2가지, b가 2이면 2의 약수 1, 2의 2가지, b가 3이면 1의 약수 1의 1가지이다. 이 경우의 수를 더하고 전체 경우의 수 36으로 나눈다. 정답은 ⑤이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_BASIC_COUNT_RATIO",
     "crossConceptKeys": [
       "CC_LINEAR_EQUATION_SOLUTION",
       "CC_NUMBER_DIVISOR_MULTIPLE"
@@ -1132,8 +1132,8 @@ window.examData = {
     "solutionImageCaption": "현정이가 흰 공을 뽑고 종성이가 검은 공을 뽑을 확률은 10분의 4 곱하기 9분의 6, 곧 15분의 4이다. 현정이가 검은 공을 뽑고 종성이가 검은 공을 뽑을 확률은 10분의 6 곱하기 9분의 5, 곧 3분의 1이다. 두 경우는 동시에 일어나지 않으므로 확률을 더한다. 정답은 ①이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
-    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "problemTypeKey": "PT_M2_PROBABILITY",
+    "templateKey": "TPL_M2_PROBABILITY_SUCCESSIVE_DRAWS",
     "crossConceptKeys": [
       "CC_PROBABILITY_MULTIPLICATION"
     ],

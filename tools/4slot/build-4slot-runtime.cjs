@@ -389,10 +389,11 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       }
       const itemRebindDigests = [...selectedItemRebinds.values()].map(({ entry }) => [entry.path, entry.sha256]);
       let sourceHoldResolution;
-      if (m2s2HoldReceipts.size && d.sourceArchiveFile === m2s2SourceHold.SOURCE) {
-        const item = d.items.find(row => row.ordinal === m2s2SourceHold.ORDINAL);
-        const current = byNumber.get(m2s2SourceHold.ORDINAL);
-        if (item && current?.ordinal === m2s2SourceHold.ORDINAL) {
+      const holdTarget = m2s2SourceHold.targetFor(d.sourceArchiveFile);
+      if (m2s2HoldReceipts.size && holdTarget) {
+        const item = d.items.find(row => row.ordinal === holdTarget.ordinal);
+        const current = byNumber.get(holdTarget.ordinal);
+        if (item && current?.ordinal === holdTarget.ordinal) {
           const context = {
             sourceArchiveFile: d.sourceArchiveFile, sourceOrdinal: current.ordinal, question: current.q, item,
             source: { gitBlobSha: sourceBlob, sha256: sourceSha256, payloadSha256: payloadHash(current.q) },
@@ -556,8 +557,8 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
             registeredItemRebindRef = verified.ref;
           } catch (e) { fail(e.message, it.ordinal);continue; }
         }
-        if (sourceHoldResolution && it.ordinal === m2s2SourceHold.ORDINAL) {
-          if (!fullRebindCompact || id.questionUid !== m2s2SourceHold.UID || currentPayload === baseline ||
+        if (sourceHoldResolution && it.ordinal === holdTarget.ordinal) {
+          if (!fullRebindCompact || id.questionUid !== holdTarget.uid || currentPayload === baseline ||
               sourceUidBinding !== 'CANONICAL_SOURCE_TUPLE' || registeredItemRebindRef || rendererBound || rendererContinuation ||
               vectorContinuation || m1Continuation || m3LayoutContinuation || q5Continuation) {
             fail('M2S2_SOURCE_HOLD_RESOLUTION_SCOPE_OR_AUTHORITY_CONFLICT', it.ordinal);
