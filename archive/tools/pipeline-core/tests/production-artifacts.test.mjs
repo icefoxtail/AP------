@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -150,4 +152,33 @@ test('native SVG preview transfer flattens transparent pixels to white without c
   const { data, info } = await sharp(bytes).raw().toBuffer({ resolveWithObject: true });
   assert.equal(info.channels, 3, 'flattened PNG has no transparent alpha channel');
   assert.deepEqual([...data.subarray(3, 6)], [255, 255, 255], 'transparent source canvas is white in the native transfer');
+});
+
+test('native composite renders the bound panel pixels and rejects changed or non-standalone panels', async () => {
+  const sharp = createRequire(path.join(process.env.APMATH_NODE_MODULES, '..', 'package.json'))('sharp');
+  const child = fileURLToPath(new URL('../svg-native-render.mjs', import.meta.url));
+  const draw = input => spawnSync(process.execPath, [child], { input, timeout: 30000 });
+  const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8">${body}</svg>`;
+  const composite = panel => {
+    const digest = createHash('sha256').update(panel).digest('hex');
+    const uri = Buffer.from(panel).toString('base64');
+    return svg(`<image id="p1-panel" data-panel="1" data-panel-svg-sha="sha256:${digest}" x="0" y="0" width="8" height="8" href="data:image/svg+xml;base64,${uri}"/>`)
+      .replace('<svg ', '<svg data-composite="composite-panels-v1" ');
+  };
+  const good = composite(svg('<rect width="8" height="8" fill="red"/>'));
+  const result = draw(good);
+  assert.equal(result.status, 0, String(result.stderr));
+  const pixel = await sharp(result.stdout).extract({ left: 4, top: 4, width: 1, height: 1 }).ensureAlpha().raw().toBuffer();
+  assert.deepEqual([...pixel], [255, 0, 0, 255]);
+  for (const bad of [
+    good.replace(/sha256:[a-f0-9]{64}/, 'sha256:' + '0'.repeat(64)),
+    good.replace(' data-composite="composite-panels-v1"', ''),
+    composite(svg('<image href="https://example.invalid/a.svg"/>')),
+    composite(svg('<script/>')),
+    composite(good),
+  ]) {
+    const rejected = draw(bad);
+    assert.notEqual(rejected.status, 0);
+    assert.match(String(rejected.stderr), /SVG_NATIVE_STANDALONE_REQUIRED/);
+  }
 });
