@@ -1341,6 +1341,13 @@
     }),
   });
 
+  // The issued 2015 audit used a spaced course label for these three exact questions.
+  const REVIEWED_HYOCHEON_PROBABILITY_COURSE_ALIAS = new Map([
+    ["qid_v1_27eefa4045c439e7b3f1e9636772d5124aef2857ed5071b4e28b35c3c008ae3e", { ordinal: 13, assignment: "c3a11c5acca3f39f9a74ff16311898eda99c7b8c95434cc700e5fffe5b95169a" }],
+    ["qid_v1_c8bf14defdd2997cec5dc58e08140c6a14b7c1b0a303917b06fc35ac24466a72", { ordinal: 21, assignment: "a4b9a27259e7363a29e354d32613d206439b02c2b3b22e2795d1fbaf417232a5" }],
+    ["qid_v1_22d85dd19b3d95b4c2563cf3be8d96cc43381397c4cb6313d8daf7d5ea54282b", { ordinal: 12, assignment: "308d515f47668c01f65be038c3b5903d5697d39045abc2e49e8064d1b11b0f70" }],
+  ]);
+
   function issuedParentDisplayProjection({ source, record, assignment, issued, scopeParents, canonicalParents }) {
     const uid = text(record.questionUid), scope = ISSUED_PARENT_DISPLAY_SCOPE[uid];
     const meta = source.metadataAssignmentEvidence;
@@ -1632,7 +1639,17 @@
         const gradeEvidence = resolveSourceGrade({ registeredGrade: examsByFile.get(normalizeFile(source.sourceFile))?.grade,
           sourceFile: source.sourceFile, identitySourceFile: identityByUid[uid]?.sourceArchiveFile });
         if (gradeEvidence.status !== "VALID") continue;
-        const assignment = { ...accepted, store: "meta_foundation_runtime", sourceFile: normalizeFile(source.sourceFile), sourceOrdinal: Number(source.sourceOrdinal),
+        const hyocheonCourseAlias = REVIEWED_HYOCHEON_PROBABILITY_COURSE_ALIAS.get(uid);
+        const copyCanonicalCourse = hyocheonCourseAlias && auditedMetadataOnly && gradeEvidence.grade === "고2" &&
+          path === "data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-r3-2-f2bf38e88c97.json" &&
+          source.sourceFile === "original/high/h2/1final/22_효천고_1학기_기말_고2_확률과통계.js" &&
+          Number(source.sourceOrdinal) === hyocheonCourseAlias.ordinal &&
+          source.sourceStatus === "VERIFIED" && source.metaBinding === "text" &&
+          source.assignmentFingerprint === hyocheonCourseAlias.assignment &&
+          accepted.curriculumKey === "2015" && accepted.courseKey === "확률과 통계" &&
+          accepted.L1 === "확률" && accepted.L2 === "조건부확률";
+        const assignment = { ...accepted, ...(copyCanonicalCourse ? { courseKey: "확률과통계" } : {}),
+          store: "meta_foundation_runtime", sourceFile: normalizeFile(source.sourceFile), sourceOrdinal: Number(source.sourceOrdinal),
           grade: gradeEvidence.grade, sourceFingerprint: source.assignmentFingerprint, assignmentFingerprint: source.assignmentFingerprint,
           approvalStatus: "APPROVED", taxonomyVersion: masterSha, packId, packVersion,
           reviewEvidence: { status: "PASS", reference: path, sha256: receiptSha, approvalType: receipt.approval.type, reviewedSourceFingerprint: accepted.sourceFingerprint } };

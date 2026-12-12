@@ -496,6 +496,72 @@ test("reviewed item override requires exact identity/fingerprint/evidence and pr
   assert.equal(core.advancedEligible(final, { canonicalAuthority: resolved.canonicalAuthority }), true);
 });
 
+test("the issued Hyocheon audit course alias requires its current binding and evidence", () => {
+  const input = fixture({ validAssignment: false });
+  const { resources, files } = input.versionBundle;
+  const proofPath = "data/meta-foundation/evidence/reviewed-exam-meta/v1/meta-pipeline-r3-2-f2bf38e88c97.json";
+  const proofBytes = fs.readFileSync(path.join(root, "archive", proofPath));
+  const receipt = JSON.parse(proofBytes);
+  const accepted = receipt.appliedRecords.find(row => row.sourceOrdinal === 12);
+  const overlay = receipt.runtimeRecords.find(row => row.sourceOrdinal === 12);
+  const courseKey = "확률과통계";
+  const { curriculumKey, L1, L2, sourceArchiveFile, sourceOrdinal, questionUid } = accepted;
+  const catalog = resources["data/archive2-catalog.json"];
+  const row = catalog.records[0];
+  const currentFingerprint = "308d515f47668c01f65be038c3b5903d5697d39045abc2e49e8064d1b11b0f70";
+  Object.assign(row, {
+    sourceFile: sourceArchiveFile, sourceGrade: "고2", effectiveBrowseGrade: "고2",
+    sourceOrdinal, questionUid, assignmentFingerprint: currentFingerprint, metaBinding: "text",
+    reviewStatus: accepted.reviewStatus, metadataRevision: accepted.metadataRevision,
+    metadataAssignmentEvidence: {
+      sourceFingerprint: accepted.sourceFingerprint, assignmentFingerprint: accepted.contentFingerprint,
+      metadataStatus: accepted.metadataStatus, metadataRevision: accepted.metadataRevision,
+      fieldStatus: accepted.fieldStatus, evidenceRefs: accepted.approvalEvidence,
+    },
+  });
+  catalog.exams = [{ file: sourceArchiveFile, grade: "고2", qCount: 24 }];
+  catalog.sourceHashes = [[sourceArchiveFile, receipt.sourceRawSha256]];
+  resources[masterPath] = { records: [{ curriculum: curriculumKey, scope: courseKey, majorUnit: L1, midUnit: L2, concepts: [] }] };
+  resources["data/archive2-canonical-projection-policy.json"].gradeCourseAllowlist = [{ grade: "고2", curriculumKey, courseKey }];
+  const runtime = resources["data/meta-foundation/runtime/h1-foundation-v1.json"];
+  runtime.packId = overlay.metaFoundationPackId;
+  runtime.packVersion = overlay.metaFoundationPackVersion;
+  runtime.generatedFrom = { reviewedExam_hyocheon: "archive/" + proofPath };
+  runtime.records = [overlay];
+  resources["data/meta-foundation/compiled/taxonomy_registry.json"].sourcePacks = [{ packId: runtime.packId, version: runtime.packVersion }];
+  resources[proofPath] = receipt;
+  files[proofPath] = { sha256: crypto.createHash("sha256").update(proofBytes).digest("hex") };
+
+  const resolve = () => canonical.resolveCatalog(input);
+  const resolved = resolve();
+  assert.equal(resolved.records[0].courseKey, courseKey);
+  assert.equal(resolved.records[0].assignmentEvidence.reviewEvidence.reference, proofPath);
+  assert.equal(resolved.records[0].assignmentEvidence.reviewEvidence.approvalType, "META_PIPELINE_AUDIT");
+  assert.equal(core.matches(resolved.records[0], { grade: "고2", courseKey, curriculumKey }, { useMode: "strict", catalog: resolved }), true);
+
+  row.assignmentFingerprint = accepted.contentFingerprint;
+  const older = resolve();
+  assert.equal(older.canonicalAuthority.assignmentsByUid[questionUid][0].courseKey, accepted.courseKey);
+  assert.equal(older.records[0].courseKey, "");
+  row.assignmentFingerprint = currentFingerprint;
+
+  const otherPath = proofPath.replace(".json", "-other.json");
+  runtime.generatedFrom.reviewedExam_hyocheon = "archive/" + otherPath;
+  resources[otherPath] = receipt;
+  files[otherPath] = files[proofPath];
+  row.metadataAssignmentEvidence.evidenceRefs = [...accepted.approvalEvidence, "archive/" + otherPath];
+  const otherReceipt = resolve();
+  assert.equal(otherReceipt.canonicalAuthority.assignmentsByUid[questionUid][0].reviewEvidence.reference, otherPath);
+  assert.equal(otherReceipt.records[0].courseKey, "");
+
+  runtime.generatedFrom.reviewedExam_hyocheon = "archive/" + proofPath;
+  row.metadataAssignmentEvidence.evidenceRefs = [];
+  const missingEvidence = resolve();
+  assert.equal(missingEvidence.canonicalAuthority.assignmentsByUid[questionUid], undefined);
+  assert.equal(missingEvidence.records[0].courseKey, "");
+});
+
+
 test("META_PIPELINE_AUDIT registration receipt binds its approved metadata into the canonical consumer", () => {
   const input = fixture({ validAssignment: false });
   const { versionBundle } = input;
