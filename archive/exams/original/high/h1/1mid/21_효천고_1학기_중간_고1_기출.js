@@ -651,7 +651,7 @@ window.questionBank = [
       "이차방정식"
     ],
     "answer": "①",
-    "solution": "두 근의 합과 곱을 구한다.\n$(-2+i)+(-2-i)=-4$,\n$(-2+i)(-2-i)=4+1=5$이다.\n두 근이 $\\alpha,\\beta$인 일차계수 1의 이차방정식은\n$x^2-(\\alpha+\\beta)x+\\alpha\\beta=0$이므로\n$x^2+4x+5=0$이다.\n따라서 정답은 ①이다.",
+    "solution": "두 근의 합과 곱을 구한다.\n$(-2+i)+(-2-i)=-4$,\n$(-2+i)(-2-i)=4+1=5$이다.\n두 근이 $\\alpha,\\beta$인 이차항의 계수가 1인 이차방정식은\n$x^2-(\\alpha+\\beta)x+\\alpha\\beta=0$이므로\n$x^2+4x+5=0$이다.\n따라서 정답은 ①이다.",
     "category": "복소수와 이차방정식",
     "originalCategory": "복소수",
     "level": "중",

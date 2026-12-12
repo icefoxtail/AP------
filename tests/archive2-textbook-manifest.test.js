@@ -37,7 +37,8 @@ const catalog = () => (catalogPromise ||= productionCatalog().then(result => res
 
 test('the embedded core table equals the reviewed manifest (the Worker bundles the same module)', () => {
   const expected = Object.fromEntries(Object.entries(manifest.folders).map(([folder, cfg]) =>
-    [folder, { grade: cfg.grade, unitKeys: cfg.unitKeys }]));
+    [folder, { grade: cfg.grade, unitKeys: cfg.unitKeys, curriculum: cfg.curriculum,
+      questionStandardCourse: cfg.questionStandardCourse }]));
   assert.deepEqual(JSON.parse(JSON.stringify(canonical.TEXTBOOK_SOURCES)), expected);
   assert.equal(core.Canonical.TEXTBOOK_SOURCES, canonical.TEXTBOOK_SOURCES);
   for (const cfg of Object.values(manifest.folders)) {
@@ -238,6 +239,23 @@ test('unified units: chapter-keyed textbook labels never use the textbook chapte
   // Profile-keyed textbook sets and every other source keep the key-based behaviour.
   const profile = place('비상교육_공통수학2', '공통수학2', 'H22-C2-04', '도형의 이동');
   assert.equal(profile.unitKey, 'H22-C2-04');
+});
+
+test('unified origin filter distinguishes revised Calculus I textbooks from old school exams', () => {
+  const source = textbookRows.find(row => row.file.startsWith('textbooks/비상교육_미적분1/'));
+  assert.ok(source, 'registered 비상 미적분Ⅰ textbook');
+  const base = { sourceGrade: '고2', effectiveBrowseGrade: '고2', sourceQuestionNo: '1', sourceOrdinal: 1,
+    year: '', subject: '미적분I', legacyStandardUnitKey: 'H22-MC1-01', legacyStandardUnit: '함수의 극한' };
+  const revised = { ...base, sourceFile: source.file, questionUid: 'revised-textbook' };
+  const older = { ...base, sourceFile: 'original/high/h2/2mid/old.js', questionUid: 'older-exam' };
+  const entries = Unified.buildIndex([revised, older]);
+  const byOrigin = origin => Unified.candidates(entries, {
+    grade: '고2', semanticSubject: 'CALCULUS', originalCurriculum: origin,
+  }).map(entry => entry.uid);
+  assert.deepEqual(byOrigin('2022'), ['revised-textbook']);
+  assert.deepEqual(byOrigin('2015'), ['older-exam']);
+  assert.equal(Unified.classify(revised).entry.curriculumBasis, 'textbook-source-manifest');
+  assert.equal(Unified.classify({ ...revised, curriculumKey: '2015' }).entry.curriculumBasis, 'canonical-key');
 });
 
 test('unified units: every registered textbook question is placeable in a grade and subject', async () => {

@@ -214,6 +214,7 @@ window.questionBank = [
     "wide": false,
     "content": "아래 직육면체에서 점 $A$에서 $\\overline{BC}$에 내린 수선의 발을 고르면? [4점]",
     "image": "assets/images/23_연향중_2학기_중간_중1_기출/q5.png",
+    "imageAlt": "직육면체의 윗면 꼭짓점은 A, B, C, D가 둘레를 따라 차례로 놓이고, 그 바로 아래 밑면 꼭짓점은 각각 E, F, G, H이다. 윗면의 모서리 AB, BC, CD, DA와 밑면의 모서리 EF, FG, GH, HE, 위아래를 잇는 모서리 AE, BF, CG, DH가 그려져 있다.",
     "choices": [
       "점 $A$",
       "점 $B$",
@@ -310,6 +311,7 @@ window.questionBank = [
     "wide": false,
     "content": "다음 도형에서 선분 $AB$와 꼬인 위치에 있는 선분의 개수를 고르면? [4점]",
     "image": "assets/images/23_연향중_2학기_중간_중1_기출/q7.png",
+    "imageAlt": "오각기둥의 윗면 꼭짓점은 둘레를 따라 A, B, C, D, E이고, 밑면 꼭짓점은 각각 바로 아래의 F, G, H, I, J이다. 두 오각형의 둘레와 위아래 대응점을 잇는 선분 AF, BG, CH, DI, EJ가 그려져 있다.",
     "choices": [
       "$5$개",
       "$6$개",
@@ -392,7 +394,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "직선 AOB 위의 세 반직선 OC·OD·OE를 정확한 방향으로 놓고, 문제에 없는 각 값은 표시하지 않는다.",
+    "imageAlt": "점 O는 가로로 놓인 직선 위에 있고, 왼쪽에 A, 오른쪽에 B가 있다. O에서 위쪽으로 그은 세 반직선은 왼쪽부터 OC, OD, OE 순서이다.",
     "imageCaption": "직선 AOB 위의 세 반직선 OC·OD·OE를 정확한 방향으로 놓고, 문제에 없는 각 값은 표시하지 않는다.",
     "imageSize": "full"
   },
@@ -503,7 +505,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "평행한 두 직선 l, m 사이의 꺾인 선에 35도, y, 130도, x, 150도가 각각 해당 각의 호 곁에 표시되어 있다.",
+    "imageAlt": "아래쪽의 가로 직선 l과 위쪽의 가로 직선 m 사이를 꺾은 선이 잇는다. l과 만나는 곳에서 선은 왼쪽 위로 향하고, 왼쪽으로 뻗은 l과 이루는 각에 35°가 표시되어 있다. 그다음 선은 오른쪽 위로 향하고 첫 꺾임의 오른쪽 각이 y이다. 다음은 오른쪽 아래로 향하며 꺾임의 아래쪽 각이 130°이다. 그다음 오른쪽 위로 향하며 꺾임의 위쪽 각이 x이다. m과 만나는 곳에서 오른쪽으로 뻗은 m과 이루는 각은 150°이다.",
     "imageCaption": "두 수평 평행선과 꺾인 선의 다섯 각호 35°, y, 130°, x, 150°를 비채움 도형으로 그린다.",
     "imageSize": "full"
   },
@@ -622,6 +624,7 @@ window.questionBank = [
     "wide": false,
     "content": "아래 그림에서 $\\overline{OA}=\\overline{OC}$, $\\overline{AB}=\\overline{CD}$일 때, $\\triangle AOD$와 $\\triangle COB$는 서로 합동이다. 두 삼각형이 합동임을 설명하기 위해 이용할 수 있는 삼각형의 합동 조건으로 가장 적절한 것을 고르면? [4점]",
     "image": "assets/images/23_연향중_2학기_중간_중1_기출/q13.png",
+    "imageAlt": "왼쪽 점 O에서 뻗은 위쪽 반직선에는 O, A, B가 차례로 있고, 아래쪽 반직선에는 O, C, D가 차례로 있다. 선분 AD와 BC가 두 반직선 사이에서 교차한다. OA와 OC에는 같은 표시, AB와 CD에는 또 다른 같은 표시가 있다.",
     "choices": [
       "SSS",
       "RHS",
@@ -816,7 +819,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "한 점에서 교차하는 두 직선과 양쪽 삼각형의 40°·35°·27°·x 각호를 면 채움 없이 그린다.",
+    "imageAlt": "두 선분이 가운데에서 교차해 왼쪽과 오른쪽에 삼각형이 하나씩 있다. 왼쪽 삼각형은 위 꼭짓점이 40°, 아래 꼭짓점이 35°이다. 오른쪽 삼각형은 위 꼭짓점이 x°, 아래 꼭짓점이 27°이다.",
     "imageCaption": "한 점에서 교차하는 두 직선과 양쪽 삼각형의 40°·35°·27°·x 각호를 면 채움 없이 그린다.",
     "imageSize": "full"
   },
@@ -840,6 +843,7 @@ window.questionBank = [
     "wide": false,
     "content": "아래 그림에서 $\\angle a+\\angle b+\\angle c+\\angle d+\\angle e+\\angle f+\\angle g+\\angle h+\\angle i+\\angle j+\\angle k$의 크기를 구하면? [4점]",
     "image": "assets/images/23_연향중_2학기_중간_중1_기출/q17.png",
+    "imageAlt": "꺾은 선이 a, c, b, d, e, g, f, h, j, i, k, a 순서로 이어져 닫힌다. 각 꼭짓점에서는 해당 글자로 표시된 두 선분 사이의 작은 각에 각호가 있다. 선분 a–c와 b–d, e–g와 f–h, h–j와 i–k는 각각 서로 교차한다.",
     "choices": [
       "$360^\\circ$",
       "$540^\\circ$",
@@ -897,6 +901,7 @@ window.questionBank = [
     "wide": false,
     "content": "아래 그림은 한 변의 길이가 같은 정팔각형과 정오각형이다. 두 도형의 한 변의 연장선이 만나서 이루어진 각을 $\\angle x$라고 할 때, $\\angle x$의 크기를 구하면? [4점]",
     "image": "assets/images/23_연향중_2학기_중간_중1_기출/q18.png",
+    "imageAlt": "정팔각형은 왼쪽 아래, 정오각형은 오른쪽에 있고 서로 기울어진 한 변을 공유한다. 공유 변의 위쪽 끝에서 각각 한 변씩 따라가면 양쪽에 이웃 꼭짓점이 있다. 정팔각형의 왼쪽 위 둘레와 정오각형의 오른쪽 위 둘레에서 이 꼭짓점에 닿는 변의 연장선이 공유 변보다 위에서 만나며, 만나는 점 아래쪽의 두 연장선 사이에 x의 각호가 표시되어 있다.",
     "choices": [
       "$108^\\circ$",
       "$120^\\circ$",
@@ -1090,7 +1095,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "세 직선과 두 식 x+20°, 3x+10°, 가운데 직각 표식을 그린다.",
+    "imageAlt": "세 직선 AD, BE, FC가 점 O에서 만난다. B가 왼쪽, E가 오른쪽에 있는 가로 직선보다 위쪽에서, 왼쪽부터 각 BOA에 x+20°, 각 AOF에 직각 표시, 각 FOE에 3x+10°가 있다.",
     "imageCaption": "세 직선과 두 식 x+20°, 3x+10°, 가운데 직각 표식을 그린다.",
     "imageSize": "full"
   },
@@ -1144,7 +1149,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "평행한 위아래 직선과 세 꺾인 선분 및 원본 40°·80°·30°·x 각호를 보인다.",
+    "imageAlt": "위의 가로 직선 l과 아래의 가로 직선 m을 꺾은 선이 잇는다. 위에서 따라가면 선이 왼쪽 아래, 오른쪽 아래, 왼쪽 아래 방향으로 이어진다. l과 만나는 곳의 왼쪽 아래 각이 40°, 첫 꺾임의 오른쪽 각이 x°, 다음 꺾임의 왼쪽 각이 80°, m과 만나는 곳의 오른쪽 위 각이 30°이다.",
     "imageCaption": "평행한 위아래 직선과 세 꺾인 선분 및 원본 40°·80°·30°·x 각호를 보인다.",
     "imageSize": "full"
   },
@@ -1238,7 +1243,7 @@ window.questionBank = [
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "EVIDENCE_DEBT",
-    "imageAlt": "밑변을 오른쪽으로 연장한 삼각형에 두 내각과 외각의 식을 원문대로 표시한다.",
+    "imageAlt": "삼각형의 수평 밑변이 오른쪽 꼭짓점을 지나 오른쪽으로 연장되어 있다. 왼쪽 밑각에 85−2x°, 위 꼭짓점의 내각에 75°, 오른쪽 꼭짓점에서 연장한 밑변과 빗변 사이 바깥각에 4x+40°가 표시되어 있다.",
     "imageCaption": "밑변을 오른쪽으로 연장한 삼각형에 두 내각과 외각의 식을 원문대로 표시한다.",
     "imageSize": "full"
   }

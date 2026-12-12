@@ -282,6 +282,7 @@ window.questionBank = [
     "sourcePdf": "2025_금당고2_확통_2기말.pdf",
     "sourcePage": 1,
     "image": "assets/images/25_금당고_2학기_기말_고2_확률과통계/q07_graph.png",
+    "imageAlt": "확률밀도함수 y=f(x)의 그래프. 가로축은 x, 세로축은 y이다. 그래프의 선분은 (0, 0), (3, k), (5, k), (6, 0)을 차례로 잇는다.",
     "imageKind": "crop",
     "content": "0≤x≤6에서 정의된 연속확률변수 X의 확률밀도함수 f(x)의 그래프가 다음 그림과 같을 때, 확률 P(2≤X≤6)의 값은? [4.6점]",
     "choices": [

@@ -746,6 +746,7 @@ window.questionBank=[
     "answer": "⑤",
     "solution": "가로축은 컴퓨터 사용 시간, 세로축은 수면 시간을 나타낸다.\n\n컴퓨터 사용 시간이 긴데 수면 시간이 짧을수록 점은 오른쪽 아래에 놓인다.\nA~E를 비교하면 E가 가장 오른쪽 아래에 있으므로 컴퓨터 사용 시간에 비하여 수면 시간이 가장 짧다.\n\n정답은 ⑤, E이다.",
     "image": "assets/images/23_연향중_2학기_기말_중3_기출/q17.png",
+    "imageAlt": "산점도의 가로축은 컴퓨터 사용 시간(시간), 세로축은 수면 시간(시간)이다. 축이 만나는 곳에는 0이 표시되어 있고, 다른 수치 눈금은 보이지 않는다. 이름이 붙은 점을 왼쪽에서 오른쪽으로 읽으면 A, B, C, D, E 순이다. 같은 점들을 아래에서 위로 읽으면 E, A, B, C, D 순이다. 이름이 없는 점들도 흩어져 있다.",
     "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
     "subUnit": "통계 자료 해석",
     "subUnitConfidence": "rule_inferred",

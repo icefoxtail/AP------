@@ -29,17 +29,17 @@
   // (tests/archive2-textbook-manifest.test.js keeps the two identical); the Worker bundles this
   // module, so the table lives here rather than in a fetch.
   const TEXTBOOK_SOURCES = Object.freeze({
-    "동아출판_공통수학1": { grade: "고1", unitKeys: "chapter" },
-    "미래엔_공통수학1": { grade: "고1", unitKeys: "chapter" },
-    "미래엔_공통수학2": { grade: "고1", unitKeys: "chapter" },
-    "미래엔_대수": { grade: "고2", unitKeys: "chapter" },
-    "백발백중_공통수학2": { grade: "고1", unitKeys: "profile" },
-    "비상교육_공통수학1": { grade: "고1", unitKeys: "chapter" },
-    "비상교육_공통수학2": { grade: "고1", unitKeys: "profile" },
-    "비상교육_대수": { grade: "고2", unitKeys: "chapter" },
-    "비상교육_미적분1": { grade: "고2", unitKeys: "chapter" },
-    "비상교육_기하": { grade: "고2", unitKeys: "chapter" },
-    "비상교육_확률과통계": { grade: "고2", unitKeys: "chapter" },
+    "동아출판_공통수학1": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학1" },
+    "미래엔_공통수학1": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학1" },
+    "미래엔_공통수학2": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학2" },
+    "미래엔_대수": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "대수" },
+    "백발백중_공통수학2": { grade: "고1", unitKeys: "profile", curriculum: "2022", questionStandardCourse: "공통수학2" },
+    "비상교육_공통수학1": { grade: "고1", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "공통수학1" },
+    "비상교육_공통수학2": { grade: "고1", unitKeys: "profile", curriculum: "2022", questionStandardCourse: "공통수학2" },
+    "비상교육_대수": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "대수" },
+    "비상교육_미적분1": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "미적분1" },
+    "비상교육_기하": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "기하" },
+    "비상교육_확률과통계": { grade: "고2", unitKeys: "chapter", curriculum: "2022", questionStandardCourse: "확률과통계" },
   });
   const textbookSource = (file) => {
     const normalized = normalizeFile(file);

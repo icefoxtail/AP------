@@ -823,7 +823,7 @@ window.questionBank = [
     "choices": [],
     "answer": "15",
     "answerStatus": "hand_solved_book_numbered",
-    "solution": "$ax+b\\times\\left(-\\dfrac43\\right)=cx+d$ → $c=-\\dfrac43a$, $d=-\\dfrac43b$\n$(cx+d)\\times\\left(-\\dfrac72\\right)=14x-21$ → $c=14\\times\\left(-\\dfrac27\\right)=-4$, $d=-21\\times\\left(-\\dfrac27\\right)=6$\n$a=-\\dfrac34c=3$, $b=-\\dfrac34d=-\\dfrac92$\n$ac-bd=3\\times(-4)-\\left(-\\dfrac92\\right)\\times6=-12+27$\n따라서 $15$",
+    "solution": "$(ax+b)\\times\\left(-\\dfrac43\\right)=cx+d$ → $c=-\\dfrac43a$, $d=-\\dfrac43b$\n$(cx+d)\\times\\left(-\\dfrac72\\right)=14x-21$ → $c=14\\times\\left(-\\dfrac27\\right)=-4$, $d=-21\\times\\left(-\\dfrac27\\right)=6$\n$a=-\\dfrac34c=3$, $b=-\\dfrac34d=-\\dfrac92$\n$ac-bd=3\\times(-4)-\\left(-\\dfrac92\\right)\\times6=-12+27$\n따라서 $15$",
     "solutionStatus": "written_compact_v1",
     "reviewStatus": "content_filled_from_md",
     "level": "상",

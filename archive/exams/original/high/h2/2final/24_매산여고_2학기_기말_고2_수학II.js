@@ -325,6 +325,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "image": "assets/images/24_매산여고_2학기_기말_고2_수학II/q11.png",
+    "imageAlt": "가로축이 t, 세로축이 v(t)인 그래프. (0, 0), (2, a), (4, -a), (6, a)를 이 순서로 선분으로 연결한다. 가로축과 만나는 중간 지점은 t=3과 t=5이다.",
     "solutionImage": "assets/images/24_매산여고_2학기_기말_고2_수학II/q11-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 속도 v(t) 그래프에서 시간축과 만나는 t=3, t=5와 꺾임점 t=2, 4를 표시하고, 시간축 위 두 삼각형(넓이 2, 1)은 파란색, 아래 두 삼각형(넓이 -1, -1)은 주황색으로 칠한 그림. t=3에서의 위치 x(3)=3도 적혀 있다.",
     "solutionImageCaption": "a=2일 때 t=0부터 3까지 부호 있는 넓이는 2+1=3이므로 x(3)=3이고, 3부터 5까지는 -1-1=-2이므로 x(5)=3-2=1이다. 정답 ①",

@@ -546,8 +546,8 @@ window.questionBank = [
       "rpmL4": "정의역 조건",
       "rpmL4Namespace": "RPM_EXISTING_DRAFT",
       "rpmDraftAuthorityRef": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json",
-      "problemTypeKey": "PT_COMPOSITION_PROPERTIES",
-      "templateKey": "TPL_COMPOSITION_RELATION_CONDITION",
+      "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+      "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT",
       "crossConceptKeys": [
         "EXT-GD25-Q07-CC-RADICAL-DOMAIN"
       ],
@@ -563,8 +563,8 @@ window.questionBank = [
       "sourceKind": "generated",
       "generatedExtensionRegistryRef": "archive/generated/lite/v1/2022/H1/H22-C2-07-FUNCTION_COMPOSITION/extension-l4/geumdang-2025-2final-q07-registry.json"
     },
-    "problemTypeKey": "PT_COMPOSITION_PROPERTIES",
-    "templateKey": "TPL_COMPOSITION_RELATION_CONDITION",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT",
     "crossConceptKeys": [
       "EXT-GD25-Q07-CC-RADICAL-DOMAIN"
     ],

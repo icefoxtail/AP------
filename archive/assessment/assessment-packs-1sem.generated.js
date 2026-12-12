@@ -66054,7 +66054,8 @@
           "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계/q10-solution-v2.svg",
           "solutionImageAlt": "해설 그림: 평균 30, 표준편차 5인 곡선 T에서 40 이상 꼬리와 평균 50, 표준편차 7인 곡선 W에서 64 이상 꼬리가 칠해져 있다. 두 꼬리는 모두 Z=2에 해당한다.",
           "solutionImageCaption": "T는 N(30, 5의 제곱)이고 40g 이상은 Z=2이므로 불량 확률은 p=0.5-0.48=0.02이다. 불량품 수 W는 B(2500, 0.02)이므로 N(50, 7의 제곱)으로 근사하고 64 이상은 Z=2이므로 P(W≥64)=0.02이고 정답은 ⑤이다.",
-          "solutionImageSize": "medium"
+          "solutionImageSize": "medium",
+          "imageAlt": "표준정규분포표. 열 제목은 z, P(0 ≤ Z ≤ z)이다. z=0.5일 때 0.19; z=1.0일 때 0.34; z=1.5일 때 0.43; z=2.0일 때 0.48."
         },
         {
           "id": 13,
@@ -66163,7 +66164,8 @@
           "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계/q7-solution-v2.svg",
           "solutionImageAlt": "해설 그림: 확률밀도함수 y=f(x)의 꺾은선 그래프. (0,0)에서 (3,1/4)까지 올라가고 x=5까지 높이 1/4로 평평하다가 (6,0)으로 내려온다. 0≤x≤2 부분(높이 f(2)=1/6)이 파랗게 색칠되어 있다.",
           "solutionImageCaption": "전체 넓이 1에서 높이 k=1/4이고 f(2)=1/6이므로 0≤x≤2인 삼각형의 넓이는 P(0≤X≤2)=1/6이다. 따라서 P(2≤X≤6)=1-1/6=5/6이므로 정답은 ⑤이다.",
-          "solutionImageSize": "medium"
+          "solutionImageSize": "medium",
+          "imageAlt": "확률밀도함수 y=f(x)의 그래프. 가로축은 x, 세로축은 y이다. 그래프의 선분은 (0, 0), (3, k), (5, k), (6, 0)을 차례로 잇는다."
         },
         {
           "id": 15,
@@ -66868,7 +66870,8 @@
           "_qKey": "original/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계.js_4",
           "_assessmentSkill": "계산",
           "_assessmentQualityScore": 100,
-          "_assessmentPackId": "SUB_1SEM_H2_PROBSTAT_07_20"
+          "_assessmentPackId": "SUB_1SEM_H2_PROBSTAT_07_20",
+          "imageAlt": "확률분포표. 첫째 행의 제목 X: 1, 2, 3, 합계. 둘째 행의 제목 P(X=x): 각각 1/8, a, 1/8, 1."
         },
         {
           "id": 8,
@@ -67249,7 +67252,8 @@
           "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계/q7-solution-v3.svg",
           "solutionImageAlt": "해설 그림: 평균 m, 표준편차 0.5인 표본평균의 정규분포 곡선에서 평균부터 160까지의 넓이 0.4772와 160 이상의 진한 오른쪽 꼬리가 칠해져 있고, 160은 Z=2에 대응한다.",
           "solutionImageCaption": "표본평균의 표준편차는 5/√100=0.5이고 P(X̄≥160)=0.0228이므로 160은 Z=2에 대응하여 (160-m)/0.5=2이다. 정답 ④ 159.",
-          "solutionImageSize": "medium"
+          "solutionImageSize": "medium",
+          "imageAlt": "표준정규분포표. 열 제목은 z, P(0 ≤ Z ≤ z)이다. z=0.5일 때 0.1915; z=1.0일 때 0.3413; z=1.5일 때 0.4332; z=2.0일 때 0.4772."
         },
         {
           "id": 15,
@@ -67467,7 +67471,8 @@
           "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계/q8-solution-v2.svg",
           "solutionImageAlt": "해설 그림: 평균 65, 표준편차 1인 표본평균 분포 곡선에서 63~65(p)와 65~66.5(q)를 칠했다. 63은 Z=-2, 66.5는 Z=1.5에 대응한다.",
           "solutionImageCaption": "표본평균은 N(65, 1²)을 따르고 63은 Z=-2, 66.5는 Z=1.5이다. p=P(-2≤Z≤0)=0.48, q=P(0≤Z≤1.5)=0.43이므로 P(63≤X̄≤66.5)=p+q=0.48+0.43=0.91이다. 정답은 ⑤ 0.91이다.",
-          "solutionImageSize": "medium"
+          "solutionImageSize": "medium",
+          "imageAlt": "표준정규분포표. 열 제목은 z, P(0 ≤ Z ≤ z)이다. z=0.5일 때 0.19; z=1.0일 때 0.34; z=1.5일 때 0.43; z=2.0일 때 0.48."
         },
         {
           "id": 19,
