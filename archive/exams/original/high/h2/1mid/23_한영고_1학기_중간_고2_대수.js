@@ -475,6 +475,9 @@ window.questionBank = [
     "solutionImageCaption": "cos_params",
     "solutionImageSize": "full",
     "solutionImageStatus": "asset_verified",
+    "image": "assets/images/23_한영고_1학기_중간_고2_대수/q13-problem.svg",
+    "imageAlt": "코사인 곡선의 최댓값은 3, 최솟값은 −1이다. x가 5π/8과 25π/8인 곳에서 연속으로 최댓값을 갖는다.",
+    "imageSize": "full",
     "content": "함수 $y = a \\cos b(x-c\\pi) + d$ 의 그래프를 보고 $5ab + 8cd$ 의 값을 구하시오. (단, $a>0, b>0, 0<c<1$) [4.5점]",
     "choices": [
       "9",

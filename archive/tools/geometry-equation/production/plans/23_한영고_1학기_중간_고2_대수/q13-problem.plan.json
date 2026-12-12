@@ -1,0 +1,66 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "2",
+      "4/5",
+      "1"
+    ],
+    "phasePi": "-1/2",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/8",
+      "27/8"
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "5/8",
+        "25/8"
+      ],
+      "y": [
+        "-1",
+        "3"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "5/8",
+        "25/8"
+      ],
+      "y": [
+        "-1",
+        "3"
+      ]
+    },
+    "showOriginLabel": true,
+    "displaySize": "full"
+  },
+  "caption": "두 마루의 위치와 최댓값·최솟값을 읽는 코사인 그래프",
+  "accessibilityDescription": "코사인 곡선의 최댓값은 3, 최솟값은 −1이다. x가 5π/8과 25π/8인 곳에서 연속으로 최댓값을 갖는다.",
+  "sourceQuote": "함수 $y = a \\cos b(x-c\\pi) + d$ 의 그래프를 보고 $5ab + 8cd$ 의 값을 구하시오. (단, $a>0, b>0, 0<c<1$) [4.5점]",
+  "sourceConditions": [
+    {
+      "id": "vertical-extrema",
+      "condition": "최댓값 3, 최솟값 −1",
+      "mappedTo": [
+        "graphPlan.axisTickValues.y",
+        "graphPlan.displayGuides.y"
+      ]
+    },
+    {
+      "id": "consecutive-crests",
+      "condition": "연속하는 두 마루의 x좌표 5π/8, 25π/8",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x",
+        "graphPlan.displayGuides.x"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
