@@ -487,8 +487,46 @@ test("exact historical course discovery survives canonical catalog resolution", 
       course: "수학I",
       subject: "ALGEBRA",
     },
+    {
+      questionUid: "qid_v1_1a82acced8532f477eeb36e517dcb4eb53c1a1dfeab01366bcdfb6fdb8729130",
+      sourceFile: "original/high/h2/1final/21_제일고_1학기_기말_고2_확률과통계.js",
+      sourceOrdinal: 21,
+      year: 2021,
+      sourceFingerprint: "4777ff8f834af5dff28e6cabf75e68090c81eb98174f4765856d11a35ec58fb1",
+      assignmentFingerprint: "553f38d1f24e65c4127f01153bcf9a352649f890cb6c4ac196c4d2ef0af4c187",
+      legacyStandardUnitKey: "H15-PS-04",
+      legacySubUnitKey: "H15-PS-04-CONDITIONAL_BASIC",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+    },
+    {
+      questionUid: "qid_v1_e793912c010165473f78f1d6d4e9638affe66ea19b5f1b3900ed7939cb67819c",
+      sourceFile: "original/high/h2/1final/23_제일고_1학기_기말_고2_확률과통계.js",
+      sourceOrdinal: 17,
+      year: 2023,
+      sourceFingerprint: "f0933c7f6b3e6c6f3dac31eee28ccf9585118e3db19dce5c749969f2b0661434",
+      assignmentFingerprint: "cf0f5de6c4c7fdc585f0433d3dce1fd44e45f3a7a06ca495280cb4c716765b60",
+      legacyStandardUnitKey: "H15-PS-03",
+      legacySubUnitKey: "H15-PS-03-PROBABILITY_BASIC",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+      sourceDisplay: true,
+    },
+    {
+      questionUid: "qid_v1_1d123638c1a65721f65e59dfdf91fd9c5034468e349a093d8b46daaa4c77d67a",
+      sourceFile: "original/high/h2/1final/25_제일고_1학기_기말_고2_확률과통계.js",
+      sourceOrdinal: 15,
+      year: 2025,
+      sourceFingerprint: "794b75eb0442882a7952f7b70313b23d83ca1f5cf0b5a7ffa145dc88134725b7",
+      assignmentFingerprint: "ebdd6fbf7ff1cb49c66bf94a25ddeca89bd693dae48fae763cecedb8d3c6c5fd",
+      legacyStandardUnitKey: "H15-PS-03",
+      legacySubUnitKey: "H15-PS-03-PROBABILITY_BASIC",
+      course: "확률과통계",
+      subject: "PROB_STATS",
+      sourceDisplay: true,
+    },
   ];
-  const input = reviewedRows.map(({ course, subject, ...identity }) => ({
+  const input = reviewedRows.map(({ course, subject, sourceDisplay, ...identity }) => ({
     ...identity,
     contentType: "기출",
     sourceGrade: "고2",
@@ -498,8 +536,13 @@ test("exact historical course discovery survives canonical catalog resolution", 
     identityStatus: "VERIFIED",
     taxonomyStatus: "UNKNOWN",
     metaBinding: "text",
-    metaProjectionStatus: "DISPLAY_PROJECTION_UNAVAILABLE",
-    metaProjectionFailureReason: "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING",
+    metaProjectionStatus: sourceDisplay ? "DISPLAY_ONLY_SOURCE_BOUND" : "DISPLAY_PROJECTION_UNAVAILABLE",
+    metaProjectionFailureReason: sourceDisplay ? "" : "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING",
+    ...(sourceDisplay ? { metaProjection: {
+      projectionStatus: "DISPLAY_ONLY_SOURCE_BOUND", displayOnly: true, curriculumKey: "2015", courseKey: course,
+      standardUnitKey: identity.legacyStandardUnitKey, subUnitKey: identity.legacySubUnitKey,
+      sourceBinding: { bindingMode: "CONTENT_BOUND_SOURCE_REVISED" },
+    } } : {}),
     standardCourse: course,
     standardUnitKey: identity.legacyStandardUnitKey,
     unverifiedTaxonomy: { curriculumKey: "", courseKey: course },
@@ -550,6 +593,15 @@ test("exact historical course discovery survives canonical catalog resolution", 
       assert.equal(core.matches(row, { ...browse, metaApprovedOnly: true }, general), false);
       assert.equal(core.matches({ ...row, sourceFingerprint: "changed" }, browse, general), false);
       assert.equal(core.matches({ ...row, sourceIssueHold: true }, browse, general), false);
+      if (reviewedRows[i].legacySubUnitKey) {
+        const staleSubUnit = { ...row, legacySubUnitKey: "other" };
+        assert.equal(core.matches(staleSubUnit, browse, general), false);
+      }
+      if (reviewedRows[i].sourceDisplay) {
+        const otherCurriculumDisplay = { ...row, metaProjection: { ...row.metaProjection, curriculumKey: "2022" } };
+        assert.equal(core.matches(otherCurriculumDisplay, browse, general), false);
+        assert.equal(core.matches(row, { ...browse, metaPT: "PT_COUNTING_SELECTION_DISTRIBUTION" }, general), false);
+      }
     }
   }
 });

@@ -1271,8 +1271,7 @@
     ["qid_v1_8f7612f9a7a6d38747f88987e00b97bc88f99b0839c379a1e82646761d088974", [19,"66380557dd04e68ba61de8728be7a46053055d3c6fb1669114f0e9db7ad691b6","98d32350e3850b83389032f0b352acf40135504f8452660cf0da408719f88b48","H15-PS-02"]],
     ["qid_v1_6b4c28d8b597fa3aeff61367e51141eeb7353c717bbd0f9b4c6ed553b261fe30", [20,"67ae127e4109fc2f427a8b7f477287521d4e6ae5636713495e27833781f86e2b","5ad266cf9479cf0a4e0d3baf9a0512f3c9680941ffae55a5981c63c1a5129785","H15-PS-04"]],
   ]);
-  // All 24 rows have verified course evidence; Q21 remains out of ordinary
-  // filter recovery while the original independence assumption is unresolved.
+  // Reviewed school editions carry historical course evidence for ordinary discovery.
   const REVIEWED_JEIL_PROBABILITY_ROWS = new Map([
     ["qid_v1_1e13481365e4b1231f77304c7c3751b30691854c46a027470ba8a7866838d506", [1,"812549d2db931598cc735333b09814fa49cf0aad1a5dd0a115275958da6c0a25","7d9ab72fe197f8a09cf47bdceac670a543a9253a1d44a2ae34f87c7d250f78e9","H15-PS-04"]],
     ["qid_v1_816a2b0db5f2086e3a849620ee20d1f1c6e67b7d79b28f592dbec450ed04b767", [2,"03141402a7b811179cd61c2b48b16178fd744f268bf5241569129916c17677e7","beebee9b2f0b8c18e429fed22a22686794ed188ffac224e8b2afcba9eff81b2c","H15-PS-05"]],
@@ -1294,6 +1293,7 @@
     ["qid_v1_67f04bac066a722a97d65d3eaea288c1349886832f565b8c47e8375937c3068e", [18,"d8596a2492404e94ab141b12da1ba6fc59c995d807b6171f67d337ea10ecda81","28d71a5ac1109364334b04eeb04c1dc73d042a5288166d72a494a2d44c65e0e6","H15-PS-05"]],
     ["qid_v1_23dd256701bdeac37834b9eb8a2ae91d7b3e7248f02f77e6b2495819ce6a1c8a", [19,"15b9076262520d4be3746c55c28833098b4e0851a56bb52c8a9d4e4468eb1bf7","7bdc6638e710ed8f955f91771a5ca986d20d8d0dc9938c39d45c04802149fb77","H15-PS-03"]],
     ["qid_v1_6d96a7d9983a895a22a7b050d89818c011d888cd16abe50482f045c469c376ef", [20,"8762809a13c9ba3555b2aa7aa175e9ae94bfad3d8284f7aed06d5ebb9b882ddc","b7c186076cd94d02a34e4a2382ae94b2d38f1240b7c9bc17d19d7657dd76c298","H15-PS-05"]],
+    ["qid_v1_1a82acced8532f477eeb36e517dcb4eb53c1a1dfeab01366bcdfb6fdb8729130", [21,"553f38d1f24e65c4127f01153bcf9a352649f890cb6c4ac196c4d2ef0af4c187","4777ff8f834af5dff28e6cabf75e68090c81eb98174f4765856d11a35ec58fb1","H15-PS-04","H15-PS-04-CONDITIONAL_BASIC"]],
     ["qid_v1_11222f0a3ad66cad4aff6be174d252771455524ba057cf038bae48d412d27fc1", [22,"0e573a850df296d41a2d68c62b2739d8c65f9bc04cb2bf9350ca46de993ffc17","ba340baaeedf5258b4e81f6a7a95b4d2178c9299c480b4a0b300f76ea225df15","H15-PS-04"]],
     ["qid_v1_d419e5fc5c59a953719725d8eadbc5226f7d0ad78c940ca32be52a2a40c00667", [23,"847d770ede2d2d9cf2c8bc92dd7f5bcdd24b5410607d551d1f2931be8c117286","48fa3b0f6df6e89c440c010ef697d454c95fcd5c63885bf309b434b334a3ebdb","H15-PS-04"]],
     ["qid_v1_1342d802b835bdec66b3b62c610cc2fdbd8ab4d3d37273a27646bd92b0243b4c", [24,"37bb4d442a22977f67cb16724a73283ccadca306595046fce983e4bf78a467d0","2156d122a462cdcfe32ffdada27573b7fdf7445067514de0fce3f4c73364d793","H15-PS-05"]],
@@ -1378,13 +1378,23 @@
     ["original/high/h2/1mid/21_순천고_1학기_중간_고2_확률과통계.js", { year: 2021, rows: REVIEWED_SUNCHEON_MID_PROBABILITY_ROWS }],
     [REVIEWED_MAESAN_PROBABILITY_FILE, { year: 2020, rows: REVIEWED_MAESAN_PROBABILITY_ROWS }],
     ["original/high/h2/1final/21_제일고_1학기_기말_고2_확률과통계.js", { year: 2021, rows: REVIEWED_JEIL_PROBABILITY_ROWS }],
+    // Exact corrected items with a current source-bound display, usable for course discovery only.
+    ["original/high/h2/1final/23_제일고_1학기_기말_고2_확률과통계.js", { year: 2023, rows: new Map([
+      ["qid_v1_e793912c010165473f78f1d6d4e9638affe66ea19b5f1b3900ed7939cb67819c", [17,"cf0f5de6c4c7fdc585f0433d3dce1fd44e45f3a7a06ca495280cb4c716765b60","f0933c7f6b3e6c6f3dac31eee28ccf9585118e3db19dce5c749969f2b0661434","H15-PS-03","H15-PS-03-PROBABILITY_BASIC",true]],
+    ]) }],
+    ["original/high/h2/1final/25_제일고_1학기_기말_고2_확률과통계.js", { year: 2025, rows: new Map([
+      ["qid_v1_1d123638c1a65721f65e59dfdf91fd9c5034468e349a093d8b46daaa4c77d67a", [15,"ebdd6fbf7ff1cb49c66bf94a25ddeca89bd693dae48fae763cecedb8d3c6c5fd","794b75eb0442882a7952f7b70313b23d83ca1f5cf0b5a7ffa145dc88134725b7","H15-PS-03","H15-PS-03-PROBABILITY_BASIC",true]],
+    ]) }],
   ]);
   function reviewedHistoricalProbabilityGeneral(record, filters) {
     const authority = REVIEWED_HISTORICAL_PROBABILITY;
     const edition = REVIEWED_HISTORICAL_PROBABILITY_EDITIONS.get(record.sourceFile);
-    if (!edition ||
-        (filters.curriculumKey !== authority.curriculum &&
-          !(edition.allowUnspecifiedCurriculum && !filters.curriculumKey && (filters.courseKey || filters.semanticSubject))) ||
+    const expected = edition?.rows.get(record.questionUid);
+    if (!expected) return null;
+    const [ordinal, assignment, source, unit, reviewedSubUnit, requiresDisplay] = expected;
+    const mayReadLegacyScope = edition.allowUnspecifiedCurriculum || Boolean(reviewedSubUnit);
+    if ((filters.curriculumKey !== authority.curriculum &&
+          !(mayReadLegacyScope && !filters.curriculumKey && (filters.courseKey || filters.semanticSubject))) ||
         (filters.grade && filters.grade !== authority.grade) ||
         (filters.semanticSubject && filters.semanticSubject !== authority.subject) ||
         (filters.courseKey && normalizeCourseIdentity(filters.courseKey) !== authority.course) ||
@@ -1392,19 +1402,26 @@
         filters.L1 || filters.L2 || filters.L3 || filters.L4)
       return null;
     const fallback = record.unverifiedTaxonomy;
-    const expected = edition.rows.get(record.questionUid);
-    if (!expected || record.sourceOrdinal !== expected[0] ||
-        record.assignmentFingerprint !== expected[1] || record.sourceFingerprint !== expected[2] ||
-        record.legacyStandardUnitKey !== expected[3] ||
-        (record.standardUnitKey || (edition.allowUnspecifiedCurriculum && record.legacyStandardUnitKey)) !== expected[3] ||
+    const display = record.metaProjection;
+    const scopeDisplayMatches = requiresDisplay
+      ? record.metaProjectionStatus === "DISPLAY_ONLY_SOURCE_BOUND" && !hasText(record.metaProjectionFailureReason) &&
+        display?.projectionStatus === "DISPLAY_ONLY_SOURCE_BOUND" && display.displayOnly === true &&
+        display.curriculumKey === authority.curriculum && display.courseKey === authority.course &&
+        display.standardUnitKey === unit && display.subUnitKey === reviewedSubUnit &&
+        display.sourceBinding?.bindingMode === "CONTENT_BOUND_SOURCE_REVISED"
+      : record.metaProjectionStatus === "DISPLAY_PROJECTION_UNAVAILABLE" &&
+        record.metaProjectionFailureReason === "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING";
+    if (record.sourceOrdinal !== ordinal || record.assignmentFingerprint !== assignment || record.sourceFingerprint !== source ||
+        record.legacyStandardUnitKey !== unit ||
+        (record.standardUnitKey || (mayReadLegacyScope && record.legacyStandardUnitKey)) !== unit ||
+        (reviewedSubUnit && (record.legacySubUnitKey !== reviewedSubUnit ||
+          (record.subUnitKey || record.legacySubUnitKey) !== reviewedSubUnit)) ||
         record.sourceGrade !== authority.grade || record.sourceGradeStatus !== "VALID" ||
         Number(record.year) !== edition.year || record.contentType !== "기출" ||
         record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
         record.identityStatus !== "VERIFIED" || record.sourceIssueHold === true ||
-        record.metaBinding !== "text" || record.taxonomyStatus !== "UNKNOWN" ||
-        record.metaProjectionStatus !== "DISPLAY_PROJECTION_UNAVAILABLE" ||
-        record.metaProjectionFailureReason !== "DISPLAY_PROJECTION_CORE_APPROVAL_MISSING" ||
-        normalizeCourseIdentity(record.standardCourse || (edition.allowUnspecifiedCurriculum && fallback?.courseKey)) !== authority.course ||
+        record.metaBinding !== "text" || record.taxonomyStatus !== "UNKNOWN" || !scopeDisplayMatches ||
+        normalizeCourseIdentity(record.standardCourse || (mayReadLegacyScope && fallback?.courseKey)) !== authority.course ||
         fallback?.curriculumKey !== "" || normalizeCourseIdentity(fallback.courseKey) !== authority.course ||
         ["curriculumKey", "courseKey", "L1", "L2"].some(key => hasText(record[key])))
       return null;
