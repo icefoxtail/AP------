@@ -489,10 +489,11 @@ window.questionBank = [
     "answer": "③",
     "category": "삼각함수 그래프의 해석",
     "originalCategory": "삼각함수 그래프의 해석",
-    "standardCourse": "대수",
-    "standardUnitKey": "H22-A-04",
+    "standardCourse": "수학I",
+    "standardUnitKey": "H15-M1-06",
     "standardUnit": "삼각함수",
-    "standardUnitOrder": 4,
+    "standardUnitOrder": 6,
+    "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "questionType": "",
     "layoutTag": "grid",
     "tags": [
@@ -508,7 +509,7 @@ window.questionBank = [
     "wide": false,
     "solution": "<b>[Logical Anchor]</b> 그래프의 마루(최대)와 골(최소)의 좌표를 통해 계수를 결정함.\\n$i)  a, d  결정$\\n최댓값 $M = 3$, 최솟값 $m = -1$ 이므로\\n$a = \\frac{M-m}{2} = \\frac{4}{2} = 2, \\ d = \\frac{M+m}{2} = \\frac{2}{2} = 1$\\n$ii) 주기 및  b  결정$\\n그래프에서 연속된 마루의 $x$좌표 차이를 조사하거나 주기를 파악함.\\n주기 $T = \\frac{5}{2}\\pi \\implies \\frac{2\\pi}{b} = \\frac{5}{2}\\pi \\implies b = \\frac{4}{5}$\\n$iii) 평행이동  c  결정$\\n첫 마루의 $x$좌표가 $\\frac{5}{8}\\pi$ 이므로 $x-c\\pi = 0$ 지점을 대조함.\\n$c = \\frac{5}{8}$\\n$iv) 최종 계산$\\n$5ab + 8cd = 5(2)(\\frac{4}{5}) + 8(\\frac{5}{8})(1) = 8 + 5 = 13$\\n$\\therefore 13$",
     "level": "중",
-    "subUnitKey": "H22-A-04-TRIGONOMETRIC_GRAPH",
+    "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate"
