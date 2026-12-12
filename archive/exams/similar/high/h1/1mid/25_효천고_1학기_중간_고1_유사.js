@@ -268,6 +268,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/25_효천고_1학기_중간_고1_유사/q07-problem.svg",
+    "imageAlt": "밑면의 두 이웃한 변에는 a와 b, 왼쪽 세로 모서리에는 c가 표시되어 있다. 앞쪽 아래 꼭짓점과 뒤쪽 위의 마주 보는 꼭짓점을 잇는 선분이 길이 9인 공간대각선이다.",
+    "imageCaption": "직육면체의 마주 보는 두 꼭짓점을 길이 9인 공간대각선으로 이었다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고1_유사/q07-problem.plan.json",
     "category": "다항식의 연산",
     "standardCourse": "공통수학1",
     "curriculum": "2022",
