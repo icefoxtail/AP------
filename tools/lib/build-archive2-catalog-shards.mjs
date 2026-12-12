@@ -563,7 +563,7 @@ export function catalogExtras(root, catalog, bundle) {
 // is in first-use order of the catalog's records, so two builds give the same bytes.
 //   identity[i]  = [courseKeys, curriculumKeys, sourceGrades, subjectProjections, subjectCurriculumPairs] of exam i (buildFinderIndex)
 //   subjects[i]  = the unified subjects the exam's questions fall in (examSubjects), null when none
-//   labels / labelsByExam[i] = distinct normalized "L1 L2 L3 L4 + parent L1 L2" texts of the exam's questions (indexes into labels)
+//   labels / labelsByExam[i] = distinct normalized question labels (indexes into labels)
 //   uidChars     = the characters question uids are made of: a search word made only of them could match a uid, which is not in this table
 export function finderPart(root, catalog) {
   const require = createRequire(import.meta.url);
@@ -586,8 +586,7 @@ export function finderPart(root, catalog) {
   for (const record of records) {
     for (const char of core.normalizeSearch(record.questionUid)) uidChars.add(char);
     const entry = unified.byUid.get(record.questionUid);
-    const parent = entry?.rpmParentStatus === 'EXACT' ? entry.rpmParent : null;
-    const text = core.normalizeSearch([record.L1, record.L2, record.L3, record.L4, parent?.L1, parent?.L2].filter(Boolean).join(' '));
+    const text = core.finderQuestionSearchText(record, entry);
     if (!text) continue;
     if (!dictionary.has(text)) dictionary.set(text, dictionary.size);
     let set = byFile.get(record.sourceFile);

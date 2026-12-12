@@ -442,6 +442,9 @@
   // curriculum-specific legacy key prefix. Legacy "H22-*" unit keys are a 2022-based unit
   // vocabulary that also tags 2015-era exams, so a key prefix alone is the weakest evidence.
   function originalCurriculum(record, grade) {
+    const historicalSource = Core.reviewedHistoricalMiddleSource(record);
+    if (historicalSource?.grade === grade)
+      return { value: historicalSource.curriculum, basis: "reviewed-historical-source", historicalSource };
     const original = text(record.originalCurriculum);
     if (isMiddle(grade) && (original === "2015" || original === "2022"))
       return { value: original, basis: "explicit-original" };
@@ -475,6 +478,9 @@
     if (/^HH?22-/.test(key)) return { value: "2022", basis: "key-prefix" };
     return { value: "", basis: "unknown" };
   }
+  function originalCurriculumValues(grade) {
+    return !grade || grade === "중3" ? ["2009", "2015", "2022"] : ["2015", "2022"];
+  }
 
   function inferSubject(record, grade) {
     const subjects = subjectsForGrade(grade);
@@ -502,18 +508,24 @@
     if (!GRADE_PROFILE[grade])
       return { placed: false, reason: "GRADE_UNRESOLVED", grade: "" };
     const curriculum = originalCurriculum(record, grade);
-    const rpmResolution = isMiddle(grade) && UnitCore.MiddleToc
+    const { historicalSource } = curriculum;
+    const rpmResolution = !historicalSource && isMiddle(grade) && UnitCore.MiddleToc
       ? UnitCore.MiddleToc.resolveRecord({ ...record, curriculumKey: curriculum.value }, grade)
       : null;
     // 문항별 중단원 지정표(카탈로그의 reviewedMiddleParentKey)는 정본 판정이 EXACT가 아닐 때만 쓴다. 지문 확인은 카탈로그 빌더가 이미 했다.
     // 대단원도 지정된 중단원이 속한 대단원이 된다(같은 학년 안에서만: 지정표 쪽이 학년이 다른 지정은 싣지 않는다).
     const reviewedParent = rpmResolution && rpmResolution.status !== "EXACT" && UnitCore.reviewedMiddleParent
       ? UnitCore.reviewedMiddleParent(record, GRADE_PROFILE[grade]) : null;
-    const unit = reviewedParent
+    const unit = historicalSource || (reviewedParent
       ? { unitKey: reviewedParent.unitKey, reason: "reviewed-middle-parent" }
-      : unitFor(record, grade, rpmResolution);
+      : unitFor(record, grade, rpmResolution));
     let subject, unitKey = "", unitLabel = UNCLASSIFIED_LABEL, unitOrder = 9999, unitReason = "";
-    if (unit) {
+    if (historicalSource) {
+      subject = subjectByValue(grade, "MIDDLE");
+      unitKey = historicalSource.unitKey;
+      unitLabel = historicalSource.unitLabel;
+      unitReason = curriculum.basis;
+    } else if (unit) {
       const row = unitsForGrade(grade).find((candidate) => candidate.key === unit.unitKey);
       subject = subjectByCourse(grade, row.course);
       unitKey = row.key;
@@ -537,6 +549,7 @@
       reason: unitReason,
       originalCurriculum: curriculum.value,
       curriculumBasis: curriculum.basis,
+      ...(historicalSource ? { historicalSource } : {}),
       ...(rpmResolution ? { rpmParent: rpmResolution.status === "EXACT" ? rpmResolution.parent : null,
         rpmParentStatus: rpmResolution.status } : {}),
       ...(reviewedParent ? { reviewedMiddleParent: reviewedParent } : {}),
@@ -693,6 +706,7 @@
     unitsForSubject,
     classify,
     originalCurriculum,
+    originalCurriculumValues,
     buildIndex,
     candidates,
     structure,

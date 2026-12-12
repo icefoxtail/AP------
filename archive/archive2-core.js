@@ -418,6 +418,27 @@
     const match = text(courseCode).match(/^H(15|22)(?:-|$)/);
     return match ? `20${match[1]}` : "";
   }
+  const YEONHYANG_2019_PYTHAGORAS = Object.freeze({
+    grade: "중3", curriculum: "2009", unitKey: "historical-2009-pythagoras", unitLabel: "피타고라스 정리",
+  });
+  function reviewedHistoricalMiddleSource(record) {
+    // W3 #1911. Original paper p. 2 and Ministry notices 2009 (수학과 별책 8) and 2015-74 (부칙).
+    if (record.questionUid !== "qid_v1_ffcfc4c246cfe45ac974c09a548ce9fb29df002e391f554db46d8407b4faa956" ||
+        normalizeFile(record.sourceFile) !== "original/middle/m3/2mid/19_연향중_2학기_중간_중3_수학.js" ||
+        record.sourceOrdinal !== 10 || record.sourceGrade !== YEONHYANG_2019_PYTHAGORAS.grade ||
+        Number(record.year) !== 2019 || record.contentType !== "기출" ||
+        record.assignmentFingerprint !== "4eca5e2a4af65521d83098808abf188d9f2ca5206cbb2818653dde5d0d5eb067" ||
+        record.legacyStandardUnit !== "직각삼각형의 성질" ||
+        record.identityStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
+        record.sourceIssueHold === true) return null;
+    return YEONHYANG_2019_PYTHAGORAS;
+  }
+  function finderQuestionSearchText(record, entry) {
+    const parent = entry?.rpmParentStatus === "EXACT" ? entry.rpmParent : null;
+    return normalizeSearch([
+      record.L1, record.L2, record.L3, record.L4, parent?.L1, parent?.L2, entry?.historicalSource?.unitLabel,
+    ].filter(Boolean).join(" "));
+  }
   function buildFinderIndex(catalog = {}) {
     const taxonomy = Array.isArray(catalog.taxonomy) ? catalog.taxonomy : [],
       canonicalByIdentity = new Map(),
@@ -451,15 +472,17 @@
       for (const record of recordsByFile.get(file) || []) {
         if (text(record.sourceGrade)) sourceGrades.add(text(record.sourceGrade));
         const historical = reviewedHistoricalQuestionIdentity(record);
+        const original = reviewedHistoricalMiddleSource(record);
         if (record.courseKey) courseKeys.add(record.courseKey);
-        if (record.curriculumKey) {
-          curriculumKeys.add(record.curriculumKey);
+        const curriculum = original?.curriculum || record.curriculumKey;
+        if (curriculum) {
+          curriculumKeys.add(curriculum);
           hasExplicitRecordCurriculum = true;
         }
-        const subjectProjection = discoverySubjectProjectionForRecord(record, "", catalog.projectionPolicy);
+        const subjectProjection = original ? "MIDDLE" : discoverySubjectProjectionForRecord(record, "", catalog.projectionPolicy);
         if (subjectProjection) {
           subjectProjections.add(subjectProjection);
-          const subjectCurriculum = record.curriculumKey || historical?.curriculum;
+          const subjectCurriculum = curriculum || historical?.curriculum;
           if (subjectCurriculum)
             subjectCurriculumPairs.add(
               `${subjectProjection}|${subjectCurriculum}`,
@@ -1953,11 +1976,14 @@
         reviewedHistoricalMappedGeneral(record, filters) || reviewedDisplayOnlyCourseGeneral(record, filters) ||
         reviewedGangnamMidProbabilityGeneral(record, filters)
       : null;
+    const historicalMiddleSource = options.useMode === "general" &&
+      (filters.curriculumKey || filters.semanticSubject === "MIDDLE") ? reviewedHistoricalMiddleSource(record) : null;
     if (!subjectProjectionMatches(filterRecord, filters, projectionPolicy) &&
         !(reviewedGeneralCourseIdentity && filters.grade === "고1" &&
           filters.semanticSubject === "COMMON_MATH_2") &&
         !(reviewedLegacySourceCourse && filters.grade === "고2" &&
-          filters.semanticSubject === reviewedLegacySourceCourse.subject)) return false;
+          filters.semanticSubject === reviewedLegacySourceCourse.subject) &&
+        !(historicalMiddleSource && filters.semanticSubject === "MIDDLE")) return false;
     if (filters.family && !filterRecord.courseFamilies?.includes(filters.family))
       return false;
     for (const level of [3, 4]) {
@@ -1983,6 +2009,7 @@
         continue;
       if (!filters[field]) continue;
       let actual = filterRecord[field];
+      if (historicalMiddleSource && field === "curriculumKey") actual = historicalMiddleSource.curriculum;
       if (historical && !hasText(actual)) {
         if (field === "curriculumKey") actual = historical.curriculum;
         if (field === "courseKey") actual = historical.course;
@@ -2520,6 +2547,8 @@
     middleCurriculumFromYear,
     finderCourseKeys,
     reconcileFinderFilters,
+    reviewedHistoricalMiddleSource,
+    finderQuestionSearchText,
     buildFinderIndex,
     finderMatches,
     sourceYear,

@@ -152,6 +152,8 @@
       { ...filters, semanticSubject: "", family: "", courseKey: "" },
       state.catalog?.taxonomy || [],
     );
+    if (next.curriculumKey === "2009" && !Unified.originalCurriculumValues(next.grade).includes(next.curriculumKey))
+      next.curriculumKey = "";
     const subject = filters.semanticSubject || Unified.subjectForFamily(filters.family);
     next.semanticSubject = Unified.isKnownSubject(next.grade || "", subject) ? subject : "";
     next.family = "";
@@ -329,7 +331,8 @@
     // A subject chosen with the buttons under the grade does not pop the fold open.
     const subjectOpens = filters.semanticSubject && !finderSubjectChoices(filters).length;
     const open = state.findMoreOpen || filters.curriculumKey || filters.courseKey || subjectOpens || (filters.school && filters.material !== "textbook") || filters.yearFrom || filters.yearTo || filters.family;
-    return `<details class="find-more"${open ? " open" : ""}><summary>과목 · 학교 · 연도</summary><div class="find-more-fields"><label class="finder-field"><span>교육과정</span><select data-filter="curriculumKey" data-group="find"${findLight() ? " disabled" : ""}>${options(["2015", "2022"], filters.curriculumKey, "전체 교육과정")}</select></label>${subjectField}<label class="finder-field finder-school"><span>${filters.material === "textbook" ? "출판사" : "학교"}</span><select data-filter="school" data-group="find">${options(schools, filters.school, filters.material === "textbook" ? "전체 출판사" : "전체 학교")}</select></label><label class="finder-field finder-year"><span>연도</span><span class="finder-year-range"><input type="number" min="2000" max="2100" data-filter="yearFrom" data-group="find" value="${esc(filters.yearFrom || "")}" placeholder="시작 연도"><b>~</b><input type="number" min="2000" max="2100" data-filter="yearTo" data-group="find" value="${esc(filters.yearTo || "")}" placeholder="끝 연도"></span></label>${familyField}</div></details>`;
+    const curricula = finderUnified() ? Unified.originalCurriculumValues(filters.grade) : ["2015", "2022"];
+    return `<details class="find-more"${open ? " open" : ""}><summary>과목 · 학교 · 연도</summary><div class="find-more-fields"><label class="finder-field"><span>교육과정</span><select data-filter="curriculumKey" data-group="find"${findLight() ? " disabled" : ""}>${options(curricula, filters.curriculumKey, "전체 교육과정")}</select></label>${subjectField}<label class="finder-field finder-school"><span>${filters.material === "textbook" ? "출판사" : "학교"}</span><select data-filter="school" data-group="find">${options(schools, filters.school, filters.material === "textbook" ? "전체 출판사" : "전체 학교")}</select></label><label class="finder-field finder-year"><span>연도</span><span class="finder-year-range"><input type="number" min="2000" max="2100" data-filter="yearFrom" data-group="find" value="${esc(filters.yearFrom || "")}" placeholder="시작 연도"><b>~</b><input type="number" min="2000" max="2100" data-filter="yearTo" data-group="find" value="${esc(filters.yearTo || "")}" placeholder="끝 연도"></span></label>${familyField}</div></details>`;
   }
 
 
@@ -374,8 +377,7 @@
       };
       for (const r of catalog.records) {
         const entry = index?.byUid.get(r.questionUid);
-        const parent = entry?.rpmParentStatus === "EXACT" ? entry.rpmParent : null;
-        push(questionsByFile, r.sourceFile, C.normalizeSearch([r.L1, r.L2, r.L3, r.L4, parent?.L1, parent?.L2].filter(Boolean).join(" ")));
+        push(questionsByFile, r.sourceFile, C.finderQuestionSearchText(r, entry));
         push(uidsByFile, r.sourceFile, C.normalizeSearch(r.questionUid));
       }
       const cache = { questions: new WeakMap(), uids: new WeakMap() };

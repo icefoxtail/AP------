@@ -190,9 +190,10 @@
   function reconcileUnifiedFilters(filters) {
     const next = { ...filters };
     const grade = next.grade || "";
-    if (!next.originalCurriculum && ["2015", "2022"].includes(next.curriculumKey))
+    const curricula = Unified.originalCurriculumValues(grade);
+    if (!next.originalCurriculum && curricula.includes(next.curriculumKey))
       next.originalCurriculum = next.curriculumKey;
-    if (!["2015", "2022"].includes(next.originalCurriculum)) next.originalCurriculum = "";
+    if (!curricula.includes(next.originalCurriculum)) next.originalCurriculum = "";
     let subject = next.semanticSubject || "";
     if (!subject && next.courseKey) {
       const identity = C.normalizeCourseIdentity(next.courseKey);
@@ -685,7 +686,7 @@
       return `<div class="compose-step compose-grade"><div class="compose-step-head"><span class="compose-step-number">1</span><h2>학년</h2></div><label>학년<select data-filter="grade" data-group="compose">${options(["중1", "중2", "중3", "고1", "고2", "고3"], filters.grade, null)}</select></label></div>
         <div class="compose-step compose-subject"><div class="compose-step-head"><span class="compose-step-number">2</span><h2>교육과정 / 과목</h2></div><div class="compose-subject-fields"><label>교육과정<select data-filter="curriculumKey" data-group="compose">${options(["2015", "2022"], filters.curriculumKey, "전체 교육과정")}</select></label>${courseField}</div></div>`;
     if (compose === "detail")
-      return `<div class="compose-detail-fields">${unifiedDetail ? `<label>교육과정<select data-filter="originalCurriculum" data-group="compose">${options([{ value: "2015", label: "2015 개정" }, { value: "2022", label: "2022 개정" }], filters.originalCurriculum, "전체")}</select></label>` : ""}<label>학교<select data-filter="school" data-group="compose">${options(finderSchoolValues(filters), filters.school, "전체 학교")}</select></label>
+      return `<div class="compose-detail-fields">${unifiedDetail ? `<label>교육과정<select data-filter="originalCurriculum" data-group="compose">${options(Unified.originalCurriculumValues(filters.grade).map(value => ({ value, label: `${value} 개정` })), filters.originalCurriculum, "전체")}</select></label>` : ""}<label>학교<select data-filter="school" data-group="compose">${options(finderSchoolValues(filters), filters.school, "전체 학교")}</select></label>
         <label>시험 시기<select data-filter="axis" data-group="compose">${options([{ value: "1-mid", label: "1학기 중간" }, { value: "1-final", label: "1학기 기말" }, { value: "2-mid", label: "2학기 중간" }, { value: "2-final", label: "2학기 기말" }], filters.axis, "전체 시험")}</select></label>
         <label>시작 연도<input type="number" min="2000" max="2100" data-filter="yearFrom" data-group="compose" value="${esc(filters.yearFrom || "")}" placeholder="전체"></label>
         <label>끝 연도<input type="number" min="2000" max="2100" data-filter="yearTo" data-group="compose" value="${esc(filters.yearTo || "")}" placeholder="전체"></label></div>`;

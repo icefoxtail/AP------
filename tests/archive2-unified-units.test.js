@@ -11,7 +11,6 @@ const core = require('../archive/archive2-core.js');
 const archiveSource = require('../archive/archive2-source.js');
 const Unified = require('../archive/archive2-unified-units.js');
 const UnitCore = require('../archive/unit-past-exams-core.js');
-const { productionCatalog } = require('./helpers/archive2-scope-harness.cjs');
 const { loadWorkspace } = require("./helpers/archive2-workspace-source.cjs");
 
 const root = path.resolve(__dirname, '..');
@@ -19,7 +18,7 @@ const read = file => fs.readFileSync(path.join(root, 'archive', file), 'utf8');
 const plain = value => JSON.parse(JSON.stringify(value));
 
 let catalogPromise;
-const catalog = () => (catalogPromise ||= productionCatalog().then(result => result.data));
+const catalog = () => (catalogPromise ||= require('./helpers/archive2-scope-harness.cjs').productionCatalog().then(result => result.data));
 
 // Run the actual unit-page join. The live page classifies its raw index only after
 // joining the current catalog's RPM parent; the unjoined source index is not its
@@ -94,6 +93,69 @@ function harness(data) {
     },
   };
 }
+
+test('reviewed 2009 Yeonhyang Q10 is discoverable under its original curriculum and historical topic', async () => {
+  const file = 'original/middle/m3/2mid/19_연향중_2학기_중간_중3_수학.js';
+  const uid = 'qid_v1_ffcfc4c246cfe45ac974c09a548ce9fb29df002e391f554db46d8407b4faa956';
+  const source = { window: {} };
+  vm.runInNewContext(read(`exams/${file}`), source);
+  const question = source.window.questionBank[9];
+  assert.equal(question.curriculum, '2009');
+  assert.equal(question.id, 10);
+  assert.equal(question.answer, '③');
+  const exam = { file, grade: '중3', school: '연향중', year: 2019, contentType: '기출', semester: '2', examType: 'mid' };
+  const record = {
+    questionUid: uid, sourceFile: file, sourceOrdinal: 10, sourceGrade: exam.grade, year: exam.year,
+    contentType: exam.contentType, legacyStandardUnit: question.standardUnit, difficultyBucket: question.difficultyBucket,
+    identityStatus: 'VERIFIED', sourceIntegrityStatus: 'VERIFIED', sourceStatus: 'HOLD',
+    assignmentFingerprint: await core.Canonical.assignmentFingerprint(question),
+    sourceFingerprint: '1b60b3694284ff51f580f5e84cb9c2ab5b5ab7e962b3908858e00dc5ab0ef63f',
+    curriculumKey: '', courseKey: '', L1: '', L2: '',
+  };
+  const modern = ['2015', '2022'].map((curriculumKey, i) => ({
+    ...record, questionUid: `qid_v1_${String(i + 1).repeat(64)}`, year: [2020, 2027][i], curriculumKey,
+    sourceFile: file.replace('19_', `${[20, 27][i]}_`), legacyStandardUnit: '삼각비',
+  }));
+  const data = {
+    taxonomy: [], records: [record, ...modern],
+    exams: [exam, ...modern.map(row => ({ ...exam, file: row.sourceFile, year: row.year }))],
+  };
+  const { w } = harness(data);
+  const filters = { grade: '중3', curriculumKey: '2009' };
+  const entry = w.unifiedIndex().byUid.get(uid);
+  assert.equal(entry.originalCurriculum, '2009');
+  assert.equal(entry.unitLabel, '피타고라스 정리');
+  assert.equal(entry.rpmParent, undefined);
+  assert.equal(core.matches(record, filters, { useMode: 'general' }), true);
+  assert.equal(core.matches(record, filters), false);
+  assert.equal(core.basicEligibility(record).ok, false);
+  for (const field of ['questionUid', 'sourceFile', 'assignmentFingerprint'])
+    assert.equal(core.reviewedHistoricalMiddleSource({ ...record, [field]: '' }), null, field);
+
+  w.state.filters = w.reconcileUnifiedFilters(filters);
+  assert.equal(w.state.filters.originalCurriculum, '2009');
+  assert.match(w.filterMarkup(w.state.filters, 'compose', 'detail'), /value="2009" selected>2009 개정/);
+  const [scope] = w.scopeOptions();
+  assert.equal(scope.label, '피타고라스 정리');
+  assert.deepEqual(plain(scope.scopeQuestionUids), [uid]);
+  assert.equal(w.scopeOptions().length, 1);
+  const quick = require('../archive/archive2-quick-pools.js');
+  assert.equal(quick.buildPools(Unified.buildIndex([record])).stats.usable, 0);
+
+  const verifyFinder = () => {
+    assert.match(w.finderMoreFiltersMarkup(filters), /value="2009" selected>2009/);
+    assert.deepEqual(plain(w.findExams({ ...filters, query: '피타고라스 정리' }).map(row => row.file)), [file]);
+    for (const row of modern)
+      assert.deepEqual(plain(w.findExams({ ...filters, curriculumKey: row.curriculumKey }).map(found => found.file)), [row.sourceFile]);
+  };
+  verifyFinder();
+  const { finderPart } = await import('../tools/lib/build-archive2-catalog-shards.mjs');
+  const { assembleFinder } = require('../archive/archive2-catalog-shards.js');
+  w.state.light = { exams: data.exams };
+  w.state.catalog = null;
+  w.state.finderTable = assembleFinder({ finder: finderPart(root, data) }, core.normalizeFile);
+  verifyFinder();
+});
 
 const GRADES = ['중1', '중2', '중3', '고1', '고2'];
 const eligible = record => core.generalUseEligibility(record).ok;
