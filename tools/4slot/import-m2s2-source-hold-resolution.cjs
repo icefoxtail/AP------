@@ -51,37 +51,40 @@ function importM2S2SourceHoldResolution({ root, inputPath, reviewer, write = fal
   for (const key of ['sourceArchiveFile', 'questionUid', 'sourceOrdinal', 'sourceQuestionNo', 'source', 'compact', 'oldHold', 'assets', 'vector']) {
     if (!P.eq(author[key], review[key])) fail('PRIVATE_REVIEW_SUBJECT');
   }
-  if (author.sourceArchiveFile !== H.SOURCE || author.questionUid !== H.UID || author.sourceOrdinal !== H.ORDINAL) fail('REQUESTED_SUBJECT');
+  const target = H.targetFor(author.sourceArchiveFile);
+  if (!target || author.questionUid !== target.uid || author.sourceOrdinal !== target.ordinal ||
+      String(author.sourceQuestionNo) !== String(target.ordinal) ||
+      [author, review].some(doc => Object.hasOwn(doc, 'sourceDisplayNumber') && doc.sourceDisplayNumber !== target.ordinal)) fail('REQUESTED_SUBJECT');
 
-  const sourceRaw = committed('archive/exams/' + H.SOURCE);
+  const sourceRaw = committed('archive/exams/' + target.source);
   const bank = runtime.loadBank(sourceRaw);
-  const question = bank[H.ORDINAL - 1];
-  const compactPath = 'archive/data/item-4slot/' + H.SOURCE.replace(/\.js$/, '.4slot.json');
+  const question = bank[target.ordinal - 1];
+  const compactPath = 'archive/data/item-4slot/' + target.source.replace(/\.js$/, '.4slot.json');
   const compactRaw = committed(compactPath);
   const d = JSON.parse(compactRaw);
   const dictionaryRaw = committed(DICT_FILES[d.dictionaryVersion]);
   const terms = new Map(JSON.parse(dictionaryRaw).terms.map(term => [term.id, term]));
   const dict = { terms };
-  if (runtime.validateCompact(d, compactPath, dict).length || P.hasScope(d) || d.sourceArchiveFile !== H.SOURCE ||
+  if (runtime.validateCompact(d, compactPath, dict).length || P.hasScope(d) || d.sourceArchiveFile !== target.source ||
       d.items.length !== bank.length || new Set(d.items.map(row => row.ordinal)).size !== bank.length ||
       new Set(bank.map(sourceNumber)).size !== bank.length || bank.some(q => !d.items.some(row => row.ordinal === sourceNumber(q)))) fail('REVIEWED_FULL_COMPACT');
-  const item = d.items.find(row => row.ordinal === H.ORDINAL);
+  const item = d.items.find(row => row.ordinal === target.ordinal);
   if (runtime.validateItem(item, dict).length) fail('COMPACT_ITEM');
-  const id = JSON.parse(committed('archive/data/question_identity_map.json')).records.filter(row => row.questionUid === H.UID ||
-    (row.sourceArchiveFile === H.SOURCE && row.sourceOrdinal === H.ORDINAL));
-  if (id.length !== 1 || id[0].questionUid !== H.UID || id[0].sourceArchiveFile !== H.SOURCE ||
-      id[0].sourceOrdinal !== H.ORDINAL || (id[0].status != null && id[0].status !== 'VERIFIED') ||
-      String(id[0].sourceQuestionNo || H.ORDINAL) !== String(H.ORDINAL)) fail('CANONICAL_IDENTITY');
-  const priorQuestion = runtime.loadBank(git('cat-file', 'blob', d.sourceGitBlobSha))[H.ORDINAL - 1];
+  const id = JSON.parse(committed('archive/data/question_identity_map.json')).records.filter(row => row.questionUid === target.uid ||
+    (row.sourceArchiveFile === target.source && row.sourceOrdinal === target.ordinal));
+  if (id.length !== 1 || id[0].questionUid !== target.uid || id[0].sourceArchiveFile !== target.source ||
+      id[0].sourceOrdinal !== target.ordinal || (id[0].status != null && id[0].status !== 'VERIFIED') ||
+      String(id[0].sourceQuestionNo || target.ordinal) !== String(target.ordinal)) fail('CANONICAL_IDENTITY');
+  const priorQuestion = runtime.loadBank(git('cat-file', 'blob', d.sourceGitBlobSha))[target.ordinal - 1];
   if (runtime.payloadHash(priorQuestion) === runtime.payloadHash(question)) fail('SOURCE_PAYLOAD_UNCHANGED');
   const priorCompact = { path: compactPath, gitBlobSha: P.blob(compactRaw), sha256: P.sha(compactRaw) };
   const context = {
-    sourceArchiveFile: H.SOURCE, sourceOrdinal: H.ORDINAL, question, item,
+    sourceArchiveFile: target.source, sourceOrdinal: target.ordinal, question, item,
     source: { gitBlobSha: P.blob(sourceRaw), sha256: P.sha(sourceRaw), payloadSha256: runtime.payloadHash(question) },
     priorCompact, dictionary: { version: d.dictionaryVersion, gitBlobSha: P.blob(dictionaryRaw), sha256: P.sha(dictionaryRaw) },
     assets: Object.fromEntries(runtime.assetRefs(question).map(asset => [asset, P.sha(committed(asset))])),
   };
-  const holdErrors = runtime.validateRegistrationHold(root, d, item, id[0], { ordinal: H.ORDINAL, q: question });
+  const holdErrors = runtime.validateRegistrationHold(root, d, item, id[0], { ordinal: target.ordinal, q: question });
   H.checkScope(context, holdErrors);
   for (const field of ['evidence', 'reviewEvidence', 'independentEvidence', 'fourSlotEvidence']) committed(item.registrationHold[field].path);
   const subject = H.subjectFor(context);
@@ -104,7 +107,7 @@ function importM2S2SourceHoldResolution({ root, inputPath, reviewer, write = fal
     const png = evidence(refs.png), svg = evidence(refs.svg), render = evidence(refs.render);
     const cert = JSON.parse(render);
     const expected = role === 'problem' ? ['COMPOSED', 'PROBLEM_VISUAL', 'body'] : ['ARCHIVE_BOUND', 'SOLUTION_VISUAL', 'decisive-relation'];
-    const engineUid = H.SOURCE.split('/').at(-1).replace(/\.js$/, '') + '|' + H.ORDINAL;
+    const engineUid = target.source.split('/').at(-1).replace(/\.js$/, '') + '|' + target.ordinal;
     if (cert.status !== expected[0] || cert.identity?.surface !== expected[1] || cert.identity?.visualRole !== expected[2] ||
         cert.identity?.questionUid !== engineUid || P.sha(svg) !== context.assets[plans[role].asset] ||
         png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
@@ -112,7 +115,7 @@ function importM2S2SourceHoldResolution({ root, inputPath, reviewer, write = fal
   }
   const screen = JSON.parse(evidence(input.screenReadback));
   const expectedScreens = [['exam', 390], ['exam', 1100], ['sol', 390], ['sol', 1100]];
-  if (screen.status !== 'PASS' || screen.uid !== H.UID || screen.sourceJsSha256 !== context.source.sha256 ||
+  if (screen.status !== 'PASS' || screen.uid !== target.uid || screen.sourceJsSha256 !== context.source.sha256 ||
       !Array.isArray(screen.rows) || screen.rows.length !== expectedScreens.length || expectedScreens.some(([mode, width]) =>
         !screen.rows.some(row => row.mode === mode && row.viewportWidth === width && row.width > 0 && row.height > 0 &&
           row.sha256 === context.assets[plans[mode === 'exam' ? 'problem' : 'solution'].asset]))) fail('SCREEN_EVIDENCE_MISMATCH');
@@ -133,7 +136,7 @@ function importM2S2SourceHoldResolution({ root, inputPath, reviewer, write = fal
   if (previous && !previous.equals(raw)) fail('EXISTING_RECEIPT_CONFLICT');
   assertCurrent();
   const replay = write && !previous ? publishReceipt(root, receipt, raw, assertCurrent) : Boolean(previous);
-  return { status: 'PASS_M2S2_SOURCE_HOLD_RESOLUTION', write, replay, questionUid: H.UID, sourceOrdinal: H.ORDINAL,
+  return { status: 'PASS_M2S2_SOURCE_HOLD_RESOLUTION', write, replay, questionUid: target.uid, sourceOrdinal: target.ordinal,
     quoteCount: quoteBindings.length, receipt: { path: receipt, sha256: digest } };
 }
 
