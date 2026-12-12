@@ -79,3 +79,18 @@ test('고등 진도표는 중등처럼 기존 칸을 재사용하고 근거 없�
   assert.deepEqual(t.childrenOf('H22-C-06').map(child => child.name),
     ['삼차방정식과 사차방정식', '절댓값 부등식']);
 });
+
+test('공통수학2의 복합 문항은 소재와 구별하여 풀이에 필요한 소단원으로 연결한다', () => {
+  const items = [
+    ['qid_v1_4f30698b59b488a265b36ea5bb701302dd28d9259a1cf4be05e787e62a6fb1a3', 'H22-C2-01', 'H22-C2-03', '원의 방정식'], // 22_복성고_1학기_중간_고1_기출.js 2번
+    ['qid_v1_140c246d8642e9415e666a7bda6464375d0ae7834f97ab6b41316f59eae0d1f7', 'H22-C2-03', 'H22-C2-06', '명제와 진리집합'], // 21_제일고_2학기_중간_고1_기출.js 18번
+    ['qid_v1_a67470b8150a6f5dbbde6a0a5550850b0df5bc58faa0cf09f78e7c33ac80a7ab', 'H22-C2-05', 'H22-C2-06', '명제와 진리집합'], // 26_팔마고_2학기_기말_고1_기출.js 21번
+    ['qid_v1_65b2d0f46ac3a479e31f6d1fddc49ff7ddd81803cd9e2f6f12d376a0e15090e3', 'H22-C2-07', 'H22-C2-05', '집합의 원소의 개수'], // 21_금당고_2학기_중간_고1_기출.js 16번
+    ['qid_v1_65c1c2b86691587b7bf088ca38e15590a9be8b649058465e2f8c0293c07e2df8', 'H22-C2-07', 'H22-C2-07', '역함수'], // 25_금당고_2학기_기말_고1_기출.js 8번
+    ['qid_v1_3de40b12f008317dd2c2e40f58c65ecb688885c106dd0b4f8185d78bf48c4c3f', 'H22-C2-07', 'H22-C2-09', '무리함수와 역함수'], // 20_효천고_2학기_기말_고1_기출.js 20번
+    ['qid_v1_85e254d12ffc145f0e032ea43b9d822fd84a7ec8263d9d8ad95f17bc15c1072e', 'H22-C2-02', 'H22-C2-02', '점과 직선 사이의 거리'], // 26_순천고_2학기_기말_고1_기출.js 12번
+  ];
+  for (const [questionUid, previous, unit, name] of items) {
+    assert.deepEqual(progression.resolve({ questionUid }, previous), { unit, name });
+  }
+});
