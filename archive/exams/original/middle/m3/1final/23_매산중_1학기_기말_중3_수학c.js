@@ -203,8 +203,8 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "그림에는 한 변이 $x$인 정사각형 $2$개, 가로가 $1$이고 세로가 $x$인 직사각형 $5$개, 한 변이 $1$인 정사각형 $2$개가 있다.\n각 넓이는 $x^2$, $x$, $1$이므로 전체 넓이는\n$2x^2+5x+2$이다.\n이를 인수분해하면\n$2x^2+5x+2=(2x+1)(x+2)$이다.\n따라서 이 타일들을 붙여 만든 직사각형의 두 변의 길이를 $2x+1$, $x+2$로 잡을 수 있다.\n두 변의 길이의 합은\n$(2x+1)+(x+2)=3x+3$이다.\n정답은 ⑤이다.",
-    "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
-    "subUnit": "다항식의 곱셈",
+    "subUnitKey": "M3-02-FACTORIZATION",
+    "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
     "subUnitClassificationDepth": "complete_documented"
   ,
