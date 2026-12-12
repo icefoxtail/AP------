@@ -1796,7 +1796,7 @@
     const take = each ? report.got : total;
     const short = Boolean(each && report.got < (report.wanted || G.perCell));
     // 기출이 아닌 문항(켠 등급)은 "+m"으로 따로 보인다: 큰 숫자는 기출 수다.
-    const extra = gridCountsOf(unit.key, childKey)?.extra?.[token] || 0;
+    const extra = gridBookMode() ? 0 : gridCountsOf(unit.key, childKey)?.extra?.[token] || 0;
     const plus = extra ? `<span class="ug-plus" title="기출 밖 ${extra}문항(유사·유형·문제집·교과서)">+${extra}</span>` : '';
     const shown = each ? `<span class="ug-n">${take}</span><span class="ug-of">/${total}</span>` : `<span class="ug-n">${total - extra}</span>${plus}`;
     let label = `${name} ${stepName} ${extra ? `기출 ${total - extra}문항, 기출 밖 ${extra}문항` : `${total}문항`}`;
@@ -1837,6 +1837,7 @@
     return [...counts.entries()].sort((a, b) => (b[0] || -1) - (a[0] || -1));
   }
   function gridYearStripHtml(units) {
+    if (gridBookMode()) return '';
     const list = gridYearCounts(units);
     if (!list.length) return '';
     const chips = list.map(([year, count]) => `<span class="ug-year"><b>${year ? `${String(year).slice(2)}년` : '연도 미상'}</b> ${count.toLocaleString()}</span>`).join('');
@@ -2676,7 +2677,7 @@
     const chips = GRID_POOL_TIERS.map(tier => `<button type="button" class="ug-tier${G.pool.tiers.has(tier) ? ' is-on' : ''}" aria-pressed="${G.pool.tiers.has(tier) ? 'true' : 'false'}" onclick="UnitPastExams.gridTogglePoolTier('${tier}')">${GRID_TIER_LABELS[tier]}</button>`).join('');
     const help = gridBookMode() ? (mode === 'textbook'
       ? '교과서 문항만 뽑습니다. 학교·연도·시험 조건은 적용하지 않습니다.'
-      : '같은 단원에서 교과서와 세부 유형이 일치하는 유사 문항을 함께 뽑습니다. 학교·연도·시험 조건은 적용하지 않습니다.') : !G.pool.tiers.size ? '기출만 씁니다.' : mode === 'mix'
+      : '같은 단원에서 교과서와 세부 유형이 일치하는 유사를 뽑습니다. 같은 원문에서 나온 유사는 한 번만 넣습니다. 학교·연도·시험 조건은 적용하지 않습니다.') : !G.pool.tiers.size ? '기출만 씁니다.' : mode === 'mix'
       ? '켠 출처를 기출과 섞어 고릅니다. 같은 유형은 겹치지 않게, 원본과 그 유사 문항은 한 문제지에 같이 넣지 않습니다.'
       : '기출을 먼저 쓰고, 모자란 만큼만 켠 출처에서 차례로 채웁니다(칸마다 N문항이면 칸마다, 전부면 한 권 20문항까지).';
     const failed = (gridBookMode() || G.pool.tiers.size) && supplementFailed.has(G.profileId)
