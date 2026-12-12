@@ -891,7 +891,7 @@
     ["qid_v1_31cdf2f522c984eae803d473b2cb4837c2a16710ee323a86239148bef990be40",[10,12,"2e1df4fe94139fc6eee01e1805ce53d2ff64fe95e614514c72f35b9ecc263b06","b2b5b3494a570747c274c320d46a3c1395490fef25fa5f30f101f78337e813f0"]],
     ["qid_v1_698eeed76d782c76073dbbc7271af8b1ab38777dc5069da9c40a38e2ad9cbf16",[10,13,"93c7e42e143a9ba4facce34633d039ec04476baef402ad8ce26e8e30ba4bf02e","72c4b7f7b3326acecd85b02b94b8326a560960c0e3f701ec9aac9635e57b28ec"]],
     ["qid_v1_10312008a3cf0fdfcc6627f0fae57050114afbf7879bbd39f3c1287424c5057e",[10,14,"cb85b2d41e29fef73b62d4ab8442662dbcade77672a0060a96ea6a320ca5c163","2fbab3df52fa723822b902d0c4bfca28e25ef980f74e844bcccfaf3db9c496b0"]],
-    ["qid_v1_2753aaecb535756fc747f932c31d3a87149d51849b41c30479e85abb9ee109d7",[10,15,"6463784909a213ec1212f3bc070c5f7df219d3591054fd2284748944cea3aecc","1f4debfcb30a723f4a331fa118ba45ce39be6c47f416f8ca21099e1e72256d57"]],
+    ["qid_v1_2753aaecb535756fc747f932c31d3a87149d51849b41c30479e85abb9ee109d7",[10,15,"6463784909a213ec1212f3bc070c5f7df219d3591054fd2284748944cea3aecc","1f4debfcb30a723f4a331fa118ba45ce39be6c47f416f8ca21099e1e72256d57","e57e123ddec1ce7afaec2325afd5dcc7e56d4dfd7bf7df1b8b95177de33f666b"]],
     ["qid_v1_0ac44dd1a0df005ebdf7bc688164475ffbd79b9e24c9f44c21ca071f77afeffc",[10,16,"285a6d5250446257abb12bbcbb664b4a1aaab7835db9161fb8f4ece0294feaff","cd9a4e5d050db8f429d13976249e86d19343572a845f0b8596f089aa9f4f4e41"]],
     ["qid_v1_cdd9be50c8095932925054aa75d781f7923e756fe8ff3a1c6bba223c92814d63",[10,17,"e9e6d76a67f5ebb77b8525d3faeeb95a1a035ecc349369c9cc886ad4a2bf0465","ede20e3f1515573a820fc8ab1a1fe64a34933bff68e090447ac3fe1a5cf9fe76"]],
     ["qid_v1_2487b722075803386c799916fd0f68af99335bf6a28a159594f4bffce1e5498a",[10,18,"17703257b1885110d8715605c5e2f182db4bfb4825a431d6b6a3a38697d32ed3","ceb67e8d8f396f5c43840887190c8b9975cf0b9171435329474a8289c70f0d18"]],
@@ -1207,7 +1207,8 @@
     const expected = REVIEWED_LEGACY_MATH1_GENERAL_ROWS.get(record.questionUid);
     if (!expected || record.sourceFile !== REVIEWED_LEGACY_MATH1_FILES[expected[0]] ||
         record.sourceOrdinal !== expected[1] || record.assignmentFingerprint !== expected[2] ||
-        record.sourceFingerprint !== expected[3] || record.sourceGrade !== "고2" ||
+        (record.sourceFingerprint !== expected[3] && (!expected[4] || record.sourceFingerprint !== expected[4])) ||
+        record.sourceGrade !== "고2" ||
         Number(record.year) !== REVIEWED_LEGACY_MATH1_EXAMS.get(record.sourceFile).year ||
         record.sourceStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" ||
         record.identityStatus !== "VERIFIED" || record.sourceIssueHold === true ||
