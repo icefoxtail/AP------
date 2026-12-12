@@ -585,7 +585,7 @@ window.examData = {
   {
     "id": 15,
     "score": 3,
-    "question": "<p>15. 다음 그림과 같은 평행사변형 $\\mathrm{ABCD}$에서 점 $\\mathrm{O}$는 두 대각선의 교점이고 $\\overline{\\mathrm{AC}}=8\\text{cm}$, $\\overline{\\mathrm{BC}}=10\\text{cm}$, $\\overline{\\mathrm{BD}}=12\\text{cm}$일 때, $\\triangle\\mathrm{AOD}$의 둘레의 길이를 구하면?(3점)</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/q15.png\" /></p>",
+    "question": "<p>15. 다음 그림과 같은 평행사변형 $\\mathrm{ABCD}$에서 점 $\\mathrm{O}$는 두 대각선의 교점이고 $\\overline{\\mathrm{AC}}=8\\text{cm}$, $\\overline{\\mathrm{BC}}=5\\text{cm}$, $\\overline{\\mathrm{BD}}=12\\text{cm}$일 때, $\\triangle\\mathrm{AOD}$의 둘레의 길이를 구하면?(3점)</p><p><img src=\"assets/images/19_동산중_2학기_중간_중2_수학/q16-problem.svg\" alt=\"평행사변형 ABCD의 두 대각선 AC와 BD가 O에서 만난다.\" /></p>",
     "choices": [
       "$15\\text{cm}$",
       "$20\\text{cm}$",
@@ -593,8 +593,8 @@ window.examData = {
       "$28\\text{cm}$",
       "$30\\text{cm}$"
     ],
-    "answer": "",
-    "solution": "평행사변형에서 두 대각선은 서로를 이등분하므로 $\\overline{\\mathrm{AO}}=4\\,\\mathrm{cm}$, $\\overline{\\mathrm{OD}}=6\\,\\mathrm{cm}$이다. 마주 보는 변의 길이는 같으므로 $\\overline{\\mathrm{AD}}=10\\,\\mathrm{cm}$이다.\n그런데 $\\overline{\\mathrm{AO}}+\\overline{\\mathrm{OD}}=\\overline{\\mathrm{AD}}$여서 세 점은 일직선 위에 놓인다. 원지의 길이 조건으로는 삼각형 $\\mathrm{AOD}$가 성립하지 않는다.\n원답안의 ② $20\\,\\mathrm{cm}$는 세 길이의 합이다.",
+    "answer": "①",
+    "solution": "평행사변형의 두 대각선은 서로를 이등분하므로 $AO=\\dfrac{AC}{2}=4\\text{ cm}$, $OD=\\dfrac{BD}{2}=6\\text{ cm}$이다.\n또한 평행사변형의 마주 보는 변의 길이는 같으므로 $AD=BC=5\\text{ cm}$이다.\n따라서 삼각형 $AOD$의 둘레의 길이는 $4+6+5=15\\text{ cm}$이므로 정답은 ①이다.",
     "curriculum": "2015",
     "standardCourse": "중2 수학",
     "problemTypeKey": "PT_QUADRILATERAL_PROPERTIES",
