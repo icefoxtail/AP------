@@ -25,7 +25,7 @@ const DIRECT_JUDGMENT = "DIRECT_JUDGMENT";
 // other approval types, identity-only mode, replay checks with --verify-projection) keeps its own process.
 export function isTypeBatchRequest(req) {
   return Boolean(req) && req.schemaVersion === "archive-reviewed-exam-meta-register-request-v2" &&
-    req.approval?.type === DIRECT_JUDGMENT && req.registrationMode === undefined &&
+    req.approval?.type === DIRECT_JUDGMENT && req.approval.typeAmendment === undefined && req.registrationMode === undefined &&
     !(Array.isArray(req.registryChanges) && req.registryChanges.length);
 }
 

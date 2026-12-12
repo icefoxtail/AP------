@@ -115,7 +115,9 @@ export function classifyMetaBinding({ meta, question, assignmentFingerprint, reb
   if (!textFp) return "";
   if (rebindHolds(rebinds, meta.questionUid, meta.contentFingerprint, textFp)) return "row";
   const approval = meta.typeApproval;
-  if (approval?.approvalType === "DIRECT_JUDGMENT" && meta.fieldStatus?.problemType === "approved_direct_judgment" &&
+  const amended = approval?.reviewPassCount === 2 && approval.amendment &&
+    /^approved/i.test(meta.fieldStatus?.problemType ?? "") && /^approved/i.test(meta.fieldStatus?.template ?? "");
+  if (approval?.approvalType === "DIRECT_JUDGMENT" && (meta.fieldStatus?.problemType === "approved_direct_judgment" || amended) &&
       (approval.textBindingFingerprint === textFp || approval.judgedContentFingerprint === assignmentFingerprint ||
        rebindHolds(rebinds, meta.questionUid, approval.judgedContentFingerprint, textFp))) return "type";
   return "";

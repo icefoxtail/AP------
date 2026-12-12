@@ -52,7 +52,7 @@ import { NATIVE_BASIC_PARENT_SCHEMA } from "./reviewed-native-basic-parent.mjs";
 import { BINDING_COURSE_CORRECTION_SCHEMA, BINDING_COURSE_CORRECTION_SCHEMA_V2, verifyBindingCourseCorrectionWithConsumer } from "./register-binding-course-correction.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, FIELD_SCOPE_TYPE_ONLY, TYPE_FIELD_STATUS } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, FIELD_SCOPE_TYPE_ONLY, TYPE_FIELD_STATUS, isTypeAmendmentRequest } from "./register-type-judgment.mjs";
 import { TEXT_BOUND_REVIEW_TYPES, reviewedSourceTextUnchanged } from "./text-binding-lib.mjs";
 
 const require = createRequire(import.meta.url);
@@ -163,6 +163,7 @@ function deriveUnit(root, doc, file, catalogRowsOf) {
     }
     if (schema === SCHEMA.V2 && doc.approval?.type === DIRECT_JUDGMENT) {
       // Type fields only: the claim is that the consumer now shows the judged PT/TPL as approved facets (metaHint*).
+      const amendment = isTypeAmendmentRequest(doc);
       if (doc.scope !== "PARTIAL_UIDS" || doc.fieldScope !== FIELD_SCOPE_TYPE_ONLY || doc.approval.metadataReviewed !== true ||
           !Number.isSafeInteger(doc.expectedQuestionCount) || doc.expectedQuestionCount < 1 || !doc.items.length || doc.items.length > doc.expectedQuestionCount)
         fail("INVALID_REQUEST", "direct type judgment requires its PARTIAL_UIDS TYPE_ONLY scope");
@@ -170,9 +171,12 @@ function deriveUnit(root, doc, file, catalogRowsOf) {
         if (!item?.questionUid || !Number.isSafeInteger(item.sourceOrdinal) || item.sourceOrdinal < 1 || item.sourceOrdinal > doc.expectedQuestionCount ||
             typeof item.after?.problemTypeKey !== "string" || !item.after.problemTypeKey.trim())
           fail("INVALID_REQUEST", "direct type judgment item needs questionUid, sourceOrdinal and after.problemTypeKey");
+        if (amendment && (!item.typeAmendment || !item.after.templateKey || !item.before?.problemTypeKey || !item.before?.templateKey))
+          fail("INVALID_REQUEST", "amended type requires exact before/after PT/TPL and reviewed evidence");
         return { ordinal: item.sourceOrdinal, uid: item.questionUid, unchanged: false, gated: false,
           // templateDraft: a TPL append judged by one model (item.templateGrade draft_single_model) shows as a pending (P) facet by design.
           expect: { problemTypeKey: item.after.problemTypeKey, templateKey: typeof item.after.templateKey === "string" ? item.after.templateKey.trim() : "",
+            ...(amendment ? { previousType: item.before } : {}),
             templateDraft: item.templateOnly === true && item.templateGrade === "draft_single_model" } };
       });
       if (new Set(rows.map(r => r.uid)).size !== rows.length || new Set(rows.map(r => r.ordinal)).size !== rows.length)
@@ -567,13 +571,22 @@ function checkTypeRow(consumer, unit, row) {
   const typeConflicts = (resolved.metadataConflicts || []).filter(field => ["problemTypeKey", "templateKey", "foundationTaxonomy"].includes(field));
   if (typeConflicts.length) return { ...out, reason: "METADATA_CONFLICT", detail: typeConflicts.join(",") };
   if (!consumer.pageByUid.get(resolved.questionUid)) return { ...out, reason: "NOT_IN_PROBLEM_BANK_INDEX" };
-  if (!resolved.metaBinding) return { ...out, typeNotDisplayed: resolved.metaBinding || "stale" };
+  if (!resolved.metaBinding) return row.expect.previousType
+    ? { ...out, reason: "VALUE_MISMATCH", detail: "current text binding for amended type is missing" }
+    : { ...out, typeNotDisplayed: resolved.metaBinding || "stale" };
   const status = String(resolved.metaHintStatus || "");
   const mismatches = [];
   if (!same(resolved.metaHintPT, row.expect.problemTypeKey)) mismatches.push(`problemTypeKey: request ${JSON.stringify(row.expect.problemTypeKey)} != consumer ${JSON.stringify(resolved.metaHintPT ?? null)}`);
   if (!same(resolved.metaHintTPL || "", row.expect.templateKey)) mismatches.push(`templateKey: request ${JSON.stringify(row.expect.templateKey)} != consumer ${JSON.stringify(resolved.metaHintTPL ?? null)}`);
   if (status[1] !== "A") mismatches.push(`PT facet is not approved (metaHintStatus=${JSON.stringify(status)})`);
   if (row.expect.templateKey && status[2] !== (row.expect.templateDraft ? "P" : "A")) mismatches.push(`TPL facet is not ${row.expect.templateDraft ? "a draft" : "approved"} (metaHintStatus=${JSON.stringify(status)})`);
+  if (row.expect.previousType) {
+    const page = consumer.pageByUid.get(resolved.questionUid);
+    for (const field of ["problemTypeKey", "templateKey"]) {
+      const expected = row.expect[field];
+      if (page[field] !== expected) mismatches.push(`amended ${field} is not shown in the direct problem bank: ${JSON.stringify(page[field] ?? null)}`);
+    }
+  }
   return mismatches.length ? { ...out, reason: "VALUE_MISMATCH", detail: mismatches.join("; ") } : out;
 }
 

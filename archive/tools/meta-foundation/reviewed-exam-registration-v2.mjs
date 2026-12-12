@@ -33,7 +33,7 @@ import { isPartialSubsetPreservation, validatePartialSubsetPreservation } from "
 import { isUnambiguousLegacySourceUidAlias } from "../intelligence/question-identity-contract.mjs";
 
 import { isNativeAuthorityCorrection, registerNativeAuthorityCorrection, nativeAuthorityHoldState, verifyNativeAuthorityCorrectionConsumer } from "./native-authority-correction.mjs";
-import { DIRECT_JUDGMENT, registerTypeJudgment } from "./register-type-judgment.mjs";
+import { DIRECT_JUDGMENT, isTypeAmendmentRequest, readPriorAmendedType, registerTypeJudgment } from "./register-type-judgment.mjs";
 
 const CANON = "archive/data/meta-foundation/canonical";
 const INDEX = `${CANON}/registry_index.json`;
@@ -2119,7 +2119,12 @@ const withoutTypeLane = row => {
   if (copy.fieldStatus) { delete copy.fieldStatus.problemType; delete copy.fieldStatus.template; }
   return copy;
 };
-export function receiptRecordMatchesRow(current, record) {
+export function receiptRecordMatchesRow(current, record, loadTypeReceipt) {
+  const visited = new Set();
+  while (current?.typeApproval?.amendment && !eq(current, record) && !visited.has(current.typeApproval.requestId)) {
+    visited.add(current.typeApproval.requestId);
+    current = readPriorAmendedType(current, loadTypeReceipt);
+  }
   if (eq(current, record)) return true;
   if (!current || !record || current.typeApproval?.approvalType !== DIRECT_JUDGMENT || record.typeApproval !== undefined) return false;
   const blank = value => value === undefined || value === null || value === "";
@@ -2147,7 +2152,9 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
   requireText(req.examUid, "examUid");
   if (!["REVIEW2", "FINAL_QA", "META_PIPELINE_AUDIT", DIRECT_JUDGMENT].includes(req.approval?.type) || req.approval.metadataReviewed !== true) fail("metadata approval required");
   if (req.approval.type === "REVIEW2" && req.approval.reviewPassCount !== 2) fail("REVIEW2 count must be 2");
-  if (req.approval.type === DIRECT_JUDGMENT && req.approval.reviewPassCount !== 1) fail("DIRECT_JUDGMENT count must be 1");
+  if (req.approval.type === DIRECT_JUDGMENT && req.approval.reviewPassCount !== (isTypeAmendmentRequest(req) ? 2 : 1))
+    fail(isTypeAmendmentRequest(req) ? "DIRECT_JUDGMENT amendment count must be 2" : "DIRECT_JUDGMENT count must be 1");
+  if (req.approval.typeAmendment !== undefined && !isTypeAmendmentRequest(req)) fail("type amendment requires the explicit direct judgment opt-in");
   requireText(req.approval.approvedBy, "approvedBy");
   const evidenceRefs = refs => {
     if (!Array.isArray(refs) || !refs.length) fail("evidenceRefs required");
@@ -2191,7 +2198,8 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
   const metaPipelineAudit = auditPreservationRequested ? null : validateMetaPipelineAudit({ root, approval: req.approval, source, sourceBytes: bytes, sourceBlobSha1: blob,
     bank, expectedQuestionCount: req.expectedQuestionCount, items: req.items, registryChanges: req.registryChanges || [],
     requestId: req.requestId, requestSha256: digest(stable(req)) });
-  const batch = typeBatch && write && !verifyProjection && req.approval.type === DIRECT_JUDGMENT && !req.registryChanges?.length ? typeBatch : null;
+  const batch = typeBatch && write && !verifyProjection && req.approval.type === DIRECT_JUDGMENT &&
+    !isTypeAmendmentRequest(req) && !req.registryChanges?.length ? typeBatch : null;
   const read = file => {
     const load = () => JSON.parse(fs.readFileSync(safePath(root, file), "utf8"));
     if (batch && (file === META || file === IDENTITY)) return batch.input(file, load);
@@ -2209,7 +2217,9 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     Object.defineProperty(local, "ext", { value: createExtensionLookup(root, local), enumerable: false });
     return local;
   };
-  const metadata = read(META), identity = read(IDENTITY);
+  const amendmentMetadataBytes = write && isTypeAmendmentRequest(req) ? fs.readFileSync(safePath(root, META)) : null;
+  const metadata = amendmentMetadataBytes ? JSON.parse(amendmentMetadataBytes.toString("utf8")) : read(META);
+  const identity = read(IDENTITY);
   const metadataByUid = unique(metadata.records, "questionUid", "metadata UID");
   unique(metadata.records, r => `${r.sourceArchiveFile}#${r.sourceOrdinal}`, "metadata source ordinal");
   const ids = unique(identity.records, "questionUid", "identity UID");
@@ -2259,7 +2269,8 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
     // In a batch, a refused request must leave the shared rows as a fresh process would have found them.
     const undo = batch ? batch.begin(metadata, req.items.map(item => rows[item.sourceOrdinal - 1])) : null;
     try {
-      return registerTypeJudgment({ root, req, write, verifyProjection, metadata, rows, ids, bank, bytes, blob, receiptPath, requestSha256, previous, scopeFields, batch,
+      return registerTypeJudgment({ root, req, write, verifyProjection, metadata, expectedMetadataSha: amendmentMetadataBytes && digest(amendmentMetadataBytes),
+        rows, ids, bank, bytes, blob, receiptPath, requestSha256, previous, scopeFields, batch,
         h: { fail, requireText, eq, safePath, json, digest, evidenceRefs, registryPlan, lookup, sourceFingerprints,
           sourceUidMatches: (q, current, id, ordinal) => !q.questionUid || q.questionUid === current.questionUid || isLegacyPathFormulaUid(q.questionUid, source, ordinal) ||
             isUnambiguousLegacySourceUidAlias({ question: q, sourceArchiveFile: source, sourceOrdinal: ordinal, identityRecord: id, identityMap: identity, bank }) } });
@@ -2303,7 +2314,10 @@ export function registerReviewedExamV2({ root, request: req, write = false, veri
         previous.appliedRecords.some(record => !targetUids.has(record.questionUid)) ||
         [...(previous.appliedIdentityRecords || []), ...previous.runtimeRecords].some(record => !targetUids.has(record.questionUid))))
       fail("partial receipt UID scope mismatch");
-    for (const record of previous.appliedRecords) if (!receiptRecordMatchesRow(rows.find(r => r.questionUid === record.questionUid), record)) fail(`registered metadata drift: ${record.questionUid}`);
+    const loadTypeReceipt = ref => fs.existsSync(safePath(root, ref)) ? read(ref) : null;
+    for (const record of previous.appliedRecords)
+      if (!receiptRecordMatchesRow(rows.find(r => r.questionUid === record.questionUid), record, loadTypeReceipt))
+        fail(`registered metadata drift: ${record.questionUid}`);
     for (const record of previous.appliedIdentityRecords || []) if (!eq(ids.get(record.questionUid), record)) fail(`registered identity drift: ${record.questionUid}`);
     const currentTables = replayLookup();
     const replaySourceReviewCache = new Map(), replaySourceReviewContext = new Map();

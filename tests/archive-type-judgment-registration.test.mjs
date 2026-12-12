@@ -9,9 +9,10 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { registerReviewedExamV2, receiptRecordMatchesRow } from "../archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs";
-import { DIRECT_JUDGMENT, TYPE_FIELD_STATUS, DECISION_DOCUMENT } from "../archive/tools/meta-foundation/register-type-judgment.mjs";
-import { textFingerprint } from "../archive/tools/meta-foundation/text-binding-lib.mjs";
+import { DIRECT_JUDGMENT, TYPE_FIELD_STATUS, DECISION_DOCUMENT, TYPE_AMENDMENT_REVIEW_SCHEMA, typeAmendmentStateSha256 } from "../archive/tools/meta-foundation/register-type-judgment.mjs";
+import { classifyMetaBinding, textFingerprint } from "../archive/tools/meta-foundation/text-binding-lib.mjs";
 import { createTypeBatch, isTypeBatchRequest } from "../archive/tools/meta-foundation/register-type-batch.mjs";
+import { questionMetadataText, SHARD_DIR, shardKey, splitMetadataFile, syncMetadataShards } from "../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { registerRequests, loadTypeBatchRuntime } from "../tools/ci/register-reviewed-meta-requests.mjs";
 import { isMetadataConflict } from "../archive/tools/metadata-conflict-field.mjs";
 
@@ -149,6 +150,75 @@ test("PT only is accepted: a draft template is cleared and the template status s
   assert.equal(r2.templateKey, "", "the draft TPL_OLD_DRAFT is replaced, not kept under another PT");
   assert.equal(r2.fieldStatus.template, "manual_review_pending");
   assert.equal(r2.typeApproval.priorType.templateKey, "TPL_OLD_DRAFT");
+});
+
+test("a two-review type amendment changes only approved type values and preserves the reviewed hold", t => {
+  const f = fixture(t, { rowMutations: { 4: { curriculum: "2022", standardUnitKey: "UNIT_X", subUnitKey: "SUB_X",
+    reviewStatus: "reviewed_hold", metadataStatus: "approved_full_with_selectability_hold", defaultSelectable: false,
+    contentFingerprint: "f".repeat(64) } } });
+  f.put(META, questionMetadataText(f.read(META)));
+  splitMetadataFile(f.root);
+  const headBefore = f.read(`${SHARD_DIR}/_head.json`);
+  const rowsBefore = f.rows(), bytesBefore = f.bytes(), row = rowsBefore[3];
+  const after = { problemTypeKey: "PT_B", templateKey: "TPL_B" };
+  const scope = { curriculum: "2022", standardCourse: COURSE, standardUnitKey: "UNIT_X", subUnitKey: "SUB_X" };
+  const item = f.item(4, after, { scope });
+  const witnessRow = Object.fromEntries(["questionUid", "sourceOrdinal", "textBindingFingerprint", "before", "after", "scope", "rationale"]
+    .map(key => [key, item[key]]));
+  const witness = (role, reviewer, record = witnessRow) => {
+    const ref = `docs/review-${role}.json`;
+    const doc = { schemaVersion: TYPE_AMENDMENT_REVIEW_SCHEMA, role, reviewer, sourceArchiveFile: SOURCE, records: [record] };
+    f.put(ref, doc);
+    return { path: ref, sha256: hash(j(doc)) };
+  };
+  const authorReviewRef = witness("AUTHOR", "test-author");
+  const independentReviewRef = witness("INDEPENDENT", "test-independent");
+  item.typeAmendment = { priorTypeStateSha256: typeAmendmentStateSha256(row), authorReviewRef, independentReviewRef };
+  item.evidenceRefs = [authorReviewRef, independentReviewRef];
+  const req = f.request([item]);
+  req.approval = { ...req.approval, typeAmendment: true, reviewPassCount: 2, evidenceRefs: item.evidenceRefs };
+  const wrongPrior = structuredClone(req);
+  wrongPrior.items[0].typeAmendment.priorTypeStateSha256 = "f".repeat(64);
+  assert.throws(() => f.run(wrongPrior, { write: true }), /prior approved type state changed/);
+  assert.throws(() => f.run(req), /ADVANCED_META_TEMPLATE_CANONICAL_OWNER_MISMATCH/);
+  const taxonomy = f.read(`${f.base}/taxonomy.json`);
+  taxonomy.templates.find(tpl => tpl.templateKey === "TPL_B").ownerPack = "TEST_PACK";
+  f.put(`${f.base}/taxonomy.json`, taxonomy);
+  const wrongReview = structuredClone(req);
+  const wrongRef = witness("INDEPENDENT", "test-author");
+  wrongReview.approval.evidenceRefs[1] = wrongRef;
+  wrongReview.items[0].typeAmendment.independentReviewRef = wrongRef;
+  assert.throws(() => f.run(wrongReview), /reviewers must be distinct/);
+  witness("INDEPENDENT", "test-independent");
+  const wrongText = structuredClone(req);
+  wrongText.items[0].textBindingFingerprint = "f".repeat(64);
+  assert.throws(() => f.run(wrongText), /stem or choices differ/);
+  assert.throws(() => f.run(f.request([f.item(4, after, { scope })])), /type already approved/);
+  assert.deepEqual(f.bytes(), bytesBefore);
+  assert.equal(isTypeBatchRequest(req), false);
+  assert.equal(f.run(req, { write: true }).newMetadataApprovals, 0);
+  const updated = f.rows()[3];
+  const { problemTypeKey, templateKey, typeApproval, ...rest } = updated;
+  assert.deepEqual({ problemTypeKey, templateKey }, after);
+  const { problemTypeKey: oldPt, templateKey: oldTpl, ...oldRest } = row;
+  assert.deepEqual(rest, oldRest);
+  assert.deepEqual(typeApproval.amendment.priorValues, { problemTypeKey: oldPt, templateKey: oldTpl });
+  assert.equal(typeApproval.reviewPassCount, 2);
+  assert.equal(classifyMetaBinding({ meta: updated, question: f.questions[3], assignmentFingerprint: fingerprints(f.questions[3]).contentFingerprint }), "type");
+  assert.deepEqual(f.rows().filter(r => r.questionUid !== row.questionUid), rowsBefore.filter(r => r.questionUid !== row.questionUid));
+  assert.deepEqual(f.bytes().identity, bytesBefore.identity);
+  assert.deepEqual(f.bytes().source, bytesBefore.source);
+  assert.deepEqual(f.read(`${SHARD_DIR}/_head.json`), headBefore);
+  assert.deepEqual(f.read(`${SHARD_DIR}/${shardKey(SOURCE)}`), f.rows());
+  assert.equal(f.run(req, { verifyProjection: true }).replay, true);
+  assert.equal(receiptRecordMatchesRow(updated, row), false, "historical type change needs the writer's receipt");
+  assert.equal(receiptRecordMatchesRow(updated, row, f.read), true);
+  const changedHold = f.read(META);
+  changedHold.records[3].reviewStatus = "reviewed_pass";
+  f.put(META, questionMetadataText(changedHold));
+  syncMetadataShards(f.root);
+  assert.throws(() => f.run(req, { verifyProjection: true }), /protected row drift/);
+  assert.equal(receiptRecordMatchesRow(f.rows()[3], row, f.read), false);
 });
 
 test("explicit hold counters are recomputed, row-level counters are not touched", t => {
