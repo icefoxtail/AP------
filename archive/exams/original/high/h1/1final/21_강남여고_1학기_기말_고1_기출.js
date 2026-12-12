@@ -239,6 +239,10 @@ window.questionBank = [
     "solutionImageSize": "full"
   },
   {
+    "solutionImage": "assets/images/21_강남여고_1학기_기말_고1_기출/q6-solution.svg",
+    "solutionImageAlt": "첫 수직선의 파란 구간은 −5부터 7까지이고 둘째 수직선의 주황 구간은 2부터 8까지이다. 공통 구간에서 양 끝점을 포함해 여섯 정수에 점이 찍혀 있다.",
+    "solutionImageCaption": "두 부등식의 해는 각각 −5≤x≤7과 2≤x≤8이다. 교집합의 정수 2, 3, 4, 5, 6, 7을 합하면 27이다.",
+    "solutionImageSize": "full",
     "id": 6,
     "questionType": "객관식",
     "layoutTag": "grid",
