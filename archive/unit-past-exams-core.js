@@ -3071,11 +3071,14 @@
     for (const record of scanned) {
       const result = classifyRecord(record, profile, { fillUnits: options.fillUnits !== false });
       if (result.status === 'classified') {
-        const unit = unitByKey[result.unitKey];
+        // 단원별 기출 표에서만 진도표를 전달한다. 분류된 기존 기출의 표시 경로만 바꾼다.
+        const route = options.progression?.resolve(record, result.unitKey);
+        const unit = (route && unitByKey[route.unit]) || unitByKey[result.unitKey];
         const placed = normalizeClassifiedRecord(record, unit, profile);
+        if (route && route.unit === unit.key) placed.progressionName = route.name;
         // 보충 판정(옛 소단원 키·유형 힌트)으로 들어온 문항은 근거를 남겨 나중에 셀 수 있게 한다. 기존 판정 문항은 그대로다.
         if (result.reason === 'legacy-subunit' || result.reason === 'type-hint') placed.unitBasis = result.reason;
-        byUnit[result.unitKey].push(placed);
+        byUnit[unit.key].push(placed);
       } else if (result.status === 'invalid') invalid.push({ ...record, classificationReason: result.reason });
       else if (result.status === 'ignored') ignored.push({ ...record, classificationReason: result.reason });
       else review.push({ ...record, classificationReason: result.reason });
