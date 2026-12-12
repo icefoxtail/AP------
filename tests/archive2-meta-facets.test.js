@@ -241,6 +241,30 @@ async function bindingKinds(data, byUid) {
   return kinds;
 }
 
+function assertReviewedDisplayScope(row, source) {
+  const { sourceBinding: binding, scopeAmendmentProof: proof } = row.metaProjection;
+  assert.equal(row.metaProjection.displayOnly, true);
+  assert.equal(row.metaProjectionStatus, 'DISPLAY_ONLY_SOURCE_BOUND');
+  assert.equal(binding.bindingMode, 'REVIEWED_SCOPE_AMENDMENT', row.questionUid);
+  for (const field of ['questionUid', 'sourceFile', 'sourceOrdinal', 'sourceFingerprint', 'assignmentFingerprint'])
+    assert.equal(binding[field], row[field], field + ' of ' + row.questionUid);
+  assert.match(proof.requestId, /^[a-zA-Z0-9_-]+$/);
+  const bytes = fs.readFileSync(path.join(root, 'archive/data/meta-foundation/evidence/reviewed-exam-meta/v1', proof.requestId + '.json'));
+  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), proof.receiptSha256);
+  const receipt = JSON.parse(bytes);
+  assert.equal(receipt.requestId, proof.requestId);
+  assert.equal(receipt.sourceArchiveFile, row.sourceFile);
+  const issued = (receipt.standardScopeRecords || receipt.subUnitRecords)[0];
+  assert.equal(issued.questionUid, row.questionUid);
+  assert.equal(issued.sourceOrdinal, row.sourceOrdinal);
+  assert.equal(issued.textBindingFingerprint, proof.textBindingFingerprint);
+  assert.equal(issued.after.subUnitKey, source.subUnitKey);
+  assert.equal(row.metaProjection.subUnitKey, source.subUnitKey);
+  assert.equal(receipt.metadataRegistrationStatus, 'REGISTERED');
+  assert.equal(receipt.approval.reviewPassCount, 2);
+  assert.equal(receipt.newMetadataApprovals, 0);
+}
+
 test('a row whose stem and choices are confirmed as the same keeps its release status when only the solution, answer or figure changed', async () => {
   const data = await catalog();
   const meta = await metadata();
@@ -263,34 +287,22 @@ test('a row whose stem and choices are confirmed as the same keeps its release s
       if (!contentEqual) {
         seen.rowStale++;
         if (row.metaProjectionStatus === 'DISPLAY_ONLY_SOURCE_BOUND') {
-          const { sourceBinding: binding, scopeAmendmentProof: proof } = row.metaProjection;
-          if (proof) {
-            assert.equal(binding.bindingMode, 'REVIEWED_SCOPE_AMENDMENT', row.questionUid);
-            for (const field of ['questionUid', 'sourceFile', 'sourceOrdinal', 'sourceFingerprint', 'assignmentFingerprint'])
-              assert.equal(binding[field], row[field], field + ' of ' + row.questionUid);
-            assert.match(proof.requestId, /^[a-zA-Z0-9_-]+$/);
-            const bytes = fs.readFileSync(path.join(root, 'archive/data/meta-foundation/evidence/reviewed-exam-meta/v1', proof.requestId + '.json'));
-            assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), proof.receiptSha256);
-            const receipt = JSON.parse(bytes);
-            assert.equal(receipt.requestId, proof.requestId);
-            assert.equal(receipt.sourceArchiveFile, row.sourceFile);
-            const issued = (receipt.standardScopeRecords || receipt.subUnitRecords)[0];
-            assert.equal(issued.questionUid, row.questionUid);
-            assert.equal(issued.sourceOrdinal, row.sourceOrdinal);
-            assert.equal(issued.textBindingFingerprint, proof.textBindingFingerprint);
-            assert.equal(issued.after.subUnitKey, source.subUnitKey);
-            assert.equal(row.metaProjection.subUnitKey, source.subUnitKey);
-          } else assert.equal(binding.bindingMode, 'CONTENT_BOUND_SOURCE_REVISED', row.questionUid);
+          if (row.metaProjection.scopeAmendmentProof) assertReviewedDisplayScope(row, source);
+          else assert.equal(row.metaProjection.sourceBinding.bindingMode, 'CONTENT_BOUND_SOURCE_REVISED', row.questionUid);
         }
       } else if (!exact) seen.rowSolutionOnly++;
       continue;
     }
-    // Negative: a changed stem/choices (unconfirmed) or a type-only binding gets neither the assignment nor the display projection.
+    // A separate reviewed scope receipt can supply a display label, never a release or assignment.
     if (kind === 'type') seen.typeOnly++; else seen.unbound++;
     if (!exact) {
       assert.equal(row.sourceStatus, 'HOLD', 'not confirmed as the same stem and choices: ' + row.questionUid);
       assert.ok(!row.assignmentEvidence, row.questionUid);
-      assert.notEqual(row.metaProjectionStatus, 'DISPLAY_ONLY_SOURCE_BOUND', row.questionUid);
+      if (row.metaProjection?.scopeAmendmentProof) {
+        assertReviewedDisplayScope(row, source);
+        assert.equal(core.basicEligibility(row, { canonicalAuthority: data.canonicalAuthority }).ok, false);
+        assert.equal(core.advancedEligible(row, { canonicalAuthority: data.canonicalAuthority }), false);
+      } else assert.notEqual(row.metaProjectionStatus, 'DISPLAY_ONLY_SOURCE_BOUND', row.questionUid);
       assert.ok((published.get(row.questionUid).canonicalAssignmentReasons || []).length > 0, 'a refused assignment carries its reason: ' + row.questionUid);
     }
   }
