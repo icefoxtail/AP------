@@ -585,13 +585,13 @@ window.questionBank = [
       "그래프와 계수"
     ],
     "wide": false,
-    "content": "일차함수 $y=ax+b$의 그래프가 오른쪽 그림과 같을 때, 다음 중에서 이차함수 $y=b(x+a)^2$의 그래프가 될 수 있는 것은? (단, $a, b$는 수)<br><br><img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13.png\" class=\"exam-img\">",
+    "content": "일차함수 $y=ax+b$의 그래프가 오른쪽 그림과 같을 때, 다음 중에서 이차함수 $y=b(x+a)^2$의 그래프가 될 수 있는 것은? (단, $a, b$는 수)<br><br><img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13.png\" class=\"exam-img\" alt=\"원점 O가 표시된 좌표평면에서 직선이 오른쪽 아래로 내려가며, 양의 y축과 양의 x축을 각각 지난다.\">",
     "choices": [
-      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_1.png\" class=\"choice-img\">",
-      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_2.png\" class=\"choice-img\">",
-      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_3.png\" class=\"choice-img\">",
-      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_4.png\" class=\"choice-img\">",
-      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_5.png\" class=\"choice-img\">"
+      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_1.png\" class=\"choice-img\" alt=\"위로 열린 포물선의 꼭짓점이 x축 위에서 원점 오른쪽에 있다.\">",
+      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_2.png\" class=\"choice-img\" alt=\"위로 열린 포물선의 꼭짓점이 x축 위에서 원점 왼쪽에 있다.\">",
+      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_3.png\" class=\"choice-img\" alt=\"아래로 열린 포물선의 꼭짓점이 x축 위에서 원점 오른쪽에 있다.\">",
+      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_4.png\" class=\"choice-img\" alt=\"아래로 열린 포물선의 꼭짓점이 x축 위쪽이면서 y축 오른쪽에 있다. 그래프는 x축과 두 곳에서 만난다.\">",
+      "<img src=\"assets/images/22_풍덕중_1학기_기말_중3_수학/q13_5.png\" class=\"choice-img\" alt=\"아래로 열린 포물선의 꼭짓점이 x축 위에서 원점 왼쪽에 있다.\">"
     ],
     "answer": "①",
     "solution": "직선 $y=ax+b$는 오른쪽으로 갈수록 내려가므로 $a<0$이고, $y$축과 양의 부분에서 만나므로 $b>0$이다.\n$y=b(x+a)^2$에서 $b>0$이므로 포물선은 위로 열리고, 꼭짓점은 $(-a,0)$이다. $a<0$이므로 $-a>0$이고 꼭짓점은 원점의 오른쪽에 있다.\n②는 꼭짓점이 원점의 왼쪽에 있고 ③~⑤는 아래로 열리므로 모두 조건에 맞지 않는다. 따라서 정답은 ①이다.",
