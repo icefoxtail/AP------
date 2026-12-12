@@ -1640,12 +1640,12 @@ window.questionBank = [
     "solutionSource": "fresh_create",
     "image": "assets/images/26_신흥중_2학기_중간_중1_기출/q23.png",
     "displayNo": "서술형 3",
-    "rpmPrimaryRecordId": "M1-RPM-206",
+    "rpmPrimaryRecordId": "M1-RPM-203",
     "rpmPrimaryPath": {
       "majorUnit": "평면도형",
       "midUnit": "원과 부채꼴",
-      "l3": "복합도형",
-      "l4": "부채꼴을 포함한 넓이"
+      "l3": "부채꼴의 넓이",
+      "l4": "중심각을 이용한 넓이"
     },
     "rpmScope": "M1-2",
     "rpmCrosswalkStatus": "DIRECT_ACTIVE",
