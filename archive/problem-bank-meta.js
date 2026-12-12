@@ -379,6 +379,10 @@
         status === 'CONFIRMED' ? 'CONFIRMED' :
         Array.isArray(value) && value.length === 0 || value === 'NONE' ? 'RECORDED_NOT_APPLICABLE' : 'RECORDED';
     }
+    // Native RPM labels and the registered basic search path are independent.
+    if (!generated && registeredProjection && !metaPipelineRegistration) {
+      for (const field of ['L1', 'L2']) if (known(record[field])) view[field] = record[field];
+    }
     for (const field of ['standardCourse', 'standardUnitKey', 'standardUnit', 'subUnitKey', 'subUnit', 'rpmL4Namespace',
       'rpmPrimaryRecordId', 'familyKey', 'variantGroupKey', 'templateFamilyKey']) {
       view[field] = m[field] ?? record[field] ?? q[field] ?? null;

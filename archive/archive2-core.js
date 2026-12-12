@@ -1959,15 +1959,27 @@
       record.sourceFingerprint === expected[3] ? "2022" : "";
   }
   function generalFilterRecord(record, options = {}) {
-    if (options.useMode !== "general") return record;
-    const fallback = record?.unverifiedTaxonomy;
+    if (options.useMode !== "general" || !record) return record;
     const fields = GENERAL_FALLBACK_FIELDS;
-    if (!fallback) return record;
     for (const field of fields) if (hasText(record[field])) return record;
-    const curriculumOverride = reviewedCommon2GeneralCurriculum(record, fallback);
+    const display = record.metaProjection;
+    const binding = display?.sourceBinding;
+    const hasReviewedScope = display?.scopeAmendmentProof ||
+      (binding?.reviewedTextRevision && /^approved(?:_|$)/i.test(display.evidenceByField?.standardUnitKey?.status || "") &&
+        /^approved(?:_|$)/i.test(display.evidenceByField?.subUnitKey?.status || ""));
+    const reviewedScope = binding && hasReviewedScope && display.displayOnly === true &&
+      display.projectionStatus === "DISPLAY_ONLY_SOURCE_BOUND" && record.sourceStatus === "VERIFIED" &&
+      record.sourceIntegrityStatus === "VERIFIED" && record.identityStatus === "VERIFIED" &&
+      record.sourceGradeStatus === "VALID" && record.sourceIssueHold !== true &&
+      binding.questionUid === record.questionUid && binding.sourceFile === record.sourceFile &&
+      binding.sourceOrdinal === record.sourceOrdinal && binding.sourceFingerprint === record.sourceFingerprint &&
+      binding.assignmentFingerprint === record.assignmentFingerprint && fields.every(field => hasText(display[field]));
+    const fallback = reviewedScope ? display : record.unverifiedTaxonomy;
+    if (!fallback) return record;
+    const curriculumOverride = reviewedScope ? "" : reviewedCommon2GeneralCurriculum(record, fallback);
     for (const field of fields)
       if (!hasText(fallback[field]) && !(field === "curriculumKey" && curriculumOverride)) return record;
-    const courseOverride = reviewedHistoricalGeneralCourse(record, fallback);
+    const courseOverride = reviewedScope ? "" : reviewedHistoricalGeneralCourse(record, fallback);
     const cached = generalOverlays.get(record);
     if (cached && cached.fallback === fallback && cached.courseOverride === courseOverride &&
         cached.curriculumOverride === curriculumOverride &&

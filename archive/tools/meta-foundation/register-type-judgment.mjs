@@ -29,6 +29,7 @@
 // It uses the same writer and keeps all prior field statuses and type authority.
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { questionMetadataText, assertMetadataAssembledCurrent, hasShards, SHARD_DIR, shardKey, splitDocument, syncMetadataShards } from "./question-metadata-format.mjs";
 import path from "node:path";
 import { refreshRuntime } from "./reviewed-runtime-summary.mjs";
@@ -488,6 +489,39 @@ export function readPriorAmendedType(row, loadReceipt) {
   return typeAmendmentStateSha256(prior) === proof.priorTypeStateSha256 ? prior : null;
 }
 
+// A later FINAL_QA can keep the issued type amendment while replacing the
+// row and its field approval status. Verify both issued versions and replay
+// the old request against its original row, including all protected fields.
+function readAmendmentBeforeFinalQa(root, row, recorded, loadReceipt) {
+  const amendment = recorded.typeApproval;
+  const currentId = /:exam-final_qa-v2:([\w-]+)$/.exec(row?.metadataRevision || "")?.[1];
+  if (!currentId || !amendment?.amendment || row.metadataApprovalType !== "FINAL_QA" ||
+      digestValue(row.typeApproval) !== digestValue(amendment) ||
+      row.problemTypeKey !== recorded.problemTypeKey || row.templateKey !== recorded.templateKey) return null;
+  const receipt = loadReceipt(`archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/${currentId}.json`);
+  const accepted = receipt?.appliedRecords?.filter(item => item.questionUid === row.questionUid) || [];
+  if (receipt?.schemaVersion !== "archive-reviewed-exam-meta-registration-v2" ||
+      receipt.metadataRegistrationStatus !== "REGISTERED" || receipt.requestId !== currentId ||
+      receipt.sourceArchiveFile !== row.sourceArchiveFile || receipt.approval?.type !== "FINAL_QA" ||
+      receipt.approval.metadataReviewed !== true || !receipt.approval.targetedSourceCorrection ||
+      accepted.length !== 1 || digestValue(accepted[0]) !== digestValue(row)) return null;
+  const amendmentPath = amendment.receipt;
+  if (!/^archive\/data\/meta-foundation\/evidence\/reviewed-exam-meta\/v1\/[\w-]+\.json$/.test(amendmentPath)) return null;
+  const git = args => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  try {
+    const commit = git(["log", "-1", "--diff-filter=A", "--format=%H", "--", amendmentPath]).trim();
+    if (!/^[a-f0-9]{40}$/.test(commit) ||
+        digestValue(JSON.parse(git(["show", `${commit}:${amendmentPath}`]))) !== digestValue(loadReceipt(amendmentPath))) return null;
+    const history = JSON.parse(git(["show", `${commit}:${SHARD_DIR}/${shardKey(row.sourceArchiveFile)}`]));
+    const matches = history.filter(item => item.questionUid === row.questionUid);
+    if (matches.length !== 1 || digestValue(typeSlice(matches[0])) !== digestValue(recorded) ||
+        digestValue(withoutAmendmentValues(matches[0])) !== amendment.amendment.unchangedRowSha256) return null;
+    return matches[0];
+  } catch {
+    return null;
+  }
+}
+
 // An appended template has a separate approval. Only its issued receipt can
 // explain a missing template in an older direct-judgment receipt.
 function readPriorTemplateAppend(row, recorded, loadReceipt) {
@@ -566,6 +600,9 @@ export function registerTypeJudgment(ctx) {
       const patch = patches.get(record.questionUid);
       const current = rows.find(row => row.questionUid === record.questionUid);
       let effective = current;
+      if (amendment && current && digestValue(typeSlice(current)) !== digestValue(record)) {
+        effective = readAmendmentBeforeFinalQa(root, current, record, loadReceipt) || current;
+      }
       if (current?.templateApproval && record.templateApproval === undefined) {
         effective = readPriorTemplateAppend(current, record, loadReceipt);
         if (effective && verifyProjection) templateAppendSuccessors.push({ questionUid: record.questionUid, requestId: current.templateApproval.requestId });

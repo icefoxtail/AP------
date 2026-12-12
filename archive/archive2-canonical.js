@@ -1911,6 +1911,18 @@
             record[field] = fromReceipt;
           }
           const registrationApprovalType = candidate.assignmentEvidence?.reviewEvidence?.approvalType;
+          if (registrationApprovalType === "FINAL_QA") {
+            // The exam JS can retain historical tags. Resolve a conflict only
+            // when the current approved receipt, active runtime and displayed
+            // value all agree on the same classification field.
+            const approved = candidate.assignmentEvidence;
+            const resolvedFields = ["tagConfidence", "tagStatus", "curriculumApplicability",
+              "difficultyConfidence", "difficultyBoundaryFlag", "legacyLevelCompatibility"];
+            record.metadataConflicts = (record.metadataConflicts || []).filter(field =>
+              !resolvedFields.includes(field) || approved[field] === undefined ||
+              JSON.stringify(approved[field]) !== JSON.stringify(matchingOverlay[field]) ||
+              JSON.stringify(approved[field]) !== JSON.stringify(record[field]));
+          }
           if (["FINAL_QA", "REVIEW2", "META_PIPELINE_AUDIT"].includes(registrationApprovalType)) {
             record.level = matchingOverlay.level || matchingOverlay.legacyLevel;
             record.reviewedExamRegistration = { schemaVersion: "archive-reviewed-exam-registration-projection-v2",

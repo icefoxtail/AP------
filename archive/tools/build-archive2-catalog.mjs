@@ -11,7 +11,7 @@ import { isDeepStrictEqual } from "node:util";
 import { loadRegisteredLeaves, prepareRegisteredLeaves, validLeafSource } from "./archive2-registration-source-leaves.mjs";
 import problemBankMeta from "../problem-bank-meta.js";
 import examSourceReader from "../exam-source-reader.js";
-import { classifyMetaBinding, loadRebinds, rebindHolds, textFingerprint } from "./meta-foundation/text-binding-lib.mjs";
+import { approvedTextRevision, classifyMetaBinding, loadRebinds, rebindHolds, textFingerprint } from "./meta-foundation/text-binding-lib.mjs";
 import { typeAmendmentDisplayRequestId } from "./meta-foundation/type-amendment-display.mjs";
 import { movedAnchorOwners, isShiftedJudgment } from "./meta-foundation/shifted-judgment-lib.mjs";
 import { createUnitHinter } from "./unit-hint-lib.mjs";
@@ -294,7 +294,7 @@ const gradeCourseAllowlist = new Set(
 const taxonomyVersion = canonicalMasterSha;
 const approvedFieldStatus = (value) => /^approved(?:_|$)/i.test(String(value || ""));
 const reviewedMetadataStatuses = new Set(["MOTHER_FINAL"]);
-function verifiedBasicAssignment({ id, meta, sourceFile, sourceOrdinal, sourceGrade, assignmentFp, rowBound = false }) {
+function verifiedBasicAssignment({ id, meta, sourceFile, sourceOrdinal, sourceGrade, assignmentFp, rowBound = false, sourceRevision = null }) {
   const fail = (reason) => ({ assignment: null, reason });
   if (!id || !meta || id.questionUid !== meta.questionUid) return fail("assignment_identity_unverified");
   if (
@@ -309,7 +309,8 @@ function verifiedBasicAssignment({ id, meta, sourceFile, sourceOrdinal, sourceGr
   const metadataStatus = String(meta.metadataStatus || "");
   const candidates = (sourceParentsByUid.get(id.questionUid) || []).filter((link) =>
     link.grade === sourceGrade &&
-    (!link.assignmentFingerprint || link.assignmentFingerprint === assignmentFp) &&
+    (!link.assignmentFingerprint || link.assignmentFingerprint === assignmentFp ||
+      (sourceRevision?.fp === link.assignmentFingerprint && link.assignmentFingerprint === meta.contentFingerprint)) &&
     Boolean(link.curriculumKey && link.courseKey && link.L1 && link.L2) &&
     gradeCourseAllowlist.has([sourceGrade, link.curriculumKey, link.courseKey].join("\u0000")) &&
     parentPaths.has(JSON.stringify([link.curriculumKey, link.courseKey, link.L1, link.L2])),
@@ -380,6 +381,8 @@ function verifiedBasicAssignment({ id, meta, sourceFile, sourceOrdinal, sourceGr
         sha256: metadata.sourceDigests.completeClassification,
         sourceRevision: meta.metadataRevision || "",
         reviewedSourceFingerprint: meta.sourceFingerprint || "",
+        ...(sourceRevision && link.assignmentFingerprint !== assignmentFp && sourceRevision.fp === link.assignmentFingerprint
+          ? { reboundFromAssignmentFingerprint: sourceRevision.fp } : {}),
       },
     },
   };
@@ -595,6 +598,9 @@ for (const exam of exams) {
       else hintStats.unbound++;
     }
     const metaBinding = bindingKind ? "text" : "";
+    const sourceRevision = bindingKind === "row" && meta.contentFingerprint !== assignmentFingerprint
+      ? approvedTextRevision(textRebinds, { uid: id.questionUid, anchorFp: meta.contentFingerprint,
+          currentTextFp: textFingerprint(question), sourceFile: file, sourceOrdinal: ordinal }) : null;
     // 결속(지문)이 어긋난 행("stale")도 등록된 유형은 화면에 쓴다. metaBinding은 그대로 비워 두고 unbound로 센다(나중에 볼 수 있게).
     // 번호 밀림 감지(한 겹): 이 문항의 판정이 지금 발문·보기에 묶이지 않았는데(bindingKind 없음), 지금 지문이 같은 시험지의 다른 UID 행이 판정 당시에 본 지문과 같다면
     // 문항이 지워지거나 순서가 바뀌어 이 자리에 다른 문제가 들어온 것이다. 이 UID에 붙은 옛 판정은 다른 문제에 대한 것이므로 힌트를 싣지 않는다(목록은 빌더 출력 metaHint.shiftedList).
@@ -613,6 +619,7 @@ for (const exam of exams) {
           sourceGrade: sourceGradeEvidence.grade,
           assignmentFp: assignmentFingerprint,
           rowBound: bindingKind === "row",
+          sourceRevision,
         })
       : { assignment: null, reason: sourceGradeEvidence.status };
     const record = {
@@ -777,6 +784,9 @@ for (const exam of exams) {
         record.metaProjection = reviewedScope;
         record.metaProjectionStatus = reviewedScope.projectionStatus;
         record.metaProjectionFailureReason = "";
+      }
+      if (sourceRevision && record.metaProjection?.sourceBinding) {
+        record.metaProjection.sourceBinding.reviewedTextRevision = sourceRevision.text;
       }
     }
     examRecords.push(record);
