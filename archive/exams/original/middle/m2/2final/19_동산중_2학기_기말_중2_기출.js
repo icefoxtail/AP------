@@ -1028,7 +1028,7 @@ window.questionBank = [
     "semanticSourceScope": "M2-2",
     "semanticScopeRelation": "CURRENT_SCOPE",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
-    "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+    "templateKey": "TPL_M2_PYTHAGOREAN_COMPOSITE_APPLICATION",
     "crossConceptKeys": [
       "CC_CONE_VOLUME"
     ],
