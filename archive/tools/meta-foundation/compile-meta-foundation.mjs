@@ -248,14 +248,14 @@ function versionAtMost(issued, current) {
 // A compiler version bump cannot reissue a registrar's approved row. Preserve
 // the whole issued row only when its exact Native receipt still contains it;
 // request replay and Consumer validation remain separate mandatory gates.
-function issuedReviewedGeometryRecord(record, currentVersion, read) {
+function issuedReviewedGeometryRecord(record, currentVersion, read, packId = "GEOMETRY_EQUATIONS", expectedMetadata = null) {
   const match = String(record.metadataRevision || "").match(
-    /^meta-foundation:GEOMETRY_EQUATIONS@(\d+\.\d+\.\d+):exam-[a-z0-9_]+-v2:([a-zA-Z0-9._-]+)$/);
-  if (!match || record.metaFoundationPackId !== "GEOMETRY_EQUATIONS" ||
-      record.metaFoundationPackVersion !== match[1] || !versionAtMost(match[1], currentVersion)) return false;
+    /^meta-foundation:([A-Z0-9_]+)@(\d+\.\d+\.\d+):exam-[a-z0-9_]+-v2:([a-zA-Z0-9._-]+)$/);
+  if (!match || record.metaFoundationPackId !== packId || match[1] !== packId ||
+      record.metaFoundationPackVersion !== match[2] || !versionAtMost(match[2], currentVersion)) return false;
   const evidenceRoot = "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/";
   const evidence = Array.isArray(record.approvalEvidence) ? record.approvalEvidence : [];
-  const direct = evidenceRoot + match[2] + ".json";
+  const direct = evidenceRoot + match[3] + ".json";
   const paths = [...new Set([direct, ...evidence])].filter(file => typeof file === "string" && evidence.includes(file) &&
     file.startsWith(evidenceRoot) && /^[^/\\]+\.json$/.test(file.slice(evidenceRoot.length)));
   for (const file of paths) {
@@ -266,6 +266,14 @@ function issuedReviewedGeometryRecord(record, currentVersion, read) {
         receipt.sourceArchiveFile !== record.sourceArchiveFile) continue;
     const rows = (receipt.runtimeRecords || []).filter(row => row.questionUid === record.questionUid);
     const metadata = (receipt.appliedRecords || []).filter(row => row.questionUid === record.questionUid);
+    if (expectedMetadata) {
+      const approved = receipt.approval;
+      const reviewedCorrection = approved?.type === "FINAL_QA" && approved.targetedSourceCorrection &&
+        receipt.fingerprintRepairs?.some(row => row.questionUid === record.questionUid && row.sourceReview?.newMathematicalQa === true);
+      if (approved?.type !== expectedMetadata.metadataApprovalType || approved.metadataReviewed !== true ||
+          (approved.reviewPassCount !== 2 && !reviewedCorrection) || metadata.length !== 1 ||
+          !isDeepStrictEqual(metadata[0], expectedMetadata)) continue;
+    }
     if (rows.length === 1 && metadata.length === 1 && isDeepStrictEqual(rows[0], record) &&
         ["sourceArchiveFile", "sourceOrdinal", "sourceFingerprint", "metadataRevision", "metaFoundationPackId", "metaFoundationPackVersion"]
           .every(key => metadata[0][key] === record[key])) return true;
@@ -307,6 +315,29 @@ function approvedSourceBoundGeometryMetadata(metadata, actual, runtimePackVersio
   const parity = findQuestionUidRows(parityDocument, metadata.questionUid)
     .find((row) => Number(row.sourceOrdinal) === Number(metadata.sourceOrdinal) && row.studentPayloadEqual === true);
   return Boolean(reviewed && parity);
+}
+
+// A promoted UID can keep its historical evidence and acquire a newer exact
+// registration, including a move to the active pack that owns the correction.
+function approvedGeometrySuccessor(metadata, record, actual, canonical, read, runtimeByPack) {
+  if (!metadata || !["FINAL_QA", "REVIEW2"].includes(metadata.metadataApprovalType) ||
+      metadata.metadataStatus !== "approved_semantic_review" || metadata.sourceArchiveFile !== record.sourceJsPath ||
+      metadata.sourceOrdinal !== record.qid) return null;
+  const packId = metadata.metaFoundationPackId;
+  const pack = canonical.packs.find(entry => entry.meta.packId === packId);
+  if (!pack || (!actual && packId === "GEOMETRY_EQUATIONS")) return null;
+  let candidate = actual;
+  if (!candidate) {
+    if (!runtimeByPack.has(packId)) {
+      const runtime = read(rel("archive/data/meta-foundation/runtime", slug(packId) + "-v1.json"));
+      runtimeByPack.set(packId, runtime.packId === packId && runtime.status === "ACTIVE" ? runtime.records : []);
+    }
+    const matches = runtimeByPack.get(packId).filter(item => item.questionUid === record.questionUid);
+    if (matches.length !== 1) return null;
+    [candidate] = matches;
+  }
+  return sameGeometryMapping(metadata, candidate) &&
+    issuedReviewedGeometryRecord(candidate, pack.meta.packVersion, read, packId, metadata) ? candidate : null;
 }
 
 export function buildGeometryRegression(canonical, compiled, read = readJson) {
@@ -360,6 +391,7 @@ export function buildGeometryRegression(canonical, compiled, read = readJson) {
 
   const runtimeByUid = new Map(runtime.records.map((record) => [record.questionUid, record]));
   if (runtimeByUid.size !== runtime.records.length) throw new Error("duplicate geometry runtime UID");
+  const runtimeByPack = new Map();
   for (const record of assignments.records) {
     const actual = runtimeByUid.get(record.questionUid);
     const currentMetadata = metadataByUid.get(record.questionUid);
@@ -367,6 +399,12 @@ export function buildGeometryRegression(canonical, compiled, read = readJson) {
     const sourceOverride = frozenMappingChanged &&
       approvedSourceBoundGeometryMetadata(currentMetadata, actual, runtime.packVersion, read);
     if (sourceOverride) counts.approvedSourceMappingOverrideCount += 1;
+    const successor = !sourceOverride && (!actual || !sameGeometryMapping(actual, record)) &&
+      approvedGeometrySuccessor(currentMetadata, record, actual, canonical, read, runtimeByPack);
+    if (successor) {
+      if (!actual) counts.runtimeRecordCount += 1;
+      continue;
+    }
     if (!actual || !sameGeometryMapping(actual, sourceOverride ? currentMetadata : record)) {
       counts.runtimeMappingMismatchCount += 1;
     }

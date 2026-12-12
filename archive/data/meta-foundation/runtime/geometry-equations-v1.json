@@ -47,7 +47,8 @@
     "reviewedExam_w3-b0019-historical-scope-review2-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w3-b0019-historical-scope-review2-20261212.json",
     "reviewedExam_protocol-older-high-b0453-s18-01-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0453-s18-01-20261212.json",
     "reviewedExam_older-high-b0467-q24-rpm-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/older-high-b0467-q24-rpm-20261212.json",
-    "reviewedExam_protocol-older-high-b0094-g17-g18-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0094-g17-g18-20261212.json"
+    "reviewedExam_protocol-older-high-b0094-g17-g18-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/protocol-older-high-b0094-g17-g18-20261212.json",
+    "reviewedExam_w2-closeout-jeil-h1-1final-template-3uids-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-closeout-jeil-h1-1final-template-3uids-20261212.json"
   },
   "counts": {
     "records": 550,
@@ -1380,7 +1381,7 @@
       "templateKey": "TPL_COORD_DISTANCE_DIRECT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 13
+      "supportingItemCount": 12
     },
     {
       "curriculumKey": "2015",
@@ -1393,7 +1394,7 @@
       "templateKey": "TPL_DISTANCE_UNKNOWN",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 3
+      "supportingItemCount": 4
     },
     {
       "curriculumKey": "2015",
@@ -10320,7 +10321,7 @@
       "subUnit": "좌표와 거리",
       "conceptClusterKey": "",
       "problemTypeKey": "PT_COORD_DISTANCE",
-      "templateKey": "TPL_COORD_DISTANCE_DIRECT",
+      "templateKey": "TPL_DISTANCE_UNKNOWN",
       "crossConceptKeys": [],
       "secondaryConceptKeys": [],
       "conditionKeys": [],
@@ -10340,11 +10341,12 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.2:exam-review2-v2:luna-cls-7b24068e940c-3f770d36-r2",
+      "metadataRevision": "meta-foundation:GEOMETRY_EQUATIONS@1.0.7:exam-review2-v2:w2-closeout-jeil-h1-1final-template-3uids-20261212",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7b24068e940c-3f770d36.json",
-        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7b24068e940c-3f770d36-r2.json"
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-7b24068e940c-3f770d36-r2.json",
+        "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-closeout-jeil-h1-1final-template-3uids-20261212.json"
       ],
       "difficultyBucket": 2,
       "curriculum": "2015",
@@ -10354,13 +10356,13 @@
       "L1": "도형의 방정식",
       "L2": "평면좌표",
       "L3": "두 점 사이의 거리",
-      "L4": "두 점 사이의 거리 구하기",
+      "L4": "거리 조건으로 미지수 구하기",
       "metadataApprovalType": "REVIEW2",
       "foundationTaxonomyStatus": "CONFIRMED",
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "GEOMETRY_EQUATIONS",
-      "metaFoundationPackVersion": "1.0.2",
+      "metaFoundationPackVersion": "1.0.7",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
@@ -30367,14 +30369,13 @@
       },
       {
         "key": "TPL_COORD_DISTANCE_DIRECT",
-        "count": 21,
+        "count": 20,
         "questionUids": [
           "qid_v1_01481c30bb40f142b153bb07a1860bfbe465b732a9fe8861849db3ad4faf3db7",
           "qid_v1_0211af5a6d5d7cb3b90b0f16a283e4edca1f7529afd52defd5b55fcdecfe54be",
           "qid_v1_1c8f1b9a7e81e6735586cc77c34cd629197804419b287eb75a74679b172e0f4c",
           "qid_v1_30df95bef25efec06ed2600eca1f26a1af63e9cab4c1222faa248e95d8e1faca",
           "qid_v1_3f11713bd1757ab8d4ea2555fa4b630bc3a4f54d25a6fe454c7d97d3cc7b42e7",
-          "qid_v1_4b1830f512268d0ac02a5f8b9d299eac39808a177d19f37698a7f9baffe23a91",
           "qid_v1_69d8213d156e8e10b0de6f5ee87c3cbe5c4c5a2e00c7fbe01e59aa041cbfd33d",
           "qid_v1_7762ffcbacce4c5c6a812f69853936c87969ade023f7cbf918ff8acec503b500",
           "qid_v1_77c9e11f0de4e21493663603bd26a92b4aaf1747193c0a6df3d1b2345137c741",
@@ -30490,10 +30491,11 @@
       },
       {
         "key": "TPL_DISTANCE_UNKNOWN",
-        "count": 4,
+        "count": 5,
         "questionUids": [
           "qid_v1_2d6514c9812c03c2e7cbd80ffe2fd704fd0e918f859003255014dfc648029559",
           "qid_v1_3705de271ea24f274dcae1784e231872164be02133e2b4b2e61143da8496c2d5",
+          "qid_v1_4b1830f512268d0ac02a5f8b9d299eac39808a177d19f37698a7f9baffe23a91",
           "qid_v1_5dfeacb52fd2e7f900b78e843137b9cf9a5f2e93b1d08ed13a3f4c3ddff7029e",
           "qid_v1_a8ce430d3bf76890c92abe7fecec2dfbb636c6d1a2fbdf13759f4f0ed18bdfbb"
         ]
