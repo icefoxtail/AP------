@@ -163,7 +163,7 @@ window.questionBank = [
       "일차함수와 일차방정식의 관계"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} ax + y + 2 = 0 \\ 6x - 2y - 5 = 0 \\end{cases}$의 해가 없을 때, 상수 $a$의 값은?",
+    "content": "연립방정식 $\\begin{cases} ax + y + 2 = 0 \\\\ 6x - 2y - 5 = 0 \\end{cases}$의 해가 없을 때, 상수 $a$의 값은?",
     "choices": [
       "$-6$",
       "$3$",

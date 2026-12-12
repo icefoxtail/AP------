@@ -596,7 +596,7 @@ window.questionBank = [
       "삼각비의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 넓이가 $S$인 삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}$의 길이는 $20%$ 줄이고 $\\overline{\\text{BC}}$의 길이는 $20%$ 늘려서 새로운 삼각형 $\\text{A}'\\text{BC}'$를 만들었다. 새로운 삼각형 $\\text{A}'\\text{BC}'$의 넓이는? (4점)",
+    "content": "그림과 같이 넓이가 $S$인 삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}$의 길이는 $20\\%$ 줄이고 $\\overline{\\text{BC}}$의 길이는 $20\\%$ 늘려서 새로운 삼각형 $\\text{A}'\\text{BC}'$를 만들었다. 새로운 삼각형 $\\text{A}'\\text{BC}'$의 넓이는? (4점)",
     "choices": [
       "$0.92S$",
       "$0.94S$",

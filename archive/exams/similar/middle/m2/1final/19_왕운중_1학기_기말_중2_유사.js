@@ -70,7 +70,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x + y = -4 \\ x = 3y + 8 \\end{cases}$의 해가 $x = a$, $y = b$일 때, $ab$의 값은?",
+    "content": "연립방정식 $\\begin{cases} x + y = -4 \\\\ x = 3y + 8 \\end{cases}$의 해가 $x = a$, $y = b$일 때, $ab$의 값은?",
     "choices": [
       "$-3$",
       "$3$",
@@ -398,7 +398,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 0.4x + 0.3y = 0.5 \\ \\dfrac{1}{3}x + \\dfrac{1}{4}y = \\dfrac{5}{12} \\end{cases}$의 해는?",
+    "content": "연립방정식 $\\begin{cases} 0.4x + 0.3y = 0.5 \\\\ \\dfrac{1}{3}x + \\dfrac{1}{4}y = \\dfrac{5}{12} \\end{cases}$의 해는?",
     "choices": [
       "해가 무수히 많다.",
       "해가 없다.",
@@ -730,7 +730,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x - 2y = -2a \\ 3x - y = a - 2 \\end{cases}$의 해 $(x, y)$가 $x : y = 2 : 3$인 관계를 만족할 때, 상수 $a$의 값은?",
+    "content": "연립방정식 $\\begin{cases} x - 2y = -2a \\\\ 3x - y = a - 2 \\end{cases}$의 해 $(x, y)$가 $x : y = 2 : 3$인 관계를 만족할 때, 상수 $a$의 값은?",
     "choices": [
       "$-6$",
       "$-4$",
@@ -961,7 +961,7 @@ window.questionBank = [
       "연립일차방정식의 활용"
     ],
     "wide": false,
-    "content": "독서동아리는 남학생이 $30%$이고, 컴퓨터동아리는 여학생이 $40%$이다. 두 동아리의 남학생 수의 합은 $33$명이고, 여학생 수의 합은 $37$명일 때, 컴퓨터동아리의 남학생 수를 구하시오.",
+    "content": "독서동아리는 남학생이 $30\\%$이고, 컴퓨터동아리는 여학생이 $40\\%$이다. 두 동아리의 남학생 수의 합은 $33$명이고, 여학생 수의 합은 $37$명일 때, 컴퓨터동아리의 남학생 수를 구하시오.",
     "choices": [],
     "answer": "$24$명",
     "solution": "독서동아리 전체 학생 수를 $x$명, 컴퓨터동아리 전체 학생 수를 $y$명이라 하면 $x + y = 33 + 37 = 70$ $0.3x + 0.6y = 33 \\implies 3x + 6y = 330 \\implies x + 2y = 110$ $x + 2y = 110$에서 $x + y = 70$을 빼면 $y = 40$ 따라서 컴퓨터동아리의 남학생 수는 $40 \\times \\dfrac{60}{100} = 24$명이다.",

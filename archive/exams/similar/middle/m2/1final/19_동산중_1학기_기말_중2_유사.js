@@ -119,7 +119,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} y = 3x - 7 \\ x + 2y = 14 \\end{cases}$의 해가 $(a, b)$일 때, $a - b$의 값을 고르면?",
+    "content": "연립방정식 $\\begin{cases} y = 3x - 7 \\\\ x + 2y = 14 \\end{cases}$의 해가 $(a, b)$일 때, $a - b$의 값을 고르면?",
     "choices": [
       "$-4$",
       "$-3$",
@@ -165,7 +165,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 3(x + 1) = 0.5y \\ \\dfrac{1}{2}x + \\dfrac{1}{3}y = 2 \\end{cases}$의 해를 $(a, b)$라 할 때, $ab$의 값을 고르면?",
+    "content": "연립방정식 $\\begin{cases} 3(x + 1) = 0.5y \\\\ \\dfrac{1}{2}x + \\dfrac{1}{3}y = 2 \\end{cases}$의 해를 $(a, b)$라 할 때, $ab$의 값을 고르면?",
     "choices": [
       "$-2$",
       "$0$",

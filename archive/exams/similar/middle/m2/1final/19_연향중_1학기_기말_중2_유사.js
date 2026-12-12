@@ -120,11 +120,11 @@ window.questionBank = [
     "wide": false,
     "content": "다음 연립방정식 중에서 해가 $x = 3$, $y = -2$인 것은?",
     "choices": [
-      "$\\begin{cases} x + y = 1 \\ x - y = 1 \\end{cases}$",
-      "$\\begin{cases} 2x + y = 4 \\ x - 3y = 3 \\end{cases}$",
-      "$\\begin{cases} -x + y = 5 \\ 3x + 2y = 5 \\end{cases}$",
-      "$\\begin{cases} 3x - y = 11 \\ x + 2y = 1 \\end{cases}$",
-      "$\\begin{cases} x - 2y = 7 \\ 2x + y = 4 \\end{cases}$"
+      "$\\begin{cases} x + y = 1 \\\\ x - y = 1 \\end{cases}$",
+      "$\\begin{cases} 2x + y = 4 \\\\ x - 3y = 3 \\end{cases}$",
+      "$\\begin{cases} -x + y = 5 \\\\ 3x + 2y = 5 \\end{cases}$",
+      "$\\begin{cases} 3x - y = 11 \\\\ x + 2y = 1 \\end{cases}$",
+      "$\\begin{cases} x - 2y = 7 \\\\ 2x + y = 4 \\end{cases}$"
     ],
     "answer": "⑤",
     "solution": "⑤ $x = 3, y = -2$를 대입하면 $3 - 2(-2) = 7$, $2(3) + (-2) = 4$로 두 식이 모두 성립한다. $\\therefore$ ⑤",
@@ -164,7 +164,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} ax + y = -9 \\ -x + y = 6 \\end{cases}$을 만족시키는 $y$의 값이 $x$의 값의 $3$배일 때, 수 $a$의 값을 구하면?",
+    "content": "연립방정식 $\\begin{cases} ax + y = -9 \\\\ -x + y = 6 \\end{cases}$을 만족시키는 $y$의 값이 $x$의 값의 $3$배일 때, 수 $a$의 값을 구하면?",
     "choices": [
       "$-8$",
       "$-7$",
@@ -211,7 +211,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "두 연립방정식 $\\begin{cases} x + 2y = 7 \\ ax + y = b \\end{cases}$와 $\\begin{cases} 3x - 2y = -11 \\ x + by = a \\end{cases}$의 해가 같을 때, $a + b$의 값을 구하면?",
+    "content": "두 연립방정식 $\\begin{cases} x + 2y = 7 \\\\ ax + y = b \\end{cases}$와 $\\begin{cases} 3x - 2y = -11 \\\\ x + by = a \\end{cases}$의 해가 같을 때, $a + b$의 값을 구하면?",
     "choices": [
       "$4$",
       "$3$",
@@ -258,7 +258,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 0.4x - 0.3y = -1.7 \\ \\dfrac{x}{2} - \\dfrac{y - 3}{3} = -\\dfrac{4}{3} \\end{cases}$를 풀면?",
+    "content": "연립방정식 $\\begin{cases} 0.4x - 0.3y = -1.7 \\\\ \\dfrac{x}{2} - \\dfrac{y - 3}{3} = -\\dfrac{4}{3} \\end{cases}$를 풀면?",
     "choices": [
       "$x = -4, ; y = 1$",
       "$x = -5, ; y = -1$",
@@ -305,7 +305,7 @@ window.questionBank = [
       "연립일차방정식"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} x + ay = 6 \\ bx - y = 9 \\end{cases}$의 해가 무수히 많을 때, 수 $a$, $b$에 대하여 $ab$의 값을 구하면?",
+    "content": "연립방정식 $\\begin{cases} x + ay = 6 \\\\ bx - y = 9 \\end{cases}$의 해가 무수히 많을 때, 수 $a$, $b$에 대하여 $ab$의 값을 구하면?",
     "choices": [
       "$1$",
       "$\\dfrac{2}{3}$",
@@ -353,11 +353,11 @@ window.questionBank = [
     "wide": false,
     "content": "현재 아버지와 딸의 나이의 합은 $54$세이고, $12$년 후 아버지의 나이는 딸의 나이의 $2$배보다 $6$세가 많다고 한다. 현재 아버지와 딸의 나이를 각각 $x$세, $y$세라고 할 때, $x$, $y$에 대한 연립방정식으로 옳은 것은?",
     "choices": [
-      "$\\begin{cases} x + y = 54 \\ x - 2y = 6 \\end{cases}$",
-      "$\\begin{cases} x + y = 54 \\ x - 2y = 18 \\end{cases}$",
-      "$\\begin{cases} x + y = 54 \\ x - 2y = -6 \\end{cases}$",
-      "$\\begin{cases} x + y = 54 \\ x - y = 18 \\end{cases}$",
-      "$\\begin{cases} x + y = 54 \\ x + 2y = 18 \\end{cases}$"
+      "$\\begin{cases} x + y = 54 \\\\ x - 2y = 6 \\end{cases}$",
+      "$\\begin{cases} x + y = 54 \\\\ x - 2y = 18 \\end{cases}$",
+      "$\\begin{cases} x + y = 54 \\\\ x - 2y = -6 \\end{cases}$",
+      "$\\begin{cases} x + y = 54 \\\\ x - y = 18 \\end{cases}$",
+      "$\\begin{cases} x + y = 54 \\\\ x + 2y = 18 \\end{cases}$"
     ],
     "answer": "②",
     "solution": "현재 나이의 합: $x + y = 54$ $12$년 후: $x + 12 = 2(y + 12) + 6 \\implies x + 12 = 2y + 30 \\implies x - 2y = 18$ $\\therefore$ ②",

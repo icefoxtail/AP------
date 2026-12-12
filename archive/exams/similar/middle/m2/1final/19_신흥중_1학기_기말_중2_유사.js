@@ -1003,7 +1003,7 @@ window.questionBank = [
       "일차함수와 일차방정식의 관계"
     ],
     "wide": false,
-    "content": "연립방정식 $\\begin{cases} 2x - 3y + 4 = 0 \\ ax - 6y + b = 0 \\end{cases}$의 해가 존재하지 않고, 일차방정식 $ax - 6y + b = 0$의 그래프가 점 $(3, 4)$를 지날 때, 상수 $a$, $b$에 대하여 $\\dfrac{b}{a}$의 값을 구하시오.",
+    "content": "연립방정식 $\\begin{cases} 2x - 3y + 4 = 0 \\\\ ax - 6y + b = 0 \\end{cases}$의 해가 존재하지 않고, 일차방정식 $ax - 6y + b = 0$의 그래프가 점 $(3, 4)$를 지날 때, 상수 $a$, $b$에 대하여 $\\dfrac{b}{a}$의 값을 구하시오.",
     "choices": [],
     "answer": "$3$",
     "solution": "해가 존재하지 않으므로 $\\dfrac{a}{2} = \\dfrac{-6}{-3} \\ne \\dfrac{b}{4} \\implies a = 4, ; b \\ne 8$ $4x - 6y + b = 0$이 점 $(3, 4)$를 지나므로 $4(3) - 6(4) + b = 0 \\implies -12 + b = 0 \\implies b = 12$ ($b \\ne 8$ 만족) $\\therefore \\dfrac{b}{a} = \\dfrac{12}{4} = 3$",
