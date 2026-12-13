@@ -2,12 +2,12 @@
 
 - 생성기: archive/tools/build-question-index.mjs
 - 인덱싱 범위(SCOPE): git-tracked + db-listed production (parity-gated)
-  - git 버전관리에 등재된 시험지 JS만 인덱싱(3080파일).
+  - git 버전관리에 등재된 시험지 JS만 인덱싱(3449파일).
   - 교과서 파일은 `textbooks/<book>/…/<title>.js` 경로와 db.js의 명시 등록이 모두 있을 때만 포함한다.
   - DB 미등록 교재 파일과 미추적 _pro 드래프트는 제외한다.
 - 공식 마스터 키 수: 143 (중등 23 + H22 56 + H15 64)
-- 원본 문항 수: 63874
-- 최종 인덱스 문항 수: 63874
+- 원본 문항 수: 69505
+- 최종 인덱스 문항 수: 69505
 - 중복 qKey 그룹: 0 / 제외 레코드(duplicate_skipped): 0
 - 최종 인덱스 중복 qKey: 0 (0이어야 정상)
 
@@ -87,14 +87,14 @@
 
 ---
 
-## 5. 필드 누락 (최종 인덱스 63874건 기준)
+## 5. 필드 누락 (최종 인덱스 69505건 기준)
 
 | 필드 | 누락 수 |
 |------|--------:|
 | id | 0 |
 | content | 1496 |
 | choices(배열) | 36 |
-| level | 28728 |
+| level | 34359 |
 | standardUnit | 10723 |
 | standardUnitKey | 2815 |
 | standardCourse | 4523 |
@@ -105,10 +105,10 @@
 
 | 기준 | 수 |
 |------|---:|
-| q.image 보유 | 10601 |
+| q.image 보유 | 10649 |
 | content <img> | 1495 |
 | content <svg> | 37 |
 | content <table> | 508 |
-| 시각요소 보유(hasImage=true) | 12138 |
+| 시각요소 보유(hasImage=true) | 12186 |
 
 > hasImage 판정은 mixer.html 의 hasVisualAsset 과 동일(image OR content 내부 img/svg/table).
