@@ -1,45 +1,373 @@
-// Student portal "유사문제 풀어보기": a small map from each past exam to its similar-problem files.
-//
-// The pairing is NOT re-invented here. The student portal cannot download the 75 MB catalog, and the
-// "이 시험의 유사문제" cell of the school exam screen computes the pair from the catalog's exam list with
-// Archive2Similar.pairSimilarSets, so this build step runs that same function once over the registered
-// catalog and ships only the result (about 12 KB, about 1.5 KB gzipped). Nothing is stored in git, in D1 or in
-// the Worker: the file exists only in the staged Pages site and is rebuilt on every release.
-//
-// Shape: { version: 1, map: { "<original file>": [["<similar file>", <question count>], ...] } }
-// Files are relative to archive/exams/, exactly like Archive2 exam `file` values. The portal's assignment
-// archive_file is "exams/<file>", so the lookup there strips the "exams/" prefix.
+// Student portal link projection. Past-exam pairings reuse Archive2Similar; textbook
+// candidates are checked against the exact textbook JS path, source ordinal and UID.
+// Candidate textbook sets are local evidence until both source and similar files are
+// present in the registered catalog. This keeps Pages from publishing unregistered JS.
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
 export const SIMILAR_LINKS_PATH = 'archive/data/similar-links-v1.json';
-export const SIMILAR_LINKS_INPUTS = ['archive/data/archive2-catalog.json', 'archive/archive2-similar.js'];
+export const SIMILAR_LINKS_INPUTS = [
+  'archive/data/archive2-catalog.json',
+  'archive/archive2-similar.js',
+  'archive/data/textbook-source-manifest-v1.json',
+];
+export const TEXTBOOK_SIMILAR_CANDIDATE_SCHEMA = 'textbook-similar-candidates-v1';
 
-export function buildSimilarLinks(root) {
-  for (const input of SIMILAR_LINKS_INPUTS) {
-    if (!fs.statSync(path.join(root, input), { throwIfNoEntry: false })?.isFile())
-      throw new Error(`similar-link input is missing: ${input}`);
+const UID_PATTERN = /^qid_v1_[a-f0-9]{64}$/;
+const TEXTBOOK_ROOT = 'textbooks/';
+const SIMILAR_TEXTBOOK_ROOT = path.join('archive', 'exams', 'similar');
+const slash = (value) => String(value || '').replace(/\\/g, '/');
+
+function existsFile(root, relative) {
+  return fs.statSync(path.join(root, relative), { throwIfNoEntry: false })?.isFile() === true;
+}
+
+function safeArchiveFile(value) {
+  const file = slash(value).replace(/^\/+/, '');
+  if (!file || file.split('/').some((part) => !part || part === '.' || part === '..')) return '';
+  return file;
+}
+
+function questionBank(root, archiveFile) {
+  const relative = `archive/exams/${archiveFile}`;
+  const absolute = path.join(root, relative);
+  if (!existsFile(root, relative)) throw new Error(`similar-link JS is missing: ${relative}`);
+  const source = fs.readFileSync(absolute, 'utf8');
+  const sandbox = { window: Object.create(null) };
+  try {
+    vm.runInNewContext(source, sandbox, { filename: relative, timeout: 1000 });
+  } catch (error) {
+    throw new Error(`could not read questionBank from ${relative}: ${error.message}`);
   }
-  const similar = createRequire(import.meta.url)(path.join(root, 'archive/archive2-similar.js'));
+  if (!Array.isArray(sandbox.window.questionBank)) throw new Error(`questionBank is missing in ${relative}`);
+  return sandbox.window.questionBank;
+}
+
+function sourceUid(archiveFile, ordinal) {
+  const nfcPath = archiveFile.normalize('NFC');
+  return `qid_v1_${createHash('sha256').update(`${nfcPath}#${ordinal}`, 'utf8').digest('hex')}`;
+}
+
+function walkJs(root, relative) {
+  const absolute = path.join(root, relative);
+  if (!fs.statSync(absolute, { throwIfNoEntry: false })?.isDirectory()) return [];
+  const found = [];
+  for (const entry of fs.readdirSync(absolute, { withFileTypes: true })) {
+    const child = path.join(relative, entry.name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) found.push(...walkJs(root, child));
+    else if (entry.isFile() && entry.name.endsWith('.js')) found.push(slash(child));
+  }
+  return found.sort((a, b) => a.localeCompare(b, 'ko'));
+}
+
+function roundOrder(file) {
+  const match = /_유사(\d*)\.js$/u.exec(path.posix.basename(file));
+  return match ? Number(match[1] || 1) : Number.MAX_SAFE_INTEGER;
+}
+
+function candidateRound(file, questions) {
+  const filenameRound = roundOrder(file);
+  const tagRounds = [...new Set(questions.flatMap((question) => (Array.isArray(question?.tags) ? question.tags : [])
+    .map((tag) => /유사\s*([123])\s*회/u.exec(String(tag || ''))?.[1])
+    .filter(Boolean).map(Number)))];
+  const fieldRounds = [...new Set(questions.map((question) => Number(question?.round)).filter((round) => Number.isInteger(round) && round >= 1 && round <= 3))];
+  const declared = [...new Set([...tagRounds, ...fieldRounds])];
+  if (filenameRound < 4 && declared.some((round) => round !== filenameRound)) return { round: 0, error: 'ROUND_MARKERS_CONFLICT' };
+  if (declared.length > 1) return { round: 0, error: 'MIXED_ROUND_MARKERS' };
+  if (filenameRound < 4) return { round: filenameRound, error: '' };
+  if (declared.length === 1) return { round: declared[0], error: '' };
+  return { round: 0, error: 'ROUND_MARKER_MISSING' };
+}
+
+function sortSimilarSets(files) {
+  return [...files].sort((a, b) => roundOrder(a) - roundOrder(b) || a.localeCompare(b, 'ko'));
+}
+
+function catalogByFile(catalog) {
+  const byFile = new Map();
+  for (const row of catalog.exams) {
+    const file = safeArchiveFile(row?.file);
+    if (!file) continue;
+    if (byFile.has(file)) throw new Error(`catalog has duplicate exam file: ${file}`);
+    byFile.set(file, row);
+  }
+  return byFile;
+}
+
+function readTextbookManifest(root) {
+  const input = SIMILAR_LINKS_INPUTS[2];
+  if (!existsFile(root, input)) throw new Error(`similar-link input is missing: ${input}`);
+  const textbookManifest = JSON.parse(fs.readFileSync(path.join(root, input), 'utf8'));
+  if (!textbookManifest.folders || typeof textbookManifest.folders !== 'object')
+    throw new Error('textbook source manifest has no folders');
+  return textbookManifest;
+}
+
+function readBuildInputs(root) {
+  for (const input of SIMILAR_LINKS_INPUTS) {
+    if (!existsFile(root, input)) throw new Error(`similar-link input is missing: ${input}`);
+  }
   const catalog = JSON.parse(fs.readFileSync(path.join(root, SIMILAR_LINKS_INPUTS[0]), 'utf8'));
   if (!Array.isArray(catalog.exams)) throw new Error('catalog has no exams array');
-  const pairs = similar.pairSimilarSets(catalog.exams);
-  const shipped = (file) => fs.statSync(path.join(root, 'archive/exams', file), { throwIfNoEntry: false })?.isFile() === true;
+  const textbookManifest = readTextbookManifest(root);
+  return { catalog, textbookManifest, catalogRows: catalogByFile(catalog) };
+}
+
+/**
+ * Reads all source and candidate textbook JS files and independently checks every
+ * candidate question's source file, source number, source ordinal and canonical UID.
+ * Invalid files are reported and excluded; they are never emitted as usable links.
+ */
+export function buildTextbookSimilarCandidates(root, suppliedManifest = null) {
+  const textbookManifest = suppliedManifest || readTextbookManifest(root);
+  const textbookFiles = walkJs(root, path.join('archive', 'exams', 'textbooks'))
+    .map((file) => slash(path.relative(path.join(root, 'archive', 'exams'), path.join(root, file))))
+    .map(safeArchiveFile)
+    .filter((file) => file.startsWith(TEXTBOOK_ROOT));
+  const duplicateFolders = textbookManifest.unregisteredDuplicateFolders || {};
+  const sourceFiles = new Set(textbookFiles.filter((file) => !Object.hasOwn(duplicateFolders, file.slice(TEXTBOOK_ROOT.length).split('/')[0])));
+  const questionsBySource = new Map();
+  const inputs = new Set(SIMILAR_LINKS_INPUTS);
+  const issues = [];
+
+  for (const sourceFile of textbookFiles) {
+    const folder = sourceFile.slice(TEXTBOOK_ROOT.length).split('/')[0];
+    if (Object.hasOwn(duplicateFolders, folder)) continue;
+    try {
+      questionsBySource.set(sourceFile, questionBank(root, sourceFile));
+      inputs.add(`archive/exams/${sourceFile}`);
+      if (!Object.hasOwn(textbookManifest.folders, folder)) {
+        const duplicate = textbookManifest.unregisteredDuplicateFolders?.[folder];
+        issues.push({ sourceFile, code: duplicate ? 'TEXTBOOK_DUPLICATE_SOURCE_NOT_REGISTERED' : 'TEXTBOOK_FOLDER_NOT_REGISTERED' });
+      }
+    } catch (error) {
+      issues.push({ sourceFile, code: 'TEXTBOOK_SOURCE_UNREADABLE', message: error.message });
+    }
+  }
+
+  const candidateFiles = walkJs(root, SIMILAR_TEXTBOOK_ROOT)
+    .filter((file) => file.split('/').includes('교과서'))
+    .map((file) => slash(path.relative(path.join(root, 'archive', 'exams'), path.join(root, file))))
+    .map(safeArchiveFile);
+  const validRecords = [];
+  const candidateRecords = [];
+
+  for (const candidateFile of candidateFiles) {
+    inputs.add(`archive/exams/${candidateFile}`);
+    let questions;
+    try {
+      questions = questionBank(root, candidateFile);
+    } catch (error) {
+      issues.push({ similarFile: candidateFile, code: 'SIMILAR_SET_UNREADABLE', message: error.message });
+      candidateRecords.push({ file: candidateFile, valid: false, questionCount: 0 });
+      continue;
+    }
+
+    const declaredSources = [...new Set(questions.map((question) => safeArchiveFile(question?.sourceTextbookFile)).filter(Boolean))];
+    const sourceFile = declaredSources.length === 1 ? declaredSources[0] : '';
+    const sourceQuestions = sourceFile ? questionsBySource.get(sourceFile) : null;
+    const setIssues = [];
+    const { round, error: roundError } = candidateRound(candidateFile, questions);
+    if (roundError) setIssues.push(roundError);
+    if (!sourceFile || declaredSources.length !== 1 || questions.some((question) => !safeArchiveFile(question?.sourceTextbookFile)))
+      setIssues.push('SOURCE_TEXTBOOK_FILE_MISSING_OR_MIXED');
+    if (sourceFile && !sourceFiles.has(sourceFile)) setIssues.push('SOURCE_TEXTBOOK_FILE_NOT_FOUND');
+    if (sourceFile && !questionsBySource.has(sourceFile)) setIssues.push('SOURCE_TEXTBOOK_QUESTIONBANK_UNAVAILABLE');
+    if (!questions.length) setIssues.push('EMPTY_SIMILAR_SET');
+
+    const seenSourceUids = new Set();
+    const linkedSourceQuestions = [];
+    for (let index = 0; index < questions.length; index++) {
+      const question = questions[index];
+      const sourceQid = Number(question?.sourceQid);
+      const expectedOrdinal = Number.isSafeInteger(sourceQid) && sourceQid > 0 ? sourceQid : 0;
+      const sourceUidValue = String(question?.sourceQuestionUid || '');
+      if (!expectedOrdinal || !Number.isSafeInteger(sourceQid) || sourceQid !== expectedOrdinal)
+        setIssues.push(`SOURCE_ORDINAL_MISMATCH_Q${index + 1}`);
+      if (!UID_PATTERN.test(sourceUidValue) || !sourceFile || sourceUidValue !== sourceUid(sourceFile, expectedOrdinal))
+        setIssues.push(`SOURCE_UID_MISMATCH_Q${index + 1}`);
+      if (seenSourceUids.has(sourceUidValue)) setIssues.push(`DUPLICATE_SOURCE_UID_Q${index + 1}`);
+      seenSourceUids.add(sourceUidValue);
+      const original = sourceQuestions?.[expectedOrdinal - 1];
+      if (!original)
+        setIssues.push(`SOURCE_QUESTION_NOT_FOUND_Q${index + 1}`);
+      if (sourceUidValue && expectedOrdinal)
+        linkedSourceQuestions.push({
+          sourceUid: sourceUidValue,
+          sourceQid: expectedOrdinal,
+          file: candidateFile,
+          questionNo: Number(question?.displayNo ?? question?.id ?? index + 1),
+        });
+    }
+
+    const valid = setIssues.length === 0;
+    const record = {
+      file: candidateFile,
+      sourceFile,
+      round,
+      valid,
+      questionCount: questions.length,
+      sourceQuestions: linkedSourceQuestions,
+      issues: [...new Set(setIssues)],
+    };
+    if (valid) validRecords.push(record);
+    else for (const code of new Set(setIssues)) issues.push({ similarFile: candidateFile, sourceFile, code });
+    candidateRecords.push(record);
+  }
+
   const map = Object.create(null);
-  // An exam file that does not ship would be a dead link in a student's hand, so it is left out.
+  const validSources = new Set(validRecords.map((record) => record.sourceFile));
+  for (const sourceFile of validSources) {
+    const originalQuestions = questionsBySource.get(sourceFile) || [];
+    const expectedUids = originalQuestions.map((_, index) => sourceUid(sourceFile, index + 1));
+    const rounds = [];
+    for (const round of [1, 2, 3]) {
+      const sets = validRecords.filter((record) => record.sourceFile === sourceFile && record.round === round);
+      const links = Object.create(null);
+      const roundIssues = [];
+      for (const set of sets) {
+        for (const item of set.sourceQuestions) {
+          if (Object.hasOwn(links, item.sourceUid)) roundIssues.push({ code: 'DUPLICATE_SOURCE_UID_IN_ROUND', sourceUid: item.sourceUid, file: set.file });
+          else links[item.sourceUid] = { sourceQid: item.sourceQid, file: item.file, questionNo: item.questionNo };
+        }
+      }
+      const expected = new Set(expectedUids);
+      for (const uid of expectedUids) if (!Object.hasOwn(links, uid)) roundIssues.push({ code: 'SOURCE_UID_MISSING_IN_ROUND', sourceUid: uid });
+      for (const uid of Object.keys(links)) if (!expected.has(uid)) roundIssues.push({ code: 'SOURCE_UID_EXTRA_IN_ROUND', sourceUid: uid });
+      if (!sets.length) roundIssues.push({ code: 'ROUND_MISSING', round });
+      if (roundIssues.length) {
+        for (const issue of roundIssues) issues.push({ sourceFile, round, ...issue });
+        continue;
+      }
+      const orderedFiles = sortSimilarSets(sets.map((record) => record.file));
+      const files = orderedFiles.map((file) => ({ file, count: sets.find((record) => record.file === file).questionCount }));
+      const fileIndex = new Map(orderedFiles.map((file, index) => [file, index]));
+      const packedLinks = Object.create(null);
+      for (const [uid, link] of Object.entries(links)) packedLinks[uid] = [link.sourceQid, fileIndex.get(link.file), link.questionNo];
+      rounds.push({
+        round,
+        files,
+        count: expectedUids.length,
+        sourceQuestions: packedLinks,
+      });
+    }
+    if (rounds.length === 3) map[sourceFile] = { rounds };
+  }
+
+  const candidateMapBuffer = Buffer.from(JSON.stringify(map), 'utf8');
+
+  return {
+    schemaVersion: TEXTBOOK_SIMILAR_CANDIDATE_SCHEMA,
+    sourceFileCount: sourceFiles.size,
+    sourceQuestionCount: [...questionsBySource.values()].reduce((sum, questions) => sum + questions.length, 0),
+    candidateFileCount: candidateFiles.length,
+    validFileCount: validRecords.length,
+    invalidFileCount: candidateRecords.filter((row) => !row.valid).length,
+    linkedSourceFileCount: Object.keys(map).length,
+    linkedSourceQuestionCount: Object.values(map).reduce((sum, group) => sum + (group.rounds[0]?.count || 0), 0),
+    validatedRoundQuestionCount: Object.values(map).reduce((sum, group) => sum + group.rounds.reduce((roundSum, round) => roundSum + round.count, 0), 0),
+    mapBytes: candidateMapBuffer.length,
+    mapGzipBytes: gzipSync(candidateMapBuffer).length,
+    map,
+    candidates: candidateRecords,
+    issues,
+    inputs: [...inputs].sort((a, b) => a.localeCompare(b, 'ko')),
+  };
+}
+
+/**
+ * Returns the public past-exam and textbook indexes. Textbook links require both the
+ * original and generated similar JS to be present in the registered Archive2 catalog.
+ */
+export function buildSimilarLinks(root) {
+  const { catalog, textbookManifest, catalogRows } = readBuildInputs(root);
+  const similar = createRequire(import.meta.url)(path.join(root, 'archive/archive2-similar.js'));
+  const pairs = similar.pairSimilarSets(catalog.exams);
+  const shipped = (file) => existsFile(root, `archive/exams/${file}`);
+  const map = Object.create(null);
   for (const original of [...pairs.similarByOriginal.keys()].sort()) {
     if (!shipped(original)) continue;
     const sets = pairs.setsFor(original).filter((set) => shipped(set.file));
     if (sets.length) map[original] = sets.map((set) => [set.file, Number(set.qCount) || 0]);
   }
-  const content = Buffer.from(`${JSON.stringify({ version: 1, map })}\n`, 'utf8');
+
+  const candidates = buildTextbookSimilarCandidates(root, textbookManifest);
+  const textbookMap = Object.create(null);
+  for (const [sourceFile, candidateGroup] of Object.entries(candidates.map).sort(([a], [b]) => a.localeCompare(b, 'ko'))) {
+    const sourceRow = catalogRows.get(sourceFile);
+    if (sourceRow?.contentType !== '교과서' || !shipped(sourceFile)) continue;
+    const allRoundsRegistered = candidateGroup.rounds.length === 3 && candidateGroup.rounds.every((round) =>
+      round.files.length > 0 && round.files.every(({ file }) => catalogRows.has(file) && shipped(file)));
+    if (allRoundsRegistered) textbookMap[sourceFile] = candidateGroup;
+  }
+
+  const inputs = new Set([...SIMILAR_LINKS_INPUTS, ...candidates.inputs]);
+  const content = Buffer.from(`${JSON.stringify({ version: 1, map, textbookMap })}\n`, 'utf8');
+  const publicTextbookMapBuffer = Buffer.from(JSON.stringify(textbookMap), 'utf8');
   return {
     path: SIMILAR_LINKS_PATH,
     content,
     bytes: content.length,
     sourceBytes: 0,
-    reasons: ['past exam to similar-problem files, computed with Archive2Similar.pairSimilarSets over the registered catalog'],
-    similarLinkInputs: [...SIMILAR_LINKS_INPUTS],
+    reasons: [
+      'past exam to similar-problem files, computed with Archive2Similar.pairSimilarSets over the registered catalog',
+      'textbook to similar-problem files, limited to source-UID-verified candidates registered in the catalog',
+    ],
+    similarLinkInputs: [...inputs].sort((a, b) => a.localeCompare(b, 'ko')),
+    textbookCandidateValidation: {
+      sourceFileCount: candidates.sourceFileCount,
+      sourceQuestionCount: candidates.sourceQuestionCount,
+      candidateFileCount: candidates.candidateFileCount,
+      validFileCount: candidates.validFileCount,
+      invalidFileCount: candidates.invalidFileCount,
+      linkedSourceFileCount: candidates.linkedSourceFileCount,
+      linkedSourceQuestionCount: candidates.linkedSourceQuestionCount,
+      validatedRoundQuestionCount: candidates.validatedRoundQuestionCount,
+      publicRegisteredFileCount: Object.values(textbookMap).reduce((sum, group) => sum + group.rounds.reduce((roundSum, round) => roundSum + round.files.length, 0), 0),
+      publicMapBytes: publicTextbookMapBuffer.length,
+      publicMapGzipBytes: gzipSync(publicTextbookMapBuffer).length,
+      issueCount: candidates.issues.length,
+    },
   };
+}
+
+function writeCandidateExport(root, output) {
+  const target = path.resolve(output);
+  const relative = path.relative(root, target);
+  if (!relative.startsWith('..') && !path.isAbsolute(relative))
+    throw new Error('candidate export must be outside the repository');
+  const result = buildTextbookSimilarCandidates(root);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, `${JSON.stringify(result, null, 2)}\n`, 'utf8');
+  return result;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = path.resolve(process.cwd());
+  const candidateIndex = process.argv.indexOf('--candidate-out');
+  if (candidateIndex >= 0) {
+    const output = process.argv[candidateIndex + 1];
+    if (!output) throw new Error('--candidate-out requires a path outside the repository');
+    const result = writeCandidateExport(root, output);
+    console.log(JSON.stringify({
+      output: path.resolve(output),
+      sourceFileCount: result.sourceFileCount,
+      sourceQuestionCount: result.sourceQuestionCount,
+      candidateFileCount: result.candidateFileCount,
+      validFileCount: result.validFileCount,
+      invalidFileCount: result.invalidFileCount,
+      linkedSourceFileCount: result.linkedSourceFileCount,
+      linkedSourceQuestionCount: result.linkedSourceQuestionCount,
+      validatedRoundQuestionCount: result.validatedRoundQuestionCount,
+      mapBytes: result.mapBytes,
+      mapGzipBytes: result.mapGzipBytes,
+      issueCount: result.issues.length,
+    }));
+  }
 }

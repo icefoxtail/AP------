@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const crypto = require('node:crypto');
+const { gzipSync } = require('node:zlib');
 const { pathToFileURL } = require('node:url');
 
 const root = path.resolve(__dirname, '..');
@@ -23,6 +25,10 @@ const map = link.normalizeMap({
       ['similar/high/h1/2mid/25_나고_2학기_중간_고1_기출_유사.js', 22],
       ['similar/high/h1/2mid/25_나고_2학기_중간_고1_기출_유사2.js', 22],
     ],
+  },
+  textbookMap: {
+    'textbooks/high/h2/book.js': { rounds: [1, 2, 3].map(round => ({ round, count: 3,
+      files: [{ file: `similar/high/h2/book_유사${round === 1 ? '' : round}.js`, count: 3 }], sourceQuestions: {} })) },
   },
 });
 const withSimilar = { assignment_id: 'a1', archive_file: 'exams/original/high/h1/2mid/25_가고_2학기_중간_고1_기출.js' };
@@ -65,6 +71,57 @@ test('several similar sets are all listed as 유사 1, 유사 2 ...', () => {
   assert.equal((markup.match(/자습용 · 기록 안 됨/g) || []).length, 1);
 });
 
+test('textbook source rows use the separately verified textbook map and keep 유사1-3 order', () => {
+  const textbookExam = { archive_file: 'exams/textbooks/high/h2/book.js' };
+  assert.deepEqual(link.setsFor(map, textbookExam).map(row => row.file), [
+    'similar/high/h2/book_유사.js', 'similar/high/h2/book_유사2.js', 'similar/high/h2/book_유사3.js'
+  ]);
+  const markup = link.renderEntry(textbookExam, map, options);
+  assert.match(markup, /유사 3 풀어보기/);
+  assert.equal(hrefs(markup).filter(url => url.searchParams.get('mode') === 'exam').length, 3, 'each single-file round uses the archive engine route');
+  assert.equal(link.setsFor(map, { archive_file: 'MIXED:book' }).length, 0, 'a MIXED assignment does not expose a whole textbook similar paper');
+});
+
+test('MIXED card renders three modes only for selected textbook source UID rounds', () => {
+  const uid = 'qid_v1_' + 'a'.repeat(64);
+  const grouped = link.normalizeMap({ version: 1, map: {}, textbookMap: { 'textbooks/high/h2/book.js': { rounds: [1, 2, 3].map(round => ({
+    round, count: 3, files: [{ file: `similar/high/h2/book_유사${round === 1 ? '' : round}.js`, count: 3 }], sourceQuestions: { [uid]: [1, 0, 1] }
+  })) } } });
+  const mixed = { assignment_id: 'mixed-a', archive_file: 'MIXED:opaque', mixed_payload_json: JSON.stringify({ questions: [
+    { _sourceFile: 'textbooks/high/h2/book.js', questionUid: uid },
+    { _sourceFile: 'original/high/h2/past.js', questionUid: 'hidden-source' }
+  ] }) };
+  const markup = link.renderEntry(mixed, grouped, options);
+  assert.equal((markup.match(/openMixedSimilarRound/g) || []).length, 9, 'three modes for each of three rounds');
+  assert.doesNotMatch(markup, /hidden-source|qid_v1_|MIXED:opaque/);
+});
+
+test('MIXED card suppresses duplicate textbook source UIDs instead of offering a repeated source question', () => {
+  const uid = 'qid_v1_' + 'b'.repeat(64);
+  const grouped = link.normalizeMap({ version: 1, map: {}, textbookMap: { 'textbooks/high/h2/book.js': { rounds: [1, 2, 3].map(round => ({
+    round, count: 1, files: [{ file: `similar/high/h2/book_유사${round === 1 ? '' : round}.js`, count: 1 }], sourceQuestions: { [uid]: [1, 0, 1] }
+  })) } } });
+  const mixed = { assignment_id: 'mixed-duplicate', archive_file: 'MIXED:duplicate', mixed_payload_json: JSON.stringify({ questions: [
+    { _sourceFile: 'textbooks/high/h2/book.js', questionUid: uid },
+    { _sourceFile: 'textbooks/high/h2/book.js', questionUid: uid },
+  ] }) };
+  assert.equal(link.renderEntry(mixed, grouped, options), '', 'a repeated source UID cannot be published as two selected questions');
+});
+
+test('split textbook rounds render three review-output actions each instead of exposing one split file', () => {
+  const split = link.normalizeMap({ version: 1, map: {}, textbookMap: { 'textbooks/high/h2/split.js': { rounds: [1, 2, 3].map(round => ({
+    round, count: 2, files: [
+      { file: `similar/high/h2/split_유사${round}_a.js`, count: 1 },
+      { file: `similar/high/h2/split_유사${round}_b.js`, count: 1 }
+    ], sourceQuestions: {}
+  })) } } });
+  const markup = link.renderEntry({ archive_file: 'exams/textbooks/high/h2/split.js' }, split, options);
+  assert.equal((markup.match(/openTextbookSimilarRound/g) || []).length, 9);
+  assert.equal(hrefs(markup).length, 0, 'a split round goes through the merged review output');
+  assert.match(html, /publishOutputEnvelope\(/);
+  assert.match(html, /studentReview/);
+});
+
 test('no similar set, MIXED papers, empty or missing map: nothing is drawn (card unchanged)', () => {
   assert.equal(link.renderEntry(withoutSimilar, map, options), '');
   assert.equal(link.renderEntry({ archive_file: 'MIXED:abc' }, map, options), '');
@@ -84,6 +141,7 @@ test('archive_file spellings reach the same map key; malformed map rows are drop
   });
   assert.deepEqual(Object.keys(dirty), ['a']);
   assert.deepEqual(dirty.a, [{ file: 'similar/x.js', count: 5 }]);
+  assert.deepEqual(Object.keys(dirty), ['a'], 'textbookMap remains a separate, non-enumerable index');
   assert.deepEqual(Object.keys(link.normalizeMap({ version: 2, map: { a: [['similar/x.js', 1]] } })), []);
 });
 
@@ -95,10 +153,11 @@ test('load never throws: network error, HTTP error and bad JSON all mean "no ent
   let requested = '';
   const loaded = await link.load(async (url) => {
     requested = url;
-    return { ok: true, json: async () => ({ version: 1, map: { k: [['similar/z.js', 3]] } }) };
+    return { ok: true, json: async () => ({ version: 1, map: { k: [['similar/z.js', 3]] }, textbookMap: { 'textbooks/k.js': [['similar/t.js', 2]] } }) };
   }, BASE);
   assert.equal(requested, 'https://school.test/AP------/archive/data/similar-links-v1.json');
   assert.deepEqual(loaded.k, [{ file: 'similar/z.js', count: 3 }]);
+  assert.deepEqual(link.setsFor(loaded, { archive_file: 'exams/textbooks/k.js' }), [{ file: 'similar/t.js', count: 2, round: 1 }]);
 });
 
 test('portal wiring: entry only where the card already offers review, loaded with the list, no catalog download', () => {
@@ -122,14 +181,40 @@ test('build step: map comes from Archive2Similar.pairSimilarSets and only lists 
       fs.writeFileSync(target, content);
     };
     fs.mkdirSync(path.join(tmp, 'archive/data'), { recursive: true });
+    put('archive/data/textbook-source-manifest-v1.json', JSON.stringify({ folders: { '테스트_대수': {} }, unregisteredDuplicateFolders: {} }));
     fs.copyFileSync(path.join(root, 'archive/archive2-similar.js'), path.join(tmp, 'archive/archive2-similar.js'));
     const exam = (file, extra) => ({ file, school: '가고', grade: '고1', year: 2025, semester: '2', examType: 'mid', subject: '수학', qCount: 20, identityTitle: path.basename(file, '.js'), ...extra });
+    const textbookFile = 'textbooks/테스트_대수/원문.js';
+    const similarFile = 'similar/high/h2/교과서/원문_유사.js';
+    const similarSupplementFile = 'similar/high/h2/교과서/원문_보충_유사.js';
+    const similarRound2File = 'similar/high/h2/교과서/원문_유사2.js';
+    const similarRound3File = 'similar/high/h2/교과서/원문_유사3.js';
+    const similarWrongUidFile = 'similar/high/h2/교과서/원문_잘못된UID_유사3.js';
+    const qid = (ordinal) => `qid_v1_${crypto.createHash('sha256').update(`${textbookFile}#${ordinal}`, 'utf8').digest('hex')}`;
+    const writeQuestionBank = (file, questions) => put(`archive/exams/${file}`, `window.examTitle='test'; window.questionBank=${JSON.stringify(questions)};`);
+    writeQuestionBank(textbookFile, [{ id: 1, sourceQuestionNo: 1 }, { id: 2, sourceQuestionNo: 2 }]);
+    const similarQuestions = (ordinals, round) => ordinals.map((ordinal) => ({
+      id: ordinal, sourceQid: ordinal, sourceQuestionUid: qid(ordinal), sourceTextbookFile: textbookFile,
+      tags: [`유사 ${round}회`],
+    }));
+    writeQuestionBank(similarFile, similarQuestions([1], 1));
+    writeQuestionBank(similarSupplementFile, similarQuestions([2], 1));
+    writeQuestionBank(similarRound2File, similarQuestions([1, 2], 2));
+    writeQuestionBank(similarRound3File, similarQuestions([1, 2], 3));
+    writeQuestionBank(similarWrongUidFile, [{ ...similarQuestions([1], 3)[0], sourceQuestionUid: qid(2) }]);
+    const textbookExam = (file) => ({ file, school: '테스트', grade: '고2', subject: '대수', examType: 'textbook', contentType: '교과서 유사', qCount: 2 });
     put('archive/data/archive2-catalog.json', JSON.stringify({
       exams: [
         exam('original/a/25_가고_기출.js', { contentType: '기출' }),
         exam('similar/a/25_가고_기출_유사.js', { contentType: '유사', qCount: 18 }),
         exam('similar/a/25_가고_기출_유사2.js', { contentType: '유사' }), // file not shipped -> dropped
         exam('original/a/25_나고_기출.js', { contentType: '기출', school: '나고' }), // no similar -> absent
+        { ...textbookExam(textbookFile), contentType: '교과서' },
+        textbookExam(similarFile),
+        textbookExam(similarSupplementFile),
+        textbookExam(similarRound2File),
+        textbookExam(similarRound3File),
+        textbookExam(similarWrongUidFile), // registered but wrong source UID -> excluded
       ],
     }));
     put('archive/exams/original/a/25_가고_기출.js', 'x');
@@ -140,15 +225,65 @@ test('build step: map comes from Archive2Similar.pairSimilarSets and only lists 
     const built = JSON.parse(entry.content.toString('utf8'));
     assert.equal(built.version, 1);
     assert.deepEqual(built.map, { 'original/a/25_가고_기출.js': [['similar/a/25_가고_기출_유사.js', 18]] });
+    const textbookRounds = built.textbookMap[textbookFile].rounds;
+    assert.deepEqual(textbookRounds.map((round) => round.round), [1, 2, 3]);
+    assert.deepEqual(textbookRounds.map((round) => round.files.map((row) => row.file).sort()), [[similarFile, similarSupplementFile].sort(), [similarRound2File], [similarRound3File]]);
+    assert.deepEqual(Object.keys(textbookRounds[0].sourceQuestions).sort(), [qid(1), qid(2)].sort());
     assert.equal(entry.bytes, entry.content.length);
     // the portal accepts exactly what the builder writes
     assert.deepEqual(
       link.setsFor(link.normalizeMap(built), { archive_file: 'exams/original/a/25_가고_기출.js' }),
       [{ file: 'similar/a/25_가고_기출_유사.js', count: 18 }],
     );
+    const catalogWithoutSupplement = JSON.parse(fs.readFileSync(path.join(tmp, 'archive/data/archive2-catalog.json'), 'utf8'));
+    catalogWithoutSupplement.exams = catalogWithoutSupplement.exams.filter((row) => row.file !== similarSupplementFile);
+    put('archive/data/archive2-catalog.json', JSON.stringify(catalogWithoutSupplement));
+    assert.deepEqual(JSON.parse(buildSimilarLinks(tmp).content.toString('utf8')).textbookMap, {}, 'an incomplete approved round group is not published');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('all local textbook candidates validate their exact source file, ordinal and UID; public links stay catalog-gated', async () => {
+  const { buildTextbookSimilarCandidates, buildSimilarLinks } = await import(pathToFileURL(path.join(root, 'tools/lib/build-similar-links.mjs')).href);
+  const candidates = buildTextbookSimilarCandidates(root);
+  assert.ok(candidates.candidateFileCount > 0);
+  assert.deepEqual(candidates.issues, []);
+  assert.equal(candidates.invalidFileCount, 0, JSON.stringify(candidates.issues.slice(0, 5)));
+  assert.equal(candidates.validFileCount, candidates.candidateFileCount);
+  assert.ok(candidates.linkedSourceFileCount > 0);
+  assert.ok(Object.values(candidates.map).some((group) => group.rounds.some((round) => round.files.length > 1)), 'split textbook sets are grouped within a round');
+  assert.equal(candidates.validatedRoundQuestionCount, candidates.linkedSourceQuestionCount * 3);
+  assert.ok(candidates.mapGzipBytes < 150 * 1024, `candidate textbook map gzip is ${candidates.mapGzipBytes} bytes`);
+  for (const group of Object.values(candidates.map)) {
+    assert.deepEqual(group.rounds.map((round) => round.round), [1, 2, 3]);
+    const roundKeys = group.rounds.map((round) => Object.keys(round.sourceQuestions).sort());
+    assert.deepEqual(roundKeys[1], roundKeys[0]);
+    assert.deepEqual(roundKeys[2], roundKeys[0]);
+    for (const round of group.rounds) {
+      assert.equal(Object.keys(round.sourceQuestions).length, round.count);
+      for (const [sourceUid, [sourceQid, fileIndex, questionNo]] of Object.entries(round.sourceQuestions)) {
+        assert.match(sourceUid, /^qid_v1_[a-f0-9]{64}$/);
+        assert.ok(Number.isInteger(sourceQid) && sourceQid > 0);
+        assert.ok(Number.isInteger(fileIndex) && round.files[fileIndex]);
+        assert.ok(Number.isInteger(questionNo) && questionNo > 0);
+      }
+    }
+  }
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'archive/data/archive2-catalog.json'), 'utf8'));
+  const registeredFiles = new Set(catalog.exams.map((row) => row.file));
+  const entry = buildSimilarLinks(root);
+  const textbookMap = JSON.parse(entry.content.toString('utf8')).textbookMap;
+  for (const [sourceFile, group] of Object.entries(textbookMap)) {
+    assert.ok(registeredFiles.has(sourceFile), `unregistered source: ${sourceFile}`);
+    assert.ok(candidates.map[sourceFile], `unverified source: ${sourceFile}`);
+    assert.deepEqual(group.rounds, candidates.map[sourceFile].rounds);
+    for (const round of group.rounds) for (const { file } of round.files)
+      assert.ok(registeredFiles.has(file), `unregistered similar file: ${file}`);
+  }
+  assert.ok(entry.similarLinkInputs.some((input) => input.endsWith('textbook-source-manifest-v1.json')));
+  assert.ok(entry.similarLinkInputs.some((input) => input.startsWith('archive/exams/textbooks/')));
+  assert.ok(entry.similarLinkInputs.some((input) => input.startsWith('archive/exams/similar/') && input.includes('/교과서/')));
 });
 
 test('real catalog: the shipped map equals the school-screen pairing, every link points at a shipped file and is small', async () => {
@@ -170,6 +305,7 @@ test('real catalog: the shipped map equals the school-screen pairing, every link
   for (const original of pairs.similarByOriginal.keys())
     if (!built[original] && fs.existsSync(path.join(root, 'archive/exams', original))) problems.push(`dropped: ${original}`);
   assert.deepEqual(problems, []);
-  // A phone must not pay for this: stay far below one catalog shard.
-  assert.ok(entry.bytes < 200 * 1024, `map is ${entry.bytes} bytes`);
+  // Pages serves compressed JSON; the source UID table is larger in raw form by design.
+  assert.ok(entry.bytes < 1024 * 1024, `uncompressed link map is ${entry.bytes} bytes`);
+  assert.ok(gzipSync(entry.content).length < 150 * 1024, `compressed link map is ${gzipSync(entry.content).length} bytes`);
 });
