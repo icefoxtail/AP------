@@ -3,7 +3,7 @@
   "requestId": "hs-tb-5d933212d0a6e0aa-v1",
   "examUid": "비상_공통수학1_경우의수와행렬_익힘책_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사3.js",
-  "expectedSourceBlobSha1": "5d933212d0a6e0aa4fa2a5cd9421fc4a681267b7",
+  "expectedSourceBlobSha1": "e63e5c2ca16adf719d8c39c9d1286a47066975e1",
   "expectedQuestionCount": 27,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -571,18 +571,18 @@
         "sourceDifficulty": 3,
         "l3": "순열",
         "change": "운전석·지정 좌석을 배정하고 금지 좌석 경우를 제외",
-        "decisiveStep": "순열·나머지",
+        "decisiveStep": "순열·곱의법칙",
         "round": 3,
         "firstUid": "qid_v1_554972fa38a6f148ac10e397be526a702eaabe2686a1a01458b3010741cace70",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사.js",
         "otherRoundChange": "운전석, 지정 열 좌석, 나머지 순열을 분리",
-        "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "problemVisual": "EXEMPT — 순열 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 순열·곱의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "순열·순서·나머지",
+        "given": "순열",
         "goal": "서로 다른 여섯 좌석이 앞줄, 가운데 줄, 뒷줄에 두 자리씩 있는 차에 $A,B,C,D,E,F$가 탄다. 앞줄은 운전석과 조수석이다. 운전자는 $A,B$ 중 한 명이고 $C$는 뒷줄에 앉으며 $D$는 조수석에 앉지 않는다. 앉는 방법의 수를 구하시오.",
-        "method": "순열·나머지",
+        "method": "순열·곱의법칙",
         "condition": "서로 다른 여섯 좌석이 앞줄, 가운데 줄, 뒷줄에 두 자리씩 있는 차에 $A,B,C,D,E,F$가 탄다. 앞줄은 운전석과 조수석이다. 운전자는 $A,B$ 중 한 명이고 $C$는 뒷줄에 앉으며 $D$는 조수석에 앉지 않는다. 앉는 방법의 수를 구하시오."
       },
       "textBindingFingerprint": "9c2b5e1c6f05c2c08b37778ee8c3f07e87ce091c6995435c8125148fce06a970"
@@ -669,21 +669,21 @@
         "sourceDifficulty": 2,
         "l3": "분할·분배",
         "change": "동일 크기 두 조의 중복을 나누어 제거",
-        "decisiveStep": "분할·분배·나머지·조합",
+        "decisiveStep": "조합·곱의법칙",
         "round": 3,
         "firstUid": "qid_v1_a86547fd48942907846edc226bd84acbc31d9b778f442f855741e18f86aaddcb",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사.js",
         "otherRoundChange": "크기가 다른 조를 순서대로 선택해 분할",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 조합·곱의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "조합",
-        "goal": "서로 다른 학생 $10$명을 $3$명,$3$명,$4$명 세 조로 나누는 방법 수를 구하시오.",
-        "method": "분할·분배·나머지·조합",
+        "goal": "서로 다른 학생 $10$명을 $3$명, $3$명, $4$명으로 세 조로 나누는 방법의 수를 구하시오. 단, 조에 따로 이름을 붙이지 않는다.",
+        "method": "조합·곱의법칙",
         "condition": ""
       },
-      "textBindingFingerprint": "d222479920817967e69e9cabc2d4af71f5b216e1288f1493cb376ad04bf15dc3"
+      "textBindingFingerprint": "7f57a8d27d7b75905cdc2ddc9611207c091807972c8086f13a1eba97fe6490e1"
     },
     {
       "questionUid": "qid_v1_7b8dd93677b6d4e2434265d974af201572f3af317bf48961cd950fdecb17bf64",
@@ -1159,18 +1159,18 @@
         "sourceDifficulty": 2,
         "l3": "행렬의 성질",
         "change": "행렬의 종속된 행을 활용해 곱이 영행렬인 조건 구성",
-        "decisiveStep": "계수비교·연립방정식·나머지·내적",
+        "decisiveStep": "행렬곱·성분·영행렬",
         "round": 3,
         "firstUid": "qid_v1_5ced947b1ac70f2b361cb9129ded8838cff32da6aeb3590895f1b10797b8477e",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사.js",
         "otherRoundChange": "영행렬 곱의 독립 성분 조건을 미지수에 적용",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 행렬곱·성분·영행렬 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "행렬",
         "goal": "$A=\\begin{pmatrix}1&3\\\\2&6\\end{pmatrix}$, $B=\\begin{pmatrix}a&2\\\\b&c\\end{pmatrix}$이고 $AB=O$이며 $a=4$일 때 $b,c$를 구하시오.",
-        "method": "계수비교·연립방정식·나머지·내적",
+        "method": "행렬곱·성분·영행렬",
         "condition": "$A=\\begin{pmatrix}1&3\\\\2&6\\end{pmatrix}$, $B=\\begin{pmatrix}a&2\\\\b&c\\end{pmatrix}$이고 $AB=O$이며 $a=4$일 때 $b,c$를 구하시오."
       },
       "textBindingFingerprint": "d0dbfbd7fc183f159186bb46f4b7f36e483aaf2f063f7189765ebc707a2c9449"
@@ -1365,11 +1365,11 @@
       },
       "slotBasis": {
         "given": "행렬·성분",
-        "goal": "제품 $M,N$의 원가와 판매가가 각각 $(2,5), (4,7)$천 원이다. 상반기 판매량이 $8$만, $10$만 개일 때 총이익을 나타내는 행렬식은?",
+        "goal": "제품 $M$의 한 개당 원가와 판매가는 각각 $2$천 원, $5$천 원이고, 제품 $N$은 각각 $4$천 원, $7$천 원이다. 상반기에 $M$을 $8$만 개, $N$을 $10$만 개 판매하였다. 총이익을 천만 원 단위로 나타낸 식은?",
         "method": "행렬곱",
         "condition": "제품 $M,N$의 원가와 판매가가 각각 $(2,5), (4,7)$천 원이다. 상반기 판매량이 $8$만, $10$만 개일 때 총이익을 나타내는 행렬식은?"
       },
-      "textBindingFingerprint": "51cc41861962c7be462a5b321bc67f994433b818cfb85c5284065c43ba0676f6"
+      "textBindingFingerprint": "a7c78dd87b0f6f1281ba96057b02f0a2bbbb9c47e8204311d9e42342e8dd665e"
     }
   ]
 }

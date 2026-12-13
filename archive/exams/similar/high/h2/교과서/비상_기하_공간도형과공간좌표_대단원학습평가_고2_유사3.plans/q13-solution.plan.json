@@ -39,7 +39,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "42"
+              "value": "6"
             },
             {
               "kind": "integer",
@@ -58,32 +58,34 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "42"
+              "value": "6"
             },
             {
               "kind": "integer",
-              "value": "56"
+              "value": "8"
             }
           ]
         }
       },
       {
         "id": "P",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "factRole": "DERIVED_INTERMEDIATE",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
         "outputType": "POINT",
-        "factRole": "GIVEN",
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "36"
-            },
-            {
-              "kind": "integer",
-              "value": "48"
-            }
-          ]
+          "mode": "INTERNAL",
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "4"
+          }
         }
       }
     ]

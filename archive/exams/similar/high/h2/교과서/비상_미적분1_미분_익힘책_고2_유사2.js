@@ -495,7 +495,7 @@ window.questionBank = [
     "content": "$f(x)=x^2-6x+1$에 대해 $[1,b]$에서 롤의 정리를 적용할 수 있는 $b>1$과 그때의 $c$를 구하시오.",
     "choices": [],
     "answer": "$b=5,c=3$",
-    "solution": "$f(b)=f(1)$에서 $b=5$이고 $f'(c)=2c-6=0$에서 $c=3$이다.",
+    "solution": "다항함수이므로 연속성과 미분가능성은 만족한다. 롤의 정리를 적용하려면 $f(b)=f(1)$이어야 하므로 $b^2-6b+5=(b-1)(b-5)=0$이다. $b>1$에서 $b=5$이고, $f'(c)=2c-6=0$에서 $c=3$이다. 이 값은 $1<c<5$를 만족한다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",

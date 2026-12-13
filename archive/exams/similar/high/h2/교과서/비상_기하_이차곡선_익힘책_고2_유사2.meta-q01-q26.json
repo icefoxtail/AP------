@@ -3,7 +3,7 @@
   "requestId": "hs-tb-0c53c7eb3e38ab8e-v1",
   "examUid": "비상_기하_이차곡선_익힘책_고2_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_익힘책_고2_유사2.js",
-  "expectedSourceBlobSha1": "0c53c7eb3e38ab8e93f03650c68a4fc0a493a1e1",
+  "expectedSourceBlobSha1": "4a5261ce145194c4f5be02a88e34bbff1302b13a",
   "expectedQuestionCount": 26,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -569,22 +569,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "타원",
-        "change": "초점을 고정하고 거리합을 바꿔 타원 구성",
-        "decisiveStep": "초점·장축",
+        "change": "공통 초점과 단축에서 거리의 합을 결정",
+        "decisiveStep": "초점·단축·장축",
         "round": 2,
         "firstUid": "qid_v1_897d34ff9ff23bbc027b7da2938954d90ee882d0749d2d4514fd751fe62db86c",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_익힘책_고2_유사.js",
         "otherRoundChange": "초점과 거리합으로 타원 결정",
         "problemVisual": "EXEMPT — 초점을 고정하고 거리합을 바꿔 타원 구성에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 초점을 고정하고 거리합을 바꿔 타원 구성에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 초점·단축·장축 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "타원·초점·거리",
-        "goal": "타원 $2x^2+y^2=32$의 두 초점을 $F,F^\\prime$이라 하자. $PF+PF^\\prime=20$을 만족하는 점 $P$의 자취의 방정식을 구하시오.",
-        "method": "초점·장축",
+        "goal": "타원 $2x^2+y^2=32$의 두 초점을 $F,F'$이라 하자. $PF+PF'=k$를 만족하는 점 $P$의 자취가 단축의 길이가 $6$인 타원일 때 $k$를 구하시오.",
+        "method": "초점·단축·장축",
         "condition": ""
       },
-      "textBindingFingerprint": "4620d869ad92fe832a3d25dc68f8bfeb5a2c084ea1ef7134d3b040785390ce27"
+      "textBindingFingerprint": "c7eb013adc60ae70049ed11fc7ec5b07abac127a8d825a17be1dec2b1b3140e0"
     },
     {
       "questionUid": "qid_v1_88c2f00dcbccd845ac62fe1c049ef82408047280354f56595c446885e0ee020d",
@@ -618,8 +618,8 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "타원",
-        "change": "초점의 현과 장축으로 만든 사각형 면적",
-        "decisiveStep": "초점·장축",
+        "change": "초점을 지나는 현과 장축의 길이 비교",
+        "decisiveStep": "초점·장축·대각선",
         "round": 2,
         "firstUid": "qid_v1_b1d4b8c64c9e5993a0e014f8a47263e6449239323dc4a00b7dfd17a1096e28cb",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_익힘책_고2_유사.js",
@@ -630,11 +630,11 @@
       },
       "slotBasis": {
         "given": "타원·직선·교점·초점",
-        "goal": "타원 $x^2/25+y^2/16=1$에서 오른쪽 초점을 지나는 수직선과 타원의 교점 및 장축 양 끝점이 이루는 사각형 넓이를 구하시오.",
-        "method": "초점·장축",
+        "goal": "타원 $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$의 오른쪽 초점을 지나고 $x$축에 수직인 직선이 타원과 만나는 두 점을 $B,D$라 하자. $B,D$와 장축의 두 끝점을 꼭짓점으로 하는 볼록사각형에서 긴 대각선과 짧은 대각선의 길이의 비를 구하시오.",
+        "method": "초점·장축·대각선",
         "condition": ""
       },
-      "textBindingFingerprint": "59dde61143186e423435089a27d9c30b3fe7fa370270cc39aa8db97371f74373"
+      "textBindingFingerprint": "2e7b213f9b0814db8ec2315b166648c5a85c8c81da966c8cdab4bba4c0412fdf"
     },
     {
       "questionUid": "qid_v1_877a1b57093adf5544936b4e4f83cdfb1c1a1bd9eb6667fbb6fceae4da5833e5",
@@ -816,21 +816,21 @@
         "sourceDifficulty": 2,
         "l3": "쌍곡선",
         "change": "쌍곡선 거리차 성질",
-        "decisiveStep": "초점·정의·절댓값",
+        "decisiveStep": "정의·절댓값·초점",
         "round": 2,
         "firstUid": "qid_v1_ce4a1d44432aeb87055a5e47f4482a31378179fa8394fc0cdd10e643d9dfadb1",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_익힘책_고2_유사.js",
         "otherRoundChange": "표준식의 거리차",
-        "problemVisual": "EXEMPT — 쌍곡선 거리차 성질에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 쌍곡선 거리차 성질에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 쌍곡선·초점·거리 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 정의·절댓값·초점 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "쌍곡선·절댓값·초점·거리",
-        "goal": "쌍곡선 $x^2/9-y^2/16=1$ 위 점 $P$의 두 초점거리 차의 절댓값은?",
-        "method": "초점·정의·절댓값",
+        "given": "쌍곡선·초점·거리",
+        "goal": "쌍곡선 $\\dfrac{x^2}9-\\dfrac{y^2}{16}=1$의 두 초점을 $F,F'$이라 하자. 쌍곡선 위의 한 점 $P$에서 두 초점까지의 거리 중 짧은 것이 $7$일 때 삼각형 $PFF'$의 둘레의 길이를 구하시오.",
+        "method": "정의·절댓값·초점",
         "condition": ""
       },
-      "textBindingFingerprint": "d91a35ec580ad89eaa0423ca9b4e55a902ed922f45001f5bbf130999a3481ab5"
+      "textBindingFingerprint": "6d9e38e548fda66c3d6b7227d597ccd182fd76e7e10296bd0c0c97b1887a5078"
     },
     {
       "questionUid": "qid_v1_3e84c5ba486aa757869e873fc9756742acaa919732b7ef27b42cca306b246ca9",

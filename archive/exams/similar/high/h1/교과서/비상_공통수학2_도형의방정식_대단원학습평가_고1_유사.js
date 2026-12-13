@@ -58,7 +58,7 @@ window.questionBank = [
       "비상교육",
       "평면좌표와 거리"
     ],
-    "content": "선분 $AB$의 중점은 $M(-1,2)$이고 $AP:PB=2:1$인 점은 $P(2,4)$이다. $AB$의 길이를 구하시오.",
+    "content": "선분 $AB$의 중점은 $M(-1,2)$이고, 선분 $AB$를 $2:1$로 내분하는 점은 $P(2,4)$이다. 선분 $AB$의 길이를 구하시오.",
     "choices": [],
     "answer": "$6\\sqrt{13}$",
     "solution": "$P$는 $A$에서 $\\dfrac{2}{3}$ 지점이고 $M$은 중점이므로 $MP=AB/6$이다. $MP=\\sqrt{3^2+2^2}=\\sqrt{13}$이므로 $AB=6\\sqrt{13}$이다.",
@@ -166,7 +166,7 @@ window.questionBank = [
     "content": "$A(0,4),B(6,0),C(2,8)$인 삼각형에서 $A$에서 $BC$에, $C$에서 $AB$에 내린 높이의 교점을 $H$라 하자. $HBC$의 넓이를 구하시오.",
     "choices": [],
     "answer": "$21$",
-    "solution": "두 높이의 교점은 $H=(-1,\\dfrac{7}{2})$이다. $BC:2x+y-12=0$, $BC=4\\sqrt5$, $H$에서 직선 $BC$까지 거리는 $21/(2\\sqrt5)$이다. 넓이는 $(\\dfrac{1}{2})(4\\sqrt5)(21/(2\\sqrt5))=21$이다.",
+    "solution": "직선 $BC$와 $AB$의 기울기는 각각 $-2$, $-\\dfrac23$이다. 따라서 $A$에서 내린 높이는 $y=\\dfrac12x+4$이고 $C$에서 내린 높이는 $y-8=\\dfrac32(x-2)$이다. 두 식을 연립하면 $H\\left(-1,\\dfrac72\\right)$이다. 직선 $BC$의 방정식은 $2x+y-12=0$이므로 $H$에서 이 직선까지의 거리는 $\\dfrac{|-2+7/2-12|}{\\sqrt5}=\\dfrac{21}{2\\sqrt5}$이다. $BC=\\sqrt{4^2+8^2}=4\\sqrt5$이므로 넓이는 $\\dfrac12\\cdot4\\sqrt5\\cdot\\dfrac{21}{2\\sqrt5}=21$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-02",

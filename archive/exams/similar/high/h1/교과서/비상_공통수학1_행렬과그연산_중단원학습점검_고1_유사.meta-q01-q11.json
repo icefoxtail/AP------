@@ -3,7 +3,7 @@
   "requestId": "hs-tb-99164df313b8399d-v1",
   "examUid": "비상_공통수학1_행렬과그연산_중단원학습점검_고1_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_행렬과그연산_중단원학습점검_고1_유사.js",
-  "expectedSourceBlobSha1": "99164df313b8399d9c4ad1448d71d921ab185abf",
+  "expectedSourceBlobSha1": "9b6491b9ddca25d0728e0e82b47d3016d3b05b79",
   "expectedQuestionCount": 11,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -200,14 +200,14 @@
         "sourceDifficulty": 1,
         "l3": "행렬의 연산",
         "change": "행과 열의 내적으로 행렬 곱 계산",
-        "decisiveStep": "행렬곱",
+        "decisiveStep": "행렬곱·성분",
         "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 행렬곱 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 행렬곱·성분 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "행렬",
         "goal": "다음을 계산하시오. (1) $\\begin{pmatrix}1&3\\\\-2&4\\end{pmatrix}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ (2) $\\begin{pmatrix}2&1\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&3\\\\2&-2\\end{pmatrix}$",
-        "method": "행렬곱·성분·내적",
+        "method": "행렬곱·성분",
         "condition": ""
       },
       "textBindingFingerprint": "0e394114354c132eab06299b3dcda4717777ff913a8782ece5c42dae9c4dc21d"
@@ -521,11 +521,11 @@
       },
       "slotBasis": {
         "given": "행렬",
-        "goal": "배송 종류별 비용 행렬이 두 회사에 대해 $\\begin{pmatrix}2&5\\\\3&4\\end{pmatrix}$ (천 원)이고 일반·당일 배송 수량이 각각 40개, 25개이다. 두 회사의 총 배송비를 각각 구하시오.",
+        "goal": "두 회사의 건당 배송비를 나타낸 행렬은 $\\begin{pmatrix}2&5\\\\3&4\\end{pmatrix}$이다. 단위는 천 원이고 행은 차례로 $A,B$사, 열은 차례로 일반 배송, 당일 배송을 나타낸다. 일반 배송 $40$건과 당일 배송 $25$건을 한 회사에 모두 맡길 때 두 회사의 총 배송비를 각각 구하시오.",
         "method": "행렬곱",
         "condition": ""
       },
-      "textBindingFingerprint": "0542dfaf0fb76ffc5e3c5868745e2f302b516ff3f4f90f83c6d155ec85954279"
+      "textBindingFingerprint": "dfd251e109e5553d644289393d95fa24eede65165b080a33ea677c67dd15969c"
     }
   ]
 }

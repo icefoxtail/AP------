@@ -132,10 +132,10 @@ window.questionBank = [
       "극한값 계산",
       "유사 3회"
     ],
-    "content": "다음 명제 중 항상 참인 것을 고르시오. ㄱ. $f,g$의 유한한 극한이 존재하면 $f/g$의 극한이 존재한다. ㄴ. $f$와 $g/f$의 극한이 존재하면 $g$의 극한이 존재한다. ㄷ. $f$와 $fg$의 극한이 존재하면 $g$의 극한이 존재한다.",
+    "content": "$0<|x|<1$에서 정의된 두 함수 $f,g$에 대하여 $\\displaystyle\\lim_{x\\to0}f(x)=2$이고 $\\displaystyle\\lim_{x\\to0}f(x)g(x)=-6$이다. $\\displaystyle\\lim_{x\\to0}\\{g(x)-f(x)\\}$의 값을 구하시오.",
     "choices": [],
-    "answer": "ㄴ",
-    "solution": "곱의 극한으로 $g=f\\cdot(g/f)$의 극한은 존재한다. ㄱ은 $g\\to 0$일 수 있고 ㄷ은 $f\\to 0$일 수 있어 항상 성립하지 않는다.",
+    "answer": "$-5$",
+    "solution": "$f(x)$의 극한값이 $0$이 아니므로 몫의 극한 법칙을 적용할 수 있다. $g(x)=\\dfrac{f(x)g(x)}{f(x)}$에서 $g(x)$의 극한값은 $-6\\div2=-3$이다. 따라서 구하는 극한값은 $-3-2=-5$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-01",

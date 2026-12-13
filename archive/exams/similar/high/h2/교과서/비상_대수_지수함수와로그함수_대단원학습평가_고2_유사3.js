@@ -462,10 +462,10 @@ window.questionBank = [
       "지수와 로그",
       "유사 3회"
     ],
-    "content": "$2^u=5^v=10^w$일 때 $1/u+1/v-1/w$를 구하시오.",
+    "content": "$0$이 아닌 세 실수 $u,v,w$가 $2^u=5^v=10^w$를 만족할 때 $\\dfrac1u+\\dfrac1v-\\dfrac1w$의 값을 구하시오.",
     "choices": [],
     "answer": "$0$",
-    "solution": "공통값 로그를 L이라 두면 역수들은 각각 $\\ln2/L,\\ln5/L,\\ln10/L$. 첫 두 항의 합이 세 번째와 같아 결과 $0$.",
+    "solution": "공통값의 상용로그를 취하면 $u\\log2=v\\log5=w$이다. 따라서 $\\dfrac1u+\\dfrac1v=\\dfrac{\\log2+\\log5}w=\\dfrac{\\log10}w=\\dfrac1w$이므로 구하는 값은 $0$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",

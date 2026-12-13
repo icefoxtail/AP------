@@ -3,7 +3,7 @@
   "requestId": "hs-tb-2238d5e39c13426c-v1",
   "examUid": "비상_공통수학1_다항식_대단원학습평가_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식_대단원학습평가_고1_유사3.js",
-  "expectedSourceBlobSha1": "2238d5e39c13426cdda0d975c8e7445f08e4e3bf",
+  "expectedSourceBlobSha1": "eaad6655d324f19dc4e73bb290c30a6afdf0e58e",
   "expectedQuestionCount": 17,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -413,22 +413,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "나머지정리",
-        "change": "인수정리로 일차인수를 제거하고 다시 대입",
-        "decisiveStep": "나머지정리·나머지·기울기·대입",
+        "change": "음의 근에 거듭제곱을 대입하고 일차인수로 약분하기",
+        "decisiveStep": "인수정리·나머지정리·대입",
         "round": 3,
         "firstUid": "qid_v1_ca64332ba6eb20fb517b0916c57257d45d282c050e5fece8a03fbe33418c6730",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식_대단원학습평가_고1_유사.js",
         "otherRoundChange": "인수정리로 일차인수를 제거하고 다시 대입",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 인수정리·나머지정리·대입 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "다항식·나머지",
-        "goal": "$x^9(x^2+ax+b)$를 $(x-1)^2$으로 나눌 때 나머지가 $x-1$이다. $a,b$를 구하시오.",
-        "method": "나머지정리·나머지·기울기·대입",
+        "goal": "다항식 $x^9(x^2+ax+b)$를 $(x+1)^2$으로 나눈 나머지가 $-3(x+1)$이다. 실수 $a,b$를 구하시오.",
+        "method": "인수정리·나머지정리·대입",
         "condition": "$x^9(x^2+ax+b)$를 $(x-1)^2$으로 나눌 때 나머지가 $x-1$이다. $a,b$를 구하시오."
       },
-      "textBindingFingerprint": "dc62d560204daa7cbf9fabe4286b39ad46a1ec37f81d8684226fe800f8222075"
+      "textBindingFingerprint": "1f0bbf0a73499616ef96c3408306f442a6d5d00fdda57bbb9dca9b1bcaad2b69"
     },
     {
       "questionUid": "qid_v1_bafb14aa84f57b4e57435e1917fe2a0af201044313a4dd3a529a39cd510f8e1b",
@@ -511,7 +511,7 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "인수분해 공식",
-        "change": "치환한 이차식과 제곱의 차 공식 적용",
+        "change": "공통인 이차식을 찾아 치환하고 두 번 인수분해",
         "decisiveStep": "치환·인수분해",
         "round": 3,
         "firstUid": "qid_v1_7ffb70f5e5769c3523bd7c0311dd1429df981aaf0d3ab41835a177be366e053f",
@@ -522,11 +522,11 @@
       },
       "slotBasis": {
         "given": "다항식",
-        "goal": "$x^4-10x^2+9$를 인수분해하시오.",
+        "goal": "다항식 $x^4-2x^3-7x^2+8x+12$를 인수분해하시오.",
         "method": "치환·인수분해",
         "condition": ""
       },
-      "textBindingFingerprint": "e24711362892e6860fdaf82cec4ce16fa7d884c13c614a40eca29fd7745e84ca"
+      "textBindingFingerprint": "a5a37753cfb7e40081aced77bdf120e6a490789624d9111b1f5c8f275d93f4ff"
     },
     {
       "questionUid": "qid_v1_c97b9ebc5e9291b2eaf2b689a2410c17ca53cd4164955ebef0c01c16eccf24c8",
@@ -854,22 +854,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "인수분해의 활용",
-        "change": "기하 조건에서 한 인수의 양의 부호를 보인 뒤 다른 인수 결정",
-        "decisiveStep": "인수분해",
+        "change": "0이 될 수 없는 인수를 판별한 뒤 변의 길이 결정",
+        "decisiveStep": "인수분해·이등변삼각형",
         "round": 3,
         "firstUid": "qid_v1_e1d84b17e1b5f5966baf8822370ac9559968e24bafcb787c2438c51c02d26e50",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식_대단원학습평가_고1_유사.js",
         "otherRoundChange": "삼각형 부등식으로 인수의 부호를 정해 결론",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 인수분해·이등변삼각형 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "다항식·삼각형",
-        "goal": "양수 $p,q,r$가 삼각형의 세 변이고 $(p-q)((p+q)^2-r^2)=0$이다. 삼각형의 종류를 말하시오.",
-        "method": "인수분해",
+        "goal": "삼각형의 세 변의 길이 $p,q,r$가 $(p-q)((p+q)^2-r^2)=0$을 만족한다. 이 삼각형의 둘레가 $20$이고 $r=6$일 때 $p$를 구하시오.",
+        "method": "인수분해·이등변삼각형",
         "condition": "양수 $p,q,r$가 삼각형의 세 변이고 $(p-q)((p+q)^2-r^2)=0$이다. 삼각형의 종류를 말하시오."
       },
-      "textBindingFingerprint": "4b6a95e581bbd8ea8d4c5ac8267e3f1c63d9d1012ac0833556e395f1a6838527"
+      "textBindingFingerprint": "9dbc0d47d1a68dc37bece895d649c74b2bd22b39fcfe4eea8d31f38f80306cb1"
     }
   ]
 }

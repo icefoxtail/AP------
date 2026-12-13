@@ -3,7 +3,7 @@
   "requestId": "hs-tb-388e4834ef885dac-v1",
   "examUid": "비상_확률과통계_확률_익힘책_고2_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률_익힘책_고2_유사2.js",
-  "expectedSourceBlobSha1": "388e4834ef885dac4b59c0c29963cd6f9076b9c1",
+  "expectedSourceBlobSha1": "d889365813ce8ae75dda002c6252a0c8e11c917c",
   "expectedQuestionCount": 27,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -80,22 +80,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "확률의 덧셈정리",
-        "change": "사건 원소를 열거해 배반 판단",
-        "decisiveStep": "확률의덧셈정리·여사건",
+        "change": "배반 여부에서 사건을 정하는 경곗값 역산",
+        "decisiveStep": "배반사건·교집합",
         "round": 2,
         "firstUid": "qid_v1_ad1574d4f423dcd528d41b7f2cb3acb2bd154f0e8aa6e7e21099a8b33dc44943",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률_익힘책_고2_유사.js",
         "otherRoundChange": "집합 교집합을 확인해 배반성 판정",
-        "problemVisual": "EXEMPT — 사건 원소를 열거해 배반 판단에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 사건 원소를 열거해 배반 판단에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 사건·배수 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 배반사건·교집합 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "사건·확률·배수",
-        "goal": "$1$~$19$ 홀수 중 $A=3$의 배수, $B=10$의 약수, $C>7$인 사건에서 서로 배반인 쌍은?",
-        "method": "확률의덧셈정리·여사건",
-        "condition": ""
+        "given": "사건·배수",
+        "goal": "$1$부터 $19$까지의 홀수 중 하나를 임의로 택한다. $3$의 배수가 나오는 사건을 $A$, $10$의 약수가 나오는 사건을 $B$, $k$보다 큰 수가 나오는 사건을 $C$라 하자. $B$와 $C$가 서로 배반이고 $A$와 $C$는 서로 배반이 아니도록 하는 자연수 $k$의 최솟값을 구하시오.",
+        "method": "배반사건·교집합",
+        "condition": "자연수"
       },
-      "textBindingFingerprint": "32a55c20df58b2d67016239fa7589ca52671d1859d6fa4765bccefcfbbc37bb3"
+      "textBindingFingerprint": "79b4e38459cd9a0dd73a4100b0a0a9ad1cb2f066b86cda2024689f5d88e400b4"
     },
     {
       "questionUid": "qid_v1_091170a97212b70bf60244b37a968fe9e0f7e1a8153a46e3d278c8b0106fced0",
@@ -375,18 +375,18 @@
         "sourceDifficulty": 3,
         "l3": "확률의 기본",
         "change": "순서통계량 조건에 맞춰 표본 분할",
-        "decisiveStep": "수학적확률·개수·나머지·조합",
+        "decisiveStep": "수학적확률·조합",
         "round": 2,
         "firstUid": "qid_v1_76e8626d226cbaf03f4bb70759e8c86f7e88add1ab4d2e399ee620fcc40270f4",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률_익힘책_고2_유사.js",
         "otherRoundChange": "두 번째 순서통계량의 조합 세기",
         "problemVisual": "EXEMPT — 순서통계량 조건에 맞춰 표본 분할에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 순서통계량 조건에 맞춰 표본 분할에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 수학적확률·조합 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "사건",
         "goal": "각각 $1$부터 $14$까지의 자연수가 하나씩 적힌 카드 $14$장 중에서 네 장을 임의로 뽑는다. 적힌 수 중 두 번째로 작은 수가 $4$일 확률을 구하시오.",
-        "method": "수학적확률·개수·나머지·조합",
+        "method": "수학적확률·조합",
         "condition": ""
       },
       "textBindingFingerprint": "e7f78afbb82e5e7eaf11172d57e2ec3d367107183a898d8b2912833ed0c8846b"
@@ -434,11 +434,11 @@
       },
       "slotBasis": {
         "given": "사건·확률",
-        "goal": "서로 배반 $A,B, P(B)=2P(A), P(A^c\\cup B)=5/7$일 때 $P(A\\cup B)$는?",
+        "goal": "두 사건 $A,B$는 서로 배반이고 $P(B)=2P(A)$이다. $P(A\\cup B)=\\dfrac67$일 때 $P(A^c\\cup B)$를 구하시오.",
         "method": "확률의덧셈정리·여사건·합집합",
         "condition": ""
       },
-      "textBindingFingerprint": "815a0ce6249993a2368ef38fa617756db3c960f1d4e76cefd3b36957da2a071d"
+      "textBindingFingerprint": "ff0ad67fcfa2616e9c411687a69f1ac27298288e33d7b9424d0afe0fa3d819bf"
     },
     {
       "questionUid": "qid_v1_ba08babc51a7c5f8353abbe890cba123edc2bd50fa3918cbc694a0aeef7580d6",
@@ -718,18 +718,18 @@
         "sourceDifficulty": 4,
         "l3": "확률의 기본",
         "change": "각 지목 배치별 금지 선택을 세어 여사건 계산",
-        "decisiveStep": "수학적확률·개수·나머지·조합",
+        "decisiveStep": "수학적확률·포함배제의원리·조합",
         "round": 2,
         "firstUid": "qid_v1_9ec33d31d704dd4a398e9e1919830546b3dda8633ac10b1f3ff446038e8987b5",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률_익힘책_고2_유사.js",
         "otherRoundChange": "지목 패턴에 따라 상호 지목 여부 분류",
         "problemVisual": "EXEMPT — 각 지목 배치별 금지 선택을 세어 여사건 계산에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 각 지목 배치별 금지 선택을 세어 여사건 계산에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 수학적확률·포함배제의원리·조합 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "사건",
         "goal": "세 명씩 두 팀의 각 사람이 상대 팀에서 한 명씩 서로 독립적으로 무작위 지목한다. 서로 지목하는 쌍이 하나 이상일 확률을 구하시오.",
-        "method": "수학적확률·개수·나머지·조합",
+        "method": "수학적확률·포함배제의원리·조합",
         "condition": ""
       },
       "textBindingFingerprint": "b18db27dcb862127cf13abe72b9d510252b468bfd216a11562164c7793c1089d"
@@ -1270,7 +1270,7 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "조건부확률",
-        "change": "검사 결과에 대한 베이즈 정리",
+        "change": "인공지능 판정 중 오분류 비율을 조건부확률로 구하기",
         "decisiveStep": "조건부확률·확률의곱셈정리",
         "round": 2,
         "firstUid": "qid_v1_53ca2158e8163fae7ad13d89202df826ee249ebd92f54da2daf2310b8999b1a0",
@@ -1281,11 +1281,11 @@
       },
       "slotBasis": {
         "given": "조건부확률",
-        "goal": "글의 $40$%는 $AI$ 작성이며 분류 민감도 $0.75$, 사람 글의 위양성률 $0.1$이다. $AI$ 판정 시 실제 $AI$일 확률은?",
+        "goal": "어느 분류기는 인공지능이 쓴 글의 $75\\%$와 사람이 쓴 글의 $10\\%$를 인공지능의 글로 판정한다. 전체 글 중 인공지능이 쓴 글이 $40\\%$이다. 임의로 고른 글이 인공지능의 글로 판정되었을 때, 실제로는 사람이 쓴 글일 확률을 구하시오.",
         "method": "조건부확률·확률의곱셈정리",
         "condition": ""
       },
-      "textBindingFingerprint": "5667f633417d47d9ac3f58ab221460ee1c5d8a7fb8846d4c14d316f54a83bbf5"
+      "textBindingFingerprint": "5a35f6ad8cc02c2bbeb50e990d1fd5a0d3cad98431667f1b1f59a7228f27e78b"
     },
     {
       "questionUid": "qid_v1_ac1993acb53f1a550e2e7b1b10dc727e86d4d2b7e8ffada7622aad775a534fbe",

@@ -125,15 +125,15 @@
         "sourceDifficulty": 2,
         "l3": "직선과 평면",
         "change": "사각뿔 꼭짓점 조합에서 공면 중복을 제외",
-        "decisiveStep": "평면·위치관계",
-        "problemVisual": "EXEMPT — 공간·직선만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 평면·위치관계 과정이 식에 드러난다."
+        "decisiveStep": "평면·조합",
+        "problemVisual": "EXEMPT — 각뿔·꼭짓점 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 평면·조합 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "공간·직선·평면",
+        "given": "각뿔·꼭짓점",
         "goal": "사각뿔의 다섯 꼭짓점 중 세 점을 골라 정할 수 있는 서로 다른 평면은 몇 개인가?",
-        "method": "평면·위치관계·조합",
-        "condition": "사각뿔의 다섯 꼭짓점 중 세 점을 골라 정할 수 있는 서로 다른 평면은 몇 개인가?"
+        "method": "평면·조합",
+        "condition": ""
       },
       "textBindingFingerprint": "4e43842dc11ae0457535f5f32302c89efabfeb5f209bd20afbdcf31b6c1e5040"
     },
@@ -445,15 +445,15 @@
         "sourceDifficulty": 3,
         "l3": "이면각",
         "change": "두 평면의 법선벡터 내적으로 이면각 코사인 계산",
-        "decisiveStep": "정사영·삼각비",
+        "decisiveStep": "정사영·삼각비·근호",
         "problemVisual": "BENEFICIAL — 정육면체의 꼭짓점과 모서리 CD의 중점 M 및 선분 BG, GM, BM",
-        "solutionVisual": "EXEMPT — 정사영·삼각비 과정이 식에 드러난다.",
+        "solutionVisual": "EXEMPT — 정사영·삼각비·근호 과정을 식으로 확인할 수 있다.",
         "problemPlan": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사.plans/q09-problem.plan.json"
       },
       "slotBasis": {
         "given": "평면·공간·중점",
         "goal": "정육면체의 한 변 길이가 $2$이고 $M$은 $CD$의 중점이다. 평면 $BGM$과 밑면 $ABCD$가 이루는 각의 코사인을 구하시오.",
-        "method": "정사영·삼각비·로그·근호",
+        "method": "정사영·삼각비·근호",
         "condition": ""
       },
       "textBindingFingerprint": "432f73480c26d3fb36d3fbc44720726a0569d5dddceeddc447160cbbc70dd23c"
@@ -499,7 +499,7 @@
       "slotBasis": {
         "given": "평면·정사영·중점",
         "goal": "직사각형 $ABCD$를 대각선 $BD$를 따라 접어 $A$를 이동시켰더니 평면 $BCD$에 내린 $A$의 정사영이 $CD$의 중점 $H$가 되었다. 두 평면 $ABD,BCD$가 이루는 각의 코사인을 구하시오.",
-        "method": "정사영·코사인·로그",
+        "method": "정사영·코사인",
         "condition": ""
       },
       "textBindingFingerprint": "22bdddab902b001fdb8706847f4b60797914deb69ecbc9cf539eb14b3fb4b406"

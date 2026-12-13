@@ -370,7 +370,7 @@ window.questionBank = [
     "content": "자연수 $n$에 대해 $\\lim_{x\\to3}\\dfrac{x^n-2x^2-9}{x^2-9}=a$가 유한한 값으로 존재할 때 $n,a$를 구하시오.",
     "choices": [],
     "answer": "$n=3,\\ a=\\dfrac52$",
-    "solution": "유한한 극한이 있으려면 분자도 $x=3$에서 0이어야 한다. $3^n=27$이므로 $n=3$이다. 분자와 분모가 모두 0이므로 인수분해하거나 도함수 비를 이용하면 극한은 $(3x^2-4x)_{x=3}/(2x)_{x=3}=\\dfrac{15}{6}=\\dfrac{5}{2}$이다.",
+    "solution": "$x\\to3$일 때 분모가 $0$으로 가므로 유한한 극한이 존재하려면 $3^n-18-9=0$이어야 한다. 따라서 $n=3$이다. 이때 $x^3-2x^2-9=(x-3)(x^2+x+3)$이고 $x^2-9=(x-3)(x+3)$이다. $x\\ne3$에서 공통인수를 약분하면 $a=\\displaystyle\\lim_{x\\to3}\\dfrac{x^2+x+3}{x+3}=\\dfrac{15}6=\\dfrac52$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-03",

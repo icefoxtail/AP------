@@ -3,7 +3,7 @@
   "requestId": "hs-tb-8854f82fdf639c72-v1",
   "examUid": "비상_확률과통계_조건부확률_중단원학습점검_고2_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_조건부확률_중단원학습점검_고2_유사2.js",
-  "expectedSourceBlobSha1": "8854f82fdf639c7271dea2d179f96e75ab1abd0f",
+  "expectedSourceBlobSha1": "bb1ac77a1bb8eede1d3974f51818b2ce0e5da611",
   "expectedQuestionCount": 17,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -445,13 +445,13 @@
       "after": {
         "curriculum": "2022",
         "standardCourse": "확률과 통계",
-        "standardUnitKey": "H22-PS-03",
-        "standardUnit": "확률의 뜻과 활용",
-        "subUnitKey": "H22-PS-03-PROBABILITY_BASIC",
-        "subUnit": "확률의 뜻과 계산",
-        "rpmPrimaryRecordId": "H2-PS-RPM-042",
-        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "standardUnitKey": "H22-PS-04",
+        "standardUnit": "조건부확률",
+        "subUnitKey": "H22-PS-04-CONDITIONAL_PROBABILITY",
+        "subUnit": "조건부확률의 계산과 활용",
+        "rpmPrimaryRecordId": "H2-PS-RPM-048",
+        "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+        "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
         "difficultyBucket": 3,
         "crossConceptKeys": [],
         "conditionKeys": [],
@@ -468,23 +468,23 @@
       "experience": {
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
-        "l3": "확률의 기본",
-        "change": "사건 집합의 교집합",
-        "decisiveStep": "확률의곱셈정리·독립사건·교집합",
+        "l3": "사건의 독립",
+        "change": "독립 조건으로 가능한 눈 역산",
+        "decisiveStep": "확률의곱셈정리·교집합·독립사건",
         "round": 2,
         "firstUid": "qid_v1_c69ecdb3217a4c598c808ae5cb709cd63ad92dc9aa84ffacc442c0b2d265451e",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_조건부확률_중단원학습점검_고2_유사.js",
-        "otherRoundChange": "주사위 사건 원소별 교집합",
-        "problemVisual": "EXEMPT — 사건 집합의 교집합에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 사건 집합의 교집합에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "otherRoundChange": "사건의 독립 조건을 직접 판정하거나 역으로 이용하기",
+        "problemVisual": "EXEMPT — 사건·확률 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 확률의곱셈정리·교집합·독립사건 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "독립사건·확률·사건",
-        "goal": "주사위 한 번에서 A={$1,3,5$}, B={$5,6$}, C={$2,4,6$}이다. $A\\cap B$와 $B\\cap C$를 구하시오.",
-        "method": "확률의곱셈정리·독립사건·교집합",
+        "given": "사건·확률",
+        "goal": "공정한 주사위 한 개를 한 번 던져 나온 눈이 홀수인 사건을 $A$라 하자. 나온 눈이 $5$ 또는 $k$인 사건 $B$가 $A$와 독립이 되도록 하는 $1$ 이상 $4$ 이하의 자연수 $k$를 모두 구하시오.",
+        "method": "확률의곱셈정리·교집합·독립사건",
         "condition": ""
       },
-      "textBindingFingerprint": "ad8bf48d684b2623504296a4345123359ebc2781e8350b4c7f12d5d22f94d730"
+      "textBindingFingerprint": "1b7cc5607aba8f7065b92193725853dbba5fe7e09637d4669eb6a1ab7c8c5f20"
     },
     {
       "questionUid": "qid_v1_c4de76fd445f9a94574e56a794cb9c8cd42fd0e7115d5f105c62a6b959310a22",
@@ -839,11 +839,11 @@
         "firstUid": "qid_v1_0a7bda39cb03a84a2b03e7137edb627bf40cee57db30edd3eb01dbcf6f25d7ed",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_조건부확률_중단원학습점검_고2_유사.js",
         "otherRoundChange": "베이즈 정리",
-        "problemVisual": "EXEMPT — 베이즈 정리로 사후확률에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "problemVisual": "EXEMPT — 사건·조건부확률 조건이 발문에 주어져 있다.",
         "solutionVisual": "EXEMPT — 베이즈 정리로 사후확률에 필요한 관계가 풀이의 식과 조건에 제시됨"
       },
       "slotBasis": {
-        "given": "조건부확률·로그",
+        "given": "사건·조건부확률",
         "goal": "질환 유병률 $10$%, 민감도 $90$%, 정상인의 위양성률 $5$%인 검사에서 양성일 때 실제 환자일 확률은?",
         "method": "조건부확률·확률의곱셈정리",
         "condition": ""

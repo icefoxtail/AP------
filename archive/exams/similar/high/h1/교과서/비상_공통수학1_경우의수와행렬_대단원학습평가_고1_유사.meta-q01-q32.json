@@ -3,7 +3,7 @@
   "requestId": "hs-tb-b1dc8cc00a0229de-v1",
   "examUid": "비상_공통수학1_경우의수와행렬_대단원학습평가_고1_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_대단원학습평가_고1_유사.js",
-  "expectedSourceBlobSha1": "b1dc8cc00a0229de20913bffc3b9d9ba2fac9868",
+  "expectedSourceBlobSha1": "a4dda45f5059a8fc65b7ccfc9cf1df9f8ebcb557",
   "expectedQuestionCount": 32,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -1076,14 +1076,14 @@
         "sourceDifficulty": 3,
         "l3": "행렬의 성질",
         "change": "곱이 영행렬이 되는 조건을 성분식으로 세우기",
-        "decisiveStep": "계수비교",
-        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 계수비교 과정이 식에 드러난다."
+        "decisiveStep": "행렬곱·성분",
+        "problemVisual": "EXEMPT — 행렬·영행렬 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 행렬곱·성분 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "행렬",
+        "given": "행렬·영행렬",
         "goal": "등식 $\\begin{pmatrix}x&1\\\\2&1\\end{pmatrix}\\begin{pmatrix}1&3\\\\-2&-6\\end{pmatrix}=O$를 만족시키는 실수 $x$의 값을 구하시오.",
-        "method": "계수비교·내적",
+        "method": "행렬곱·성분",
         "condition": "등식 $\\begin{pmatrix}x&1\\\\2&1\\end{pmatrix}\\begin{pmatrix}1&3\\\\-2&-6\\end{pmatrix}=O$를 만족시키는 실수 $x$의 값을 구하시오."
       },
       "textBindingFingerprint": "5aab7f60f3e1573bec50bf6d6526c7218d51f31b7854c2e74200bcfe2d8da2b4"
@@ -1481,17 +1481,17 @@
         "sourceDifficulty": 3,
         "l3": "행렬의 연산",
         "change": "선형성으로 입력벡터의 선형결합 상을 계산",
-        "decisiveStep": "행렬곱",
-        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 행렬곱 과정이 식에 드러난다."
+        "decisiveStep": "행렬곱·실수배·분배법칙",
+        "problemVisual": "EXEMPT — 행렬 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 행렬곱·실수배·분배법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "행렬",
-        "goal": "선형변환 $T$가 $T\\begin{pmatrix}2\\\\0\\end{pmatrix}=\\begin{pmatrix}1\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}2\\\\6\\end{pmatrix}=\\begin{pmatrix}5\\\\2\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}2\\\\3\\end{pmatrix}$을 구하시오.",
-        "method": "행렬곱",
+        "goal": "$2\\times2$ 행렬 $T$가 $T\\begin{pmatrix}2\\\\0\\end{pmatrix}=\\begin{pmatrix}1\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}2\\\\6\\end{pmatrix}=\\begin{pmatrix}5\\\\2\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}2\\\\3\\end{pmatrix}$을 구하시오.",
+        "method": "행렬곱·실수배·분배법칙",
         "condition": "선형변환 $T$가 $T\\begin{pmatrix}2\\\\0\\end{pmatrix}=\\begin{pmatrix}1\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}2\\\\6\\end{pmatrix}=\\begin{pmatrix}5\\\\2\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}2\\\\3\\end{pmatrix}$을 구하시오."
       },
-      "textBindingFingerprint": "d1943bb07730a011ab7f69146bed44d60ddd94646be0bd259b1289417078b7f3"
+      "textBindingFingerprint": "3b98d4dffa39daf34b0d938b43acd12b8cb14fda7bac290936e2256d16f676ff"
     }
   ]
 }

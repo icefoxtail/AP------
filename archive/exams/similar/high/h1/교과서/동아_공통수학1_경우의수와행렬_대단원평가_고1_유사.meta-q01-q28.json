@@ -3,7 +3,7 @@
   "requestId": "hs-tb-a9b2cbb88f2cad66-v1",
   "examUid": "동아_공통수학1_경우의수와행렬_대단원평가_고1_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_경우의수와행렬_대단원평가_고1_유사.js",
-  "expectedSourceBlobSha1": "a9b2cbb88f2cad6602a49873b82a2e2e952d1fd8",
+  "expectedSourceBlobSha1": "ad73cc0956afa375dd9c9a909e4b8b881955527a",
   "expectedQuestionCount": 28,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -712,14 +712,14 @@
         "sourceDifficulty": 2,
         "l3": "순열",
         "change": "대칭수의 범위를 4자리와 5자리로 바꾸어 앞 절반의 선택으로 계수함",
-        "decisiveStep": "내분",
+        "decisiveStep": "경우분류·곱의법칙·합의법칙",
         "problemVisual": "EXEMPT — 자연수만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 내분 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 경우분류·곱의법칙·합의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "자연수",
         "goal": "1000보다 크고 100000보다 작은 자연수 중 앞에서 읽어도 뒤에서 읽어도 같은 수의 개수를 구하는 과정을 서술하시오.",
-        "method": "내분·나머지",
+        "method": "경우분류·곱의법칙·합의법칙",
         "condition": "1000보다 크고 100000보다 작은 자연수 중 앞에서 읽어도 뒤에서 읽어도 같은 수의 개수를 구하는 과정을 서술하시오."
       },
       "textBindingFingerprint": "8f7cc59df9c49a10c64e79b5f2df485f8026cb85d335aa243cce582057174fde"
@@ -757,17 +757,17 @@
         "sourceDifficulty": 3,
         "l3": "순열",
         "change": "해설의 순서쌍 배치를 바로 세어 정답 수정",
-        "decisiveStep": "내분",
+        "decisiveStep": "곱의법칙·조합",
         "problemVisual": "EXEMPT — 정수만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 내분 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 곱의법칙·조합 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "정수",
-        "goal": "서로 다른 네 숫자 $a,b,c,d$를 0부터 9까지에서 택해 네 자리 수를 만든다. $(a-b)(c-d)>0$인 수의 개수를 구하는 과정을 서술하시오.",
-        "method": "내분·나머지",
+        "goal": "$0$부터 $9$까지의 숫자 중 서로 다른 네 개를 골라 천의 자리부터 차례로 $a,b,c,d$인 네 자리 자연수를 만든다. $(a-b)(c-d)>0$을 만족하는 자연수의 개수를 구하는 과정을 서술하시오.",
+        "method": "곱의법칙·조합",
         "condition": "서로 다른 네 숫자 $a,b,c,d$를 0부터 9까지에서 택해 네 자리 수를 만든다. $(a-b)(c-d)>0$인 수의 개수를 구하는 과정을 서술하시오."
       },
-      "textBindingFingerprint": "cc49e191feb93008becd6b61ee635b5efca567e8b068b30bd3b1eff06dde825f"
+      "textBindingFingerprint": "0f84381ba3fb8ff1661c8006f26fbc4b7fd6a603575f83668f5260fec03b3026"
     },
     {
       "questionUid": "qid_v1_3ca73fe442916c2cb191c6cab8e450e901c28f24d8487f95d6fd09a2d4665d06",
@@ -1258,11 +1258,11 @@
       },
       "slotBasis": {
         "given": "행렬·성분",
-        "goal": "두 지점에 보내는 성인·청소년 인원 행렬이 $P=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$이고 성인·청소년 1인당 이용료 행렬이 $Q=\\begin{pmatrix}4000&2500\\\\6000&3500\\end{pmatrix}$이다. 두번째 지점의 A 이용료 총액은 $QP$의 어느 성분인가?",
+        "goal": "인원 행렬 $P=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$의 행은 차례로 성인, 청소년을 나타내고 열은 차례로 첫 번째 지점, 두 번째 지점을 나타낸다. 일인당 요금 행렬 $Q=\\begin{pmatrix}4000&2500\\\\6000&3500\\end{pmatrix}$의 행은 차례로 $A,B$ 코스, 열은 차례로 성인, 청소년을 나타낸다. 두 번째 지점의 $A$ 코스 이용료 총액은 $QP$의 어느 성분인가?",
         "method": "행렬곱·성분",
         "condition": ""
       },
-      "textBindingFingerprint": "8d53d6bceebb8c95a746abc6e4915a0ddc93f74146e3354f5d4d6593c6d54c60"
+      "textBindingFingerprint": "932dc0244c3a1e877666075bacf16534b6d3d1abc654d887ff3ea2f8120858c4"
     },
     {
       "questionUid": "qid_v1_b145610661513332744dfd4775616d24ae931d3ac134fffb5c96997cf26e740d",

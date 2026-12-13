@@ -3,7 +3,7 @@
   "requestId": "hs-tb-eda8c05afddb027a-v1",
   "examUid": "비상_기하_이차곡선_대단원학습평가_고2_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_대단원학습평가_고2_유사2.js",
-  "expectedSourceBlobSha1": "eda8c05afddb027abeda89dcd9fbadb999a69c79",
+  "expectedSourceBlobSha1": "d5752c85c7fc5daad439fe01f08294d98d50a240",
   "expectedQuestionCount": 13,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -243,9 +243,9 @@
         "standardUnit": "이차곡선",
         "subUnitKey": "H22-GE-01-CORE",
         "subUnit": "이차곡선 핵심 개념",
-        "rpmPrimaryRecordId": "H2-GEO-RPM-116",
+        "rpmPrimaryRecordId": "H2-GEO-RPM-110",
         "problemTypeKey": "PT_GEO_ELLIPSE",
-        "templateKey": "TPL_GEO_ELLIPSE_FOCAL",
+        "templateKey": "TPL_GEO_ELLIPSE_STANDARD_EQUATION",
         "difficultyBucket": 3,
         "crossConceptKeys": [],
         "conditionKeys": [],
@@ -263,22 +263,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "타원",
-        "change": "중점 좌표와 거리 조건으로 원 자취",
-        "decisiveStep": "초점·장축·중점",
+        "change": "내분점의 자취에서 두 축 길이의 차 구하기",
+        "decisiveStep": "내분·거리·타원",
         "round": 2,
         "firstUid": "qid_v1_9972373c5c2ea4a872e9042db178d6c9ef3d296361d973072d551ad1f4e79df9",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_대단원학습평가_고2_유사.js",
         "otherRoundChange": "선분 길이를 중점 좌표로 변환",
-        "problemVisual": "EXEMPT — 중점 좌표와 거리 조건으로 원 자취에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 중점 좌표와 거리 조건으로 원 자취에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 좌표축·내분·길이 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 내분·거리·타원 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "타원·중점",
-        "goal": "$x$축 위 $A, y$축 위 $B$가 $AB=12$이고 $P$는 $AB$ 중점이다. 제$1$사분면에서 $P$의 자취 방정식을 구하시오.",
-        "method": "초점·장축·중점",
+        "given": "좌표축·내분·길이",
+        "goal": "$x$축 위의 점 $A$와 $y$축 위의 점 $B$가 $AB=12$를 만족하며 움직인다. 선분 $AB$를 $1:2$로 내분하는 점 $P$의 자취인 타원의 장축과 단축의 길이의 차를 구하시오.",
+        "method": "내분·거리·타원",
         "condition": ""
       },
-      "textBindingFingerprint": "b3958b655b2da301e6da7723c9e9f0b63498f587278c580338812717510e2267"
+      "textBindingFingerprint": "abd77ba5949d8f1aa7d35d9ccbb8a14a7bfd7d85c235aa0fef7f50d9c7eeee8f"
     },
     {
       "questionUid": "qid_v1_1bf3b18cee36acff9f6e0433c1ac68fdaa3ef035e07f2a871a395c78874958c0",
@@ -509,18 +509,18 @@
         "sourceDifficulty": 2,
         "l3": "타원",
         "change": "두 곡선 연립 후 수선 길이 합 계산",
-        "decisiveStep": "초점·장축·근호·대입",
+        "decisiveStep": "대입·거리",
         "round": 2,
         "firstUid": "qid_v1_e26f8fc0c07326da05702c6e04a1e066c860fea6bd718e28257d1bf8922ba200",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_이차곡선_대단원학습평가_고2_유사.js",
         "otherRoundChange": "직접 교점 계산 없이 두 초점 이용",
         "problemVisual": "EXEMPT — 두 곡선 연립 후 수선 길이 합 계산에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 두 곡선 연립 후 수선 길이 합 계산에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 대입·거리 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "타원·포물선·교점",
         "goal": "타원 $x^2/12+y^2/6=1$과 포물선 $y^2=2x$의 제$1$사분면 교점 $P$를 구하고, $x=-1$에 내린 수선의 발 $Q$와 $A=(-1,0)$에 대해 $AP+PQ$를 구하시오.",
-        "method": "초점·장축·근호·대입",
+        "method": "대입·거리",
         "condition": ""
       },
       "textBindingFingerprint": "74701d4a15a23e1fa1612830ac2fd51eb9ad34fb88724eef16cfb9da604e704e"

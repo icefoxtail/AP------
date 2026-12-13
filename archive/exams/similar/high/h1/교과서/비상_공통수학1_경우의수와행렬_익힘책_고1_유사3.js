@@ -462,7 +462,7 @@ window.questionBank = [
       "경우의 수",
       "유사 3회"
     ],
-    "content": "서로 다른 학생 $10$명을 $3$명,$3$명,$4$명 세 조로 나누는 방법 수를 구하시오.",
+    "content": "서로 다른 학생 $10$명을 $3$명, $3$명, $4$명으로 세 조로 나누는 방법의 수를 구하시오. 단, 조에 따로 이름을 붙이지 않는다.",
     "choices": [],
     "answer": "$2100$",
     "solution": "먼저 $4$명 조를 $\\binom{10}4=210$가지로 고른다. 남은 $6$명을 $3$명씩 둘로 나누는 방법은 $\\binom63/2=10$가지다. 두 $3$명 조는 서로 구별되지 않으므로 총 $2100$이다.",
@@ -825,7 +825,7 @@ window.questionBank = [
     "content": "$A=\\begin{pmatrix}1&3\\\\2&6\\end{pmatrix}$, $B=\\begin{pmatrix}a&2\\\\b&c\\end{pmatrix}$이고 $AB=O$이며 $a=4$일 때 $b,c$를 구하시오.",
     "choices": [],
     "answer": "$b=-\\frac43,\\ c=-\\frac23$",
-    "solution": "첫째 행의 각 열 내적에서 $a+3b=0$, $2+3c=0$. $a=4$를 넣어 $b=-4/3,c=-2/3$이다. 둘째 행은 첫째 행의 $2$배이므로 나머지도 $0$이다.",
+    "solution": "$AB$의 첫째 행의 두 성분이 $0$이므로 $a+3b=0$, $2+3c=0$이다. $a=4$를 대입하면 $b=-\\dfrac43$, $c=-\\dfrac23$이다. $A$의 둘째 행은 첫째 행의 $2$배이므로 $AB$의 둘째 행의 두 성분도 $0$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",
@@ -978,16 +978,16 @@ window.questionBank = [
       "행렬과 그 연산 핵심 개념",
       "유사 3회"
     ],
-    "content": "제품 $M,N$의 원가와 판매가가 각각 $(2,5), (4,7)$천 원이다. 상반기 판매량이 $8$만, $10$만 개일 때 총이익을 나타내는 행렬식은?",
+    "content": "제품 $M$의 한 개당 원가와 판매가는 각각 $2$천 원, $5$천 원이고, 제품 $N$은 각각 $4$천 원, $7$천 원이다. 상반기에 $M$을 $8$만 개, $N$을 $10$만 개 판매하였다. 총이익을 천만 원 단위로 나타낸 식은?",
     "choices": [
       "$[5\\ 7]\\begin{pmatrix}8\\\\10\\end{pmatrix}$",
       "$[3\\ 3]\\begin{pmatrix}8\\\\10\\end{pmatrix}$",
       "$[2\\ 4]\\begin{pmatrix}8\\\\10\\end{pmatrix}$",
-      "$[3\\ 3]\\begin{pmatrix}10\\\\8\\end{pmatrix}$",
+      "$\\begin{pmatrix}5&3\\end{pmatrix}\\begin{pmatrix}8\\\\10\\end{pmatrix}$",
       "$[2\\ 4]\\begin{pmatrix}10\\\\8\\end{pmatrix}$"
     ],
     "answer": "②",
-    "solution": "제품별 이익은 $3$천 원씩이므로 $[3\\ 3]$에 판매량 열벡터 $[8\\ 10]^T$를 곱한다. 정답은 ②이다.",
+    "solution": "제품 한 개당 이익은 $M$이 $5-2=3$천 원, $N$이 $7-4=3$천 원이다. 총이익은 천만 원 단위로 $3\\cdot8+3\\cdot10=54$이다. 제품별 이익과 판매량을 이 순서로 곱한 식은 ②이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",

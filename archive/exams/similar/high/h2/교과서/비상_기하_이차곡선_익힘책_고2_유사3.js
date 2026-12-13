@@ -568,10 +568,10 @@ window.questionBank = [
       "이차곡선 핵심 개념",
       "유사 3회"
     ],
-    "content": "쌍곡선 $y^2/25-x^2/144=1$에서 두 초점거리 차 절댓값은?",
+    "content": "쌍곡선 $\\dfrac{y^2}{25}-\\dfrac{x^2}{144}=1$의 두 초점을 $F,F'$이라 하자. 쌍곡선 위의 점 $P$에 대하여 $PF:PF'=2:3$일 때 삼각형 $PFF'$의 가장 긴 변의 길이를 구하시오.",
     "choices": [],
-    "answer": "$10$",
-    "solution": "주축 반길이 $a=5$라 거리 차는 $2a=10$.",
+    "answer": "$30$",
+    "solution": "$PF=2t$, $PF'=3t$로 놓으면 쌍곡선의 정의에서 $t=|PF'-PF|=10$이다. 따라서 두 길이는 $20,30$이다. 또 $FF'=2\\sqrt{25+144}=26$이므로 가장 긴 변의 길이는 $30$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-01",

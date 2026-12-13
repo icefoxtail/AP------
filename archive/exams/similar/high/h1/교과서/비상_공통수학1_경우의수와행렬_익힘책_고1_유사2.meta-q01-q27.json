@@ -3,7 +3,7 @@
   "requestId": "hs-tb-759f28e4917045f2-v1",
   "examUid": "비상_공통수학1_경우의수와행렬_익힘책_고1_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사2.js",
-  "expectedSourceBlobSha1": "759f28e4917045f24483282c333259d3f78d7b64",
+  "expectedSourceBlobSha1": "ff68f6c7b7762addcbb9a271839252195837622b",
   "expectedQuestionCount": 27,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -473,21 +473,21 @@
         "sourceDifficulty": 2,
         "l3": "순열",
         "change": "첫 글자별 블록으로 순위를 나누고 내부 순위 계산",
-        "decisiveStep": "순열·나머지·로그",
+        "decisiveStep": "순열·곱의법칙·합의법칙",
         "round": 2,
         "firstUid": "qid_v1_1375d0d28f313c279206886c23631f4019fd1c9730828c94a42ab65af36d7fde",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사.js",
         "otherRoundChange": "첫 문자 블록 크기를 빼고 남은 순위를 마지막 배열로 대응",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 순열·곱의법칙·합의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "순열",
-        "goal": "문자 $a,b,c,d,e$를 한 번씩 사용해 만든 문자열을 사전식으로 나열할 때 $105$번째 문자열을 구하시오.",
-        "method": "순열·나머지·로그",
+        "goal": "서로 다른 다섯 문자 $a,b,c,d,e$를 한 번씩 사용하여 만든 문자열을 사전식으로 나열한다. 문자열 $dcabe$는 몇 번째인가?",
+        "method": "순열·곱의법칙·합의법칙",
         "condition": "문자 $a,b,c,d,e$를 한 번씩 사용해 만든 문자열을 사전식으로 나열할 때 $105$번째 문자열을 구하시오."
       },
-      "textBindingFingerprint": "08b18626e6c286c1806ac822da5c4f53829802d33ab8a5ed349c075cefb6e404"
+      "textBindingFingerprint": "6df09854ed818d8957ef5ebcb8e44dfa64bfafc0b04edf72b405f114fdfe9212"
     },
     {
       "questionUid": "qid_v1_235f2197c196d028550f18bd27d73488b5e25bc0d7dc8c7793592175f7a81c10",
@@ -1120,11 +1120,11 @@
       },
       "slotBasis": {
         "given": "행렬·성분",
-        "goal": "$A=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}$, $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$일 때 $A^2-B^2$의 모든 성분의 합을 구하시오.",
+        "goal": "$A=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}$, $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$일 때 $(A+B)^2$의 모든 성분의 합을 구하시오.",
         "method": "행렬·성분·행렬곱",
         "condition": "$A=\\begin{pmatrix}1&-1\\\\0&2\\end{pmatrix}$, $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$일 때 $A^2-B^2$의 모든 성분의 합을 구하시오."
       },
-      "textBindingFingerprint": "972371496793980a21ae595cfebc50d7b40664cac89bdc8146d2a1e160be9027"
+      "textBindingFingerprint": "f4f7046ea7a9a1a1d1d405a6a2a9a114593d66ff4da222302b3a23f622537a7d"
     },
     {
       "questionUid": "qid_v1_8d9546ed6a00f372425ba1cbbc7eb6b54f5fb99515492813e14ec36f38a2bfab",
@@ -1159,18 +1159,18 @@
         "sourceDifficulty": 2,
         "l3": "행렬의 성질",
         "change": "영행렬 곱의 독립 성분 조건을 미지수에 적용",
-        "decisiveStep": "계수비교·연립방정식·내적",
+        "decisiveStep": "행렬곱·성분·영행렬",
         "round": 2,
         "firstUid": "qid_v1_5ced947b1ac70f2b361cb9129ded8838cff32da6aeb3590895f1b10797b8477e",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사.js",
         "otherRoundChange": "행렬의 종속된 행을 활용해 곱이 영행렬인 조건 구성",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 행렬곱·성분·영행렬 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "행렬",
         "goal": "$A=\\begin{pmatrix}1&-2\\\\2&-4\\end{pmatrix}$, $B=\\begin{pmatrix}a&-1\\\\2&b\\end{pmatrix}$이고 $AB=O$일 때 $a,b$를 구하시오.",
-        "method": "계수비교·연립방정식·내적",
+        "method": "행렬곱·성분·영행렬",
         "condition": "$A=\\begin{pmatrix}1&-2\\\\2&-4\\end{pmatrix}$, $B=\\begin{pmatrix}a&-1\\\\2&b\\end{pmatrix}$이고 $AB=O$일 때 $a,b$를 구하시오."
       },
       "textBindingFingerprint": "d0ec14152e397b0ba259630bd45d89bda66f1a01c9f3ef6f8b9929ca3615efe5"
@@ -1365,11 +1365,11 @@
       },
       "slotBasis": {
         "given": "행렬·성분",
-        "goal": "제품 $A,B$의 한 개당 원가와 판매가가 각각 $(3,4), (1,2)$천 원이고 하반기 판매량이 각각 $12,13$만 개이다. 하반기 총이익을 나타내는 식은?",
+        "goal": "제품 $A$의 한 개당 원가와 판매가는 각각 $3$천 원, $4$천 원이고, 제품 $B$는 각각 $1$천 원, $2$천 원이다. 하반기에 $A$를 $12$만 개, $B$를 $13$만 개 판매하였다. 총이익을 천만 원 단위로 나타낸 식은?",
         "method": "행렬곱",
         "condition": "제품 $A,B$의 한 개당 원가와 판매가가 각각 $(3,4), (1,2)$천 원이고 하반기 판매량이 각각 $12,13$만 개이다. 하반기 총이익을 나타내는 식은?"
       },
-      "textBindingFingerprint": "0fa0926ffade30de75b5af9732c8fd2f3c194519c3fb889f71fe4ef22f2097cd"
+      "textBindingFingerprint": "38c4a472b8b34598797d5cc33774e0af3d3b3d6df3958fcaf1869dc851a70d85"
     }
   ]
 }

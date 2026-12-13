@@ -79,7 +79,7 @@
         "l3": "미분계수",
         "change": "평균변화율로 매개변수를 결정한 뒤 도함수에 대입",
         "decisiveStep": "함숫값·평균변화율·도함수·방정식",
-        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "problemVisual": "EXEMPT — 다항함수·닫힌구간·평균변화율 조건이 발문에 주어져 있다.",
         "solutionVisual": "EXEMPT — 함숫값·평균변화율 과정이 식에 드러난다."
       },
       "registrationRequired": {
@@ -90,7 +90,7 @@
         "standardUnitKey": "H22-M1-03"
       },
       "slotBasis": {
-        "given": "자연수·닫힌구간·평균변화율",
+        "given": "다항함수·닫힌구간·평균변화율",
         "goal": "$f(x)=2x^2+ax+3$의 $[-1,1]$ 평균변화율이 $3$이다. $x=a$에서의 미분계수를 구하시오.",
         "method": "함숫값·평균변화율·도함수·방정식",
         "condition": "$f(x)=2x^2+ax+3$의 $[-1,1]$ 평균변화율이 $3$이다. $x=a$에서의 미분계수를 구하시오."
@@ -535,14 +535,14 @@
         "sourceDifficulty": 2,
         "l3": "미분계수",
         "change": "극한의 존재로 자연수 지수를 결정하고 미분계수 비 계산",
-        "decisiveStep": "극한·미분계수",
-        "problemVisual": "EXEMPT — 미분계수·함수만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 극한·미분계수 과정이 식에 드러난다."
+        "decisiveStep": "극한·인수분해",
+        "problemVisual": "EXEMPT — 극한·다항함수 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 극한·인수분해 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "미분계수·함수·극한",
+        "given": "극한·다항함수",
         "goal": "자연수 $n$에 대해 $\\lim_{x\\to3}\\dfrac{x^n-2x^2-9}{x^2-9}=a$가 유한한 값으로 존재할 때 $n,a$를 구하시오.",
-        "method": "극한·미분계수·인수분해·도함수",
+        "method": "극한·인수분해",
         "condition": "자연수 $n$에 대해 $\\lim_{x\\to3}\\dfrac{x^n-2x^2-9}{x^2-9}=a$가 유한한 값으로 존재할 때 $n,a$를 구하시오."
       },
       "textBindingFingerprint": "0472f8bb5b5bbbc9689eff629781a76f1d68ec6a5e1c9c328de1993b49ec550f"
@@ -671,7 +671,7 @@
         "l3": "롤의 정리와 평균값 정리",
         "change": "롤과 평균값 정리의 도함수 등식 각각 설정",
         "decisiveStep": "롤의정리·평균값정리·도함수·평균변화율·방정식",
-        "problemVisual": "EXEMPT — 함수만으로 조건이 정해진다.",
+        "problemVisual": "EXEMPT — 다항함수·닫힌구간 조건이 발문에 주어져 있다.",
         "solutionVisual": "EXEMPT — 롤의정리·도함수 과정이 식에 드러난다."
       },
       "registrationRequired": {
@@ -682,7 +682,7 @@
         "standardUnitKey": "H22-M1-05"
       },
       "slotBasis": {
-        "given": "자연수·닫힌구간",
+        "given": "다항함수·닫힌구간",
         "goal": "$f(x)=x^3-4x$에 대하여\n\n⑴ $[0,2]$에서 롤의 정리를 만족하는 $c$\n\n⑵ $[0,3]$에서 평균값 정리를 만족하는 양의 $c$를 구하시오.",
         "method": "롤의정리·평균값정리·도함수·평균변화율·방정식",
         "condition": "$f(x)=x^3-4x$에 대하여\n\n⑴ $[0,2]$에서 롤의 정리를 만족하는 $c$\n\n⑵ $[0,3]$에서 평균값 정리를 만족하는 양의 $c$를 구하시오."
@@ -1037,14 +1037,14 @@
         "sourceDifficulty": 2,
         "l3": "속도와 가속도",
         "change": "속도 영점 중 두 번째 방향 전환을 골라 가속도 계산",
-        "decisiveStep": "미분·속도",
+        "decisiveStep": "미분·속도·가속도",
         "problemVisual": "EXEMPT — 운동·함수만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 미분·속도 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 미분·속도·가속도 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "운동·함수",
         "goal": "원점에서 출발한 점의 위치가 $x=t^3-6t^2+9t$이다. 두 번째로 운동 방향을 바꾸는 순간의 가속도를 구하시오.",
-        "method": "미분·속도·로그",
+        "method": "미분·속도·가속도",
         "condition": ""
       },
       "textBindingFingerprint": "94872fde6fc13b0f9e19e71b8cb1068cccd490cb5e1efd41a76eef5c58a1e769"
@@ -1127,7 +1127,7 @@
         "sourceDifficulty": 2,
         "l3": "속도와 가속도",
         "change": "닮은삼각형 관계를 세운 뒤 시간에 대해 변화율 계산",
-        "decisiveStep": "미분·속도",
+        "decisiveStep": "닮음·속도",
         "problemVisual": "EXEMPT — 운동·함수만으로 조건이 정해진다.",
         "solutionVisual": "BENEFICIAL — 가로등과 사람의 높이 및 그림자 끝을 잇는 두 직각삼각형",
         "solutionPlan": "archive/exams/similar/high/h2/교과서/비상_미적분1_미분_익힘책_고2_유사.plans/q24-solution.plan.json"
@@ -1135,7 +1135,7 @@
       "slotBasis": {
         "given": "운동·함수",
         "goal": "키가 $1.5$ m인 사람이 높이 $4$ m인 가로등에서 멀어지는 방향으로 초당 $1.2$ m 걷는다. 그림자 길이의 변화율을 구하시오.",
-        "method": "미분·속도·치환·로그",
+        "method": "닮음·속도",
         "condition": ""
       },
       "textBindingFingerprint": "cbb3ed9d33e29c50a5c0746cef69cdfc9de6a52fa40efd0ce9cc0fb437add4eb"

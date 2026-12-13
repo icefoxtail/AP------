@@ -3,7 +3,7 @@
   "requestId": "hs-tb-00a787d5e52fa001-v1",
   "examUid": "비상_대수_수열의합과수학적귀납법_중단원학습점검_고2_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_대수_수열의합과수학적귀납법_중단원학습점검_고2_유사2.js",
-  "expectedSourceBlobSha1": "00a787d5e52fa001108379d238ac861421ce8855",
+  "expectedSourceBlobSha1": "2b3ec74981722d1a3fa51554c4040f15473b5d63",
   "expectedQuestionCount": 18,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -72,21 +72,21 @@
         "sourceDifficulty": 2,
         "l3": "합의 기호 Σ",
         "change": "항의 일반형과 범위를 확인해 시그마 표기",
-        "decisiveStep": "시그마·공비",
+        "decisiveStep": "시그마·일반항",
         "round": 2,
         "firstUid": "qid_v1_717dec75d36723e15914c83adcea104fec97c72cbf026be134810969e111b0a5",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_대수_수열의합과수학적귀납법_중단원학습점검_고2_유사.js",
         "otherRoundChange": "수열 패턴을 일반항과 시그마로 바꿈",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 시그마·일반항 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "수열",
-        "goal": "다음 합을 시그마로 나타내시오. ⑴ $5+8+\\cdots+62$ ⑵ $1/4+1/4^2+\\cdots+1/4^8$ ⑶ $1/(1\\cdot2)+3/(2\\cdot3)+\\cdots+11/(6\\cdot7)$",
-        "method": "시그마·공비",
-        "condition": "다음 합을 시그마로 나타내시오. ⑴ $5+8+\\cdots+62$ ⑵ $1/4+1/4^2+\\cdots+1/4^8$ ⑶ $1/(1\\cdot2)+3/(2\\cdot3)+\\cdots+11/(6\\cdot7)$"
+        "goal": "다음 합을 기호 $\\sum$를 사용하여 나타내시오.\n⑴ $7+11+15+\\cdots+47$\n⑵ $\\dfrac12+\\dfrac1{2^3}+\\dfrac1{2^5}+\\cdots+\\dfrac1{2^{11}}$\n⑶ $\\dfrac2{1\\cdot2}+\\dfrac4{2\\cdot3}+\\cdots+\\dfrac{16}{8\\cdot9}$",
+        "method": "시그마·일반항",
+        "condition": ""
       },
-      "textBindingFingerprint": "1c85fa0190ee23208bf9bbad63637601c119fa6603fade26b42a4efe6f3ea972"
+      "textBindingFingerprint": "88fa5834765492b05b6dfe48b39fd0534b848a2eee00fb793cbdf348fc0bb3d2"
     },
     {
       "questionUid": "qid_v1_b43c612115196ee1eb2ac22fce131c32c07659262bdb7e64b049c3bed7362bf0",
@@ -904,7 +904,7 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "수학적 귀납법",
-        "change": "세제곱합 공식의 귀납 증명",
+        "change": "연속하는 세 수의 곱을 더하고 공통인수를 묶어 귀납 단계 증명",
         "decisiveStep": "수학적귀납법",
         "round": 2,
         "firstUid": "qid_v1_cfc37fce3574700f235d5a4c3ca4bf9f3c48f161be8220a9f5ad3bf370cc21f6",
@@ -915,11 +915,11 @@
       },
       "slotBasis": {
         "given": "수열·수학적귀납법",
-        "goal": "모든 자연수 $n$에 대해 $1^3+2^3+\\cdots+n^3=(n(n+1)/2)^2$임을 귀납법으로 증명하시오.",
+        "goal": "모든 자연수 $n$에 대하여 $\\displaystyle\\sum_{j=1}^n j(j+1)(j+2)=\\dfrac{n(n+1)(n+2)(n+3)}4$임을 수학적 귀납법으로 증명하시오.",
         "method": "수학적귀납법",
         "condition": "모든 자연수 $n$에 대해 $1^3+2^3+\\cdots+n^3=(n(n+1)/2)^2$임을 귀납법으로 증명하시오."
       },
-      "textBindingFingerprint": "2de2a0e6a65f2ba8c4dccbc78282827e9b54d9c94368f09f4b782673f823711d"
+      "textBindingFingerprint": "e3506ea63677b6346bb745bcded6b2d3f5474cadaa4763628466b079220eea2b"
     }
   ]
 }

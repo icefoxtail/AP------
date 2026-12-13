@@ -265,7 +265,7 @@ window.questionBank = [
     "content": "모든 $x>0$에서 $x^3+x^{-3}-12(x+x^{-1})\\ge n$일 때 정수 $n$의 최댓값을 구하시오.",
     "choices": [],
     "answer": "$-23$",
-    "solution": "$u=x+x^{-1}\\ge2$라 하면 식은 $u^3-15u$이다. 최솟값은 $u=\\sqrt5$에서 $-10\\sqrt5$이므로 그 이하 최대 정수는 $-23$이다.",
+    "solution": "$u=x+\\dfrac1x$라 하면 $x>0$이므로 $u\\ge2$이다. $u^3=x^3+x^{-3}+3u$이므로 좌변은 $g(u)=u^3-15u$이다. $g'(u)=3(u^2-5)$이므로 $u\\ge2$에서 $g$는 $\\sqrt5$까지 감소하고 그 뒤 증가한다. $x=\\dfrac{\\sqrt5+1}2$일 때 실제로 $u=\\sqrt5$이다. 따라서 최솟값은 $-10\\sqrt5$이다. $22^2<500<23^2$이므로 $-23<-10\\sqrt5<-22$이다. 구하는 정수는 $-23$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",

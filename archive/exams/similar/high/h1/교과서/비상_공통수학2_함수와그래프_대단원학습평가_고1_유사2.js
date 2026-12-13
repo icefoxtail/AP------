@@ -126,10 +126,10 @@ window.questionBank = [
       "역함수",
       "유사 2회"
     ],
-    "content": "$f(x)=2x+3$일 때 $(f\\circ f)(x)$와 $f^{-1}(x)$를 구하시오.",
+    "content": "일차함수 $f$의 역함수가 $f^{-1}(x)=\\dfrac{3-x}2$이다. $f(x)$와 $(f\\circ f)(x)$를 차례로 구하시오.",
     "choices": [],
-    "answer": "$4x+9$, $(x-3)/2$",
-    "solution": "$f(f(x))=2(2x+3)+3=4x+9$이다. 역함수는 $x=2y+3$을 풀어 $y=(x-3)/2$이다.",
+    "answer": "$f(x)=3-2x$, $(f\\circ f)(x)=4x-3$",
+    "solution": "$y=\\dfrac{3-x}2$에서 $x=3-2y$이다. 따라서 $f(x)=3-2x$이고 $(f\\circ f)(x)=3-2(3-2x)=4x-3$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

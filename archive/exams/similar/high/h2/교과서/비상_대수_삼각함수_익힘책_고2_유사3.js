@@ -324,10 +324,10 @@ window.questionBank = [
       "삼각함수의 그래프",
       "유사 3회"
     ],
-    "content": "$y=a\\sin(bx-c)+d$의 최대가 $8$, 최소가 $-4$, 주기가 $\\pi$이다. $x=\\pi/3$에서 중간값을 위로 통과하고 $0\\le c<2\\pi$일 때 계수를 구하시오.",
+    "content": "함수 $y=a\\sin(bx-c)+d$의 최댓값은 $8$, 최솟값은 $-4$이며 최소 양의 주기는 $\\pi$이다. 그래프가 $x=\\dfrac\\pi3$에서 직선 $y=d$를 위에서 아래로 통과한다. $a>0$, $b>0$, $0\\le c<2\\pi$일 때 $a,b,c,d$를 구하시오.",
     "choices": [],
-    "answer": "$a=6,b=2,c=2\\pi/3,d=2$",
-    "solution": "$a=(8+4)/2=6$, $d=(8-4)/2=2$, $2\\pi/b=\\pi$에서 $b=2$. 통과 시 $b(\\pi/3)-c=0$, 따라서 $c=2\\pi/3$.",
+    "answer": "$a=6$, $b=2$, $c=\\dfrac{5\\pi}3$, $d=2$",
+    "solution": "$a=\\dfrac{8-(-4)}2=6$, $d=\\dfrac{8+(-4)}2=2$이다. 최소 양의 주기가 $\\pi$이므로 $b=2$이다. 중심선을 위에서 아래로 지날 때 $2x-c$는 $\\pi$의 홀수배이다. $0\\le c<2\\pi$이고 $x=\\dfrac\\pi3$이므로 $\\dfrac{2\\pi}3-c=-\\pi$이다. 따라서 $c=\\dfrac{5\\pi}3$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",

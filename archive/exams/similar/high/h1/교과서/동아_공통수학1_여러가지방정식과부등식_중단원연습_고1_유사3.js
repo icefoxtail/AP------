@@ -738,10 +738,10 @@ window.questionBank = [
       "방정식의 풀이",
       "유사 3회"
     ],
-    "content": "초속 $2 m$로 걷는 학생의 $t$초 동안 이동 거리가 $f(t)$이다. $|f(t)-100|\\le20$일 때 $t$의 범위를 구하시오.",
+    "content": "학생이 일정한 속력으로 $50$초 동안 걸었다. 이동한 거리를 미터 단위로 나타낸 값과 $100$의 차의 절댓값이 $20$ 이하이다. 학생의 속력을 초속 $v$ m라고 할 때 $v$의 범위를 구하시오.",
     "choices": [],
-    "answer": "$40\\le t\\le60$",
-    "solution": "$f(t)=2t$이므로 $80\\le2t\\le120$. 따라서 $40\\le t\\le60$이다.",
+    "answer": "$\\dfrac85\\le v\\le\\dfrac{12}5$",
+    "solution": "이동한 거리는 $50v$ m이므로 $|50v-100|\\le20$이다. 이를 풀면 $80\\le50v\\le120$이다. 각 변을 $50$으로 나누면 $\\dfrac85\\le v\\le\\dfrac{12}5$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-06",

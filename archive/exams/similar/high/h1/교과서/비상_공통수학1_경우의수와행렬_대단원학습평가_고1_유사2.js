@@ -168,7 +168,7 @@ window.questionBank = [
       "순열",
       "유사 2회"
     ],
-    "content": "서로 다른 장미 화분 $2$개와 국화 화분 $5$개를 일렬로 놓을 때 양 끝에 국화 화분이 오도록 하는 방법 수를 구하시오.",
+    "content": "장미 화분 $2$개와 국화 화분 $5$개를 일렬로 놓는다. 일곱 화분이 모두 서로 다를 때, 양 끝에 국화 화분이 오도록 놓는 방법의 수를 구하시오.",
     "choices": [],
     "answer": "$2400$",
     "solution": "양 끝에 놓을 국화를 순서 있게 고르는 방법은 $5\\cdot4=20$가지다. 가운데 다섯 자리에 남은 화분을 배열하는 방법은 $5!=120$가지다. 곱하면 $2400$가지다.",
@@ -276,10 +276,10 @@ window.questionBank = [
       "순열",
       "유사 2회"
     ],
-    "content": "서로 다른 풍경 사진 $5$점과 동물 사진 $2$점을 일렬로 전시한다. 두 동물 사진이 이웃하지 않게 전시하는 방법 수를 구하시오.",
+    "content": "서로 다른 풍경 사진 $5$점과 서로 다른 동물 사진 $2$점을 한 줄로 전시한다. 양 끝에는 풍경 사진을 놓고 두 동물 사진은 서로 이웃하지 않게 전시하는 방법의 수를 구하시오.",
     "choices": [],
-    "answer": "$3600$",
-    "solution": "풍경 사진을 먼저 배열하면 $5!$가지다. 앞뒤 틈을 포함한 $6$개의 틈 중 서로 다른 두 곳을 골라 동물 사진을 배열하면 $\\binom62 2!$가지다. 전체는 $120\\cdot15\\cdot2=3600$이다.",
+    "answer": "$1440$가지",
+    "solution": "풍경 사진 $5$점을 배열하는 방법은 $5!$가지이다. 양 끝에는 동물 사진을 놓을 수 없으므로 풍경 사진 사이의 네 곳만 이용한다. 서로 다른 두 동물 사진을 서로 다른 틈에 놓는 방법은 $4\\times3=12$가지이다. 따라서 $5!\\times12=1440$가지이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-08",
@@ -780,16 +780,16 @@ window.questionBank = [
       "행렬과 그 연산 핵심 개념",
       "유사 2회"
     ],
-    "content": "$A$는 $2\\times3$, $B$는 $3\\times2$, $C$는 $2\\times2$ 행렬이다. 다음 중 곱셈이 정의되지 않는 것은?",
+    "content": "$A,B,C$는 각각 $2\\times3$, $3\\times2$, $2\\times2$ 행렬이다. 다음 중 곱의 결과가 $3\\times3$ 행렬인 것은?",
     "choices": [
-      "$CB$",
-      "$AB$",
       "$BA$",
+      "$AB$",
       "$BC$",
-      "$CA$"
+      "$CA$",
+      "$CC$"
     ],
     "answer": "①",
-    "solution": "$CB$에서는 $C$의 열의 수가 $2$이고 $B$의 행의 수가 $3$이므로 곱을 정의할 수 없다. 나머지 네 곱은 앞 행렬의 열의 수와 뒤 행렬의 행의 수가 같다.",
+    "solution": "곱이 정의되려면 앞 행렬의 열의 수와 뒤 행렬의 행의 수가 같아야 한다. 결과의 행의 수는 앞 행렬, 열의 수는 뒤 행렬에서 정해진다. $BA$는 $(3\\times2)$ 행렬과 $(2\\times3)$ 행렬의 곱이므로 $3\\times3$이다. 나머지 네 곱은 차례로 $2\\times2$, $3\\times2$, $2\\times3$, $2\\times2$ 행렬이므로 정답은 ①이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",
@@ -930,16 +930,16 @@ window.questionBank = [
       "행렬과 그 연산 핵심 개념",
       "유사 2회"
     ],
-    "content": "갑의 두 과목 점수는 $1,4$이고 각 과목 학점은 $3,2$이다. 학점 가중 평균을 나타내는 행렬식은?",
+    "content": "두 과목의 평점은 차례로 $1,4$이고, 이수 학점은 차례로 $3,2$이다. 각 평점에 이수 학점을 곱한 값의 합을 총 이수 학점으로 나눈 가중평균을 나타내는 식은?",
     "choices": [
       "$[1\\ 4]\\begin{pmatrix}3\\\\2\\end{pmatrix}$",
       "$\\frac13[1\\ 4]\\begin{pmatrix}3\\\\2\\end{pmatrix}$",
       "$\\frac15[1\\ 4]\\begin{pmatrix}3\\\\2\\end{pmatrix}$",
-      "$\\frac15[3\\ 2]\\begin{pmatrix}1\\\\4\\end{pmatrix}$",
+      "$\\dfrac15\\begin{pmatrix}1&4\\end{pmatrix}\\begin{pmatrix}2\\\\3\\end{pmatrix}$",
       "$\\frac12[1\\ 4]\\begin{pmatrix}3\\\\2\\end{pmatrix}$"
     ],
     "answer": "③",
-    "solution": "가중 평균은 점수 행 $[1\\ 4]$와 학점 열 $[3\\ 2]^T$의 곱을 총 학점 $5$로 나눈 값이다. 따라서 ③이다.",
+    "solution": "첫째 과목은 $1\\times3$, 둘째 과목은 $4\\times2$이므로 가중평균은 $\\dfrac{1\\cdot3+4\\cdot2}{3+2}=\\dfrac{11}5$이다. 평점을 한 행에, 그 순서대로 학점을 한 열에 적고 곱한 뒤 $5$로 나눈 식은 ③이다. ④는 두 과목의 학점을 바꾸어 곱한 식이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",
@@ -1152,10 +1152,10 @@ window.questionBank = [
       "행렬과 그 연산 핵심 개념",
       "유사 2회"
     ],
-    "content": "선형변환 $T$가 $T\\begin{pmatrix}p\\\\0\\end{pmatrix}=\\begin{pmatrix}2\\\\-3\\end{pmatrix}$, $T\\begin{pmatrix}p\\\\2q\\end{pmatrix}=\\begin{pmatrix}4\\\\5\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}p\\\\q\\end{pmatrix}$를 구하시오.",
+    "content": "$2\\times2$ 행렬 $T$가 $T\\begin{pmatrix}p\\\\0\\end{pmatrix}=\\begin{pmatrix}2\\\\-3\\end{pmatrix}$, $T\\begin{pmatrix}p\\\\2q\\end{pmatrix}=\\begin{pmatrix}4\\\\5\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}p\\\\q\\end{pmatrix}$를 구하시오.",
     "choices": [],
     "answer": "$\\begin{pmatrix}3\\\\1\\end{pmatrix}$",
-    "solution": "입력 $(p,q)^T$는 두 주어진 입력의 평균이다. 선형성으로 상도 두 출력의 평균이어서 $(3,1)^T$이다.",
+    "solution": "구하려는 곱에서 $T$의 오른쪽에 있는 행렬은 주어진 두 식에서 $T$의 오른쪽에 있는 두 행렬을 더한 뒤 $\\dfrac12$을 곱한 것이다. 따라서 분배법칙을 이용하면 $T\\begin{pmatrix}p\\\\q\\end{pmatrix}=\\dfrac12\\left(\\begin{pmatrix}2\\\\-3\\end{pmatrix}+\\begin{pmatrix}4\\\\5\\end{pmatrix}\\right)=\\begin{pmatrix}3\\\\1\\end{pmatrix}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",

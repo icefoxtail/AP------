@@ -217,10 +217,10 @@ window.questionBank = [
       "벡터의 성분",
       "유사 3회"
     ],
-    "content": "삼각형 $ABC$에서 $\\overrightarrow{AB}=\\vec a$, $\\overrightarrow{AC}=\\vec b$이다. $M$은 $AB$의 중점이고 $P$는 $BC$를 $1:2$로 내분하는 점이다. $\\overrightarrow{MP}$를 $\\vec a,\\vec b$로 나타내시오.",
+    "content": "평행사변형 $ABCD$에서 $E$는 변 $AD$의 중점이다. 대각선 $DB$ 위의 점 $F$에 대하여 $\\overrightarrow{EF}=\\dfrac12\\overrightarrow{FC}$일 때 $DF:FB$를 구하시오.",
     "choices": [],
-    "answer": "$\\frac{\\vec a+2\\vec b}{6}$",
-    "solution": "$BP:PC=1:2$이므로 $\\overrightarrow{AP}=(2\\vec a+\\vec b)/3$이다. $\\overrightarrow{AM}=\\vec a/2$이므로 $\\overrightarrow{MP}=\\overrightarrow{AP}-\\overrightarrow{AM}=(\\vec a+2\\vec b)/6$이다.",
+    "answer": "$1:2$",
+    "solution": "$\\overrightarrow{AB}=\\vec a$, $\\overrightarrow{AD}=\\vec b$라 하자. $\\overrightarrow{EF}=\\dfrac12\\overrightarrow{FC}$이므로 $F$는 $EC$를 $1:2$로 내분한다. 따라서 $\\overrightarrow{AF}=\\dfrac{2\\overrightarrow{AE}+\\overrightarrow{AC}}3=\\dfrac{\\vec a+2\\vec b}3$이다. 여기서 $\\overrightarrow{DF}=\\overrightarrow{AF}-\\vec b=\\dfrac13(\\vec a-\\vec b)=\\dfrac13\\overrightarrow{DB}$이므로 $DF:FB=1:2$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-05",
