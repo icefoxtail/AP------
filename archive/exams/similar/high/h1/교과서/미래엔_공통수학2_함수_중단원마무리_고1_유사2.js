@@ -309,7 +309,7 @@ window.questionBank = [
     "content": "순열 $1\\to3\\to4\\to2\\to1$로 정의한 함수 $f$에 대해 $(f\\circ f)(2)+f^{-1}(2)$를 구하시오.",
     "choices": [],
     "answer": "$7$",
-    "solution": "f(2)=1, f(f(2))=f(1)=3. f^{$-1$}$(2)=4$이므로 합$7$.",
+    "solution": "$f(2)=1$이고 $f(1)=3$이므로 $(f\\circ f)(2)=3$이다. 또 $f(4)=2$이므로 $f^{-1}(2)=4$이다. 두 값의 합은 $3+4=7$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

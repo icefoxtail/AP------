@@ -18,10 +18,10 @@ window.questionBank = [
       "벡터의 뜻과 연산",
       "유사 3회"
     ],
-    "content": "정팔면체 꼭짓점 ±축 단위점에서 $A=(1,0,0), C=(0,1,0), E=(0,0,1)$이다. $AC$의 길이와 $AE\\cdot CE$ 각은?",
+    "content": "정팔면체의 세 꼭짓점이 $A(1,0,0)$, $C(0,1,0)$, $E(0,0,1)$이다. 선분 $AC$의 길이와 $\\angle AEC$의 크기를 각각 구하시오.",
     "choices": [],
     "answer": "길이 $\\sqrt{2}$, 각 $60^\\circ$",
-    "solution": "$AC=\\sqrt{2}. EA$와 $EC$의 벡터 내적은 $1$, 각 코사인은 $1/2$이다.",
+    "solution": "두 점 사이의 거리 공식으로 $AC=\\sqrt{1^2+(-1)^2}=\\sqrt2$이다. $\\overrightarrow{EA}=(1,0,-1)$, $\\overrightarrow{EC}=(0,1,-1)$의 내적은 $1$이고 두 벡터의 크기는 모두 $\\sqrt2$이다. 따라서 $\\cos\\angle AEC=\\dfrac12$이므로 $\\angle AEC=60^\\circ$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-05",

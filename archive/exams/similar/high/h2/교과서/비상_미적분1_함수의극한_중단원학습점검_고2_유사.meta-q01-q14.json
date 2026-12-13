@@ -3,7 +3,7 @@
   "requestId": "hs-tb-ff23cb14a779f587-v1",
   "examUid": "비상_미적분1_함수의극한_중단원학습점검_고2_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한_중단원학습점검_고2_유사.js",
-  "expectedSourceBlobSha1": "ff23cb14a779f587a3219da8af45c80a9390bccd",
+  "expectedSourceBlobSha1": "51d94838c74989e39360b45fbcc8dc36df1b5505",
   "expectedQuestionCount": 14,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -597,7 +597,7 @@
       },
       "sourceQuestionUid": "qid_v1_34de3a2e321de8c7624e16c21ed640c01d77ed416a95ea0ef5e9636ad3419d2a",
       "mathReview": {
-        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "method": "학생용 발문에 대한 최초 풀이와 교정 후 독립 풀이를 분리해 대조",
         "result": "별도 풀이 대조 기록 있음",
         "date": "2026-12-13",
         "revised": true,
@@ -607,18 +607,19 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "극한의 성질",
-        "change": "삼각함수 항등식으로 원 위 점의 좌표 극한 단순화",
-        "decisiveStep": "극한·정리",
-        "problemVisual": "EXEMPT — 함수·극한만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 극한·정리 과정이 식에 드러난다."
+        "change": "삼각함수 특수 극한을 원과 직선의 교점에서 얻는 유리식의 극한으로 교체",
+        "decisiveStep": "인수분해·극한·정리",
+        "problemVisual": "EXEMPT — 함수·극한·원·직선·교점·수선의발에 필요한 조건을 발문에서 확인할 수 있다.",
+        "solutionVisual": "EXEMPT — 인수분해·극한·정리 과정을 해설의 식과 설명으로 확인할 수 있다.",
+        "otherRoundChange": "삼각함수 특수 극한을 원과 직선의 교점에서 얻는 유리식의 극한으로 교체"
       },
       "slotBasis": {
-        "given": "함수·극한·삼각함수",
-        "goal": "원 위의 점 $P=(\\cos\\theta,\\sin\\theta)$가 제1사분면에서 $\\theta\\to0+$일 때, $\\lim_{\\theta\\to0+}\\dfrac{1-\\cos\\theta}{\\theta\\sin\\theta}$를 구하시오.",
-        "method": "극한·정리",
+        "given": "함수·극한·원·직선·교점·수선의발",
+        "goal": "$t>0$일 때 두 점 $A(0,t)$, $B(-2,0)$을 지나는 직선이 원 $x^2+y^2=4$와 $B$ 이외의 점 $P$에서 만난다. $P$에서 $x$축에 내린 수선의 발을 $H$라 하자. $\\lim_{t\\to\\infty}t\\cdot PH$를 구하시오.",
+        "method": "인수분해·극한·정리",
         "condition": ""
       },
-      "textBindingFingerprint": "b660ee98c774b29e20e5feac817dc9d3e2b4f5ac7df5ff17b84655a9a934034e"
+      "textBindingFingerprint": "a017fc3f0c5addb22e09707e92a356f8726bb20611df19cdfda6e63656567869"
     },
     {
       "questionUid": "qid_v1_06c8a0fa7d879f2452b5c3a1606e03c83e4fbbc235e10f98835a537cb06386f4",

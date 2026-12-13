@@ -450,10 +450,10 @@ window.questionBank = [
       "극한값 계산",
       "유사 3회"
     ],
-    "content": "$\\lim_{\\theta\\to0}\\frac{1-\\cos\\theta}{\\theta^2}$를 구하시오.",
+    "content": "$r>0$, $t>0$일 때 직선 $y=t(x+r)$과 원 $x^2+y^2=r^2$의 두 교점 중 $(-r,0)$이 아닌 점을 $P$라 하자. $P$에서 $x$축에 내린 수선의 발을 $H$라 할 때 $\\lim_{t\\to0+}\\dfrac{PH}{t}=6$이다. $r$의 값을 구하시오.",
     "choices": [],
-    "answer": "$1/2$",
-    "solution": "$1-\\cos\\theta=2\\sin^2(\\theta/2)$. 이를 $\\theta^2$로 나누고 $\\sin u/u\\to1$을 쓰면 $1/2$이다.",
+    "answer": "$3$",
+    "solution": "직선의 식을 대입하면 $(x+r)\\{x-r+t^2(x+r)\\}=0$이다. $P$에서는 $x\\ne-r$이므로 $x+r=\\dfrac{2r}{1+t^2}$이다. $PH=t(x+r)$이므로 $\\lim_{t\\to0+}\\dfrac{PH}{t}=2r$이다. 따라서 $2r=6$에서 $r=3$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-01",

@@ -437,10 +437,10 @@ window.questionBank = [
       "비상교육",
       "극한값 계산"
     ],
-    "content": "원 위의 점 $P=(\\cos\\theta,\\sin\\theta)$가 제1사분면에서 $\\theta\\to0+$일 때, $\\lim_{\\theta\\to0+}\\dfrac{1-\\cos\\theta}{\\theta\\sin\\theta}$를 구하시오.",
+    "content": "$t>0$일 때 두 점 $A(0,t)$, $B(-2,0)$을 지나는 직선이 원 $x^2+y^2=4$와 $B$ 이외의 점 $P$에서 만난다. $P$에서 $x$축에 내린 수선의 발을 $H$라 하자. $\\lim_{t\\to\\infty}t\\cdot PH$를 구하시오.",
     "choices": [],
-    "answer": "$\\dfrac12$",
-    "solution": "$1-\\cos\\theta=2\\sin^2(\\theta/2)$이다. 따라서 식은 $\\dfrac{2\\sin^2(\\theta/2)}{\\theta\\sin\\theta}$. $\\sin\\theta=2\\sin(\\theta/2)\\cos(\\theta/2)$를 쓰면 $\\dfrac{\\sin(\\theta/2)}{\\theta\\cos(\\theta/2)}\\to1/2$이다.",
+    "answer": "$8$",
+    "solution": "직선의 방정식 $y=\\dfrac t2(x+2)$를 원의 방정식에 대입하면 $(x+2)\\{4(x-2)+t^2(x+2)\\}=0$이다. $P$에서는 $x\\ne-2$이므로 $(t^2+4)(x+2)=16$이다. 따라서 $PH=\\dfrac{8t}{t^2+4}$이고 구하는 극한값은 $\\lim_{t\\to\\infty}\\dfrac{8t^2}{t^2+4}=8$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-01",

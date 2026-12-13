@@ -162,10 +162,10 @@ window.questionBank = [
       "조건부확률의 계산과 활용",
       "유사 3회"
     ],
-    "content": "$P(A)=0.7, P(B)=0.4, P(A\\cap B)=0.28$일 때 P(B|A^c)를 구하시오.",
+    "content": "두 사건 $A,B$에 대하여 $P(A)=0.7$, $P(B)=0.4$, $P(A\\cap B)=0.28$이다. $P(B\\mid A^c)$를 구하시오.",
     "choices": [],
     "answer": "$0.4$",
-    "solution": "$P(B\\cap A^c)=0.4-0.28=0.12, P(A^c)=0.3$. 비율은$0.4$.",
+    "solution": "$P(B\\cap A^c)=P(B)-P(A\\cap B)=0.12$이고 $P(A^c)=1-0.7=0.3$이다. 따라서 $P(B\\mid A^c)=\\dfrac{0.12}{0.3}=0.4$이다.",
     "curriculum": "2022",
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-04",
