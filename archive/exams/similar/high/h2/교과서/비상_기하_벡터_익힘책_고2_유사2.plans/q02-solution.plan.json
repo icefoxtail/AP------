@@ -1,0 +1,116 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          2,
+          0,
+          3
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "E",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "F",
+        "style": "DASHED",
+        "role": "REF"
+      }
+    ]
+  },
+  "caption": "삼각기둥에서 같은 방향의 모서리",
+  "accessibilityDescription": "삼각기둥에서 같은 방향의 모서리",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  }
+}

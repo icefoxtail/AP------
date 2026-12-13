@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-34e1651f8e4d7291-v1",
+  "examUid": "비상_공통수학1_다항식의연산_중단원학습점검_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식의연산_중단원학습점검_고1_유사.js",
+  "expectedSourceBlobSha1": "34e1651f8e4d7291513b37e7c93fcd6f09747339",
+  "expectedQuestionCount": 3,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학1/비상_공통수학1_다항식의연산_중단원학습점검_고1/비상_공통수학1_다항식의연산_중단원학습점검_고1.js",
+    "sourceCount": 12,
+    "sourceGitBlobSha": "f36173beed67a6f9be0745e989de3216b777a98b",
+    "selectedOrdinals": [
+      1,
+      6,
+      8
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_2fb24dae47ec45a6153340d8a9a65a3c95bd5ac5bc3cda145241be899122159a",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-01",
+        "standardUnit": "다항식의 연산",
+        "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+        "subUnit": "다항식의 연산",
+        "rpmPrimaryRecordId": "H1-RPM-135",
+        "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+        "templateKey": "TPL_H1_POLY_OPERATION_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7f8777fac3dc4e9c7b5d73efac255252f0d2433a918d987820843f7a402439a5",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "finalIndependentReview": "대조 기록 있음, 승인 전",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "다항식의 덧셈과 뺄셈",
+        "change": "두 식의 합과 차를 괄호 앞 부호로 재구성",
+        "decisiveStep": "차수별 동류항 계산",
+        "problemVisual": "EXEMPT — 다항식의 괄호만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 차수별 동류항 계산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식의 괄호",
+        "goal": "$A=2x^3-x+1$, $B=x^2-3x+2$일 때 다음 식을 간단히 하시오.\n⑴ $A-(B+x)$   ⑵ $B+(x^3-A)$",
+        "method": "차수별 동류항 계산",
+        "condition": ""
+      },
+      "textBindingFingerprint": "2a4a18f3af9aa3170a848167dd0c8777b0ae918f7aac0077b4f473bacb3b494c"
+    },
+    {
+      "questionUid": "qid_v1_01039726f7b642db742ef39aefe2b7817a5d65c80292edacc265417e26074d2c",
+      "sourceOrdinal": 2,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-01",
+        "standardUnit": "다항식의 연산",
+        "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+        "subUnit": "다항식의 연산",
+        "rpmPrimaryRecordId": "H1-RPM-137",
+        "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+        "templateKey": "TPL_H1_POLY_OPERATION_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2fe3197f7fd2b4ddf2c2a5aa1a8f215a281dc461c0e4b26a98bafdda6d9aacb7",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "finalIndependentReview": "대조 기록 있음, 승인 전",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "다항식의 곱셈",
+        "change": "곱의 계수에서 차가 있는 식의 특정 차수 추출로",
+        "decisiveStep": "목표 차수의 항만 집계",
+        "problemVisual": "EXEMPT — 두 곱의 차만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 목표 차수의 항만 집계 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "두 곱의 차",
+        "goal": "$(x^2-2x+3)(2x+1)-x(x^2+4)$를 전개한 식에서 $x$의 계수를 구하시오.",
+        "method": "목표 차수의 항만 집계",
+        "condition": ""
+      },
+      "textBindingFingerprint": "42cf83aa0cb8695bd2a5ed389056a5765ffb78dba7abde59799cdc72f11ffadb"
+    },
+    {
+      "questionUid": "qid_v1_7171c726afc1ac20dfab506b2959a8e5abd44494017fff4610cfe0cf96f8a4c3",
+      "sourceOrdinal": 3,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-01",
+        "standardUnit": "다항식의 연산",
+        "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+        "subUnit": "다항식의 연산",
+        "rpmPrimaryRecordId": "H1-RPM-136",
+        "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+        "templateKey": "TPL_H1_FORMULA_SYMMETRIC",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_40195ed9f85d478e8c714a796e4eedf4f09d27cc978b5a3a68022a394efd0627",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "finalIndependentReview": "대조 기록 있음, 승인 전",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "다항식의 곱셈",
+        "change": "세제곱합에서 대칭식의 합으로",
+        "decisiveStep": "합과 곱으로 대칭식 계산",
+        "problemVisual": "EXEMPT — 켤레인 두 수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 합과 곱으로 대칭식 계산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "켤레인 두 수",
+        "goal": "$a=3+\\sqrt{7}$, $b=3-\\sqrt{7}$일 때 $a^2b+ab^2+a^2+b^2$의 값을 구하시오.",
+        "method": "합과 곱으로 대칭식 계산",
+        "condition": ""
+      },
+      "textBindingFingerprint": "90153d85081f5d25f66098ae0187ecc38d9ddd2e8b089764993be4b4122675c8"
+    }
+  ]
+}

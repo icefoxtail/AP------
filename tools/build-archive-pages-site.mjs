@@ -691,6 +691,10 @@ export function planPagesSite({
   if (manifest.similarLinks === true) {
     const projection = buildSimilarLinks(root);
     if (selectedPaths.has(projection.path)) fail('similar-link projection conflicts with a packaged file');
+    if (projection.textbookEntry) {
+      if (selectedPaths.has(projection.textbookEntry.path)) fail('textbook similar-link projection conflicts with a packaged file');
+      entries.push(projection.textbookEntry);
+    }
     for (const input of projection.similarLinkInputs) {
       assertNoSymlinkComponents(root, resolveInside(root, input), 'similar-link projection input');
     }

@@ -1,0 +1,715 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-1c894dd2a90758d6-v1",
+  "examUid": "동아_공통수학1_다항식_대단원평가_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_다항식_대단원평가_고1_유사.js",
+  "expectedSourceBlobSha1": "1c894dd2a90758d65f275130b9d6018ac882656f",
+  "expectedQuestionCount": 15,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/동아출판_공통수학1/동아_공통수학1_다항식_대단원평가_고1/동아_공통수학1_다항식_대단원평가_고1.js",
+    "sourceCount": 15,
+    "sourceGitBlobSha": "eb33ced901940aeac47e661761da20e14cde8d3f",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_3d4a6ce1d89d7288149220d48bdfedbe15d0570aaf764a0d6f86ef3e3e27484e",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-01",
+        "standardUnit": "다항식의 연산",
+        "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+        "subUnit": "다항식의 연산",
+        "rpmPrimaryRecordId": "H1-RPM-135",
+        "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+        "templateKey": "TPL_H1_POLY_OPERATION_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_1481c579a56c438ed88fa8d7a495f8dea90443485bd0748b1b7e7b90bc64662f",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "다항식의 덧셈과 뺄셈",
+        "change": "두 다항식 계수를 바꾸어 다항식의 상수배와 차를 계산함",
+        "decisiveStep": "사칙연산",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 사칙연산 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식",
+        "goal": "$A=3x^2-2xy+y^2, B=x^2+4xy-2y^2$일 때 $2A-B$를 구하시오.",
+        "method": "사칙연산",
+        "condition": ""
+      },
+      "textBindingFingerprint": "cd7542b06a6462deddff254adc157130b11754a735fb6dd1876ab3a478079329"
+    },
+    {
+      "questionUid": "qid_v1_bf9be9f76498ff8b0a4b53eda83c55cc5057d745d0b54e5b202fc3974d8aab9f",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-01",
+        "standardUnit": "다항식의 연산",
+        "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+        "subUnit": "다항식의 연산",
+        "rpmPrimaryRecordId": "H1-RPM-136",
+        "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+        "templateKey": "TPL_H1_FORMULA_SYMMETRIC",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7cad66e1ba6ea5ca38054f8d9c87bf05354b72b0d85fc6a8506b6706780b5be4",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "다항식의 곱셈",
+        "change": "세제곱 합·차의 곱 차이를 계수 변경으로 계산하게 함",
+        "decisiveStep": "곱셈공식",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 곱셈공식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식",
+        "goal": "$(3a+2)(9a^2-6a+4)-(3a-2)(9a^2+6a+4)$를 간단히 하시오.",
+        "method": "곱셈공식",
+        "condition": ""
+      },
+      "textBindingFingerprint": "64b60cce18188dfd93258ca312bd29b5558775d3e424d39f89f821b0b37e43ff"
+    },
+    {
+      "questionUid": "qid_v1_c536657f6ca016806e6afb12bea743de5c23c67f9891dc814001b7a8e553a4c3",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-142",
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2745804a17b12ecac9c3ea229f6af6e80177fa88452190caf0e3b645953419c7",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "정답 또는 해설 보강",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "나머지정리",
+        "change": "나누는 일차식의 근과 나머지값을 바꾸어 미정계수를 구함",
+        "decisiveStep": "나머지정리",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 나머지정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·나머지",
+        "goal": "다항식 $P(x)=x^3+ax^2+2$를 $x-1$로 나누었을 때 나머지가 5이다. 상수 $a$를 구하시오.",
+        "method": "나머지정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "679bf766acb9a5c7dbbd002b33dcbbdc74674e55393eceb35f9f7cfe5971311f"
+    },
+    {
+      "questionUid": "qid_v1_3e1a3516f3f342e22ca3101acae1e06a2f70ccae015a578da089f315c2324d7d",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-03",
+        "standardUnit": "인수분해",
+        "subUnitKey": "H22-C-03-FACTORIZATION",
+        "subUnit": "인수분해",
+        "rpmPrimaryRecordId": "H1-RPM-147",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2669b6aa6dc0da74567e70efe62849f37753c9097286b7c24edb8cb35d449e37",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "공통인수",
+        "change": "치환과 삼차식 인수정리를 함께 쓰는 인수분해 문항으로 변형함",
+        "decisiveStep": "인수분해",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수분해 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식",
+        "goal": "다음 식을 인수분해하시오. (1) $(x^2+2x-2)(x^2+2x+4)-7$ (2) $x^3+2x^2-5x-6$",
+        "method": "인수분해·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d5f472f519a4b9f0f71f42bd613fe2797b24bdd78a4fe7ad8681feffe10dea66"
+    },
+    {
+      "questionUid": "qid_v1_7dc520b381cf072443c826bdec1159f6eecb86d6cbc2cb7aab09b2cec3c798ce",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-140",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7158b330f5bbb065637a734238fc4e3277f9ed89c07535409fc9643a8b23eb09",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "항등식",
+        "change": "두 계수 조건으로 미정계수 둘을 유일하게 정하도록 고침",
+        "decisiveStep": "미정계수",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미정계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·계수",
+        "goal": "$(x^2+ax+b)(x^2+2x+3)$을 전개했을 때 $x^3$항과 $x^2$항의 계수가 모두 0이 되도록 하는 $a,b$를 구하시오.",
+        "method": "미정계수·전개",
+        "condition": ""
+      },
+      "textBindingFingerprint": "2e88f206dd673f4629b538c5ab01f5ae6c4a702d1cd2b8bcdd0ff7bbdab3b539"
+    },
+    {
+      "questionUid": "qid_v1_7a72e35e2f8b272f4f078dd5cb834eb2363fa6464055d2a384070a9d7663a31e",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-01",
+        "standardUnit": "다항식의 연산",
+        "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+        "subUnit": "다항식의 연산",
+        "rpmPrimaryRecordId": "H1-RPM-139",
+        "problemTypeKey": "PT_H1_POLY_DIVISION",
+        "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_69b0616d3b00691f859221aa82c00f33b8cdd76f81bfc1f103ba53adb9ca2584",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "발문 또는 보기 교정 후 작성자 재검산 대상",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "교정본 독립 재검수 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "다항식의 나눗셈",
+        "change": "몫과 나머지를 직접 주지 않고 미정계수와 조립제법으로 두 값을 구하게 함",
+        "decisiveStep": "다항식의나눗셈",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 다항식의나눗셈 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·나머지",
+        "goal": "다항식 $P(x)=2x^3+ax^2+3x-4$를 $x-2$로 나눈 몫은 $Q(x)$이고 나머지는 $6$이다. $P(1)+Q(-1)$을 구하시오.",
+        "method": "다항식의나눗셈·나머지정리·나머지",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d4592b39289cdcc995fec3094da5819be93a28857162e56d1abdaafd7c347096"
+    },
+    {
+      "questionUid": "qid_v1_0c2adc152eb107375bc55cb57a62aa487b76973d9385f7cbf97e765243d390ef",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-143",
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_57c11e800ed0a132d9a8cf9fe42ffa04a20732150537bb03d3f46e32944ea60b",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "나머지정리",
+        "change": "이차식의 두 근에서 주어진 함숫값으로 일차 나머지를 결정하게 함",
+        "decisiveStep": "나머지정리",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 나머지정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·나머지·계수",
+        "goal": "최고차항 계수가 1인 삼차식 $P(x)$에 대해 $P(2)=5$, $P(3)=7$이다. $P(x)$를 $x^2-5x+6$으로 나누었을 때 나머지를 구하시오.",
+        "method": "나머지정리·나머지",
+        "condition": ""
+      },
+      "textBindingFingerprint": "35b43625eee88791ce45f09f94608ba5ea932390c2deaf86c1ee3f1c7c9255ca"
+    },
+    {
+      "questionUid": "qid_v1_e3243fd3395c598ff331fa9cb658a141b054013ff18704dc3c7f06fa8ff17e66",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-145",
+        "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+        "templateKey": "TPL_H1_FACTOR_THEOREM_FACTOR",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_128dfc6ff19a68bf21b5823c73b4c9c655739b33450724d2e01f1848d9af8bbe",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "인수정리",
+        "change": "근 조건으로 매개변수를 정한 뒤 인수정리와 이차식 인수분해를 수행함",
+        "decisiveStep": "인수정리·미정계수",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수정리·미정계수 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식",
+        "goal": "다항식 $x^3+ax^2-2x+1$이 $x+1$을 인수로 가질 때 이를 인수분해하시오.",
+        "method": "인수정리·미정계수",
+        "condition": ""
+      },
+      "textBindingFingerprint": "2ae0a46a79e8cd9c09991bcfbd92b5b96555d5722d91d60a378ff4c8bab2ac49"
+    },
+    {
+      "questionUid": "qid_v1_edf5751042dc74edd00c1fa72035f176ea4df54e4c0ef08c2269916ef3e6f500",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-03",
+        "standardUnit": "인수분해",
+        "subUnitKey": "H22-C-03-FACTORIZATION",
+        "subUnit": "인수분해",
+        "rpmPrimaryRecordId": "H1-RPM-151",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_9be58dd32db10163419077317ae5f650ff19f959f980510e71a7196065b0f87e",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "인수분해의 활용",
+        "change": "세제곱 합과 교차항을 바꾸어 완전 세제곱 항등식으로 계산함",
+        "decisiveStep": "인수분해",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수분해 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·근호",
+        "goal": "인수분해 공식을 이용하여 $\\sqrt{8^3+1^3+3\\times 8\\times 1\\times 9}$를 계산하시오.",
+        "method": "인수분해·제곱근·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "24a0fe18b11496058890526e2c9088a789038e5ccdf380f134ad0adb97dde1cf"
+    },
+    {
+      "questionUid": "qid_v1_341d244e8b863416cb78d67f2a2169361f94784a0becadb040492471ad4b52f8",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-143",
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_44a110beffcdc22010ed6c96ca0e6b5a03cfee0b2bf7cf3ce0fb1c8cd02fd875",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "나머지정리",
+        "change": "함수값 차와 세제곱 차를 이용해 곱의 나머지를 역산하도록 수치를 구성함",
+        "decisiveStep": "나머지정리",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 나머지정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·나머지",
+        "goal": "두 다항식 $P(x),Q(x)$에 대해 $P(x)-Q(x)$를 $x-1$로 나눈 나머지는 2이고, $P(x)^3-Q(x)^3$을 $x-1$로 나눈 나머지는 56이다. $P(x)Q(x)$를 $x-1$로 나눈 나머지를 구하시오.",
+        "method": "나머지정리·나머지·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "43dbe7aa134063a99661c44fa4e4634508b082f97ec8539b2b8fe34f9cb816c5"
+    },
+    {
+      "questionUid": "qid_v1_4dd4a38ae25683f751c079a347acd2b4af6f3f6cb4db59f60c06155c5d0fbbe5",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-143",
+        "problemTypeKey": "PT_H1_POLY_DIVISION",
+        "templateKey": "TPL_H1_POLY_DIVISION_REDUCTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_203490aa8bc4fb9ffa22b577975d6e6551d5c65d2815bc7629ec29799078ed4a",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "정답 또는 해설 보강",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "나머지정리",
+        "change": "다항식 합동식의 나누는 식·나머지·평가점을 바꾸어 나머지를 구하게 함",
+        "decisiveStep": "나머지정리",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 나머지정리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·나머지",
+        "goal": "다항식 $P(x)$를 $x^2+3$으로 나눈 나머지는 $2x+1$이다. $x\\{P(x)\\}^2$를 $x^2+3$으로 나눈 나머지가 $R(x)$일 때 $R(1)$을 구하시오.",
+        "method": "나머지정리·나머지",
+        "condition": ""
+      },
+      "textBindingFingerprint": "069e28d0c474a04ae49304c7614e5146639e5ac60469258a4e3bf1b7e9e8c64e"
+    },
+    {
+      "questionUid": "qid_v1_ee024db0fd55230f607856ea4952601279fa493776cb72861389d2e6a6c5a595",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-03",
+        "standardUnit": "인수분해",
+        "subUnitKey": "H22-C-03-FACTORIZATION",
+        "subUnit": "인수분해",
+        "rpmPrimaryRecordId": "H1-RPM-153",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b7fa2a7c58f26e9e97b057c0b8d54630dd88681c99bb8ff1e491092c1166109f",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "인수분해의 활용",
+        "change": "세 일차인수로 주어진 다항식의 상수항을 비교해 매개변수를 정함",
+        "decisiveStep": "인수분해",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수분해 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식",
+        "goal": "다항식 $x^3+ax^2+bx-n$이 $(x-1)(x-2)(x-3)$과 같을 때 $n$을 구하시오.",
+        "method": "인수분해",
+        "condition": "다항식 $x^3+ax^2+bx-n$이 $(x-1)(x-2)(x-3)$과 같을 때 $n$을 구하시오."
+      },
+      "textBindingFingerprint": "3488a43cb2b4b7cfbf1aa40a12ee114cc93b74454a1ac473318a642cd125793a"
+    },
+    {
+      "questionUid": "qid_v1_c220c464648fda7d5c91d52df250103519bd6601eac511e6ac11b065714b8f88",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-03",
+        "standardUnit": "인수분해",
+        "subUnitKey": "H22-C-03-FACTORIZATION",
+        "subUnit": "인수분해",
+        "rpmPrimaryRecordId": "H1-RPM-153",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b6be5ca763813636d58f9ca61e75178974f4703631638696fd3083cdcbef7e10",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "인수분해의 활용",
+        "change": "그림의 삼각형 관계 대신 직육면체 모서리 합과 대각선으로 겉넓이를 계산하도록 명시함",
+        "decisiveStep": "곱셈공식",
+        "problemVisual": "EXEMPT — 직육면체만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 곱셈공식 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "직육면체·넓이",
+        "goal": "직육면체의 세 모서리 길이를 $a,b,c$라 하자. 모든 모서리 길이의 합이 24이고 공간 대각선의 제곱이 14일 때 겉넓이를 구하는 과정을 서술하시오.",
+        "method": "곱셈공식",
+        "condition": "직육면체의 세 모서리 길이를 $a,b,c$라 하자. 모든 모서리 길이의 합이 24이고 공간 대각선의 제곱이 14일 때 겉넓이를 구하는 과정을 서술하시오."
+      },
+      "textBindingFingerprint": "c0637db27c4619252033a650ad68dd0d002d8f7030c6659971dd8bff50366641"
+    },
+    {
+      "questionUid": "qid_v1_ea2f3e0e76c9c259f387478d0c8e01c35a87aa1ca5b121addb58e9849e065133",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-141",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_5239e2c747e82e6489eefd985c74c2768e3a646ee792b32fd429eab6df54a00f",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "항등식",
+        "change": "중심을 x-1로 이동한 다항식 전개와 큰 수 대입을 새 계수로 적용함",
+        "decisiveStep": "대입",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 대입 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·거듭제곱",
+        "goal": "다항식 $P(x)=x^3+2x^2+3x+4$를 $(x-1)$의 거듭제곱으로 나타내고 $P(9)$를 구하는 과정을 서술하시오.",
+        "method": "대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "76738dfce2634b673b950720bd2f3afd6c253a9296c362593610c923400f0c3a"
+    },
+    {
+      "questionUid": "qid_v1_fa7689c89964721ee7c067ac91f906241b9dc961084d141f5e511f0d0e84c9fe",
+      "sourceOrdinal": 15,
+      "sourceQid": 15,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-02",
+        "standardUnit": "항등식과 나머지 정리",
+        "subUnitKey": "H22-C-02-CORE",
+        "subUnit": "항등식과 나머지 정리 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-142",
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": "TPL_H1_REMAINDER_DIRECT_SUBSTITUTION",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_78f28f2b95f42cfc02a1771e3ee349dc29a28ad0a97b04c0c4881fc11661d5e9",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "나머지정리",
+        "change": "두 다항식의 차가 양의 상수인 설정으로 조건을 보존하며 계산을 변경함",
+        "decisiveStep": "인수분해",
+        "problemVisual": "EXEMPT — 다항식만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수분해 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식·나머지",
+        "goal": "두 다항식 $P(x)=x^2+2,Q(x)=x^2-3$에 대하여 $P(x)Q(x)$를 $x-2$로 나눈 나머지를 구하는 과정을 서술하시오.",
+        "method": "인수분해·나머지정리·나머지",
+        "condition": "두 다항식 $P(x)=x^2+2,Q(x)=x^2-3$에 대하여 $P(x)Q(x)$를 $x-2$로 나눈 나머지를 구하는 과정을 서술하시오."
+      },
+      "textBindingFingerprint": "6b6a549f525c67c659abefdcb7a1babf728dd24d041fe56ada893025d712a81a"
+    }
+  ]
+}

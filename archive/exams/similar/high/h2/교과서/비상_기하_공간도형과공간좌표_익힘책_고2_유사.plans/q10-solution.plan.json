@@ -1,0 +1,113 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          4,
+          "sqrt(8)",
+          0
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "H",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "H",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "H",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "caption": "접힌 삼각형과 밑면 위의 정사영",
+  "accessibilityDescription": "접힌 삼각형과 밑면 위의 정사영",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "H",
+        "refs": [
+          "A",
+          "C"
+        ]
+      }
+    ]
+  }
+}

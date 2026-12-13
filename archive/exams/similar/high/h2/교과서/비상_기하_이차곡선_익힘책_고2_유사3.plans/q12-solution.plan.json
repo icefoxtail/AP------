@@ -1,0 +1,80 @@
+{
+  "capability": "ellipse-figure-v1",
+  "ellipse": {
+    "center": [
+      "0",
+      "0"
+    ],
+    "semiAxisSquared": {
+      "major": "36",
+      "minor": "20"
+    },
+    "majorAxis": "X"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "end": "MAJOR_NEG"
+    },
+    {
+      "id": "C",
+      "kind": "VERTEX",
+      "end": "MAJOR_POS"
+    },
+    {
+      "id": "B",
+      "kind": "ON_ELLIPSE",
+      "x": "4",
+      "branch": "POS"
+    },
+    {
+      "id": "D",
+      "kind": "ON_ELLIPSE",
+      "x": "4",
+      "branch": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "sAB",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "sBC",
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "sCD",
+      "from": "C",
+      "to": "D"
+    },
+    {
+      "id": "sDA",
+      "from": "D",
+      "to": "A"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "quad",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "장축의 양 끝점과 수직인 현이 만드는 사각형",
+  "accessibilityDescription": "장축의 양 끝점과 수직인 현이 만드는 사각형",
+  "sourceConditions": [
+    "타원 방정식 x²/36+y²/20=1"
+  ],
+  "newVisualInformation": [
+    "장축의 양 끝점과 수직인 현이 만드는 사각형의 내부 영역과 경계선"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "T",
+        "at": [
+          4,
+          0,
+          "4*sqrt(3)"
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          0,
+          -3,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          4,
+          -3,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          4,
+          3,
+          0
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "T",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "T",
+        "to": "H",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "through": [
+          "O",
+          "A",
+          "H"
+        ],
+        "extent": {
+          "center": [
+            2,
+            0,
+            0
+          ],
+          "u": [
+            5,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            4,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "원기둥의 축과 평면에 내린 정사영 및 밑면의 지름 방향",
+  "accessibilityDescription": "원기둥의 축과 평면에 내린 정사영 및 밑면의 지름 방향",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "H",
+        "refs": [
+          "O",
+          "T"
+        ]
+      }
+    ]
+  }
+}

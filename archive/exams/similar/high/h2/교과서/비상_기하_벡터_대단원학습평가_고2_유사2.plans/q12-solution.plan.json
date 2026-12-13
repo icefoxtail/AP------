@@ -1,0 +1,76 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          3,
+          0,
+          "sqrt(27)"
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "M",
+        "at": [
+          3,
+          0,
+          0
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "M",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "M",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "M",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "caption": "정삼각형의 한 변의 중점",
+  "accessibilityDescription": "정삼각형의 한 변의 중점",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  }
+}

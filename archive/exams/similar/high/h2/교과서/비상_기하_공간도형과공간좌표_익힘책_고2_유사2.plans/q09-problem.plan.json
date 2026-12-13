@@ -1,0 +1,49 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "정육면체의 꼭짓점과 모서리 CD의 중점 M 및 선분 BG, GM, BM",
+  "accessibilityDescription": "정육면체의 꼭짓점과 모서리 CD의 중점 M 및 선분 BG, GM, BM",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 2
+      },
+      "height": 2,
+      "names": "ABCDEFGH",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "C",
+              "D"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "B",
+      "to": "G",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "G",
+      "to": "M",
+      "style": "DASHED",
+      "role": "REF"
+    },
+    {
+      "from": "B",
+      "to": "M",
+      "style": "AUTO",
+      "role": "REF"
+    }
+  ]
+}

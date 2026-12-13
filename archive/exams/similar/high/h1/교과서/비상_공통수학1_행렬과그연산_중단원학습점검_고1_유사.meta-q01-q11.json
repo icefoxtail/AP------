@@ -1,0 +1,531 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-99164df313b8399d-v1",
+  "examUid": "비상_공통수학1_행렬과그연산_중단원학습점검_고1_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_행렬과그연산_중단원학습점검_고1_유사.js",
+  "expectedSourceBlobSha1": "99164df313b8399d9c4ad1448d71d921ab185abf",
+  "expectedQuestionCount": 11,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학1/비상_공통수학1_행렬과그연산_중단원학습점검_고1/비상_공통수학1_행렬과그연산_중단원학습점검_고1.js",
+    "sourceCount": 11,
+    "sourceGitBlobSha": "1f720cd0ca63a150acb66470a1997b2af2d9e330",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_16c8e6bd8631541a7cb3d51aa0bb6cfc12141efa473332a3b8387ce4f3957dee",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-198",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_6ed80400d16ce9e9cb9bea7a32a5098d5f455c7e89207500b806612a9d6058d3",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 뜻",
+        "change": "행·열 번호를 일반 성분식에 대입",
+        "decisiveStep": "성분",
+        "problemVisual": "EXEMPT — 행렬·성분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 성분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$2\\times2$ 행렬 $A$의 성분이 (1) $a_{ij}=2i-j$ (2) $a_{ij}=i^2+2j$일 때 각각 $A$를 구하시오.",
+        "method": "성분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "dc24f1c933428f166cacfdf7d4f56d957293fed44e3b6955d6352503fbf238ad"
+    },
+    {
+      "questionUid": "qid_v1_d2b22fab7e89ac6e13d02b3c0dde2e11c1899d3be169948aaa785745587d8041",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-199",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_EQUALITY",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a3886a6c94963603ae6bff86e7ae9bd39e2c976dbeda4463e79afb266f1e52e3",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 뜻",
+        "change": "대응 성분이 같다는 조건으로 미지수 결정",
+        "decisiveStep": "계수비교",
+        "problemVisual": "EXEMPT — 행렬·성분만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 계수비교 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$\\begin{pmatrix}a-1&5\\\\2&b+3\\end{pmatrix}=\\begin{pmatrix}6&5\\\\2&-4\\end{pmatrix}$일 때 $a,b$를 구하시오.",
+        "method": "계수비교·성분",
+        "condition": "$\\begin{pmatrix}a-1&5\\\\2&b+3\\end{pmatrix}=\\begin{pmatrix}6&5\\\\2&-4\\end{pmatrix}$일 때 $a,b$를 구하시오."
+      },
+      "textBindingFingerprint": "f6e048d33872e78787a9e7381083d8bc8aec7c1cce7660e9550240da8d2940d5"
+    },
+    {
+      "questionUid": "qid_v1_fa94e61d7910739c8a45000eba4e9face0a16932c2213baeb9a1478080c259f5",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-200",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e3188f57f350ef545b2693efcd5231c5ef15255796576f4f233e929d31b97233",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 연산",
+        "change": "영행렬 조건을 이용해 행렬의 실수배 계산",
+        "decisiveStep": "실수배",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "$A=\\begin{pmatrix}3&-2&4\\\\1&0&-5\\end{pmatrix}$일 때 $3A+X=O$를 만족시키는 $X$를 구하시오.",
+        "method": "실수배·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "96d7d747d90e60b2b3ccf473ea9331adb68a9fdabd528f8877276aaac694add7"
+    },
+    {
+      "questionUid": "qid_v1_766e20869ad485bf029a63f0df545f277be80562fab83960a2baf9edf0aba7c0",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-201",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_98827b04915298629a0fa1416d8ad8484c4e3d36568ee22ea37a32f63d2323b6",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 연산",
+        "change": "행과 열의 내적으로 행렬 곱 계산",
+        "decisiveStep": "행렬곱",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 행렬곱 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "다음을 계산하시오. (1) $\\begin{pmatrix}1&3\\\\-2&4\\end{pmatrix}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ (2) $\\begin{pmatrix}2&1\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&3\\\\2&-2\\end{pmatrix}$",
+        "method": "행렬곱·성분·내적",
+        "condition": ""
+      },
+      "textBindingFingerprint": "0e394114354c132eab06299b3dcda4717777ff913a8782ece5c42dae9c4dc21d"
+    },
+    {
+      "questionUid": "qid_v1_4b493e4ec4add1260178f98929ff589d0ded71704a34c9e8ed17afde4c922f12",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-200",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_8738cd570ac4e929bb2dec913898e5ef846746885f41d154de0fabf2035bbf77",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 연산",
+        "change": "행렬의 실수배와 뺄셈 후 성분 합",
+        "decisiveStep": "실수배",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 실수배 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$A=\\begin{pmatrix}2&1\\\\0&-3\\end{pmatrix}$, $B=\\begin{pmatrix}1&-2\\\\4&0\\end{pmatrix}$일 때 $2A-3B$의 성분의 합을 구하시오.",
+        "method": "실수배·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "2846735019a9d7416342016c133f02f3f36efbe00e78aab6bc92c08640f8cc38"
+    },
+    {
+      "questionUid": "qid_v1_84bce334db66b0838709fef1a6ffcfc5b7a4d4bb809b90d8988894e8fd42da0b",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-203",
+        "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+        "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_99a507f9f89666f9ccc69a1a86a9cbe694eea97f2d92f4f7e5a9e4d74eea0784",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 성질",
+        "change": "행렬 미지수 항을 모아 성분별 계산",
+        "decisiveStep": "일차결합",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 일차결합 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "$A=\\begin{pmatrix}3&1\\\\4&-2\\end{pmatrix}$, $B=\\begin{pmatrix}2&-1\\\\0&3\\end{pmatrix}$일 때 $3A-X=2(X+B)$를 만족하는 $X$를 구하시오.",
+        "method": "일차결합",
+        "condition": "$A=\\begin{pmatrix}3&1\\\\4&-2\\end{pmatrix}$, $B=\\begin{pmatrix}2&-1\\\\0&3\\end{pmatrix}$일 때 $3A-X=2(X+B)$를 만족하는 $X$를 구하시오."
+      },
+      "textBindingFingerprint": "4e31ef378c76c481430f57c95f9efb426f886ff57b631eeeee4366cd4875e00c"
+    },
+    {
+      "questionUid": "qid_v1_cdab5a44ca2ddb242b560d2d3dddb8b8fc359dbc17ca4b9608dac6276bd95754",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-203",
+        "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+        "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_6c7315e4ead3348e1d24a7a5c0753a86b7870d5399281f7d5cfaa9f039834b93",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "행렬의 성질",
+        "change": "성분 비교로 행렬 선형결합 계수 결정",
+        "decisiveStep": "일차결합",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 일차결합 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "$A=\\begin{pmatrix}-1&8\\\\3&4\\end{pmatrix}$, $B=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}$, $C=\\begin{pmatrix}3&-4\\\\1&2\\end{pmatrix}$이고 $A=xB+yC$일 때 $x,y$를 구하시오.",
+        "method": "일차결합·대입",
+        "condition": "$A=\\begin{pmatrix}-1&8\\\\3&4\\end{pmatrix}$, $B=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}$, $C=\\begin{pmatrix}3&-4\\\\1&2\\end{pmatrix}$이고 $A=xB+yC$일 때 $x,y$를 구하시오."
+      },
+      "textBindingFingerprint": "eaaef8bae1fcdcde134062ce351737e9a0a5a5dae6cbecba17f76054835e6d6f"
+    },
+    {
+      "questionUid": "qid_v1_8b000e045f73c9d6ccdea79ca2ae77a43607dc0765193dd83257ee4ddf5ecae4",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-202",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_7836221fa5f755dedd2e0e85c5e3cf93e3001b081f2cd21dae20d4e85a920ce5",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": true,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 성질",
+        "change": "곱의 순서를 바꾸어 각각 계산한 뒤 빼기",
+        "decisiveStep": "행렬곱",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 행렬곱 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "$A=\\begin{pmatrix}1&2\\\\-1&3\\end{pmatrix}$, $B=\\begin{pmatrix}2&0\\\\4&-1\\end{pmatrix}$일 때 $AB-BA$를 구하시오.",
+        "method": "행렬곱",
+        "condition": ""
+      },
+      "textBindingFingerprint": "21664d01ae21c78c681622946b98d7498e796b6084886531bfab8d91a8275489"
+    },
+    {
+      "questionUid": "qid_v1_1204aa438ffdd6ddb58b381f120935b5a1e60e317dae812934020d511d1a3be9",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-203",
+        "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+        "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a3a0466fbcfa26240b0ce94aba1c1f4c815a013296c309cf8ce30354508ad1e6",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "행렬의 성질",
+        "change": "행렬곱의 성분에서 합·제곱합 관계를 풀기",
+        "decisiveStep": "행렬곱",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 행렬곱 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "$\\begin{pmatrix}1&1\\\\x&y\\end{pmatrix}\\begin{pmatrix}x&1\\\\y&2\\end{pmatrix}=\\begin{pmatrix}4&3\\\\10&x+2y\\end{pmatrix}$이고 $x>y$일 때 $x,y$를 구하시오.",
+        "method": "행렬곱·성분",
+        "condition": "$\\begin{pmatrix}1&1\\\\x&y\\end{pmatrix}\\begin{pmatrix}x&1\\\\y&2\\end{pmatrix}=\\begin{pmatrix}4&3\\\\10&x+2y\\end{pmatrix}$이고 $x>y$일 때 $x,y$를 구하시오."
+      },
+      "textBindingFingerprint": "5abdacb184b316c4571952bdf7d3420a3c160ccc55fcff294812220c85a0470d"
+    },
+    {
+      "questionUid": "qid_v1_2d3d3d57892802bd86bdff0e9c83b382a5bc54bb30c7f2cfec9d2f8f118e9139",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-202",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_8cf82feadceb0191136e1b2b1b142a4afd616ceb40312b28796421edd0aeb9e6",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "행렬의 성질",
+        "change": "행렬 거듭제곱의 주기성으로 긴 합 묶기",
+        "decisiveStep": "거듭제곱",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 거듭제곱 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$일 때 $A+A^2+\\cdots+A^{80}$의 모든 성분의 합을 구하시오.",
+        "method": "거듭제곱·주기·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "25cc6e8ff00c473dbaccb496600865915b8a4452c610ca0d9caeb003d7f105be"
+    },
+    {
+      "questionUid": "qid_v1_d8339fc10e63e069ac722869b1ab96e6dfa089291af50abcbb9065f4ec754e7e",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-201",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_112b3c20e4dfe5ac4e58352cd5cd4d7b2293f6d911ac19bc2319db3231a8dcdf",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "revised": false,
+        "finalIndependentReview": "대조 기록 있음, 승인 전"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 연산",
+        "change": "단위 비용 행렬과 수량 열벡터의 곱으로 합계 계산",
+        "decisiveStep": "행렬곱",
+        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 행렬곱 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "배송 종류별 비용 행렬이 두 회사에 대해 $\\begin{pmatrix}2&5\\\\3&4\\end{pmatrix}$ (천 원)이고 일반·당일 배송 수량이 각각 40개, 25개이다. 두 회사의 총 배송비를 각각 구하시오.",
+        "method": "행렬곱",
+        "condition": ""
+      },
+      "textBindingFingerprint": "0542dfaf0fb76ffc5e3c5868745e2f302b516ff3f4f90f83c6d155ec85954279"
+    }
+  ]
+}

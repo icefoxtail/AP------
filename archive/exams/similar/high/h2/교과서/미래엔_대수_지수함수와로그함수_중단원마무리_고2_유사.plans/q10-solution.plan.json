@@ -1,0 +1,47 @@
+{
+  "capability": "logarithmic-affine-spike-v1",
+  "caption": "로그함수와 직선의 두 교점",
+  "graphPlan": {
+    "family": "logarithmic-affine",
+    "domain": [
+      0.25,
+      7
+    ],
+    "viewport": [
+      -2,
+      8,
+      -5,
+      8
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_LOG_AFFINE"
+    },
+    "base": "sqrt(2)",
+    "coefficients": [
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "1",
+          "intercept": "0"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "curveX": "2"
+        },
+        {
+          "id": "Q",
+          "curveX": "4"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution"
+}

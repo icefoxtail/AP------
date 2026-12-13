@@ -1,0 +1,43 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "정육면체의 꼭짓점과 모서리 FG의 중점 M 및 선분 DF, HM",
+  "accessibilityDescription": "정육면체의 꼭짓점과 모서리 FG의 중점 M 및 선분 DF, HM",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 2
+      },
+      "height": 2,
+      "names": "ABCDEFGH",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "F",
+              "G"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "D",
+      "to": "F",
+      "style": "DASHED",
+      "role": "REF"
+    },
+    {
+      "from": "H",
+      "to": "M",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ]
+}

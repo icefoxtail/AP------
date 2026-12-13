@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-e1862f0d28616804-v1",
+  "examUid": "비상_미적분1_미분계수와도함수_중단원학습점검_고2_유사",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_미분계수와도함수_중단원학습점검_고2_유사.js",
+  "expectedSourceBlobSha1": "e1862f0d28616804be2765c92e205da44ccdec04",
+  "expectedQuestionCount": 3,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_미적분1/비상_미적분1_미분계수와도함수_중단원학습점검_고2/비상_미적분1_미분계수와도함수_중단원학습점검_고2.js",
+    "sourceCount": 14,
+    "sourceGitBlobSha": "15538227f21798cd1a2cc3edcc56e17e6d2e0900",
+    "selectedOrdinals": [
+      3,
+      6,
+      7
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_890a1d1cb9f43b64846cec1e7409bc84e0b556fbd3c7eb2375c0f55c4fc9259c",
+      "sourceOrdinal": 1,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-04",
+        "standardUnit": "도함수",
+        "subUnitKey": "H22-M1-04-DERIVATIVE_CALCULATION",
+        "subUnit": "도함수 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-064",
+        "problemTypeKey": "PT_DERIVATIVE_RULE_EVALUATION",
+        "templateKey": "TPL_DERIVATIVE_RULE_CALCULATION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a15c6cca361784a7602d355842eefb88d39ebaf1c4b39db73aa99e943daa16f4",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "finalIndependentReview": "대조 기록 있음, 승인 전",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "도함수",
+        "change": "곱을 전개할 때 최고차항이 소거되는 식 추가",
+        "decisiveStep": "전개 후 항별 미분",
+        "problemVisual": "EXEMPT — 다항식의 곱과 차만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 전개 후 항별 미분 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "다항식의 곱과 차",
+        "goal": "다음 함수의 도함수를 구하시오.\n⑴ $f(x)=(x-1)(x+1)-x^2$\n⑵ $g(x)=x(2x-3)^2$",
+        "method": "전개 후 항별 미분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "9a5d74f50c889fb31e5b703a783fabdc19fe930af86be02661713600b7fd24ba"
+    },
+    {
+      "questionUid": "qid_v1_3c65de13c06160dcb264923c7bc189c582d6e8bdb4b8c5274400a11167f21c6b",
+      "sourceOrdinal": 2,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "subUnit": "미분계수의 정의와 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-062",
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_4ecc6cb8fc5a9db5c724314849c6e6cd712600d805a00a394f7c8e5a0d15cb5c",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "finalIndependentReview": "대조 기록 있음, 승인 전",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "미분계수",
+        "change": "함숫값의 순서와 증분의 방향을 모두 반전",
+        "decisiveStep": "미분계수의 정의로 환원",
+        "problemVisual": "EXEMPT — 음의 증분이 있는 차분몫만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 미분계수의 정의로 환원 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "음의 증분이 있는 차분몫",
+        "goal": "$f(x)=x^2+4x$일 때 $\\displaystyle\\lim_{h\\to0}\\dfrac{f(1)-f(1-2h)}{h}$의 값을 구하시오.",
+        "method": "미분계수의 정의로 환원",
+        "condition": ""
+      },
+      "textBindingFingerprint": "6328cd09debacea73ee1ba03acf8bc4866f9b7d7263bce211eea5b98e9e4861a"
+    },
+    {
+      "questionUid": "qid_v1_8719cf8f8f2d73d834a70536fea70e0239d66593dd8eb6edbdd66ee017d201e5",
+      "sourceOrdinal": 3,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-03",
+        "standardUnit": "미분계수",
+        "subUnitKey": "H22-M1-03-DERIVATIVE_DEFINITION",
+        "subUnit": "미분계수의 정의와 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-062",
+        "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+        "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e921b70c84d6c4ba4e4ff5f122f641da15e0ea2f6c014d9db3463fa4a8b10fe8",
+      "mathReview": {
+        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "result": "별도 풀이 대조 기록 있음",
+        "date": "2026-12-13",
+        "finalIndependentReview": "대조 기록 있음, 승인 전",
+        "revised": false
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "미분계수",
+        "change": "함숫값 차에 일차항을 더하고 분모를 제곱차로 변경",
+        "decisiveStep": "인수분해와 차분몫 분리",
+        "problemVisual": "EXEMPT — 함숫값과 미분계수만으로 조건이 정해진다.",
+        "solutionVisual": "EXEMPT — 인수분해와 차분몫 분리 과정이 식에 드러난다."
+      },
+      "slotBasis": {
+        "given": "함숫값과 미분계수",
+        "goal": "미분가능한 함수 $f$에 대하여 $f(3)=2$, $f'(3)=5$이다. $\\displaystyle\\lim_{x\\to3}\\dfrac{f(x)-x+1}{x^2-9}$의 값을 구하시오.",
+        "method": "인수분해와 차분몫 분리",
+        "condition": "미분가능한 함수 $f$에 대하여 $f(3)=2$, $f'(3)=5$이다. $\\displaystyle\\lim_{x\\to3}\\dfrac{f(x)-x+1}{x^2-9}$의 값을 구하시오."
+      },
+      "textBindingFingerprint": "ea2d01c2f9611f6c81e9bfb7e64ab649be64f42d8bdb0c666d2160731a20c1d7"
+    }
+  ]
+}
