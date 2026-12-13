@@ -694,10 +694,10 @@ window.questionBank = [
       "비상교육",
       "이차방정식"
     ],
-    "content": "이차방정식 $x^2+ax+b=0$의 두 근을 $\\alpha,\\beta$라 할 때, $\\alpha+\\beta=5$, $\\alpha\\beta=6$이고 $\\alpha^2+\\beta^2=13$이다. $a,b$를 구하시오.",
+    "content": "이차방정식 $x^2+ax+b=0$의 두 실근을 $\\alpha,\\beta$라 하자. 다음 등식이 성립할 때 실수 $a,b$를 구하시오.\n$$\\alpha\\begin{pmatrix}\\alpha&1\\\\0&\\beta\\end{pmatrix}+\\beta\\begin{pmatrix}\\beta&1\\\\0&\\alpha\\end{pmatrix}=\\begin{pmatrix}13&5\\\\0&12\\end{pmatrix}$$",
     "choices": [],
     "answer": "$a=-5,\\ b=6$",
-    "solution": "근과 계수의 관계로 $\\alpha+\\beta=-a=5$, $\\alpha\\beta=b=6$이다. 따라서 $a=-5$, $b=6$이다. 주어진 제곱합도 $25-12=13$으로 조건과 맞는다.",
+    "solution": "오른쪽 위 성분에서 $\\alpha+\\beta=5$이고 오른쪽 아래 성분에서 $2\\alpha\\beta=12$이다. 근과 계수의 관계로 $a=-(\\alpha+\\beta)=-5$, $b=\\alpha\\beta=6$이다. 실제 두 근은 $2,3$이고 왼쪽 위 성분도 $2^2+3^2=13$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",

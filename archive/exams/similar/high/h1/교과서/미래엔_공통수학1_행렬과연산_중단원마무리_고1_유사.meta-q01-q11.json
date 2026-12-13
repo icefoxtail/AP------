@@ -1,9 +1,9 @@
 {
   "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
-  "requestId": "hs-tb-41db2631387b7ec2-v1",
+  "requestId": "hs-tb-0f8459cc382ce4ce-v1",
   "examUid": "미래엔_공통수학1_행렬과연산_중단원마무리_고1_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/미래엔_공통수학1_행렬과연산_중단원마무리_고1_유사.js",
-  "expectedSourceBlobSha1": "41db2631387b7ec2df777ced3a89e0a9f9749104",
+  "expectedSourceBlobSha1": "0f8459cc382ce4ce0f533243fc02c2662fc2e550",
   "expectedQuestionCount": 11,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -98,27 +98,27 @@
       },
       "sourceQuestionUid": "qid_v1_d2731a8c754dcaba6acd7f177032f7f46f5392450d8e6257c1ec803ba82e6de0",
       "mathReview": {
-        "method": "독립 블라인드 재풀이",
-        "result": "대조 완료",
-        "date": "2026-12-13",
-        "revised": false
+        "method": "수정자 직접 대입·재계산",
+        "result": "독립 재검수 전",
+        "revised": true,
+        "date": "2026-12-13"
       },
       "experience": {
         "role": "CONFIRMATION",
         "sourceDifficulty": 1,
         "l3": "행렬의 뜻",
-        "change": "서로 다른 행 위치의 성분 비교로 세 변수 회수",
-        "decisiveStep": "경우분류",
-        "problemVisual": "EXEMPT — 행렬만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 경우분류 과정이 식에 드러난다."
+        "change": "미지수의 위치를 나누어 대응하는 성분을 비교",
+        "decisiveStep": "일차방정식·대입",
+        "problemVisual": "EXEMPT — 필요한 식과 조건을 본문에 제시",
+        "solutionVisual": "EXEMPT — 미지수의 위치를 나누어 대응하는 성분을 비교 과정은 식으로 설명"
       },
       "slotBasis": {
-        "given": "행렬",
-        "goal": "$y=x^2-ax-12$가 $x$축과 $(2,0),(b,0)$에서 만난다. $a+b$를 구하시오.",
-        "method": "경우분류",
-        "condition": "$y=x^2-ax-12$가 $x$축과 $(2,0),(b,0)$에서 만난다. $a+b$를 구하시오."
+        "given": "행렬·성분·등식",
+        "goal": "두 행렬이 서로 같을 때 실수 $a,b,c$를 각각 구하시오.\n$$\\begin{pmatrix} 5&2a+1\\\\ b-2&4\\end{pmatrix}=\\begin{pmatrix}c+1&7\\\\ 3&4\\end{pmatrix}$$",
+        "method": "일차방정식·대입",
+        "condition": "두 행렬이 서로 같을 때 실수 $a,b,c$를 각각 구하시오.\n$$\\begin{pmatrix} 5&2a+1\\\\ b-2&4\\end{pmatrix}=\\begin{pmatrix}c+1&7\\\\ 3&4\\end{pmatrix}$$"
       },
-      "textBindingFingerprint": "1257b8b9b4f341bae42c7401a7c39de435c666a095ee72004a84286490644e07"
+      "textBindingFingerprint": "3079658d8b9dc66e6f67f09b0e8d1c041372d6e11758a33b0807e7b74cb459a3"
     },
     {
       "questionUid": "qid_v1_5e0b4492a46bd86be446610c6b99351a6d3832b79d04be3319ccb3764f0a1cd6",

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
-  "requestId": "hs-tb-e3b2882454b52f10-v1",
+  "requestId": "hs-tb-3089c342fd0183ba-v1",
   "examUid": "비상_공통수학1_경우의수와행렬_익힘책_고1_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_익힘책_고1_유사.js",
-  "expectedSourceBlobSha1": "e3b2882454b52f1034918058c1af2b4ad596785a",
+  "expectedSourceBlobSha1": "3089c342fd0183bae5e08ee99af00f5dc15c5179",
   "expectedQuestionCount": 27,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -906,27 +906,27 @@
       },
       "sourceQuestionUid": "qid_v1_f87254852942215145825b1d60b06bd2e131d319bf98b23093de025e15cf7975",
       "mathReview": {
-        "method": "독립 블라인드 재풀이",
-        "result": "대조 완료",
-        "date": "2026-12-13",
-        "revised": false
+        "method": "수정자 직접 대입·재계산",
+        "result": "독립 재검수 전",
+        "revised": true,
+        "date": "2026-12-13"
       },
       "experience": {
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "근과 계수의 관계",
-        "change": "근의 합과 곱을 행렬 없이 직접 계수와 연결",
-        "decisiveStep": "계수",
-        "problemVisual": "EXEMPT — 이차방정식만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 계수 과정이 식에 드러난다."
+        "change": "행렬의 성분에서 두 근의 합과 곱을 찾아 계수 결정",
+        "decisiveStep": "근과계수의관계·대입",
+        "problemVisual": "EXEMPT — 필요한 식과 조건을 본문에 제시",
+        "solutionVisual": "EXEMPT — 행렬의 성분에서 두 근의 합과 곱을 찾아 계수 결정 과정은 식으로 설명"
       },
       "slotBasis": {
-        "given": "이차방정식",
-        "goal": "이차방정식 $x^2+ax+b=0$의 두 근을 $\\alpha,\\beta$라 할 때, $\\alpha+\\beta=5$, $\\alpha\\beta=6$이고 $\\alpha^2+\\beta^2=13$이다. $a,b$를 구하시오.",
-        "method": "계수·근과계수의관계",
-        "condition": ""
+        "given": "행렬·이차방정식·성분",
+        "goal": "이차방정식 $x^2+ax+b=0$의 두 실근을 $\\alpha,\\beta$라 하자. 다음 등식이 성립할 때 실수 $a,b$를 구하시오.\n$$\\alpha\\begin{pmatrix}\\alpha&1\\\\0&\\beta\\end{pmatrix}+\\beta\\begin{pmatrix}\\beta&1\\\\0&\\alpha\\end{pmatrix}=\\begin{pmatrix}13&5\\\\0&12\\end{pmatrix}$$",
+        "method": "근과계수의관계·대입",
+        "condition": "이차방정식 $x^2+ax+b=0$의 두 실근을 $\\alpha,\\beta$라 하자. 다음 등식이 성립할 때 실수 $a,b$를 구하시오.\n$$\\alpha\\begin{pmatrix}\\alpha&1\\\\0&\\beta\\end{pmatrix}+\\beta\\begin{pmatrix}\\beta&1\\\\0&\\alpha\\end{pmatrix}=\\begin{pmatrix}13&5\\\\0&12\\end{pmatrix}$$"
       },
-      "textBindingFingerprint": "916bc170151eb5cb24056506078b5b291dd5b955ebb247f7f1a33187ce15d3c3"
+      "textBindingFingerprint": "0c210758e1730089ff8221c56c5252b93cfb0c69251c8ce0f249879974b17178"
     },
     {
       "questionUid": "qid_v1_3e40b93c78f5747813283113a4067b7b0cc31a0040bf1677d33a2217cec576d9",

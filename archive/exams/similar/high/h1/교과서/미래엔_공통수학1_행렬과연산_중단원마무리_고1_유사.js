@@ -52,10 +52,10 @@ window.questionBank = [
       "미래엔",
       "행렬과 그 연산 핵심 개념"
     ],
-    "content": "$y=x^2-ax-12$가 $x$축과 $(2,0),(b,0)$에서 만난다. $a+b$를 구하시오.",
+    "content": "두 행렬이 서로 같을 때 실수 $a,b,c$를 각각 구하시오.\n$$\\begin{pmatrix} 5&2a+1\\\\ b-2&4\\end{pmatrix}=\\begin{pmatrix}c+1&7\\\\ 3&4\\end{pmatrix}$$",
     "choices": [],
-    "answer": "$-10$",
-    "solution": "두 근의 곱으로 $b=-6$. 두 근의 합은 $a=2-6=-4$이므로 $a+b=-10$.",
+    "answer": "$a=3,\\ b=5,\\ c=4$",
+    "solution": "서로 같은 두 행렬은 같은 위치의 성분이 각각 같다. $(1,2)$ 성분에서 $2a+1=7$이므로 $a=3$이다. $(2,1)$ 성분에서 $b-2=3$이므로 $b=5$이고, $(1,1)$ 성분에서 $5=c+1$이므로 $c=4$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",

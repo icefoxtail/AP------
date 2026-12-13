@@ -1,9 +1,9 @@
 {
   "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
-  "requestId": "hs-tb-34f30d5cc8653b88-v1",
+  "requestId": "hs-tb-f48ab9a4ef2cb277-v1",
   "examUid": "비상_대수_삼각함수_중단원학습점검_고2_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_대수_삼각함수_중단원학습점검_고2_유사.js",
-  "expectedSourceBlobSha1": "34f30d5cc8653b883af92f4481a2643fadf0dad6",
+  "expectedSourceBlobSha1": "f48ab9a4ef2cb2777345388610b07e8644029679",
   "expectedQuestionCount": 18,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -809,27 +809,27 @@
       },
       "sourceQuestionUid": "qid_v1_b8839d79ec9e659e439302f6ad54e2e54e2f4455242f98729b619438d5ee24f2",
       "mathReview": {
-        "method": "독립 블라인드 재풀이",
-        "result": "대조 완료",
-        "date": "2026-12-13",
-        "revised": true
+        "method": "수정자 직접 대입·재계산",
+        "result": "독립 재검수 전",
+        "revised": true,
+        "date": "2026-12-13"
       },
       "experience": {
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "삼각함수의 성질",
-        "change": "삼각함수의 보각 성질과 주기 성질 판정",
-        "decisiveStep": "삼각함수의상호관계",
-        "problemVisual": "EXEMPT — 삼각함수만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 삼각함수의상호관계 과정이 식에 드러난다."
+        "change": "첫째 사분면에서 사인과 코사인 비교 후 지수·로그의 단조성 적용",
+        "decisiveStep": "삼각함수의성질·대소비교",
+        "problemVisual": "EXEMPT — 필요한 식과 조건을 본문에 제시",
+        "solutionVisual": "EXEMPT — 첫째 사분면에서 사인과 코사인 비교 후 지수·로그의 단조성 적용 과정은 식으로 설명"
       },
       "slotBasis": {
-        "given": "삼각함수·명제·조합",
-        "goal": "다음 명제 중 옳은 것의 조합은?\nㄱ. $\\sin(180^\\circ-x)=\\sin x$\nㄴ. $\\cos(180^\\circ-x)=\\cos x$\nㄷ. $\\tan(180^\\circ+x)=\\tan x$.",
-        "method": "삼각함수의상호관계·삼각함수의성질·주기",
-        "condition": "다음 명제 중 옳은 것의 조합은?\nㄱ. $\\sin(180^\\circ-x)=\\sin x$\nㄴ. $\\cos(180^\\circ-x)=\\cos x$\nㄷ. $\\tan(180^\\circ+x)=\\tan x$."
+        "given": "삼각함수·지수함수·로그함수",
+        "goal": "$0<x<\\frac{\\pi}{4}$인 모든 실수 $x$에 대하여 항상 옳은 것을 모두 고르시오.\nㄱ. $\\sin x<\\cos x$\nㄴ. $3^{\\sin x}>3^{\\cos x}$\nㄷ. $\\log_{\\frac13}(\\sin x)>\\log_{\\frac13}(\\cos x)$",
+        "method": "삼각함수의성질·대소비교",
+        "condition": "$0<x<\\frac{\\pi}{4}$인 모든 실수 $x$에 대하여 항상 옳은 것을 모두 고르시오.\nㄱ. $\\sin x<\\cos x$\nㄴ. $3^{\\sin x}>3^{\\cos x}$\nㄷ. $\\log_{\\frac13}(\\sin x)>\\log_{\\frac13}(\\cos x)$"
       },
-      "textBindingFingerprint": "de51751985e2a0a8ebf7a2191408d86dc9b969c1cb87cfd29b8fd8e608827ab9"
+      "textBindingFingerprint": "2f61fe36ccadb8e4e015742c5075e78a8d03991b9fd237a27ff89c2aff7c0071"
     }
   ]
 }

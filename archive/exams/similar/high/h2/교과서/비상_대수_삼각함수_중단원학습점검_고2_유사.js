@@ -612,10 +612,10 @@ window.questionBank = [
       "비상교육",
       "삼각함수의 기본"
     ],
-    "content": "다음 명제 중 옳은 것의 조합은?\nㄱ. $\\sin(180^\\circ-x)=\\sin x$\nㄴ. $\\cos(180^\\circ-x)=\\cos x$\nㄷ. $\\tan(180^\\circ+x)=\\tan x$.",
+    "content": "$0<x<\\frac{\\pi}{4}$인 모든 실수 $x$에 대하여 항상 옳은 것을 모두 고르시오.\nㄱ. $\\sin x<\\cos x$\nㄴ. $3^{\\sin x}>3^{\\cos x}$\nㄷ. $\\log_{\\frac13}(\\sin x)>\\log_{\\frac13}(\\cos x)$",
     "choices": [],
     "answer": "ㄱ, ㄷ",
-    "solution": "사인 보각 공식으로 ㄱ은 참이다. 코사인은 보각에서 부호가 바뀌므로 ㄴ은 거짓이다. 탄젠트의 주기는 180도이므로 ㄷ은 참이다.",
+    "solution": "주어진 범위에서는 $0<\\sin x<\\cos x$이므로 ㄱ은 참이다. 밑이 $3$인 지수함수는 증가하므로 $3^{\\sin x}<3^{\\cos x}$이다. 따라서 ㄴ은 거짓이다. 밑이 $\\frac13$인 로그함수는 감소하므로 진수가 더 작은 쪽의 함숫값이 크다. 따라서 ㄷ은 참이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",
