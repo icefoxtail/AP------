@@ -61,7 +61,10 @@ test('전부 모드: 고른 칸의 문항 합계와 같고, 한 문항은 한 �
 
 test('칸마다 N문항: 칸마다 N 이하, 모자란 칸은 있는 만큼만 넣고 shortages에 기록하며 예외가 없다', () => {
   const grid = core.countGrid(units);
-  const N = 15;
+  // 자료가 늘어도 적어도 한 칸은 부족하고 한 칸은 충분해야 한다.
+  const amounts = SELECTION.map(({ unitKey, step }) => grid[unitKey][step]);
+  const N = Math.min(...amounts) + 1;
+  assert.ok(Math.max(...amounts) >= N, '요청량을 채우는 칸도 함께 검사한다');
   const result = core.buildSelectionPapers(SELECTION, { units, perCell: N });
   for (const cell of result.cells) {
     assert.ok(cell.got <= N);
@@ -169,7 +172,11 @@ test('권 제목은 교사가 읽어 내용을 아는 이름이다', () => {
   const single = core.buildSelectionPapers([{ unitKey: KEYS[1], step: 2 }], { units });
   assert.equal(single.papers.length >= 1, true);
   assert.match(single.papers[0].title, /^함수 · 2단계/);
-  const odd = core.buildSelectionPapers([{ unitKey: KEYS[0], step: 1 }, { unitKey: KEYS[0], step: 3 }, { unitKey: KEYS[0], step: 'none' }], { units });
+  // 실제 미지정 문항이 모두 복구된 경우에도 미지정이 섞인 제목을 검사한다.
+  const mixed = units.map(unit => unit.key !== KEYS[0] ? unit : { ...unit, selectableRecords: [...unit.selectableRecords,
+    { sourceFile: 'original/high/h1/1mid/25_missing.js', sourceOrdinal: 1, id: 1, mappedUnitKey: unit.key }
+  ] });
+  const odd = core.buildSelectionPapers([{ unitKey: KEYS[0], step: 1 }, { unitKey: KEYS[0], step: 3 }, { unitKey: KEYS[0], step: 'none' }], { units: mixed });
   assert.match(odd.papers[0].title, /^명제 · 1·3단계 · 단계 미지정/);
 });
 

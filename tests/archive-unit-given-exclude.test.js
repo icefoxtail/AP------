@@ -46,10 +46,17 @@ test('대상을 안 고르면(옵션 없음·빈 집합) 이전과 같은 결과
 });
 
 test('칸마다 N문항: 이미 준 문항을 켜면 결과에 준 문항이 0이고 문항 수·빈 자리는 그대로다(후보가 충분할 때)', () => {
-  const first = pick({ perCell: 6 });
+  // 단원 전체가 100문항을 넘어도 특정 단계에는 2문항만 있을 수 있다.
+  // 세 번 연속으로 6개씩 채울 수 있는 모든 칸을 실제 자료에서 찾아 검사한다.
+  const enough = cells.filter(cell => rich.find(unit => unit.key === cell.unitKey).selectableRecords
+    .filter(record => core.getStepToken(record) === String(cell.step)).length >= 18);
+  assert.ok(enough.length > 0);
+  const round = givenUids => core.buildSelectionPapers(enough, { units, perCell: 6, givenUids });
+  const first = round();
   const givenUids = uidsOf(first);
-  assert.ok(first.total > 0);
-  const second = pick({ perCell: 6, givenUids });
+  assert.equal(first.total, enough.length * 6);
+  assert.equal(givenUids.size, first.total);
+  const second = round(givenUids);
   assert.equal([...uidsOf(second)].filter(uid => givenUids.has(uid)).length, 0, '이미 준 문항 0');
   assert.equal(second.total, first.total, '빈 자리 0: 같은 수를 채운다');
   assert.equal(second.shortages.length, first.shortages.length, '새로 모자란 칸이 생기지 않는다');
@@ -57,10 +64,39 @@ test('칸마다 N문항: 이미 준 문항을 켜면 결과에 준 문항이 0�
   assert.ok(second.given.excluded >= first.total, '후보 중 이미 준 문항 수를 보고한다');
   assert.ok(second.papers.every(paper => paper.givenCount === 0));
   // 두 번째 문제지를 또 준 뒤 세 번째도 앞선 둘과 겹치지 않는다.
-  const third = pick({ perCell: 6, givenUids: new Set([...givenUids, ...uidsOf(second)]) });
+  const third = round(new Set([...givenUids, ...uidsOf(second)]));
+  assert.equal(third.total, first.total);
+  assert.equal(third.given.overlap, 0);
   assert.equal([...uidsOf(third)].filter(uid => givenUids.has(uid) || uidsOf(second).has(uid)).length, 0);
   // 권 키는 문항이 다르면 달라진다(같은 날 같은 키로 출제하면 앞 출제를 덮어쓰므로 중요하다).
   assert.notEqual(second.papers[0].snapshotKey, first.papers[0].snapshotKey);
+});
+
+test('실제 모든 칸을 세 번 뽑아 각 단계에서 부족한 수만큼만 기출제 문항을 쓴다', () => {
+  const givenUids = new Set();
+  for (let turn = 0; turn < 3; turn++) {
+    const result = pick({ perCell: 6, givenUids });
+    const picked = uidsOf(result);
+    assert.equal(result.cells.length, cells.length);
+    assert.equal(picked.size, result.total);
+    let expectedOverlap = 0;
+    for (const { unitKey, step } of cells) {
+      const pool = rich.find(unit => unit.key === unitKey).selectableRecords
+        .filter(record => core.getStepToken(record) === String(step)).map(core.getQuestionUid);
+      const chosen = pool.filter(uid => picked.has(uid));
+      const fresh = pool.filter(uid => !givenUids.has(uid));
+      const wanted = Math.min(6, pool.length);
+      const overlap = Math.max(0, wanted - fresh.length);
+      assert.equal(chosen.length, wanted);
+      assert.equal(chosen.filter(uid => givenUids.has(uid)).length, overlap);
+      expectedOverlap += overlap;
+    }
+    if (turn) {
+      assert.equal(result.given.overlap, expectedOverlap);
+      assert.equal(result.papers.reduce((sum, paper) => sum + paper.givenCount, 0), expectedOverlap);
+    }
+    for (const uid of picked) givenUids.add(uid);
+  }
 });
 
 test('후보가 모자라면 빈 자리 대신 이미 준 문항으로 채우고 겹친 수를 보고한다', () => {
@@ -77,7 +113,7 @@ test('후보가 모자라면 빈 자리 대신 이미 준 문항으로 채우고
   assert.equal(filled.given.excluded, filled.given.candidates - filled.given.overlap);
   assert.equal(filled.papers.reduce((sum, paper) => sum + paper.givenCount, 0), filled.total);
   // 일부만 준 경우: 새 문항을 먼저 쓰고 모자란 만큼만 이미 준 문항이 든다.
-  const step = [1, 2, 3, 4, 5, 'none'].find(token => pool.filter(record => core.getStepToken(record) === token).length >= 4);
+  const step = ['1', '2', '3', '4', '5', 'none'].find(token => pool.filter(record => core.getStepToken(record) === token).length >= 4);
   assert.ok(step !== undefined, '4문항 이상인 칸이 있어야 한다');
   const cellPool = pool.filter(record => core.getStepToken(record) === step);
   const want = cellPool.length - 1; // 새 문항은 1개만 남기고 나머지를 준 것으로 한다
@@ -102,6 +138,26 @@ test('있는 만큼 전부: 이미 준 문항은 빠지고, 고른 범위가 전
   assert.equal(fallback.total, plain.total, '빈 문제지가 아니다');
   assert.equal(fallback.given.allGiven, true);
   assert.equal(fallback.given.excluded, 0);
+});
+
+test('교과서만 선택하면 이미 준 교과서 문항을 보충할 때도 기출·유사를 섞지 않는다', () => {
+  const unit = rich[0];
+  const books = unit.selectableRecords.slice(0, 3).map((row, index) => ({
+    ...row, sourceFile: 'textbooks/교과서.js', sourceOrdinal: index + 1, sourceTier: 'textbook',
+    questionUid: uidFor(++counter), difficultyStep: 2, templateKey: 'T1',
+  }));
+  const similar = { ...books[0], sourceFile: 'similar/유사.js', sourceTier: 'similar', questionUid: uidFor(++counter) };
+  const options = {
+    units: [{ ...unit, supplementRecords: [...books, similar] }],
+    pool: { mode: 'textbook' }, perCell: 3, givenUids: new Set(books.slice(0, 2).map(core.getQuestionUid)),
+  };
+  const cell = [{ unitKey: unit.key, step: 2 }];
+  const filled = core.buildSelectionPapers(cell, options);
+  assert.deepEqual(uidsOf(filled), new Set(books.map(core.getQuestionUid)));
+  assert.equal(filled.given.overlap, 2);
+  const fresh = core.buildSelectionPapers(cell, { ...options, perCell: null });
+  assert.deepEqual(uidsOf(fresh), new Set([books[2].questionUid]));
+  assert.equal(fresh.given.overlap, 0);
 });
 
 test('UID가 없는 문항은 빼지 않고 오류도 내지 않는다', () => {

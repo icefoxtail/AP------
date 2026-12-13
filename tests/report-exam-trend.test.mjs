@@ -125,7 +125,7 @@ const pdfHtml = context.reportCenterBuildCleanPdfDocument('s1', 'e3', { teacherM
 // 기본값: 단일 시험 리포트. 성적 추이(최근 N회 카드·지금 어디쯤 있나요)는 켜야만 나온다.
 assert.doesNotMatch(pdfHtml, /지금 어디쯤 있나요/, 'default report should hide the trend section');
 assert.doesNotMatch(pdfHtml, /최근 \d+회 평균|첫 시험 → 최근|상승 · 하강 상태/, 'default report should hide trend score cards');
-assert.match(pdfHtml, /이번 시험 점수/, 'default report should keep the single-exam score card');
+assert.match(pdfHtml, /aprc-main-score">\s*<div class="aprc-card-label">원내 정답률 기준 점수<\/div>\s*<div class="aprc-score-value">90점<\/div>/, 'default report should keep the single-exam score card');
 assert.doesNotMatch(pdfHtml, /aprc-trend-svg/, 'default report should not include trend graph until enabled');
 assert.doesNotMatch(pdfHtml, /aprc-weakness-table/, 'default report should not include repeated weakness table until enabled');
 

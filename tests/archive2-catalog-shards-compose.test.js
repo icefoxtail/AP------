@@ -53,9 +53,9 @@ test('the same request and seed select the same questions from the shards of a g
     assert.deepEqual(poolPart.map((r) => r.questionUid), poolFull.map((r) => r.questionUid), `order of the pool of ${grade}`);
     assert.deepEqual([...poolPart].sort(core.compareRecency).slice(0, 60).map((r) => r.questionUid), [...poolFull].sort(core.compareRecency).slice(0, 60).map((r) => r.questionUid), `first replacement candidates of ${grade}`);
     // 2) the same questions are eligible, for the same reasons, with each authority
-    for (const record of poolFull) {
-      const original = full.records.find((candidate) => candidate === record);
-      const slim = poolPart.find((candidate) => candidate.questionUid === original.questionUid);
+    // The UID order was checked above. Pair corresponding rows without rescanning both catalogs for every question.
+    for (const [index, record] of poolFull.entries()) {
+      const slim = poolPart[index];
       if (record.questionUid.slice(-1) !== '0' && record.questionUid.slice(-1) !== '7') continue; // a sample of 1/8 keeps this fast; the equality below is exhaustive in the authority test
       assert.deepEqual(core.basicEligibility(slim, { canonicalAuthority: part.canonicalAuthority }), core.basicEligibility(record, { canonicalAuthority: full.canonicalAuthority }));
       assert.equal(core.advancedEligible(slim, { canonicalAuthority: part.canonicalAuthority }), core.advancedEligible(record, { canonicalAuthority: full.canonicalAuthority }));
@@ -167,9 +167,9 @@ test('the type filters and the replacement candidates of a grade are the same fr
 // and counts and picks from the joined rows. The shards carry both inputs, so a screen that loads one grade's shards must join to the same
 // rows the whole-bundle path joins. The test runs the real join code (taken from the screen's own file) twice, on the whole-bundle inputs
 // and on the inputs the shards give back, and fails on any row or column that differs. Columns of the question index that no screen script
-// reads (text, tags, image flags, exam subject/grade/course) are not carried; the test below keeps that list honest.
+// reads (text, tags, image flags, exam subject/course) are not carried; the test below keeps that list honest.
 const UNIT_PAST_UNREAD_COLUMNS = ['contentText', 'choicesText', 'tags', 'hasImage', 'hasSolutionImage', 'questionType', 'subUnitConfidence',
-  'subUnitClassificationDepth', 'grade', 'subject', 'course', 'metadataStatus'];
+  'subUnitClassificationDepth', 'subject', 'course', 'metadataStatus'];
 const unitPastJoinFrom = (window) => {
   const source = fs.readFileSync(path.join(root, 'archive/unit-past-exams.js'), 'utf8');
   const marks = ['  function parseQuestionNo(value)', '  function matchQuestionNo', '  function buildMetaFoundationSelectionAuthority', '  // 문항 배열 찾기 규칙'].map((mark) => source.indexOf(mark));
@@ -192,11 +192,17 @@ test('단원별 기출: the rows the shards hand to the join equal the rows the 
   const previousLabels = globalThis.ARCHIVE_SUBUNIT_LABELS;
   globalThis.ARCHIVE_SUBUNIT_LABELS = ran.subUnitLabels;
   try {
+    const Archive2UnifiedUnits = require('../archive/archive2-unified-units.js');
     const wholeJoin = unitPastJoinFrom({
+      Archive2UnifiedUnits,
       ARCHIVE_QUESTION_METADATA: { records: ran.metaRecords }, ARCHIVE_META_FOUNDATION_RUNTIME: ran.runtime,
       ARCHIVE2_FINAL_CATALOG: catalog, Archive2Core: core, ARCHIVE_META_FOUNDATION_LABELS: ran.labels,
     });
     const whole = wholeJoin(part.readQuestionIndex(root));
+    const unitCore = require('../archive/unit-past-exams-core.js');
+    const progression = require('../archive/unit-past-progression.js');
+    const profiles = Object.keys(unitCore.PROFILES);
+    let comparedRoutes = 0, chapterRoutes = 0;
     const wholeByKey = new Map(whole.map((row) => [`${row.sourceFile}#${row.sourceOrdinal}`, row]));
     assert.ok(whole.length > 1000, 'the whole-bundle join produced rows');
     // the shard side, one shard file at a time, the way the screen joins what it has loaded
@@ -206,6 +212,7 @@ test('단원별 기출: the rows the shards hand to the join equal the rows the 
       const doc = JSON.parse(files.get(shard.path).toString('utf8'));
       const rows = shards.unitPastRows(common.unitPast, doc);
       const join = unitPastJoinFrom({
+        Archive2UnifiedUnits,
         ARCHIVE_QUESTION_METADATA: { records: rows.metaRecords }, ARCHIVE_META_FOUNDATION_RUNTIME: shards.unitPastRuntime(common.unitPast),
         ARCHIVE2_FINAL_CATALOG: { records: doc.records }, Archive2Core: core, ARCHIVE_META_FOUNDATION_LABELS: common.labels,
       });
@@ -215,15 +222,42 @@ test('단원별 기출: the rows the shards hand to the join equal the rows the 
         seen.add(key);
         const expected = wholeByKey.get(key);
         if (!expected) { differences.push(`extra row ${key}`); continue; }
+        // unitCue is a transport column derived from the stem, not a column of question-index.js.
+        // First check its exact value (including explicit null); then compare decisions against the
+        // untouched whole row so an incomplete keyword extractor cannot agree with itself.
+        const original = expected.sourceFile.startsWith('original/');
+        const expectedCue = original ? null : part.unitCue(expected.contentText);
+        assert.ok(Object.hasOwn(row, 'unitCue'), key);
+        assert.ok(!Object.hasOwn(row, 'contentText') && !Object.hasOwn(row, 'choicesText'), key);
+        if (!original) for (const profile of profiles) {
+          const inScope = unitCore.isSupplementInScope(expected, profile);
+          assert.equal(unitCore.isSupplementInScope(row, profile), inScope, key);
+          if (!inScope) continue;
+          const classify = item => unitCore.classifyRecord(item, profile, { fillUnits: true });
+          const a = classify(expected), b = classify(row);
+          assert.equal(b.status, a.status, key);
+          assert.equal(b.unitKey, a.unitKey, key);
+          assert.equal(b.reason, a.reason, key);
+          if (a.reason === 'textbook-display-unit') {
+            assert.equal(a.unitKey, expected.textbookDisplayUnitKey, key);
+            chapterRoutes++;
+          }
+          assert.deepEqual(progression.supplement(row, b.unitKey), progression.supplement(expected, a.unitKey), key);
+          comparedRoutes++;
+        }
         for (const name of new Set([...Object.keys(expected), ...Object.keys(row)])) {
           if (UNIT_PAST_UNREAD_COLUMNS.includes(name)) continue;
-          if (canonicalJson(expected[name]) !== canonicalJson(row[name])) differences.push(`${key} ${name}: ${canonicalJson(expected[name])} <> ${canonicalJson(row[name])}`);
+          const value = name === 'unitCue' ? expectedCue : expected[name];
+          if (canonicalJson(value) !== canonicalJson(row[name])) differences.push(`${key} ${name}: ${canonicalJson(value)} <> ${canonicalJson(row[name])}`);
         }
       }
     }
     for (const key of wholeByKey.keys()) if (!seen.has(key)) differences.push(`missing row ${key}`);
     assert.deepEqual(differences.slice(0, 5), [], `${differences.length} differences`);
     assert.equal(seen.size, wholeByKey.size);
+    assert.ok(comparedRoutes > 0, 'supplement routes were compared against whole question text');
+    assert.ok(chapterRoutes > 0, 'textbook chapter routing was exercised');
+    console.log(`unit rows compared: ${seen.size}, supplement routes: ${comparedRoutes}, textbook routes: ${chapterRoutes}`);
   } finally {
     if (previousLabels === undefined) delete globalThis.ARCHIVE_SUBUNIT_LABELS; else globalThis.ARCHIVE_SUBUNIT_LABELS = previousLabels;
   }
@@ -311,7 +345,7 @@ test('학교별 기출: the table in the common file gives the finder the same a
   const uidChars = new Set();
   for (const record of whole.records) {
     const parent = parentOf(record.questionUid);
-    const text = core.normalizeSearch([record.L1, record.L2, record.L3, record.L4, parent?.L1, parent?.L2].filter(Boolean).join(' '));
+    const text = core.normalizeSearch([record.L1, record.L2, record.L3, record.L4, parent?.L1, parent?.L2, unified.byUid.get(record.questionUid)?.historicalSource?.unitLabel].filter(Boolean).join(' '));
     if (text) { if (!byFile.has(record.sourceFile)) byFile.set(record.sourceFile, new Set()); byFile.get(record.sourceFile).add(text); }
     for (const char of core.normalizeSearch(record.questionUid)) uidChars.add(char);
   }

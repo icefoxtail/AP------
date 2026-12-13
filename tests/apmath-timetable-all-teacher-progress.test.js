@@ -33,7 +33,7 @@ assert.ok(
   'normal and no-assigned-class responses should both expose timetable progress data'
 );
 const noAssignedStart = worker.indexOf('if (!classIds.length) {');
-const assignedClassesStart = worker.indexOf("const cMarkers = classIds.map(() => '?').join(',');", noAssignedStart);
+const assignedClassesStart = worker.indexOf("const classIdsJson = JSON.stringify(classIds);", noAssignedStart);
 assert.ok(noAssignedStart >= 0 && assignedClassesStart > noAssignedStart, 'no-assigned-class response branch should remain available');
 const noAssignedBranch = worker.slice(noAssignedStart, assignedClassesStart);
 assert.match(noAssignedBranch, /timetable_class_daily_records:\s*ttAllDailyRecords\.results/);

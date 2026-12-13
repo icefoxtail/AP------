@@ -179,7 +179,16 @@ test('stale or incomplete native evidence cannot preserve review after source me
     ['student payload changed',f=>{f.previous.content='earlier student content';}],
   ];
   for(const [name,mutate] of cases)await t.test(name,t=>{const f=nativeReviewFixture(t);mutate(f);f.saveReceipt();
-    const r=planQuestion(f);assert.equal(r.status,'APPLY');assert.equal(r.final.reviewStatus,'review_required');
+    const before=structuredClone({current:f.current,question:f.question,runtime:f.nativeSource.runtimeRecord});
+    const r=planQuestion(f);
+    assert.deepEqual({current:f.current,question:f.question,runtime:f.nativeSource.runtimeRecord},before);
+    if(name!=='missing approval link'){
+      assert.equal(r.status,'SUPPLEMENT_PENDING');
+      assert.deepEqual(r.reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
+      assert.equal(r.final,undefined);assert.equal(r.nativeReviewReceipt,undefined);
+      return;
+    }
+    assert.equal(r.status,'APPLY');assert.equal(r.final.reviewStatus,'review_required');
     assert.equal(r.final.metadataApprovalType,'MAIN_MERGE');assert.equal(r.nativeReviewReceipt,undefined);
   });
 });

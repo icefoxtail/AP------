@@ -75,6 +75,10 @@ function extractOnclickAttributes(text) {
   for (const match of text.matchAll(pattern)) {
     attrs.push(match[2]);
   }
+  // Drawer buttons interpolate their action into onclick when the menu renders.
+  for (const match of text.matchAll(/\bdrawerItem\(\s*'[^']+'\s*,\s*'[^']+'\s*,\s*"((?:\\.|[^"\\])*)"/g)) {
+    attrs.push(match[1]);
+  }
   return attrs;
 }
 

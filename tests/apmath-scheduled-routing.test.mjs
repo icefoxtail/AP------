@@ -23,7 +23,7 @@ function makeEnv() {
       },
       batch(statements) {
         calls.push({ type: 'batch', count: statements.length });
-        return Promise.resolve([]);
+        return Promise.all(statements.map(statement => statement.all()));
       }
     },
     D1_BACKUP_WORKFLOW: {

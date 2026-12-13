@@ -92,6 +92,14 @@ export function loadMaster(root) {
 export function loadCanonicalKeys(root) {
   const keys = new Set();
   for (const record of readJson(root, META_PATH).records || []) if (record.subUnitKey) keys.add(record.subUnitKey);
+  // A reviewed move can leave an active curriculum anchor with no current
+  // questions. Require both the active subunit master and its exact unit binding.
+  const active = new Map(readJson(root, MASTER_PATH)
+    .filter(row => row.keyType === "subUnitKey" && row.status === "active" && row.standardUnitKey && row.key === row.subUnitKey)
+    .map(row => [row.key, row.standardUnitKey]));
+  for (const row of readJson(root, "archive/data/meta-foundation/compiled/curriculum_bindings.json").bindings) {
+    if (row.status === "ACTIVE" && row.standardUnitKey && active.get(row.subUnitKey) === row.standardUnitKey) keys.add(row.subUnitKey);
+  }
   return keys;
 }
 

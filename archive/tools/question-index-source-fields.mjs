@@ -38,6 +38,7 @@ export function questionIndexSourceFields(q, primaryStandardCourse) {
     subUnitClassificationDepth: String(q.subUnitClassificationDepth || '').trim(),
     course: String(q.standardCourse || primaryStandardCourse || '').trim(),
     level: String(q.level || '').trim(),
+    sourceDifficultyBucket: Number.isInteger(q.difficultyBucket) && q.difficultyBucket >= 1 && q.difficultyBucket <= 5 ? q.difficultyBucket : null,
     questionType: String(q.questionType || '').trim(),
     tags: normalizeTags(q.tags),
     hasImage: hasVisual,

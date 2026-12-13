@@ -74,15 +74,15 @@ function loadClinicPrint() {
     return context;
 }
 
-function legacyWrongIds(rows, sessionId) {
-    return rows
+function uniqueWrongIds(rows, sessionId) {
+    return [...new Set(rows
         .filter(row => String(row.session_id) === String(sessionId))
         .map(row => Number(row.question_id))
-        .filter(no => Number.isFinite(no) && no > 0)
+        .filter(no => Number.isFinite(no) && no > 0))]
         .sort((a, b) => a - b);
 }
 
-test('clinicPrintGetWrongIdsBySession: 색인 결과가 옛 선형 탐색과 같다(무작위 자료)', () => {
+test('clinicPrintGetWrongIdsBySession: 색인 결과가 중복을 뺀 선형 탐색과 같다(무작위 자료)', () => {
     const ctx = loadClinicPrint();
     let seed = 20261102;
     const rand = n => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed % n; };
@@ -96,14 +96,19 @@ test('clinicPrintGetWrongIdsBySession: 색인 결과가 옛 선형 탐색과 같
     vm.runInContext("clinicPrintGradeData.set('g1', { status: 'ready', wrong_answers: __rows });", ctx);
     for (let s = 0; s < sessionCount + 5; s += 1) {
         for (const id of [`ses${s}`, s, String(s)]) {
-            assert.deepEqual([...ctx.clinicPrintGetWrongIdsBySession(id, 'g1')], legacyWrongIds(rows, id), `session ${id}`);
+            assert.deepEqual([...ctx.clinicPrintGetWrongIdsBySession(id, 'g1')], uniqueWrongIds(rows, id), `session ${id}`);
         }
     }
     assert.deepEqual([...ctx.clinicPrintGetWrongIdsBySession('ses-없음', 'g1')], []);
 
     // 같은 배열에 행이 늘면(길이가 달라지면) 다시 만든다.
     rows.push({ id: 'late', session_id: 'ses1', question_id: 29 });
-    assert.deepEqual([...ctx.clinicPrintGetWrongIdsBySession('ses1', 'g1')], legacyWrongIds(rows, 'ses1'));
+    assert.deepEqual([...ctx.clinicPrintGetWrongIdsBySession('ses1', 'g1')], uniqueWrongIds(rows, 'ses1'));
+    // 재채점이 기존 오답보다 우선하며 부분 점수도 다시 풀 문항으로 남는다.
+    ctx.__results = ['correct', 'unchecked', 'partial', 'wrong'].map((result_status, i) => ({ session_id: 'regrade', order_no: i + 1, result_status }));
+    rows.push(...[1, 2, 3, 3].map(question_id => ({ session_id: 'regrade', question_id })));
+    vm.runInContext("clinicPrintGradeData.get('g1').result_items = __results;", ctx);
+    assert.deepEqual([...ctx.clinicPrintGetWrongIdsBySession('regrade', 'g1')], [3, 4]);
     // 배열 자체가 바뀌어도 새 배열을 쓴다.
     const next = [{ id: 'n1', session_id: 'ses1', question_id: 3 }];
     ctx.__next = next;

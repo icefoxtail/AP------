@@ -612,7 +612,7 @@ window.questionBank = [
       "H15-M1-02-LOGARITHM",
       "H15-M1-02-LOG-LAW"
     ],
-    "content": "<보기>에서 옳은 것만을 있는 대로 고른 것은? (단, $x > 0$, $y > 0$, $a > 0$, $a \\ne 1$, $y \\ne 1$)\n\n\n<보기>\nㄱ. $\\log_a(x + y) = \\log_a x + \\log_a y$\nㄴ. $\\frac{\\log_a x}{\\log_a y} = \\log_y x$\nㄷ. $\\log_a x - \\log_a y = \\log_a(x - y)$ (단, $x > y$)\nㄹ. $\\log_a x^n = n\\log_a x$ (단, $n$은 자연수)",
+    "content": "보기에서 옳은 것만을 있는 대로 고른 것은? (단, $x > 0$, $y > 0$, $a > 0$, $a \\ne 1$, $y \\ne 1$)\n\n\n<보기>\nㄱ. $\\log_a(x + y) = \\log_a x + \\log_a y$\nㄴ. $\\frac{\\log_a x}{\\log_a y} = \\log_y x$\nㄷ. $\\log_a x - \\log_a y = \\log_a(x - y)$ (단, $x > y$)\nㄹ. $\\log_a x^n = n\\log_a x$ (단, $n$은 자연수)",
     "choices": [
       "ㄱ, ㄴ",
       "ㄴ, ㄹ",

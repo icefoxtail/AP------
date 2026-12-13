@@ -1,6 +1,7 @@
 // Reuse an already issued native approval across one independently reviewed figure
 // replacement. This adapter never registers metadata or approves arbitrary content.
 import fs from 'node:fs';
+import { lockedMasterEvidenceBytes, RPM_MASTER_PATH } from './rpm-master-add-only.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
@@ -171,11 +172,13 @@ export function nativeReviewedFigureRebind(receipt,nativeSource,previous,questio
     // The approval may still claim an independently reviewed changed row after a
     // malformed receipt loses its repair entry. A caught-up cursor is no waiver.
     for(const ref of receipt.approval.evidenceRefs||[]){
-      const bytes=nativeSource.issuedSolutionRpmHistoryContext
+      let bytes=nativeSource.issuedSolutionRpmHistoryContext
         ?readIssuedSolutionRpmHistoricalEvidence(nativeSource.issuedSolutionRpmHistoryContext,receipt,ref)
         :nativeSource.issuedRpmHistoryContext
           ?readIssuedRpmHistoricalEvidence(nativeSource.issuedRpmHistoryContext,receipt,ref)
           :fs.readFileSync(safePath(nativeSource.root,ref.path));
+      if(ref.path===RPM_MASTER_PATH&&!nativeSource.issuedSolutionRpmHistoryContext&&!nativeSource.issuedRpmHistoryContext)
+        bytes=lockedMasterEvidenceBytes({root:nativeSource.root,pinnedSha256:ref.sha256,currentBytes:bytes});
       if(sha(bytes)!==ref.sha256)fail('current evidence bytes changed');
       let doc;try{doc=JSON.parse(bytes);}catch{continue;}
       if(doc.sourceArchiveFile===receipt.sourceArchiveFile&&

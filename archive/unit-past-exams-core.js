@@ -573,6 +573,10 @@
       return { status: 'ignored', reason: IGNORED_IDENTITIES[identity] };
     }
 
+    if (record.textbookDisplayUnitKey && Object.hasOwn(unitByKey, record.textbookDisplayUnitKey) &&
+        archive2Core?.Canonical?.textbookSource?.(sourceFile)?.unitKeys === 'chapter') {
+      return { status: 'classified', unitKey: record.textbookDisplayUnitKey, reason: 'textbook-display-unit' };
+    }
     if (unitByKey[sourceKey]) return { status: 'classified', unitKey: sourceKey, reason: 'h22-direct' };
 
     if (profile.id.startsWith('m')) {
@@ -2234,7 +2238,8 @@
       subUnitKey: safeSubUnitKey,
        subUnit: safeSubUnitKey ? getSubUnitLabel(record) : '',
       difficultyBucket: getDifficultyBucket(record),
-      difficultyStep: getDifficultyStep(record),
+      // 기존 3단계 표기와 분리한다. 메타에 정수 판정이 없으면 같은 원문에서 읽은 값만 쓴다.
+      difficultyStep: getDifficultyStep(record) || parseNumericStep(record.sourceDifficultyBucket),
       legacyDifficultyLabel: getLegacyDifficultyLabel(record),
       problemTypeKey: getProblemTypeKey(record),
       templateKey: getTemplateKey(record),
@@ -2561,6 +2566,9 @@
   }
   function normalizePoolOptions(input) {
     if (!input || typeof input !== 'object') return null;
+    if (input.mode === 'textbook' || input.mode === 'practice') {
+      return { mode: input.mode, tiers: input.mode === 'textbook' ? ['textbook'] : ['textbook', 'similar'] };
+    }
     const tiers = SUPPLEMENT_TIERS.filter(tier => (Array.isArray(input.tiers) ? input.tiers : input.tiers instanceof Set ? [...input.tiers] : []).includes(tier));
     if (!tiers.length) return null;
     const fillTo = Math.floor(Number(input.fillTo));
@@ -2620,6 +2628,16 @@
     const out = { original: (Array.isArray(unit && unit.selectableRecords) ? unit.selectableRecords : []).filter(keep) };
     if (!pool) return out;
     const extra = Array.isArray(unit && unit.supplementRecords) ? unit.supplementRecords : [];
+    if (pool.mode === 'textbook' || pool.mode === 'practice') {
+      out.original = [];
+      const books = extra.filter(record => record.sourceTier === 'textbook');
+      out.textbook = books.filter(keep);
+      if (pool.mode === 'practice') {
+        const templates = new Set(books.map(getTemplateKey).filter(Boolean));
+        out.similar = extra.filter(record => record.sourceTier === 'similar' && templates.has(getTemplateKey(record)) && keep(record));
+      }
+      return out;
+    }
     for (const tier of pool.tiers) out[tier] = extra.filter(record => record.sourceTier === tier && keep(record));
     return out;
   }
@@ -2632,7 +2650,7 @@
   function countGrid(units, options = {}) {
     const childOf = typeof options.childOf === 'function' ? options.childOf : null;
     const typeKeep = createTypeFilter(options.excludedTypeKeys);
-    const sourceKeep = options.sourceFilter && options.sourceFilter.active ? options.sourceFilter.keep : null;
+    const sourceKeep = !['textbook', 'practice'].includes(options.pool?.mode) && options.sourceFilter?.active ? options.sourceFilter.keep : null;
     const keep = typeKeep && sourceKeep ? record => typeKeep(record) && sourceKeep(record) : typeKeep || sourceKeep;
     // options.pool(normalizePoolOptions)이 있으면 켠 등급의 보충 문항도 센다: 칸 숫자(1..5, none, total)는 쓸 수 있는 전부,
     // extra는 그중 기출이 아닌 수, bySource는 등급별 수(단원 줄 표시용). pool이 없으면 extra·bySource 없이 이전과 같다.
@@ -2750,7 +2768,7 @@
     const excludedTypeKeys = normalizeExcludedTypeKeys(options.excludedTypeKeys);
     const typeFilter = createTypeFilter(excludedTypeKeys);
     // 학교·연도·시험·학기 조건(createSourceFilter 결과). 없거나 조건이 없으면 모르는 척한다.
-    const sourceFilter = options.sourceFilter && options.sourceFilter.active ? options.sourceFilter : null;
+    const sourceFilter = !['textbook', 'practice'].includes(options.pool?.mode) && options.sourceFilter?.active ? options.sourceFilter : null;
     const poolKeep = typeFilter && sourceFilter ? record => typeFilter(record) && sourceFilter.keep(record) : typeFilter || (sourceFilter ? sourceFilter.keep : null);
     const groupBySchool = Boolean(sourceFilter && sourceFilter.options.group === 'school');
     const schoolOf = record => getSchoolKey(record) || '__unknown__';
@@ -2827,7 +2845,7 @@
         } else if (perCell) {
           // 칸마다 N문항: 기출에서 다른 유형·연도부터 고르고(fill), 모자라면 켠 등급 차례로 채운다. mix는 한 풀로 섞는다.
           // mix: 기출과 기출 밖을 번갈아 넣어 기출이 적어도 절반은 들어가게 한다(유형 값이 없는 기출이 유형은행에 밀려 빠지지 않게).
-          if (pool && pool.mode === 'mix') {
+          if (pool && pool.mode !== 'fill') {
             const own = vary(pool0, perCell + 8);
             const other = vary(extras.flat(), perCell + 8);
             ordered = [];
@@ -2837,7 +2855,7 @@
             }
           } else ordered = [pool0, ...extras].flatMap(list => vary(list, perCell + 8));
         } else {
-          ordered = pool && pool.mode === 'mix' ? candidates : pool0;
+          ordered = pool && pool.mode !== 'fill' ? candidates : pool0;
           if (pool && pool.mode === 'fill') reserves.push({ cell, scopeKey, lists: extras });
         }
         let got = 0;
@@ -3076,9 +3094,10 @@
 
     for (const record of scanned) {
       const result = classifyRecord(record, profile, { fillUnits: options.fillUnits !== false });
-      if (result.status === 'classified') {
-        // 단원별 기출 표에서만 진도표를 전달한다. 분류된 기존 기출의 표시 경로만 바꾼다.
-        const route = options.progression?.resolve(record, result.unitKey);
+      // 미분류는 같은 학년의 UID 개별 판정만 복구한다. 제외·오류·사용 자격 판정은 유지한다.
+      const route = result.status === 'classified' ? options.progression?.resolve(record, result.unitKey)
+        : result.status === 'review' ? options.progression?.reviewedUnit?.(record.questionUid) : null;
+      if (result.status === 'classified' || (route && unitByKey[route.unit])) {
         const unit = (route && unitByKey[route.unit]) || unitByKey[result.unitKey];
         const placed = normalizeClassifiedRecord(record, unit, profile);
         if (route && route.unit === unit.key) placed.progressionName = route.name;
@@ -3097,11 +3116,15 @@
       for (const record of Array.isArray(records) ? records : []) {
         if (!isSupplementInScope(record, profile)) continue;
         const result = classifyRecord(record, profile, { fillUnits: options.fillUnits !== false });
-        if (result.status !== 'classified' || !supplementByUnit[result.unitKey]) continue;
-        const placed = normalizeClassifiedRecord(record, unitByKey[result.unitKey], profile);
+        if (result.status !== 'classified' && result.status !== 'review') continue;
+        const route = options.progression?.supplement?.(record, result.unitKey);
+        const unit = unitByKey[route?.unit || result.unitKey];
+        if (!unit) continue;
+        const placed = normalizeClassifiedRecord(record, unit, profile);
         if (!isAutomaticSelectable(placed)) continue;
+        if (route?.name) placed.progressionName = route.name;
         placed.sourceTier = getSourceTier(record);
-        supplementByUnit[result.unitKey].push(placed);
+        supplementByUnit[unit.key].push(placed);
       }
     }
 
@@ -3215,6 +3238,10 @@
     getPairKey,
     getVarietyTypeKey,
     normalizePoolOptions,
+    bookRecords(unit, mode) {
+      const tiers = poolTiersOf(unit, normalizePoolOptions({ mode }), () => true);
+      return [...(tiers.textbook || []), ...(tiers.similar || [])];
+    },
     orderForVariety,
     buildSelectionSections,
     selectionStepLabel,

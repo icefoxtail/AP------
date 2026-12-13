@@ -8,14 +8,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { planPagesSite, versionStampExclusions } from '../tools/build-archive-pages-site.mjs';
+import { planPagesSiteWithShards, versionStampExclusions } from '../tools/build-archive-pages-site.mjs';
 import { stampHtmlVersions, textDigest, STAMP_LENGTH } from '../tools/lib/stamp-html-versions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shardsReady = fs.existsSync(path.join(root, 'archive/data/archive2-source-verification/mixed-v1/context.json'));
 
-test('real package dry-run: shipped pages are stamped from the files they load, bound pages are not', { skip: shardsReady ? false : 'package-only shards are not materialized in this checkout' }, () => {
-  const plan = planPagesSite({ sourceRoot: root });
+test('real package dry-run: shipped pages are stamped from the files they load, bound pages are not', { skip: shardsReady ? false : 'package-only shards are not materialized in this checkout' }, async () => {
+  const plan = await planPagesSiteWithShards({ sourceRoot: root });
+  assert.ok(plan.publicData.data.length > 0, 'the shared runtime data is published through R2');
+  assert.match(plan.publicData.manifest, /^[0-9a-f]{64}$/);
+  assert.equal(plan.totalBytes, plan.entries.reduce((bytes, entry) => bytes + entry.bytes, 0));
+  assert.ok(plan.maxBytes <= 1_000_000_000);
   const byPath = new Map(plan.entries.map((entry) => [entry.path, entry]));
   const bytesOf = (entry) => entry.content ? entry.content.toString('utf8') : fs.readFileSync(entry.absolute, 'utf8');
   assert.ok(plan.versionStamp.pages > 0 && plan.versionStamp.references > 0, 'the release manifest stamps pages');

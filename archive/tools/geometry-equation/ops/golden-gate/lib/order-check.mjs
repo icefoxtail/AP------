@@ -42,7 +42,7 @@ export const scenarioEnv = name => name === REFERENCE ? {GEOMETRY_WORKER_REUSE: 
 function fingerprint(outDir, name, rec) {
   let resultSha = null;
   try { resultSha = sha256(fs.readFileSync(path.join(outDir, `${name}-result.json`))); } catch { /* no result file */ }
-  return {status: rec.status, code: rec.code, stage: rec.stage, svgSha: rec.svgSha, svgBytes: rec.svgBytes, resultSha};
+  return {status: rec.status, code: rec.code, stage: rec.stage, svgSha: rec.svgSha, svgBytes: rec.svgBytes, resultSha, detail: rec.status === 'FAILED' ? rec.detail : undefined};
 }
 const same = (a, b) => !!a && !!b && a.status === b.status && a.code === b.code && a.stage === b.stage && a.svgSha === b.svgSha && a.resultSha === b.resultSha;
 

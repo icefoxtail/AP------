@@ -291,3 +291,11 @@ test('실제 아카이브: 고1 공통수학2 함수의 단계별 개수와 기�
   assert.equal(low.reduce((sum, p) => sum + p.count, 0), summary.steps[1] + summary.steps[2]);
   assert.ok(low.every(p => tokens(p.records).every(t => t === '1' || t === '2')));
 });
+
+test('단원별 기출에서 정수 난이도가 없을 때만 원문 정수를 복구한다', () => {
+  const step = fields => unitOf([rec(fields)]).selectableRecords[0].difficultyStep;
+  assert.equal(step({ difficultyBucket: 'UNKNOWN', sourceDifficultyBucket: 4, level: '하' }), 4);
+  assert.equal(step({ difficultyBucket: 2, sourceDifficultyBucket: 4 }), 2);
+  assert.equal(step({ difficultyBucket: '중', sourceDifficultyBucket: null }), null);
+  assert.equal(step({ sourceDifficultyBucket: 6 }), null);
+});

@@ -24,7 +24,7 @@
   <script src="../../archive/figure-zoom.js?v=20261124-zoom-3"></script>
   <script src="./clinic-lineage-view.js?v=2026.12.13.2"></script>
   <script src="../js/similar-exam.js?v=2026.12.13.2"></script>
-  <script src="../../archive/exam-display-title.js?v=20261123-korean-titles-1"></script>
+  <script src="../../archive/exam-display-title.js?v=20261213-subject-fallback"></script>
   <script src="../../archive/archive-data-delivery.js?v=20261208-r2-data-1"></script>
   <script src="./student-fetch.js?v=2026.12.13.2"></script>
   <script src="./similar-link.js?v=2026.12.13.2"></script>
@@ -1911,6 +1911,7 @@
       params.set('student_id', String(session.student_id));
       location.href = `../planner/?${params.toString()}`;
     }
+    // 학생별 출제 대상과 제외 여부의 단일 기준(single source of truth)은 student-portal/exams 응답이다.
     async function loadOmrExams(force = false) {
       if (!hasPortalReadAccess()) throw new Error('로그인이 필요합니다.');
       if (!force && omrData?.exams && omrLoadedAssignmentId === exactOmrAssignmentId) return omrData;

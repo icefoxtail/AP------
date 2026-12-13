@@ -138,7 +138,7 @@ async function clinicPrintLoadArchive2CandidateCatalog() {
         clinicPrintArchive2CatalogPromise = (async () => {
             await clinicPrintLoadArchive2Script('mixer-selector', '../archive/mixer-selector.js?v=20261016-clinic-rec-1', 'ArchiveMixerSelector');
             await clinicPrintLoadArchive2Script('archive2-canonical', '../archive/archive2-canonical.js?v=20261030-release-sync-1', 'Archive2Canonical');
-            await clinicPrintLoadArchive2Script('archive2-core', '../archive/archive2-core.js?v=20261123-family-catalog-1', 'Archive2Core');
+            await clinicPrintLoadArchive2Script('archive2-core', '../archive/archive2-core.js?v=20261212-w3-historical-curriculum', 'Archive2Core');
             const archiveBase = clinicPrintGetArchiveBaseUrl();
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 90000);
@@ -4136,7 +4136,7 @@ function clinicPrintReadableExamTitle(raw) {
 
 function clinicPrintEnsureExamDisplayTitle() {
     try {
-        return clinicPrintLoadArchive2Script('exam-display-title', '../archive/exam-display-title.js?v=20261123-korean-titles-1', 'ExamDisplayTitle').catch(() => null);
+        return clinicPrintLoadArchive2Script('exam-display-title', '../archive/exam-display-title.js?v=20261213-subject-fallback', 'ExamDisplayTitle').catch(() => null);
     } catch (error) {
         return Promise.resolve(null);
     }

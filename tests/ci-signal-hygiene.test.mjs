@@ -1,3 +1,4 @@
+import { gitBash } from "../tools/ci/git-push-derived-with-retry.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -11,6 +12,7 @@ import { planCiRun } from "../tools/ci/ci-tip-plan.mjs";
 // derived candidate before push; completion events must not re-test moving main.
 const repo = fileURLToPath(new URL("..", import.meta.url));
 const read = file => fs.readFileSync(path.join(repo, file), "utf8");
+const bash = gitBash();
 const ci = read(".github/workflows/ci.yml");
 const TIP = "a".repeat(40);
 const OLD = "b".repeat(40);
@@ -145,7 +147,7 @@ test("complete manual main CI reports survive cancelled pushes and bind to the t
   for (const [name, data] of [["wrong-sha", report(OLD, true)], ["partial", report(TIP, false)], ["complete", report(OLD, true)]]) {
     fs.writeFileSync(path.join(dir, `${name}.json`), JSON.stringify(data));
   }
-  const run = missing => spawnSync("bash", ["-e", "-o", "pipefail", "-c", fake + "\n" + script], { cwd: dir, encoding: "utf8",
+  const run = missing => spawnSync(bash, ["-e", "-o", "pipefail", "-c", fake + "\n" + script], { cwd: dir, encoding: "utf8",
     env: { ...process.env, RUN_ID: "901", GITHUB_REPOSITORY: "test/repo", RUNNER_TEMP: ".", MISSING: missing } });
   const baseline = path.join(dir, "test-open-list-baseline", "open-list.json");
   const valid = run("0");
@@ -157,7 +159,10 @@ test("complete manual main CI reports survive cancelled pushes and bind to the t
   assert.equal(missing.status, 0, missing.stderr);
   assert.match(missing.stdout, /without comparison/);
   assert.equal(fs.existsSync(baseline), false);
-  assert.match(ci, /if: always\(\) && github\.ref == 'refs\/heads\/main' && \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_dispatch'\)/);
+  const aggregate = ci.slice(ci.indexOf("\n  test:\n"), ci.indexOf("\n  test-shards:\n"));
+  assert.match(aggregate, /needs: \[plan, test-shards\]\s+if: \$\{\{ always\(\) && needs\.plan\.outputs\.run == 'true' \}\}/);
+  assert.match(aggregate, /name: Report the test open list[^\n]*\n        if: always\(\)[\s\S]*REPORT_SHA: \$\{\{ needs\.plan\.outputs\.checkout_ref \}\}[\s\S]*--sha "\$REPORT_SHA"/);
+  assert.match(aggregate, /name: Upload the test open list\s+if: always\(\)[\s\S]*uses: actions\/upload-artifact@v4\s+with:\s+name: test-open-list\s+path: \$\{\{ runner\.temp \}\}\/test-open-list\/open-list\.json/);
 });
 
 test("ci.yml: scoped execution retains the existing blocking gates for their affected inputs", () => {
@@ -213,7 +218,8 @@ test("Native registration keeps compiled-artifact isolation; Pages never regener
 // ---- Run the real ordinary-event footprint shell against isolated Git history. -------------------------------
 const guardStep = (() => {
   const from = ci.indexOf("      - name: Guard changed Git objects against footprint growth");
-  const to = ci.indexOf("      - name: Run tests");
+  const to = ci.indexOf("\n      - ", from + 1);
+  assert.ok(from >= 0 && to > from);
   const block = ci.slice(from, to);
   const run = block.slice(block.indexOf("        run: |\n") + "        run: |\n".length);
   return run.split("\n").map(line => line.replace(/^ {10}/, "")).join("\n");
@@ -236,7 +242,7 @@ function guardFixture(t, commits = 3) {
   }
   const run = env => {
     fs.rmSync(path.join(dir, "growth-args.txt"), { force: true });
-    const r = spawnSync("bash", ["-c", guardStep], { cwd: dir, encoding: "utf8", env: { PATH: process.env.PATH, GITHUB_REF: "refs/heads/main", ...env } });
+    const r = spawnSync(bash, ["-c", guardStep], { cwd: dir, encoding: "utf8", env: { PATH: process.env.PATH, GITHUB_REF: "refs/heads/main", ...env } });
     return { ...r, args: fs.existsSync(path.join(dir, "growth-args.txt")) ? fs.readFileSync(path.join(dir, "growth-args.txt"), "utf8") : null };
   };
   return { shas, run, dir };
@@ -368,7 +374,7 @@ test("writer persistence runs the real candidate footprint command before the lo
       fs.writeFileSync(path.join(runner, "derived.json"), '{"version":1}\n');
       fs.writeFileSync(path.join(work, "commit.paths"), "derived.json\n");
       const output = path.join(work, "outputs"), trace = path.join(work, "footprint.json");
-      const result = spawnSync("bash", ["-c", script], { cwd: runner, encoding: "utf8", env: {
+      const result = spawnSync(bash, ["-c", script], { cwd: runner, encoding: "utf8", env: {
         PATH: process.env.PATH, WRITER_WORK_DIR: work, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: path.join(work, "summary.md"),
         FOOTPRINT_TRACE: trace, FOOTPRINT_EXIT: failure ? "7" : "0"
       } });
