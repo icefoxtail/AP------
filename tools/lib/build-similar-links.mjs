@@ -11,6 +11,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 export const SIMILAR_LINKS_PATH = 'archive/data/similar-links-v1.json';
+export const TEXTBOOK_SIMILAR_LINKS_PATH = 'archive/data/textbook-similar-links-v1.json';
 export const SIMILAR_LINKS_INPUTS = [
   'archive/data/archive2-catalog.json',
   'archive/archive2-similar.js',
@@ -352,14 +353,16 @@ export function buildSimilarLinks(root) {
   }
   const textbookMap = packTextbookSimilarMap(textbookGroups);
 
-  const inputs = new Set([...SIMILAR_LINKS_INPUTS, ...candidates.inputs]);
+  const similarLinkInputs = [...new Set([...SIMILAR_LINKS_INPUTS, ...candidates.inputs])]
+    .sort((a, b) => a.localeCompare(b, 'ko'));
   const hasTextbooks = Object.keys(textbookMap).length > 0;
   const content = Buffer.from(`${JSON.stringify({ version: 1, map, textbookMap: {}, hasTextbooks })}\n`, 'utf8');
   const publicTextbookMapBuffer = Buffer.from(JSON.stringify({ version: 1, textbookMap }), 'utf8');
   return {
     path: SIMILAR_LINKS_PATH,
     textbookEntry: hasTextbooks ? {
-      path: 'archive/data/textbook-similar-links-v1.json',
+      path: TEXTBOOK_SIMILAR_LINKS_PATH,
+      similarLinkInputs,
       content: publicTextbookMapBuffer,
       bytes: publicTextbookMapBuffer.length,
       sourceBytes: 0,
@@ -372,7 +375,7 @@ export function buildSimilarLinks(root) {
       'past exam to similar-problem files, computed with Archive2Similar.pairSimilarSets over the registered catalog',
       'textbook to similar-problem files, limited to source-UID-verified candidates registered in the catalog',
     ],
-    similarLinkInputs: [...inputs].sort((a, b) => a.localeCompare(b, 'ko')),
+    similarLinkInputs,
     textbookCandidateValidation: {
       sourceFileCount: candidates.sourceFileCount,
       sourceQuestionCount: candidates.sourceQuestionCount,

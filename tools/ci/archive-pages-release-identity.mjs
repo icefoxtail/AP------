@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 import { projectQuestionMetadata, QUESTION_METADATA_BROWSER_PATH } from "../lib/build-question-metadata-browser.mjs";
 import { CATALOG_SHARDS_DIR } from "../lib/build-archive2-catalog-shards.mjs";
+import { SIMILAR_LINKS_PATH, TEXTBOOK_SIMILAR_LINKS_PATH, SIMILAR_LINKS_INPUTS } from "../lib/build-similar-links.mjs";
 import { questionMetadataBytesAt, META_FILE as METADATA_FILE, SHARD_DIR } from "../../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { resolvePagesRegistrationProjection } from "./archive-pages-registration-projection.mjs";
 
@@ -132,9 +133,12 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
     if (/^archive\/data\/student-svg-refresh-v1\/[a-z0-9-]+\.json$/.test(entry.path) && packageManifest.studentSvgRefresh === true) {
       if (!entry.studentSvgInputs?.every(input => registeredPaths.has(input)))
         throw new Error("student SVG projection has an input outside the registered snapshot");
-    } else if (entry.path === "archive/data/similar-links-v1.json" && packageManifest.similarLinks === true) {
-      // Derived from two registered inputs (catalog + pairing function); its bytes are in packageDigest, so a changed pair changes the identity.
-      if (!entry.similarLinkInputs?.every(input => registeredPaths.has(input)))
+    } else if (packageManifest.similarLinks === true &&
+        (entry.path === SIMILAR_LINKS_PATH || entry.path === TEXTBOOK_SIMILAR_LINKS_PATH)) {
+      // Both derived tables depend on the registered catalog, pairing code, manifest and scanned JS.
+      const inputs = entry.similarLinkInputs;
+      if (!Array.isArray(inputs) || !SIMILAR_LINKS_INPUTS.every(input => inputs.includes(input)) ||
+          !inputs.every(input => registeredPaths.has(input)))
         throw new Error("similar-link projection has an input outside the registered snapshot");
     } else if (entry.path === "archive/data/exam-list-v1.json" && packageManifest.examList === true) {
       // Derived from one registered input (the catalog's exam rows); its bytes are in packageDigest, so a changed exam row changes the identity.
