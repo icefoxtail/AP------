@@ -306,10 +306,10 @@ window.questionBank = [
       "이차함수의 활용",
       "유사 3회"
     ],
-    "content": "$y=x^2-2ax-2a$의 최솟값을 $F(a)$라 한다. $-1\\le a\\le2$에서 $F(a)$의 최댓값을 구하시오.",
+    "content": "$x$가 실수 전체를 움직일 때 $y=x^2-2ax+4a$의 최솟값을 $F(a)$라 한다. $-1\\le a\\le1$에서 $F(a)$의 최댓값을 구하시오.",
     "choices": [],
-    "answer": "$1$",
-    "solution": "$F(a)=-a^2-2a=-(a+1)^2+1$. 꼭짓점 $a=-1$이 구간에 있으므로 최댓값은 $1$이다.",
+    "answer": "$3$",
+    "solution": "$y=(x-a)^2-a^2+4a$이므로 $F(a)=-(a-2)^2+4$이다. 주어진 구간에서 $2$에 가장 가까운 수는 $1$이므로 최댓값은 $F(1)=3$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",

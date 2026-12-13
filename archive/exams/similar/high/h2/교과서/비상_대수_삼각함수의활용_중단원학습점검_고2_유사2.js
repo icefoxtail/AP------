@@ -630,10 +630,10 @@ window.questionBank = [
       "사인법칙과 코사인법칙 핵심 개념",
       "유사 2회"
     ],
-    "content": "사각형 대각선 $AC=10$이고 $B,D$에서 $AC$에 내린 수선 길이가 $4,7$일 때 넓이를 구하시오.",
+    "content": "볼록사각형 $ABCD$에서 대각선 $AC$의 길이는 $10$이다. 꼭짓점 $B,D$에서 직선 $AC$에 내린 수선의 길이는 각각 $4,7$이다. 삼각형 $ACD$의 넓이에서 삼각형 $ABC$의 넓이를 뺀 값을 구하시오.",
     "choices": [],
-    "answer": "$55$",
-    "solution": "두 삼각형 넓이의 합은 $\\frac12\\cdot10(4+7)=55$.",
+    "answer": "$15$",
+    "solution": "두 삼각형은 밑변 $AC$를 공유하므로 큰 넓이에서 작은 넓이를 빼면 $\\dfrac12\\cdot10\\cdot(7-4)=15$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-05",

@@ -558,10 +558,10 @@ window.questionBank = [
       "삼각함수의 그래프",
       "유사 2회"
     ],
-    "content": "$0\\le x\\le16$에서 곡선 $y=2\\sin(\\pi x/4)$와 직선 $y=\\sqrt2$의 교점을 $x$좌표가 작은 순서로 나열하였을 때 둘째와 셋째 교점을 각각 $B,C$라 한다. 원점을 $O$라 할 때 삼각형 $OBC$의 넓이를 구하시오.",
+    "content": "$0\\le x\\le16$에서 곡선 $y=2\\sin(\\pi x/4)$와 직선 $y=\\sqrt2$의 교점을 $x$좌표가 작은 순서로 $A,B,C,D$라 하자. 원점을 $O$라 할 때 삼각형 $OAC$의 넓이를 구하시오.",
     "choices": [],
-    "answer": "$3\\sqrt2$",
-    "solution": "두 그래프가 만날 때 $\\sin(\\pi x/4)=\\sqrt2/2$이다. 한 주기는 $8$이고 첫 주기에서의 해는 $x=1,3$이다. 따라서 교점의 $x$좌표는 작은 순서대로 $1,3,9,11$이다. $B(3,\\sqrt2)$, $C(9,\\sqrt2)$이므로 $BC=6$이고 밑변 $BC$에 대한 높이는 $\\sqrt2$이다. 넓이는 $\\frac12\\cdot6\\sqrt2=3\\sqrt2$이다.",
+    "answer": "$4\\sqrt2$",
+    "solution": "곡선의 주기는 $8$이고 한 주기에서 두 교점의 $x$좌표는 $1,3$이다. 그다음 주기의 첫 교점 $C$의 $x$좌표는 $9$이므로 $AC=8$이다. 높이는 $\\sqrt2$이므로 넓이는 $\\dfrac12\\cdot8\\cdot\\sqrt2=4\\sqrt2$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",

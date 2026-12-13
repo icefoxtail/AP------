@@ -270,10 +270,10 @@ window.questionBank = [
       "공간좌표 핵심 개념",
       "유사 2회"
     ],
-    "content": "$A=(1,2,3), B=(3,-2,1)$이고 $P$는 $xy$평면 위이다. $AP+PB$의 최솟값을 구하시오.",
+    "content": "두 점 $A(1,2,3)$, $B(4,2,1)$과 $xy$평면 위의 점 $P$에 대하여 $AP+PB$의 최솟값을 구하시오.",
     "choices": [],
-    "answer": "$6$",
-    "solution": "$A$의 $xy$평면 대칭점은 $(1,2,-3)$. 이를 $B$와 잇는 길이는 $\\sqrt{4+16+16}=6$.",
+    "answer": "$5$",
+    "solution": "$A$를 $xy$평면에 대칭이동한 점을 $A'(1,2,-3)$이라 하면 $AP=A'P$이다. 선분 $A'B$와 $xy$평면의 교점에서 합이 최소이고 그 값은 $A'B=\\sqrt{3^2+4^2}=5$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-04",

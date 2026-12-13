@@ -162,10 +162,10 @@ window.questionBank = [
       "함수의 뜻과 그래프",
       "유사 2회"
     ],
-    "content": "$y=\\frac{2x+5}{x+1}$을 $(p,q)$만큼 평행이동하여 $y=\\frac3{x-2}-1$로 만들었다. $p-q$를 구하시오.",
+    "content": "$y=\\dfrac{2x+5}{x+1}$의 그래프를 $x$축 방향으로 $p$, $y$축 방향으로 $q$만큼 평행이동하니 두 점근선이 $x=3$, $y=-1$이 되었다. $pq$의 값을 구하시오.",
     "choices": [],
-    "answer": "$6$",
-    "solution": "$f(x-p)+q=2+3/(x-p+1)+q$. 분모 비교로 $p=3$, 수평 이동으로 $q=-3$이므로 $p-q=6$.",
+    "answer": "$-12$",
+    "solution": "$y=2+\\dfrac3{x+1}$에서 처음 점근선은 $x=-1$, $y=2$이다. 따라서 $-1+p=3$, $2+q=-1$에서 $p=4$, $q=-3$이므로 $pq=-12$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-08",
