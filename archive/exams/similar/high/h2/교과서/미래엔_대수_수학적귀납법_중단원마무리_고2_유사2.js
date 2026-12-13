@@ -21,7 +21,7 @@ window.questionBank = [
     "content": "$a_{n+1}=a_n+3$, $a_4=14$이다. $a_1$을 구하시오.",
     "choices": [],
     "answer": "$5$",
-    "solution": "세 번 $3$을 더했으므로 $14-9=5$이다.",
+    "solution": "제$1$항에서 제$4$항까지 $3$씩 세 번 증가한다. 따라서 $a_1+3\\cdot3=14$이므로 $a_1=5$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-08",

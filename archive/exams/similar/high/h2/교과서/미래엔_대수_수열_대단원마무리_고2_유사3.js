@@ -315,7 +315,7 @@ window.questionBank = [
     "content": "$\\sum_{k=1}^4a_k=10$, $\\sum_{k=1}^4(a_k+c)=22$이다. $c$를 구하시오.",
     "choices": [],
     "answer": "$3$",
-    "solution": "$10+4c=22$에서 $c=3$이다.",
+    "solution": "네 항에 각각 $c$를 더하면 합은 $4c$만큼 늘어난다. 따라서 $4c=22-10=12$이므로 $c=3$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-07",

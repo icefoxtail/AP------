@@ -165,7 +165,7 @@ window.questionBank = [
     "content": "정의역 $\\{1,3\\}$에서 $f(x)=ax+1$, $g(x)=x^2+b$가 같은 함수일 때 $a+b$는?",
     "choices": [],
     "answer": "$8$",
-    "solution": "$x=1$에서 $a+1=1+b$이라 $a=b. x=3$에서 $3a+1=9+b$; $a=b=4$. 합$8$.",
+    "solution": "정의역이 $\\{1,3\\}$이므로 두 함수가 같으려면 $f(1)=g(1)$, $f(3)=g(3)$이어야 한다. $a+1=1+b$에서 $a=b$이다. 이를 $3a+1=9+b$에 대입하면 $2a=8$에서 $a=b=4$이다. 따라서 $a+b=8$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

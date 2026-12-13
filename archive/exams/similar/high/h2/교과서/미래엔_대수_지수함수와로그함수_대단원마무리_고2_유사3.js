@@ -27,7 +27,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "①",
-    "solution": "세제곱하면 $2^k=64=2^6$이다.",
+    "solution": "양변을 세제곱하면 $2^k=4^3=(2^2)^3=2^6$이다. 밑이 같으므로 지수를 비교하면 $k=6$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",
@@ -99,7 +99,7 @@ window.questionBank = [
     "content": "$9^a+9^{-a}=11$일 때 $(3^a-3^{-a})^2$을 구하시오.",
     "choices": [],
     "answer": "$9$",
-    "solution": "전개하면 $9^a+9^{-a}-2=9$이다.",
+    "solution": "곱 $3^a\\cdot3^{-a}=1$에 주의해 전개하면 $(3^a-3^{-a})^2=9^a+9^{-a}-2$이다. 주어진 합을 대입하면 $11-2=9$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",
@@ -213,7 +213,7 @@ window.questionBank = [
       "$\\frac{1+b}a$"
     ],
     "answer": "⑤",
-    "solution": "밑을 $2$로 바꾸면 $(1+b)/a$이다.",
+    "solution": "밑을 $2$로 바꾸면 $\\log_3 10=\\frac{\\log_2 10}{\\log_2 3}$이다. 분자는 $\\log_2 2+\\log_2 5=1+b$이므로 답은 $\\frac{1+b}{a}$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",

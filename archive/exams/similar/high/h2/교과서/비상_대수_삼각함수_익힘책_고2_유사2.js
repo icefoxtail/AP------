@@ -360,10 +360,10 @@ window.questionBank = [
       "삼각함수의 그래프",
       "유사 2회"
     ],
-    "content": "$y=3\\cos^2x+2\\sin x-4$의 최댓값을 $M$, 최솟값을 $m$이라 할 때 $Mm$을 구하시오.",
+    "content": "$y=4\\cos^2x-6\\sin x+1$의 최댓값과 최솟값의 곱을 구하시오.",
     "choices": [],
-    "answer": "$4$",
-    "solution": "$s=\\sin x$라 하면 $y=-3s^2+2s-1$. 아래로 볼록한 이차함수의 최대는 꼭짓점 $s=1/3$에서 $-2/3$, 최소는 끝점 $s=-1$에서 $-6$이다. 곱은 $4$.",
+    "answer": "$-145/4$",
+    "solution": "$t=\\sin x$로 두면 $y=-4t^2-6t+5$ ($-1\\le t\\le1$)이다. 꼭짓점 $t=-3/4$에서 최댓값은 $29/4$이다. 끝점에서 값은 $7,-5$이므로 최솟값은 $-5$이고 곱은 $-145/4$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",
@@ -432,10 +432,10 @@ window.questionBank = [
       "삼각함수의 기본",
       "유사 2회"
     ],
-    "content": "반지름 $1$인 반원의 호를 $6$등분한 내부 점에서 지름에 내린 수선의 길이를 $h_1,\\ldots,h_5$라 한다. $\\sum_{k=1}^5 h_k^2$를 구하시오.",
+    "content": "반지름이 $2$인 반원에서 호를 네 등분한다. 세 내부 분할점에서 지름에 내린 수선 길이를 $h_1,h_2,h_3$라 할 때 $h_1^2+h_2^2+h_3^2$을 구하시오.",
     "choices": [],
-    "answer": "$3$",
-    "solution": "중심각은 $30^\\circ ,60^\\circ ,90^\\circ ,120^\\circ ,150^\\circ$이며 높이는 해당 각의 사인값이다. 제곱합은 $2(1/4)+2(3/4)+1=3$.",
+    "answer": "$8$",
+    "solution": "내부 분할점의 중심각은 각각 $\\pi/4,\\pi/2,3\\pi/4$이다. 수선 길이는 $2\\sin(\\pi/4)=\\sqrt2$, $2$, $\\sqrt2$이므로 제곱합은 $2+4+2=8$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",
@@ -504,10 +504,10 @@ window.questionBank = [
       "삼각방정식과 부등식",
       "유사 2회"
     ],
-    "content": "$0<x<2\\pi$에서 $\\sin x>0$이고 $\\cos x<0$인 $x$의 범위를 구하시오.",
+    "content": "$0<x<2\\pi$에서 $\\sin x<0$이고 $\\cos x>0$인 모든 실수 $x$의 범위를 구하시오.",
     "choices": [],
-    "answer": "$\\frac\\pi2<x<\\pi$",
-    "solution": "사인은 양수인 위쪽 반원, 코사인은 음수인 왼쪽 반원이다. 교집합은 제$2$사분면이다.",
+    "answer": "$\\frac{3\\pi}2<x<2\\pi$",
+    "solution": "$\\sin x<0$인 범위는 $\\pi<x<2\\pi$이고 이 중 $\\cos x>0$인 부분은 제4사분면이다. 따라서 $\\frac{3\\pi}2<x<2\\pi$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",
@@ -540,16 +540,16 @@ window.questionBank = [
       "사인법칙과 코사인법칙 핵심 개념",
       "유사 2회"
     ],
-    "content": "외접반지름이 $5$이고 $B=30^\\circ$인 삼각형에서 $b$를 고르시오.",
+    "content": "삼각형 $ABC$의 외접원의 반지름은 $6$이고 $B=30^\\circ$이다. 변 $AC$의 길이 $b$는?",
     "choices": [
-      "$1$",
       "$2$",
       "$3$",
       "$4$",
-      "$5$"
+      "$5$",
+      "$6$"
     ],
     "answer": "⑤",
-    "solution": "확장 사인법칙으로 $b=2R\\sin B=10\\cdot1/2=5$.",
+    "solution": "사인법칙에 따라 $\\frac b{\\sin B}=2R$이다. 따라서 $b=2\\cdot6\\cdot\\sin30^\\circ=6$이므로 ⑤이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-05",
@@ -585,9 +585,9 @@ window.questionBank = [
     "content": "삼각형에서 $a=5$, $b=12$, $\\cos C=-1/2$일 때 $c$를 구하시오.",
     "choices": [
       "$7$",
+      "$\\sqrt{109}$",
       "$12$",
       "$13$",
-      "$15$",
       "$\\sqrt{229}$"
     ],
     "answer": "⑤",

@@ -273,7 +273,7 @@ window.questionBank = [
     "content": "연속한 세 구간에서 $f-g$의 부호가 양, 음, 양이고 넓이가 각각 $5,2,7$일 때 $\\int(f-g)$를 구하시오.",
     "choices": [],
     "answer": "$10$",
-    "solution": "부호를 반영해 $5-2+7=10$이다.",
+    "solution": "정적분은 부호 있는 넓이의 합이다. $f-g$가 양, 음, 양인 구간의 넓이가 차례로 5, 2, 7이므로 적분은 $5-2+7=10$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-07",

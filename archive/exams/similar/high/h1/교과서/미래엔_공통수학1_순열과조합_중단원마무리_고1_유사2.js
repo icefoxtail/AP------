@@ -21,7 +21,7 @@ window.questionBank = [
     "content": "$1$부터 $12$까지의 자연수 중 $12$의 약수와 $3$의 배수에 모두 해당하는 수의 개수를 구하시오.",
     "choices": [],
     "answer": "$3$",
-    "solution": "$3,6,9,12$ 중 $9$만 약수가 아니다.",
+    "solution": "$12$의 약수이면서 3의 배수인 수는 3, 6, 12이다. 따라서 세 수.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-07",

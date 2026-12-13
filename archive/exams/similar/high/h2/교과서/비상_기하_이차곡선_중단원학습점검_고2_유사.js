@@ -507,10 +507,10 @@ window.questionBank = [
       "비상교육",
       "이차곡선 핵심 개념"
     ],
-    "content": "포물선 운동에서 초점까지 거리 $4\\times10^8$ km인 점의 초점-축 각이 $60^\\circ$이다. 포물선의 꼭짓점과 초점 사이 거리를 구하시오.",
+    "content": "포물선 $y^2=4px$ $(p>0)$의 초점을 $F$라 하고 포물선 위의 한 점을 $P$라 하자. 반직선 $FP$가 $x$축의 양의 방향과 이루는 각은 $60^\\circ$이고 $FP=4\\times10^8\\,\\mathrm{km}$이다. 꼭짓점과 초점 사이의 거리를 구하시오.",
     "choices": [],
-    "answer": "$3\\times10^8\\,\\mathrm{km}$",
-    "solution": "초점을 극점으로 보는 포물선의 거리식은 $r=2p/(1+\\cos\\theta)$이다. $r=4\\times10^8$, $\\cos60^\\circ=\\dfrac{1}{2}$를 대입하면 $p=3\\times10^8$ km이다.",
+    "answer": "$10^8\\,\\mathrm{km}$",
+    "solution": "초점은 $F(p,0)$이고 준선은 $x=-p$이다. $FP=r$라 하면 $P$의 $x$좌표는 $p+r\\cos60^\\circ=p+\\frac r2$이다. 포물선의 정의에 따라 $P$에서 준선까지의 거리는 $FP$와 같으므로 $2p+\\frac r2=r$이다. 따라서 $p=\\frac r4=10^8$이므로 구하는 거리는 $10^8\\,\\mathrm{km}$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-01",

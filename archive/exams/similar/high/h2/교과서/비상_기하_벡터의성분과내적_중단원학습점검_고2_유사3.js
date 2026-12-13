@@ -54,10 +54,10 @@ window.questionBank = [
       "벡터의 내적",
       "유사 3회"
     ],
-    "content": "$a=(-1,3), b=(2,1)$일 때 $a\\cdot b, a\\cdot (a+b)$를 구하시오.",
+    "content": "$\\vec a=(-1,3), \\vec b=(2,1)$일 때 $\\vec a\\cdot \\vec b, \\vec a\\cdot (\\vec a+\\vec b)$를 구하시오.",
     "choices": [],
     "answer": "$1, 11$",
-    "solution": "$a\\cdot b=-2+3=1$, |$a$|$^2=10$이므로 두 번째는 $11$.",
+    "solution": "$\\vec a\\cdot \\vec b=-2+3=1$, |$\\vec a$|$^2=10$이므로 두 번째는 $11$.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-07",
@@ -90,7 +90,7 @@ window.questionBank = [
       "벡터의 성분",
       "유사 3회"
     ],
-    "content": "$a=(k,1), b=(2,-4)$이다. 수직일 때 $k$는?",
+    "content": "$\\vec a=(k,1), \\vec b=(2,-4)$이다. 수직일 때 $k$는?",
     "choices": [],
     "answer": "$2$",
     "solution": "내적 $2k-4=0$이므로 $k=2$.",

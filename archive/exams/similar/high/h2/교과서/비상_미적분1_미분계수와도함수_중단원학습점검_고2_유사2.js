@@ -57,7 +57,7 @@ window.questionBank = [
     "content": "$f(x)=x^2-2x$일 때 $\\lim_{h\\to0}\\frac{f(3-h)-f(3)}{2h}$를 구하시오.",
     "choices": [],
     "answer": "$-2$",
-    "solution": "$-f'(3)/2=-(6-2)/2=-2$이다.",
+    "solution": "분자는 $f(3-h)-f(3)$이므로 $h$에 대한 미분계수에서 부호가 반대다. 따라서 극한은 $-f'(3)/2$이고, $f'(x)=2x-2$에서 $-4/2=-2$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-03",

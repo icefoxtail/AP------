@@ -63,7 +63,7 @@ window.questionBank = [
     "content": "$\\lim_{x\\to0+}f(x)=-2$, $\\lim_{x\\to4-}f(x)=3$일 때 두 극한의 합을 구하시오.",
     "choices": [],
     "answer": "$1$",
-    "solution": "두 일방극한값의 합은 $-2+3=1$이다.",
+    "solution": "두 일방극한값의 합을 계산한다. $-2+3=1$이므로 구하는 값은 $1$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-01",

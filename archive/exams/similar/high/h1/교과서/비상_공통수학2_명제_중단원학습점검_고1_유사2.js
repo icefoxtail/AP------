@@ -354,10 +354,10 @@ window.questionBank = [
       "명제 핵심 개념",
       "유사 2회"
     ],
-    "content": "실수 $u,v$에 대하여 $|u|+|v|\\ge |u+v|$임을 삼각부등식으로 증명하시오.",
+    "content": "두 실수 $u,v$에 대하여 $|u|-|v|\\le|u-v|$임을 증명하시오.",
     "choices": [],
     "answer": "증명은 해설 참조",
-    "solution": "삼각부등식 $|r+s|\\le |r|+|s|$에 $r=u,s=v$를 대입하면 $|u+v|\\le |u|+|v|$이다.",
+    "solution": "삼각부등식에 따라 $|u|=|(u-v)+v|\\le|u-v|+|v|$이다. 이 부등식의 양변에서 $|v|$를 빼면 $|u|-|v|\\le|u-v|$를 얻는다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",

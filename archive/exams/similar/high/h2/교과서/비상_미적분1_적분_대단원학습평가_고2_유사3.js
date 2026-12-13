@@ -93,7 +93,7 @@ window.questionBank = [
     "content": "$\\int_{-1}^1(x^3+ax^2)dx=2$일 때 $a$를 구하시오.",
     "choices": [],
     "answer": "$3$",
-    "solution": "홀수 차수 항은 없어지고 $2a/3=2$이다.",
+    "solution": "$x^3$은 홀함수이므로 대칭구간에서 적분이 0이다. 남은 적분은 $a\\int_{-1}^1x^2dx=2a/3$이다. $2a/3=2$를 풀어 $a=3$을 얻는다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-07",

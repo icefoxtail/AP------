@@ -18,16 +18,16 @@ window.questionBank = [
       "복소수의 계산",
       "유사 3회"
     ],
-    "content": "$\\alpha=1-i$, $\\beta=1+i$일 때 $\\alpha^2\\beta+\\beta^2\\alpha$를 구하시오.",
+    "content": "$\\alpha=1-i$, $\\beta=1+i$일 때 $\\alpha^2\\beta+\\beta^2\\alpha$의 값은?",
     "choices": [
-      "$66$",
-      "$72$",
-      "$78$",
-      "$84$",
-      "$90$"
+      "$-4$",
+      "$2$",
+      "$4$",
+      "$6$",
+      "$8$"
     ],
     "answer": "③",
-    "solution": "$\\alpha\\beta=13$, $\\alpha+\\beta=6$이므로 표현은 $78$이다. ③.",
+    "solution": "$\\alpha+\\beta=(1-i)+(1+i)=2$이고 $\\alpha\\beta=(1-i)(1+i)=1-i^2=2$이다. 따라서 $\\alpha^2\\beta+\\beta^2\\alpha=\\alpha\\beta(\\alpha+\\beta)=2\\cdot2=4$이므로 ③이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-04",

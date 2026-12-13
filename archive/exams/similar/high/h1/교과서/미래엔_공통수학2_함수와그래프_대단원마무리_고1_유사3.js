@@ -225,7 +225,7 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "④",
-    "solution": "$4=12-x/2$를 풀면 $x=16$.",
+    "solution": "$f^{-1}(4)$는 $f(x)=4$를 만족하는 $x$이다. $12-\\dfrac{x}{2}=4$에서 $\\dfrac{x}{2}=8$이므로 $x=16$이다. 따라서 정답은 ④이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

@@ -423,7 +423,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "④",
-    "solution": "$f'(x)=3x(x-4)$이므로 $4$이다.",
+    "solution": "$f'(x)=2x(x-6)+x^2=3x^2-12x=3x(x-4)$이다. 도함수가 0인 해는 0과 4이며 0이 아닌 해는 $4$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",

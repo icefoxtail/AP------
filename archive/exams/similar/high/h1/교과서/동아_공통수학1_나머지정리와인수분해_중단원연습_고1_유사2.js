@@ -417,7 +417,7 @@ window.questionBank = [
     "content": "$A=x+2$, $B=3x+1$이고 $AB=3x^2+7x+2$일 때 $A+B$를 구하시오.",
     "choices": [],
     "answer": "$4x+3$",
-    "solution": "$A+B=(x+2)+(3x+1)=4x+3$.",
+    "solution": "$A+B=(x+2)+(3x+1)=4x+3$. 주어진 곱은 $AB$를 확인하는 정보이며, 합은 두 다항식을 항별로 더해 구한다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-02",

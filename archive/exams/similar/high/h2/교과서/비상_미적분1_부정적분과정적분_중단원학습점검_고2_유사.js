@@ -475,7 +475,7 @@ window.questionBank = [
     "content": "일차함수 $f$와 다항함수 $g$가 $xf(x)=g(x)+\\int_0^x tf'(t)dt$, $f(x)g(x)=\\dfrac12x^3+3x^2+4x$를 만족한다. $f(0)g(1)$을 구하시오.",
     "choices": [],
     "answer": "$5$",
-    "solution": "부분적분으로 $\\int_0^x tf'(t)dt=xf(x)-\\int_0^xf(t)dt$이므로 첫 식에서 $g(x)=\\int_0^xf(t)dt$이다. $f(x)=x+2$이면 $g(x)=\\dfrac{x^2}{2}+2x$이고 두 번째 식을 만족한다. 일차함수 조건과 곱을 비교하면 이 $f,g$가 정해진다. 따라서 $f(0)g(1)=2\\cdot(\\dfrac{5}{2})=5$이다.",
+    "solution": "일차함수를 $f(x)=ax+b$로 놓으면 $f'(t)=a$이므로 $\\int_0^x tf'(t)\\,dt=\\frac a2x^2$이다. 첫 식에서 $g(x)=\\frac a2x^2+bx$를 얻는다. 두 함수의 곱은 $\\frac{a^2}2x^3+\\frac{3ab}2x^2+b^2x$이다. 주어진 식과 계수를 비교하면 $ab=2$, $b^2=4$이다. 따라서 $f(0)g(1)=b(\\frac a2+b)=\\frac{ab}2+b^2=1+4=5$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-04",

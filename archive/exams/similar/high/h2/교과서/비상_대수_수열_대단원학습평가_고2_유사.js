@@ -376,7 +376,7 @@ window.questionBank = [
     "content": "수열이 $a_1=2$, $a_{n+1}=a_n+n$으로 정의될 때 $a_6$을 구하시오.",
     "choices": [],
     "answer": "$17$",
-    "solution": "$a_6=2+(1+2+3+4+5)=17$.",
+    "solution": "점화식을 차례로 적용하면 $a_2=3$, $a_3=5$, $a_4=8$, $a_5=12$, $a_6=17$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-08",

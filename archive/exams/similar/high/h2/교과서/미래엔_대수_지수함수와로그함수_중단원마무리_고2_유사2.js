@@ -133,7 +133,7 @@ window.questionBank = [
     "content": "$(1/3)^x\\le1/9$를 만족하는 최소 정수를 구하시오.",
     "choices": [],
     "answer": "$2$",
-    "solution": "밑이 $1$보다 작으므로 $x\\ge2$이다.",
+    "solution": "오른쪽을 $(1/3)^2$으로 쓴다. 밑이 $0$과 $1$ 사이이므로 지수가 클수록 값이 작아진다. 따라서 $x\\ge2$이고 최소 정수는 $2$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-02",

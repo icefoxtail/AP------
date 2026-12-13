@@ -26,7 +26,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "합 3의 배수는 3, 6, 9, 12이다. 이에 해당하는 순서쌍 수는 각각 2, 5, 4, 1이므로 합은 12가지이다.",
+    "solution": "눈을 3으로 나눈 나머지는 각각 0,1,2이고 각 나머지별 눈은 2개다. 합이 3의 배수인 경우는 (0,0), (1,2), (2,1) 나머지쌍이므로 $2\\cdot2+2\\cdot2+2\\cdot2=12$가지이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-07",
@@ -668,7 +668,7 @@ window.questionBank = [
     "content": "두 행렬 $A=\\begin{pmatrix}4&3\\\\5&8\\end{pmatrix}$, $B=\\begin{pmatrix}0&1\\\\a&b\\end{pmatrix}$가 $AB=BA$를 만족시킨다. $ab$의 값은?",
     "choices": [
       "$1$",
-      "$\\dfrac43$",
+      "$\\dfrac{10}{9}$",
       "$\\dfrac53$",
       "$2$",
       "$\\dfrac{20}{9}$"

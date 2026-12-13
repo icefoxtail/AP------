@@ -21,7 +21,7 @@ window.questionBank = [
     "content": "$\\frac{2x-1}{x^2-1}-\\frac1{x+1}$을 간단히 하시오. ($x\\ne\\pm1$)",
     "choices": [],
     "answer": "$x/(x^2-1)$",
-    "solution": "분자를 통분해 $(2x-1)-(x-1)=x$.",
+    "solution": "공통분모 $x^2-1=(x-1)(x+1)$로 통분한다. 두 번째 분수의 분자는 $x-1$이므로 분자는 $(2x-1)-(x-1)=x$이고, 따라서 답은 $\\dfrac{x}{x^2-1}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-09",

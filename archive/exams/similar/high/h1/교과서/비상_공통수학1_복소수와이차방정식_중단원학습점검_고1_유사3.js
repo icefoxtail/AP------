@@ -129,7 +129,7 @@ window.questionBank = [
     "content": "다음 이차방정식 각각의 두 근의 합과 곱을 구하시오. (1) $2x^2-3x+1=0$ (2) $4x^2+6x-5=0$",
     "choices": [],
     "answer": "(1) 합 $3/2$, 곱 $1/2$ (2) 합 $-3/2$, 곱 $-5/4$",
-    "solution": "각 방정식에 근과 계수의 관계를 적용한다.",
+    "solution": "이차방정식 $ax^2+bx+c=0$에서 두 근의 합은 $-b/a$, 곱은 $c/a$이다. ⑴ 두 근의 합은 $\\frac32$, 곱은 $\\frac12$이다. ⑵ 두 근의 합은 $-\\frac64=-\\frac32$, 곱은 $-\\frac54$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",

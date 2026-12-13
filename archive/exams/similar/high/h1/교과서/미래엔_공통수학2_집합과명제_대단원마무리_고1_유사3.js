@@ -447,7 +447,7 @@ window.questionBank = [
       "$A\\cap C=\\varnothing$"
     ],
     "answer": "①",
-    "solution": "추이성으로 $A\\subsetneq C$.",
+    "solution": "$A$의 모든 원소는 $B$에 속하고 $B$의 모든 원소는 $C$에 속하므로 $A\\subseteq C$이다. 또 $B$에는 $A$에 속하지 않는 원소가 적어도 하나 있고 이 원소는 $C$에도 속한다. 따라서 $A\\subsetneq C$이므로 ①이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",

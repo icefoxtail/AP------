@@ -125,7 +125,7 @@ window.questionBank = [
     "content": "$P(x)$를 $x^2+1$로 나누었을 때 몫은 $2x+1$, 나머지는 $ax+b$이다. $P(0)=P(1)=0$일 때 $P(2)$를 구하시오.",
     "choices": [],
     "answer": "$14$",
-    "solution": "$P(x)=(x^2+1)(2x+1)+ax+b$. P(0)=0에서 b=-1, P(1)=0에서 a=-5. P(2)=25-10-1=14.",
+    "solution": "나눗셈 등식은 $P(x)=(x^2+1)(2x+1)+ax+b$이다. $P(0)=1+b=0$에서 $b=-1$이고, $P(1)=6+a-1=0$에서 $a=-5$이다. 따라서 $P(2)=5\\cdot5-10-1=14$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-02",

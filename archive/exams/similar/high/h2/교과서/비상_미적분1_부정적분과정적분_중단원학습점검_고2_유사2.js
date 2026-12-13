@@ -273,7 +273,7 @@ window.questionBank = [
     "content": "$\\int_0^1(3x^2-2ax+a^2)dx$의 최솟값을 구하시오.",
     "choices": [],
     "answer": "$\\frac34$",
-    "solution": "$1-a+a^2=(a-1/2)^2+3/4$이다.",
+    "solution": "적분값은 $[x^3-ax^2+a^2x]_0^1=1-a+a^2$이다. 이를 $(a-\\tfrac12)^2+\\tfrac34$로 완전제곱하면 최솟값은 $\\tfrac34$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-07",

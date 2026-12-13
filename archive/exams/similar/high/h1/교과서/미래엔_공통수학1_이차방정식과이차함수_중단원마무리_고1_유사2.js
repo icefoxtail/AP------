@@ -57,7 +57,7 @@ window.questionBank = [
     "content": "$y=-x^2+2x+k$가 $x$축과 만나지 않을 때 가장 큰 정수 $k$를 구하시오.",
     "choices": [],
     "answer": "$-2$",
-    "solution": "최댓값 $1+k<0$이므로 $k\\le-2$이다.",
+    "solution": "포물선을 꼭짓점형으로 쓰면 $y=-(x-1)^2+k+1$이다. 최댓값은 $k+1$이며, x축과 만나지 않으려면 최댓값이 음수여야 한다. 따라서 $k<-1$이고 가장 큰 정수는 $-2$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",

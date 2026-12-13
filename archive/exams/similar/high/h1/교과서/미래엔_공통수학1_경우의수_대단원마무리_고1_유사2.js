@@ -321,7 +321,7 @@ window.questionBank = [
     "content": "사과와 배가 포함된 과일 $7$종 중 $3$종을 고른다. 사과와 배 중 정확히 하나만 고르는 방법의 수를 구하시오.",
     "choices": [],
     "answer": "$20$",
-    "solution": "둘 중 하나를 정하고 나머지 $5$종에서 $2$종을 고르므로 $2\\binom52=20$이다.",
+    "solution": "사과·배 중 하나를 고르는 방법은 2가지. 나머지 5종 중 2종을 고르는 방법은 $\\binom52=10$가지이므로 모두 $2\\binom52=20$가지이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-08",

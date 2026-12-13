@@ -54,10 +54,10 @@ window.questionBank = [
       "지수와 로그",
       "유사 2회"
     ],
-    "content": "부피가 $36\\pi$인 구의 반지름이 $\\sqrt[n]{3^m}$이다. 서로소인 자연수 $m,n$을 구하시오.",
+    "content": "부피가 $108\\sqrt3\\pi$인 구의 반지름이 $\\sqrt[n]{3^m}$이다. 서로소인 자연수 $m,n$을 구하시오. (단, $n\\ge2$이다.)",
     "choices": [],
-    "answer": "$m=3, n=1$",
-    "solution": "$\\frac43\\pi r^3=36\\pi$이므로 $r^3=27$, 따라서 $r=3=3^{3/3}$이다. 기약분수 지수는 $3/1$이므로 $m=3,n=1$이다.",
+    "answer": "$m=3,n=2$",
+    "solution": "반지름을 $r$이라 하면 $\\frac43\\pi r^3=108\\sqrt3\\pi$이다. 따라서 $r^3=81\\sqrt3=3^{9/2}$이므로 $r=3^{3/2}$이다. $\\sqrt[n]{3^m}=3^{m/n}$이고 $m,n$이 서로소이므로 $m=3$, $n=2$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",

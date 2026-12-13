@@ -414,10 +414,10 @@ window.questionBank = [
       "지수와 로그",
       "유사 3회"
     ],
-    "content": "$x=t>1$에서 $\\log_3t$와 $\\log_9t$의 차가 $2$일 때 $t$를 구하시오.",
+    "content": "$t>1$이고 $\\log_3t-\\log_9t=2$일 때 $t$의 값을 구하시오.",
     "choices": [],
     "answer": "$81$",
-    "solution": "$\\log_9t=\\frac12\\log_3t$. 차 $=\\frac12\\log_3t=2$, $so \\log 3 t=4, t=81$.",
+    "solution": "밑을 $3$으로 통일하면 $\\log_9t=\\frac12\\log_3t$이다. $t>1$이므로 두 값의 차는 $\\frac12\\log_3t=2$이다. 따라서 $\\log_3t=4$이고 $t=3^4=81$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",

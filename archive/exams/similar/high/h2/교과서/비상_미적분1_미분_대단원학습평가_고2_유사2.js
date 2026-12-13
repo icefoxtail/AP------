@@ -21,7 +21,7 @@ window.questionBank = [
     "content": "$f(x)=x^2+2x$의 구간 $[1,b]$에서 평균변화율이 $8$이다. $b>1$일 때 $b$를 구하시오.",
     "choices": [],
     "answer": "$5$",
-    "solution": "평균변화율은 $1+b+2$이므로 $b=5$이다.",
+    "solution": "평균변화율은 $\\dfrac{f(b)-f(1)}{b-1}=\\dfrac{(b^2+2b)-3}{b-1}=b+3$이다. 이것이 8이므로 $b=5$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-03",

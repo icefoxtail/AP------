@@ -19,10 +19,10 @@ window.questionBank = [
     ],
     "content": "$(4+3i)x-(2-5i)y=-2+4i$에서 $x,y$가 실수일 때 $x+y$는?",
     "choices": [
+      "$-\\dfrac{12}{13}$",
+      "$-\\dfrac1{13}$",
       "$0$",
-      "$\\dfrac14$",
       "$\\dfrac12$",
-      "$\\dfrac34$",
       "$\\dfrac{10}{13}$"
     ],
     "answer": "⑤",

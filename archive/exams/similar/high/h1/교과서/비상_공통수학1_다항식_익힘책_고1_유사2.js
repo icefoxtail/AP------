@@ -354,10 +354,10 @@ window.questionBank = [
       "항등식과 나머지 정리 핵심 개념",
       "유사 2회"
     ],
-    "content": "$P(x)$를 $x-4$로 나누었을 때 나머지가 $3$이다. $4xP(3x-2)$를 $x-2$로 나눌 때 나머지를 구하시오.",
+    "content": "다항식 $P(x)$를 $x-5$로 나눈 나머지는 $-2$이다. $3xP(2x+1)$을 $x-2$로 나눈 나머지를 구하시오.",
     "choices": [],
-    "answer": "$24$",
-    "solution": "나머지정리로 $x=2$를 대입하면 $4\\cdot2\\cdot P(4)=8\\cdot3=24$이다.",
+    "answer": "$-12$",
+    "solution": "나머지정리에 따라 $P(5)=-2$이다. 나누는 식 $x-2$의 근을 $3xP(2x+1)$에 대입하면 $3\\cdot2\\cdot P(5)=6\\cdot(-2)=-12$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-02",

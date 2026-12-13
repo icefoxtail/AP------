@@ -27,7 +27,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "②",
-    "solution": "$2a+3=7$에서 $a=2$이다.",
+    "solution": "$2A-B=2(x^2+axy)-(2x^2-3xy)=(2a+3)xy$. 따라서 $2a+3=7$, $a=2$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-01",
@@ -69,7 +69,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "⑤",
-    "solution": "계수는 $2+a$이므로 $a=5$이다.",
+    "solution": "곱에서 $x^2$항은 $x^2\\cdot2$와 $ax\\cdot x$에서 생겨 계수는 $a+2$. $a+2=7$이므로 $a=5$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-01",
@@ -183,7 +183,7 @@ window.questionBank = [
     "content": "$a(x-1)+b(x+1)=4x+2$가 항등식일 때 $b-a$를 구하시오.",
     "choices": [],
     "answer": "$2$",
-    "solution": "상수항을 비교하면 $-a+b=2$이다.",
+    "solution": "좌변을 전개하면 $(a+b)x+(b-a)$. 상수항을 비교해 $b-a=2$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-02",
@@ -267,7 +267,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "①",
-    "solution": "$3Q(1)+3=15$에서 $Q(1)=4$이다.",
+    "solution": "$f(1)=3Q(1)+3=15$이므로 $Q(1)=4$. 나머지 정리에 따라 $Q(x)$를 $x-1$로 나눈 나머지가 4.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-02",
@@ -459,7 +459,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "④",
-    "solution": "$y^2$의 계수를 비교하면 $a=2$이다.",
+    "solution": "곱을 전개하면 $x^2+(a+1)xy+ay^2$. $y^2$항의 계수를 비교해 $a=2$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-03",

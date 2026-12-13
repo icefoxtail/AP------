@@ -237,7 +237,7 @@ window.questionBank = [
     "content": "$x^2-4x+3=0$의 두 근 $a<b$에 대해 $\\int_a^b(x-k)dx=0$일 때 $k$를 구하시오.",
     "choices": [],
     "answer": "$2$",
-    "solution": "$a=1,b=3$이므로 $4-2k=0$이다.",
+    "solution": "이차방정식의 두 근은 $1,3$이다. 조건은 $\\int_1^3(x-k)dx=0$이며, 평균값 관점에서 $k$는 구간의 중점이어야 한다. 따라서 $k=2$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-07",

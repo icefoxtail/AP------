@@ -177,7 +177,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "$25-4k=9$이므로 $k=4$이다.",
+    "solution": "두 근 차의 제곱은 판별식 $D=25-4k$. $D=9$이므로 $25-4k=9$, $k=4$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",
@@ -219,7 +219,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "①",
-    "solution": "두 근은 각각 역수이므로 곱은 $1/6$이다.",
+    "solution": "첫 번째 방정식의 두 근의 곱은 $c/a=2\\cdot3=6$이다. 두 번째 방정식에서는 최고차항의 계수와 상수항이 서로 바뀌므로 두 근의 곱은 $a/c=\\frac16$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",
@@ -597,7 +597,7 @@ window.questionBank = [
     "content": "$0\\le x\\le2$에서 $a(x-1)^2+b$의 최댓값은 $7$, 최솟값은 $3$이다. $a>0$일 때 $a-b$를 구하시오.",
     "choices": [],
     "answer": "$1$",
-    "solution": "$b=3,a+b=7$이므로 $a=4$이다.",
+    "solution": "축 $x=1$에서 최솟값은 $b=3$. 양 끝 $x=0,2$의 최댓값은 $a+b=7$, 따라서 $a=4$이고 $a-b=1$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",

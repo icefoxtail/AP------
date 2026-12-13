@@ -309,7 +309,7 @@ window.questionBank = [
     "content": "곱셈공식을 이용해 $52^3-3\\cdot52^2\\cdot2+12\\cdot52-8$을 구하시오.",
     "choices": [],
     "answer": "$125000$",
-    "solution": "주어진 식은 $(52-2)^3=50^3$이다.",
+    "solution": "세제곱 공식 $(u-v)^3=u^3-3u^2v+3uv^2-v^3$에서 $u=52,v=2$. 주어진 식은 $50^3=125000$.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-03",

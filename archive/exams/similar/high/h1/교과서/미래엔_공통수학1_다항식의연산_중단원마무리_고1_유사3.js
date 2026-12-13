@@ -165,7 +165,7 @@ window.questionBank = [
     "content": "$2A+B=3x^2+1$, $A+2B=3x^2+5$일 때 $B-A$를 구하시오.",
     "choices": [],
     "answer": "$4$",
-    "solution": "둘째 식에서 첫째 식을 빼면 $B-A=4$이다.",
+    "solution": "두 등식의 좌변을 빼면 $(A+2B)-(2A+B)=B-A$. 우변의 차는 $4$이므로 답은 4.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-01",

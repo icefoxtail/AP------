@@ -55,7 +55,7 @@ window.questionBank = [
     "content": "다음을 $a+bi$ 꼴로 나타내시오. (1) $(3+2i)-(-1+5i)$ (2) $(2+i)(3-2i)$ (3) $\\dfrac{2+i}{1-i}$ (4) $\\dfrac{\\sqrt{18}}{\\sqrt{-2}}$",
     "choices": [],
     "answer": "(1) $4-3i$; (2) $8-i$; (3) $\\dfrac12+\\dfrac32i$; (4) $-3i$",
-    "solution": "(1) $(3+2i)-(-1+5i)=4-3i$. (2) $(2+i)(3-2i)=6-4i+3i-2i^2=8-i$. (3) Rationalizing gives $(1+3i)/2$. (4) Since $\\sqrt{-2}=i\\sqrt2$, the quotient is $-3i$.",
+    "solution": "⑴ 실수부와 허수부를 각각 빼면 $4-3i$이다. ⑵ $(2+i)(3-2i)=6-4i+3i-2i^2=8-i$이다. ⑶ 분모와 분자에 $1+i$를 곱하면 $\\frac{(2+i)(1+i)}{(1-i)(1+i)}=\\frac12+\\frac32i$이다. ⑷ $\\sqrt{-2}=\\sqrt2i$이므로 $\\frac{\\sqrt{18}}{\\sqrt{-2}}=\\frac3i=-3i$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-04",

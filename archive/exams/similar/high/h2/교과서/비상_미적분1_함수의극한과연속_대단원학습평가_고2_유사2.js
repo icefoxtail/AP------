@@ -21,7 +21,7 @@ window.questionBank = [
     "content": "$\\lim f=5$, $\\lim g=-2$, $\\lim fg=-10$일 때 $\\lim(f-3g)$를 구하시오.",
     "choices": [],
     "answer": "$11$",
-    "solution": "선형 결합 극한은 $5-3(-2)=11$이다.",
+    "solution": "극한의 선형성으로 $\\lim(f-3g)=\\lim f-3\\lim g$이다. 주어진 극한값을 넣으면 $5-3(-2)=11$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-01",

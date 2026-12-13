@@ -354,10 +354,10 @@ window.questionBank = [
       "명제 핵심 개념",
       "유사 3회"
     ],
-    "content": "실수 $m,n$에 대해 $|m-n|\\le |m|+|n|$임을 증명하시오.",
+    "content": "실수 $m,n$에 대하여 $|m|+|n|\\ge\\sqrt{m^2+n^2}$임을 증명하시오.",
     "choices": [],
     "answer": "증명은 해설 참조",
-    "solution": "삼각부등식에 $r=m$, $s=-n$을 대입하면 $|m-n|\\le |m|+|-n|=|m|+|n|$.",
+    "solution": "양변이 음이 아니므로 제곱하여 $(|m|+|n|)^2-(m^2+n^2)=2|mn|\\ge0$을 확인한다. 따라서 $|m|+|n|\\ge\\sqrt{m^2+n^2}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",

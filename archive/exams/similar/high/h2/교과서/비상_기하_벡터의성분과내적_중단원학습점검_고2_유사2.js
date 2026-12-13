@@ -54,10 +54,10 @@ window.questionBank = [
       "벡터의 내적",
       "유사 2회"
     ],
-    "content": "$a=(2,-1), b=(3,4)$일 때 $a\\cdot b$와 $a\\cdot (a+b)$를 구하시오.",
+    "content": "$\\vec a=(2,-1), \\vec b=(3,4)$일 때 $\\vec a\\cdot \\vec b$와 $\\vec a\\cdot (\\vec a+\\vec b)$를 구하시오.",
     "choices": [],
     "answer": "$2, 7$",
-    "solution": "$a\\cdot b=6-4=2$. |$a$|$^2=5$이므로 $a\\cdot (a+b)=5+2=7$.",
+    "solution": "$\\vec a\\cdot \\vec b=6-4=2$. |$\\vec a$|$^2=5$이므로 $\\vec a\\cdot (\\vec a+\\vec b)=5+2=7$.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-07",
@@ -90,7 +90,7 @@ window.questionBank = [
       "벡터의 성분",
       "유사 2회"
     ],
-    "content": "$a=(k-2,3), b=(2,-1)$이다. 두 벡터가 수직 또는 평행일 때 $k$를 각각 구하시오.",
+    "content": "$\\vec a=(k-2,3), \\vec b=(2,-1)$이다. 두 벡터가 수직 또는 평행일 때 $k$를 각각 구하시오.",
     "choices": [],
     "answer": "수직: $7/2$, 평행: $-4$",
     "solution": "수직이면 $2(k-2)-3=0$에서 $k=7/2$. 평행이면 $(k-2)/2=3/(-1)$, 따라서 $k=-4$.",

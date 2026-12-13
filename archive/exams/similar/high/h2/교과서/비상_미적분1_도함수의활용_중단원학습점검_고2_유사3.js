@@ -237,7 +237,7 @@ window.questionBank = [
     "content": "$f(x)=x^3-3x^2+k$의 극댓값과 극솟값의 합이 $6$일 때 $k$를 구하시오.",
     "choices": [],
     "answer": "$5$",
-    "solution": "$f'(x)=3x(x-2)$에서 극값은 $k,k-4$이다. $2k-4=6$이다.",
+    "solution": "$f'(x)=3x(x-2)$의 부호가 $x=0$에서 양에서 음으로, $x=2$에서 음에서 양으로 바뀐다. 극댓값은 $f(0)=k$, 극솟값은 $f(2)=k-4$이다. 두 값의 합이 $6$이므로 $2k-4=6$에서 $k=5$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",

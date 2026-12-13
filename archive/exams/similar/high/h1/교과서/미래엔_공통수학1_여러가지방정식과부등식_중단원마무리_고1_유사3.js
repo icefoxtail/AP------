@@ -93,7 +93,7 @@ window.questionBank = [
     "content": "$x+1\\le2x-1\\le x+4$를 만족하는 가장 큰 정수와 가장 작은 정수의 차를 구하시오.",
     "choices": [],
     "answer": "$3$",
-    "solution": "$2\\le x\\le5$이므로 $5-2=3$이다.",
+    "solution": "첫 비교에서 $x\\ge2$, 둘째에서 $x\\le5$. 가능한 정수는 2,3,4,5이므로 가장 큰 것과 작은 것의 차는 3.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-06",

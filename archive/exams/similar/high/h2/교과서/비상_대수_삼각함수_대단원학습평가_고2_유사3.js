@@ -27,7 +27,7 @@ window.questionBank = [
       "$\\frac{7\\pi}4$"
     ],
     "answer": "①",
-    "solution": "$11\\pi/4-2\\pi=3\\pi/4$이다.",
+    "solution": "동경이 같은 각의 차는 $2\\pi$의 정수배이다. $11\\pi/4-2\\pi=3\\pi/4$이고 이는 $[0,2\\pi)$에 속하므로 해당 각은 $3\\pi/4$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",

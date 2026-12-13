@@ -160,7 +160,7 @@ window.questionBank = [
     "content": "$A(0,1,1),B(4,5,3)$를 지나는 직선이 $xy$평면과 $zx$평면을 만나는 점을 $P,Q$라 할 때 $PQ$를 구하시오.",
     "choices": [],
     "answer": "$\\dfrac32$",
-    "solution": "매개화는 $(0,1,1)+t(4,4,2)$이다. $z=0$일 때 $t=\\dfrac{-1}{2}$로 $P=(-2,-1,0)$, $y=0$일 때 $t=\\dfrac{-1}{4}$로 $Q=(-1,0,\\dfrac{1}{2})$. 거리는 $\\sqrt{1+1+\\dfrac{1}{4}}=\\dfrac{3}{2}$이다.",
+    "solution": "직선 $AB$ 위의 점을 $(4t,1+4t,1+2t)$로 나타내자. $xy$평면에서는 $1+2t=0$이므로 $P(-2,-1,0)$이다. $zx$평면에서는 $1+4t=0$이므로 $Q(-1,0,\\frac12)$이다. 따라서 $PQ=\\sqrt{1^2+1^2+(\\frac12)^2}=\\frac32$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-08",

@@ -452,7 +452,7 @@ window.questionBank = [
     "content": "직각삼각뿔 $OABC$에서 $OA,OB,OC$가 서로 수직이다. $A$에서 $BC$에 내린 수선과 $B$에서 $AC$에 내린 수선의 교점을 $H$라 할 때, $OH\\perp$ 평면 $ABC$임을 증명하시오.",
     "choices": [],
     "answer": "증명",
-    "solution": "$OA\\perp OB$이고 $OA\\perp OC$이므로 $OA\\perp$ 평면 $OBC$, 따라서 $OA\\perp BC$이다. $AH\\perp BC$도 성립하므로 $BC$는 평면 $OAH$에 수직이다. 같은 방식으로 $OB\\perp AC$이며 $BH\\perp AC$이므로 $AC\\perp$ 평면 $OBH$이다. 두 수선의 교점 정의에 따라 $H$는 두 높이의 교점이고 $OH$는 평면 $ABC$의 세 번째 높이이므로 $OH\\perp ABC$이다.",
+    "solution": "$OA$는 평면 $OBC$에 수직이므로 $OA\\perp BC$이다. 또 $AH\\perp BC$이므로 $BC$는 서로 만나는 두 직선 $OA,AH$를 포함하는 평면 $OAH$에 수직이다. 따라서 $OH\\perp BC$이다. 같은 방법으로 $OB\\perp AC$, $BH\\perp AC$에서 $OH\\perp AC$를 얻는다. $OH$가 평면 $ABC$ 위에서 만나는 두 직선 $BC,AC$에 모두 수직이므로 $OH$는 평면 $ABC$에 수직이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-03",

@@ -133,7 +133,7 @@ window.questionBank = [
     "content": "$\\log_2(x-2)<2$를 만족하는 정수의 개수를 구하시오.",
     "choices": [],
     "answer": "$3$",
-    "solution": "$0<x-2<4$에서 $x=3,4,5$이다.",
+    "solution": "진수 조건에서 $x-2>0$이다. 밑이 $2$로 $1$보다 크므로 $x-2<2^2=4$이다. 두 조건을 합치면 $2<x<6$이므로 정수는 $3,4,5$의 세 개이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-02",

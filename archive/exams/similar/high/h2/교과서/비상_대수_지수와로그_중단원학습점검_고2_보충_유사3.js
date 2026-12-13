@@ -93,7 +93,7 @@ window.questionBank = [
     "content": "$2^x-2^{-x}=3$일 때 $\\frac{2^{3x}+2^{-3x}}{2^x+2^{-x}}$를 구하시오.",
     "choices": [],
     "answer": "$10$",
-    "solution": "$u=5^x,v=5^{-x}$라 놓으면 $uv=1$이고 $(u-v)^2=9$이므로 $u^2+v^2=11$. 따라서 $(u^3+v^3)/(u+v)=u^2-uv+v^2=10$.",
+    "solution": "$u=2^x$, $v=2^{-x}$라 놓으면 $uv=1$이고 $u-v=3$이다. 따라서 $u^2+v^2=(u-v)^2+2uv=11$이다. 세제곱의 합을 인수분해하면 $\\frac{u^3+v^3}{u+v}=u^2-uv+v^2=11-1=10$이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-01",
