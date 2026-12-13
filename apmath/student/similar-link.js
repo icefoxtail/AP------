@@ -42,6 +42,42 @@
     const source = value && typeof value === 'object' ? value : {};
     for (const key of Object.keys(source)) {
       const raw = source[key];
+      if (typeof raw?.uids === 'string' && Array.isArray(raw.files) && Array.isArray(raw.orders)) {
+        let bytes;
+        try {
+          const binary = atob(raw.uids);
+          bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+        } catch { continue; }
+        if (!bytes.length || bytes.length % 32 !== 0 || raw.orders.length !== 3 || raw.files.length !== 3) continue;
+        const uids = [];
+        for (let offset = 0; offset < bytes.length; offset += 32) {
+          let hex = '';
+          for (let i = offset; i < offset + 32; i++) hex += bytes[i].toString(16).padStart(2, '0');
+          uids.push(`qid_v1_${hex}`);
+        }
+        const rounds = raw.orders.map((order, index) => {
+          const roundFiles = Array.isArray(raw.files[index]) ? raw.files[index].map((file) => String(file || '').trim()) : [];
+          const rows = Array.isArray(order) && order.length ? order : raw.orders[0];
+          if (!Array.isArray(rows) || rows.length !== uids.length) return null;
+          const counts = Array(roundFiles.length).fill(0);
+          const sourceQuestions = Object.create(null);
+          rows.forEach((row, qidIndex) => {
+            if (!Array.isArray(row) || row.length < 2) return;
+            const fileIndex = Number(row[0]);
+            const questionNo = Number(row[1]);
+            if (!Number.isInteger(fileIndex) || fileIndex < 0 || fileIndex >= roundFiles.length || !Number.isInteger(questionNo) || questionNo < 1) return;
+            counts[fileIndex]++;
+            sourceQuestions[uids[qidIndex]] = { sourceQid: qidIndex + 1, file: roundFiles[fileIndex], questionNo };
+          });
+          const files = roundFiles.map((file, fileIndex) => ({ file, count: counts[fileIndex] }))
+            .filter((row) => row.file.startsWith('similar/') && row.file.endsWith('.js') && !row.file.includes('..'));
+          if (Object.keys(sourceQuestions).length !== uids.length) return null;
+          return { round: index + 1, files, count: uids.length, sourceQuestions };
+        });
+        if (rounds.some((round) => !round)) continue;
+        out[key] = { rounds };
+        continue;
+      }
       // Current build contract groups split files by verified round. Accept the earlier flat
       // table as a compatibility fallback while cached Pages assets roll over.
       const rawRounds = Array.isArray(raw) ? raw.map((row, index) => ({ round: index + 1, files: [row] }))
@@ -182,7 +218,17 @@
   /** Never throws: a failed, slow (time limit in student-fetch.js) or malformed download means "no similar entries". */
   async function load(fetchImpl, baseUrl) {
     try {
-      return normalizeMap(await Net.request(fetchImpl, new URL(MAP_PATH, baseUrl).href, { read: 'json' }));
+      const data = await Net.request(fetchImpl, new URL(MAP_PATH, baseUrl).href, { read: 'json' });
+      if (data?.version === 1 && data.hasTextbooks === true) {
+        try {
+          const url = new URL('../../archive/data/textbook-similar-links-v1.json', baseUrl);
+          const books = await Net.request(fetchImpl, url.href, { read: 'json' });
+          if (books?.version === 1) return normalizeMap({ ...data, textbookMap: books.textbookMap });
+        } catch {
+          // A missing textbook file must leave existing past-exam links usable.
+        }
+      }
+      return normalizeMap(data);
     } catch {
       return Object.create(null);
     }

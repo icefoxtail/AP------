@@ -225,7 +225,16 @@ test('build step: map comes from Archive2Similar.pairSimilarSets and only lists 
     const built = JSON.parse(entry.content.toString('utf8'));
     assert.equal(built.version, 1);
     assert.deepEqual(built.map, { 'original/a/25_가고_기출.js': [['similar/a/25_가고_기출_유사.js', 18]] });
-    const textbookRounds = built.textbookMap[textbookFile].rounds;
+    assert.equal(built.hasTextbooks, true);
+    const loaded = await link.load(async url => ({ ok: true, json: async () =>
+      url.endsWith(entry.textbookEntry.path) ? JSON.parse(entry.textbookEntry.content) : built }), BASE);
+    const textbookRounds = loaded.textbookMap[textbookFile].rounds;
+    const offline = await link.load(async url => {
+      if (url.endsWith(entry.textbookEntry.path)) throw new Error('offline');
+      return { ok: true, json: async () => built };
+    }, BASE);
+    assert.deepEqual(Object.keys(offline), Object.keys(built.map));
+    assert.deepEqual(Object.keys(offline.textbookMap), []);
     assert.deepEqual(textbookRounds.map((round) => round.round), [1, 2, 3]);
     assert.deepEqual(textbookRounds.map((round) => round.files.map((row) => row.file).sort()), [[similarFile, similarSupplementFile].sort(), [similarRound2File], [similarRound3File]]);
     assert.deepEqual(Object.keys(textbookRounds[0].sourceQuestions).sort(), [qid(1), qid(2)].sort());
@@ -238,7 +247,7 @@ test('build step: map comes from Archive2Similar.pairSimilarSets and only lists 
     const catalogWithoutSupplement = JSON.parse(fs.readFileSync(path.join(tmp, 'archive/data/archive2-catalog.json'), 'utf8'));
     catalogWithoutSupplement.exams = catalogWithoutSupplement.exams.filter((row) => row.file !== similarSupplementFile);
     put('archive/data/archive2-catalog.json', JSON.stringify(catalogWithoutSupplement));
-    assert.deepEqual(JSON.parse(buildSimilarLinks(tmp).content.toString('utf8')).textbookMap, {}, 'an incomplete approved round group is not published');
+    assert.equal(buildSimilarLinks(tmp).textbookEntry, null, 'an incomplete approved round group is not published');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -273,11 +282,22 @@ test('all local textbook candidates validate their exact source file, ordinal an
   const catalog = JSON.parse(fs.readFileSync(path.join(root, 'archive/data/archive2-catalog.json'), 'utf8'));
   const registeredFiles = new Set(catalog.exams.map((row) => row.file));
   const entry = buildSimilarLinks(root);
-  const textbookMap = JSON.parse(entry.content.toString('utf8')).textbookMap;
-  for (const [sourceFile, group] of Object.entries(textbookMap)) {
+  const textbookMap = entry.textbookEntry ? JSON.parse(entry.textbookEntry.content).textbookMap : {};
+  assert.equal(JSON.parse(entry.content).hasTextbooks, !!entry.textbookEntry);
+  const { packTextbookSimilarMap } = await import(pathToFileURL(path.join(root, 'tools/lib/build-similar-links.mjs')).href);
+  const packed = packTextbookSimilarMap(candidates.map);
+  const bytes = Buffer.from(JSON.stringify({ version: 1, textbookMap: packed }));
+  assert.ok(bytes.length < 200 * 1024);
+  assert.ok(gzipSync(bytes).length < 150 * 1024);
+  const expectedBooks = link.normalizeTextbookTable(candidates.map);
+  const allBooks = link.normalizeMap({ version: 1, map: {}, textbookMap: packed }).textbookMap;
+  assert.deepEqual(Object.keys(allBooks).sort(), Object.keys(candidates.map).sort());
+  for (const [source, group] of Object.entries(allBooks)) assert.deepEqual(group.rounds, expectedBooks[source].rounds);
+  const normalizedTextbookMap = link.normalizeMap({ version: 1, map: {}, textbookMap }).textbookMap;
+  for (const [sourceFile, group] of Object.entries(normalizedTextbookMap)) {
     assert.ok(registeredFiles.has(sourceFile), `unregistered source: ${sourceFile}`);
     assert.ok(candidates.map[sourceFile], `unverified source: ${sourceFile}`);
-    assert.deepEqual(group.rounds, candidates.map[sourceFile].rounds);
+    assert.deepEqual(group.rounds, expectedBooks[sourceFile].rounds);
     for (const round of group.rounds) for (const { file } of round.files)
       assert.ok(registeredFiles.has(file), `unregistered similar file: ${file}`);
   }
@@ -305,7 +325,6 @@ test('real catalog: the shipped map equals the school-screen pairing, every link
   for (const original of pairs.similarByOriginal.keys())
     if (!built[original] && fs.existsSync(path.join(root, 'archive/exams', original))) problems.push(`dropped: ${original}`);
   assert.deepEqual(problems, []);
-  // Pages serves compressed JSON; the source UID table is larger in raw form by design.
-  assert.ok(entry.bytes < 1024 * 1024, `uncompressed link map is ${entry.bytes} bytes`);
+  assert.ok(entry.bytes < 200 * 1024, `uncompressed link map is ${entry.bytes} bytes`);
   assert.ok(gzipSync(entry.content).length < 150 * 1024, `compressed link map is ${gzipSync(entry.content).length} bytes`);
 });

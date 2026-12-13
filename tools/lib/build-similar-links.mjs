@@ -100,6 +100,50 @@ function catalogByFile(catalog) {
   return byFile;
 }
 
+/** Compact the UID-heavy public table. UIDs are source-order qid_v1 hex payloads
+ * packed as base64 bytes; per-question file paths are represented by file indexes. */
+export function packTextbookSimilarMap(groupsBySource) {
+  const packed = Object.create(null);
+  for (const [sourceFile, group] of Object.entries(groupsBySource || {})) {
+    const rounds = Array.isArray(group?.rounds) ? group.rounds : [];
+    if (rounds.length !== 3) continue;
+    const firstQuestion = (rounds[0]?.sourceQuestions || {});
+    const sourceQidOf = (question) => Number(Array.isArray(question) ? question[0] : question?.sourceQid);
+    const orderedUids = Object.keys(firstQuestion).sort((a, b) =>
+      sourceQidOf(firstQuestion[a]) - sourceQidOf(firstQuestion[b]));
+    if (!orderedUids.length || orderedUids.some((uid, index) =>
+      !UID_PATTERN.test(uid) || sourceQidOf(firstQuestion[uid]) !== index + 1)) continue;
+    const uidBytes = Buffer.from(orderedUids.map((uid) => uid.slice('qid_v1_'.length)).join(''), 'hex');
+    if (uidBytes.length !== orderedUids.length * 32) continue;
+
+    const files = [];
+    const expandedOrders = [];
+    let malformed = false;
+    for (const round of rounds) {
+      const roundFiles = (Array.isArray(round.files) ? round.files : []).map((row) => String(row?.file || ''));
+      const fileIndex = new Map(roundFiles.map((file, index) => [file, index]));
+      const orders = orderedUids.map((uid) => {
+        const question = round.sourceQuestions?.[uid];
+        const file = Array.isArray(question) ? round.files?.[Number(question[1])]?.file : question?.file;
+        const index = fileIndex.get(file);
+        const questionNo = Number(Array.isArray(question) ? question[2] : question?.questionNo);
+        if (!Number.isInteger(index) || !Number.isInteger(questionNo) || questionNo < 1) malformed = true;
+        return [index, questionNo];
+      });
+      files.push(roundFiles);
+      expandedOrders.push(orders);
+    }
+    if (malformed) continue;
+    const firstOrder = JSON.stringify(expandedOrders[0]);
+    packed[sourceFile] = {
+      uids: uidBytes.toString('base64'),
+      files,
+      orders: expandedOrders.map((orders, index) => index > 0 && JSON.stringify(orders) === firstOrder ? [] : orders),
+    };
+  }
+  return packed;
+}
+
 function readTextbookManifest(root) {
   const input = SIMILAR_LINKS_INPUTS[2];
   if (!existsFile(root, input)) throw new Error(`similar-link input is missing: ${input}`);
@@ -298,20 +342,29 @@ export function buildSimilarLinks(root) {
   }
 
   const candidates = buildTextbookSimilarCandidates(root, textbookManifest);
-  const textbookMap = Object.create(null);
+  const textbookGroups = Object.create(null);
   for (const [sourceFile, candidateGroup] of Object.entries(candidates.map).sort(([a], [b]) => a.localeCompare(b, 'ko'))) {
     const sourceRow = catalogRows.get(sourceFile);
     if (sourceRow?.contentType !== '교과서' || !shipped(sourceFile)) continue;
     const allRoundsRegistered = candidateGroup.rounds.length === 3 && candidateGroup.rounds.every((round) =>
       round.files.length > 0 && round.files.every(({ file }) => catalogRows.has(file) && shipped(file)));
-    if (allRoundsRegistered) textbookMap[sourceFile] = candidateGroup;
+    if (allRoundsRegistered) textbookGroups[sourceFile] = candidateGroup;
   }
+  const textbookMap = packTextbookSimilarMap(textbookGroups);
 
   const inputs = new Set([...SIMILAR_LINKS_INPUTS, ...candidates.inputs]);
-  const content = Buffer.from(`${JSON.stringify({ version: 1, map, textbookMap })}\n`, 'utf8');
-  const publicTextbookMapBuffer = Buffer.from(JSON.stringify(textbookMap), 'utf8');
+  const hasTextbooks = Object.keys(textbookMap).length > 0;
+  const content = Buffer.from(`${JSON.stringify({ version: 1, map, textbookMap: {}, hasTextbooks })}\n`, 'utf8');
+  const publicTextbookMapBuffer = Buffer.from(JSON.stringify({ version: 1, textbookMap }), 'utf8');
   return {
     path: SIMILAR_LINKS_PATH,
+    textbookEntry: hasTextbooks ? {
+      path: 'archive/data/textbook-similar-links-v1.json',
+      content: publicTextbookMapBuffer,
+      bytes: publicTextbookMapBuffer.length,
+      sourceBytes: 0,
+      reasons: ['registered textbook similar sets grouped by source UID'],
+    } : null,
     content,
     bytes: content.length,
     sourceBytes: 0,
@@ -329,9 +382,11 @@ export function buildSimilarLinks(root) {
       linkedSourceFileCount: candidates.linkedSourceFileCount,
       linkedSourceQuestionCount: candidates.linkedSourceQuestionCount,
       validatedRoundQuestionCount: candidates.validatedRoundQuestionCount,
-      publicRegisteredFileCount: Object.values(textbookMap).reduce((sum, group) => sum + group.rounds.reduce((roundSum, round) => roundSum + round.files.length, 0), 0),
+      publicRegisteredFileCount: Object.values(textbookMap).reduce((sum, group) => sum + group.files.reduce((roundSum, files) => roundSum + files.length, 0), 0),
       publicMapBytes: publicTextbookMapBuffer.length,
       publicMapGzipBytes: gzipSync(publicTextbookMapBuffer).length,
+      candidatePublicMapBytes: candidates.mapBytes,
+      candidatePublicMapGzipBytes: candidates.mapGzipBytes,
       issueCount: candidates.issues.length,
     },
   };
