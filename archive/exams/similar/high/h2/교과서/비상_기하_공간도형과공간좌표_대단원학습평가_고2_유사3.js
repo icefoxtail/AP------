@@ -469,7 +469,7 @@ window.questionBank = [
     "content": "세 점 $A(0,0,0),B(0,6,0),C(0,6,8)$에 대하여 $\\angle ABC$의 이등분선이 선분 $AC$와 만나는 점 $P$에서 $xy$평면까지의 거리를 구하시오.",
     "choices": [],
     "answer": "$24/7$",
-    "solution": "$AP:PC=6:8=3:4$이므로 $P$의 $z$좌표는 $8\\cdot3/7=24/7$이다. 양수이므로 그대로 거리이다.",
+    "solution": "$AB=6$, $BC=8$이므로 삼각형의 내각의 이등분선의 성질에 따라 $AP:PC=3:4$이다. 점 $P$의 $z$좌표는 $\\dfrac{4\\cdot0+3\\cdot8}{3+4}=\\dfrac{24}7$이다. $xy$평면까지의 거리는 $z$좌표의 절댓값이므로 $\\dfrac{24}7$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-04",

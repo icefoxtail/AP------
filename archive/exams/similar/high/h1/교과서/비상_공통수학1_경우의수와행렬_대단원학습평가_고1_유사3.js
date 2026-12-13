@@ -939,7 +939,7 @@ window.questionBank = [
       "$\\frac13[2\\ 5]\\begin{pmatrix}2\\\\3\\end{pmatrix}$"
     ],
     "answer": "①",
-    "solution": "등급 행벡터 $[2\\ 5]$에 학점 열벡터 $[2\\ 3]^T$를 곱하고 학점 합 $5$로 나눈다. 따라서 ①이다.",
+    "solution": "등급과 학점을 과목별로 곱하여 더하면 $2\\cdot2+5\\cdot3=19$이다. 총 이수 학점은 $2+3=5$이므로 가중평균은 $\\dfrac{19}5$이다. 이 계산을 나타내는 행렬의 곱은 ①이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",
@@ -1152,10 +1152,10 @@ window.questionBank = [
       "행렬과 그 연산 핵심 개념",
       "유사 3회"
     ],
-    "content": "$T\\begin{pmatrix}u\\\\0\\end{pmatrix}=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}u\\\\4v\\end{pmatrix}=\\begin{pmatrix}6\\\\0\\end{pmatrix}$인 선형변환 $T$에 대해 $T\\begin{pmatrix}u\\\\2v\\end{pmatrix}$를 구하시오.",
+    "content": "$T\\begin{pmatrix}u\\\\0\\end{pmatrix}=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}u\\\\4v\\end{pmatrix}=\\begin{pmatrix}6\\\\0\\end{pmatrix}$인 $2\\times2$ 행렬 $T$에 대하여 $T\\begin{pmatrix}u\\\\2v\\end{pmatrix}$를 구하시오.",
     "choices": [],
     "answer": "$\\begin{pmatrix}2\\\\2\\end{pmatrix}$",
-    "solution": "가운데 입력은 두 주어진 입력의 평균이다. 선형성에 따라 상은 $((-2+6)/2,(4+0)/2)^T=(2,2)^T$이다.",
+    "solution": "구하려는 곱에서 $T$의 오른쪽에 있는 행렬은 주어진 두 식에서 $T$의 오른쪽에 있는 두 행렬을 더한 뒤 $\\dfrac12$을 곱한 것이다. 따라서 분배법칙을 이용하면 $T\\begin{pmatrix}u\\\\2v\\end{pmatrix}=\\dfrac12\\left(\\begin{pmatrix}-2\\\\4\\end{pmatrix}+\\begin{pmatrix}6\\\\0\\end{pmatrix}\\right)=\\begin{pmatrix}2\\\\2\\end{pmatrix}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",

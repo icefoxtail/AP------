@@ -304,7 +304,7 @@ window.questionBank = [
     "content": "X는 $N(40,3^2)$, Y는 $N(30,4^2)$를 따른다. $P(34\\le X\\le a)=P(26\\le Y\\le38)$일 때 a를 구하시오.",
     "choices": [],
     "answer": "$43$",
-    "solution": "X의 34는 z=-2이다. Y의 구간은 z=-1부터 2이므로 그 확률은 $\\Phi(2)-\\Phi(-1)=0.8185$. X에서 같은 확률을 얻으려면 오른쪽 누적값이 $\\Phi(1)$까지여야 한다. 따라서 a의 z값은 1이고 a=43이다.",
+    "solution": "$X,Y$를 각각 표준화하면 표준정규분포를 따르는 $Z$에 대하여 $P\\left(-2\\le Z\\le\\dfrac{a-40}{3}\\right)=P(-1\\le Z\\le2)$이다. 표준정규분포의 그래프는 $z=0$에 대하여 대칭이므로 우변은 $P(-2\\le Z\\le1)$과 같다. 따라서 $\\dfrac{a-40}3=1$에서 $a=43$이다.",
     "curriculum": "2022",
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",

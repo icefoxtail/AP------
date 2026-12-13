@@ -521,7 +521,7 @@ window.questionBank = [
       "벡터의 내적",
       "유사 2회"
     ],
-    "content": "$\\vec a=(2,1)$, $\\vec b=(1,3)$일 때 $\\vec a$와 $\\vec b-\\vec a$가 이루는 각은?",
+    "content": "$\\vec a=(1,2)$, $\\vec b=(2,-1)$일 때 두 벡터 $\\vec a+\\vec b$와 $\\vec b-\\vec a$가 이루는 각의 크기는?",
     "choices": [
       "$15^\\circ$",
       "$30^\\circ$",
@@ -530,7 +530,7 @@ window.questionBank = [
       "$90^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "$\\vec b-\\vec a=(-1,2)$이고 내적이 $0$이므로 두 벡터는 수직이다.",
+    "solution": "$\\vec a+\\vec b=(3,1)$, $\\vec b-\\vec a=(1,-3)$이다. 두 벡터의 내적은 $3\\cdot1+1\\cdot(-3)=0$이고 두 벡터 모두 영벡터가 아니므로 이루는 각의 크기는 $90^\\circ$이다. 따라서 정답은 ⑤이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-07",

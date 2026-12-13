@@ -3,7 +3,7 @@
   "requestId": "hs-tb-ea04aecea6c76883-v1",
   "examUid": "비상_공통수학1_방정식과부등식_익힘책_고1_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_방정식과부등식_익힘책_고1_유사.js",
-  "expectedSourceBlobSha1": "ea04aecea6c768833f96cab4347d58417e574d0f",
+  "expectedSourceBlobSha1": "d98a278572293a2e56a7406781dcc6078663257f",
   "expectedQuestionCount": 14,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -383,17 +383,17 @@
         "sourceDifficulty": 3,
         "l3": "부등식의 활용",
         "change": "도형 조건으로 부피 이차함수를 만들고 꼭짓점 계산",
-        "decisiveStep": "최적화",
-        "problemVisual": "EXEMPT — 삼각형·부피만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 최적화 과정이 식에 드러난다."
+        "decisiveStep": "이차함수·완전제곱식·최적화",
+        "problemVisual": "EXEMPT — 직각삼각형·직육면체·높이 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 이차함수·완전제곱식·최적화 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "삼각형·부피",
-        "goal": "밑면이 직각삼각형이고 두 직각변이 10, 24인 삼각기둥의 높이가 12이다. 밑면의 두 직각변에 평행한 직사각형 밑면을 가진 상자의 한 변을 $x$라 할 때 다른 변이 $24-\\dfrac{12}{5}x$이다. 상자 부피의 최댓값을 구하시오. (단, $0\\le x\\le10$)",
-        "method": "최적화",
-        "condition": "밑면이 직각삼각형이고 두 직각변이 10, 24인 삼각기둥의 높이가 12이다. 밑면의 두 직각변에 평행한 직사각형 밑면을 가진 상자의 한 변을 $x$라 할 때 다른 변이 $24-\\dfrac{12}{5}x$이다. 상자 부피의 최댓값을 구하시오. (단, $0\\le x\\le10$)"
+        "given": "직각삼각형·직육면체·높이",
+        "goal": "밑면이 직각삼각형인 높이 $12$의 삼각기둥 안에 높이가 같은 직육면체를 넣는다. 직육면체의 밑면은 두 직각변을 따라 놓이며 두 변의 길이는 각각 $x$, $24-\\dfrac{12}5x$이다. $0<x<10$일 때 직육면체의 부피의 최댓값을 구하시오.",
+        "method": "이차함수·완전제곱식·최적화",
+        "condition": "범위"
       },
-      "textBindingFingerprint": "75e50999d90316aace2b6f5a20419f261c0b7cf3a657224276403cd0e022cf9d"
+      "textBindingFingerprint": "8de4d1907ac98fc4762b8d659d922ce8176c3a7d1cea2de68d9b8d19b9bce593"
     },
     {
       "questionUid": "qid_v1_ecc83c972a0b6f0e7638e4b4c20bed0d5517073ab87c19a5c1f7df18147a3e0e",
@@ -428,14 +428,14 @@
         "sourceDifficulty": 3,
         "l3": "삼차·사차방정식",
         "change": "중근 조건으로 다항식과 도함수를 동시에 적용",
-        "decisiveStep": "판별식",
+        "decisiveStep": "인수분해·계수비교",
         "problemVisual": "EXEMPT — 고차방정식만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 판별식 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 인수분해·계수비교 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "고차방정식",
         "goal": "삼차방정식 $x^3-3kx+2k=0$이 중근을 갖도록 하는 실수 $k$를 모두 구하시오.",
-        "method": "판별식·대입·도함수",
+        "method": "인수분해·계수비교",
         "condition": "삼차방정식 $x^3-3kx+2k=0$이 중근을 갖도록 하는 실수 $k$를 모두 구하시오."
       },
       "textBindingFingerprint": "662f7f00f339e47a3fac9a6ce7613239251ac7d4f0fe8303e198b1a02585d928"

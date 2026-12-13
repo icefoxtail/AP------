@@ -729,10 +729,10 @@ window.questionBank = [
       "비상교육",
       "행렬과 그 연산 핵심 개념"
     ],
-    "content": "선형변환 $T$가 $T\\begin{pmatrix}1\\\\0\\end{pmatrix}=\\begin{pmatrix}2\\\\-1\\end{pmatrix}$, $T\\begin{pmatrix}0\\\\1\\end{pmatrix}=\\begin{pmatrix}-3\\\\4\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}3\\\\2\\end{pmatrix}$을 구하시오.",
+    "content": "$2\\times2$ 행렬 $T$가 $T\\begin{pmatrix}1\\\\0\\end{pmatrix}=\\begin{pmatrix}2\\\\-1\\end{pmatrix}$, $T\\begin{pmatrix}0\\\\1\\end{pmatrix}=\\begin{pmatrix}-3\\\\4\\end{pmatrix}$를 만족한다. $T\\begin{pmatrix}3\\\\2\\end{pmatrix}$을 구하시오.",
     "choices": [],
     "answer": "$\\begin{pmatrix}0\\\\5\\end{pmatrix}$",
-    "solution": "$\\begin{pmatrix}3\\\\2\\end{pmatrix}=3\\begin{pmatrix}1\\\\0\\end{pmatrix}+2\\begin{pmatrix}0\\\\1\\end{pmatrix}$이다. 선형성에 따라 상은 $3\\begin{pmatrix}2\\\\-1\\end{pmatrix}+2\\begin{pmatrix}-3\\\\4\\end{pmatrix}=\\begin{pmatrix}0\\\\5\\end{pmatrix}$이다.",
+    "solution": "$\\begin{pmatrix}3\\\\2\\end{pmatrix}=3\\begin{pmatrix}1\\\\0\\end{pmatrix}+2\\begin{pmatrix}0\\\\1\\end{pmatrix}$이다. 양변의 왼쪽에 $T$를 곱하고 분배법칙을 이용하면 $T\\begin{pmatrix}3\\\\2\\end{pmatrix}=3\\begin{pmatrix}2\\\\-1\\end{pmatrix}+2\\begin{pmatrix}-3\\\\4\\end{pmatrix}=\\begin{pmatrix}0\\\\5\\end{pmatrix}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",

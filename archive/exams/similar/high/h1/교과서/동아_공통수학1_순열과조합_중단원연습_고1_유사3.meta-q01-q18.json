@@ -3,7 +3,7 @@
   "requestId": "hs-tb-1e5c4f7594c69fda-v1",
   "examUid": "동아_공통수학1_순열과조합_중단원연습_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_순열과조합_중단원연습_고1_유사3.js",
-  "expectedSourceBlobSha1": "1e5c4f7594c69fda8d37a687ca6e07d548e06be6",
+  "expectedSourceBlobSha1": "70c20131f379ebaaadaba68fa63a9e057b99dd5d",
   "expectedQuestionCount": 18,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -316,22 +316,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "순열",
-        "change": "사이클 그래프의 색칠 수를 닫힌 순환 조건으로 셈",
-        "decisiveStep": "곱의법칙·주기",
+        "change": "추가로 서로 다른 색을 써야 하는 두 영역을 먼저 고정한 뒤 분류",
+        "decisiveStep": "경우분류·곱의법칙·합의법칙",
         "round": 3,
         "firstUid": "qid_v1_a30a50bbaf29c02db946356ddeeb0d8b50a5f58b186726d0becfef0a007ad717",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_순열과조합_중단원연습_고1_유사.js",
         "otherRoundChange": "A,C의 색이 같은 경우와 다른 경우로 나누어 계산",
-        "problemVisual": "EXEMPT — 사이클 그래프의 색칠 수를 닫힌 순환 조건으로 셈에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 사이클 그래프의 색칠 수를 닫힌 순환 조건으로 셈에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 영역 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 경우분류·곱의법칙·합의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "자연수",
-        "goal": "다섯 영역이 오각형을 이루어 둘레를 따라 이웃한 구역끼리만 인접한다. 네 가지 색으로 칠하는 방법 수를 구하시오.",
-        "method": "곱의법칙·주기",
+        "given": "영역",
+        "goal": "다섯 구역 $A,B,C,D,E$가 오각형 둘레를 따라 이 순서로 놓여 있다. 서로 이웃한 두 구역은 다른 색으로 칠하고, $A$와 $C$도 다른 색으로 칠한다. 주어진 네 가지 색 중 각 구역에 한 색씩 칠하는 방법은 몇 가지인가?",
+        "method": "경우분류·곱의법칙·합의법칙",
         "condition": "다섯 영역이 오각형을 이루어 둘레를 따라 이웃한 구역끼리만 인접한다. 네 가지 색으로 칠하는 방법 수를 구하시오."
       },
-      "textBindingFingerprint": "51038f5414a0a56b6e43b18ca494ee07b0eb87c22c8972bab76c530c98bd229b"
+      "textBindingFingerprint": "26ef5d786a17c678b56df5b4afd9354313caba8ee2f58c1f48a1f1970fe9cd69"
     },
     {
       "questionUid": "qid_v1_3c92e6351dffcea805e9b28ffbed2748a0e2a2dad9aeb953ea1208f115a7b30a",
@@ -610,22 +610,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "순열",
-        "change": "새 원소 포함 여부에 따른 순열의 분할",
-        "decisiveStep": "순열·나머지",
+        "change": "두 특정 원소 중 정확히 하나만 포함하는 배열을 세어 식 설명",
+        "decisiveStep": "순열·곱의법칙",
         "round": 3,
         "firstUid": "qid_v1_de23979c25e3887b8b4f0b53d886a1e174492a4d67edc3648bb298314a01917d",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_순열과조합_중단원연습_고1_유사.js",
         "otherRoundChange": "특정 원소의 포함 여부로 순열을 분할",
-        "problemVisual": "EXEMPT — 새 원소 포함 여부에 따른 순열의 분할에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 새 원소 포함 여부에 따른 순열의 분할에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 순열 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 순열·곱의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "순열·조합",
-        "goal": "$1\\le r<n$일 때 ${}_{n+1}P_r={}_nP_r+r\\cdot{}_nP_{r-1}$임을 조합적으로 설명하시오.",
-        "method": "순열·나머지",
+        "given": "순열",
+        "goal": "서로 다른 $n$개 중 $r$개를 택하여 일렬로 배열한다. 미리 정한 두 원소 중 정확히 하나만 포함하는 배열의 수가 $2r\\cdot{}_{n-2}\\mathrm P_{r-1}$임을 설명하시오. 단, $2\\le r<n$이다.",
+        "method": "순열·곱의법칙",
         "condition": ""
       },
-      "textBindingFingerprint": "374eb483ff0e8ca065bfd452ac8e73746ee7d61fd51c03ba46fb91d078d5c6d5"
+      "textBindingFingerprint": "27610623f02bd74c6e16f1c7d70e68a196cf3fa80ad9d995e0bc21b074ddb3e2"
     },
     {
       "questionUid": "qid_v1_94f21b2df96f433ca1a1483b3c88ea96a74b4b47e18f9d610f27a7e2b08e4d4f",

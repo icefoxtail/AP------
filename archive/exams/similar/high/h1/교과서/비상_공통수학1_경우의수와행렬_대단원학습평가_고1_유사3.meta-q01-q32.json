@@ -3,7 +3,7 @@
   "requestId": "hs-tb-6fa69f6544dea073-v1",
   "examUid": "비상_공통수학1_경우의수와행렬_대단원학습평가_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_대단원학습평가_고1_유사3.js",
-  "expectedSourceBlobSha1": "6fa69f6544dea073210b75cd2af1ceaf93ebfd73",
+  "expectedSourceBlobSha1": "eb8f7ef5fab1d04df32b95a71746307bcd3e1721",
   "expectedQuestionCount": 32,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -1115,18 +1115,18 @@
         "sourceDifficulty": 2,
         "l3": "행렬의 연산",
         "change": "각 곱의 안쪽 행·열 차원 비교",
-        "decisiveStep": "행렬곱·나머지",
+        "decisiveStep": "행렬곱·행·열",
         "round": 3,
         "firstUid": "qid_v1_f663ad49c145ab24b75cc967efc32648582a6fe04c11c36f47bcb380be8d37d2",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_대단원학습평가_고1_유사.js",
         "otherRoundChange": "행렬 곱의 안쪽 차원 일치 조건 확인",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 행렬곱·행·열 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "행렬",
         "goal": "$A,B,C$는 각각 $3\\times2$, $2\\times3$, $3\\times3$ 행렬이다. 다음 중 정의되지 않는 곱은?",
-        "method": "행렬곱·나머지",
+        "method": "행렬곱·행·열",
         "condition": ""
       },
       "textBindingFingerprint": "a1e28732c52abbb40476b7af4d670c8851a13018a628a1ac15869db00b1e98bb"
@@ -1605,21 +1605,21 @@
         "sourceDifficulty": 3,
         "l3": "행렬의 연산",
         "change": "알려진 두 입력의 선형결합으로 목표 상 계산",
-        "decisiveStep": "행렬곱",
+        "decisiveStep": "행렬곱·실수배·분배법칙",
         "round": 3,
         "firstUid": "qid_v1_f0c021a8ed82f469da8d0c6c755c51ad9f1b5e6b5f12b761691fd93979eba83a",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와행렬_대단원학습평가_고1_유사.js",
         "otherRoundChange": "선형성으로 입력벡터 평균의 상 계산",
-        "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "problemVisual": "EXEMPT — 행렬 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 행렬곱·실수배·분배법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "행렬",
-        "goal": "$T\\begin{pmatrix}u\\\\0\\end{pmatrix}=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}u\\\\4v\\end{pmatrix}=\\begin{pmatrix}6\\\\0\\end{pmatrix}$인 선형변환 $T$에 대해 $T\\begin{pmatrix}u\\\\2v\\end{pmatrix}$를 구하시오.",
-        "method": "행렬곱",
+        "goal": "$T\\begin{pmatrix}u\\\\0\\end{pmatrix}=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}u\\\\4v\\end{pmatrix}=\\begin{pmatrix}6\\\\0\\end{pmatrix}$인 $2\\times2$ 행렬 $T$에 대하여 $T\\begin{pmatrix}u\\\\2v\\end{pmatrix}$를 구하시오.",
+        "method": "행렬곱·실수배·분배법칙",
         "condition": "$T\\begin{pmatrix}u\\\\0\\end{pmatrix}=\\begin{pmatrix}-2\\\\4\\end{pmatrix}$, $T\\begin{pmatrix}u\\\\4v\\end{pmatrix}=\\begin{pmatrix}6\\\\0\\end{pmatrix}$인 선형변환 $T$에 대해 $T\\begin{pmatrix}u\\\\2v\\end{pmatrix}$를 구하시오."
       },
-      "textBindingFingerprint": "888af82364d7741e59e7cbebb8e8b0a7000a31ef0923b11933ea974d2a4d185f"
+      "textBindingFingerprint": "7b3593246284b6112b95c6235d573104a92d46564541b658fad737657c30a072"
     }
   ]
 }

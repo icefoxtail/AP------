@@ -125,7 +125,7 @@ window.questionBank = [
     "content": "다음을 계산하시오. (1) $\\begin{pmatrix}1&3\\\\-2&4\\end{pmatrix}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ (2) $\\begin{pmatrix}2&1\\\\0&-1\\end{pmatrix}\\begin{pmatrix}1&3\\\\2&-2\\end{pmatrix}$",
     "choices": [],
     "answer": "(1) $\\begin{pmatrix}-1\\\\-8\\end{pmatrix}$; (2) $\\begin{pmatrix}4&4\\\\-2&2\\end{pmatrix}$",
-    "solution": "(1) 행별 내적은 $1(2)+3(-1)=-1$, $-2(2)+4(-1)=-8$이다. (2) 행과 열의 내적을 계산해 네 성분을 얻는다.",
+    "solution": "⑴ 첫째 행에서 $1\\cdot2+3\\cdot(-1)=-1$, 둘째 행에서 $(-2)\\cdot2+4\\cdot(-1)=-8$이므로 $\\begin{pmatrix}-1\\\\-8\\end{pmatrix}$이다.\n⑵ 왼쪽의 각 행과 오른쪽의 각 열을 차례로 곱하면 $\\begin{pmatrix}2+2&6-2\\\\0-2&0+2\\end{pmatrix}=\\begin{pmatrix}4&4\\\\-2&2\\end{pmatrix}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",
@@ -367,7 +367,7 @@ window.questionBank = [
       "비상교육",
       "행렬과 그 연산 핵심 개념"
     ],
-    "content": "배송 종류별 비용 행렬이 두 회사에 대해 $\\begin{pmatrix}2&5\\\\3&4\\end{pmatrix}$ (천 원)이고 일반·당일 배송 수량이 각각 40개, 25개이다. 두 회사의 총 배송비를 각각 구하시오.",
+    "content": "두 회사의 건당 배송비를 나타낸 행렬은 $\\begin{pmatrix}2&5\\\\3&4\\end{pmatrix}$이다. 단위는 천 원이고 행은 차례로 $A,B$사, 열은 차례로 일반 배송, 당일 배송을 나타낸다. 일반 배송 $40$건과 당일 배송 $25$건을 한 회사에 모두 맡길 때 두 회사의 총 배송비를 각각 구하시오.",
     "choices": [],
     "answer": "A사 $205000$원; B사 $220000$원",
     "solution": "A사는 일반 2천 원, 당일 5천 원이므로 $2(40)+5(25)=205$천 원이다. B사는 $3(40)+4(25)=220$천 원이다.",

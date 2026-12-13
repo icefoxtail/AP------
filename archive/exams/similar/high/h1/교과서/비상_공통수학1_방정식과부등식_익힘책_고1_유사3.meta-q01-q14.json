@@ -3,7 +3,7 @@
   "requestId": "hs-tb-c004c29c34617ee4-v1",
   "examUid": "비상_공통수학1_방정식과부등식_익힘책_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_방정식과부등식_익힘책_고1_유사3.js",
-  "expectedSourceBlobSha1": "c004c29c34617ee46ff7b08f26b11c92aa916a5d",
+  "expectedSourceBlobSha1": "69543f39751aaa1df92adde06974be5c2ae3e12a",
   "expectedQuestionCount": 14,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -410,22 +410,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "부등식의 활용",
-        "change": "그림을 두 직각삼각형의 넓이·공통 빗변 조건으로 재설계",
-        "decisiveStep": "최적화",
+        "change": "최대 부피에서 높이 역산",
+        "decisiveStep": "이차함수·완전제곱식·최적화",
         "round": 3,
         "firstUid": "qid_v1_5b82099eb4ec6072ab3c449d8d6edfe6eb1e38e65f9a6bdfa0a26693bfefd73f",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_방정식과부등식_익힘책_고1_유사.js",
         "otherRoundChange": "도형 그림 조건을 직각삼각형 변 관계로 문장화",
-        "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "problemVisual": "EXEMPT — 직육면체·직사각형·부피·최댓값 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 이차함수·완전제곱식·최적화 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "삼각형·부피·넓이",
-        "goal": "두 직각삼각형이 대각선 $BD$를 공유하는 사각형에서 $AB=3, BC=5$, 두 직각은 $A,C$에 있다. 넓이가 $15$일 때 둘레를 구하시오.",
-        "method": "최적화",
-        "condition": "두 직각삼각형이 대각선 $BD$를 공유하는 사각형에서 $AB=3, BC=5$, 두 직각은 $A,C$에 있다. 넓이가 $15$일 때 둘레를 구하시오."
+        "given": "직육면체·직사각형·부피·최댓값",
+        "goal": "높이가 $h$인 직육면체의 밑면은 가로가 $x$, 세로가 $24-3x$인 직사각형이다. $0<x<8$에서 부피의 최댓값이 $720$일 때 높이 $h$를 구하시오.",
+        "method": "이차함수·완전제곱식·최적화",
+        "condition": "범위"
       },
-      "textBindingFingerprint": "f8b306f25ba186d456bc38a310c8e3c6b7383c3fb9cb478f628fc5ae7a5467d3"
+      "textBindingFingerprint": "a2b5e140607148e439fc134dda748d5ef132c2cf7d8bfe62d0977f303aa20e4e"
     },
     {
       "questionUid": "qid_v1_b7e0716ca3b48c3b2ae8c9fa19ae14df594fe6cd9d32ce2e43bb6f0a3f08fb6e",
@@ -460,18 +460,18 @@
         "sourceDifficulty": 3,
         "l3": "삼차·사차방정식",
         "change": "고정 일차인수와 이차인수의 중근·공통근 경우 나눔",
-        "decisiveStep": "판별식·대입·도함수",
+        "decisiveStep": "판별식·대입",
         "round": 3,
         "firstUid": "qid_v1_ecc83c972a0b6f0e7638e4b4c20bed0d5517073ab87c19a5c1f7df18147a3e0e",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_방정식과부등식_익힘책_고1_유사.js",
         "otherRoundChange": "인수분해 후 중복근 발생의 두 경우 분류",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 판별식·대입 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "고차방정식",
         "goal": "$(x-1)(x^2+2x+k)=0$이 서로 다른 두 실근만 갖게 하는 $k$를 모두 구하시오.",
-        "method": "판별식·대입·도함수",
+        "method": "판별식·대입",
         "condition": "$(x-1)(x^2+2x+k)=0$이 서로 다른 두 실근만 갖게 하는 $k$를 모두 구하시오."
       },
       "textBindingFingerprint": "438e28c247849d61fc85e1606f18dea0075b4a3a8828cf02cf82d869b8b5a9dd"

@@ -370,7 +370,7 @@ window.questionBank = [
     "content": "다음 행렬의 곱을 구하시오. (1) $\\begin{pmatrix}2&-1\\end{pmatrix}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ (2) $\\begin{pmatrix}1&3\\end{pmatrix}\\begin{pmatrix}2&-1\\\\0&4\\end{pmatrix}$ (3) $\\begin{pmatrix}2\\\\-1\\end{pmatrix}\\begin{pmatrix}1&5\\end{pmatrix}$",
     "choices": [],
     "answer": "(1) 2 (2) $\\begin{pmatrix}2&11\\end{pmatrix}$ (3) $\\begin{pmatrix}2&10\\\\-1&-5\\end{pmatrix}$",
-    "solution": "(1) 내적은 $2\\times 3-1\\times 4=2$. (2) 결과 성분은 $(2,11)$. (3) 행과 열의 곱으로 $2\\times 2$ 행렬을 구성한다.",
+    "solution": "⑴ $2\\cdot3-1\\cdot4=2$이다.\n⑵ 각 열과 차례로 곱하면 $\\begin{pmatrix}2+0&-1+12\\end{pmatrix}=\\begin{pmatrix}2&11\\end{pmatrix}$이다.\n⑶ 오른쪽 행렬의 두 성분에 $2$와 $-1$을 각각 곱하여 첫째 행과 둘째 행을 만들면 $\\begin{pmatrix}2&10\\\\-1&-5\\end{pmatrix}$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-09",

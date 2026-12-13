@@ -469,7 +469,7 @@ window.questionBank = [
     "content": "세 점 $A(0,0,0), B(0,8,0), C(0,8,6)$에 대하여 $\\angle ABC$의 이등분선과 선분 $AC$의 교점 $P$의 좌표를 구하시오.",
     "choices": [],
     "answer": "$(0,32/7,24/7)$",
-    "solution": "$AB:BC=4:3$이므로 $AP:PC=4:3$이다. 내분점은 $(0,32/7,24/7)$이다.",
+    "solution": "$AB=8$, $BC=6$이다. 삼각형의 내각의 이등분선의 성질에 따라 $AP:PC=AB:BC=4:3$이다. 따라서 $P$의 $x$좌표는 $0$이고, $y$좌표는 $\\dfrac{3\\cdot0+4\\cdot8}7=\\dfrac{32}7$, $z$좌표는 $\\dfrac{3\\cdot0+4\\cdot6}7=\\dfrac{24}7$이다. 따라서 $P\\left(0,\\dfrac{32}7,\\dfrac{24}7\\right)$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-04",

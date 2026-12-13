@@ -60,10 +60,10 @@ window.questionBank = [
       "평면좌표와 거리",
       "유사 2회"
     ],
-    "content": "$A(-4,1),B(8,7)$에서 $AP:PB=1:2$인 점 $P$의 좌표와 $AB$의 길이를 구하시오.",
+    "content": "두 점 $A(-4,1)$, $B(8,7)$에 대하여 선분 $AB$를 $1:2$로 내분하는 점 $P$의 좌표와 선분 $AB$의 길이를 구하시오.",
     "choices": [],
-    "answer": "$P=(0,3),\\\\ AB=6\\sqrt{5}$",
-    "solution": "내분점은 $P=(2A+B)/3=((2(-4)+8)/3,(2(1)+7)/3)=(0,3)$이다. $AB=\\sqrt{12^2+6^2}=6\\sqrt5$.",
+    "answer": "$P(0,3)$, $AB=6\\sqrt5$",
+    "solution": "$AP:PB=1:2$이므로 $P$의 좌표는 $\\left(\\dfrac{2\\cdot(-4)+8}3,\\dfrac{2\\cdot1+7}3\\right)=(0,3)$이다. 두 점 사이의 거리는 $AB=\\sqrt{(8+4)^2+(7-1)^2}=6\\sqrt5$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-01",

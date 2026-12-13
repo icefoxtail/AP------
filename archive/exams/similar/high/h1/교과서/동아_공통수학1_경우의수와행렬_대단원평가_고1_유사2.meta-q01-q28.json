@@ -3,7 +3,7 @@
   "requestId": "hs-tb-a5a639db864160b4-v1",
   "examUid": "동아_공통수학1_경우의수와행렬_대단원평가_고1_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_경우의수와행렬_대단원평가_고1_유사2.js",
-  "expectedSourceBlobSha1": "a5a639db864160b4637a2a4feaabda2ba5046247",
+  "expectedSourceBlobSha1": "ea1cba093511b7db85cc423ab3dfc1cc8375d045",
   "expectedQuestionCount": 28,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -768,21 +768,21 @@
         "sourceDifficulty": 2,
         "l3": "순열",
         "change": "대칭 자리의 반복을 이용해 자유롭게 정할 자리 수 계산",
-        "decisiveStep": "내분·나머지",
+        "decisiveStep": "곱의법칙",
         "round": 2,
         "firstUid": "qid_v1_7bd2837aab25e8c3066f353cb199cade53506a387c24177796cc085a56f4ff85",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_경우의수와행렬_대단원평가_고1_유사.js",
         "otherRoundChange": "자리수별로 자유롭게 정할 앞자리 수를 나누어 셈",
         "problemVisual": "EXEMPT — 대칭 자리의 반복을 이용해 자유롭게 정할 자리 수 계산에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 대칭 자리의 반복을 이용해 자유롭게 정할 자리 수 계산에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 곱의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "자연수",
-        "goal": "$1000$보다 크고 $10000$보다 작은 대칭수의 개수를 구하시오.",
-        "method": "내분·나머지",
+        "goal": "$1000$보다 크고 $10000$보다 작은 자연수 중 앞에서 읽어도 뒤에서 읽어도 같은 수는 몇 개인가?",
+        "method": "곱의법칙",
         "condition": "$1000$보다 크고 $10000$보다 작은 대칭수의 개수를 구하시오."
       },
-      "textBindingFingerprint": "75afe4fd4c29014880478b9dc9254088c2819abaa0bdb2448b08d82349671fa4"
+      "textBindingFingerprint": "552b442a71cf0485a92b95316a7cd6894a0feb431514a6d1f531bf0e9e08ebe5"
     },
     {
       "questionUid": "qid_v1_224672e82776013e6617e5ea0aa2aa0bc824db1d290d8c3a41b12ecde868f33c",
@@ -817,18 +817,18 @@
         "sourceDifficulty": 3,
         "l3": "순열",
         "change": "첫 자리 값에 따라 두 서로 다른 숫자의 합을 분류",
-        "decisiveStep": "내분·나머지",
+        "decisiveStep": "경우분류·합의법칙",
         "round": 2,
         "firstUid": "qid_v1_9713b050180724d626c4e06cc2c279a137454bd141a2bf6bd9edbc39d7d6a71e",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_경우의수와행렬_대단원평가_고1_유사.js",
         "otherRoundChange": "양 끝자리의 홀짝을 두 경우로 나누고 가운데 순열을 곱함",
-        "problemVisual": "EXEMPT — 첫 자리 값에 따라 두 서로 다른 숫자의 합을 분류에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 첫 자리 값에 따라 두 서로 다른 숫자의 합을 분류에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 자연수 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 경우분류·합의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "정수·나머지",
+        "given": "자연수",
         "goal": "서로 다른 세 숫자 $a,b,c$를 사용하여 세 자리 수를 만든다. 첫 자리 숫자 $a$가 나머지 두 자리 숫자의 합 $b+c$와 같도록 하는 수의 개수를 구하시오.",
-        "method": "내분·나머지",
+        "method": "경우분류·합의법칙",
         "condition": "서로 다른 세 숫자 $a,b,c$를 사용하여 세 자리 수를 만든다. 첫 자리 숫자 $a$가 나머지 두 자리 숫자의 합 $b+c$와 같도록 하는 수의 개수를 구하시오."
       },
       "textBindingFingerprint": "f81454674ec398e9da6607305201a521ed55b2fd8624a4a74d670c8d09d095e1"

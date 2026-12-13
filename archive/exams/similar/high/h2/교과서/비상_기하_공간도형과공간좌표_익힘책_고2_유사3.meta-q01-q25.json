@@ -3,7 +3,7 @@
   "requestId": "hs-tb-6eea1f3105495ae5-v1",
   "examUid": "비상_기하_공간도형과공간좌표_익힘책_고2_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사3.js",
-  "expectedSourceBlobSha1": "6eea1f3105495ae5ae39d182c7e0f5a633fb8a86",
+  "expectedSourceBlobSha1": "a9388433b8560df7181e5e6b112fa95c847f2478",
   "expectedQuestionCount": 25,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -128,22 +128,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "직선과 평면",
-        "change": "선택 조합을 실제 기하학적 면으로 중복 제거",
-        "decisiveStep": "평면·위치관계·조합",
+        "change": "면을 포함하는 평면을 제외하고 대각 단면 찾기",
+        "decisiveStep": "평면·대각선",
         "round": 3,
         "firstUid": "qid_v1_d9e7932b22f58abf8dd596880cb5ba4bc52b31f5173a01b0144dc5662e7f75ea",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사.js",
         "otherRoundChange": "공면인 밑면 조합을 하나의 평면으로 합쳐 셈",
-        "problemVisual": "EXEMPT — 선택 조합을 실제 기하학적 면으로 중복 제거에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 선택 조합을 실제 기하학적 면으로 중복 제거에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 각뿔·꼭짓점 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 평면·대각선 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "공간·직선·평면",
-        "goal": "사각뿔에서 밑면 네 점과 꼭짓점 하나로 만들어지는 평면은 몇 개인가?",
-        "method": "평면·위치관계·조합",
-        "condition": "사각뿔에서 밑면 네 점과 꼭짓점 하나로 만들어지는 평면은 몇 개인가?"
+        "given": "각뿔·꼭짓점",
+        "goal": "사각뿔 $P$-$ABCD$의 다섯 꼭짓점 중 세 점을 골라 평면을 정한다. 이 중 사각뿔의 어느 면도 포함하지 않는 서로 다른 평면은 몇 개인가?",
+        "method": "평면·대각선",
+        "condition": ""
       },
-      "textBindingFingerprint": "b3fb744ca2b6351b05b18308ec55004b28dec91fe64a9a62b614454f29a6ff9a"
+      "textBindingFingerprint": "50d3e5f2a895e6284b9ce33a21712fbfa03a321bf04ee1faf80bee47acebcc7e"
     },
     {
       "questionUid": "qid_v1_883f3510dd4f29a132aac2cb09c4be2fe9aea990bd1b08b587edf8d1d9905fa0",
@@ -476,19 +476,19 @@
         "sourceDifficulty": 3,
         "l3": "이면각",
         "change": "외적 법선과 밑면 법선의 내적으로 평면각 구하기",
-        "decisiveStep": "정사영·삼각비·로그·근호",
+        "decisiveStep": "정사영·삼각비",
         "round": 3,
         "firstUid": "qid_v1_96b153149898ca24c23eaee95e4566000fa468578c51deec3ee0c345a80de15a",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사.js",
         "otherRoundChange": "평면 법선을 구해 밑면과의 각 계산",
         "problemVisual": "BENEFICIAL — 정육면체의 꼭짓점과 모서리 CD의 중점 M 및 선분 BG, GM, BM",
-        "solutionVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EXEMPT — 정사영·삼각비 과정을 식으로 확인할 수 있다.",
         "problemPlan": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사3.plans/q09-problem.plan.json"
       },
       "slotBasis": {
         "given": "정사영·평면·공간·중점·삼각형",
         "goal": "한 모서리 길이가 $2$인 정육면체 $ABCD-EFGH$에서 $M$은 $CD$의 중점이다. 삼각형 $BGM$의 밑면 $ABCD$ 위 정사영의 넓이를 구하시오.",
-        "method": "정사영·삼각비·로그·근호",
+        "method": "정사영·삼각비",
         "condition": ""
       },
       "textBindingFingerprint": "574a6adf6126a63ae1ad249e9b4dfea2353954b9d557faff6158e7201ab56af9"
@@ -526,7 +526,7 @@
         "sourceDifficulty": 2,
         "l3": "직선과 평면",
         "change": "접기 후 직각삼각형의 비로 평면각 계산",
-        "decisiveStep": "정사영·코사인·로그",
+        "decisiveStep": "정사영·코사인",
         "round": 3,
         "firstUid": "qid_v1_462c41a95f017abb72eaabef291478d4dc19c2defe4a1835f91acb3e9918b4a4",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사.js",
@@ -538,7 +538,7 @@
       "slotBasis": {
         "given": "평면·정사영·중점·거리",
         "goal": "직사각형 $ABCD$를 대각선 $BD$를 따라 접었다. $A$에서 $BD$까지의 거리는 $10$이고 접은 두 평면이 이루는 각은 $30^\\circ$이다. 옮겨진 점 $A$에서 원래 평면까지의 거리를 구하시오.",
-        "method": "정사영·코사인·로그",
+        "method": "정사영·코사인",
         "condition": ""
       },
       "textBindingFingerprint": "adf7e8e3c798245254895388d92903fae7adbc6c39b198cd1b25ae2e80700740"
@@ -673,22 +673,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 1,
         "l3": "직선과 평면",
-        "change": "성분 곱으로 사면체 부피 산출",
-        "decisiveStep": "정사영·거리·절편",
+        "change": "부피에서 점의 좌표 역산, 두 부호 검토",
+        "decisiveStep": "높이·절댓값·부피",
         "round": 3,
         "firstUid": "qid_v1_869345917bc4a4ed794182a8cca5a2a6c8d6497112f7c23b1958dfe962fc7781",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_기하_공간도형과공간좌표_익힘책_고2_유사.js",
         "otherRoundChange": "좌표축 절편으로 직각 사면체 부피 계산",
-        "problemVisual": "EXEMPT — 성분 곱으로 사면체 부피 산출에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 성분 곱으로 사면체 부피 산출에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 공간좌표·정사영·부피 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 높이·절댓값·부피 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "공간좌표·정사영·좌표",
-        "goal": "점 $(2,3,6)$의 세 축 위 정사영점과 원점으로 이루는 사면체의 부피는?",
-        "method": "정사영·거리·절편",
+        "given": "공간좌표·정사영·부피",
+        "goal": "점 $P(2,3,a)$에서 세 좌표축에 내린 수선의 발과 원점이 이루는 사면체의 부피가 $6$이다. 가능한 모든 실수 $a$의 값을 구하시오.",
+        "method": "높이·절댓값·부피",
         "condition": ""
       },
-      "textBindingFingerprint": "24fc84214ebe981688ca4506ce36f4c8e33eeddb55ea86fff18c90114681b363"
+      "textBindingFingerprint": "85009312a8acd8f80ed842980cde3a8db0a097d7e6bd4708305ce0e0494192f4"
     },
     {
       "questionUid": "qid_v1_61d7a4673aa7bf5a87a5d2fa07da8736cd0a0b2bedaeaa8c885df74a965c0f18",

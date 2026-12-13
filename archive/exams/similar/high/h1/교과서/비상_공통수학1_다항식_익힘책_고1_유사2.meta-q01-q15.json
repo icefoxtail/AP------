@@ -3,7 +3,7 @@
   "requestId": "hs-tb-b4b3e0f5f4eb01cf-v1",
   "examUid": "비상_공통수학1_다항식_익힘책_고1_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식_익힘책_고1_유사2.js",
-  "expectedSourceBlobSha1": "b4b3e0f5f4eb01cf5f9592a01bbef4b49dda41bd",
+  "expectedSourceBlobSha1": "fcfb3ce44371d41c46b18295513779e0312a0161",
   "expectedQuestionCount": 15,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -471,11 +471,11 @@
       },
       "slotBasis": {
         "given": "다항식·나머지",
-        "goal": "$P(x)=ax^3+2x^2-x+b$가 $x^2-x$로 나누어떨어진다. $P$를 $x-3$으로 나눌 때 나머지를 구하시오.",
+        "goal": "다항식 $P(x)=ax^3+2x^2-x+b$가 $x^2+x$로 나누어떨어진다. $P(x)$를 $x-2$로 나누었을 때의 나머지를 구하시오.",
         "method": "나머지정리·나머지·대입·인수정리",
         "condition": "$P(x)=ax^3+2x^2-x+b$가 $x^2-x$로 나누어떨어진다. $P$를 $x-3$으로 나눌 때 나머지를 구하시오."
       },
-      "textBindingFingerprint": "5c8635e4d73493987e1479aa289955a0e28e2af1ff696219b506bec4d12551c1"
+      "textBindingFingerprint": "527656f0f0ab76e33075654b8a204a5f767fd7ac5b03168ea94554b2ab214b47"
     },
     {
       "questionUid": "qid_v1_e7623046b63db14075b48d038225f4dbc68d6d63ce123434363414c09e8e9f91",
@@ -558,22 +558,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "다항식의 나눗셈",
-        "change": "같은 입력을 두 나눗셈 항등식에 넣어 몫 관계 계산",
-        "decisiveStep": "다항식의나눗셈",
+        "change": "두 몫의 합을 이용하여 한 나머지 역산",
+        "decisiveStep": "나머지정리·대입",
         "round": 2,
         "firstUid": "qid_v1_efbb6a4984cf1c026a099e49875fd95bb8e979dcb1192738d4c8a451758df313",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식_익힘책_고1_유사.js",
         "otherRoundChange": "서로 다른 나머지 조건을 같은 함수값에서 연결",
         "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "solutionVisual": "EXEMPT — 나머지정리·대입 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "다항식·나머지",
-        "goal": "$P$를 $x-1$로 나눈 몫이 $A$, 나머지가 $4$이고, $x-5$로 나눈 몫이 $B$, 나머지가 $-4$이다. $A(3)+B(3)$을 구하시오.",
-        "method": "다항식의나눗셈",
+        "goal": "다항식 $P(x)$를 $x-1$로 나눈 몫은 $A(x)$, 나머지는 $4$이다. $P(x)$를 $x-5$로 나눈 몫이 $B(x)$이고 $A(3)+B(3)=2$일 때, $P(x)$를 $x-5$로 나눈 나머지를 구하시오.",
+        "method": "나머지정리·대입",
         "condition": "$P$를 $x-1$로 나눈 몫이 $A$, 나머지가 $4$이고, $x-5$로 나눈 몫이 $B$, 나머지가 $-4$이다. $A(3)+B(3)$을 구하시오."
       },
-      "textBindingFingerprint": "473915ed7899e0ebeab44bd35982c2df285296cc3e5943619af7eca9467d8d86"
+      "textBindingFingerprint": "2f14bc1120c94b6a71d2fe7889ffb9a75c48668e6f6b53483bd4a405e4ac59eb"
     },
     {
       "questionUid": "qid_v1_42b537cf2afe24cbf6e9d229abb8811ed268bd342468d117a434c49bb840866d",
@@ -754,22 +754,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 4,
         "l3": "인수분해 공식",
-        "change": "대칭 인수쌍을 중심 이차식으로 치환",
-        "decisiveStep": "치환·인수분해",
+        "change": "완전제곱식이 되도록 상수항 결정",
+        "decisiveStep": "전개·계수비교·완전제곱식",
         "round": 2,
         "firstUid": "qid_v1_fddbff06b37535f28b661c13ced02f911311b3ad78b3ef41c94d313795f1417b",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_다항식_익힘책_고1_유사.js",
         "otherRoundChange": "대칭 인수의 가운데 식을 두어 완전제곱 구성",
-        "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "problemVisual": "EXEMPT — 다항식·완전제곱식 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 전개·계수비교·완전제곱식 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "다항식·항등식",
-        "goal": "$(x+1)(x+2)(x+3)(x+4)+a=(x^2+bx+c)^2$일 때 $a,b,c$를 구하시오.",
-        "method": "치환·인수분해",
+        "given": "다항식·완전제곱식",
+        "goal": "다항식 $(x-2)(x+2)(x-4)(x+4)+a$가 이차식의 제곱이 되도록 하는 실수 $a$를 구하시오.",
+        "method": "전개·계수비교·완전제곱식",
         "condition": ""
       },
-      "textBindingFingerprint": "32e7f2943bb04bccfc3e6558a8c097d1049624fa4c8f84df2002bceb75d0af5f"
+      "textBindingFingerprint": "99f966fad3a8edce91de2a825e5559b6791b5a961be3e5ca56095426aad4dc27"
     }
   ]
 }

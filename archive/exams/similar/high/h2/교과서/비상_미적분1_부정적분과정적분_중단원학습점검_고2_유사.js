@@ -264,7 +264,7 @@ window.questionBank = [
     ],
     "content": "정적분 $\\int_0^1(3a^2x^2-12ax+7)dx$가 최소가 되게 하는 $a$와 최솟값을 구하시오.",
     "choices": [],
-    "answer": "a=3,\\ 최솟값 -2",
+    "answer": "$a=3$, 최솟값 $-2$",
     "solution": "적분값은 $a^2-6a+7=(a-3)^2-2$이다. 따라서 $a=3$에서 최솟값 $-2$를 갖는다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",

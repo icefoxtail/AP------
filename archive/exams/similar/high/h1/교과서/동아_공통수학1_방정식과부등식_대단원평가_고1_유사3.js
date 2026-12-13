@@ -342,7 +342,7 @@ window.questionBank = [
       "복소수의 계산",
       "유사 3회"
     ],
-    "content": "실수가 아닌 복소수 $p,q$가 $p+\\overline q=0$을 만족할 때 항상 실수인 식을 고르시오. ㄱ. $q+\\overline p$ ㄴ. $p-q$ ㄷ. $q/p$",
+    "content": "실수가 아닌 복소수 $p,q$가 $p+\\overline q=0$을 만족할 때 항상 실수인 식을 모두 고르시오. ㄱ. $q+\\overline p$ ㄴ. $p-q$ ㄷ. $q/p$",
     "choices": [],
     "answer": "ㄱ, ㄴ",
     "solution": "$p=a+bi$이면 $q=-a+bi$이다. ㄱ은 $0$, ㄴ은 $2a$이다. ㄷ은 $p=1+i$일 때 $i$이므로 항상 실수는 아니다.",

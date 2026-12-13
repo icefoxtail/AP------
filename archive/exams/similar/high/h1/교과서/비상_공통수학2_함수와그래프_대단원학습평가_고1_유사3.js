@@ -126,10 +126,10 @@ window.questionBank = [
       "역함수",
       "유사 3회"
     ],
-    "content": "$f(x)=3x-1$, $g(x)=x^2+2$일 때 $f\\circ g$와 $f^{-1}$을 구하시오.",
+    "content": "두 함수 $f(x)=3x-1$, $g(x)=x^2+2$에 대하여 $(g\\circ f)(x)$와 $f^{-1}(x)$를 구하시오.",
     "choices": [],
-    "answer": "$3x^2+5$, $(x+1)/3$",
-    "solution": "$f(g(x))=3(x^2+2)-1=3x^2+5$이다. $y=3x-1$에서 $x,y$를 바꾸고 풀면 $f^{-1}(x)=(x+1)/3$이다.",
+    "answer": "$(g\\circ f)(x)=9x^2-6x+3$, $f^{-1}(x)=\\dfrac{x+1}3$",
+    "solution": "$(g\\circ f)(x)=g(3x-1)=(3x-1)^2+2=9x^2-6x+3$이다. $y=3x-1$에서 $x=\\dfrac{y+1}3$이므로 $f^{-1}(x)=\\dfrac{x+1}3$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

@@ -3,7 +3,7 @@
   "requestId": "hs-tb-292845bfb60b9402-v1",
   "examUid": "동아_공통수학1_여러가지방정식과부등식_중단원연습_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_여러가지방정식과부등식_중단원연습_고1_유사3.js",
-  "expectedSourceBlobSha1": "292845bfb60b9402896bf01bf53e1801971a5438",
+  "expectedSourceBlobSha1": "d96fcb92d67d40072fed9192b503e3d27df8eef3",
   "expectedQuestionCount": 28,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -871,14 +871,14 @@
         "firstUid": "qid_v1_31acf4b15f03ea70b8cc8dceacee125ce74dd0f774fe165823cc0e40a2eaf774",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_여러가지방정식과부등식_중단원연습_고1_유사.js",
         "otherRoundChange": "평균 부등식으로 미지 농도 범위를 얻고 등급표와 비교",
-        "problemVisual": "EXEMPT — 평균 제한을 부등식으로 바꾼 뒤 등급 기준 대조에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "problemVisual": "EXEMPT — 정수·평균 조건이 발문에 주어져 있다.",
         "solutionVisual": "EXEMPT — 평균 제한을 부등식으로 바꾼 뒤 등급 기준 대조에 필요한 관계가 풀이의 식과 조건에 제시됨"
       },
       "slotBasis": {
-        "given": "이차방정식",
+        "given": "정수·평균",
         "goal": "전시관 관람 인원 등급이 $30$명 이하는 $1$등급, $30$명 초과 $80$명 이하는 $2$등급, $80$명 초과는 $3$등급이다. 첫째 날 $22$명, 둘째 날 $y$명, 셋째 날 $98$명이고 세 날 평균이 $60$명 이하일 때 둘째 날 인원 범위와 가능한 등급을 구하시오.",
         "method": "평균·부등식의성질",
-        "condition": "전시관 관람 인원 등급이 $30$명 이하는 $1$등급, $30$명 초과 $80$명 이하는 $2$등급, $80$명 초과는 $3$등급이다. 첫째 날 $22$명, 둘째 날 $y$명, 셋째 날 $98$명이고 세 날 평균이 $60$명 이하일 때 둘째 날 인원 범위와 가능한 등급을 구하시오."
+        "condition": "정수"
       },
       "textBindingFingerprint": "3ac0506458dd5b952e927f7d03efa97b84e3caf796122efb4167e809c30d7a3d"
     },
@@ -1061,22 +1061,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 1,
         "l3": "부등식의 활용",
-        "change": "절댓값 조건을 거리 구간으로 바꾸고 속력으로 나눔",
-        "decisiveStep": "부등식의성질",
+        "change": "시간을 고정하고 속력 범위를 역산",
+        "decisiveStep": "절댓값·부등식의성질",
         "round": 3,
         "firstUid": "qid_v1_cca7a729a29b943becb40b5ae580e5a3e3dbbfa94e03cf23e6f6dbcf3ce69d0d",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_여러가지방정식과부등식_중단원연습_고1_유사.js",
         "otherRoundChange": "거리와 시간 관계를 절댓값 부등식에 대입",
         "problemVisual": "EXEMPT — 절댓값 조건을 거리 구간으로 바꾸고 속력으로 나눔에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 절댓값 조건을 거리 구간으로 바꾸고 속력으로 나눔에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 절댓값·부등식의성질 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "운동·거리",
-        "goal": "초속 $2 m$로 걷는 학생의 $t$초 동안 이동 거리가 $f(t)$이다. $|f(t)-100|\\le20$일 때 $t$의 범위를 구하시오.",
-        "method": "부등식의성질",
+        "goal": "학생이 일정한 속력으로 $50$초 동안 걸었다. 이동한 거리를 미터 단위로 나타낸 값과 $100$의 차의 절댓값이 $20$ 이하이다. 학생의 속력을 초속 $v$ m라고 할 때 $v$의 범위를 구하시오.",
+        "method": "절댓값·부등식의성질",
         "condition": ""
       },
-      "textBindingFingerprint": "476906203bf8611557ef535aeda8eae0b9a5f6cd196925131850841a50030b94"
+      "textBindingFingerprint": "78968ae2eff4b33cdef5560d9e6b1f816fbcbe08708c6d1c159d8b0033fc56ec"
     },
     {
       "questionUid": "qid_v1_37cec58da495a94cbfc70ce9075527cec1b3f5ea632862b550611fef83fe83de",
@@ -1160,18 +1160,18 @@
         "sourceDifficulty": 1,
         "l3": "이차부등식",
         "change": "이차식의 인수분해·완전제곱형으로 부호 판단",
-        "decisiveStep": "판별식·로그",
+        "decisiveStep": "인수분해·완전제곱식",
         "round": 3,
         "firstUid": "qid_v1_dec5aa4e07d58babdba100c6ff7a185ccb43c62665f1c2043fc64e096cfe7554",
         "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_여러가지방정식과부등식_중단원연습_고1_유사.js",
         "otherRoundChange": "인수분해와 제곱식의 부호로 각 해집합 결정",
         "problemVisual": "EXEMPT — 이차식의 인수분해·완전제곱형으로 부호 판단에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 이차식의 인수분해·완전제곱형으로 부호 판단에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 인수분해·완전제곱식 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "이차방정식·이차부등식",
         "goal": "다음 부등식을 푸시오. (1) $x^2-6x+8<0$ (2) $4x^2-12x+9\\ge0$ (3) $-x^2+2x-1\\ge0$ (4) $-x^2-2x-2<0$",
-        "method": "판별식·로그",
+        "method": "인수분해·완전제곱식",
         "condition": "다음 부등식을 푸시오. (1) $x^2-6x+8<0$ (2) $4x^2-12x+9\\ge0$ (3) $-x^2+2x-1\\ge0$ (4) $-x^2-2x-2<0$"
       },
       "textBindingFingerprint": "b6c07565e2bd78022d97d8a7aa7555c717ac0a09bb4dc3a88a01123c332b2afc"

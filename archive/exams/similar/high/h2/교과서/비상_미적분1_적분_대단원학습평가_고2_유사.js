@@ -262,10 +262,10 @@ window.questionBank = [
       "비상교육",
       "속도와 거리"
     ],
-    "content": "원점에서 출발한 점의 속도가 $v(t)=k$ $(0\\le t\\le2)$, $v(t)=t-3$ $(2<t\\le5)$이다. $x(5)=\\dfrac{-3}{2}$일 때 $k$를 구하시오.",
+    "content": "원점에서 출발해 수직선 위를 움직이는 점의 속도는 $0\\le t\\le2$에서 $v(t)=kt$, $2<t\\le5$에서 $v(t)=2k+t-2$이다. 시각 $t=5$에서의 위치가 $-\\dfrac72$일 때 $k$를 구하시오.",
     "choices": [],
-    "answer": "$-\\dfrac32$",
-    "solution": "위치 변화는 속도의 정적분이므로 $x(5)=2k+\\int_2^5(t-3)dt=2k+\\dfrac{3}{2}$이다. $2k+\\dfrac{3}{2}=\\dfrac{-3}{2}$에서 $k=\\dfrac{-3}{2}$이다.",
+    "answer": "$-1$",
+    "solution": "원점에서 출발하므로 시각 $5$에서의 위치는 속도의 정적분이다. 처음 $2$초 동안의 위치 변화는 $\\displaystyle\\int_0^2 kt\\,dt=2k$이고, 그 뒤 $3$초 동안은 $\\displaystyle\\int_2^5(2k+t-2)\\,dt=6k+\\dfrac92$이다. 따라서 $8k+\\dfrac92=-\\dfrac72$에서 $k=-1$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-08",

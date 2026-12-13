@@ -3,7 +3,7 @@
   "requestId": "hs-tb-8fc5be157cd7504c-v1",
   "examUid": "비상_확률과통계_확률_익힘책_고2_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_확률과통계_확률_익힘책_고2_유사.js",
-  "expectedSourceBlobSha1": "8fc5be157cd7504cca53cd68c48a40425c816f21",
+  "expectedSourceBlobSha1": "861856f12ea485478fdf4e2901b35a14d9daad4e",
   "expectedQuestionCount": 27,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -351,14 +351,14 @@
         "sourceDifficulty": 3,
         "l3": "확률의 기본",
         "change": "순서통계량 조건에 맞춰 앞·뒤 카드를 분할 선택",
-        "decisiveStep": "수학적확률·개수",
+        "decisiveStep": "수학적확률·조합",
         "problemVisual": "EXEMPT — 사건만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 수학적확률·개수 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 수학적확률·조합 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "사건",
         "goal": "1부터 14까지 적힌 카드 중 4장을 동시에 뽑는다. 두 번째로 작은 수가 3일 확률을 구하시오.",
-        "method": "수학적확률·개수·나머지·조합",
+        "method": "수학적확률·조합",
         "condition": ""
       },
       "textBindingFingerprint": "8a353d5eac8c7c5cba2d8885e0d14e2b123791ad0751d76f349ef8e78ba2cc35"
@@ -402,11 +402,11 @@
       },
       "slotBasis": {
         "given": "사건·확률",
-        "goal": "서로 배반인 A,B에 대해 $P(B)=2P(A)$이고 $P(A^c\\cup B)=\\dfrac{5}{7}$이다. $P(A\\cup B)$를 구하시오.",
+        "goal": "두 사건 $A,B$가 서로 배반이고 $P(B)=2P(A)$, $P(A^c\\cup B)=\\dfrac34$이다. $P(A\\cup B)$를 구하시오.",
         "method": "확률의덧셈정리·여사건·합집합",
         "condition": ""
       },
-      "textBindingFingerprint": "4e307ac5e5e0a7b02049175f64999940096d6c4f93246c734c401bbce59ec6f2"
+      "textBindingFingerprint": "b58a7eea0177d8d19f89fa47adbba4b8b6d9d01e99006959dea0397a189f00d8"
     },
     {
       "questionUid": "qid_v1_8b7e712f304d144add82350184ee23b5d9b77462606098afd60cef65224493a8",
@@ -666,14 +666,14 @@
         "sourceDifficulty": 4,
         "l3": "확률의 기본",
         "change": "상호 선택이 없는 여사건을 경우 열거",
-        "decisiveStep": "수학적확률·개수",
+        "decisiveStep": "수학적확률·여사건·곱의법칙",
         "problemVisual": "EXEMPT — 사건만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 수학적확률·개수 과정이 식에 드러난다."
+        "solutionVisual": "EXEMPT — 수학적확률·여사건·곱의법칙 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "사건",
         "goal": "두 팀에 각각 2명씩 있고, 각 학생은 상대 팀 두 명 중 한 명을 무작위로 지목한다. 서로를 지목하는 쌍이 하나 이상일 확률은?",
-        "method": "수학적확률·개수·나머지",
+        "method": "수학적확률·여사건·곱의법칙",
         "condition": ""
       },
       "textBindingFingerprint": "8c21cbde7d43c99916cfff49b1a0a1cf6f5d33c8002694edf81f371928f5c441"
@@ -1167,11 +1167,11 @@
       },
       "slotBasis": {
         "given": "조건부확률",
-        "goal": "전체 글의 30%는 AI 작성이며 분류기의 민감도는 0.8, 사람이 쓴 글을 AI로 오판할 확률은 0.2이다. AI 판정을 받은 글이 실제 AI 글일 확률은?",
+        "goal": "글의 $30\\%$는 인공지능이 쓰고 나머지는 사람이 썼다. 분류기가 인공지능이 쓴 글을 인공지능의 글로 판정할 확률은 $0.8$, 사람이 쓴 글을 인공지능의 글로 판정할 확률은 $0.2$이다. 임의로 택한 글을 분류기가 인공지능의 글로 판정했을 때 실제로 인공지능이 쓴 글일 확률을 구하시오.",
         "method": "조건부확률·확률의곱셈정리",
         "condition": ""
       },
-      "textBindingFingerprint": "7427778ded5456693e219d1b3108e2b9d1aba536231810751b48fdd99f195332"
+      "textBindingFingerprint": "ec96e31016fcfd90e8facc40baea27baab15896595e62127cb167b7534ee8665"
     },
     {
       "questionUid": "qid_v1_f74c637b77037d137def802b791b048059e3924044a9f7728bb3123e5a9ae770",
@@ -1205,18 +1205,18 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "조건부확률",
-        "change": "필요한 독립 경기 승리를 곱함",
-        "decisiveStep": "조건부확률·확률의곱셈정리",
-        "problemVisual": "EXEMPT — 조건부확률만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 조건부확률·확률의곱셈정리 과정이 식에 드러난다."
+        "change": "8강의 두 경기 결과로 준결승 대진 결정",
+        "decisiveStep": "확률의곱셈정리·독립사건",
+        "problemVisual": "EXEMPT — 사건·확률 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 확률의곱셈정리·독립사건 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "조건부확률",
-        "goal": "8명이 단판 토너먼트에 참가한다. A와 B는 각자 첫 경기와 다음 경기를 모두 이겨야 준결승에서 만나는 같은 구역에 배치되었다. 선수별 승리확률은 1/2이다. 준결승에서 만날 확률은?",
-        "method": "조건부확률·확률의곱셈정리",
+        "given": "사건·확률",
+        "goal": "선수 $8$명이 패하면 탈락하는 탁구 대회에 참가한다. $A$와 $B$는 서로 다른 $8$강 경기에 배정되었고, 이 두 경기의 승자가 준결승에서 만난다. 각 경기의 승패는 서로 독립이고 각 선수가 이길 확률은 $\\dfrac12$이다. $A$와 $B$가 준결승에서 만날 확률을 구하시오.",
+        "method": "확률의곱셈정리·독립사건",
         "condition": ""
       },
-      "textBindingFingerprint": "a7b22f6d9ee359d230c851f15a2e0f056f5441b1b96e928ad20b4a007e274c2b"
+      "textBindingFingerprint": "142e32411a79af403485db7d22914e1857c31fbd913f4f2ac5a7dcfadf765b44"
     },
     {
       "questionUid": "qid_v1_c90b29283a2cc203b7a0add5a1de59f3994c508ccb3c8024ade76872db6fef8a",

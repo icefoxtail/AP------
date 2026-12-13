@@ -495,7 +495,7 @@ window.questionBank = [
     "content": "$f(x)=x^3$에 대해 $[0,b]$에서 평균값 정리의 결론을 만족하는 $c$가 $2$이다. $b$를 구하시오.",
     "choices": [],
     "answer": "$2\\sqrt3$",
-    "solution": "평균변화율 $b^2=f'(2)=12$이고 $b>2$이다.",
+    "solution": "$c=2$가 열린구간 $(0,b)$ 안에 있으므로 $b>2$이다. 평균변화율은 $\\dfrac{b^3-0}{b-0}=b^2$이고 $f'(2)=3\\cdot2^2=12$이다. 따라서 $b^2=12$에서 $b=2\\sqrt3$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-05",

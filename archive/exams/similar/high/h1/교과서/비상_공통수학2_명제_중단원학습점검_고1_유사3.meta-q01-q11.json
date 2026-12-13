@@ -3,7 +3,7 @@
   "requestId": "hs-tb-1a600b8a08c90b56-v1",
   "examUid": "비상_공통수학2_명제_중단원학습점검_고1_유사3",
   "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학2_명제_중단원학습점검_고1_유사3.js",
-  "expectedSourceBlobSha1": "1a600b8a08c90b5675d66a9f9bf25e1553520714",
+  "expectedSourceBlobSha1": "5f953ce7b6d311ee1460d10110c50d996c1b4fed",
   "expectedQuestionCount": 11,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -114,21 +114,21 @@
         "sourceDifficulty": 1,
         "l3": "명제와 조건",
         "change": "두 조건 진리집합의 교집합",
-        "decisiveStep": "진리집합·대입·교집합",
+        "decisiveStep": "교집합·원소나열법",
         "round": 3,
         "firstUid": "qid_v1_aa9cd2c76213c20159967c58a61f0d67eabeade5bac7e84dc9a302d909b9c848",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학2_명제_중단원학습점검_고1_유사.js",
         "otherRoundChange": "유한 전체집합에 조건을 대입",
-        "problemVisual": "EXEMPT — 두 조건 진리집합의 교집합에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 두 조건 진리집합의 교집합에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "problemVisual": "EXEMPT — 전체집합·조건 조건이 발문에 주어져 있다.",
+        "solutionVisual": "EXEMPT — 교집합·원소나열법 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
-        "given": "명제·배수·집합·진리집합",
-        "goal": "$U=\\{-3,-2,-1,0,1,2,3\\}$에서 $p:x^2=4$, $q:x>0$라 하자. $p\\cap  q$에 해당하는 진리집합을 구하시오.",
-        "method": "진리집합·대입·교집합",
+        "given": "전체집합·조건",
+        "goal": "전체집합 $U=\\{-3,-2,-1,0,1,2,3\\}$에서 두 조건 $p:x^2=4$, $q:x>0$이 있다. 조건 ‘$p$이고 $q$이다’의 진리집합을 구하시오.",
+        "method": "교집합·원소나열법",
         "condition": ""
       },
-      "textBindingFingerprint": "da77fd9fbac2dfa6a34e213f0ddf610724bc088d8353418131bd5743b426ce83"
+      "textBindingFingerprint": "7c712d4b8f6f964a337b9d3a051f84c26399ede0599bff3fddd7c74626b1037a"
     },
     {
       "questionUid": "qid_v1_14bece56c4fbabf4885d076a29e7dfd84886380e205f8e9e2876e071cea005d0",
@@ -310,18 +310,18 @@
         "sourceDifficulty": 2,
         "l3": "역·이·대우",
         "change": "전칭명제 부정과 제곱의 부호",
-        "decisiveStep": "대우·부정·로그",
+        "decisiveStep": "부정·절대부등식",
         "round": 3,
         "firstUid": "qid_v1_5c11e163a4ea561f81d1fa5793edb3f185322d1cb892aa135ad59cf017f3df71",
         "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학2_명제_중단원학습점검_고1_유사.js",
         "otherRoundChange": "양화사와 부등호를 함께 부정",
         "problemVisual": "EXEMPT — 전칭명제 부정과 제곱의 부호에 필요한 관계가 발문의 식과 조건에 제시됨",
-        "solutionVisual": "EXEMPT — 전칭명제 부정과 제곱의 부호에 필요한 관계가 풀이의 식과 조건에 제시됨"
+        "solutionVisual": "EXEMPT — 부정·절대부등식 과정을 식으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "명제",
         "goal": "‘모든 실수 $x$에 대해 $(x-2)^2\\ge 0$이다’의 부정과 그 진릿값을 쓰시오.",
-        "method": "대우·부정·로그",
+        "method": "부정·절대부등식",
         "condition": "‘모든 실수 $x$에 대해 $(x-2)^2\\ge 0$이다’의 부정과 그 진릿값을 쓰시오."
       },
       "textBindingFingerprint": "06a2458a20e86c107fed72b78e431ad2f83ff91443d86b4a0f0d3969f6305571"
