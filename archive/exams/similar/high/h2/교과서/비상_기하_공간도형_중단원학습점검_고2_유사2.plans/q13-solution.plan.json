@@ -1,0 +1,132 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "O",
+        "to": "A",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "B",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "B",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "C",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "O",
+        "to": "H",
+        "style": "DASHED",
+        "role": "REF"
+      }
+    ]
+  },
+  "caption": "서로 수직인 세 모서리와 밑면 위의 수선의 발",
+  "accessibilityDescription": "서로 수직인 세 모서리와 밑면 위의 수선의 발",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "O",
+        "refs": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "at": "O",
+        "refs": [
+          "A",
+          "C"
+        ]
+      }
+    ]
+  }
+}

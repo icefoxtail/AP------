@@ -1,0 +1,82 @@
+{
+  "capability": "ellipse-figure-v1",
+  "ellipse": {
+    "center": [
+      "0",
+      "0"
+    ],
+    "semiAxisSquared": {
+      "major": "25",
+      "minor": "9"
+    },
+    "majorAxis": "X"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "ON_ELLIPSE",
+      "x": "-4",
+      "branch": "POS"
+    },
+    {
+      "id": "B",
+      "kind": "ON_ELLIPSE",
+      "x": "4",
+      "branch": "POS"
+    },
+    {
+      "id": "C",
+      "kind": "ON_ELLIPSE",
+      "x": "4",
+      "branch": "NEG"
+    },
+    {
+      "id": "D",
+      "kind": "ON_ELLIPSE",
+      "x": "-4",
+      "branch": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "sAB",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "sBC",
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "sCD",
+      "from": "C",
+      "to": "D"
+    },
+    {
+      "id": "sDA",
+      "from": "D",
+      "to": "A"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "quad",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "두 초점을 지나는 수직인 현으로 만든 직사각형",
+  "accessibilityDescription": "두 초점을 지나는 수직인 현으로 만든 직사각형",
+  "sourceConditions": [
+    "타원 방정식 x²/25+y²/9=1"
+  ],
+  "newVisualInformation": [
+    "두 초점을 지나는 수직인 현으로 만든 직사각형의 내부 영역과 경계선"
+  ]
+}

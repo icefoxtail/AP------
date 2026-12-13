@@ -1,0 +1,37 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "정육면체의 꼭짓점과 모서리 BF의 중점 M 및 선분 MH",
+  "accessibilityDescription": "정육면체의 꼭짓점과 모서리 BF의 중점 M 및 선분 MH",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 3,
+        "depth": 3
+      },
+      "height": 3,
+      "names": "ABCDEFGH",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "B",
+              "F"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "M",
+      "to": "H",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ]
+}

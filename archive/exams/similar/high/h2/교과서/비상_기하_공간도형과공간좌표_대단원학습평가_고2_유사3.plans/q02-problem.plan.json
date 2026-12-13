@@ -1,0 +1,37 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "정삼각기둥의 꼭짓점과 모서리 AB의 중점 M 및 선분 MF",
+  "accessibilityDescription": "정삼각기둥의 꼭짓점과 모서리 AB의 중점 M 및 선분 MF",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "REGULAR",
+        "n": 3,
+        "side": 4
+      },
+      "height": 5,
+      "names": "ABCDEF",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "A",
+              "B"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "M",
+      "to": "F",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ]
+}

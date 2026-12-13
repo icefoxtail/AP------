@@ -1,0 +1,134 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "B",
+        "at": [
+          -10,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "id": "P",
+        "at": [
+          0,
+          "-sqrt(75)",
+          5
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Q",
+        "at": [
+          0,
+          "-sqrt(75)",
+          0
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "B",
+        "to": "H",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "H",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "P",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "P",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "P",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "P",
+        "to": "Q",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "Q",
+        "to": "H",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "caption": "접힌 면과 밑면이 이루는 각",
+  "accessibilityDescription": "접힌 면과 밑면이 이루는 각",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "Q",
+        "refs": [
+          "P",
+          "H"
+        ]
+      },
+      {
+        "at": "H",
+        "refs": [
+          "P",
+          "B"
+        ]
+      }
+    ]
+  }
+}

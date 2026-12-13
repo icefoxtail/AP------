@@ -1,0 +1,53 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "정사각뿔의 모서리 위 두 중점과 이들을 잇는 선분",
+  "accessibilityDescription": "정사각뿔의 모서리 위 두 중점과 이들을 잇는 선분",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 4
+      },
+      "height": 2,
+      "names": "BCDEA",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "C",
+              "D"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "edge": [
+              "D",
+              "E"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "M",
+      "to": "N",
+      "style": "DASHED",
+      "role": "REF"
+    },
+    {
+      "from": "A",
+      "to": "E",
+      "style": "AUTO",
+      "role": "REF"
+    }
+  ]
+}

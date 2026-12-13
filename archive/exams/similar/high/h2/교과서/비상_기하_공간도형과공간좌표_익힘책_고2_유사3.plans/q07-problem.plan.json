@@ -1,0 +1,100 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          3,
+          4,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          0,
+          4
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      }
+    ]
+  },
+  "caption": "수직인 두 삼각형과 공통 변을 포함한 사면체",
+  "accessibilityDescription": "수직인 두 삼각형과 공통 변을 포함한 사면체",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  },
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "C",
+        "refs": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "at": "A",
+        "refs": [
+          "D",
+          "C"
+        ]
+      }
+    ]
+  }
+}

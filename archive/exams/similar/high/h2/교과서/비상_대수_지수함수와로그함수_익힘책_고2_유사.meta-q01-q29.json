@@ -1,9 +1,9 @@
 {
   "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
-  "requestId": "hs-tb-0621877a399dfc93-v1",
+  "requestId": "hs-tb-71294519ca806ac1-v1",
   "examUid": "비상_대수_지수함수와로그함수_익힘책_고2_유사",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_대수_지수함수와로그함수_익힘책_고2_유사.js",
-  "expectedSourceBlobSha1": "0621877a399dfc93a718b1123825118eb1c7ef52",
+  "expectedSourceBlobSha1": "71294519ca806ac188057ca7e4692707246adb7f",
   "expectedQuestionCount": 29,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -1114,13 +1114,13 @@
       "after": {
         "curriculum": "2022",
         "standardCourse": "대수",
-        "standardUnitKey": "H22-A-01",
-        "standardUnit": "지수와 로그",
-        "subUnitKey": "H22-A-01-EXPONENT_LOG",
-        "subUnit": "지수와 로그",
-        "rpmPrimaryRecordId": "H2-M1-RPM-075",
-        "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
-        "templateKey": "TPL_H22A_01_LOG_PROPERTIES_075",
+        "standardUnitKey": "H22-A-03",
+        "standardUnit": "로그함수",
+        "subUnitKey": "H22-A-03-LOGARITHMIC_FUNCTION",
+        "subUnit": "로그함수",
+        "rpmPrimaryRecordId": "H2-M1-RPM-094",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
         "difficultyBucket": 3,
         "crossConceptKeys": [],
         "conditionKeys": [],
@@ -1128,27 +1128,27 @@
       },
       "sourceQuestionUid": "qid_v1_e7f6550571f6a2579f5697b7dcff4d579d449dc1fd3af68a1dd7a6e02636e12c",
       "mathReview": {
-        "method": "독립 블라인드 재풀이",
-        "result": "대조 완료",
-        "date": "2026-12-13",
-        "revised": false
+        "method": "수정자 직접 대입·재계산",
+        "result": "독립 재검수 전",
+        "revised": true,
+        "date": "2026-12-13"
       },
       "experience": {
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
-        "l3": "로그의 성질",
-        "change": "평행사변형의 대각선 중점 조건과 로그 성질",
-        "decisiveStep": "로그",
-        "problemVisual": "EXEMPT — 로그만으로 조건이 정해진다.",
-        "solutionVisual": "EXEMPT — 로그 과정이 식에 드러난다."
+        "l3": "로그함수의 활용",
+        "change": "두 수직선과 로그함수의 교점을 대각선의 중점 조건으로 연결",
+        "decisiveStep": "중점·로그",
+        "problemVisual": "EXEMPT — 필요한 식과 조건을 본문에 제시",
+        "solutionVisual": "EXEMPT — 두 수직선과 로그함수의 교점을 대각선의 중점 조건으로 연결 과정은 식으로 설명"
       },
       "slotBasis": {
-        "given": "로그",
-        "goal": "양수 $a,b$가 $\\log a+\\log b=0$을 만족할 때 $ab$를 구하시오.",
-        "method": "로그",
-        "condition": "양수 $a,b$가 $\\log a+\\log b=0$을 만족할 때 $ab$를 구하시오."
+        "given": "로그함수·직선·평행사변형",
+        "goal": "$0<a<b$일 때 두 직선 $x=a$, $x=b$가 직선 $y=1$과 만나는 점을 각각 $A,B$라 하고, 곡선 $y=\\log_2 x$와 만나는 점을 각각 $C,D$라 하자. 사각형 $ACBD$가 평행사변형일 때 $ab$를 구하시오.",
+        "method": "중점·로그",
+        "condition": "$0<a<b$일 때 두 직선 $x=a$, $x=b$가 직선 $y=1$과 만나는 점을 각각 $A,B$라 하고, 곡선 $y=\\log_2 x$와 만나는 점을 각각 $C,D$라 하자. 사각형 $ACBD$가 평행사변형일 때 $ab$를 구하시오."
       },
-      "textBindingFingerprint": "d25053e04bfaa2ab0fdea7f7dbbb224e1b4215ab8370712c47c0e8f2e34e50a5"
+      "textBindingFingerprint": "a0d2e449256ee5c3ad86bd0f3e0aa0cda7f084d2f6512ab305fa39749048af65"
     },
     {
       "questionUid": "qid_v1_41b3ec51863b82188cb1ba5a149130d4b3543fb79abc1d9de4ba1820fc0434ba",

@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-6ff53a99966c3681-v1",
+  "examUid": "비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사3",
+  "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사3.js",
+  "expectedSourceBlobSha1": "6ff53a99966c36818d48d652413d3adebb8bdfd1",
+  "expectedQuestionCount": 13,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_미적분1/비상_미적분1_함수의극한과연속_대단원학습평가_고2/비상_미적분1_함수의극한과연속_대단원학습평가_고2.js",
+    "sourceCount": 13,
+    "sourceGitBlobSha": "5f39fb4366f32514c2dff1e70cc16f87599e7c3a",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_53cd4b405aea9aee73c6c2fbd8ba88345f9e29cd3a205f8d4b975c2566e6758a",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_VALUE_CALC",
+        "subUnit": "극한값 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-051",
+        "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+        "templateKey": "TPL_LIMIT_OPERATION_LAWS",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b53574e9ab0378402ef6b030e440914000988cfe7838168eab7c5ad676af0dba",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "극한의 성질",
+        "change": "주어진 함수 극한을 선형 결합",
+        "decisiveStep": "극한·정리",
+        "round": 3,
+        "firstUid": "qid_v1_77238b4a56c3b780b316ed8762225b1f5f6b278791625128e6a547f3b61559f2",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "함수 극한의 선형성 적용",
+        "problemVisual": "EXEMPT — 주어진 함수 극한을 선형 결합에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 주어진 함수 극한을 선형 결합에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한",
+        "goal": "$\\lim f=-1$, $\\lim g=4$, $\\lim fg=-4$일 때 $\\lim(2f+g)$를 구하시오.",
+        "method": "극한·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "6dc578dae2d4bcf4855e3e9f44e96f7588387ec93e5a51ff817addbf7e886ed4"
+    },
+    {
+      "questionUid": "qid_v1_78ecaec134cb80c460a280c7a0521caf678f770ec1781dcdd47b0fb3f3b7233a",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_VALUE_CALC",
+        "subUnit": "극한값 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-051",
+        "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+        "templateKey": "TPL_LIMIT_OPERATION_LAWS",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_081492db461112187764f9dde858d105fce15a0447cc49287555ada357a4cf44",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "극한의 성질",
+        "change": "극한의 직접 계산으로 옳지 않은 진술 판단",
+        "decisiveStep": "극한·정리·나머지",
+        "round": 3,
+        "firstUid": "qid_v1_a6738d055128c4aaf62e88e47e41cb3ea08e275948872e619c7672259afa689c",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "약분 및 기본 극한 성질로 진술 검토",
+        "problemVisual": "EXEMPT — 극한의 직접 계산으로 옳지 않은 진술 판단에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 극한의 직접 계산으로 옳지 않은 진술 판단에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한",
+        "goal": "다음 극한에 대한 등식 중 옳지 않은 것은?",
+        "method": "극한·정리·나머지",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f5a08a950841bb332bf19d8713cc840021aba0876b465c537e3610004d667bf7"
+    },
+    {
+      "questionUid": "qid_v1_1ff63f4de741354aedb23b531cf2ee42bc3dee94d42f6937ecb4a4386c64d093",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_PARAMETER",
+        "subUnit": "극한 조건을 이용한 함수 결정",
+        "rpmPrimaryRecordId": "H2-M2-RPM-052",
+        "problemTypeKey": "PT_LIMIT_PARAMETER_DETERMINATION",
+        "templateKey": "TPL_LIMIT_FINITE_CONDITION_PARAMETER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_dc4cb867ddc9c39825378cdac1beb06513b28683770e14a342837cc8eb0b9dc6",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "극한의 성질",
+        "change": "제거가능 극한의 분자 영점과 변화율 활용",
+        "decisiveStep": "극한·정리",
+        "round": 3,
+        "firstUid": "qid_v1_c2e3793031ac3ca00167ee7ae4705c63da0f7cfbfacf7b2685c590d51a27a20a",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "분모 인수분해와 함수 영점조건으로 계수 결정",
+        "problemVisual": "EXEMPT — 제거가능 극한의 분자 영점과 변화율 활용에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 제거가능 극한의 분자 영점과 변화율 활용에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한",
+        "goal": "$f(x)=ax+b$가 $\\lim_{x\\to4}\\frac{(x^2+4)f(x)}{x^2-16}=5$일 때 $a,b$를 구하시오.",
+        "method": "극한·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "12c61c390227a94a77e80d7edad9672c2abf6acf8b4eddb0249a160d7e5e8f0f"
+    },
+    {
+      "questionUid": "qid_v1_9579fc2941a230a581730e4fd1b2e000bf4ca18459afdad52ee3dcf5da70daba",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_VALUE_CALC",
+        "subUnit": "극한값 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-053",
+        "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+        "templateKey": "TPL_LIMIT_INFINITY_LEADING_TERM",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_354e51ef31d63620132f41e88db0f51b00c2a695ff3f9274ec7420fbf9fc970f",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "무한대에서의 극한",
+        "change": "원과 직선 교점의 비례 관계 사용",
+        "decisiveStep": "극한·정리·근호·대입",
+        "round": 3,
+        "firstUid": "qid_v1_2f5e21220e2f5f55af090c9b70ec5da5050699e2dd5c7f5902933c8cac216dcf",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "교점 좌표로 길이비 극한 환원",
+        "problemVisual": "EXEMPT — 원과 직선 교점의 비례 관계 사용에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 원과 직선 교점의 비례 관계 사용에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한·직선·교점",
+        "goal": "$a>0$에 대하여 중심이 $C(0,a)$인 원 $x^2+(y-a)^2=a^2$과 직선 $y=a-3x$의 제$1$사분면 교점이 $P$이다. $P$에서 $x$축에 내린 수선의 발을 $Q$, 원점을 $O$라 하자. $\\lim_{a\\to0+} OQ/OC$를 구하시오.",
+        "method": "극한·정리·근호·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "923dad8e480969796d8ef368ab73fbaf02bd58268e94817e824853ca38642601"
+    },
+    {
+      "questionUid": "qid_v1_fe1986ea534760b05daf9308067e866b29b22504da0a74a672760344c8184cb5",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_VALUE_CALC",
+        "subUnit": "극한값 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-098",
+        "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+        "templateKey": "TPL_LIMIT_SQUEEZE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_dc8519a6f58d6a85e3ca9a1a904b84fa4455350990df4e44470f1a74871661f9",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "극한의 성질",
+        "change": "끼워넣기로 f의 1차 근사 비율 결정",
+        "decisiveStep": "극한·정리",
+        "round": 3,
+        "firstUid": "qid_v1_351346c128989ab5f2360207ba94ef4e7a3524a12f4029d7bd68ce6a83cf16ab",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "끼워넣기 정리와 비율의 제곱",
+        "problemVisual": "EXEMPT — 끼워넣기로 f의 1차 근사 비율 결정에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 끼워넣기로 f의 1차 근사 비율 결정에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한",
+        "goal": "$x>0$에서 $x^2+x<(x+2)f(x)<x^2+3x$이다. $\\lim_{x\\to0+}\\frac{f(x)^2}{x^2+1}$을 구하시오.",
+        "method": "극한·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "5ba2f336ed049f13f390d874e0fa5c6e4bb5e67ff3aa50d9c9eb183beda20465"
+    },
+    {
+      "questionUid": "qid_v1_57be757590c7ac1bc8b1e0da9394341374ee4aca563ec3988fa15c129cebf5b4",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-02",
+        "standardUnit": "함수의 연속",
+        "subUnitKey": "H22-M1-02-CONTINUITY_GRAPH",
+        "subUnit": "그래프와 함수의 연속",
+        "rpmPrimaryRecordId": "H2-M2-RPM-055",
+        "problemTypeKey": "PT_CONTINUITY_JUDGMENT",
+        "templateKey": "TPL_CONTINUITY_POINT_JUDGMENT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_44d83d69055656276095c1e34ed685d8cd2375faa350bb194e4f211394167f8a",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "연속의 뜻",
+        "change": "기본함수 및 제거가능 불연속 판정",
+        "decisiveStep": "극한·함숫값·절댓값",
+        "round": 3,
+        "firstUid": "qid_v1_782250ba71c04fec2d4d8d708de900e5991557bff63785837b42f561d0437a8a",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "정의 여부와 극한·함수값 비교",
+        "problemVisual": "EXEMPT — 기본함수 및 제거가능 불연속 판정에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 기본함수 및 제거가능 불연속 판정에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·연속·근호",
+        "goal": "다음 중 $x=0$에서 연속인 함수를 모두 고르시오. ㄱ. $5x$ ㄴ. $1/x$ ㄷ. $f=x^2$ ($x\\ne0$), $f(0)=0$ ㄹ. $|x|$",
+        "method": "극한·함숫값·절댓값",
+        "condition": ""
+      },
+      "textBindingFingerprint": "8fb4a2d7cac3abf18640490f76be9064aa71f5f621ef52022e34365c0d95e4e2"
+    },
+    {
+      "questionUid": "qid_v1_15154c9ccea4a4518882bbb6ddbde057976f7bac990c5b470d40e6bee4a0db57",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-02",
+        "standardUnit": "함수의 연속",
+        "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+        "subUnit": "연속 조건과 미정계수",
+        "rpmPrimaryRecordId": "H2-M2-RPM-057",
+        "problemTypeKey": "PT_CONTINUITY_CONDITION",
+        "templateKey": "TPL_CONTINUITY_FACTOR_CONDITION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_0f68ac5a9aa97fec74b0ebc587a4acde754f6903c3d672351685d2de779d3963",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "연속 조건",
+        "change": "제거가능한 인수와 경계 함수값 활용",
+        "decisiveStep": "극한·함숫값·인수분해",
+        "round": 3,
+        "firstUid": "qid_v1_d427d844c35ea15e078905fb9aa79266e2380ff815cea4d2128569f29fbffba6",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "인수 약분과 연속성으로 계수 결정",
+        "problemVisual": "EXEMPT — 제거가능한 인수와 경계 함수값 활용에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 제거가능한 인수와 경계 함수값 활용에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·연속",
+        "goal": "연속 $f$가 $(x^2-1)f(x)=(x^2-1)(ax+b)$, $f(-1)=-2,f(1)=4$일 때 $a,b$를 구하시오.",
+        "method": "극한·함숫값·인수분해",
+        "condition": ""
+      },
+      "textBindingFingerprint": "21f59b630232f061cd7af9255deb2f3ef9bf4f8b3aa05d15385912951509822f"
+    },
+    {
+      "questionUid": "qid_v1_5e3573068cccfa0391cfd0ef7c7ac4d0dd831c8acaa801510170366b9d4a8788",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-05",
+        "standardUnit": "도함수의 활용",
+        "subUnitKey": "H22-M1-05-EXTREMA_MAXIMUM_MINIMUM",
+        "subUnit": "극값과 최대·최소",
+        "rpmPrimaryRecordId": "H2-M2-RPM-071",
+        "problemTypeKey": "PT_DERIVATIVE_MAX_MIN",
+        "templateKey": "TPL_FUNCTION_DOMAIN_OPTIMIZATION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_8e6f725e57d6be40b8ca6460a09b98555edd5c5da93e1ba032ef22ab86bba165",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "최대·최소",
+        "change": "유리함수 정의역과 닫힌구간 극값 정리",
+        "decisiveStep": "도함수·증가감소·나머지",
+        "round": 3,
+        "firstUid": "qid_v1_998e5dac25a650260522fcfdad586e51cfb96f52079629c45e43712ce2b523e2",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "미분으로 단조성·정의역 결손 확인",
+        "problemVisual": "EXEMPT — 유리함수 정의역과 닫힌구간 극값 정리에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 유리함수 정의역과 닫힌구간 극값 정리에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·연속",
+        "goal": "$f(x)=\\frac{2x+3}{x-2}$에 대해 참인 것을 모두 고르시오. ㄱ. [$0,1$]에서 최댓값을 갖는다 ㄴ. [$1,3$]에서 연속 ㄷ. [$3,5$]에서 최솟값을 갖는다",
+        "method": "도함수·증가감소·나머지",
+        "condition": ""
+      },
+      "textBindingFingerprint": "3194dbe9e63f279f93bdae7bf936178211cdad7718842f45690265f146dee697"
+    },
+    {
+      "questionUid": "qid_v1_a2f01461be56ff98698a8518c8f1513a2cf0e0ed8fe4e015c84b1494774f7750",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_PARAMETER",
+        "subUnit": "극한 조건을 이용한 함수 결정",
+        "rpmPrimaryRecordId": "H2-M2-RPM-052",
+        "problemTypeKey": "PT_LIMIT_PARAMETER_DETERMINATION",
+        "templateKey": "TPL_LIMIT_FINITE_CONDITION_PARAMETER",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f2a1a9abf8caf1796d15d6f98e5667b8126dbae64bd3bdbcc89ef1a197584ad7",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "극한의 성질",
+        "change": "점에서 함수값·도함수와 무한대 계수 조건 결합",
+        "decisiveStep": "극한·정리",
+        "round": 3,
+        "firstUid": "qid_v1_69de54c2d65955fe6b64fbd32a9523292b8c733a0b9f8f55e8491ad74d5d0ae0",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "함수값·미분계수와 무한대 차수 비교",
+        "problemVisual": "EXEMPT — 점에서 함수값·도함수와 무한대 계수 조건 결합에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 점에서 함수값·도함수와 무한대 계수 조건 결합에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한·이차함수",
+        "goal": "이차함수 $f$가 $\\lim_{x\\to2}f(x)/(x-2)=3$, $\\lim_{x\\to\\infty}(f(x)-3x^2)/(4x+1)=k$를 만족한다. $f$와 $k$를 구하시오.",
+        "method": "극한·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "7a23a5eed3218e26926bab9a25fb3c3c9d1700e38c280a61b573d0a0f96bec4e"
+    },
+    {
+      "questionUid": "qid_v1_733796c25079004af959fb8dfda90bc00ee124fbc0a8151a92de79911fc45ce8",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-01",
+        "standardUnit": "함수의 극한",
+        "subUnitKey": "H22-M1-01-LIMIT_VALUE_CALC",
+        "subUnit": "극한값 계산",
+        "rpmPrimaryRecordId": "H2-M2-RPM-053",
+        "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+        "templateKey": "TPL_LIMIT_INFINITY_LEADING_TERM",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_e9bc032cdbddcc32e35a7da9a6c4e54e33ab984831b82fabe83845248ab3a2de",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "무한대에서의 극한",
+        "change": "성장하는 함수로 나누어 비율 극한 구하기",
+        "decisiveStep": "극한·정리",
+        "round": 3,
+        "firstUid": "qid_v1_5028660e31b704c3cd93f5c39103f56d59f8548d9dc6911ce35021985f7adcf5",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "선형 점근관계로 함수 비 극한 계산",
+        "problemVisual": "EXEMPT — 성장하는 함수로 나누어 비율 극한 구하기에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 성장하는 함수로 나누어 비율 극한 구하기에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·극한",
+        "goal": "$f(x)\\to\\infty$, $2f(x)+g(x)\\to-1$일 때 $\\lim_{x\\to\\infty}\\frac{f(x)-3g(x)}{4f(x)}$를 구하시오.",
+        "method": "극한·정리",
+        "condition": ""
+      },
+      "textBindingFingerprint": "bcc81a776d57db495dcb181a6501b7ddcf4fa8734945ec530abb475dc6836aa1"
+    },
+    {
+      "questionUid": "qid_v1_3937545320ab8cb999274a2c0f32981d54786e2f8b9e993441dd6566f11862e4",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-02",
+        "standardUnit": "함수의 연속",
+        "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+        "subUnit": "연속 조건과 미정계수",
+        "rpmPrimaryRecordId": "H2-M2-RPM-057",
+        "problemTypeKey": "PT_CONTINUITY_CONDITION",
+        "templateKey": "TPL_CONTINUITY_DENOMINATOR_NONZERO",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_1f9e37050eedcadde3d9fed1c3633f58a7931bc51760a8cca6e907d2e35d13e8",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "연속 조건",
+        "change": "분모의 실근이 없도록 판별식 조건 설정",
+        "decisiveStep": "극한·함숫값·판별식·근호",
+        "round": 3,
+        "firstUid": "qid_v1_271db03be7a62e6c4fed592173df146733f5a15aac3c64eb41a6c07b78953b20",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "분모 영점과 약분 가능성에 따른 연속 조건",
+        "problemVisual": "EXEMPT — 분모의 실근이 없도록 판별식 조건 설정에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 분모의 실근이 없도록 판별식 조건 설정에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·연속",
+        "goal": "$f=2x+1$, $g=x^2+ax+3$일 때 $f/g$가 모든 실수에서 연속이 되도록 하는 $a$의 범위를 구하시오.",
+        "method": "극한·함숫값·판별식·근호",
+        "condition": "$f=2x+1$, $g=x^2+ax+3$일 때 $f/g$가 모든 실수에서 연속이 되도록 하는 $a$의 범위를 구하시오."
+      },
+      "textBindingFingerprint": "dcff985355c89e1758f1369446196cf235a894a737f8f7434f3100432d4d1499"
+    },
+    {
+      "questionUid": "qid_v1_e2a52b35909a68e3d7e20f61d27a983eea8b7739ac87cef5de58cdddb516ff8b",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-02",
+        "standardUnit": "함수의 연속",
+        "subUnitKey": "H22-M1-02-CONTINUITY_CONDITION",
+        "subUnit": "연속 조건과 미정계수",
+        "rpmPrimaryRecordId": "H2-M2-RPM-057",
+        "problemTypeKey": "PT_CONTINUITY_CONDITION",
+        "templateKey": "TPL_CONTINUITY_PRODUCT_ZERO_CANCELLATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_2ff09b0954aeb6f848da088e9584e5514ac38327240e4f2672d1d3bb2c73dc8f",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "연속 조건",
+        "change": "경계의 좌우 곱을 일치시켜 매개변수 결정",
+        "decisiveStep": "극한·함숫값",
+        "round": 3,
+        "firstUid": "qid_v1_af128f4d4c0a106d3dca0c5dd42056e2c2ca4ab78c818604a95d17031c092e3f",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "곱의 인수가 함수 점프를 상쇄하는 조건",
+        "problemVisual": "EXEMPT — 경계의 좌우 곱을 일치시켜 매개변수 결정에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 경계의 좌우 곱을 일치시켜 매개변수 결정에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "함수·연속",
+        "goal": "$f(x)=\\begin{cases}-2&(x<0)\\\\3&(x\\ge0)\\end{cases}$일 때 $(x-a)f(x)$가 연속이 되도록 하는 $a$를 구하시오.",
+        "method": "극한·함숫값",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f4b142f917b56043750ce86c95d534c6666195befe21c67ac4f30c56ee330503"
+    },
+    {
+      "questionUid": "qid_v1_4dc8f469967ec2f9348e22bfa8966569c0d974e7828cc1c961b36deac32bfaf0",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "미적분I",
+        "standardUnitKey": "H22-M1-02",
+        "standardUnit": "함수의 연속",
+        "subUnitKey": "H22-M1-02-INTERMEDIATE_VALUE",
+        "subUnit": "사잇값 정리와 실근의 존재",
+        "rpmPrimaryRecordId": "H2-M2-RPM-060",
+        "problemTypeKey": "PT_INTERMEDIATE_VALUE_APPLICATION",
+        "templateKey": "TPL_IVT_VALUE_EXISTENCE_INTERVAL",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_74c9759e3692194c5154acb08944575f0a9ceab66a544db1daa49dce87cf5253",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "연속함수의 성질",
+        "change": "끝점 부호 변화에 중간값 정리 적용",
+        "decisiveStep": "사잇값정리·함숫값",
+        "round": 3,
+        "firstUid": "qid_v1_fb8955be96551875ee380d57660b4903a605d811a600600c185885a8b8f89bc7",
+        "firstFile": "archive/exams/similar/high/h2/교과서/비상_미적분1_함수의극한과연속_대단원학습평가_고2_유사.js",
+        "otherRoundChange": "중간값 정리의 양 끝 부호조건으로 정수 범위 계산",
+        "problemVisual": "EXEMPT — 끝점 부호 변화에 중간값 정리 적용에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 끝점 부호 변화에 중간값 정리 적용에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "연속·함수",
+        "goal": "연속 $f$가 $f(-1)=a$, $f(1)=a-4$일 때 $f(x)=x^3$이 $(-1,1)$에서 반드시 근을 갖게 하는 정수 $a$의 수를 구하시오.",
+        "method": "사잇값정리·함숫값",
+        "condition": "연속 $f$가 $f(-1)=a$, $f(1)=a-4$일 때 $f(x)=x^3$이 $(-1,1)$에서 반드시 근을 갖게 하는 정수 $a$의 수를 구하시오."
+      },
+      "textBindingFingerprint": "5abe2c3be6ed9290e3014473228296c00b2e0b13aace387c3c20f44d5c7f0845"
+    }
+  ]
+}

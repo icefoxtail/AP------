@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-285ebe4dc50862eb-v1",
+  "examUid": "비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사2",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사2.js",
+  "expectedSourceBlobSha1": "285ebe4dc50862eb23186ccbc3e3d220419c136f",
+  "expectedQuestionCount": 7,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/비상교육_공통수학1/비상_공통수학1_경우의수와순열_중단원학습점검_고1/비상_공통수학1_경우의수와순열_중단원학습점검_고1.js",
+    "sourceCount": 7,
+    "sourceGitBlobSha": "75fd8051ef4b7b4b497f70a28e0fbc5237e45ccb",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_ee71e45bfffd5d86301c672e34122263cb90cdec79619005e13a2b937698a06d",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "subUnit": "순열",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_55c1803ccefe2c9d673f4855615a0a8dae4ce3d4daaea5cbb9d76d98d70978f6",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "순열",
+        "change": "짝수 끝자리 조건을 세 자리 홀수 조건으로 바꾸고 선행 0을 별도로 배제",
+        "decisiveStep": "순열",
+        "round": 2,
+        "firstUid": "qid_v1_43f4869e96a103e9647b8908f3c6333055df96d136b7b03ac299a7d297ac9ba1",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "경계 수와 첫 두 자리 비교로 경우 분류",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "자릿수",
+        "goal": "서로 다른 숫자 $0,1,2,3,4,5,6$을 중복 없이 사용해 네 자리 홀수를 만들 때, 만들 수 있는 수의 개수를 구하시오.",
+        "method": "순열",
+        "condition": "서로 다른 숫자 $0,1,2,3,4,5,6$을 중복 없이 사용해 네 자리 홀수를 만들 때, 만들 수 있는 수의 개수를 구하시오."
+      },
+      "textBindingFingerprint": "126902f7a07c4e482305656662761460c28c9f68cf11cc120e69c085f4405c72"
+    },
+    {
+      "questionUid": "qid_v1_3eebf3445333eb8715ad1e06542c18e2fd4964927b0f45806c06e4d6f0477a0a",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-07",
+        "standardUnit": "합의 법칙과 곱의 법칙",
+        "subUnitKey": "H22-C-07-CORE",
+        "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-186",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_1baaa89907672a63487ce094ced5e27f84a73d355f420fc04eb765d049e40cf1",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "합·곱의 법칙",
+        "change": "곱의 법칙에 금지 조합의 경우 수를 빼도록 조건 구조 변경",
+        "decisiveStep": "곱의법칙·조합",
+        "round": 2,
+        "firstUid": "qid_v1_5d787fe3c86309be6d8901d9f5eaa44a98d880e471f5053d9df5dd0922d04d53",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "음료군을 합쳐 선택하고 금지되는 한 조합을 제외",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "경우분류·조합",
+        "goal": "서로 다른 재킷 $5$벌, 셔츠 $4$벌, 바지 $3$벌 중 하나씩 고른다. 특정 셔츠와 특정 재킷 조합 $2$개는 함께 입지 않을 때 옷차림 수를 구하시오.",
+        "method": "곱의법칙·조합",
+        "condition": "서로 다른 재킷 $5$벌, 셔츠 $4$벌, 바지 $3$벌 중 하나씩 고른다. 특정 셔츠와 특정 재킷 조합 $2$개는 함께 입지 않을 때 옷차림 수를 구하시오."
+      },
+      "textBindingFingerprint": "c374d1f67e2f20673dc6eac4e566d834df6ea2043e73d134cc3ed2f43953a27d"
+    },
+    {
+      "questionUid": "qid_v1_91ee1b65900527362390ffdd49b4c048201d875fda5931d69babc5540e2272a8",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-COMBINATION",
+        "subUnit": "조합",
+        "rpmPrimaryRecordId": "H1-RPM-193",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_93a1676e297efc8acc60b33f6b3834db0c9e5ed0012372de4d88fb0d71c9c35a",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "조합의 뜻과 계산",
+        "change": "같은 대상 집합에서 순열과 조합을 구별",
+        "decisiveStep": "순열·조합·치환",
+        "round": 2,
+        "firstUid": "qid_v1_fa0db5c42a5fee90779c242e1b0b6b6a7aa7b4abe6d5f4ad5d33096709171db6",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "선택 개수와 순서 유무를 함께 비교",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "순열·조합",
+        "goal": "서로 다른 선수 $7$명이 달리기 순서를 정할 때 가능한 순서의 수와, 이 중 $3$명을 대표로 뽑는 방법의 수를 각각 구하시오.",
+        "method": "순열·조합·치환",
+        "condition": "서로 다른 선수 $7$명이 달리기 순서를 정할 때 가능한 순서의 수와, 이 중 $3$명을 대표로 뽑는 방법의 수를 각각 구하시오."
+      },
+      "textBindingFingerprint": "8de117c11fe74c43095afd2d051c6920e7ac6286b15331b4bcb9f5b054f095bb"
+    },
+    {
+      "questionUid": "qid_v1_0d72a73711665844134c173498ea15e63fd2df2c87280bcf4077a7734dbbd042",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-COUNTING_PRINCIPLE",
+        "subUnit": "경우의 수",
+        "rpmPrimaryRecordId": "H1-RPM-194",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_4b03fb8f3d311ffbe5f0a4302448d0bbce1ffdbf355608e410ae065daa31ddfa",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "조합의 활용",
+        "change": "자연수 조건을 치환하고 계수가 있는 정수해를 경우별 계수",
+        "decisiveStep": "조합·치환",
+        "round": 2,
+        "firstUid": "qid_v1_822409ea975d5627194a80fb9c30eb5c1c403b057ca4162bcf874538b30a60ea",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "가중치가 있는 한 변수의 값별로 나머지 정수해 계수",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "조합·짝수",
+        "goal": "양의 정수 $x,y,z$가 $x+2y+z=10$을 만족할 때 순서쌍의 개수를 구하시오.",
+        "method": "조합·치환",
+        "condition": "양의 정수 $x,y,z$가 $x+2y+z=10$을 만족할 때 순서쌍의 개수를 구하시오."
+      },
+      "textBindingFingerprint": "6d2c648b7fab08caf6ae272d0c20f732b21f9605b8efd4e0c1539dffffc22fe7"
+    },
+    {
+      "questionUid": "qid_v1_06815f9f5a556894798c40a01d05ed4f336fddd3bd97b929e740f05e84633e42",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "subUnit": "순열",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_01eadadba2e330fd8cd8c5bfc88e8238a9f031ac1d563d44764cfbf17685fcfb",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "순열",
+        "change": "성별 인원 차에 따라 양끝을 정한 교대 배열",
+        "decisiveStep": "순열",
+        "round": 2,
+        "firstUid": "qid_v1_de8158fa524581fb7a1e6b5c90e4eaf7d770461eb51fd4a13936ce0c9254e13a",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "같은 인원 교대 배열에서 시작 성별 두 경우 합산",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "순열",
+        "goal": "서로 다른 여학생 $3$명과 남학생 $4$명이 한 줄로 설 때 여학생과 남학생이 번갈아 서는 방법의 수를 구하시오.",
+        "method": "순열",
+        "condition": "서로 다른 여학생 $3$명과 남학생 $4$명이 한 줄로 설 때 여학생과 남학생이 번갈아 서는 방법의 수를 구하시오."
+      },
+      "textBindingFingerprint": "1c4da30bf5aae55055bcf03d5035bf24e309b551ffa4ffca8974bf0edfe50a67"
+    },
+    {
+      "questionUid": "qid_v1_818ccb6344c82fe1d131e2512296e3ed40519bae11aae74f56a0d49fce9364ea",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "standardUnit": "순열과 조합",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "subUnit": "순열",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_b20349f2526dd1b5479f0215c7ba0ac3798b0d3131c9b3d10bb599b8847db2b8",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "순열",
+        "change": "기준값과 앞자리부터 비교해 사전식 경우 분류",
+        "decisiveStep": "순열·나머지",
+        "round": 2,
+        "firstUid": "qid_v1_732478a39ddbbd7fb01c534cbffe9b8a2cbaf14500e1c251365e393e375087a0",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "끝자리 배수 조건을 먼저 나누고 첫 자리 0 금지 반영",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "자릿수",
+        "goal": "$0,1,2,3,4,5,6$ 중 서로 다른 여섯 숫자로 만든 여섯 자리 자연수 중 $350000$보다 작은 수의 개수를 구하시오.",
+        "method": "순열·나머지",
+        "condition": "$0,1,2,3,4,5,6$ 중 서로 다른 여섯 숫자로 만든 여섯 자리 자연수 중 $350000$보다 작은 수의 개수를 구하시오."
+      },
+      "textBindingFingerprint": "fb3fe13b13864730a6154834961b976e4d0f2303761ac5a5ab94e87410e101df"
+    },
+    {
+      "questionUid": "qid_v1_86391a4d5030c543dd1ef6b8375f0edce21ff12ccdbf09fd1994a42e6bb77824",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-07",
+        "standardUnit": "합의 법칙과 곱의 법칙",
+        "subUnitKey": "H22-C-07-CORE",
+        "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-186",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_55aa6b684a455e683585b61057c4cd926dbb3c39cbdd5d14def64d83862d3d7f",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 4,
+        "l3": "합·곱의 법칙",
+        "change": "그림의 도로 관계를 두 개의 분리 경로군으로 글로 정의",
+        "decisiveStep": "곱의법칙·합의법칙",
+        "round": 2,
+        "firstUid": "qid_v1_36061b7fa07b57e277a6801239b1b4dcb267868f4acb41c196f34a6d0b2bab69",
+        "firstFile": "archive/exams/similar/high/h1/교과서/비상_공통수학1_경우의수와순열_중단원학습점검_고1_유사.js",
+        "otherRoundChange": "전체 격자 경로에서 지정된 내부점을 지나는 경로를 빼기",
+        "problemVisual": "EVIDENCE_DEBT",
+        "solutionVisual": "EVIDENCE_DEBT"
+      },
+      "slotBasis": {
+        "given": "경로",
+        "goal": "도로망에서 $A$에서 $B$까지 서로 다른 길 $3$개, $B$에서 $D$까지 $2$개가 있고 $A$에서 $C$까지 $2$개, $C$에서 $D$까지 $4$개가 있다. 같은 교차점을 두 번 지나지 않을 때 $A$에서 $D$까지 가는 방법 수는?",
+        "method": "곱의법칙·합의법칙",
+        "condition": "도로망에서 $A$에서 $B$까지 서로 다른 길 $3$개, $B$에서 $D$까지 $2$개가 있고 $A$에서 $C$까지 $2$개, $C$에서 $D$까지 $4$개가 있다. 같은 교차점을 두 번 지나지 않을 때 $A$에서 $D$까지 가는 방법 수는?"
+      },
+      "textBindingFingerprint": "5083b393e50085313829822b11fc5e80fd6c6e1fae63a7d1df8db1bdb93d57ba"
+    }
+  ]
+}

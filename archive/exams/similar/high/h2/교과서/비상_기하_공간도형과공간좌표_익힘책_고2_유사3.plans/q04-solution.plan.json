@@ -1,0 +1,116 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          -2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          -2,
+          "sqrt(8)"
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          2,
+          "sqrt(8)"
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          0,
+          0,
+          "sqrt(8)"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "E",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "F",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "F",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "caption": "마주 보는 두 모서리의 중점을 잇는 선분",
+  "accessibilityDescription": "마주 보는 두 모서리의 중점을 잇는 선분",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  }
+}

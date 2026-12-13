@@ -1,0 +1,108 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          -3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "M",
+        "at": [
+          0,
+          0,
+          "sqrt(7)"
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          0,
+          -3,
+          "sqrt(7)"
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          3,
+          "sqrt(7)"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "M",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "M",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "M",
+        "style": "SOLID",
+        "role": "ACCENT"
+      },
+      {
+        "from": "D",
+        "to": "M",
+        "style": "SOLID",
+        "role": "ACCENT"
+      }
+    ]
+  },
+  "caption": "사면체의 모서리 중점과 두 꼭짓점을 연결한 단면",
+  "accessibilityDescription": "사면체의 모서리 중점과 두 꼭짓점을 연결한 단면",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  }
+}

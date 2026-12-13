@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "hs-tb-53559ae59da6dc16-v1",
+  "examUid": "동아_공통수학1_행렬_중단원연습_고1_유사3",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사3.js",
+  "expectedSourceBlobSha1": "53559ae59da6dc16a29a8360678ec86807e32315",
+  "expectedQuestionCount": 15,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "textbookSource": {
+    "sourceArchiveFile": "textbooks/동아출판_공통수학1/동아_공통수학1_행렬_중단원연습_고1/동아_공통수학1_행렬_중단원연습_고1.js",
+    "sourceCount": 15,
+    "sourceGitBlobSha": "c0627bda7703892054c1bddd7f793048ae68e012",
+    "selectedOrdinals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_e96a515fa1c91d5d8669aac1e117bfa9c903497f0c977687a9f480d955ab4e09",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-295",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_a86188599d14230889fc3e649a47482a56297b831e470add4392798b20d44638",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 뜻",
+        "change": "행렬의 크기와 지정 성분 파악",
+        "decisiveStep": "연산·성분",
+        "round": 3,
+        "firstUid": "qid_v1_85a661fc35306f02f65afc5646e587ceb14d641788683985c26a122ae8cb8369",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬 크기와 첨자에 따른 성분 읽기",
+        "problemVisual": "EXEMPT — 행렬의 크기와 지정 성분 파악에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 행렬의 크기와 지정 성분 파악에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$B=\\begin{pmatrix}4&0&-2\\\\3&5&1\\\\-1&2&6\\end{pmatrix}$의 행과 열 수, $b_{23}+b_{31}$을 구하시오.",
+        "method": "연산·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "dfa97c0b861a2dc04c151e9ca8f201eaf4072d1dc40e6533ad37c99ea047cb48"
+    },
+    {
+      "questionUid": "qid_v1_23033ead9d41299b1250e07e0a7f9f583f5d5bf740fa422c8c15e2379596b635",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-295",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f84e193691bdd114e4dae9a3f130b9451486ab000353461fe5fd4d3b87b75494",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 뜻",
+        "change": "성분 규칙을 네 위치에 적용",
+        "decisiveStep": "대입·성분",
+        "round": 3,
+        "firstUid": "qid_v1_9cf787e4033981e3511b5c748c5fc177db066d1de521ab55046f51c47343d6bd",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행 번호와 열 번호를 성분식에 대입",
+        "problemVisual": "EXEMPT — 성분 규칙을 네 위치에 적용에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 성분 규칙을 네 위치에 적용에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$2\\times2$ 행렬 $C=(c_{ij})$에서 $c_{ij}=i-3j+2$일 때 행렬 $C$를 구하시오.",
+        "method": "대입·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "c545adae0ededb3a7e81f2367167fd71fd04d5499836f096adbbe733250dbf53"
+    },
+    {
+      "questionUid": "qid_v1_14cc832c8d287da5110d7c911743e845b6cb29b108c210be0777243bfdf666f5",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-293",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_EQUALITY",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_ff0de4a9734599fc997c2093f6329867caa3fe8df29264574e113821bf953b95",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 뜻",
+        "change": "대응 성분에서 연립일차방정식 작성",
+        "decisiveStep": "일차방정식·성분·대입",
+        "round": 3,
+        "firstUid": "qid_v1_933ff98200880a8561b428dc3198849238b9ee4094e46d70e40af9c6c6dc463a",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬 등식에서 대응 성분 비교",
+        "problemVisual": "EXEMPT — 대응 성분에서 연립일차방정식 작성에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 대응 성분에서 연립일차방정식 작성에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$\\begin{pmatrix}a+3b&2\\\\1&5\\end{pmatrix}=\\begin{pmatrix}7&2\\\\1&3a-b\\end{pmatrix}$일 때 $a,b$를 구하시오.",
+        "method": "일차방정식·성분·대입",
+        "condition": ""
+      },
+      "textBindingFingerprint": "61a92d17a4d0a4e3f82c4330ff7e29edc8a108bb06c3d0e3a5422c7134074aa0"
+    },
+    {
+      "questionUid": "qid_v1_532a1ede7325d8dde0529a7c2cca334232a3bdf279853f657c554bd32e4a47cc",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-295",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_3c5324dfdb5114b6935b199cf4d612eab23a13e1b67f6287c55e5f3b8cf8ce3c",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 뜻",
+        "change": "자료의 범주 순서를 정해 행렬로 표현하고 성분 해석",
+        "decisiveStep": "대입·성분",
+        "round": 3,
+        "firstUid": "qid_v1_264c17ec41e3bd6d5b2bc90c5dca11cd48a675cc64d5fd45b1a7cb1961bf2bef",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "표의 행·열 범주를 정해 자료를 행렬 성분에 대응",
+        "problemVisual": "EXEMPT — 자료의 범주 순서를 정해 행렬로 표현하고 성분 해석에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 자료의 범주 순서를 정해 행렬로 표현하고 성분 해석에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$1$학년과 $2$학년의 선호 음식 수가 음식 순서대로 각각 $(14,7,9,6)$명, $(10,12,8,11)$명이다. 학년이 행, 음식이 열인 행렬을 만들고 $(1,3)$ 성분의 의미를 말하시오.",
+        "method": "대입·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d3e12dca4e1de7b5da8e1617e042f5cca14d39657aea583ac26da0feac7eb150"
+    },
+    {
+      "questionUid": "qid_v1_a6c44da914ed4ac6c65ad5ce4806c19d14cc002298550bd532ca3ffc3a3ce1c7",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-287",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_932897041785626976b08203f10dfdf9e4239b596c6baec263343634bfc43e52",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 연산",
+        "change": "행렬 연산을 성분별 계산으로 수행",
+        "decisiveStep": "사칙연산·성분",
+        "round": 3,
+        "firstUid": "qid_v1_1a3a398e829913ea7f1f6b00b2bd3fdbabf67ac1637169e083a77773ab7158eb",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬의 덧셈과 실수배·뺄셈을 성분별 적용",
+        "problemVisual": "EXEMPT — 행렬 연산을 성분별 계산으로 수행에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 행렬 연산을 성분별 계산으로 수행에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "다음을 계산하시오. (1) $\\begin{pmatrix}2&-1\\\\0&4\\end{pmatrix}+\\begin{pmatrix}3&5\\\\-2&1\\end{pmatrix}$ (2) $\\begin{pmatrix}1&2\\\\-3&0\\end{pmatrix}-3\\begin{pmatrix}2&-1\\\\1&4\\end{pmatrix}$",
+        "method": "사칙연산·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "c31398719eda18cb0dae40862114fb572c8a5ffa27a651bde3699494b66b5b7a"
+    },
+    {
+      "questionUid": "qid_v1_9fbda686de61b8becc7b7f5653d5890543e040cb5d20793dc99dcf55ef364583",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-287",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_79abcaf5bb6537496662b66828ac3b5488d743cfbb042cc66fff460a17c14b75",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 연산",
+        "change": "행렬 상수배와 덧셈·뺄셈 수행",
+        "decisiveStep": "사칙연산·성분",
+        "round": 3,
+        "firstUid": "qid_v1_341337fdebda6f4eb9d8f75f6bcd6312b8be56357a3bf16be9f5e112b46f939a",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬의 덧셈과 상수배 차를 성분별 계산",
+        "problemVisual": "EXEMPT — 행렬 상수배와 덧셈·뺄셈 수행에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 행렬 상수배와 덧셈·뺄셈 수행에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$C=\\begin{pmatrix}2&1\\\\-3&4\\end{pmatrix}$, $D=\\begin{pmatrix}0&-2\\\\5&1\\end{pmatrix}$일 때 $C+D$와 $2C-D$를 구하시오.",
+        "method": "사칙연산·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "3f25f2366777417b152f82153aff3d3c23db87d126a19361ffc81b7662422e57"
+    },
+    {
+      "questionUid": "qid_v1_a351d950f28a45e1f0c8e6ff8fa1580b2ebb0eb36984acadc19d0a7c967760c1",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-287",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_326e4ff83ba58630fcf45f0d1f7f2ba3f498b2f48b38d760470f717292e8ab7f",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 연산",
+        "change": "행렬 실수배 후 성분별 뺄셈",
+        "decisiveStep": "사칙연산·성분",
+        "round": 3,
+        "firstUid": "qid_v1_aebc6f35a5e3bfcff182ac2af2e9d3efcbbaac78d1f5bed2fcaf08fb9fc3a205",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "실수배한 행렬을 같은 위치끼리 더함",
+        "problemVisual": "EXEMPT — 행렬 실수배 후 성분별 뺄셈에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 행렬 실수배 후 성분별 뺄셈에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$A=\\begin{pmatrix}2&-1&0\\\\1&3&-2\\end{pmatrix}$, $B=\\begin{pmatrix}1&2&4\\\\-2&0&1\\end{pmatrix}$이다. $3A-2B$의 첫째 열의 성분 합을 구하시오.",
+        "method": "사칙연산·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "68f0493fe1bb05425515308ffff77e35762c79e6fa9dd7d3324cd74e2f0fbbcd"
+    },
+    {
+      "questionUid": "qid_v1_84c450457453a55fd18ba00dee1aa8c3105302eb08987c78d8ea7784c540cde6",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-287",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_9f2816987ad8b4d20abc52556a25f8a06ff954d1ed938072038208e166789f8a",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 연산",
+        "change": "미지 행렬을 한쪽에 둔 뒤 상수배와 덧셈",
+        "decisiveStep": "사칙연산",
+        "round": 3,
+        "firstUid": "qid_v1_bcd614b5ebbfff6063e066d63b0cca1bd2d8a74d1852d800ebc49203e76294ef",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬 등식에서 미지 행렬을 고립시킨 뒤 계산",
+        "problemVisual": "EXEMPT — 미지 행렬을 한쪽에 둔 뒤 상수배와 덧셈에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 미지 행렬을 한쪽에 둔 뒤 상수배와 덧셈에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "$A=\\begin{pmatrix}1&0&2\\\\-1&3&4\\end{pmatrix}$, $B=\\begin{pmatrix}2&1&0\\\\1&-2&3\\end{pmatrix}$일 때 $X+A=2B$를 만족하는 $X$를 구하시오.",
+        "method": "사칙연산",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f45753b23b755d384b2095239a262603c0bcbfee6bb87cea486c2726b0b00bf1"
+    },
+    {
+      "questionUid": "qid_v1_4cff353412fdcfb2fb3577750604741c39fc9b42ac454df6f8246ad5e648cec4",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-293",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_EQUALITY",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_c82d6593a115858b6aaf5f4e7975b99540381d0ee157ecfc84ad0ae0c18fadc5",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": false,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "행렬의 뜻",
+        "change": "같은 위치의 성분을 비교해 x,y 결정",
+        "decisiveStep": "계수비교·성분",
+        "round": 3,
+        "firstUid": "qid_v1_946da493d7abbe858d3cdccd88dd839f35e25924ee0f250cc1772928bf3cd7e5",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬 등식에서 성분 방정식을 얻어 연립",
+        "problemVisual": "EXEMPT — 같은 위치의 성분을 비교해 x,y 결정에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 같은 위치의 성분을 비교해 x,y 결정에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$\\begin{pmatrix}x+1&y+3\\end{pmatrix}-\\begin{pmatrix}1&1\\end{pmatrix}=\\begin{pmatrix}xy&2y\\end{pmatrix}$일 때 $x^2+y^2$를 구하시오.",
+        "method": "계수비교·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "f9fbdff52a00a8ae24935fee634dc9e0c63f10c3950f965c41fc340bc99b3617"
+    },
+    {
+      "questionUid": "qid_v1_ff957ace0725ad1bf79614c42ef641ccae551047784fc547fc5de03986a2202e",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-297",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_MODEL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_4c1032596f1fe43c8b2cc8fd53279016f8a69a1da6d4fb643f86af587ae51d44",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "행렬의 연산",
+        "change": "행렬로 비용 변화를 반영한 이익 계산",
+        "decisiveStep": "행렬곱·성분",
+        "round": 3,
+        "firstUid": "qid_v1_58af06ac1d064b974cccdd45afbb6be93c2dc50bb84b8d026b382247fb4b6ba8",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "비용·이익·판매가격의 행렬 관계를 이용",
+        "problemVisual": "EXEMPT — 행렬로 비용 변화를 반영한 이익 계산에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 행렬로 비용 변화를 반영한 이익 계산에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "지역별 과일 원가 행렬이 $C=\\begin{pmatrix}2000&2500\\\\3000&3500\\end{pmatrix}$, 기존 이익 행렬이 $P=\\begin{pmatrix}600&700\\\\800&900\\end{pmatrix}$이다. 원가가 $10$% 오르고 판매가는 그대로일 때 새로운 이익 행렬을 구하시오.",
+        "method": "행렬곱·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "5b48d3eba82054c5f122746c564feb4f73061a0b33df45be6244f5b506ce4f29"
+    },
+    {
+      "questionUid": "qid_v1_ad6c9b5bef80a574e5e56532c3e5a002d2907310959b6216907b0377bbc3019e",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-294",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_80120258283a10d2b879d9e41ed80dda96b08980a33f61a4c301de8652054da0",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 연산",
+        "change": "행렬 곱셈을 차원과 성분 규칙으로 수행",
+        "decisiveStep": "행렬곱·성분",
+        "round": 3,
+        "firstUid": "qid_v1_7aa9993232a59213b466e71cd416d5a44750c5595e9ad970de2b895f3916fc1e",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬 곱의 행·열 내적 계산",
+        "problemVisual": "EXEMPT — 행렬 곱셈을 차원과 성분 규칙으로 수행에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 행렬 곱셈을 차원과 성분 규칙으로 수행에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·행렬곱·성분",
+        "goal": "다음 행렬 곱을 구하시오. (1) $\\begin{pmatrix}2&-1\\end{pmatrix}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ (2) $\\begin{pmatrix}1&2\\end{pmatrix}\\begin{pmatrix}1&0\\\\-1&3\\end{pmatrix}$ (3) $\\begin{pmatrix}2\\\\-1\\end{pmatrix}\\begin{pmatrix}3&4\\end{pmatrix}$",
+        "method": "행렬곱·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "60177db3201bc149e76a13ab2ab6942d3b3a2f9cf330eb12b528483658a5f716"
+    },
+    {
+      "questionUid": "qid_v1_1ce54991062b3e377bc105b6fe499854794a76557f50afd0eafd20be6d18bb6e",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-289",
+        "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+        "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_6ce3cdc92c67b18da460c5f893515f421420407d115d8f0aba5988e1fb5ac2f6",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 3,
+        "l3": "행렬의 성질",
+        "change": "영행렬 곱 조건을 성분별 연립식으로 바꿈",
+        "decisiveStep": "행렬곱·성분",
+        "round": 3,
+        "firstUid": "qid_v1_29d2c632723c8162d901e7a424108dfce640aa88de6e28ee0b9d30b042e7e19f",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "행렬 곱을 계산해 각 성분을 0으로 둠",
+        "problemVisual": "EXEMPT — 영행렬 곱 조건을 성분별 연립식으로 바꿈에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 영행렬 곱 조건을 성분별 연립식으로 바꿈에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$A=\\begin{pmatrix}x&3\\\\2&y\\end{pmatrix}$, $B=\\begin{pmatrix}2&1\\\\-4&-2\\end{pmatrix}$이고 $AB=O$일 때 $x,y$를 구하시오.",
+        "method": "행렬곱·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "961ba55f98e7f5ba3aaae07b1dc5476d4b3d0c11734f29af09b86b3be13f6d5f"
+    },
+    {
+      "questionUid": "qid_v1_944e1040c0e3520acf168316afd79c0e9e7a87df4f8a018590a3bebd17e733a0",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-297",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_MODEL",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_c23d907fb7b92366b80af3cee2ff4bdc6d7926f55f4cdaded328dc0b69eb1914",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 연산",
+        "change": "단위 재료량과 잔 수를 행렬 곱으로 결합",
+        "decisiveStep": "행렬곱",
+        "round": 3,
+        "firstUid": "qid_v1_01d78618f4906101997f5b1e856b9eff8ee29ceec6bed6d959324ff6592df7ee",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "재료 소요량 행렬과 주문 수 벡터의 곱",
+        "problemVisual": "EXEMPT — 단위 재료량과 잔 수를 행렬 곱으로 결합에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 단위 재료량과 잔 수를 행렬 곱으로 결합에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "주스 $A$ 한 잔에는 설탕 $12$ g, 우유 $180$ mL가, $B$ 한 잔에는 설탕 $18$ g, 우유 $220$ mL가 든다. 설탕 $540$ g, 우유 $8000$ mL를 사용했다. 잔 수를 나타내는 행렬을 구하시오.",
+        "method": "행렬곱",
+        "condition": ""
+      },
+      "textBindingFingerprint": "410674185a8c1a5f118db6576bfa51992104cf63adaad584cedaca9cb9c98520"
+    },
+    {
+      "questionUid": "qid_v1_064e386e6c13342ffa96a1aeb26a0ff6313c4a55f540eebc010b667611407282",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-288",
+        "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+        "templateKey": "TPL_H1_MATRIX_POWER_PERIOD",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f99bbdd52ba6c80c9902b7aec08449cf406f14f5986a54a7ea8fe2f3a8a103e5",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립답안 기록 있음",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 1,
+        "l3": "행렬의 성질",
+        "change": "대각행렬의 거듭제곱 성질 사용",
+        "decisiveStep": "행렬곱·성분",
+        "round": 3,
+        "firstUid": "qid_v1_b5e1cfa87a5c413acd12533e26ce520395a54046284d868bcae64d164a29939d",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "대각행렬의 거듭제곱을 성분별 계산",
+        "problemVisual": "EXEMPT — 대각행렬의 거듭제곱 성질 사용에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 대각행렬의 거듭제곱 성질 사용에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬·성분",
+        "goal": "$B=\\begin{pmatrix}-2&0\\\\0&3\\end{pmatrix}$일 때 $B^4$를 구하시오.",
+        "method": "행렬곱·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "d823466d69ca2d929b90440bff0f722f0f85655922497d22eca73b5889cf5afa"
+    },
+    {
+      "questionUid": "qid_v1_1e295acbacaa30dc1338701caf18e1e320eecd9fd6000b1effdf3c3f6158fdfc",
+      "sourceOrdinal": 15,
+      "sourceQid": 15,
+      "before": null,
+      "after": {
+        "curriculum": "2022",
+        "standardCourse": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "standardUnit": "행렬과 그 연산",
+        "subUnitKey": "H22-C-09-CORE",
+        "subUnit": "행렬과 그 연산 핵심 개념",
+        "rpmPrimaryRecordId": "H1-RPM-297",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_MODEL",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": ""
+      },
+      "sourceQuestionUid": "qid_v1_f46a07e903adca7a7a39ff75d781a0fb6380ebc1c59bd67318163d3223ad9f7d",
+      "mathReview": {
+        "method": "초안에 대한 독립 풀이와 작성자 대조",
+        "result": "초안 독립풀이 뒤 발문·보기 변경",
+        "revised": true,
+        "finalIndependentReview": "NOT_RUN",
+        "date": "2026-12-13"
+      },
+      "experience": {
+        "role": "CONFIRMATION",
+        "sourceDifficulty": 2,
+        "l3": "행렬의 연산",
+        "change": "평가 규칙을 계수 벡터로 정리해 행렬곱",
+        "decisiveStep": "행렬곱·성분",
+        "round": 3,
+        "firstUid": "qid_v1_e392aae1236e173db878d9e927ce08948834961c5587c94290e614555dac409a",
+        "firstFile": "archive/exams/similar/high/h1/교과서/동아_공통수학1_행렬_중단원연습_고1_유사.js",
+        "otherRoundChange": "기록 행렬과 점수 가중치 벡터의 곱으로 평가",
+        "problemVisual": "EXEMPT — 평가 규칙을 계수 벡터로 정리해 행렬곱에 필요한 관계가 발문의 식과 조건에 제시됨",
+        "solutionVisual": "EXEMPT — 평가 규칙을 계수 벡터로 정리해 행렬곱에 필요한 관계가 풀이의 식과 조건에 제시됨"
+      },
+      "slotBasis": {
+        "given": "행렬",
+        "goal": "농구 선수 $A,B$의 득점, 도움 수, 실책 수가 각각 $(21,4,2),(19,7,3)$이다. 득점에 도움 수의 두 배를 더하고 실책 수를 뺀 점수를 행렬의 곱으로 구하여 두 선수의 점수 차를 구하시오.",
+        "method": "행렬곱·성분",
+        "condition": ""
+      },
+      "textBindingFingerprint": "136d404abf77b7d221d76acd6988f788f8aa50c26e16ede3f61342ecf7cd3b98"
+    }
+  ]
+}

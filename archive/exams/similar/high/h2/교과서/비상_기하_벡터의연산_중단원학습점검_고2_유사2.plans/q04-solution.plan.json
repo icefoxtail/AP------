@@ -1,0 +1,136 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          1,
+          "sqrt(3)",
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          -1,
+          "sqrt(3)",
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          -2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "E",
+        "at": [
+          -1,
+          "-sqrt(3)",
+          0
+        ]
+      },
+      {
+        "id": "F",
+        "at": [
+          1,
+          "-sqrt(3)",
+          0
+        ]
+      },
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "E",
+        "to": "F",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "F",
+        "to": "A",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "O",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "D",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "O",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "F",
+        "style": "SOLID",
+        "role": "REF"
+      },
+      {
+        "from": "O",
+        "to": "C",
+        "style": "SOLID",
+        "role": "REF"
+      }
+    ]
+  },
+  "caption": "정육각형의 중심과 대각선",
+  "accessibilityDescription": "정육각형의 중심과 대각선",
+  "solidCaption": {
+    "text": "공간에서의 위치 관계"
+  }
+}
