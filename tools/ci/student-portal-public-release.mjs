@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateReleaseIdentity } from './archive-pages-release-identity.mjs';
+import { validateReleaseIdentity } from './archive-pages-live-inputs.mjs';
 
 export const REPOSITORY = 'icefoxtail/AP------';
 export const PUBLIC_BASE = 'https://icefoxtail.github.io/AP------';

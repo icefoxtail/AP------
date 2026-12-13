@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC_BASE, RECEIPT_URL, PUBLIC_ASSETS, requireReceipt, requireIdentity,
   resolvePublishedRelease, verifyPublicAssets, assertPublicationStable, finishPublicReceipt } from '../tools/ci/student-portal-public-release.mjs';
@@ -132,4 +133,19 @@ test('the public workflow pins the same dependency versions as the existing brow
   assert.match(publicWorkflow, /--source-root="\$GITHUB_WORKSPACE\/source"/);
   assert.match(publicWorkflow, /--base-url=https:\/\/icefoxtail\.github\.io\/AP------/);
   assert.equal((publicWorkflow.match(/persist-credentials: false/g) || []).length, 2);
+});
+
+test('the two public checkouts include the verifier imports and every checked public source', () => {
+  const root = new URL('../', import.meta.url);
+  const workflow = fs.readFileSync(new URL('.github/workflows/student-portal-public-browser.yml', root), 'utf8');
+  const [verifier, source] = [...workflow.matchAll(/sparse-checkout: \|\r?\n((?: +\/[^\r\n]+\r?\n)+)/g)]
+    .map(match => match[1].trim().split(/\s+/).map(line => line.slice(1)));
+  for (const file of ['tools/ci/archive-pages-live-inputs.mjs', 'tests/helpers/d1-fixture-sql.cjs']) {
+    assert.ok(verifier.includes(file), file);
+    assert.ok(fs.existsSync(new URL(file, root)), file);
+  }
+  for (const { sourcePath } of PUBLIC_ASSETS) {
+    assert.ok(source.some(pattern => pattern.endsWith('/')
+      ? sourcePath.startsWith(pattern) : posix.matchesGlob(sourcePath, pattern)), sourcePath);
+  }
 });
