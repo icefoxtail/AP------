@@ -39,7 +39,7 @@ jobs:
             /.github/workflows/student-portal-public-browser.yml
             /.github/workflows/student-portal-ux-browser.yml
             /tools/ci/student-portal-public-release.mjs
-            /tools/ci/archive-pages-release-identity.mjs
+            /tools/ci/archive-pages-live-inputs.mjs
             /archive/archive2-catalog-shards.js
             /archive/tools/meta-foundation/question-metadata-format.mjs
             /archive/tools/source-quality-holds.mjs
@@ -53,6 +53,7 @@ jobs:
             /tests/student-portal-public-release.test.mjs
             /tests/student-portal-accessibility-browser.cjs
             /tests/student-portal-accessibility-worker.cjs
+            /tests/helpers/d1-fixture-sql.cjs
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -81,12 +82,15 @@ jobs:
             /apmath/playground/
             /apmath/js/student.js
             /apmath/js/student-navigation.js
+            /apmath/js/similar-exam.js
             /apmath/wrong_print_engine.html
             /apmath/worker-backup/worker/
             /archive/*.js
             /archive/*.css
             /archive/css/
             /archive/js/
+            /archive/calculation/calculation-formula-prompt.js
+            /archive/calculation/selection.js
             /archive/vendor/
             /archive/data/svg-accessibility-index.js
             /archive/engine.html
