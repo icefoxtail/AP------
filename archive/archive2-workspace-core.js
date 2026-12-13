@@ -356,16 +356,22 @@
       primaryPaths: [],
     };
     delete selectionFilters.scopeQuestionUids;
-    for (const record of state.catalog.records || []) {
+    const records = (filters.grade === state.filters.grade && V.renderGradeRecords) || state.catalog.records || [];
+    // The unit scan uses a narrower selection except when it removes meta facets.
+    const matched = V.renderingScopes && filters === state.filters &&
+      !filters.sourceFiles?.length && !hasMetaFacetFilter(filters) ? [] : null;
+    for (const record of records) {
       if (!workspaceMatches(record, selectionFilters, true) || !composeMetaMatches(record) || !workspaceEligibility(record).ok) continue;
       const parent = workspaceScopeParent(record);
       if (parent) {
-        const key = scopeParentKey({ ...record, ...parent });
+        if (matched) matched.push(record);
+        const key = scopeParentKey(parent);
         allowedParents.add(key);
         if (includeSupplemental && parent.supplemental === true && !supplementalRows.has(key))
           supplementalRows.set(key, { ...record, ...parent, supplemental: true });
       }
     }
+    if (matched) V.renderTaxonomyRecords = matched;
     const canonicalRows = (state.catalog.basicTaxonomy || []).filter((row) =>
       (!filters.grade || row.grade === filters.grade ||
         (highSemantic && C.isHighSemanticSubjectGrade?.(row.grade) === true)) &&

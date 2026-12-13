@@ -2010,7 +2010,12 @@
     return buckets.includes(record?.difficultyBucket) && difficultyEligible(record, options);
   }
   function matches(record, filters = {}, options = {}) {
-    const filterRecord = options.useMode === "general"
+    // Same-grade browsing without a taxonomy selector reads no fallback
+    // fields. Cross-grade discovery still needs the projected course.
+    const filterRecord = options.useMode === "general" &&
+      (filters.primaryPaths?.length || filters.semanticSubject || filters.curriculumKey ||
+       filters.courseKey || filters.L1 || filters.L2 || filters.query ||
+       (filters.grade && record.sourceGrade !== filters.grade))
       ? generalFilterRecord(record, options)
       : record;
     if (Array.isArray(filters.scopeQuestionUids) && !uidSetFor(filters.scopeQuestionUids).has(record.questionUid))

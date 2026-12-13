@@ -340,8 +340,9 @@
     const metaActive = hasMetaFacetFilter(selectionFilters);
     const preMetaFilters = withoutMetaFacets(selectionFilters);
     const seenUids = new Set();
-      const recipeUids = activeAssessmentRecipeUids();
-    for (const record of state.catalog.records || []) {
+    const recipeUids = activeAssessmentRecipeUids();
+    const records = V.renderTaxonomyRecords || V.renderGradeRecords || state.catalog.records || [];
+    for (const record of units.size ? records : []) {
       if (!record.questionUid || seenUids.has(record.questionUid)) continue;
       if (recipeUids && !recipeUids.has(record.questionUid)) continue;
       if (!composeMetaMatches(record) || !workspaceMatches(record, preMetaFilters) || !workspaceEligibility(record).ok) continue;
@@ -349,7 +350,7 @@
       if (excluded.has(record.questionUid)) continue;
       const parent = workspaceScopeParent(record);
       if (!parent) continue;
-      const key = scopeParentKey({ ...record, ...parent });
+      const key = scopeParentKey(parent);
       let unit = units.get(key);
       if (!unit && isSourceRoutedGeneralRange() && parent.supplemental) {
         const candidates = [...units.values()].filter((candidate) =>
@@ -511,10 +512,11 @@
     const scopes = selectedScopeOptions();
     const recipeUids = activeAssessmentRecipeUids();
     const uids = scopes.length ? new Set(scopes.flatMap(scope => scope.scopeQuestionUids)) : null;
+    const records = V.renderGradeRecords || state.catalog.records;
     const result = !scopes.length
-      ? state.catalog.records.filter(record =>
+      ? records.filter(record =>
         (!recipeUids || recipeUids.has(record.questionUid)) && composeMetaMatches(record))
-      : state.catalog.records.filter(
+      : records.filter(
         (r) => uids.has(r.questionUid) && (!recipeUids || recipeUids.has(r.questionUid)) && composeMetaMatches(r),
       );
     if (V.renderingScopes) V.renderPoolCache = result;
@@ -1507,7 +1509,7 @@
     const index = unifiedIndex();
     const records = index
       ? [...uids].map((uid) => index.byUid.get(uid)?.record).filter(Boolean)
-      : (state.catalog.records || []).filter((record) => uids.has(record.questionUid));
+      : (V.renderGradeRecords || state.catalog.records || []).filter((record) => uids.has(record.questionUid));
     const options = C.metaFacetOptions(records, state.filters, metaFacetLabel);
     // A stored selection that no longer exists in the current units is dropped (never silently
     // kept as an invisible zero-result filter).
@@ -1589,13 +1591,13 @@
     };
     const rows = planRows();
     const excluded = C.composeExclusions(context()).union;
-    const candidates = pool().filter(
+    const candidates = rows.length ? pool().filter(
       (r) =>
         workspaceMatches(r, selectionFilters) &&
         composeMetaMatches(r) &&
         workspaceEligibility(r).ok &&
         !excluded.has(r.questionUid),
-    );
+    ) : [];
     const perRow = rows.map((row) => ({
       row,
       available: candidates.filter((r) => C.rowMatches(r, row, workspaceMatchOptions())).length,
