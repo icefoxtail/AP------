@@ -174,10 +174,33 @@
     V.renderTaxonomyRowsCache = new Map();
     V.renderingScopes = true;
     try {
+      // Only skip grades the shared matcher always rejects. Upper high-school
+      // courses can cross grades, so keep both and let the matcher decide.
+      const grade = state.view === "compose" && String(state.filters?.grade || "").trim();
+      if (grade && !state.uidRoute && state.catalog?.records) {
+        const upper = C.isHighSemanticSubjectGrade?.(grade);
+        const assignments = state.useMode === "general" ? null : state.catalog.canonicalAuthority?.assignmentsByUid;
+        const records = [];
+        for (const record of state.catalog.records) {
+          const source = typeof record.sourceGrade === "string" ? record.sourceGrade.trim() : String(record.sourceGrade ?? "").trim();
+          if (source !== grade && !(upper && C.isHighSemanticSubjectGrade(source))) continue;
+          // Strict selection requires a unique assignment. Keep the full
+          // eligibility check for every candidate, including its fingerprint.
+          if (assignments) {
+            const uid = String(record.questionUid ?? "").trim();
+            const rows = typeof assignments.get === "function" ? assignments.get(uid) : assignments[uid];
+            if (rows?.length !== 1) continue;
+          }
+          records.push(record);
+        }
+        V.renderGradeRecords = records;
+      }
       renderContent();
       applyFiveMinuteViewGuard();
     } finally {
       V.renderingScopes = false;
+      V.renderGradeRecords = null;
+      V.renderTaxonomyRecords = null;
       V.scopeRenderCache = null;
       V.renderPoolCache = null;
       V.renderEligibilityCache = null;

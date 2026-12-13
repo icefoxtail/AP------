@@ -64,7 +64,8 @@ const server=http.createServer((req,res)=>{
   await page.locator('[data-action="scope-all"]').waitFor({timeout:60000});
   for(const action of ['scope-all','scope-clear'])console.log('COMPOSE',action,await page.evaluate(action=>{const el=document.querySelector(`[data-action="${action}"]`);const start=performance.now();el.click();return performance.now()-start;},action));
   console.log('COMPOSE all selection',await page.evaluate(()=>{document.querySelector('[data-action="scope-all"]').click();const el=document.getElementById('distribution');const start=performance.now();el.value='all';el.dispatchEvent(new Event('change',{bubbles:true}));return performance.now()-start;}));
-  await page.goto(base+'unit-past-exams.html?ready=1');
+  // A fresh profile has no saved grade, so the grid waits for a grade selection.
+  await page.goto(base+'unit-past-exams.html?ready=1&grade=m1');
   await page.waitForFunction(()=>window.UnitPastExams,{timeout:60000});
   await page.locator('.ug-table').waitFor({timeout:60000});
   console.log('UNIT_INITIAL',(await page.locator('#unit-status').innerText()).slice(0,120));
