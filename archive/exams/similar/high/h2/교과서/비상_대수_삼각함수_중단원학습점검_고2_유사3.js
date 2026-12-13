@@ -234,10 +234,10 @@ window.questionBank = [
       "삼각함수의 기본",
       "유사 3회"
     ],
-    "content": "$\\sin\\theta\\tan\\theta>0$, $\\cos\\theta\\tan\\theta<0$이면 어느 사분면인가?",
+    "content": "$\\sin\\theta\\tan\\theta<0$이고 $\\dfrac{\\cos\\theta}{\\tan\\theta}<0$일 때 $\\theta$의 동경은 어느 사분면에 있는가?",
     "choices": [],
-    "answer": "제$4$사분면",
-    "solution": "첫 식은 $\\sin^2\\theta/\\cos\\theta>0$이므로 $\\cos\\theta>0$. 둘째 식은 $\\sin\\theta<0$. 따라서 제$4$사분면.",
+    "answer": "제$3$사분면",
+    "solution": "$\\sin\\theta\\tan\\theta=\\dfrac{\\sin^2\\theta}{\\cos\\theta}<0$에서 $\\cos\\theta<0$이다. $\\dfrac{\\cos\\theta}{\\tan\\theta}=\\dfrac{\\cos^2\\theta}{\\sin\\theta}<0$에서 $\\sin\\theta<0$이므로 제$3$사분면이다.",
     "curriculum": "2022",
     "standardCourse": "대수",
     "standardUnitKey": "H22-A-04",

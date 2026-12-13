@@ -240,10 +240,10 @@ window.questionBank = [
       "이차방정식",
       "유사 2회"
     ],
-    "content": "$y=2x^2-4kx+2k^2+k$와 $y=x+1$의 교점 $x$좌표를 $\\alpha ,\\beta$라 한다. $0\\le k\\le1$에서 $(2\\alpha -1)(2\\beta -1)$의 최댓값과 최솟값을 구하시오.",
+    "content": "$0\\le k\\le1$일 때 포물선 $y=2x^2-4kx+2k^2+k$와 직선 $y=2x+1$의 두 교점의 $x$좌표를 $\\alpha,\\beta$라 하자. $(\\alpha-\\beta)^2$의 최댓값과 최솟값을 구하시오.",
     "choices": [],
-    "answer": "최댓값 $0$, 최솟값 $-\\frac94$",
-    "solution": "교점 방정식에서 $\\alpha +\\beta =2k+1/2$, $\\alpha \\beta =k^2+k/2-1/2$. 곱은 $4\\alpha \\beta -2(\\alpha +\\beta )+1=4k^2-2k-2$. 꼭짓점 $k=1/4$에서 $-9/4$, 끝점 값은 $-2,0$이므로 최댓값$0$이다.",
+    "answer": "최댓값 $5$, 최솟값 $3$",
+    "solution": "교점의 방정식은 $2x^2-(4k+2)x+2k^2+k-1=0$이다. 근과 계수의 관계로 $\\alpha+\\beta=2k+1$, $\\alpha\\beta=k^2+\\dfrac{k-1}{2}$이다. 따라서 $(\\alpha-\\beta)^2=(2k+1)^2-4\\alpha\\beta=2k+3$이므로 최댓값은 $5$, 최솟값은 $3$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학1",
     "standardUnitKey": "H22-C-05",

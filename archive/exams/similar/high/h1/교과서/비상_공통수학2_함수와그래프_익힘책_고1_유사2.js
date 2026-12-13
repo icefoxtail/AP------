@@ -270,10 +270,10 @@ window.questionBank = [
       "역함수",
       "유사 2회"
     ],
-    "content": "$f(x)=3x+1$, $g(x)=-2x+4$이고 $(g\\circ f)^{-1}\\circ h=f$일 때 $h(2)$를 구하시오.",
+    "content": "$f(x)=3x+1$, $g(x)=-2x+4$이고 $(g\\circ f)^{-1}\\circ h=f$이다. $h(a)=-22$일 때 $a$의 값을 구하시오.",
     "choices": [],
-    "answer": "$-40$",
-    "solution": "양변에 $g\\circ f$를 왼쪽에서 합성하면 $h=g\\circ f\\circ f$이다. $f(2)=7,f(7)=22$이므로 $g(22)=-40$이다.",
+    "answer": "$1$",
+    "solution": "등식 양변에 왼쪽에서 $g\\circ f$를 합성하면 $h=g\\circ f\\circ f$이다. $f(f(a))=9a+4$이므로 $h(a)=-18a-4=-22$에서 $a=1$이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

@@ -198,10 +198,10 @@ window.questionBank = [
       "이차곡선의 접선 핵심 개념",
       "유사 3회"
     ],
-    "content": "타원 $\\frac{x^2}{9}+\\frac{y^2}{4}=1$ 위의 두 점 $P(0,2)$, $Q(3,0)$에서 그은 접선의 교점을 $R$라 하자. 삼각형 $PQR$의 넓이를 구하시오.",
+    "content": "타원 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{4}=1$ 위의 두 점 $P(0,2)$, $Q(a,0)$에서 그은 접선의 교점을 $R$이라 하자. 삼각형 $PQR$의 넓이가 $5$일 때 양수 $a$의 값을 구하시오.",
     "choices": [],
-    "answer": "$3$",
-    "solution": "두 점에서 접선은 각각 $y=2$, $x=3$이므로 교점은 $R(3,2)$이다. 따라서 $PR=3$, $QR=2$이고 $\\angle PRQ=90^\\circ$이므로 삼각형의 넓이는 $\\frac12\\cdot3\\cdot2=3$이다.",
+    "answer": "$5$",
+    "solution": "두 접선은 각각 $y=2$, $x=a$이므로 $R(a,2)$이다. 직각삼각형 $PQR$의 넓이는 $\\dfrac12\\cdot a\\cdot2=a$이므로 $a=5$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-02",

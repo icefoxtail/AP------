@@ -233,7 +233,7 @@ window.questionBank = [
       "비상교육",
       "이차방정식"
     ],
-    "content": "이차함수 $y=2x^2-4kx+2k^2+k$와 직선 $y=x+1$의 교점 좌표를 $\\alpha,\\beta$라 하자. $0\\le k\\le1$일 때 $(2\\alpha-1)(2\\beta-1)$의 최댓값과 최솟값을 구하시오.",
+    "content": "이차함수 $y=2x^2-4kx+2k^2+k$와 직선 $y=x+1$의 두 교점의 $x$좌표를 $\\alpha,\\beta$라 하자. $0\\le k\\le1$일 때 $(2\\alpha-1)(2\\beta-1)$의 최댓값과 최솟값을 구하시오.",
     "choices": [],
     "answer": "최댓값 $0$, 최솟값 $-\\dfrac94$",
     "solution": "교점 방정식에서 $\\alpha+\\beta=2k+\\dfrac12$, $\\alpha\\beta=k^2+\\dfrac k2-\\dfrac12$이다. 따라서 곱은 $4\\alpha\\beta-2(\\alpha+\\beta)+1=4k^2-2k-2$이다. 구간에서 꼭짓점 $k=\\dfrac{1}{4}$의 값은 $\\dfrac{-9}{4}$이고, 양 끝 값은 $-2,0$이므로 최댓값은 0이다.",

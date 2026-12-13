@@ -3,7 +3,7 @@
   "requestId": "hs-tb-4e90330b6e381e49-v1",
   "examUid": "비상_대수_지수함수와로그함수_익힘책_고2_유사2",
   "sourceArchiveFile": "archive/exams/similar/high/h2/교과서/비상_대수_지수함수와로그함수_익힘책_고2_유사2.js",
-  "expectedSourceBlobSha1": "39fdfdb6b3b9eccc8f6b75fa5abd603382532c92",
+  "expectedSourceBlobSha1": "484fa6c3217f7c718c4a29401fba5a655d6de507",
   "expectedQuestionCount": 29,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -170,7 +170,7 @@
       },
       "sourceQuestionUid": "qid_v1_25291e90726e74db69d08793fc69bffcca65e29a9686e2c2624fadc2b390e01f",
       "mathReview": {
-        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "method": "학생용 발문에 대한 최초 풀이와 교정 후 독립 풀이를 분리해 대조",
         "result": "별도 풀이 대조 기록 있음",
         "revised": false,
         "finalIndependentReview": "대조 기록 있음, 승인 전",
@@ -180,22 +180,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 2,
         "l3": "로그의 뜻",
-        "change": "로그를 지수식으로 해석",
+        "change": "로그의 값으로 양수인 밑 역산",
         "decisiveStep": "로그",
         "round": 2,
         "firstUid": "qid_v1_57d3503311d7f62d62fe8f2aae5d2fcb4ad9e1d57c6381b27b834b65b13120b0",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_대수_지수함수와로그함수_익힘책_고2_유사.js",
-        "otherRoundChange": "밑의 거듭제곱으로 진수 표현",
-        "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "otherRoundChange": "로그의 값으로 양수인 밑 역산",
+        "problemVisual": "EXEMPT — 로그에 필요한 조건을 발문에서 확인할 수 있다.",
+        "solutionVisual": "EXEMPT — 로그 과정을 해설의 식과 설명으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "로그",
-        "goal": "$\\log_5(1/25)$를 간단히 하시오.",
+        "goal": "$\\log_a\\dfrac1{25}=-2$를 만족하는 양수 $a$의 값을 구하시오.",
         "method": "로그",
         "condition": "$\\log_5(1/25)$를 간단히 하시오."
       },
-      "textBindingFingerprint": "20a37a2ad5d4e7c8fce8192c91690e1755c8f0a0f436aac9e15b20ec356343f3"
+      "textBindingFingerprint": "4cc307da12f72744ce41b087236b2cc7d2843d082fe9d2cb06c5ea9050b28213"
     },
     {
       "questionUid": "qid_v1_666d866db6024ca37d3b2700505bf003163087249e0cab612f34be0647542652",
@@ -1444,7 +1444,7 @@
       },
       "sourceQuestionUid": "qid_v1_fb4cad860079eca79db5a1e9569ecb1342908a148069e07fdcbb38373e8adbf0",
       "mathReview": {
-        "method": "세 회차 문항별 별도 풀이 기록과 해설 대조",
+        "method": "학생용 발문에 대한 최초 풀이와 교정 후 독립 풀이를 분리해 대조",
         "result": "별도 풀이 대조 기록 있음",
         "revised": false,
         "finalIndependentReview": "대조 기록 있음, 승인 전",
@@ -1454,22 +1454,22 @@
         "role": "CONFIRMATION",
         "sourceDifficulty": 3,
         "l3": "로그부등식",
-        "change": "로그 부등식을 정수 집합의 원소 개수로 해석",
-        "decisiveStep": "로그방정식·교집합·로그",
+        "change": "로그부등식의 경계가 교집합에서 제외되는 경우",
+        "decisiveStep": "로그부등식·교집합·로그",
         "round": 2,
         "firstUid": "qid_v1_605aab28eacfe18f3e5b86797b983b4ae8afa335b7095bac493fa285fa4e951c",
         "firstFile": "archive/exams/similar/high/h2/교과서/비상_대수_지수함수와로그함수_익힘책_고2_유사.js",
-        "otherRoundChange": "로그 부등식으로 정수 집합 경계 찾기",
-        "problemVisual": "EVIDENCE_DEBT",
-        "solutionVisual": "EVIDENCE_DEBT"
+        "otherRoundChange": "로그부등식의 경계가 교집합에서 제외되는 경우",
+        "problemVisual": "EXEMPT — 로그에 필요한 조건을 발문에서 확인할 수 있다.",
+        "solutionVisual": "EXEMPT — 로그부등식·교집합·로그 과정을 해설의 식과 설명으로 확인할 수 있다."
       },
       "slotBasis": {
         "given": "로그",
-        "goal": "$A=\\{x\\in\\mathbb Z:\\log_2(x+1)\\le k\\}$, $B=\\{1,2,\\ldots,8\\}$일 때 $n(A\\cap B)=3$이 되게 하는 자연수 $k$를 구하시오.",
-        "method": "로그방정식·교집합·로그",
+        "goal": "$A=\\{x\\in\\mathbb Z\\mid x>-1,\\ \\log_2(x+1)<k\\}$, $B=\\{1,2,\\ldots,8\\}$일 때 $n(A\\cap B)=6$이 되도록 하는 자연수 $k$를 구하시오.",
+        "method": "로그부등식·교집합·로그",
         "condition": "$A=\\{x\\in\\mathbb Z:\\log_2(x+1)\\le k\\}$, $B=\\{1,2,\\ldots,8\\}$일 때 $n(A\\cap B)=3$이 되게 하는 자연수 $k$를 구하시오."
       },
-      "textBindingFingerprint": "6c82a3fadba10eb382ebc493e4ab5a6b187f975e65099627ebcbf14377ff386f"
+      "textBindingFingerprint": "a76b1ff3765b104c1078db30e545e74924510ccd02260ace3da08bec5bd60267"
     }
   ]
 }
