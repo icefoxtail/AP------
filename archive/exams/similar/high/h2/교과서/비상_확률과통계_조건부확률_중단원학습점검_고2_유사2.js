@@ -162,10 +162,10 @@ window.questionBank = [
       "조건부확률의 계산과 활용",
       "유사 2회"
     ],
-    "content": "$P(A)=1/2, P(A\\cap B)=1/5, P(A^c\\cap B)=1/10$일 때 P(A|B^c)는?",
+    "content": "두 사건 $A,B$에 대하여 $P(A)=\\dfrac12$, $P(A\\cap B)=\\dfrac15$, $P(A^c\\cap B)=\\dfrac1{10}$이다. $P(A\\mid B^c)$를 구하시오.",
     "choices": [],
-    "answer": "$3/7$",
-    "solution": "$P(A\\cap B^c)=3/10, P(B)=3/10, P(B^c)=7/10$이어서 조건부확률은$3/7$.",
+    "answer": "$\\dfrac37$",
+    "solution": "$P(A\\cap B^c)=\\dfrac12-\\dfrac15=\\dfrac3{10}$이다. $P(B)=\\dfrac15+\\dfrac1{10}=\\dfrac3{10}$이므로 $P(B^c)=\\dfrac7{10}$이다. 따라서 $P(A\\mid B^c)=\\dfrac{3/10}{7/10}=\\dfrac37$이다.",
     "curriculum": "2022",
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-04",

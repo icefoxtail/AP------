@@ -461,10 +461,10 @@ window.questionBank = [
       "벡터의 내적",
       "유사 2회"
     ],
-    "content": "한 변 $6$인 정삼각형 $ABC$의 무게중심 $G$이다. $AB\\cdot AG$와 $GA\\cdot GC$를 구하시오.",
+    "content": "한 변의 길이가 $6$인 정삼각형 $ABC$의 무게중심을 $G$라 하자. $\\overrightarrow{AB}\\cdot\\overrightarrow{AG}$와 $\\overrightarrow{GA}\\cdot\\overrightarrow{GC}$를 각각 구하시오.",
     "choices": [],
     "answer": "$18,-6$",
-    "solution": "$AB\\cdot AG=18. GA=(-3,-\\sqrt{3}), GC=(0,2\\sqrt{3})$이므로 $GA\\cdot GC=-6$.",
+    "solution": "$A(0,0)$, $B(6,0)$, $C(3,3\\sqrt3)$으로 놓으면 $G(3,\\sqrt3)$이다. 따라서 $\\overrightarrow{AB}\\cdot\\overrightarrow{AG}=6\\cdot3+0\\cdot\\sqrt3=18$이다. 또 $\\overrightarrow{GA}=(-3,-\\sqrt3)$, $\\overrightarrow{GC}=(0,2\\sqrt3)$이므로 두 벡터의 내적은 $-6$이다.",
     "curriculum": "2022",
     "standardCourse": "기하",
     "standardUnitKey": "H22-GE-07",

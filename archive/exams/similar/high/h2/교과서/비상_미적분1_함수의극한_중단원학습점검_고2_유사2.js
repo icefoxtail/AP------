@@ -450,10 +450,10 @@ window.questionBank = [
       "극한값 계산",
       "유사 2회"
     ],
-    "content": "$\\lim_{\\theta\\to0+}\\frac{1-\\cos2\\theta}{\\theta\\sin2\\theta}$를 구하시오.",
+    "content": "$t>0$일 때 직선 $y=t(x+1)$과 원 $x^2+y^2=1$의 두 교점을 $B(-1,0)$, $P$라 하자. 점 $P$에서 $x$축에 내린 수선의 발을 $H$라 할 때 $\\lim_{t\\to\\infty}t^2\\cdot BH$를 구하시오.",
     "choices": [],
-    "answer": "$1$",
-    "solution": "$1-\\cos2\\theta=2\\sin^2\\theta$, $\\sin2\\theta=2\\sin\\theta\\cos\\theta$. 식은 $\\frac{\\sin\\theta}{\\theta\\cos\\theta}\\to1$이다.",
+    "answer": "$2$",
+    "solution": "$x^2+t^2(x+1)^2=1$에서 $(x+1)\\{x-1+t^2(x+1)\\}=0$이다. $P$의 $x$좌표는 $-1$이 아니므로 $(1+t^2)(x+1)=2$이다. 따라서 $BH=x+1=\\dfrac2{1+t^2}$이므로 극한값은 $\\lim_{t\\to\\infty}\\dfrac{2t^2}{1+t^2}=2$이다.",
     "curriculum": "2022",
     "standardCourse": "미적분I",
     "standardUnitKey": "H22-M1-01",
