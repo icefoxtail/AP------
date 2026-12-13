@@ -811,8 +811,44 @@ def parse_types_folder_filename(filename, rel_path):
     }
 
 
-def parse_filename(filename, rel_path=""):
+def parse_textbook_similar_filename(base, folder, manifest):
+    # A chapter title can itself contain "단원평가". Only the trailing marker
+    # identifies the similar round, including a separate supplemental paper.
+    match = re.fullmatch(
+        r"([^_/]+)_([^_/]+)_[^_/]+(?:_[^_/]+)+_(고[123])(?:_보충)?_유사[123]?\.js",
+        base,
+    )
+    if not match:
+        return None
+    publisher, course, grade = match.groups()
+    if folder != f"similar/{grade_to_folder(grade)}/교과서":
+        return None
+    publisher = {"동아": "동아출판", "비상": "비상교육"}.get(publisher, publisher)
+    cfg = manifest["folders"].get(f"{publisher}_{course}")
+    if not cfg or cfg["grade"] != grade:
+        return None
+    return {
+        "file": base,
+        "school": cfg["publisher"],
+        "topic": Path(base).stem,
+        "grade": grade,
+        "year": "",
+        "semester": "",
+        "examType": "textbook",
+        "subject": cfg["subject"],
+        "contentType": "교과서 유사",
+    }
+
+
+def parse_filename(filename, rel_path="", textbook_manifest=None):
     base = os.path.basename(filename)
+    folder, _, leaf = normalize_slash(rel_path).rpartition("/")
+    if re.fullmatch(r"similar/high/h[123]/교과서", folder):
+        if leaf != base:
+            return None
+        if textbook_manifest is None:
+            textbook_manifest = load_textbook_manifest(Path(__file__).resolve().parent)
+        return parse_textbook_similar_filename(base, folder, textbook_manifest)
     for parser in (
         parse_eval_type_filename,
         parse_unit_type_filename,
@@ -953,8 +989,8 @@ LEGACY_SOURCE_SUBJECTS = {
 }
 
 
-def parse_source_metadata(filename, rel_path, filepath):
-    meta = parse_filename(filename, rel_path)
+def parse_source_metadata(filename, rel_path, filepath, textbook_manifest=None):
+    meta = parse_filename(filename, rel_path, textbook_manifest)
     if meta and not str(meta.get("subject", "") or "").strip():
         subject = extract_exam_data_subject(filepath) or LEGACY_SOURCE_SUBJECTS.get(
             normalize_slash(rel_path), ""
@@ -1846,12 +1882,13 @@ def build_engine_db():
     runtime_qcount_files = set()
 
     parsed_meta_map = {}
+    textbook_manifest = load_textbook_manifest(archive_dir)
 
     for file_info in all_files:
         filename = file_info["filename"]
         rel_path = file_info["rel_path"]
 
-        meta = parse_source_metadata(filename, rel_path, file_info["abs_path"])
+        meta = parse_source_metadata(filename, rel_path, file_info["abs_path"], textbook_manifest)
         if meta and meta.get("file"):
             meta = normalize_meta_file_path(meta, rel_path)
             parsed_meta_map[rel_path] = meta
@@ -1982,7 +2019,6 @@ def build_engine_db():
     merged_exams.extend(passthrough_previous)
     preserved_count += len(passthrough_previous)
 
-    textbook_manifest = load_textbook_manifest(archive_dir)
     textbook_files, textbook_unmanifested, textbook_duplicates = collect_textbook_js_files(
         exams_path, textbook_manifest
     )

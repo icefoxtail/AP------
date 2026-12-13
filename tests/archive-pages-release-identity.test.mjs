@@ -9,7 +9,7 @@ import crypto from "node:crypto";
 import { createServer } from "node:http";
 import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { buildPagesSite } from "../tools/build-archive-pages-site.mjs";
+import { buildPagesSite, planPagesSite } from "../tools/build-archive-pages-site.mjs";
 import { META_FILE, SHARD_DIR, questionMetadataText, splitMetadataFile } from "../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { computeReleaseIdentity, compareReleaseIdentity, sealReleaseReceipt, validateReleaseIdentity,
   isArchiveValidatorPath, RELEASE_RECEIPT } from "../tools/ci/archive-pages-release-identity.mjs";
@@ -114,6 +114,7 @@ test("student similar-link map is derived from registered catalog bytes, shipped
   f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest));
   const exam = (file, extra) => ({ file, school: "S", grade: "G1", year: 2025, semester: "2", examType: "mid", subject: "math", qCount: 5, identityTitle: path.basename(file, ".js"), ...extra });
   f.put("archive/archive2-similar.js", fs.readFileSync(fileURLToPath(new URL("../archive/archive2-similar.js", import.meta.url)), "utf8"));
+  f.put("archive/data/textbook-source-manifest-v1.json", JSON.stringify({ folders: {} }));
   const catalog = withSet => JSON.stringify({ exams: [exam("original/a/x.js", { contentType: "기출" }),
     ...(withSet ? [exam("similar/a/x_유사.js", { contentType: "유사" })] : [])] });
   f.put("archive/data/archive2-catalog.json", catalog(false));
@@ -129,6 +130,46 @@ test("student similar-link map is derived from registered catalog bytes, shipped
   const written = JSON.parse(fs.readFileSync(path.join(f.root, "_site/archive/data/similar-links-v1.json"), "utf8"));
   assert.deepEqual(written.map, { "original/a/x.js": [["similar/a/x_유사.js", 5]] });
   assert.equal(fs.existsSync(path.join(f.root, "archive/data/similar-links-v1.json")), false, "the generated map is never written into the source tree");
+});
+
+test("Pages binds the separate textbook map to registered source UIDs and all three rounds", async t => {
+  const f = fixture(t);
+  f.manifest.similarLinks = true;
+  f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest));
+  f.put("archive/archive2-similar.js", fs.readFileSync(new URL("../archive/archive2-similar.js", import.meta.url)));
+  f.put("archive/data/textbook-source-manifest-v1.json", JSON.stringify({ folders: { book: {} } }));
+  const source = "textbooks/book/source.js";
+  const uid = "qid_v1_" + crypto.createHash("sha256").update(source + "#1").digest("hex");
+  const exams = [{ file: source, contentType: "교과서", qCount: 1 }];
+  f.put("archive/exams/" + source, "window.questionBank = [{id:1}];");
+  for (const round of ["", "2", "3"]) {
+    const file = "similar/high/h1/교과서/동아_공통수학1_단원_연습_고1_유사" + round + ".js";
+    const question = { id: 1, sourceQid: 1, sourceQuestionUid: uid, sourceTextbookFile: source };
+    f.put("archive/exams/" + file, "window.questionBank = " + JSON.stringify([question]));
+    exams.push({ file, contentType: "교과서 유사", qCount: 1 });
+  }
+  f.put("archive/data/archive2-catalog.json", JSON.stringify({ exams: exams.slice(0, -1) }));
+  f.commit();
+  const incomplete = await f.identity();
+  f.put("archive/data/archive2-catalog.json", JSON.stringify({ exams }));
+  f.commit();
+  const complete = await f.identity();
+  assert.notEqual(complete.packageDigest, incomplete.packageDigest);
+  const report = await buildPagesSite({ sourceRoot: f.root, manifest: f.manifest });
+  const table = "archive/data/textbook-similar-links-v1.json";
+  assert.equal(report.inventory.find(entry => entry.path === table)?.transform, "similar-links");
+  const book = JSON.parse(fs.readFileSync(path.join(f.root, "_site", table), "utf8")).textbookMap[source];
+  assert.deepEqual(book.files, exams.slice(1).map(row => [row.file]));
+  assert.equal(Buffer.from(book.uids, "base64").toString("hex"), uid.slice(7));
+  assert.equal(fs.existsSync(path.join(f.root, table)), false);
+  const preparedPlan = planPagesSite({ sourceRoot: f.root, manifest: f.manifest });
+  const generated = preparedPlan.entries.find(entry => entry.path === table);
+  assert.ok(generated.similarLinkInputs.includes("archive/exams/" + source));
+  for (const row of exams.slice(1)) assert.ok(generated.similarLinkInputs.includes("archive/exams/" + row.file));
+  generated.similarLinkInputs = [...generated.similarLinkInputs, "archive/exams/unregistered.js"];
+  await assert.rejects(computeReleaseIdentity({
+    sourceRoot: f.root, registeredMainSHA: f.git("rev-parse", "HEAD"), preparedPlan,
+  }), /similar-link projection has an input outside/);
 });
 
 test("teacher home exam list is derived from the registered catalog's exam rows, shipped, and changes the package identity", async t => {
