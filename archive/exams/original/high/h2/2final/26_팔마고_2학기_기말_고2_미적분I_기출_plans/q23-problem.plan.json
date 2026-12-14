@@ -1,0 +1,130 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "구간별 다항함수 그래프에 구체식을 드러내지 않고 y=f(x) 표시 및 무리수 눈금 ±√3 조판",
+  "manualException": "palma26-calc-final-q23",
+  "spec": {
+    "base": {
+      "caption": "가로좌표가 −√3, √3인 두 점에서 꺾이는 함수의 그래프.",
+      "accessibilityDescription": "가로좌표가 −√3, √3인 두 점에서 꺾이는 함수의 그래프.",
+      "capability": "piecewise-polynomial-spike-v1",
+      "graphPlan": {
+        "family": "piecewise-polynomial",
+        "pieces": [
+          {
+            "coefficients": [
+              "-3",
+              "-2",
+              "1"
+            ]
+          },
+          {
+            "coefficients": [
+              "3",
+              "-2",
+              "-1"
+            ]
+          },
+          {
+            "coefficients": [
+              "-3",
+              "-2",
+              "1"
+            ]
+          }
+        ],
+        "breakpoints": [
+          {
+            "x": "-sqrt(3)",
+            "y": "2*sqrt(3)"
+          },
+          {
+            "x": "sqrt(3)",
+            "y": "-2*sqrt(3)"
+          }
+        ],
+        "requiredPoints": [
+          {
+            "x": "-sqrt(3)",
+            "y": "2*sqrt(3)",
+            "id": "A",
+            "marker": "NONE"
+          },
+          {
+            "x": "sqrt(3)",
+            "y": "-2*sqrt(3)",
+            "id": "B",
+            "marker": "NONE"
+          },
+          {
+            "x": "-1",
+            "y": "4",
+            "id": "C",
+            "marker": "NONE"
+          },
+          {
+            "x": "4",
+            "y": "5",
+            "id": "D",
+            "marker": "NONE"
+          }
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        },
+        "domain": [
+          -2.4,
+          4.4
+        ],
+        "viewport": [
+          -3,
+          5,
+          -5,
+          8
+        ],
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "overlays": {
+          "points": [
+            {
+              "id": "P",
+              "x": "-sqrt(3)",
+              "y": "2*sqrt(3)",
+              "unnamed": true
+            },
+            {
+              "id": "Q",
+              "x": "sqrt(3)",
+              "y": "-2*sqrt(3)",
+              "unnamed": true
+            },
+            {
+              "id": "O",
+              "x": "0",
+              "y": "0"
+            }
+          ],
+          "guides": [
+            {
+              "id": "guide0",
+              "from": "P",
+              "axis": "x"
+            },
+            {
+              "id": "guide1",
+              "from": "Q",
+              "axis": "x"
+            }
+          ]
+        }
+      },
+      "figureRole": "problem"
+    },
+    "curveLabel": "y=f(x)",
+    "ticks": [
+      "-sqrt(3)",
+      "sqrt(3)"
+    ]
+  }
+}
