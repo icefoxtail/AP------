@@ -24,12 +24,18 @@ const drawerSource = ui.match(/function buildDrawerMenu\([^)]*\) \{[\s\S]*?\n\}/
 assert(drawerSource, 'The sidebar menu renderer should exist');
 const buildDrawerMenu = vm.runInNewContext(`(${drawerSource[0]})`, {
   drawerItem: (_icon, label) => label,
-  drawerSection: () => ''
+  drawerSection: () => '',
+  drawerIcon: () => ''
 });
-const sidebar = (role, showOperations) => buildDrawerMenu(role, showOperations).split('\n').map(row => row.trim()).filter(Boolean);
-assert.strictEqual(sidebar('teacher', true).at(-1), '운영 대시보드');
-assert(!sidebar('teacher', false).includes('운영 대시보드'));
-assert(!sidebar('admin', true).includes('운영 대시보드'));
+const teacherSidebar = buildDrawerMenu('teacher', true).trim();
+const operationsLink = teacherSidebar.match(/<a\b[^>]*data-nav="operations"[^>]*>[\s\S]*?<\/a>$/);
+assert(operationsLink, 'the operations link belongs at the end of the teacher sidebar');
+assert.match(operationsLink[0], /href="\?workspace=operations"/);
+assert.match(operationsLink[0], /target="_blank"/);
+assert.match(operationsLink[0], /rel="noopener"/);
+assert.doesNotMatch(operationsLink[0], /onclick|window\.open/);
+assert(!buildDrawerMenu('teacher', false).includes('운영 대시보드'));
+assert(!buildDrawerMenu('admin', true).includes('운영 대시보드'));
 assert(!teacherDashboard.includes('운영 대시보드'));
 
 console.log('teacher-dashboard-drawer regression test passed');

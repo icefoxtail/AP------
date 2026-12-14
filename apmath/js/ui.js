@@ -1491,7 +1491,11 @@ function buildDrawerMenu(roleKey, showOperations = false) {
         ${drawerSection('지원')}
         ${drawerItem('sync', '시스템 동기화', "closeAppDrawer(); drawerMark('sync'); openOperationMenu();", '', 'sync')}
         ${drawerItem('manual', '사용설명서', "closeAppDrawer(); openManualCenter();")}
-        ${showOperations ? drawerItem('manage', '운영 대시보드', "closeAppDrawer(); window.open('?workspace=operations', '_blank', 'noopener');", '', 'operations') : ''}
+        ${showOperations ? `
+            <a class="drw-item" data-nav="operations" href="?workspace=operations" target="_blank" rel="noopener" aria-label="운영 대시보드" title="운영 대시보드">
+                <span class="drw-icon" aria-hidden="true">${drawerIcon('manage')}</span>
+                <span class="drw-label">운영 대시보드</span>
+            </a>` : ''}
     `;
 }
 
