@@ -140,7 +140,7 @@
     "reviewedExam_w2-closeout-jeil-h1-1final-template-3uids-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-closeout-jeil-h1-1final-template-3uids-20261212.json"
   },
   "counts": {
-    "records": 1551,
+    "records": 1554,
     "finalL3": 1159,
     "finalL4": 1049,
     "explicitL3Hold": 11,
@@ -149,11 +149,11 @@
     "difficultyHold": 61,
     "sourceHold": 0,
     "explicitHold": 130,
-    "defaultSelectable": 1268,
+    "defaultSelectable": 1271,
     "runtimeSelectable": 650,
-    "automaticEligibleExpected": 1109,
+    "automaticEligibleExpected": 1112,
     "catalogUidDirectJoin": 1170,
-    "taxonomyRows": 241,
+    "taxonomyRows": 242,
     "l3ProblemTypeCount": 32,
     "l4TemplateCount": 61,
     "crossConceptReferenceCount": 233,
@@ -1130,7 +1130,7 @@
       "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 8
+      "supportingItemCount": 10
     },
     {
       "curriculumKey": "2015",
@@ -1287,6 +1287,19 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 3
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "근과 계수의 관계",
+      "L4": "근에서 방정식",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_ROOT_COEFFICIENT_RELATION_EQUATION",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
     },
     {
       "curriculumKey": "2015",
@@ -39959,6 +39972,78 @@
       "selectabilityReasonCodes": []
     },
     {
+      "questionUid": "qid_v1_5672c987b1afb7bf9717d03d7dd27d30e8d9de73bb0dba72f04d42f36a4527f8",
+      "sourceArchiveFile": "similar/high/h1/1mid/22_제일고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "sourceFingerprint": "63a888e032090223f2d1f2a75f6d2140400a49fb3c84dd78ae05a5f159c88e52",
+      "contentFingerprint": "475de18b15a4d4ed29d1091cb802d6f2ff8984c364742195648798184b0184c4",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-04",
+      "standardUnit": "",
+      "subUnitKey": "H15-SA-04-COMPLEX_ROOT",
+      "subUnit": "",
+      "conceptClusterKey": "H15-SA-04-COMPLEX_ROOT",
+      "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
+      "crossConceptKeys": [
+        "CC_COMPLEX_CONJUGATE_PROPERTIES",
+        "CC_CUBIC_OMEGA_PROPERTIES"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-5672c987b1afb7bf-9424571b4b91d0d6243fce3b",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2015",
+      "courseKey": "수학(상)",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "primaryMethod": "$u^2+u+1=0$, $u^3=1$, $u+\\overline{u}=-1$, $u\\overline{u}=1$을 이용해 ㄱ, ㄴ, ㄷ을 검증한다.",
+      "decisiveStep": "ㄷ이 $\\dfrac{2-1}{1-1+1}=1\\neq -1$임을 확인해 ㄱ, ㄴ만 옳음을 구한다.",
+      "curriculumKey": "2015",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "복소수 조건과 방정식",
+      "L4": "켤레근과 방정식의 근",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-5672c987b1afb7bf-9424571b4b91d0d6243fce3b.json"
+      ],
+      "sourceIdentity": "similar/high/h1/1mid/22_제일고_1학기_중간_고1_유사2.js#6",
+      "approvedSourceFingerprint": "63a888e032090223f2d1f2a75f6d2140400a49fb3c84dd78ae05a5f159c88e52",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_56895e558f5718d88f9e4bd396feeb5f1cd32c1f524c8c10d02a451ed2ede46c",
       "sourceArchiveFile": "original/high/h1/1mid/24_한영고_1학기_중간_고1_기출.js",
       "sourceOrdinal": 7,
@@ -61147,6 +61232,75 @@
       ]
     },
     {
+      "questionUid": "qid_v1_8668fc154176ed6b25389ca2e77f0efb7e515b5cc0dd3f3962e76f5332a21d15",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_매산여고_1학기_중간_고1_유사.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "902bf368a69122289b03a1572e769525e9240cb95e9d839f7fbb15cbbd7447e3",
+      "contentFingerprint": "29ba110346944f64e8c9a794ba8ac3cd3283504460739e1ef63c2f7de9cee360",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-04",
+      "standardUnit": "복소수",
+      "subUnitKey": "H15-SA-04-COMPLEX_ROOT",
+      "subUnit": "복소수와 이차방정식",
+      "conceptClusterKey": "H15-SA-04-COMPLEX_ROOT",
+      "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "templateKey": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-8668fc154176ed6b-20ace3a8a6bf00082430ad62",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2015",
+      "courseKey": "수학(상)",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "하",
+      "primaryMethod": "다른 한 근이 $2+3i$임을 이용해 근과 계수의 관계로 $a=-4, b=13$을 구한다.",
+      "decisiveStep": "$b-a=13-(-4)=17$을 계산한다.",
+      "curriculumKey": "2015",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "복소수 조건과 방정식",
+      "L4": "켤레근과 방정식의 근",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-8668fc154176ed6b-20ace3a8a6bf00082430ad62.json"
+      ],
+      "sourceIdentity": "similar/high/h1/1mid/23_매산여고_1학기_중간_고1_유사.js#4",
+      "approvedSourceFingerprint": "902bf368a69122289b03a1572e769525e9240cb95e9d839f7fbb15cbbd7447e3",
+      "legacyLevel": "하",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_877f321e0c82fadff77c06c9dce8e90c89289a2c395dbaa92ddae52c53f1ca0c",
       "sourceArchiveFile": "original/high/h1/1mid/26_팔마고_1학기_중간_고1_기출_c.js",
       "sourceOrdinal": 7,
@@ -77786,6 +77940,75 @@
         "sourceQuestionNo": "19"
       },
       "selectabilityReasonCodes": []
+    },
+    {
+      "questionUid": "qid_v1_aa99ae0d32a00dd640053dcb08a169f95676a5ae087217984b424ffb00549c8c",
+      "sourceArchiveFile": "similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사2.js",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "sourceFingerprint": "d2046c18a4f5af31d95342667b1d674cf25083b01d3bcf69fa23d8a121b2f2fb",
+      "contentFingerprint": "587faaa5179b21352fadfa85f69d60cd11ef2fe0f0e9ef9c4d3fc1749d767dbc",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-06",
+      "standardUnit": "이차방정식의 근과 계수",
+      "subUnitKey": "H15-SA-06-ROOT_CONDITION",
+      "subUnit": "근과 계수의 조건",
+      "conceptClusterKey": "H15-SA-07-EQUATION_APPLICATION",
+      "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+      "templateKey": "TPL_H1_ROOT_COEFFICIENT_RELATION_EQUATION",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "registered_main_merge"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-aa99ae0d32a00dd6-2aaf2566939df1e776ddf1e1",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "curriculum": "2015",
+      "courseKey": "수학(상)",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "상",
+      "primaryMethod": "$\\alpha+\\beta=a+1$, $\\alpha\\beta=2(a+1)$에서 $a+1$을 소거해 $(\\alpha-2)(\\beta-2)=4$를 푼다.",
+      "decisiveStep": "자연수 해 $(\\alpha, \\beta)=(3, 6), (4, 4)$만 유효함을 확인해 $a=8, 7$의 합 $15$를 구한다.",
+      "curriculumKey": "2015",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "근과 계수의 관계",
+      "L4": "근에서 방정식",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-aa99ae0d32a00dd6-2aaf2566939df1e776ddf1e1.json"
+      ],
+      "sourceIdentity": "similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사2.js#16",
+      "approvedSourceFingerprint": "d2046c18a4f5af31d95342667b1d674cf25083b01d3bcf69fa23d8a121b2f2fb",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_aa9b1edf5ef18fc25871970c6be5b070c6d02782922de67ee025afb9159735d4",
@@ -115964,7 +116187,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1551,
+    "records": 1554,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
@@ -116250,7 +116473,7 @@
       },
       {
         "key": "PT_H1_COMPLEX_CONDITION_EQUATION",
-        "count": 47,
+        "count": 49,
         "questionUids": [
           "qid_v1_0100e7cb6bdbd0161019fb1f8b070e89133c43ee744bbdf80dc4024bbf985f67",
           "qid_v1_060d2bfb5f484e724a6f0490b6dd25d379a441528dab5e5944fc3eac738612ad",
@@ -116269,6 +116492,7 @@
           "qid_v1_39a4409b1e8759d5b558fccae38e0ef9b76c2358e040e4101b52e5be1df01a99",
           "qid_v1_43557a454937727c0bddf49de4ff3d047fa13a76fb0d158043ede8983ef2b74a",
           "qid_v1_47b0b11614bbfea49b2470257683cf2cf01c6392a0f4f3469a52344a554f66aa",
+          "qid_v1_5672c987b1afb7bf9717d03d7dd27d30e8d9de73bb0dba72f04d42f36a4527f8",
           "qid_v1_5e85377e3fb6be51904c114d3b0c2340c6fa9344fa07963ba53e4e343c7e8cdf",
           "qid_v1_5fb6d31160027308fc0bdf581a6bde350bd265e9c6446ad8c31b656b9fe36a23",
           "qid_v1_6525144e8b334ed4f0a66f1105803a384aec3837ffa56daee9792965a36fb88e",
@@ -116277,6 +116501,7 @@
           "qid_v1_79dc5d371de9c83631453c8041b3b678bdb8960a92ef764716906f1a9c3ed3bb",
           "qid_v1_7e6b7239490946195cdfd044f6118c23149e8a203f93a5016982d3e77a58a66d",
           "qid_v1_85e2b7fb620522bdf7767e4c4435bfbc27e66f0462a94db49caff5c2468f944a",
+          "qid_v1_8668fc154176ed6b25389ca2e77f0efb7e515b5cc0dd3f3962e76f5332a21d15",
           "qid_v1_877f321e0c82fadff77c06c9dce8e90c89289a2c395dbaa92ddae52c53f1ca0c",
           "qid_v1_9099afe0b77fd683b30d69fc5eb0f2dd17c040d3387ee1a5a27e1f89f6480eaa",
           "qid_v1_9439284078f78a744a15a37f8d2774502f6780b38a7358c6371a425f1b3ac08d",
@@ -117632,7 +117857,7 @@
       },
       {
         "key": "PT_H1_ROOT_COEFFICIENT_RELATION",
-        "count": 64,
+        "count": 65,
         "questionUids": [
           "qid_v1_029992844f56de4daa8c6ebc8e7faade386ad5018852e93e48ae7a57b1767a60",
           "qid_v1_0d1a77b9199789f072c5c666d703b080da9d0b510596aff33d499d37fee1fac0",
@@ -117684,6 +117909,7 @@
           "qid_v1_a57b8b12863cbfa985d5bd05ec38b75b0ec3df472b384a8daa123ff1deed1b84",
           "qid_v1_a8a020699659ae2cdc4d19b266fd1ed2cb695dc3fb69da50052ab942b4d70ca3",
           "qid_v1_a947c5e744a86fbb6c2f69c9fa9a1a203744e738210833c0252bb68225c49153",
+          "qid_v1_aa99ae0d32a00dd640053dcb08a169f95676a5ae087217984b424ffb00549c8c",
           "qid_v1_ab7dc64db81bbd7ef0c90a3adf207efeada2c9348d1a6b08b079def02d16e1cd",
           "qid_v1_afeda2f814aeaee65914010a03a6d75a4d56dbf678dc59d5edd52d0103818ebc",
           "qid_v1_b6607d1d3fc6b8dc2a18bf739c3a4bbe67721cbcba5795228ddc4fd941bb7ff9",
@@ -118027,7 +118253,7 @@
       },
       {
         "key": "TPL_H1_COMPLEX_CONJUGATE_ROOT_EQUATION",
-        "count": 28,
+        "count": 30,
         "questionUids": [
           "qid_v1_0100e7cb6bdbd0161019fb1f8b070e89133c43ee744bbdf80dc4024bbf985f67",
           "qid_v1_060d2bfb5f484e724a6f0490b6dd25d379a441528dab5e5944fc3eac738612ad",
@@ -118038,12 +118264,14 @@
           "qid_v1_2804947c80dd27b859a5f9f0075e342c43cf3b0533db9443dbfc8f8571d54f38",
           "qid_v1_2bc009fbdb5d5a9fe56c5bbdeaba20701587035f28da5c004aab4ce9db4a29b3",
           "qid_v1_47b0b11614bbfea49b2470257683cf2cf01c6392a0f4f3469a52344a554f66aa",
+          "qid_v1_5672c987b1afb7bf9717d03d7dd27d30e8d9de73bb0dba72f04d42f36a4527f8",
           "qid_v1_5e85377e3fb6be51904c114d3b0c2340c6fa9344fa07963ba53e4e343c7e8cdf",
           "qid_v1_5fb6d31160027308fc0bdf581a6bde350bd265e9c6446ad8c31b656b9fe36a23",
           "qid_v1_6c5db5fc28d081633ce9bb498ca02102b2ec9ddaa23fe2417f2d1c30d819df41",
           "qid_v1_759cdf7a120dd631a98e551ebc94c22c7f143aaeb34d8316181440800021313d",
           "qid_v1_7e6b7239490946195cdfd044f6118c23149e8a203f93a5016982d3e77a58a66d",
           "qid_v1_85e2b7fb620522bdf7767e4c4435bfbc27e66f0462a94db49caff5c2468f944a",
+          "qid_v1_8668fc154176ed6b25389ca2e77f0efb7e515b5cc0dd3f3962e76f5332a21d15",
           "qid_v1_9099afe0b77fd683b30d69fc5eb0f2dd17c040d3387ee1a5a27e1f89f6480eaa",
           "qid_v1_9439284078f78a744a15a37f8d2774502f6780b38a7358c6371a425f1b3ac08d",
           "qid_v1_970e0c3a30da4ed13ad348f5b26e1102e7d64daadfc558fb443e752a02c0bb61",
@@ -119346,6 +119574,13 @@
         ]
       },
       {
+        "key": "TPL_H1_ROOT_COEFFICIENT_RELATION_EQUATION",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_aa99ae0d32a00dd640053dcb08a169f95676a5ae087217984b424ffb00549c8c"
+        ]
+      },
+      {
         "key": "TPL_H1_SELECTION_AND_ADJACENT_ARRANGEMENT_CASES",
         "count": 1,
         "questionUids": [
@@ -119877,8 +120112,9 @@
       },
       {
         "key": "CC_COMPLEX_CONJUGATE_PROPERTIES",
-        "count": 3,
+        "count": 4,
         "questionUids": [
+          "qid_v1_5672c987b1afb7bf9717d03d7dd27d30e8d9de73bb0dba72f04d42f36a4527f8",
           "qid_v1_5fb6d31160027308fc0bdf581a6bde350bd265e9c6446ad8c31b656b9fe36a23",
           "qid_v1_640b37031a06d1d952a711ce783a9e896d575b0c4c2f29e3a243428378287709",
           "qid_v1_8c70290e30846f36503922bd07c55b66a07f2e7d009ea5d7b58b15760525e63b"
@@ -120087,8 +120323,9 @@
       },
       {
         "key": "CC_CUBIC_OMEGA_PROPERTIES",
-        "count": 2,
+        "count": 3,
         "questionUids": [
+          "qid_v1_5672c987b1afb7bf9717d03d7dd27d30e8d9de73bb0dba72f04d42f36a4527f8",
           "qid_v1_c4ac4bc166c9ece91a58e9e6ba4accfa5a5ec89fa8badd6a02292f64df41036c",
           "qid_v1_f3e382415072847c00e2f2c1ce2965b61adfcaeaaf4a60bea1dc7925ef5927c3"
         ]
