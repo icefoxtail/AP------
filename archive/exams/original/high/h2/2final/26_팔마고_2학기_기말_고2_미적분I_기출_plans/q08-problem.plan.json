@@ -1,0 +1,147 @@
+{
+  "caption": "속도 그래프는 (0, 0), (2, 2), (4, −2), (6, 2), (9, 0)을 차례로 이은 꺾은선이다.",
+  "accessibilityDescription": "속도 그래프는 (0, 0), (2, 2), (4, −2), (6, 2), (9, 0)을 차례로 이은 꺾은선이다.",
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "6",
+          "-2"
+        ]
+      },
+      {
+        "coefficients": [
+          "-10",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "6",
+          "-2/3"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "2"
+      },
+      {
+        "x": "4",
+        "y": "-2"
+      },
+      {
+        "x": "6",
+        "y": "2"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "x": "2",
+        "y": "2",
+        "id": "A",
+        "marker": "NONE"
+      },
+      {
+        "x": "4",
+        "y": "-2",
+        "id": "B",
+        "marker": "NONE"
+      },
+      {
+        "x": "6",
+        "y": "2",
+        "id": "C",
+        "marker": "NONE"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        9
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      9
+    ],
+    "viewport": [
+      -1,
+      10,
+      -3,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "y": [
+        -2,
+        2
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "6",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "guide0",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "guide1",
+          "from": "Q",
+          "axis": "BOTH"
+        },
+        {
+          "id": "guide2",
+          "from": "R",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem"
+}

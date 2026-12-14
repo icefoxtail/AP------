@@ -1,0 +1,75 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "구간별 다항함수 그래프에 구체식을 드러내지 않고 y=f(x) 표시",
+  "manualException": "palma26-calc-final-q22",
+  "spec": {
+    "base": {
+      "caption": "원점을 지나고 양의 실수 α에서 가로축에 접하는 삼차함수의 그래프.",
+      "accessibilityDescription": "원점을 지나고 양의 실수 α에서 가로축에 접하는 삼차함수의 그래프.",
+      "capability": "piecewise-polynomial-spike-v1",
+      "graphPlan": {
+        "family": "piecewise-polynomial",
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "9",
+              "-6",
+              "1"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "requiredPoints": [
+          {
+            "x": "1",
+            "y": "4",
+            "id": "A",
+            "marker": "NONE"
+          },
+          {
+            "x": "3",
+            "y": "0",
+            "id": "B",
+            "marker": "NONE"
+          },
+          {
+            "x": "-1/4",
+            "y": "-169/64",
+            "id": "C",
+            "marker": "NONE"
+          }
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        },
+        "domain": [
+          -0.5,
+          4.5
+        ],
+        "viewport": [
+          -1,
+          5,
+          -4,
+          6
+        ],
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "axisScale": {
+          "x": 2,
+          "y": 1
+        },
+        "axisTickLabels": {
+          "x": {
+            "3": "α"
+          }
+        }
+      },
+      "figureRole": "problem"
+    },
+    "curveLabel": "y=f(x)",
+    "origin": "O"
+  }
+}

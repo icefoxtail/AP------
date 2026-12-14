@@ -1,0 +1,30 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "반구 그릇 APEX_DOWN에 LEVEL 수면 표시",
+  "manualException": "palma26-calc-final-q12",
+  "spec": {
+    "base": {
+      "caption": "반지름이 12 cm인 반구 모양의 그릇과 입구의 반지름.",
+      "accessibilityDescription": "반지름이 12 cm인 반구 모양의 그릇과 입구의 반지름.",
+      "capability": "solid-figure-v1",
+      "unit": "cm",
+      "solids": [
+        {
+          "kind": "HEMISPHERE",
+          "orientation": "APEX_DOWN",
+          "radius": 12
+        }
+      ],
+      "dims": [
+        {
+          "radius": "center"
+        }
+      ],
+      "figureRole": "problem"
+    },
+    "section": {
+      "kind": "LEVEL",
+      "at": "1/4"
+    }
+  }
+}

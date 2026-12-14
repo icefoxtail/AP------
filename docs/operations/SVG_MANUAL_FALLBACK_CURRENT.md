@@ -213,3 +213,12 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 - 모든 plan은 `ENGINE_CAPABILITY_PENDING`과 `neededCapability`를 유지한다. SVG 마커는 `data-manual-exception="gpt-pro-high2-20261207"`다. 공식 스타일 증거는 `ARCHIVE_BOUND` SVG의 축·곡선·보조선 규격 및 27.2px 수식 윤곽이다.
 - 실제 `archive/engine.html`의 390px 시험지/해설 화면 6회와 높이 240·280px 제한 화면을 확인했다. 작성 에이전트와 부모 에이전트가 세 해설 그림을 직접 보아 수식·점·경계·범례와 문제/해설 분리를 확인했다. 엔진 기능 PASS나 운영 등록을 의미하지 않는다.
 - 원본 SVG SHA256, 정확한 수학 spec, 실패 결과, 스타일 증거, 실제 화면·판정 원장은 최종 인계 증거 묶음의 `audit/high2/manual-svg-entries.json`에 보존한다. 원격 학생 배포와 main 병합은 이 작업 범위에 포함하지 않는다.
+
+## 2026-12-14 팔마고 고2 미적분I 2학기 기말
+
+기출과 유사 1~3은 아래 문제 그림을 공유한다. JS는 `archive/exams/{original,similar}/high/h2/2final/26_팔마고_2학기_기말_고2_미적분I_{기출,유사,유사2,유사3}.js`에 있다. 아래 NN은 문항 번호다.
+
+- plan은 `archive/exams/original/high/h2/2final/26_팔마고_2학기_기말_고2_미적분I_기출_plans/qNN-problem.plan.json`이다.
+- SVG는 `archive/assets/images/26_팔마고_2학기_기말_고2_미적분I_기출/qNN.svg`이다. 수동 보완 ID는 `palma26-calc-final-qNN`이다.
+- 05·22·23 P는 AP_GRAPH_PRINT_V1_1_DRAFT의 그래프에 식을 노출하지 않는 함수 이름을 보완했다. 23에는 무리수 좌표 ±√3을 추가했다. 12 P는 아래로 놓인 반구 안의 수면과 높이 방향을 보완했다.
+- Chromium에서 극점·접점·분기점·반지름과 라벨 간격을 대조했다. 05의 곡선과 함수 라벨을 분리하고 23의 우측 가지를 연장했다. manualSvgStatus=RENDERED_AND_LINKED, engineCapabilityStatus=PENDING. 08은 엔진 출력이다.
