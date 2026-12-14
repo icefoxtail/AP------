@@ -140,7 +140,7 @@
     "reviewedExam_w2-closeout-jeil-h1-1final-template-3uids-20261212": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/w2-closeout-jeil-h1-1final-template-3uids-20261212.json"
   },
   "counts": {
-    "records": 1558,
+    "records": 1559,
     "finalL3": 1159,
     "finalL4": 1049,
     "explicitL3Hold": 11,
@@ -149,11 +149,11 @@
     "difficultyHold": 61,
     "sourceHold": 0,
     "explicitHold": 130,
-    "defaultSelectable": 1275,
+    "defaultSelectable": 1276,
     "runtimeSelectable": 650,
-    "automaticEligibleExpected": 1116,
+    "automaticEligibleExpected": 1117,
     "catalogUidDirectJoin": 1170,
-    "taxonomyRows": 242,
+    "taxonomyRows": 243,
     "l3ProblemTypeCount": 32,
     "l4TemplateCount": 61,
     "crossConceptReferenceCount": 233,
@@ -1118,6 +1118,19 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 22
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "복소수 조건과 방정식",
+      "L4": "음수 근호 조건",
+      "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "templateKey": "TPL_H1_COMPLEX_CONDITION_EQUATION_SIGN",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
     },
     {
       "curriculumKey": "2015",
@@ -68840,7 +68853,7 @@
         "template": "approved_direct_judgment",
         "difficulty": "source_unreviewed"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-970b977f3fee6cdc-ad9caa866941bf814e7ad61d",
+      "metadataRevision": "archive-main-merge-meta-v1:main-970b977f3fee6cdc-82156fabd9c7f6566e79635b",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
@@ -68897,7 +68910,7 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "H1_FOUNDATION",
-      "metaFoundationPackVersion": "1.0.14",
+      "metaFoundationPackVersion": "1.0.16",
       "metadataRegistrationStatus": "REGISTERED",
       "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
       "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
@@ -68906,7 +68919,8 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-970b977f3fee6cdc-ad9caa866941bf814e7ad61d.json"
+        ".archive-meta-register/auto/receipts/main-970b977f3fee6cdc-ad9caa866941bf814e7ad61d.json",
+        ".archive-meta-register/auto/receipts/main-970b977f3fee6cdc-82156fabd9c7f6566e79635b.json"
       ],
       "sourceIdentity": "original/high/h1/1mid/19_복성고_1학기_중간_고1_기출.js#16",
       "approvedSourceFingerprint": "07a2c008d3c462cd3ae77f6a2a1912bc40c605e8ee425c0ef79523fe2a1d9f85",
@@ -69492,6 +69506,115 @@
       "sourceIdentity": "similar/high/h1/1final/25_금당고_1학기_기말_고1_확인.js#4",
       "approvedSourceFingerprint": "7b7d8ada6f332c1e641169c809789bab564c57a36bf8af9ae392cd7bd08bb655",
       "legacyLevel": "하",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a",
+      "sourceArchiveFile": "original/high/h1/1mid/22_효천고_1학기_중간_고1_기출.js",
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "sourceFingerprint": "637f65d681ef99670662ecdd05c6951f0cad75ca630334eefa276d378e6bccb2",
+      "contentFingerprint": "e3f65218b2fb1a6a6d7f4d41ad76d61cabaed4668a06167b63454f9f258374f9",
+      "standardCourse": "수학(상)",
+      "standardUnitKey": "H15-SA-04",
+      "standardUnit": "복소수",
+      "subUnitKey": "H15-SA-04-COMPLEX_ROOT",
+      "subUnit": "허수의 제곱근",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_H1_COMPLEX_CONDITION_EQUATION",
+      "templateKey": "TPL_H1_COMPLEX_CONDITION_EQUATION_SIGN",
+      "crossConceptKeys": [
+        "CC_RADICAL_EXPRESSION"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER",
+        "COND_RANGE"
+      ],
+      "integrationPattern": "CASE_BRANCH",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-98eacdf7fb55c083-0aa0ab83e798aaf678bb13ab",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-a6873316a20d-cf94c8a4",
+        "judge": "dots",
+        "rationale": "제곱근 내부 부호별로 i를 도입해 곱과 몫의 음의 부호가 성립하는 구간과 경계를 나눈다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "수학(상)",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1cd5b99a4a697d7d44dbe337ce47660fd060619dcc7af1f7ec3cd02d9e52dff7",
+        "judgedContentFingerprint": "e3f65218b2fb1a6a6d7f4d41ad76d61cabaed4668a06167b63454f9f258374f9",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "708190ec67255db593871eb866e23917a4e0a25784d795a470b296bb2df3325d",
+        "resultSource": {
+          "branch": "data/type-judgment-d-20261116",
+          "commit": "87ebdf34a3743d53139ab94aae2312e0e6c71274",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-d/h1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-a6873316a20d-cf94c8a4.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+          "templateKey": null,
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "수학(상)",
+      "L1": "방정식과 부등식",
+      "L2": "이차방정식",
+      "L3": "복소수 조건과 방정식",
+      "L4": "음수 근호 조건",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "H1_FOUNDATION",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-98eacdf7fb55c083-0aa0ab83e798aaf678bb13ab.json"
+      ],
+      "sourceIdentity": "original/high/h1/1mid/22_효천고_1학기_중간_고1_기출.js#14",
+      "approvedSourceFingerprint": "637f65d681ef99670662ecdd05c6951f0cad75ca630334eefa276d378e6bccb2",
+      "legacyLevel": "중",
       "runtimeSelectable": true
     },
     {
@@ -116465,7 +116588,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1558,
+    "records": 1559,
     "problemTypes": [
       {
         "key": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
@@ -116751,7 +116874,7 @@
       },
       {
         "key": "PT_H1_COMPLEX_CONDITION_EQUATION",
-        "count": 53,
+        "count": 54,
         "questionUids": [
           "qid_v1_0100e7cb6bdbd0161019fb1f8b070e89133c43ee744bbdf80dc4024bbf985f67",
           "qid_v1_060d2bfb5f484e724a6f0490b6dd25d379a441528dab5e5944fc3eac738612ad",
@@ -116786,6 +116909,7 @@
           "qid_v1_9439284078f78a744a15a37f8d2774502f6780b38a7358c6371a425f1b3ac08d",
           "qid_v1_954130017f67b3b844f0df0509477cf0f292e192424c70a3ac9d882c3ff5e878",
           "qid_v1_970e0c3a30da4ed13ad348f5b26e1102e7d64daadfc558fb443e752a02c0bb61",
+          "qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a",
           "qid_v1_a046402ed2ae2a08556fa8f7e80186cb79ad93567ab00b09ec001f82ba81c340",
           "qid_v1_a1327b9c05a0fe857359d3e91769459a9b1ca0ada86c7ca6e93d03ce395322cb",
           "qid_v1_a458ea446717717f82aad05ae872dfa085172b9e83693a5118c09c1218b14f53",
@@ -118495,6 +118619,13 @@
           "qid_v1_ed68f31ac0a0a74ce8358d2f2342100ba8a8fb6a01745c77c2a159685e648c50",
           "qid_v1_f3739243da065ef2ab2c749807c9a56e8cc858a7edf7c46e744521a154ed5ece",
           "qid_v1_f58d95568660a763da3c15f14aedc897d5f9575e5b9761527e6a25647e671314"
+        ]
+      },
+      {
+        "key": "TPL_H1_COMPLEX_CONDITION_EQUATION_SIGN",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a"
         ]
       },
       {
@@ -121969,9 +122100,10 @@
       },
       {
         "key": "CC_RADICAL_EXPRESSION",
-        "count": 4,
+        "count": 5,
         "questionUids": [
           "qid_v1_6c39508cf6db461e083adf26bdc3235ff29ed4f203f9635079dfbdf05b2f7ee7",
+          "qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a",
           "qid_v1_d37c437a975315152de253ce3d3a5bf93c8096ee0ce1822478b6e3effbb12d68",
           "qid_v1_e284560c40ababd62313e6adbc8ae598c98a337bb2e43006f684a08ecbec3046",
           "qid_v1_e30c45d4a3d6bfb3f01220ea02fd476ab610736dd0d38038c7cd5927e428969a"
@@ -122526,7 +122658,7 @@
     "conditions": [
       {
         "key": "COND_INTEGER",
-        "count": 144,
+        "count": 145,
         "questionUids": [
           "qid_v1_001962b3c8131aa6e7eb564b2e802d95871374cac8e5db91cce53fcdeb993891",
           "qid_v1_02143bc08df277e86e73598b679b7fc06780983caa85bbd0da2dda5a84eb823e",
@@ -122606,6 +122738,7 @@
           "qid_v1_95394182bf16c0f0efaef71becb9d3b1021968e272aa95f47d3db39f20f306a7",
           "qid_v1_9694f3c680ddbcb581d99777abbb5d3753660c6d468dc73a3dfc956c0893268a",
           "qid_v1_98e3b1cc2c66934aefbe577e464fe648d0e12608f2680cd2f6bd5100b518d15b",
+          "qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a",
           "qid_v1_9933f6e4d70bd356cb9221216dba03118fbf9b8809c4e9961f20b8fee2c7210a",
           "qid_v1_9c0df1c822fd4a57b17660c311667a5960c8bd7601bded60e4f2d526fcebf290",
           "qid_v1_9e83bdde4c28b3b47bda9c9eeb85c0ca581570349ea088bee6e818671e203895",
@@ -122967,7 +123100,7 @@
       },
       {
         "key": "COND_RANGE",
-        "count": 256,
+        "count": 257,
         "questionUids": [
           "qid_v1_01b2b5125e35efc02c32155fcca176d22836bcf0c567568d959aa0756366517f",
           "qid_v1_0338aa3027352d1e280cccb9649bf68b3e86422cf6ffe538567efd357139ce0e",
@@ -123105,6 +123238,7 @@
           "qid_v1_97022be2836bd60b478c2e34045bf8706e50edd5390d142a0a941b31ee1bcc73",
           "qid_v1_976eeaeed4520fb119fe3c8fcd655390a9390b56162656442353bc1dcdcda343",
           "qid_v1_97d45a4322ad20fcd9712e2d033b5f3fe3d05ecf92941558694716ffb4f8cea2",
+          "qid_v1_98eacdf7fb55c083dd9e028fea8920255033526694f086d80229592f3ca0f74a",
           "qid_v1_9924b8a65cc4c55cc76dc854c5b8fe188d3ec5077ea32edd87c90d636b21beb5",
           "qid_v1_9a8319ccf1f66cb2ea96af675e0c5c249434545c88873e5f5b6c3bcae4e2f2cd",
           "qid_v1_a04ed79a93cdbcb9afbc3b8ff9b66384470c10d605458ab2a6ac63f04e232fa9",
