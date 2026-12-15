@@ -1,0 +1,62 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-6",
+          "0",
+          "2/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-6",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": [
+        "-6"
+      ]
+    }
+  },
+  "caption": "세로축 위에 꼭짓점이 있고 가로축의 양쪽에서 대칭인 두 점을 지나는 포물선이다.",
+  "accessibilityDescription": "세로축 위에 꼭짓점이 있고 가로축의 양쪽에서 대칭인 두 점을 지나는 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "세로축 위에 꼭짓점이 있고 가로축의 양쪽에서 대칭인 두 점을 지나는 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세로축 위에 꼭짓점이 있고 가로축의 양쪽에서 대칭인 두 점을 지나는 포물선이다."
+  ]
+}
