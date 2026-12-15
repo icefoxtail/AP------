@@ -1,5 +1,6 @@
 {
   "capability": "number-line-figure-v1",
+  "figureRole": "problem",
   "numberLine": {
     "axisVariable": false,
     "rows": [
@@ -21,20 +22,27 @@
     ]
   },
   "numberLineCaption": {
-    "text": "열린 경계 확인"
+    "text": "주어진 부등식의 해"
   },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "경계점 $-3$에 빈 동그라미를 표시하고 왼쪽으",
+      "condition": "경계점 -3에 빈 동그라미를 표시하고 왼쪽으로 뻗는 반직선이다.",
       "mappedTo": [
         "numberLine.rows.0.pieces"
       ]
     }
   ],
   "caption": "주어진 수직선에는 -3의 빈 동그라미와 왼쪽 반직선만 표시한다.",
-  "accessibilityDescription": "주어진 수직선에는 -3의 빈 동그라미와 왼쪽 반직선만 표시한다.",
+  "accessibilityDescription": "수직선 위에 경계점 -3을 빈 동그라미로 나타내고 왼쪽으로 뻗는 반직선으로 해의 범위를 표시한 문제 그림이다.",
   "newVisualInformation": [
-    "문제에 명시된 x<−3. 상수 a와 해설에서 구할 식은 표시하지 않는다."
-  ]
+    "문제에 명시된 x < -3 범위만 표시하며 상수 a 값은 노출하지 않는다."
+  ],
+  "sourceQuote": "경계점 $-3$에 빈 동그라미를 표시하고 왼쪽으로 뻗는 반직선",
+  "assetPath": "assets/images/25_삼산중_1학기_중간_중2_유사2/q17-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/25_삼산중_1학기_중간_중2_유사2/q17-problem-result.json",
+    "statePath": "archive/assets/images/25_삼산중_1학기_중간_중2_유사2/q17-problem-state.json",
+    "svgPath": "archive/assets/images/25_삼산중_1학기_중간_중2_유사2/q17-problem-solution.svg"
+  }
 }
