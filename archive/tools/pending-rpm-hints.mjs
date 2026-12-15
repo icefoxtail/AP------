@@ -15,8 +15,8 @@ export function pendingRpmResolver({ crosswalks, bindings, problemTypes, templat
     for (const row of records) {
       const key = pathKey(row, row.rpmPath);
       if (!key) continue;
-      // Even a second non-direct mapping makes the leaf ambiguous.
-      byPath.set(key, byPath.has(key) ? null : row);
+      if (!byPath.has(key)) byPath.set(key, []);
+      byPath.get(key).push(row);
     }
   }
   return (record, meta, question) => {
@@ -27,14 +27,33 @@ export function pendingRpmResolver({ crosswalks, bindings, problemTypes, templat
         record.metadataConflicts.length || record.sourceIssueHold || question.hold ||
         record.semanticDisposition === 'HOLD' || record.metaHintStatus ||
         [record, meta, question].some(r => r.problemTypeKey || r.templateKey || r.typeKey)) return;
-    const match = byPath.get(pathKey(question, question.rpm));
-    if (match?.mappingStatus !== 'DIRECT_ACTIVE' || match.bindingStatus !== 'ACTIVE') return;
-    const { problemTypeKey: pt, templateKey: tpl } = match;
-    if (!problemTypes.has(pt) || templates.get(tpl)?.parentProblemTypeKey !== pt ||
-        !active.has(bindingKey(question, pt))) return;
+    const matches = byPath.get(pathKey(question, question.rpm));
+    if (!matches) return;
+    const pt = matches[0].problemTypeKey;
     const candidate = question.ptTplCandidate;
-    if ((candidate?.problemTypeKey && candidate.problemTypeKey !== pt) ||
-        (candidate?.templateKey && candidate.templateKey !== tpl)) return;
+    if (!problemTypes.has(pt) || !active.has(bindingKey(question, pt)) ||
+        (candidate?.problemTypeKey && candidate.problemTypeKey !== pt)) return;
+
+    // A family can establish a parent without identifying a specific method.
+    // Never discard a conflicting row to make an ambiguous path look unique.
+    const methods = new Set();
+    for (const row of matches) {
+      if (row.problemTypeKey !== pt || row.bindingStatus !== 'ACTIVE') return;
+      if (row.mappingStatus === 'DIRECT_ACTIVE') {
+        methods.add(row.templateKey);
+      } else if (row.mappingStatus === 'FAMILY_ACTIVE' &&
+          Array.isArray(row.templateCandidates) && row.templateCandidates.length) {
+        for (const method of row.templateCandidates) methods.add(method?.templateKey);
+      } else return;
+    }
+    for (const key of methods) {
+      if (!key || templates.get(key)?.parentProblemTypeKey !== pt) return;
+    }
+    const declared = candidate?.templateKey;
+    if (declared && !methods.has(declared)) return;
+    const direct = matches.length === 1 && matches[0].mappingStatus === 'DIRECT_ACTIVE';
+    const tpl = direct ? matches[0].templateKey : candidate?.problemTypeKey === pt && declared;
+    if (!tpl) return { metaHintPT: pt, metaHintStatus: '-P-' };
     return { metaHintPT: pt, metaHintTPL: tpl, metaHintStatus: '-PP' };
   };
 }
