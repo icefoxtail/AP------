@@ -1,0 +1,70 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "3",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "-1",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "-1",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-1"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "x": "2",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점이 가로축보다 위에 있고 세로축의 음의 부분에서 만나는 위로 볼록한 포물선이다.",
+  "accessibilityDescription": "꼭짓점이 가로축보다 위에 있고 세로축의 음의 부분에서 만나는 위로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 가로축보다 위에 있고 세로축의 음의 부분에서 만나는 위로 볼록한 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 가로축보다 위에 있고 세로축의 음의 부분에서 만나는 위로 볼록한 포물선이다."
+  ]
+}

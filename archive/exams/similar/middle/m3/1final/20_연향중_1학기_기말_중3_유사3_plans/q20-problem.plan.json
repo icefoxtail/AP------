@@ -1,0 +1,140 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-9",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "5",
+        "y": "-9",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "8",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "16",
+          "-10",
+          "1"
+        ],
+        "intersectionX": [
+          "7/2"
+        ]
+      },
+      {
+        "id": "h",
+        "name": "h",
+        "pieces": [
+          {
+            "coefficients": [
+              "-9"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "sourceDomain": {
+          "kind": "INTERVAL",
+          "range": [
+            "2",
+            "5"
+          ],
+          "states": [
+            "CLOSED",
+            "CLOSED"
+          ]
+        },
+        "intersectionX": [
+          "2"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "2"
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "-9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "h",
+        "from": "2",
+        "to": "5",
+        "fill": "MEDIUM"
+      },
+      {
+        "id": "S2",
+        "upper": "axis",
+        "lower": "g",
+        "from": "5",
+        "to": "8",
+        "fill": "MEDIUM"
+      }
+    ]
+  },
+  "caption": "두 꼭짓점을 잇는 선분과 각 포물선의 오른쪽 가지 및 가로축이 둘러싼 영역을 표시하였다.",
+  "accessibilityDescription": "두 꼭짓점을 잇는 선분과 각 포물선의 오른쪽 가지 및 가로축이 둘러싼 영역을 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 꼭짓점을 잇는 선분과 각 포물선의 오른쪽 가지 및 가로축이 둘러싼 영역을 표시하였다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 꼭짓점을 잇는 선분과 각 포물선의 오른쪽 가지 및 가로축이 둘러싼 영역을 표시하였다."
+  ]
+}
