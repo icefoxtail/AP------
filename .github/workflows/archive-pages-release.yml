@@ -34,7 +34,7 @@ jobs:
     # Main-only job. Its own variable PAGES_BUILD_RUNNER (unset = GitHub-hosted), separate from MAIN_RUNNER:
     # this job runs time-budget checks (input delay, first render) that fail on a shared, busy machine.
     runs-on: ${{ vars.PAGES_BUILD_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
       needed: ${{ steps.identity.outputs.needed || 'true' }}
       registered_main_sha: ${{ steps.context.outputs.registered_main_sha }}
@@ -107,7 +107,8 @@ jobs:
       - name: Prepare the student package directly from this main source snapshot
         id: package_shards
         if: steps.published_inputs.outputs.unchanged != 'true'
-        timeout-minutes: 25
+        # A full inventory, catalog and four-slot index can exceed 25 minutes on the release runner.
+        timeout-minutes: 45
         run: |
           set -euo pipefail
           node tools/ci/archive-pages-registration-projection.mjs prepare-student-worktree \
