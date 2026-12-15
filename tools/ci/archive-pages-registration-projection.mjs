@@ -206,7 +206,7 @@ function buildStudentProjection(root, env) {
   runProjectionCommand(root, process.execPath, ['archive/tools/build-question-index.mjs'], env,
     'Build question index');
   runProjectionCommand(root, process.execPath,
-    ['archive/tools/build-archive2-ready-catalog.mjs'], env,
+    ['archive/tools/build-archive2-ready-catalog.mjs'], { ...env, ARCHIVE_STUDENT_RPM_HINTS: '1' },
     'Build student catalog from source inventory');
   runProjectionCommand(root, process.execPath,
     ['tools/4slot/build-4slot-runtime.cjs', '--write', '--summary'], env,
