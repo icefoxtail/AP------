@@ -1,0 +1,65 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "W",
+        "x": "2",
+        "y": "-1",
+        "marker": "NONE"
+      },
+      {
+        "id": "Y",
+        "x": "0",
+        "y": "3",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "curveX": "2"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점이 제사사분면에 있고 세로축 절편이 양수인 아래로 볼록한 포물선이다.",
+  "accessibilityDescription": "꼭짓점이 제사사분면에 있고 세로축 절편이 양수인 아래로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 제사사분면에 있고 세로축 절편이 양수인 아래로 볼록한 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 제사사분면에 있고 세로축 절편이 양수인 아래로 볼록한 포물선이다."
+  ]
+}
