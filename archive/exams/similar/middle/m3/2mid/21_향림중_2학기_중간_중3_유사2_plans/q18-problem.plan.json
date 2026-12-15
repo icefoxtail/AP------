@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "16",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "7",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "3"
+        },
+        {
+          "id": "P",
+          "curveX": "-1"
+        },
+        {
+          "id": "Q",
+          "curveX": "7"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "AQ",
+          "from": "A",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점과 가로축 위 두 교점을 연결한 삼각형이다.",
+  "accessibilityDescription": "포물선의 꼭짓점과 가로축 위 두 교점을 연결한 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선의 꼭짓점과 가로축 위 두 교점을 연결한 삼각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점과 가로축 위 두 교점을 연결한 삼각형이다."
+  ]
+}
