@@ -1,0 +1,103 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-9",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "5",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "2",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "25",
+              "-10",
+              "1"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "intersectionX": [
+          "5"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "2"
+        },
+        {
+          "id": "Q",
+          "curveX": "5"
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "y": "9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선이 한쪽 포물선의 꼭짓점에서 만나고 다른 꼭짓점에서 위로 그은 수직선이 두 그래프를 잇는다.",
+  "accessibilityDescription": "두 포물선이 한쪽 포물선의 꼭짓점에서 만나고 다른 꼭짓점에서 위로 그은 수직선이 두 그래프를 잇는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선이 한쪽 포물선의 꼭짓점에서 만나고 다른 꼭짓점에서 위로 그은 수직선이 두 그래프를 잇는다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선이 한쪽 포물선의 꼭짓점에서 만나고 다른 꼭짓점에서 위로 그은 수직선이 두 그래프를 잇는다."
+  ]
+}
