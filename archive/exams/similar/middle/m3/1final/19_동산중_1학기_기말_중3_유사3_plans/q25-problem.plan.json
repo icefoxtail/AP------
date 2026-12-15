@@ -1,0 +1,102 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "T",
+        "x": "4",
+        "y": "8",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "g",
+        "slope": "1",
+        "intercept": "4",
+        "intersectionX": [
+          "-2",
+          "4"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "-2"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "S",
+          "curveX": "4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "RS",
+          "from": "R",
+          "to": "S"
+        }
+      ]
+    }
+  },
+  "caption": "포물선과 직선의 두 교점에서 가로축에 내린 수선이 평행한 두 변이 되는 사다리꼴이다.",
+  "accessibilityDescription": "포물선과 직선의 두 교점에서 가로축에 내린 수선이 평행한 두 변이 되는 사다리꼴이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선과 직선의 두 교점에서 가로축에 내린 수선이 평행한 두 변이 되는 사다리꼴이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 직선의 두 교점에서 가로축에 내린 수선이 평행한 두 변이 되는 사다리꼴이다."
+  ]
+}
