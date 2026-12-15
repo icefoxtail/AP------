@@ -1,0 +1,65 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "7",
+        "marker": "NONE"
+      },
+      {
+        "id": "Y",
+        "x": "0",
+        "y": "3",
+        "marker": "NONE"
+      },
+      {
+        "id": "D",
+        "x": "4",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "2"
+        }
+      ]
+    }
+  },
+  "caption": "위로 볼록한 포물선의 꼭짓점이 제일사분면에 있다.",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점이 제일사분면에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "위로 볼록한 포물선의 꼭짓점이 제일사분면에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위로 볼록한 포물선의 꼭짓점이 제일사분면에 있다."
+  ]
+}
