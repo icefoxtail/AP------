@@ -3,6 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { pendingSearchResolver } from "./pending-search-types.mjs";
 import { pendingRpmResolver } from "./pending-rpm-hints.mjs";
 import core from "../archive2-core.js";
 import unifiedUnits from "../archive2-unified-units.js";
@@ -178,6 +179,10 @@ const pendingHint = process.env.ARCHIVE_STUDENT_RPM_HINTS === "1" ? pendingRpmRe
   bindings: foundationBindings.bindings,
   problemTypes: hintActiveProblemTypes, templates: hintActiveTemplates,
 }) : null;
+const pendingSearch = pendingHint && pendingSearchResolver(
+  JSON.parse(read("archive/tools/pending-search-types.json")), hintActiveProblemTypes, hintActiveTemplates,
+);
+let pendingSearchCount = 0;
 function buildMetaHint(meta, binding) {
   if (!meta || !binding) return {};
   const status = meta.fieldStatus || {};
@@ -799,8 +804,12 @@ for (const exam of exams) {
         record.metaProjection.sourceBinding.reviewedTextRevision = sourceRevision.text;
       }
     }
-    if (pendingHint && bindingKind === "row" && !registrationPending) {
-      const hint = pendingHint(record, meta, question);
+    if (pendingHint && validJoin && !shifted && !registrationPending) {
+      let hint = bindingKind === "row" && pendingHint(record, meta, question);
+      if (!hint) {
+        hint = pendingSearch(record, meta, question);
+        if (hint) pendingSearchCount++;
+      }
       if (hint) pendingHints.set(record, hint);
     }
     examRecords.push(record);
@@ -893,7 +902,10 @@ for (const record of records) {
 }
 // Run after placement so pending suggestions never vote on any question’s unit.
 for (const [record, hint] of pendingHints) Object.assign(record, hint);
-if (pendingHint) hintStats.pendingRpm = pendingHints.size;
+if (pendingHint) {
+  hintStats.pendingRpm = pendingHints.size - pendingSearchCount;
+  hintStats.pendingSearch = pendingSearchCount;
+}
 const gradeCourseRows = projectionPolicy.gradeCourseAllowlist || [];
 const canonicalBasicParents = [];
 const canonicalAdvancedPaths = [];
