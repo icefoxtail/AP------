@@ -1092,7 +1092,9 @@
       const ins = this._stageInsets();
       ui.canvasWrap.style.setProperty('--tools-w', ui.tools.offsetWidth + 'px');
       ui.canvasWrap.style.setProperty('--pres-h', presH + 'px');
-      if (['top', 'right', 'bottom'].some((k) => Math.abs(ins[k] - this.board.insets[k]) > 2)) {
+      // 원과 부채꼴은 수식 칩 높이가 2px만 달라도 직전 장면에 따라 호의 연결선이 이동한다.
+      const chipHeightChanged = this.def.exactChipInset && ins.top !== this.board.insets.top;
+      if (chipHeightChanged || ['top', 'right', 'bottom'].some((k) => Math.abs(ins[k] - this.board.insets[k]) > 2)) {
         this.board.setInsets(ins);
         this.invalidate();
       }
