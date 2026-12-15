@@ -1479,7 +1479,7 @@ window.addEventListener('DOMContentLoaded', function () {
   const FOCUS = { x: [-4.4, 8.8], y: [-5.6, 7.8] };
   // 기울어진 초점현의 끝점 A가 오른쪽 경계에 닿지 않도록 조작 여백을 둡니다.
   const exploreFocus = (m, sub) => m === 3 && sub === 3
-    ? { x: [-4.4, 11.5], y: FOCUS.y } : FOCUS;
+    ? { x: [-4.4, 11.5], y: [-5.6, 12.5] } : FOCUS;
   const LENSES = [['all', '전체'], ['def', '정의(PF=PH)'], ['sim', '직각·닮음·직사각형'], ['tan', '접선·수직(90°)']];
 
   function bounce(s, key, speed, lo, hi, dt) {
