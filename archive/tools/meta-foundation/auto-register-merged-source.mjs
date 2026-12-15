@@ -576,7 +576,9 @@ export function selectTargets(root, state, config, head, stats, mode='digest') {
   if(!/^[a-f0-9]{40}$/.test(base||''))throw Error('BOOTSTRAP_BASE_REQUIRED');
   git(root,'merge-base','--is-ancestor',base,head);
   const files=git(root,'diff','--name-only','-z',base,head,'--','archive/exams/').split('\0').filter(p=>p.endsWith('.js'));
-  const selected=new Map(mode==='merge'?[]:Object.entries(structuredClone(state.pending||{})));
+  // The initial inventory reconciliation accounts for historical entries in bulk.
+  // Subsequent digests still attempt new overflow, never old advisory notes.
+  const selected=new Map(mode==='merge'||(config.inventoryFirst===true&&!state.inventoryNotes)?[]:Object.entries(structuredClone(state.pending||{})));
   const enrollmentSources=configuredUidEnrollmentSources(config);
   let enrollmentIdentity;
   // Optional, read-only origin bookkeeping for the run report; the returned targets are unaffected.
@@ -616,6 +618,33 @@ export function selectTargets(root, state, config, head, stats, mode='digest') {
 
 // Fields that mark an entry as "left over from a merge run". They never survive an attempt.
 const settled=t=>{const rest={...t};delete rest.origin;delete rest.mergeHead;return rest;};
+// The shared writer verifies DB, catalog and identity parity independently of optional
+// classification. Preserve each reason and original retry base, never mint an approval.
+export function settleInventory(state,keys,deferred,context,records,duplicates={}) {
+  const catalog=mapUnique(records,r=>r.sourceFile+'#'+r.sourceOrdinal,'INVENTORY_SOURCE');
+  const counts={catalogued:0,duplicate:0,fixture:0,isolated:0,deferred:0};
+  state.inventoryNotes??={};
+  for(const key of keys) {
+    const target=state.pending[key];
+    delete state.inventoryNotes[key];
+    if(!target)continue; // semantic registration succeeded
+    if(deferred.has(key)){counts.deferred++;continue;} // bounded enrichment continues on digest
+    const file=target.sourceArchiveFile,ordinal=target.sourceOrdinal;
+    const [family,folder,...tail]=String(file).split('/');
+    const alias=family==='textbooks'&&duplicates[folder]?.duplicateOf;
+    const canonical=alias?['textbooks',alias,...tail].join('/'):file;
+    const join=canonical+'#'+ordinal;
+    const id=context.identityByJoin.get(join),row=catalog.get(join),meta=context.metaByUid.get(id?.questionUid);
+    const bound=key===file+'#'+ordinal&&Number.isInteger(ordinal)&&ordinal>0&&id?.questionUid&&
+      row?.identityStatus==='VERIFIED'&&row.questionUid===id.questionUid&&
+      meta?.sourceArchiveFile===canonical&&meta.sourceOrdinal===ordinal;
+    const kind=family==='test-fixtures'?'fixture':!bound?'isolated':alias?'duplicate':'catalogued';
+    counts[kind]++;
+    state.inventoryNotes[key]={kind,target,...(bound?{questionUid:id.questionUid}:{})};
+    delete state.pending[key];
+  }
+  return counts;
+}
 export const backlogCounts=pending=>{const all=Object.values(pending||{});return {backlogRemaining:all.length,mergeBacklog:all.filter(e=>e?.origin==='merge').length};};
 
 function replayBatch(root, file, {config,state,head}) {
@@ -638,7 +667,7 @@ function replayBatch(root, file, {config,state,head}) {
       result.reasons.some(reason=>['SOURCE_PATH_INVALID','INVALID_TARGET_ORDINAL','PENDING_KEY_TARGET_MISMATCH','SOURCE_FILE_MISSING','SOURCE_BANK_MISSING','TARGET_REMOVED_OR_REORDERED','PENDING_BASE_COMMIT_INVALID'].includes(reason));
     if((!sourceMatches&&!perTargetReject)||seen.has(key)
       ||(!perTargetReject&&(!Number.isInteger(target.sourceOrdinal)||target.sourceOrdinal<1||!/^[a-f0-9]{40}$/.test(target.baseCommit||'')))
-      ||(perTargetReject&&!equal(state.pending?.[key],{...settled(target),lastReasons:result.reasons}))
+      ||(perTargetReject&&!equal(state.pending?.[key]??state.inventoryNotes?.[key]?.target,{...settled(target),lastReasons:result.reasons}))
       ||result.sourceArchiveFile!==target.sourceArchiveFile||result.sourceOrdinal!==target.sourceOrdinal
       ||!['APPLY','ALREADY_REGISTERED','SUPPLEMENT_PENDING'].includes(result.status))
       throw Error('AUTO_META_REPLAY_TARGET_INVALID');
@@ -701,12 +730,14 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   const targets=replay?structuredClone(replay.targets):parentRetry?canonicalParentRetryTargets(parentRetry):selectTargets(root,state,config,head,originStats,mode);
   if(parentRetry&&!equal(targets,canonicalParentRetryTargets(parentRetry)))throw Error('CANONICAL_PARENT_RETRY:TARGET_SCOPE');
   if(parentRetry)for(const [key,target]of targets) {
-    const queued=state.pending?.[key],item=parentRetry.request.items.find(r=>r.sourceOrdinal===target.sourceOrdinal);
+    const queued=state.pending?.[key]??state.inventoryNotes?.[key]?.target,item=parentRetry.request.items.find(r=>r.sourceOrdinal===target.sourceOrdinal);
     if(queued&&queued.baseCommit!==target.baseCommit)throw Error('CANONICAL_PARENT_RETRY:PENDING_BASE_CONFLICT');
     if(!queued&&!state.latestReceipts?.[item.questionUid])throw Error('CANONICAL_PARENT_RETRY:PENDING_TARGET_REQUIRED');
   }
   const report={schemaVersion:VERSION,head,base:state.lastProcessedCommit,write:doWrite,mode,...backlogCounts(state.pending),mergeNotReached:0,results:[],studentFilesChanged:0,unrelatedMetadataChanged:0,...(parentRetry?{canonicalParentRetryRequest:{path:parentRetry.path,sha256:parentRetry.requestSha256},selectedUidCount:parentRetry.request.items.length}:{})};
-  if(!targets.length){
+  const migrate=config.inventoryFirst===true&&!replay&&!parentRetry&&!state.inventoryNotes&&Object.keys(state.pending||{}).length>0;
+  if(migrate)report.inventoryMigration=true;
+  if(!targets.length&&!migrate){
     if(replay?.registrySha&&(await contextLoader(root)).registry.registrySha!==replay.registrySha)throw Error('AUTO_META_REPLAY_REGISTRY_DRIFT');
     const batch={schemaVersion:REPLAY_VERSION,head,configSha256:hash(config),registrySha:null,targets:[],results:[],rowBindings:[],sourceHashes:{},immutableOutputs:{}};
     report.status='NO_CHANGE';report.applied=0;report.plannedPaths=[];report.targetCount=0;
@@ -733,6 +764,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   const attemptedTargets=[],attemptedResults=[];
   const nextState=structuredClone(state);nextState.pending={...state.pending};nextState.latestReceipts={...state.latestReceipts};nextState.completedPilots=[...(state.completedPilots||[])];
   const beforeRows=new Map(c.metadata.records.map(r=>[r.questionUid,hash(r)])),touched=new Set(),sourceHashes=new Map();
+  const deferred=new Set();
   const max=config.maxQuestionsPerRun||100;
   if(!Number.isInteger(max)||max<1||max>500)throw Error('BATCH_LIMIT_INVALID');
   if(parentRetry&&targets.length>max)throw Error('CANONICAL_PARENT_RETRY:BATCH_LIMIT');
@@ -749,6 +781,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     if(acted>=max) {
       // A merge run never lets this merge's own questions fall back into the anonymous backlog: mark them so the
       // next digest run tries them first and the reports can count them separately.
+      deferred.add(key);
       const fromMerge=mode==='merge'&&originOf(key)==='diff';
       nextState.pending[key]=fromMerge?{...target,origin:'merge',mergeHead:head}:queuedTarget;
       tally.notReachedBudget++;if(fromMerge)mergeNotReached++;count(originOf(key),'notReachedBudget');continue;
@@ -908,6 +941,20 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     outputs.set(META,c.metadata);
     for(const p of changedPacks){const rt=c.runtimes.get(p);rt.data.records.sort((a,b)=>a.questionUid.localeCompare(b.questionUid,'en'));c.refreshRuntime(rt.data);outputs.set(rt.rel,rt.data);}
   }
+  if(config.inventoryFirst===true&&!parentRetry) {
+    // A replay must reproduce the same refusal without moving the advisory or creating debt.
+    if(replay) {
+      for(const [key] of targets)if(nextState.inventoryNotes?.[key]&&equal(nextState.pending[key],nextState.inventoryNotes[key].target))
+        delete nextState.pending[key];
+    } else {
+      const {default:core}=await import('../../archive2-core.js');
+      const catalog=core.decodeCatalog(read(root,'archive/data/archive2-catalog.json'));
+      const duplicates=read(root,'archive/data/textbook-source-manifest-v1.json')?.unregisteredDuplicateFolders;
+      const keys=migrate?new Set([...Object.keys(nextState.pending),...targets.map(([key])=>key)]):new Set(targets.map(([key])=>key));
+      report.inventory=settleInventory(nextState,keys,deferred,c,catalog.records,duplicates);
+    }
+  }
+  if(parentRetry&&!replay&&nextState.inventoryNotes)for(const [key] of targets)delete nextState.inventoryNotes[key];
   if(!replay) {
     const batch={schemaVersion:REPLAY_VERSION,head,configSha256:hash(config),registrySha:c.registry.registrySha,
       targets:attemptedTargets,results:attemptedResults,sourceHashes:Object.fromEntries(sourceHashes),
@@ -922,13 +969,14 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     if(acted!==replay.targets.length||touched.size||outputs.size)throw Error('AUTO_META_REPLAY_NOT_IDEMPOTENT');
     report.replayVerified=true;report.replayed=acted;report.replayOf=replay.sha256;
   }
-  report.status=report.results.some(r=>r.status.startsWith('SUPPLEMENT_PENDING'))?'REGISTERED_WITH_SUPPLEMENTS':touched.size?'REGISTERED':'NO_CHANGE';
+  report.status=report.inventory?'INVENTORY_RECONCILED':report.results.some(r=>r.status.startsWith('SUPPLEMENT_PENDING'))?'REGISTERED_WITH_SUPPLEMENTS':touched.size?'REGISTERED':'NO_CHANGE';
   report.unrelatedMetadataDigest=hash(c.metadata.records.filter(r=>!touched.has(r.questionUid)).sort((a,b)=>a.questionUid.localeCompare(b.questionUid,'en')));
   report.sourceHashes=Object.fromEntries(sourceHashes);
   report.applied=touched.size;report.pending=Object.keys(nextState.pending).length;report.plannedPaths=[...outputs.keys()];
   Object.assign(report,backlogCounts(nextState.pending),{mergeNotReached,targetCount:targets.length});
   if(!replay)report.instrumentation=safeInstrumentation(()=>buildInstrumentation({root,max,originStats,pendingBefore:Object.keys(state.pending||{}).length,pendingAfter:nextState.pending,
     tally,origins,files:fileTally,unchangedFiles,outputs,touched:touched.size,mode,mergeNotReached}));
+  if(report.inventory&&report.instrumentation)report.instrumentation.inventory=report.inventory;
   if(doWrite){assertMetadataAssembledCurrent(root);for(const [rel,obj]of outputs)write(root,rel,obj);}
   if(reportPath)fs.writeFileSync(reportPath,json(report));
   return report;

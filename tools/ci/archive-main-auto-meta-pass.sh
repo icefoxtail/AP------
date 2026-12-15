@@ -130,12 +130,12 @@ JS
 fi
 # Merge run (ARCHIVE_REGISTRATION_MODE=merge, set once by the registration writer): only the questions this merge changed
 # are registered. With none, nothing below can register anything, so skip the two build_db runs and the checks that
-# certify a registration. The queued backlog stays untouched in state.json; the writer keeps its "work remains" flag
-# and the scheduled or manual digest run drains it. A bounded canonical-parent retry always takes the full path.
+# certify a registration. An inventory migration still needs the verified catalog, even without an exam diff,
+# and the digest still handles batch overflow. A bounded canonical-parent retry always takes the full path.
 if [[ "${ARCHIVE_REGISTRATION_MODE:-}" == merge ]] && (( ${#retry_args[@]} == 0 )); then
   stage plan-targets
   node archive/tools/meta-foundation/auto-register-merged-source.mjs --plan --report "$work/plan.json" > /dev/null
-  if [[ "$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).targetCount" "$work/plan.json")" == 0 ]]; then
+  if [[ "$(node -p "const p=require(process.argv[1]); p.targetCount===0 && !p.inventoryMigration" "$work/plan.json")" == true ]]; then
     cp "$work/plan.json" "$report"
     echo 'NO_TARGETS: this merge changed no exam question; queued backlog is left for the scheduled or manual digest run.'
     exit 0

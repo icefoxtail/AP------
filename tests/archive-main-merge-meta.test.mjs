@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import canonical from '../archive/archive2-canonical.js';
-import {planQuestion,nativeReviewReceipt,activeBindingContext,sourceFingerprint,contentFingerprint,loadBank,sourcePath,selectTargets,registerMergedSource,backlogCounts} from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
+import {planQuestion,nativeReviewReceipt,activeBindingContext,sourceFingerprint,contentFingerprint,loadBank,sourcePath,selectTargets,registerMergedSource,settleInventory,backlogCounts} from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
 import {textFingerprint} from '../archive/tools/meta-foundation/text-binding-lib.mjs';
 import {explicitRegistrationMode,inferRegistrationMode} from '../archive/tools/meta-foundation/registration-mode.mjs';
 import {validateActiveMetaFields} from '../archive/tools/meta-foundation/active-registry.mjs';
@@ -2032,4 +2032,58 @@ test('unit approval after a stem edit: unconfirmed edit drops it, answer/figure-
   assert.equal(declared.final.reviewStatus,'review_required');
   assert.equal(declared.final.fieldStatus.standardUnit,'approved_source',"the source's own declared unit is not this judgment");
   assert.equal(declared.final.fieldStatus.subUnit,'approved_source');
+});
+
+function inventoryFixture(f) {
+  const config=path.join(f.dir,'.archive-meta-register/auto/config.json');
+  fs.writeFileSync(config,JSON.stringify({...JSON.parse(fs.readFileSync(config)),inventoryFirst:true}));
+  fs.mkdirSync(path.join(f.dir,'archive/data'),{recursive:true});
+  fs.writeFileSync(path.join(f.dir,'archive/data/archive2-catalog.json'),JSON.stringify({records:[]}));
+}
+test('inventory-first migrates old notes even on an empty merge, without inventing an approval',()=>modeFixture(async f=>{
+  const {head,pending}=seedMode(f);
+  f.setState({...f.state(),lastProcessedCommit:head});
+  inventoryFixture(f);
+  const before=f.stateBytes();
+  const plan=await f.run('plan',{mode:'merge',plan:true});
+  assert.equal(plan.inventoryMigration,true);
+  assert.deepEqual(f.stateBytes(),before);
+  const r=await f.run('migrate',{mode:'merge',write:true});
+  assert.equal(r.inventory.isolated,2);
+  assert.deepEqual(f.state().pending,{});
+  assert.deepEqual(f.state().latestReceipts,{});
+  assert.deepEqual(Object.values(f.state().inventoryNotes).map(n=>n.target),Object.values(pending));
+  const replay=await f.run('replay',{replayReportPath:path.join(f.reports,'migrate.json')});
+  assert.equal(replay.replayVerified,true);
+  assert.equal((await f.run('next',{mode:'digest'})).targetCount,0);
+}));
+test('inventory-first retains only unattempted overflow for digest and never loops on refusals',()=>modeFixture(async f=>{
+  seedMode(f);inventoryFixture(f);
+  const merge=await f.run('merge',{mode:'merge',write:true});
+  assert.equal(merge.inventory.isolated,4);
+  assert.equal(merge.inventory.deferred,1);
+  assert.deepEqual(Object.keys(f.state().pending),[source+'#3']);
+  const replay=await f.run('replay',{replayReportPath:path.join(f.reports,'merge.json')});
+  assert.equal(replay.replayVerified,true);
+  const digest=await f.run('digest',{mode:'digest',write:true});
+  assert.equal(digest.backlogRemaining,0);
+  assert.equal(Object.keys(f.state().inventoryNotes).length,5);
+  assert.equal((await f.run('next',{mode:'digest'})).targetCount,0);
+}));
+test('inventory-first requires matching identity, catalog and metadata, preserves notes and excludes fixtures',()=>{
+  const rows=['original/a.js','textbooks/old/a.js','test-fixtures/a.js','original/b.js'];
+  const pending=Object.fromEntries(rows.map(sourceArchiveFile=>[sourceArchiveFile+'#1',{sourceArchiveFile,sourceOrdinal:1,lastReasons:['DECLARED_PT_TPL_MISSING']}]));
+  const state={pending},keys=Object.keys(pending);
+  const catalog=['original/a.js','textbooks/current/a.js','original/b.js'].map((sourceFile,i)=>({sourceFile,sourceOrdinal:1,questionUid:'id'+i,identityStatus:'VERIFIED'}));
+  const context={identityByJoin:new Map(catalog.map(r=>[r.sourceFile+'#1',{questionUid:r.questionUid}])),
+    metaByUid:new Map(catalog.map(r=>[r.questionUid,{sourceArchiveFile:r.sourceFile,sourceOrdinal:1}]))};
+  catalog[2].questionUid='different';
+  assert.deepEqual(settleInventory(state,keys,new Set(),context,catalog,{old:{duplicateOf:'current'}}),
+    {catalogued:1,duplicate:1,fixture:1,isolated:1,deferred:0});
+  assert.deepEqual(state.pending,{});
+  assert.equal(state.inventoryNotes[keys[1]].questionUid,'id1');
+  assert.deepEqual(state.inventoryNotes[keys[0]].target.lastReasons,['DECLARED_PT_TPL_MISSING']);
+  assert.equal(state.inventoryNotes[keys[3]].questionUid,undefined);
+  settleInventory(state,[keys[0]],new Set(),context,catalog);
+  assert.equal(state.inventoryNotes[keys[0]],undefined);
 });
