@@ -1,0 +1,89 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "0",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "4",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "1"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "intersectionX": []
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "g",
+        "from": "-2",
+        "to": "1",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "같은 모양의 두 포물선과 두 세로선 사이에 있는 띠 모양 영역을 표시하였다.",
+  "accessibilityDescription": "같은 모양의 두 포물선과 두 세로선 사이에 있는 띠 모양 영역을 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "같은 모양의 두 포물선과 두 세로선 사이에 있는 띠 모양 영역을 표시하였다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 모양의 두 포물선과 두 세로선 사이에 있는 띠 모양 영역을 표시하였다."
+  ]
+}
