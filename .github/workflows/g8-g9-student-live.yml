@@ -37,7 +37,10 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-          sparse-checkout: apmath/playground/next
+          sparse-checkout: |
+            apmath/playground/next
+            tools/lib
+            tools/ci
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

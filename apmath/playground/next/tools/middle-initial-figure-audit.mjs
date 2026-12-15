@@ -47,7 +47,7 @@ export function discoverHashEntries(root, unit) {
 }
 
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
-function sourcesFor(root, unit) {
+function sourcesFor(root, unit, deployed) {
   const directory = path.join(root, 'apmath/playground/next');
   const files = [];
   function walk(dir) {
@@ -61,7 +61,12 @@ function sourcesFor(root, unit) {
   files.push(path.join(directory, 'labs', `${unit}.html`));
   const modules = path.join(directory, 'labs', unit);
   if (fs.existsSync(modules)) walk(modules);
-  const entries = files.sort().map(file => ({ path: path.relative(root, file), sha256: sha(fs.readFileSync(file)) }));
+  const entries = files.sort().map(file => {
+    const relative = path.relative(root, file).split(path.sep).join('/');
+    const bytes = fs.readFileSync(file);
+    const expected = deployed ? deployed(relative, bytes, target => fs.readFileSync(path.join(root, target))) : bytes;
+    return { path: relative, sha256: sha(expected), ...(bytes !== expected ? { checkoutSHA256: sha(bytes) } : {}) };
+  });
   return { digest: sha(JSON.stringify(entries)), files: entries };
 }
 
@@ -278,6 +283,8 @@ async function run() {
     units: {}, failures: [], limitations: ['Physical devices NOT_RUN.', 'Automated checks never establish semantic/educational visual PASS; independent screenshot review required.', 'Pixel fingerprints are comparison evidence, not image quality verdicts.'],
     visualReview: 'UNKNOWN' };
   let server;
+  const deployed = baseURL && new URL(baseURL).href.replace(/\/$/, '') === 'https://icefoxtail.github.io/AP------/apmath/playground/next/labs'
+    ? (await import('./published-lab-bytes.mjs')).publishedLabBytes : null;
   let base = baseURL;
   if (!base) {
     const mime = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
@@ -296,7 +303,7 @@ async function run() {
   try {
     for (const unit of units) {
       const dest = report.units[unit.id] = { course:unit.course,title:unit.title,catalogSceneTotal:unit.sceneTotal,
-        source:sourcesFor(root,unit.id),scenes:[],defaultScenes:[],hashEntries:discoverHashEntries(root,unit.id),aliases:[],observations:[],captures:[],comparisons:[],interactions:[],notRun:[] };
+        source:sourcesFor(root,unit.id,deployed),scenes:[],defaultScenes:[],hashEntries:discoverHashEntries(root,unit.id),aliases:[],observations:[],captures:[],comparisons:[],interactions:[],notRun:[] };
       const selected = s => (!requestedScenes.length || requestedScenes.includes(s.id)) && (!riskOnly || needsInitialInteractionCheck(unit.id,s));
       if(baseURL){
         dest.servedSource=await verifyServedSources(dest.source.files,base);

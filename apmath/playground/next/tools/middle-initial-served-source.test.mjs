@@ -102,3 +102,21 @@ test('every failed actual response body remains a failed record after a matching
   assert.deepEqual(results.map(x=>x.pass),[true,false,false]);
   assert.match(results[2].error,/body unavailable/);
 });
+
+test('public lab compares exact Pages bytes including version stamps, not arbitrary query strings', async () => {
+  const {publishedLabBytes} = await import('./published-lab-bytes.mjs');
+  const html = Buffer.from('<script src="../kit/demo.js"></script>');
+  const read = target => {
+    assert.equal(target, 'apmath/playground/next/kit/demo.js');
+    return Buffer.from('line\r\n');
+  };
+  const path = 'apmath/playground/next/labs/g9-circle.html';
+  const expected = publishedLabBytes(path, html, read);
+  assert.equal(expected.toString(), '<script src="../kit/demo.js?v='+hash('line\n').slice(0,12)+'"></script>');
+  const file = {path,sha256:hash(expected)};
+  assert.equal(compareServedBytes(file, expected, 200).pass,true);
+  for(const body of [html, Buffer.from(expected.toString().replace('?v=', '?v=0')),Buffer.concat([expected,Buffer.from('!')])])
+    assert.equal(compareServedBytes(file, body, 200).pass,false);
+  assert.equal(publishedLabBytes('apmath/playground/next/labs/g8-triangles.html', html, read), html);
+  assert.equal(publishedLabBytes('apmath/playground/next/kit/demo.js', html, read), html);
+});

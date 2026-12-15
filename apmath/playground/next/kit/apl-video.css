@@ -323,6 +323,8 @@ body.apl-toc-open .apl-toc-handle { display: none; }
 }
 @media (max-width: 859px) {
   .apl-toc-handle { top: 30%; width: 24px; height: 84px; }
+  /* The header opens the same panel. Keep edge swipe without covering diagram labels. */
+  body:has(.apl-actions .apl-toc-btn) .apl-toc-handle { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .apl-toc { transition: none; }
