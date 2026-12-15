@@ -1,0 +1,54 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": "-4",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "-3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2"
+      ],
+      "y": [
+        "-2"
+      ]
+    }
+  },
+  "caption": "오른쪽 아래로 기울고 세로축과 음의 부분에서 만나는 직선이다.",
+  "accessibilityDescription": "오른쪽 아래로 기울고 세로축과 음의 부분에서 만나는 직선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "오른쪽 아래로 기울고 세로축과 음의 부분에서 만나는 직선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽 아래로 기울고 세로축과 음의 부분에서 만나는 직선이다."
+  ]
+}
