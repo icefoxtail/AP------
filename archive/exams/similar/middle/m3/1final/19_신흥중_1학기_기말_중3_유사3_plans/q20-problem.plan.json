@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-70",
+          "8",
+          "-1/10"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        10,
+        70
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "40",
+        "y": "90",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "10",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "70",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "T",
+        "x": "20",
+        "y": "50",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "10",
+        "20",
+        "70"
+      ],
+      "y": [
+        "90"
+      ]
+    }
+  },
+  "caption": "수평인 지면의 두 지점 사이에서 공이 포물선을 그리며 움직이고 가장 높은 위치가 표시되어 있다.",
+  "accessibilityDescription": "수평인 지면의 두 지점 사이에서 공이 포물선을 그리며 움직이고 가장 높은 위치가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "수평인 지면의 두 지점 사이에서 공이 포물선을 그리며 움직이고 가장 높은 위치가 표시되어 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평인 지면의 두 지점 사이에서 공이 포물선을 그리며 움직이고 가장 높은 위치가 표시되어 있다."
+  ]
+}
