@@ -1,0 +1,74 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "14",
+          "-12",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "W",
+        "x": "3",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "14",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "6",
+        "y": "14",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": [
+        "-4",
+        "14"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "curveX": "3"
+        },
+        {
+          "id": "P",
+          "curveX": "0"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점이 제사사분면에 있고 세로축의 양의 부분과 만난다.",
+  "accessibilityDescription": "포물선의 꼭짓점이 제사사분면에 있고 세로축의 양의 부분과 만난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선의 꼭짓점이 제사사분면에 있고 세로축의 양의 부분과 만난다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점이 제사사분면에 있고 세로축의 양의 부분과 만난다."
+  ]
+}
