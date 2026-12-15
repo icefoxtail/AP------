@@ -1,0 +1,31 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      }
+    ],
+    "shade": "U-A",
+    "elements": [
+      {
+        "text": "유리수",
+        "in": [
+          "A"
+        ]
+      }
+    ]
+  },
+  "caption": "실수 전체에서 유리수 집합의 바깥 부분",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "전체 직사각형은 실수, 안쪽 타원은 유리수, 직사각형 내부에서 타원 바깥을 어둡게 표시",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "실수 집합 안의 유리수와 그 바깥 영역"
+  ]
+}
