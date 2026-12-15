@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Before/after matrices include native controls for every mobile scene;
     # the 86-scene circle unit needs room for observed baseline failures too.
-    timeout-minutes: 45
+    timeout-minutes: ${{ matrix.shard == 6 && 60 || 45 }}
     env:
       APMATH_CANDIDATE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       APMATH_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
