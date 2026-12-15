@@ -1,0 +1,106 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-6",
+        "y": "18",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "6",
+        "y": "18",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "30",
+        "intersectionX": [
+          "-2*sqrt(15)",
+          "2*sqrt(15)"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-6",
+          "y": "30"
+        },
+        {
+          "id": "B",
+          "curveX": "-6"
+        },
+        {
+          "id": "C",
+          "curveX": "6"
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "30"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        }
+      ]
+    }
+  },
+  "caption": "정사각형 윗변의 두 끝점은 수평선 위에 있고 아랫변의 두 끝점은 포물선 위에 있다.",
+  "accessibilityDescription": "정사각형 윗변의 두 끝점은 수평선 위에 있고 아랫변의 두 끝점은 포물선 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "정사각형 윗변의 두 끝점은 수평선 위에 있고 아랫변의 두 끝점은 포물선 위에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형 윗변의 두 끝점은 수평선 위에 있고 아랫변의 두 끝점은 포물선 위에 있다."
+  ]
+}
