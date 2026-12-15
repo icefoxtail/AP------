@@ -1,48 +1,53 @@
 {
-  "capability": "multi-curve-figure-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "multi-curve",
-    "viewport": [
-      -100,
-      1800,
-      0,
-      105
-    ],
-    "axisScale": {
-      "x": 1,
-      "y": 16
-    },
-    "curves": [
+    "family": "piecewise-polynomial",
+    "pieces": [
       {
-        "id": "total",
-        "kind": "LINE",
         "coefficients": [
           "14",
           "1/24"
-        ],
-        "domain": [
-          "0",
-          "1600"
-        ],
-        "color": "BLUE",
-        "label": "y=x/24+14"
-      },
-      {
-        "id": "limit",
-        "kind": "LINE",
-        "coefficients": [
-          "74",
-          "0"
-        ],
-        "domain": [
-          "0",
-          "1600"
-        ],
-        "color": "WARM",
-        "label": "y=74",
-        "style": "DASHED"
+        ]
       }
     ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "1600"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "formula": "(1/24)*x + 14",
+    "functionName": "f",
+    "referenceLines": [
+      {
+        "id": "limit",
+        "y": "74",
+        "intersectionX": [
+          "1440"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1440,
+        "y": 74
+      }
+    ],
+    "axisScale": {
+      "x": "1",
+      "y": "16"
+    },
+    "axisTitles": {
+      "x": "거리(m)",
+      "y": "시간(분)"
+    },
     "axisTickValues": {
       "x": [
         1440
@@ -51,38 +56,36 @@
         14,
         74
       ]
-    },
-    "overlays": {
-      "points": [
-        {
-          "id": "A",
-          "x": "1440",
-          "y": "74"
-        }
-      ]
     }
   },
-  "caption": "거리와 총 시간 제한이 만나는 곳",
-  "accessibilityDescription": "가로축은 집에서 우체국까지의 거리(m), 세로축은 왕복과 볼일을 합한 시간(분)이다. 기다리는 14분과 거리당 걸리는 시간이 더해진 직선이 74분과 만나는 거리는 1440m이다.",
+  "coordinatePlacement": "PANEL",
+  "caption": "거리와 총 시간 제한이 만나는 점 A(1440, 74)",
+  "accessibilityDescription": "가로축은 집에서 우체국까지의 거리(m), 세로축은 왕복 시간과 볼일 14분을 합한 시간(분)인 직선 그래프이다. 수평 기준선 74분과 점 A(1440, 74)에서 만난다.",
   "newVisualInformation": [
-    "가로축은 집에서 우체국까지의 거리(m), 세로축은 왕복과 볼일을 합한 시간(분)이다. 기다리는 14분과 거리당 걸리는 시간이 더해진 직선이 74분과 만나는 거리는 1440m이다."
+    "가로축은 집에서 우체국까지의 거리(m), 세로축은 왕복 시간과 볼일 14분을 합한 시간(분)인 직선 그래프이다. 수평 기준선 74분과 점 A(1440, 74)에서 만난다."
   ],
   "sourceConditions": [
     {
       "id": "q20-1",
-      "condition": "왕복과 대기 시간을 더한 실제 직선",
-      "mappedTo": "graphPlan.curves[0]"
+      "condition": "왕복과 대기 시간을 더한 소요 시간 직선",
+      "mappedTo": "graphPlan.pieces[0]"
     },
     {
       "id": "q20-2",
-      "condition": "허용하는 74분 상한",
-      "mappedTo": "graphPlan.curves[1]"
+      "condition": "허용하는 74분 상한 수평선",
+      "mappedTo": "graphPlan.referenceLines[0]"
     },
     {
       "id": "q20-3",
-      "condition": "최대 거리에 대응하는 교점",
-      "mappedTo": "graphPlan.overlays.points[0]"
+      "condition": "최대 거리에 대응하는 교점 A",
+      "mappedTo": "graphPlan.requiredPoints[0]"
     }
   ],
-  "sourceQuote": "총 소요 시간은\n$$\n\\begin{aligned}\n\\dfrac"
+  "sourceQuote": "갈 때 걸리는 시간은 $\\dfrac{x}{60}$분",
+  "assetPath": "assets/images/25_매산중_1학기_중간_중2_유사2/q20-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/25_매산중_1학기_중간_중2_유사2/q20-solution-result.json",
+    "statePath": "archive/assets/images/25_매산중_1학기_중간_중2_유사2/q20-solution-state.json",
+    "svgPath": "archive/assets/images/25_매산중_1학기_중간_중2_유사2/q20-solution-solution.svg"
+  }
 }
