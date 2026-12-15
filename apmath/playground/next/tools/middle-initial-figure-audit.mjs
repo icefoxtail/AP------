@@ -332,7 +332,22 @@ async function run() {
         await page.addInitScript(() => {let seed=1701;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};});
         const settle = async () => {
           await page.waitForFunction(() => window.lab && !lab._tween, null, {timeout:15000});
-          await page.evaluate(async () => {await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.__initialFigureDraws=[];window.__initialFigureLabels=[];lab.render();});
+          await page.evaluate(async () => {
+            const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+            await frame();
+            await frame();
+            // The shell measures chips after drawing. A changed inset schedules
+            // another draw, so never pair old pixels with the new projection.
+            for (let attempt = 0; attempt < 5; attempt++) {
+              const before = JSON.stringify(lab.board.insets);
+              window.__initialFigureDraws = [];
+              window.__initialFigureLabels = [];
+              lab.render();
+              if (JSON.stringify(lab.board.insets) === before) return;
+              await frame();
+            }
+            throw new Error('Stage insets did not stabilize');
+          });
         };
         const capture = async (scene,state) => {
           const name = `${unit.id}--${scene.id}--${view.name}-${theme}--${state}.png`.replace(/[^\w.-]/g,'_');
