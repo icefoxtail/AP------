@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "6",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "6",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "g",
+        "slope": "2",
+        "intercept": "-9",
+        "intersectionX": []
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "1"
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "아래로 볼록한 포물선 위 점과 그 오른쪽의 직선 위 점을 이은 수평 선분이다.",
+  "accessibilityDescription": "아래로 볼록한 포물선 위 점과 그 오른쪽의 직선 위 점을 이은 수평 선분이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "아래로 볼록한 포물선 위 점과 그 오른쪽의 직선 위 점을 이은 수평 선분이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 볼록한 포물선 위 점과 그 오른쪽의 직선 위 점을 이은 수평 선분이다."
+  ]
+}
