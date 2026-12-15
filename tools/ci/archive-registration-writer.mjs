@@ -523,6 +523,12 @@ function renderInstrumentation(lanes, cell) {
     const run=auto.run,o=auto.origin,b=auto.backlogAfterRun;
     lines.push('','#### Automatic registration (this run)','',
       `targets=${run.targets}; attempted=${run.attempted} (limit ${run.batchLimit}); registered=${run.applied} UIDs (${run.requestFiles} request, ${run.receiptFiles} receipt files); already registered=${run.alreadyRegistered}; refused=${run.refused}; skipped unchanged=${run.unchangedSkipped}; not reached (limit)=${run.notReachedBudget}`);
+    if(auto.inventory) {
+      const {catalogued,duplicate,fixture,isolated,deferred}=auto.inventory;
+      lines.push('', '#### Inventory and optional classification', '',
+        `Already in catalog with optional classification notes: ${Number(catalogued)}. Duplicate sources: ${Number(duplicate)}. Test fixtures: ${Number(fixture)}.`,
+        `Unresolved source identities: ${Number(isolated)}. Classification deferred to digest: ${Number(deferred)}. Details are retained in state.json under inventoryNotes.`);
+    }
     const g=auto.registration;
     if(g)lines.push('','| registration | value |','| --- | --- |',
       `| mode | ${cell(g.mode,16)} (${g.mode==='merge'?'only the questions this merge changed':'this merge plus the queued backlog'}) |`,
