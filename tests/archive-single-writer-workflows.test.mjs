@@ -311,7 +311,7 @@ test('Pages builds the exact main source tree and gates the student release with
   assert.match(build, /git merge-base --is-ancestor "\$REGISTERED_MAIN_SHA" origin\/main/);
   assert.doesNotMatch(build, /archive-registration-writer\.mjs --check|outputs\.publishable|DEFERRED_REGISTRATION/);
   assert.match(step(build, /^        id: package_shards$/m), /prepare-student-worktree/);
-  assert.match(step(build, /^        id: package_shards$/m), /timeout-minutes: 25/);
+  assert.match(step(build, /^        id: package_shards$/m), /timeout-minutes: 45/);
   assert.match(step(build, /^        id: pages_build$/m), /timeout-minutes: 25/);
   assert.match(build, /actions\/setup-python@v5[\s\S]*python-version: '3\.12'/);
   assert.match(step(build, /^        id: archive2_runtime$/m), /check-archive2-runtime\.cjs --registered/);

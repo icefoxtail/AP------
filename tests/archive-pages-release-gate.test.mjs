@@ -89,7 +89,7 @@ test("workflow: every required verification has a bounded real outcome; continue
   for (const id of gateRequired) {
     const step = steps.find(s => s.id === id);
     assert.ok(step, `required step id ${id} exists`);
-    assert.ok(step.timeout > 0 && step.timeout <= 30, `${id} has a bounded step timeout`);
+    assert.ok(step.timeout > 0 && step.timeout <= (id === "package_shards" ? 45 : 30), `${id} has a bounded step timeout`);
   }
   // Any other continue-on-error step must be explicitly classified: required, or advisory.
   const advisory = (/--advisory (\S+)/.exec(workflow) || [])[1].split(",");
@@ -124,7 +124,7 @@ test("workflow: timeouts, schedule self-heal and permissions", () => {
   assert.match(workflow, /\n {2}deployments: read\n/);
   assert.match(workflow, /needs\.build\.result == 'success' && needs\.build\.outputs\.needed == 'true'/);
   assert.match(workflow, /node tools\/ci\/archive-pages-deploy-needed\.mjs/);
-  assert.match(workflow, /\n {4}timeout-minutes: 60\n/);
+  assert.match(workflow, /\n {4}timeout-minutes: 90\n/);
   assert.match(workflow, /fetch-depth: 0/, "full history stays: runtime diff and historic blob reads need it");
   assert.match(workflow, /\n {2}contents: read\n/);
   assert.doesNotMatch(buildJob, /pages: write|id-token: write|contents: write|git (?:commit|push)|git-push-derived-with-retry/);

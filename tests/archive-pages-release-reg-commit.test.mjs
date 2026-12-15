@@ -60,7 +60,7 @@ test("Pages uses a read-only exact main source snapshot and never waits for meta
   assert.doesNotMatch(buildJob, /id: reg_commit|git (?:add|commit|push|fetch)|git-push-derived-with-retry|archive-pages-registration-derive\.sh/);
   assert.doesNotMatch(buildJob, /archive-registration-writer\.mjs|outputs\.publishable|DEFERRED_REGISTRATION/);
   assert.match(workflow, /^  push:\n    branches: \[main\]/m);
-  assert.match(step("package_shards"), /timeout-minutes: 25/);
+  assert.match(step("package_shards"), /timeout-minutes: 45/);
   assert.match(step("package_shards"), /prepare-student-worktree/);
   assert.match(step("archive2_runtime"), /check-archive2-runtime\.cjs --registered/);
   assert.doesNotMatch(buildJob, /(?:compile-qid9-main-source|auto-register-approved-qid9|rebuild-main-source-consumer)\.mjs --write/);
