@@ -77,7 +77,7 @@ const report = {
   event: eventMetadata(), requestedPlaywrightVersion: '1.56.1', viewports: VIEWPORTS, themes: THEMES, states: STATES,
   expected: { units: 6, inventoryScenes: 247, pageLoads: 48, checkedStates: 336, captures: 336 },
   catalog: null, pages: [], failures: [],
-  sourceVerification: { status: 'NOT_RUN', checkoutCommit: null, actualDeployedCommit: null, assets: [], externalAssets: [], meaning: 'Per-file HTTP response bytes are compared with exact checkout files and Git blobs. Matching checked assets does not identify the entire deployed commit.' },
+  sourceVerification: { status: 'NOT_RUN', checkoutCommit: null, actualDeployedCommit: null, assets: [], externalAssets: [], meaning: 'Per-file HTTP response bytes are compared with pinned Git bytes after applying Pages HTML version stamps for the production site. Matching checked assets does not identify the entire deployed commit.' },
   physicalDeviceVerification: 'NOT_RUN',
   screenshotEnvironmentPolicy: SCREENSHOT_ENVIRONMENT_POLICY,
   viewportEvidencePolicy: { raw: 'Legacy full-page capture denominator; touch-context pixels UNVERIFIED_BEYOND_VIEWPORT', supporting: 'Fixed-viewport PNGs with actual environment and byte readback; separate denominator', inputCoverage: 'Existing navigation only; no native touch claim' },
@@ -107,12 +107,18 @@ function localRepoPath(raw) {
   if (!suffix || suffix.split('/').some(s => s === '..' || s === '.') || suffix.includes('\\') || suffix.includes('\0')) throw Error('Unsafe local asset path');
   return sourcePrefix + suffix;
 }
+const deployed = base.href === STUDENT_BASE ? (await import('./published-lab-bytes.mjs')).publishedLabBytes : null;
+function pinnedBytes(repoPath) {
+  const disk = fs.readFileSync(path.join(repoRoot, repoPath));
+  const committed = execFileSync('git', ['show', `${report.sourceVerification.checkoutCommit}:${repoPath}`], { cwd: repoRoot, maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+  if (!disk.equals(committed)) throw Error(`Checkout file differs from its pinned commit: ${repoPath}`);
+  return committed;
+}
 function expectedAsset(repoPath) {
   if (!expectedCache.has(repoPath)) {
-    const disk = fs.readFileSync(path.join(repoRoot, repoPath));
-    const committed = execFileSync('git', ['show', `${report.sourceVerification.checkoutCommit}:${repoPath}`], { cwd: repoRoot, maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
-    if (!disk.equals(committed)) throw Error(`Checkout file differs from its pinned commit: ${repoPath}`);
-    expectedCache.set(repoPath, { sha256: sha256(committed), bytes: committed.length, gitBlobSha: crypto.createHash('sha1').update(`blob ${committed.length}\0`).update(committed).digest('hex') });
+    const committed = pinnedBytes(repoPath);
+    const expected = deployed ? deployed(repoPath, committed, pinnedBytes) : committed;
+    expectedCache.set(repoPath, { sha256: sha256(expected), checkoutSHA256: sha256(committed), bytes: expected.length, gitBlobSha: crypto.createHash('sha1').update(`blob ${committed.length}\0`).update(committed).digest('hex') });
   }
   return expectedCache.get(repoPath);
 }
@@ -125,7 +131,7 @@ function verifyAsset(raw, body, status, context) {
     return null;
   }
   const expected = expectedAsset(repoPath), key = `${repoPath}|${servedHash}`;
-  if (!assets.has(key)) assets.set(key, { url: safeURL(raw), repoPath, status, servedSHA256: servedHash, checkoutSHA256: expected.sha256, gitBlobSha: expected.gitBlobSha, bytes: body.length, matchesCheckout: status >= 200 && status < 300 && servedHash === expected.sha256, observedIn: [] });
+  if (!assets.has(key)) assets.set(key, { url: safeURL(raw), repoPath, status, servedSHA256: servedHash, checkoutSHA256: expected.checkoutSHA256, expectedSHA256: expected.sha256, gitBlobSha: expected.gitBlobSha, bytes: body.length, matchesCheckout: status >= 200 && status < 300 && servedHash === expected.sha256, observedIn: [] });
   const asset = assets.get(key);
   if (!asset.observedIn.includes(context)) asset.observedIn.push(context);
   report.sourceVerification.assets = [...assets.values()]; report.sourceVerification.externalAssets = [...externals.values()];

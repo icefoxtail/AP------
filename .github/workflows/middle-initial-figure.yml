@@ -14,6 +14,8 @@ on:
       - 'apmath/playground/next/labs/g9-*.html'
       - 'apmath/playground/next/kit/**'
       - 'apmath/playground/next/tools/middle-initial-*'
+      - 'apmath/playground/next/tools/published-lab-bytes.mjs'
+      - 'tools/lib/stamp-html-versions.mjs'
       - 'apmath/playground/next/tools/scene-smoke*'
       - 'apmath/playground/next/tools/video.test.mjs'
       - 'apmath/playground/next/tools/lessons.*.test.mjs'
@@ -81,6 +83,8 @@ jobs:
         with:
           sparse-checkout: |
             apmath/playground
+            tools/lib
+            tools/ci
             apmath/css
             apmath/js
             apmath/student

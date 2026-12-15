@@ -91,7 +91,10 @@ jobs:
           ref: ${{ needs.snapshot.outputs.source_sha }}
           fetch-depth: 0
           persist-credentials: false
-          sparse-checkout: apmath/playground
+          sparse-checkout: |
+            apmath/playground
+            tools/lib
+            tools/ci
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -118,7 +121,10 @@ jobs:
         with:
           ref: ${{ needs.inventory.outputs.source_sha }}
           persist-credentials: false
-          sparse-checkout: apmath/playground
+          sparse-checkout: |
+            apmath/playground
+            tools/lib
+            tools/ci
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

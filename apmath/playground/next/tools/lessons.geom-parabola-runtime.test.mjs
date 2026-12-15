@@ -135,6 +135,7 @@ test('source tape keeps TeX fractions and native Board stacks numeric fractions'
   assert.ok(first.canvasText.includes('8')&&first.canvasText.includes('3'),'actual canvas fraction numerator/denominator');
   lab.go('m3s1');lab.scene.vary.set(0);lab.tab='review';lab.s.step=3;
   const mid=lab.draw().value.tape.title;
-  assert.ok(mid.includes("\\frac{AA'+BB'}{2}"));
+  assert.ok(mid.includes("\\frac{AA^{\\prime}+BB^{\\prime}}{2}"));
+  assert.doesNotMatch(mid, /'|&#39;/, 'HTML escaping must not turn primes into entities inside TeX');
   for(const m of mid.matchAll(/\$([^$]+)\$/g))lab.katex.renderToString(m[1],{throwOnError:true});
 });

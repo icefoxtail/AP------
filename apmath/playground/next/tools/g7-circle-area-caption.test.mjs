@@ -157,3 +157,16 @@ if(flag('--compare'))await test('the repair preserves wide pictures, actual geom
   }
   t.diagnostic(`${cases} comparison states; wide outputs and math are unchanged`);
 });
+
+await test('shared circle angles apply on first live entry only', async () => {
+  for (const [id, key, shared, initial] of [
+    ['1106', 'b1106_al', 140, 120],
+    ['1808', 'b1808_th', 40, 45],
+  ]) {
+    const lab = await load('#s=' + id + '&' + key + '=' + shared);
+    lab.go(id);
+    assert.equal(lab.s[key], shared);
+    lab.go(id);
+    assert.equal(lab.s[key], initial);
+  }
+});

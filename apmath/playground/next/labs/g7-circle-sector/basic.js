@@ -284,6 +284,7 @@
       set: (t, k, v) => { t[typeof k === 'string' && own.has(k) ? pre + k : k] = v; return true; }
     });
     const P = {};
+    const entered = new WeakSet();
     Object.entries(spec.params).forEach(([k, p]) => {
       P[pre + k] = {
         value: p.value, min: p.min, max: p.max, step: p.step, color: p.color || 'amber', label: p.label || k, hint: p.hint,
@@ -311,7 +312,8 @@
         Object.entries(spec.params).forEach(([k, p]) => { q[k] = p.value; });
         Object.entries(spec.state || {}).forEach(([k, v]) => { q[k] = v; });
         // 학생에게 공유한 링크(#s=장면&값…)로 열면 그 값 그대로 복원합니다
-        if (lab && s === lab.s) {
+        if (lab && s === lab.s && !entered.has(lab)) {
+          entered.add(lab); // 이후에는 셸이 저장한 조작 값을 공유 링크로 다시 읽지 않는다.
           try {
             const hq = new URLSearchParams(location.hash.slice(1));
             if ((hq.get('s') || '').split('@')[0] === spec.id) {

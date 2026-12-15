@@ -759,7 +759,7 @@ window.addEventListener('DOMContentLoaded', function () {
         }
         drawBottomTapeBanner(rect,state.subType===2
           ? `Q는 준선 위 · y_A y_B = −4p² ⇒ 접선 기울기의 곱 −1 · QF ⊥ AB`
-          : `사다리꼴의 중점 연결: $MH_M=\\frac{AA'+BB'}{2}=\\frac{a+b}{2}=R$ (${fmtNum(R)})`,
+          : `사다리꼴의 중점 연결: $MH_M=\\frac{AA^{\\prime}+BB^{\\prime}}{2}=\\frac{a+b}{2}=R$ (${fmtNum(R)})`,
           [{val:a,label:`AF (${fmtNum(a)})`,color:'#f472b6'},{val:b,label:`BF (${fmtNum(b)})`,color:'#38bdf8'}],2);
       }
     }
@@ -984,8 +984,8 @@ window.addEventListener('DOMContentLoaded', function () {
       BOARD = b;
       CUR = s;
       NODRAG = !ex;
-      const fk = ex ? 'x' : JSON.stringify(V.q);
-      if (!b.thumb && b.__gpFk !== fk) { b.setFocus(ex ? FOCUS : focusOf(V), true); b.__gpFk = fk; }
+      const fk = ex ? GVKEY(m, sub) : JSON.stringify(V.q);
+      if (!b.thumb && b.__gpFk !== fk) { b.setFocus(ex ? exploreFocus(m, sub) : focusOf(V), true); b.__gpFk = fk; }
       if(!ex && m===1 && sub===3 && s.step<3) s.py=-Math.max(2,V.q.ay*.7);
       sync(s, m, sub);
       sink.tape = null;
@@ -1477,6 +1477,9 @@ window.addEventListener('DOMContentLoaded', function () {
     '4-3': '초점 F에서 접선에 내린 수선의 발 K는 어디에 놓일까?'
   };
   const FOCUS = { x: [-4.4, 8.8], y: [-5.6, 7.8] };
+  // 기울어진 초점현의 끝점 A가 오른쪽 경계에 닿지 않도록 조작 여백을 둡니다.
+  const exploreFocus = (m, sub) => m === 3 && sub === 3
+    ? { x: [-4.4, 11.5], y: [-5.6, 12.5] } : FOCUS;
   const LENSES = [['all', '전체'], ['def', '정의(PF=PH)'], ['sim', '직각·닮음·직사각형'], ['tan', '접선·수직(90°)']];
 
   function bounce(s, key, speed, lo, hi, dt) {
@@ -1505,7 +1508,7 @@ window.addEventListener('DOMContentLoaded', function () {
       guide: QUESTION[`${m}-${sub}`],
       controls: m === 1 || m === 4 ? ['p', 'py'] : ['p', 'th'],
       steps: () => vr.cur().steps,
-      focus: () => { const L = window.lab; return L && L.tab !== 'explore' ? focusOf(vr.cur()) : FOCUS; },
+      focus: () => { const L = window.lab; return L && L.tab !== 'explore' ? focusOf(vr.cur()) : exploreFocus(m, sub); },
       enter: (s) => {
         const sn = sd.snap;
         s.p = sn.p;
