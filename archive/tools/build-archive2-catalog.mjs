@@ -3,6 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { pendingRpmResolver } from "./pending-rpm-hints.mjs";
 import core from "../archive2-core.js";
 import unifiedUnits from "../archive2-unified-units.js";
 import { materializePackageShards } from "./materialize-archive-package-shards.mjs";
@@ -168,6 +169,15 @@ const unitHinter = createUnitHinter({
   // activeTagOptions는 이름을 label에 담는다(subUnit 필드는 없다). 여기서 row.subUnit을 읽으면 소단원 이름이 비어 중등 연결이 통합 단원으로 옮겨지지 않는다.
   subUnitLabelByKey: new Map(subUnitFilterOptions.map((row) => [row.subUnitKey, row.label])),
 });
+// Only the disposable student projection receives inferred search facets.
+const pendingHints = new Map();
+const crosswalkDir = "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0";
+const pendingHint = process.env.ARCHIVE_STUDENT_RPM_HINTS === "1" ? pendingRpmResolver({
+  crosswalks: fs.readdirSync(path.join(root, crosswalkDir)).filter(f => f.endsWith(".json"))
+    .map(f => JSON.parse(read(crosswalkDir + "/" + f))),
+  bindings: foundationBindings.bindings,
+  problemTypes: hintActiveProblemTypes, templates: hintActiveTemplates,
+}) : null;
 function buildMetaHint(meta, binding) {
   if (!meta || !binding) return {};
   const status = meta.fieldStatus || {};
@@ -789,6 +799,10 @@ for (const exam of exams) {
         record.metaProjection.sourceBinding.reviewedTextRevision = sourceRevision.text;
       }
     }
+    if (pendingHint && bindingKind === "row" && !registrationPending) {
+      const hint = pendingHint(record, meta, question);
+      if (hint) pendingHints.set(record, hint);
+    }
     examRecords.push(record);
     records.push(record);
   }
@@ -877,6 +891,9 @@ for (const record of records) {
   bucket[bucketKey] = (bucket[bucketKey] || 0) + 1;
   if (decision.value) { record.metaHintUnit = decision.value; hintStats.unit++; }
 }
+// Run after placement so pending suggestions never vote on any question’s unit.
+for (const [record, hint] of pendingHints) Object.assign(record, hint);
+if (pendingHint) hintStats.pendingRpm = pendingHints.size;
 const gradeCourseRows = projectionPolicy.gradeCourseAllowlist || [];
 const canonicalBasicParents = [];
 const canonicalAdvancedPaths = [];
