@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { compareApprovedSnapshotToCurrent, processReviewedLedgerRows,
+import { matchesReviewedAnswer, compareApprovedSnapshotToCurrent, processReviewedLedgerRows,
   verifyAnswerCorrectionQuestions, verifyVisualRebindItems, verifyVisualRebindQuestions } from '../archive/tools/intelligence/apply-reviewed-legacy-similar-ledgers.mjs';
 
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -80,4 +80,15 @@ test('a missing or unreadable figure opens its qid and leaves valid sibling rece
   assert.deepEqual([...result.reviewedQids], [1]);
   assert.deepEqual([...result.invalidQids.keys()], [1]);
   assert.match(result.invalidQids.get(1), /asset missing/);
+});
+
+test('an approved answer correction survives ledger catch-up but cannot bless a later edit', () => {
+  const correction = { previousAnswer: '9', correctedAnswer: 'negation and 9' };
+  assert.equal(matchesReviewedAnswer('negation and 9', '9', correction), true);
+  assert.equal(matchesReviewedAnswer('negation and 9', 'negation and 9', correction), true);
+  assert.equal(matchesReviewedAnswer('9', '9', correction), false);
+  assert.equal(matchesReviewedAnswer('10', '10', correction), false);
+  assert.equal(matchesReviewedAnswer('negation and 9', '10', correction), false);
+  assert.equal(matchesReviewedAnswer('negation and 9', '9', null), false);
+  assert.equal(matchesReviewedAnswer('9', '9', null), true);
 });

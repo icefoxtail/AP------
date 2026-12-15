@@ -197,6 +197,16 @@ export function verifyAnswerCorrectionQuestions(before, after, qid) {
   }
 }
 
+// A reviewed ledger may have caught up with the approved correction. It can
+// name either side of that exact transition, never a third answer. The caller
+// also verifies the historical blobs, unchanged question fields and UID.
+export function matchesReviewedAnswer(current, reviewed, correction) {
+  if (!correction) return current === reviewed;
+  return typeof correction.correctedAnswer === 'string' &&
+    current === correction.correctedAnswer &&
+    (reviewed === current || reviewed === correction.previousAnswer);
+}
+
 function readAnswerCorrection(correction, ledger, code, questions) {
   const { commit, qid } = correction || {};
   requireAssert(typeof commit === 'string' && /^[a-f0-9]{40}$/.test(commit), 'reviewed answer correction commit');
@@ -253,7 +263,10 @@ export function readVisualRebind(name, ledger, code, questions) {
   const reviewedQids = verified.reviewedQids;
   requireAssert(!correction || !reviewedQids.has(correction.qid), 'answer correction overlaps figure rebind ' + name);
   const priorFingerprints = readPriorVisualFingerprints(receipt.priorVisualRebindCommit, receiptPath, name, ledger, oldQuestions);
-  const answerCorrection = correction && { qid: correction.qid, previousAnswer: correction.previousAnswer };
+  const answerCorrection = correction && {
+    qid: correction.qid, previousAnswer: correction.previousAnswer,
+    correctedAnswer: approvedQuestions[correction.qid - 1].answer,
+  };
   const invalidQids = new Map([...verified.invalidQids, ...compareApprovedSnapshotToCurrent(approvedQuestions, questions)]);
   const approvedFingerprints = new Map([...reviewedQids, ...(correction ? [correction.qid] : [])].map(qid => {
     const q = approvedQuestions[qid - 1];
@@ -358,7 +371,7 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         pathOf(id.sourceArchiveFile) === sourceFile && pathOf(meta.sourceArchiveFile) === sourceFile &&
         Number(id.sourceOrdinal) === row.sourceOrdinal &&
         Number(meta.sourceOrdinal) === row.sourceOrdinal, 'existing UID/sourceQid/provenance q' + row.qid);
-      requireAssert((answerCorrection?.previousAnswer ?? q.answer) === row.independentAnswer, 'reviewed answer changed q' + row.qid);
+      requireAssert(matchesReviewedAnswer(q.answer, row.independentAnswer, answerCorrection), 'reviewed answer changed q' + row.qid);
       const sourceFingerprint = sourceHash(q);
       const contentFingerprint = bodyHash(q);
       const priorVisual = visualRebind ? rebind.priorFingerprints.get(Number(row.qid)) : null;
