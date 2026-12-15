@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-9",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-12",
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "1/2",
+          "15/2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-9"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "slope": "0",
+          "intercept": "-3",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선의 꼭짓점과 수평선이 세로축과 만나는 점을 연결한 삼각형이다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점과 수평선이 세로축과 만나는 점을 연결한 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선의 꼭짓점과 수평선이 세로축과 만나는 점을 연결한 삼각형이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점과 수평선이 세로축과 만나는 점을 연결한 삼각형이다."
+  ]
+}
