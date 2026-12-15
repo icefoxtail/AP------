@@ -176,20 +176,39 @@ const uniqueParent = candidates => {
   const mapped = new Map(candidates.map(link => [[link.courseKey, link.L1, link.L2].join('|'), link]));
   return mapped.size === 1 ? [...mapped.values()][0] : null;
 };
+// All records in a scope share the same ordered candidate list. Keep the
+// grade-wide middle-school rule and ambiguity checks, even for empty courses.
+const scopes = new Map();
+function scopeFor(item, course) {
+  const grade = item.effectiveBrowseGrade;
+  const key = JSON.stringify([grade, item.curriculumKey || '', course]);
+  if (!scopes.has(key)) {
+    const middle = /^중[123]수학$/.test(course);
+    const links = semanticLinks.filter(link =>
+      link.grade === grade && (!item.curriculumKey || link.curriculumKey === item.curriculumKey) &&
+      (middle || core.normalizeCourseIdentity(link.courseKey) === course));
+    const methods = new Map();
+    for (const link of links) {
+      if (!methods.has(link.problemTypeKey)) methods.set(link.problemTypeKey, []);
+      methods.get(link.problemTypeKey).push(link);
+    }
+    scopes.set(key, { links, methods });
+  }
+  return scopes.get(key);
+}
 const sourceParents = [];
 for (const item of catalog.records) {
   let parent = core.basicScopeParent(item, semanticLinks);
   const courseKey = core.normalizeCourseIdentity(item.courseKey);
-  const compatible = semanticLinks.filter(link => link.grade === item.effectiveBrowseGrade &&
-    (!item.curriculumKey || link.curriculumKey === item.curriculumKey) &&
-    (core.normalizeCourseIdentity(link.courseKey) === courseKey || /^중[123]수학$/.test(courseKey)));
-  const exact = compatible.some(link => link.L1 === item.L1 && link.L2 === item.L2);
-  const reviewedSource = compatible.some(link => link.sourceFile === item.sourceFile && link.sourceOrdinal === item.sourceOrdinal);
   const confirmed = item.foundationTaxonomyStatus === 'CONFIRMED' || item.metaFoundationL3Status === 'FINAL' || item.tagStatus === 'approved_semantic_review';
-  if (!exact && !reviewedSource && confirmed && item.problemTypeKey) {
-    const methods = compatible.filter(link => link.problemTypeKey === item.problemTypeKey);
-    const templates = item.templateKey ? methods.filter(link => link.templateKey === item.templateKey) : [];
-    parent = uniqueParent(templates.length ? templates : methods) || parent;
+  if (confirmed && item.problemTypeKey) {
+    const scope = scopeFor(item, courseKey);
+    const methods = scope.methods.get(item.problemTypeKey);
+    if (methods && !scope.links.some(link => link.L1 === item.L1 && link.L2 === item.L2) &&
+        !scope.links.some(link => link.sourceFile === item.sourceFile && link.sourceOrdinal === item.sourceOrdinal)) {
+      const templates = item.templateKey ? methods.filter(link => link.templateKey === item.templateKey) : [];
+      parent = uniqueParent(templates.length ? templates : methods) || parent;
+    }
   }
   if (parent && item.questionUid && (parent.L1 !== item.L1 || parent.L2 !== item.L2 ||
     (parent.courseKey && core.normalizeCourseIdentity(parent.courseKey) !== courseKey))) {

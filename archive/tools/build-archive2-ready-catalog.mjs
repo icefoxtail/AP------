@@ -16,7 +16,7 @@ export function buildReadyCatalog({root=path.resolve(path.dirname(fileURLToPath(
   const parent=(check=false)=>{
     const args=['archive/tools/build-basic-scope-parent-links.mjs',...(check?['--check']:[])];
     const result=(options.run||spawnSync)(process.execPath,args,{
-      cwd:root,encoding:'utf8',timeout:120000,maxBuffer:32*1024*1024,stdio:'inherit',
+      cwd:root,encoding:'utf8',timeout:catalogTimeoutMs,maxBuffer:32*1024*1024,stdio:'inherit',
     });
     if(result.error||result.status!==0)
       throw Error(`Archive parent projection failed: ${args.join(' ')}: ${result.error?.message||result.stderr||result.signal||result.status}`);

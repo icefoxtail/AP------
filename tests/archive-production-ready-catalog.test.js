@@ -99,7 +99,7 @@ test('one production CLI run closes fresh runtime counts, manifest and receipt w
   assert.deepEqual(JSON.parse(replay.stdout.trim().split('\n').at(-1)),{status:'PASS',catalogBuilds:1,readinessVerified:true,parentRebuilds:0,parentsVerified:true});f.unchanged();
 });
 
-test('only the production catalog builds use the longer command budget',async t=>{
+test('production catalog and parent builds share the longer command budget',async t=>{
   const f=fixture(t);
   const {buildReadyCatalog}=await import('../archive/tools/build-archive2-ready-catalog.mjs');
   const {prepareArchiveTestProjection}=require('../tools/lib/archive-test-projection.js');
@@ -111,7 +111,8 @@ test('only the production catalog builds use the longer command budget',async t=
   const result=buildReadyCatalog({root:f.root,run,log(){}});
   assert.equal(result.catalogBuilds,3);
   assert.deepEqual(calls.filter(([script])=>script===CATALOG),Array.from({length:3},()=>[CATALOG,600_000]));
-  assert.ok(calls.filter(([script])=>script!==CATALOG).every(([,timeout])=>timeout===120_000));
+  assert.deepEqual(calls.filter(([script])=>script===PARENT_BUILDER),[[PARENT_BUILDER,600_000],[PARENT_BUILDER,600_000]]);
+  assert.ok(calls.filter(([script])=>script===READY).every(([,timeout])=>timeout===120_000));
   calls.length=0;
   prepareArchiveTestProjection({root:f.root,run,log(){}});
   assert.ok(calls.length>=3);
