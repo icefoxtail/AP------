@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "2/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-4",
+        "y": "32/3",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "32/3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": [
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "3"
+        }
+      ]
+    }
+  },
+  "caption": "원점을 꼭짓점으로 하고 가로좌표가 삼이고 세로좌표가 육인 점을 지나는 포물선이다.",
+  "accessibilityDescription": "원점을 꼭짓점으로 하고 가로좌표가 삼이고 세로좌표가 육인 점을 지나는 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점을 꼭짓점으로 하고 가로좌표가 삼이고 세로좌표가 육인 점을 지나는 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점을 꼭짓점으로 하고 가로좌표가 삼이고 세로좌표가 육인 점을 지나는 포물선이다."
+  ]
+}
