@@ -235,7 +235,10 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-          sparse-checkout: apmath/playground/next
+          sparse-checkout: |
+            apmath/playground/next
+            tools/lib
+            tools/ci
           persist-credentials: false
 
       - uses: actions/setup-node@v4
@@ -281,8 +284,8 @@ jobs:
           fs.writeFileSync(path.join(sourceDir, 'git-objects.txt'), execFileSync('git', [
             'ls-tree', '-r', 'HEAD', '--', 'apmath/playground/next', '.github/workflows/apmath-g7-toc-ux.yml'
           ]));
-          // The Pages manifest includes apmath; its builder copies these JS/CSS/HTML
-          // bytes unchanged. Its JSON compaction and added SVG projections do not apply.
+          // Derive HTML version stamps from this checkout, never from the response.
+          import { publishedLabBytes } from './apmath/playground/next/tools/published-lab-bytes.mjs';
           const files = [
             'kit/apl-g7-learning.css', 'kit/apl-g7-learning.js',
             'kit/apl-g7-short-coordinates.js', 'kit/apl-player.js',
@@ -300,7 +303,7 @@ jobs:
             const row = { file, url };
             report.files.push(row);
             try {
-              const expected = fs.readFileSync(file);
+              const expected = publishedLabBytes(file, fs.readFileSync(file), target => fs.readFileSync(target));
               const expectedPath = path.join(out, 'source-files', relative);
               fs.mkdirSync(path.dirname(expectedPath), { recursive: true });
               fs.writeFileSync(expectedPath, expected);
@@ -320,7 +323,7 @@ jobs:
                 lastModified: response.headers.get('last-modified'), fetchedAt: new Date().toISOString()
               });
               row.match = response.status === 200 && row.servedSha256 === row.expectedSha256 && bytes.equals(expected);
-              if (!row.match) report.errors.push({ file, reason: 'Published response does not match checked-out source bytes' });
+              if (!row.match) report.errors.push({ file, reason: 'Published response does not match the expected Pages build' });
             } catch (error) {
               row.match = false;
               row.error = error.message;
@@ -330,7 +333,7 @@ jobs:
           }
           report.status = report.errors.length ? 'FAIL' : 'PUBLISHED_BYTES_MATCHED';
           save();
-          assert.equal(report.errors.length, 0, 'Published runtime bytes must match checked-out main before browser verification');
+          assert.equal(report.errors.length, 0, 'Published runtime bytes must match the expected build of main before browser verification');
           NODE
 
       - name: Install Chromium and Korean fonts
