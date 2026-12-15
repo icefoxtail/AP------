@@ -48,3 +48,39 @@ test('existing decisions, conflicts and unverified or changed sources are untouc
   for (const change of [{ metadataStatus: 'approved' }, { templateKey: 'old' }])
     assert.equal(resolver()(record, { ...meta, ...change }, source), undefined);
 });
+
+const methods = new Map(['TPL', 'ALT'].map(key => [key, { parentProblemTypeKey: 'PT' }]));
+const family = { ...scope, rpmPath: rpm, problemTypeKey: 'PT', mappingStatus: 'FAMILY_ACTIVE',
+  bindingStatus: 'ACTIVE', templateCandidates: [{ templateKey: 'TPL' }, { templateKey: 'ALT' }] };
+const alternate = { ...row, templateKey: 'ALT' };
+const declared = { ...source, ptTplCandidate: { problemTypeKey: 'PT', templateKey: 'ALT' } };
+
+test('shared active parent is searchable without inventing a method or approval', () => {
+  for (const rows of [[family], [row, alternate], [alternate, row]]) {
+    const resolve = resolver(rows, { templates: methods });
+    const hint = resolve(record, meta, source);
+    assert.deepEqual(hint, { metaHintPT: 'PT', metaHintStatus: '-P-' });
+    const facets = core.metaFacetsOf({ ...record, ...hint });
+    assert.equal(core.metaFacetPasses(facets, { metaPT: 'PT' }), true);
+    assert.equal(core.metaFacetPasses(facets, { metaTPL: 'ALT' }), false);
+    assert.equal(core.metaFacetPasses(facets, { metaApprovedOnly: true }), false);
+    assert.deepEqual(resolve(record, meta, declared),
+      { metaHintPT: 'PT', metaHintTPL: 'ALT', metaHintStatus: '-PP' });
+    assert.deepEqual(resolve(record, meta, { ...source, ptTplCandidate: { templateKey: 'ALT' } }), hint);
+  }
+});
+
+test('conflicting, unlisted or inactive alternatives cannot be ignored', () => {
+  for (const rows of [[row, { ...alternate, problemTypeKey: 'other' }],
+    [family, { ...row, bindingStatus: 'MISSING' }], [family, { ...row, mappingStatus: 'RPM_ONLY' }],
+    [{ ...family, templateCandidates: [] }], [{ ...family, templateCandidates: [null] }]]) {
+    assert.equal(resolver(rows, { templates: methods })(record, meta, declared), undefined);
+  }
+  for (const templates of [new Map([['ALT', { parentProblemTypeKey: 'PT' }]]),
+    new Map([...methods, ['TPL', { parentProblemTypeKey: 'other' }]])]) {
+    assert.equal(resolver([family], { templates })(record, meta, declared), undefined);
+  }
+  for (const ptTplCandidate of [{ problemTypeKey: 'other' }, { templateKey: 'unlisted' }]) {
+    assert.equal(resolver([family], { templates: methods })(record, meta, { ...source, ptTplCandidate }), undefined);
+  }
+});
