@@ -1,0 +1,727 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "72"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "144"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "216"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "252"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "288"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "89",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "324"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "100"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "72"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "144"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "216"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "252"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "W",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "288"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "71",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "324"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [
+    "C",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "Ar0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "Ar1",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "Ar2",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "Ar3",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "Ar4",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "Ar5",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "Ar6",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "Ar7",
+      "refs": [
+        "A",
+        "J"
+      ]
+    },
+    {
+      "id": "Ar8",
+      "refs": [
+        "A",
+        "K"
+      ]
+    },
+    {
+      "id": "Ar9",
+      "refs": [
+        "A",
+        "L"
+      ]
+    },
+    {
+      "id": "Br0",
+      "refs": [
+        "M",
+        "N"
+      ]
+    },
+    {
+      "id": "Br1",
+      "refs": [
+        "M",
+        "P"
+      ]
+    },
+    {
+      "id": "Br2",
+      "refs": [
+        "M",
+        "Q"
+      ]
+    },
+    {
+      "id": "Br3",
+      "refs": [
+        "M",
+        "R"
+      ]
+    },
+    {
+      "id": "Br4",
+      "refs": [
+        "M",
+        "S"
+      ]
+    },
+    {
+      "id": "Br5",
+      "refs": [
+        "M",
+        "T"
+      ]
+    },
+    {
+      "id": "Br6",
+      "refs": [
+        "M",
+        "U"
+      ]
+    },
+    {
+      "id": "Br7",
+      "refs": [
+        "M",
+        "V"
+      ]
+    },
+    {
+      "id": "Br8",
+      "refs": [
+        "M",
+        "W"
+      ]
+    },
+    {
+      "id": "Br9",
+      "refs": [
+        "M",
+        "X"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 490
+  },
+  "planeMarks": {},
+  "sourceQuote": "한 눈금의 길이가 $1$인 모눈종이 위에 수직선과",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름 44.5 cm와 35.5 cm인 두 원을 각각 열 조각으로 나눈 그림.",
+      "mappedTo": "displayCircles"
+    }
+  ],
+  "caption": "반지름 44.5 cm와 35.5 cm인 두 원을 각각 열 조각으로 나눈 그림.",
+  "accessibilityDescription": "반지름 44.5 cm와 35.5 cm인 두 원을 각각 열 조각으로 나눈 그림.",
+  "newVisualInformation": [
+    "반지름 44.5 cm와 35.5 cm인 두 원을 각각 열 조각으로 나눈 그림."
+  ],
+  "figureRole": "problem",
+  "sourceArchiveFile": "archive/exams/similar/middle/m3/1mid/22_팔마중_1학기_중간_중3_유사3.js",
+  "sourceQid": 25,
+  "assetPath": "assets/images/22_팔마중_1학기_중간_중3_유사3/q25-problem.svg"
+}
