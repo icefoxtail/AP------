@@ -1,0 +1,80 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-1/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-4",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "-4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "2"
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "0",
+              "-3"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "caption": "원점을 공통 꼭짓점으로 하고 폭이 서로 다른 위로 볼록한 두 포물선이다.",
+  "accessibilityDescription": "원점을 공통 꼭짓점으로 하고 폭이 서로 다른 위로 볼록한 두 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점을 공통 꼭짓점으로 하고 폭이 서로 다른 위로 볼록한 두 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점을 공통 꼭짓점으로 하고 폭이 서로 다른 위로 볼록한 두 포물선이다."
+  ]
+}
