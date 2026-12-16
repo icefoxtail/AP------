@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "23_여수여고_2학기_중간_고2_확률과통계-candidate-v1",
+  "examUid": "23_여수여고_2학기_중간_고2_확률과통계",
+  "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+  "expectedSourceBlobSha1": "eb7720d04fa269363029c2e4591f71bc77b11242",
+  "expectedQuestionCount": 25,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_723230b55806b1327f11ce2b6746ed76711a9f5e78620069d69236d1e8d5c7c6",
+      "sourceOrdinal": 1,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-01",
+        "subUnitKey": "H15-PS-01-PERMUTATION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-002",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 1
+        }
+      },
+      "primaryMethod": "중복·원순열",
+      "decisiveStep": "세 쌍을 묶어 원형으로 놓고 각 쌍의 자리를 정하면 $2!\\cdot2^3=16$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_30713ad6d6e4c7a0058a2a0dd555a1bc15fd22671f7c019060d4c1d5c60f13d4",
+      "sourceOrdinal": 2,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-02",
+        "subUnitKey": "H15-PS-02-BINOMIAL_BASIC",
+        "rpmPrimaryRecordId": "H2-PS-RPM-008",
+        "problemTypeKey": "PT_BINOMIAL_THEOREM",
+        "templateKey": "TPL_BINOMIAL_TERM_COEFFICIENT",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 2
+        }
+      },
+      "primaryMethod": "특정 항의 계수",
+      "decisiveStep": "전체 차수가 $5$이므로 $y$를 네 번 고르면 된다. 계수는 $\\binom54(-2)^4=80$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_de901c979d8593bf9e6733ee3a2b4b4516aebf9e2cfa4131584ecf67511e4b5a",
+      "sourceOrdinal": 3,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-03",
+        "subUnitKey": "H15-PS-03-PROBABILITY_ADDITION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-014",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 3
+        }
+      },
+      "primaryMethod": "여사건",
+      "decisiveStep": "부모님을 한 묶음으로 보면 이웃할 확률은 $\\frac{2\\cdot5!}{6!}=\\frac13$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_d7088f71cf7768afe34a076a41ccf118c9321bbd29c24067ebf9c3340b95e090",
+      "sourceOrdinal": 4,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-04",
+        "subUnitKey": "H15-PS-04-CONDITIONAL_BASIC",
+        "rpmPrimaryRecordId": "H2-PS-RPM-018",
+        "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+        "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 4
+        }
+      },
+      "primaryMethod": "이항형 시행",
+      "decisiveStep": "앞 네 경기에서 두 번 이기고 마지막에 이겨야 하므로 $\\binom42(\\frac13)^3(\\frac23)^2=\\frac8{81}$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_87f6a7e3d0c715347c966b39fcb0f621da20411277ae8e77b51564dc0fca1eaf",
+      "sourceOrdinal": 5,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-RANDOM_VARIABLE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-021",
+        "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+        "templateKey": "TPL_DISCRETE_RANDOM_VARIABLE_DISTRIBUTION",
+        "difficultyBucket": 1,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 5
+        }
+      },
+      "primaryMethod": "확률질량함수",
+      "decisiveStep": "$1-P(X=1)-P(X=2)=1-\\frac18-\\frac14=\\frac58$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_b080d8b77ec3b30f4d9e631a781b0ffdc7228065d89b2a9f5c3e8bd2ed9618cc",
+      "sourceOrdinal": 6,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-RANDOM_VARIABLE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-023",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 6
+        }
+      },
+      "primaryMethod": "분산·표준편차",
+      "decisiveStep": "분포가 $3$에 대해 대칭이므로 평균은 $3$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_8177e486e02b8b7a4f20b79c24e1bfb1a6894c50d3eb8c47e023ce874e27fcf5",
+      "sourceOrdinal": 7,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-RANDOM_VARIABLE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-023",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 7
+        }
+      },
+      "primaryMethod": "분산·표준편차",
+      "decisiveStep": "$E(X)^2=8-5=3$에서 $E(X)=\\sqrt3$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_8de69367fc5a1c089517bde8f67fb785ee6c524b248eaaead51012bb269683c3",
+      "sourceOrdinal": 8,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-01",
+        "subUnitKey": "H15-PS-01-PERMUTATION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-002",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 8
+        }
+      },
+      "primaryMethod": "중복·원순열",
+      "decisiveStep": "앞쪽의 빈자리를 $0$으로 채워 네 자리로 본다. 첫 자리가 $0,1$인 $2\\cdot4^3$개에서 $0000$을 빼고 $2000$을 더하면 $128$번째이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_0856f4ff878c9b6759226594f1e84a6af2a704ba46d3f6765763013052f41756",
+      "sourceOrdinal": 9,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-01",
+        "subUnitKey": "H15-PS-01-PERMUTATION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-002",
+        "difficultyBucket": 4,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 9
+        }
+      },
+      "primaryMethod": "중복·원순열",
+      "decisiveStep": "짝수를 먼저 놓고 각 틈에 홀수를 하나씩 넣는다. $1,3,2,4$를 각각 뺄 때 경우의 수는 $3\\binom42=18,\\ 3\\binom42\\cdot2=36,\\ 2\\cdot3=6,\\ 1\\cdot3=3$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_5cdd95b8e1bc1d300cdeca494260b8c1c1b7e6f9bdbae802f26af01da813ee7f",
+      "sourceOrdinal": 10,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-04",
+        "subUnitKey": "H15-PS-04-INDEPENDENCE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-017",
+        "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+        "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 10
+        }
+      },
+      "primaryMethod": "독립사건의 확률",
+      "decisiveStep": "독립이므로 $P(B)=0.3/0.4=0.75$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_36fe87012cda9f4d96e7cf15afd5ee0a864d0996b2edabd8e6fc4c3ccc26bc16",
+      "sourceOrdinal": 11,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-03",
+        "subUnitKey": "H15-PS-03-PROBABILITY_ADDITION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-013",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 11
+        }
+      },
+      "primaryMethod": "배반사건",
+      "decisiveStep": "$A\\subset B$이므로 $P(A)=0.2$이고 $P(B)=0.5$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_ea9501a510ba924c25661119426a42614536659129591a4ee6d5a28781cd93bc",
+      "sourceOrdinal": 12,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-04",
+        "subUnitKey": "H15-PS-04-INDEPENDENCE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-016",
+        "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+        "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 12
+        }
+      },
+      "primaryMethod": "독립 판정",
+      "decisiveStep": "ㄱ은 교집합이 공집합이므로 참이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_aa24ef2272275e7574356ad55d30f7f012317510375f53747e7e91ffb68f6c95",
+      "sourceOrdinal": 13,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-04",
+        "subUnitKey": "H15-PS-04-CONDITIONAL_BASIC",
+        "rpmPrimaryRecordId": "H2-PS-RPM-018",
+        "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+        "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 13
+        }
+      },
+      "primaryMethod": "이항형 시행",
+      "decisiveStep": "뒷면이 $k$회이면 $1\\le2k\\le6-k$에서 $k=1,2$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_7052a6d36d039c27f07707df71e9da7d3565586669e0178259d1727dd80589a1",
+      "sourceOrdinal": 14,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-065",
+        "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+        "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 14
+        }
+      },
+      "primaryMethod": "확률밀도함수",
+      "decisiveStep": "전체 넓이에서 $4k=1$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_5863cd9eaf6966cbcb8d15d224cb4b3bff4a9a65ecadd61efade658e9923c78a",
+      "sourceOrdinal": 15,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-024",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PROBABILITY",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 15
+        }
+      },
+      "primaryMethod": "이항분포의 확률",
+      "decisiveStep": "약수는 네 개이므로 $X$는 이항분포 $B(16,\\frac23)$을 따른다. $P(X\\le1)=(1+32)(\\frac13)^{16}=11(\\frac13)^{15}$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_641d8d0fc76ef451d631b05f64c1e79cd50fd5a29034a242e623215bf457f1d9",
+      "sourceOrdinal": 16,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-025",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 16
+        }
+      },
+      "primaryMethod": "평균·분산",
+      "decisiveStep": "A형일 확률이 $\\frac34$이므로 평균은 $37500$, 분산은 $37500/4=9375$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_124e3057f185c971875d3b3120c43afe720ae0dd4ebf44837f605badc3e436ac",
+      "sourceOrdinal": 17,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-025",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+        "difficultyBucket": 2,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 17
+        }
+      },
+      "primaryMethod": "평균·분산",
+      "decisiveStep": "$n\\cdot\\frac6{25}=12$에서 $n=50$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_ef3c7bff6f29e00b23fea9a1f61b65246d5e856c0751b6ef5be6abff01172e0a",
+      "sourceOrdinal": 18,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-03",
+        "subUnitKey": "H15-PS-03-PROBABILITY_ADDITION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-014",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 18
+        }
+      },
+      "primaryMethod": "여사건",
+      "decisiveStep": "모두 검은 공일 확률은 옮긴 공이 흰색인지에 따라 $\\frac13\\cdot\\frac1{35}+\\frac23\\cdot\\frac4{35}=\\frac3{35}$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_b9fbe8d4758d9aa189f3aae76bfc4e56492a243e83d0838d0ebf0acf9bd4159c",
+      "sourceOrdinal": 19,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-RANDOM_VARIABLE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-023",
+        "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+        "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 19
+        }
+      },
+      "primaryMethod": "분산·표준편차",
+      "decisiveStep": "한 번의 분산은 $\\frac{30}4-(\\frac52)^2=\\frac54$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_6b3d2d5ff55dd27cace253575a8653e2e1bbd7a177e423502f8b1c7a0ce913ab",
+      "sourceOrdinal": 20,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-04",
+        "subUnitKey": "H15-PS-04-CONDITIONAL_PROBABILITY",
+        "rpmPrimaryRecordId": "H2-PS-RPM-015",
+        "problemTypeKey": "PT_CONDITIONAL_PROBABILITY",
+        "templateKey": "TPL_CONDITIONAL_PROBABILITY_DIRECT",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 20
+        }
+      },
+      "primaryMethod": "조건부확률 계산",
+      "decisiveStep": "두 검은 돌이 나올 확률은 각 주머니에서 $\\frac3{10},\\frac13$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_9b1b2a7307b5530f9345a8940b0468f07441d6ca1738b05744352c09959331ae",
+      "sourceOrdinal": 21,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-065",
+        "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+        "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+        "difficultyBucket": 4,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 21
+        }
+      },
+      "primaryMethod": "확률밀도함수",
+      "decisiveStep": "$ab=1$이고 $g(x)=bx$이므로 $\\frac12ba^2=1$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_d86d2118ebff380c9b2a6ae6d246f324eb9b02fa7d810eae737cc597f64c7783",
+      "sourceOrdinal": 22,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-01",
+        "subUnitKey": "H15-PS-01-COMBINATION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-004",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 5,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 22
+        }
+      },
+      "primaryMethod": "분할·분배",
+      "decisiveStep": "$f(b),f(d)$ 중 홀수 개수를 기준으로 센다. 두 값은 오름차순이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_154601632c7aaad51c893acf1170b6cf3bf044100f5d691957efcf71686c88cf",
+      "sourceOrdinal": 23,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-05",
+        "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-025",
+        "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+        "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 23
+        }
+      },
+      "primaryMethod": "평균·분산",
+      "decisiveStep": "매번 그림이 나올 확률은 $\\frac27$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_3580c11379da2dd3248cd53d85319e6de84742123587f9cdc208a412ffa2fc2a",
+      "sourceOrdinal": 24,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-01",
+        "subUnitKey": "H15-PS-01-COMBINATION",
+        "rpmPrimaryRecordId": "H2-PS-RPM-006",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_REPEATED_COMBINATION_DISTRIBUTION",
+        "difficultyBucket": 3,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 24
+        }
+      },
+      "primaryMethod": "정수해 개수",
+      "decisiveStep": "$y+z+w\\ge3$이므로 $x=1,2$이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    },
+    {
+      "questionUid": "qid_v1_69a1857b3b68fb0df5120b4f3125f710d66f43b6c48e418b16cb48f02f4ac0de",
+      "sourceOrdinal": 25,
+      "before": null,
+      "after": {
+        "standardCourse": "확률과통계",
+        "curriculum": "2015",
+        "courseKey": "확률과통계",
+        "standardUnitKey": "H15-PS-04",
+        "subUnitKey": "H15-PS-04-INDEPENDENCE",
+        "rpmPrimaryRecordId": "H2-PS-RPM-016",
+        "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+        "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+        "difficultyBucket": 4,
+        "provenance": {
+          "kind": "ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+          "sourceOrdinal": 25
+        }
+      },
+      "primaryMethod": "독립 판정",
+      "decisiveStep": "독립이려면 $P(A_n\\cap B)=\\frac4{20}\\cdot\\frac5{20}=\\frac1{20}$이어야 한다. 네 연속수 중 $B$의 원소가 하나인 시작점은 $2,3,7,8,\\ldots,14,16,17$이므로 $12$개이다.",
+      "hold": "",
+      "reason": "기출 복구본의 발문과 풀이에 따른 검토 후보"
+    }
+  ]
+}

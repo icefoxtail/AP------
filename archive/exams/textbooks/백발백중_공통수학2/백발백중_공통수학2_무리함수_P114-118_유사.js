@@ -1,0 +1,1391 @@
+/* 백발백중_공통수학2_무리함수_P114-118_유사 */
+window.examTitle = "백발백중_공통수학2_무리함수_P114-118_유사";
+window.examDisplayTitle = "백발백중_공통수학2_무리함수_P114-118_유사";
+window.examMeta = {
+  "stem": "백발백중_공통수학2_무리함수_P114-118_유사",
+  "sourceType": "TEXTBOOK",
+  "bookName": "백발백중",
+  "sourcePdfTitle": "백발백중_공통수학2(하) (2022개정).pdf",
+  "sourcePdfFileId": "1A52XLv33QvN62fNrdegQHfZ_kZxEmGdr",
+  "pageRange": "P114-118",
+  "grade": "고1",
+  "subject": "공통수학2",
+  "curriculum": "2022",
+  "questionCount": 25,
+  "generatedAt": "2026-11-27",
+  "generationMode": "STRICT_VARIANT"
+};
+window.questionBank = [
+  {
+    "id": 1,
+    "sourceQid": "P114-Q01",
+    "sourceLocation": "P114 #01",
+    "displayNo": 1,
+    "sourceOrdinal": 1,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "무리식 $\\sqrt{3x+9}+\\sqrt{16-4x}$의 값이 실수가 되도록 하는 모든 정수 $x$의 개수는?",
+    "choices": [
+      "$6$",
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$"
+    ],
+    "answer": "③",
+    "solution": "주어진 무리식의 값이 실수가 되려면 각 근호 안의 식의 값이 $0$ 이상이어야 하므로 $$3x+9 \\ge 0,\\quad 16-4x \\ge 0$$ $3x+9 \\ge 0$에서 $3x \\ge -9$이므로 $x \\ge -3$이다. $16-4x \\ge 0$에서 $-4x \\ge -16$이므로 $x \\le 4$이다. 따라서 $-3 \\le x \\le 4$이므로 정수 $x$는 $-3,-2,-1,0,1,2,3,4$의 $8$개이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리식의 값이 실수가 되기 위한 정수 x의 개수를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 근호 안의 일차식 부등식 3x+9>=0, 16-4x>=0을 연립하여 정수 개수를 세는 단순 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리식의 실수 조건으로 연립일차부등식을 풀어 정수 해의 개수를 세는 1단계 기본 문항이다.",
+    "primaryMethod": "두 근호 안의 식이 모두 0 이상일 조건 3x+9>=0, 16-4x>=0을 연립하여 -3<=x<=4에 속하는 정수 x의 개수 8을 구한다.",
+    "decisiveStep": "두 제곱근이 동시에 실수가 되도록 x>=-3과 x<=4의 공통 범위를 구하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 2,
+    "sourceQid": "P114-Q02",
+    "sourceLocation": "P114 #02",
+    "displayNo": 2,
+    "sourceOrdinal": 2,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "$\\dfrac{1}{\\sqrt{x+2}-\\sqrt{x+1}}+\\dfrac{2}{\\sqrt{x+3}+\\sqrt{x+1}}$을 간단히 하면?",
+    "choices": [
+      "$\\sqrt{x+3}-\\sqrt{x+2}$",
+      "$2\\sqrt{x+1}$",
+      "$-\\sqrt{x+3}-\\sqrt{x+2}$",
+      "$\\sqrt{x+3}+\\sqrt{x+1}$",
+      "$\\sqrt{x+3}+\\sqrt{x+2}$"
+    ],
+    "answer": "⑤",
+    "solution": "각 분수의 분모를 유리화하면 $$\\frac{1}{\\sqrt{x+2}-\\sqrt{x+1}}+\\frac{2}{\\sqrt{x+3}+\\sqrt{x+1}}$$ $$=\\frac{\\sqrt{x+2}+\\sqrt{x+1}}{(\\sqrt{x+2}-\\sqrt{x+1})(\\sqrt{x+2}+\\sqrt{x+1})}+\\frac{2(\\sqrt{x+3}-\\sqrt{x+1})}{(\\sqrt{x+3}+\\sqrt{x+1})(\\sqrt{x+3}-\\sqrt{x+1})}$$ $$=\\frac{\\sqrt{x+2}+\\sqrt{x+1}}{(x+2)-(x+1)}+\\frac{2(\\sqrt{x+3}-\\sqrt{x+1})}{(x+3)-(x+1)}$$ $$=(\\sqrt{x+2}+\\sqrt{x+1})+(\\sqrt{x+3}-\\sqrt{x+1})=\\sqrt{x+3}+\\sqrt{x+2}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 무리식의 분모를 유리화하여 덧셈을 간단히 하는 순수 대수 연산 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "각 항의 분모를 합차 공식으로 유리화한 뒤 동류항 √(x+1)을 소거하는 대수식 정리 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "두 무리식의 분모를 각각 유리화하여 동류항을 정리하는 1~2단계 기본 문항이다.",
+    "primaryMethod": "두 무리식의 분모를 합차 공식으로 각각 유리화하여 (√(x+2)+√(x+1))+(√(x+3)-√(x+1))=√(x+3)+√(x+2)로 간단히 한다.",
+    "decisiveStep": "각 분수의 분모를 유리화하여 분모를 1과 2로 약분한 뒤 ±√(x+1)을 소거하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 3,
+    "sourceQid": "P114-Q03",
+    "sourceLocation": "P114 #03",
+    "displayNo": 3,
+    "sourceOrdinal": 3,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "$x=\\sqrt{7}$일 때, $\\dfrac{1}{\\sqrt{x}-1}-\\dfrac{1}{\\sqrt{x}+1}$의 값은?",
+    "choices": [
+      "$\\dfrac{1+\\sqrt{7}}{3}$",
+      "$\\dfrac{\\sqrt{7}-1}{3}$",
+      "$\\dfrac{1+\\sqrt{7}}{2}$",
+      "$\\sqrt{7}-1$",
+      "$\\sqrt{7}+1$"
+    ],
+    "answer": "①",
+    "solution": "주어진 식을 통분하여 정리하면 $$\\frac{1}{\\sqrt{x}-1}-\\frac{1}{\\sqrt{x}+1}=\\frac{(\\sqrt{x}+1)-(\\sqrt{x}-1)}{(\\sqrt{x}-1)(\\sqrt{x}+1)}=\\frac{2}{x-1}$$ 여기에 $x=\\sqrt{7}$을 대입하고 분모를 유리화하면 $$\\frac{2}{x-1}=\\frac{2}{\\sqrt{7}-1}=\\frac{2(\\sqrt{7}+1)}{(\\sqrt{7}-1)(\\sqrt{7}+1)}=\\frac{2(\\sqrt{7}+1)}{7-1}=\\frac{1+\\sqrt{7}}{3}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리식을 통분한 뒤 x=√7을 대입하여 식의 값을 구하는 순수 계산 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 분수식을 2/(x-1)로 통분한 후 x=√7을 대입해 분모를 유리화하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리식의 통분과 분모의 유리화를 이용해 식의 값을 계산하는 1~2단계 기본 문항이다.",
+    "primaryMethod": "주어진 무리식을 통분하여 2/(x-1)로 간단히 한 뒤 x=√7을 대입하고 분모를 유리화하여 (1+√7)/3을 구한다.",
+    "decisiveStep": "x=√7을 바로 대입하지 않고 먼저 두 분수식을 통분하여 2/(x-1)로 정리하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 4,
+    "sourceQid": "P114-Q04",
+    "sourceLocation": "P114 #04",
+    "displayNo": 4,
+    "sourceOrdinal": 4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "$x=3+\\sqrt{3}$일 때, $\\dfrac{\\sqrt{x}-1}{\\sqrt{x}+1}+\\dfrac{\\sqrt{x}+1}{\\sqrt{x}-1}$의 값은?",
+    "choices": [
+      "$8-4\\sqrt{3}$",
+      "$10-4\\sqrt{3}$",
+      "$6-2\\sqrt{3}$",
+      "$10-2\\sqrt{3}$",
+      "$10+4\\sqrt{3}$"
+    ],
+    "answer": "②",
+    "solution": "주어진 식을 통분하여 정리하면 $$\\frac{\\sqrt{x}-1}{\\sqrt{x}+1}+\\frac{\\sqrt{x}+1}{\\sqrt{x}-1}=\\frac{(\\sqrt{x}-1)^2+(\\sqrt{x}+1)^2}{(\\sqrt{x}+1)(\\sqrt{x}-1)}=\\frac{(x-2\\sqrt{x}+1)+(x+2\\sqrt{x}+1)}{x-1}=\\frac{2x+2}{x-1}$$ 여기에 $x=3+\\sqrt{3}$을 대입하고 분모를 유리화하면 $$\\frac{2x+2}{x-1}=\\frac{2(3+\\sqrt{3})+2}{(3+\\sqrt{3})-1}=\\frac{8+2\\sqrt{3}}{2+\\sqrt{3}}$$ $$=\\frac{(8+2\\sqrt{3})(2-\\sqrt{3})}{(2+\\sqrt{3})(2-\\sqrt{3})}=\\frac{16-8\\sqrt{3}+4\\sqrt{3}-6}{4-3}=10-4\\sqrt{3}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "켤레 형태의 두 무리식을 통분하여 x=3+√3일 때의 값을 구하는 대수 계산 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "통분을 통해 (2x+2)/(x-1)로 간단히 한 후 x=3+√3을 대입하고 분모를 유리화하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리식의 통분으로 근호 항을 먼저 소거한 뒤 무리수를 대입해 유리화하는 2단계 문항이다.",
+    "primaryMethod": "두 무리식을 통분해 (2x+2)/(x-1)로 정리한 뒤 x=3+√3을 대입하고 (8+2√3)/(2+√3)의 분모를 유리화하여 10-4√3을 구한다.",
+    "decisiveStep": "켤레 분모를 통분하여 분자의 ±2√x를 소거하고 (2x+2)/(x-1)로 만드는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 5,
+    "sourceQid": "P114-Q05",
+    "sourceLocation": "P114 #05",
+    "displayNo": 5,
+    "sourceOrdinal": 5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{3x-12}+b$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\ge 5\\}$일 때, $ab$의 값은? (단, $a$, $b$는 상수이다.)",
+    "choices": [
+      "$12$",
+      "$15$",
+      "$16$",
+      "$20$",
+      "$25$"
+    ],
+    "answer": "④",
+    "solution": "근호 안의 식의 값이 $0$ 이상이어야 하므로 $$3x-12 \\ge 0 \\implies 3x \\ge 12 \\implies x \\ge 4$$ 따라서 함수 $y=\\sqrt{3x-12}+b$의 정의역은 $\\{x\\mid x\\ge 4\\}$이므로 $$a=4$$ 또, $\\sqrt{3x-12} \\ge 0$이므로 $y=\\sqrt{3x-12}+b \\ge b$이다. 따라서 치역은 $\\{y\\mid y\\ge b\\}$이므로 $$b=5$$ $$\\therefore; ab=4\\times 5=20$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수의 정의역과 치역 조건으로부터 상수 a, b를 구하는 기본 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "3x-12>=0에서 정의역 끝점 a=4와 치역 하한 b=5를 바로 비교하는 1단계 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 정의역과 치역의 기본 정의를 적용하는 1단계 문항이다.",
+    "primaryMethod": "무리함수 y=√(3x-12)+b에서 3x-12>=0으로부터 정의역 x>=4(a=4)를 구하고 치역 y>=b=5로부터 b=5를 구해 ab=20을 계산한다.",
+    "decisiveStep": "근호 안이 0 이상인 조건 3x-12>=0과 √(3x-12)>=0에서 시작점 (4, b)를 정의역·치역과 비교하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 6,
+    "sourceQid": "P115-Q06",
+    "sourceLocation": "P115 #06",
+    "displayNo": 6,
+    "sourceOrdinal": 6,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=-\\sqrt{8-2x}+3$의 치역이 $\\{y\\mid -1 \\le y \\le 1\\}$일 때, 정의역은?",
+    "choices": [
+      "$\\{x\\mid -6 \\le x \\le 0\\}$",
+      "$\\{x\\mid -4 \\le x \\le 2\\}$",
+      "$\\{x\\mid -4 \\le x \\le 4\\}$",
+      "$\\{x\\mid -2 \\le x \\le 2\\}$",
+      "$\\{x\\mid -2 \\le x \\le 4\\}$"
+    ],
+    "answer": "②",
+    "solution": "함수 $y=-\\sqrt{8-2x}+3=-\\sqrt{-2(x-4)}+3$은 $x\\le 4$에서 $x$의 값이 증가할 때 $y$의 값도 증가한다. $y=-1$일 때: $$-1=-\\sqrt{8-2x}+3 \\implies \\sqrt{8-2x}=4$$ 양변을 제곱하면 $$8-2x=16 \\implies -2x=8 \\implies x=-4$$ $y=1$일 때: $$1=-\\sqrt{8-2x}+3 \\implies \\sqrt{8-2x}=2$$ 양변을 제곱하면 $$8-2x=4 \\implies -2x=-4 \\implies x=2$$ 따라서 구하는 정의역은 $\\{x\\mid -4 \\le x \\le 2\\}$이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수의 제한된 치역으로부터 정의역을 역산하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 단조성을 바탕으로 치역의 양 끝값에 대응하는 정의역의 양 끝점을 역산하는 2단계 문항이다.",
+    "primaryMethod": "단조증가하는 무리함수 y=-√(8-2x)+3에서 치역의 양 끝값 y=-1, y=1에 대응하는 x=-4, x=2를 구하여 정의역 {x|-4<=x<=2}를 결정한다.",
+    "decisiveStep": "함수 y=-√(8-2x)+3이 증가함수임을 이용해 치역의 양 끝값 y=-1, 1을 대입하여 정의역 양 끝점을 구하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 7,
+    "sourceQid": "P115-Q07",
+    "sourceLocation": "P115 #07",
+    "displayNo": 7,
+    "sourceOrdinal": 7,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{2x-3}$의 그래프를 $x$축의 방향으로 $2$만큼, $y$축의 방향으로 $-4$만큼 평행이동한 후 $x$축에 대하여 대칭이동한 그래프의 식이 $y=-\\sqrt{ax+b}+c$일 때, 상수 $a$, $b$, $c$에 대하여 $a+b+c$의 값은?",
+    "choices": [
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+    ],
+    "answer": "①",
+    "solution": "함수 $y=\\sqrt{2x-3}$의 그래프를 $x$축의 방향으로 $2$만큼, $y$축의 방향으로 $-4$만큼 평행이동한 그래프의 식은 $$y-(-4)=\\sqrt{2(x-2)-3} \\implies y=\\sqrt{2x-7}-4$$ 이 그래프를 $x$축에 대하여 대칭이동하면 $y$ 대신 $-y$를 대입하므로 $$-y=\\sqrt{2x-7}-4 \\implies y=-\\sqrt{2x-7}+4$$ 따라서 $a=2$, $b=-7$, $c=4$이므로 $$a+b+c=2+(-7)+4=-1$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수의 평행이동과 대칭이동 후의 식을 구하여 계수를 비교하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "x 대신 x-2, y 대신 y+4를 대입한 후 y의 부호를 바꾸어 계수 a, b, c를 비교하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 평행이동과 x축 대칭이동을 순서대로 적용하여 부호 실수 없이 계수를 구하는 2단계 문항이다.",
+    "primaryMethod": "함수 y=√(2x-3)을 (2,-4)만큼 평행이동해 y=√(2x-7)-4를 얻고 x축 대칭이동(-y 대입)으로 y=-√(2x-7)+4를 구해 a+b+c=-1을 계산한다.",
+    "decisiveStep": "평행이동 식 y=√(2(x-2)-3)-4에서 x축 대칭이동할 때 우변 전체의 부호가 바뀌어 c=+4가 됨을 적용하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-04-CORE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-267",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+    "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+  },
+  {
+    "id": 8,
+    "sourceQid": "P115-Q08",
+    "sourceLocation": "P115 #08",
+    "displayNo": 8,
+    "sourceOrdinal": 8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "두 점 $(5,3)$, $(3,5)$를 이은 선분과 함수 $y=\\sqrt{mx+4}$의 그래프가 만나도록 하는 양수 $m$의 값의 범위는 $\\alpha \\le m \\le \\beta$이다. $\\beta-\\alpha$의 값은?",
+    "choices": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$"
+    ],
+    "answer": "④",
+    "solution": "함수 $y=\\sqrt{mx+4}=\\sqrt{m\\left(x+\\dfrac{4}{m}\\right)}$ ($m>0$)의 그래프는 점 $(0,2)$를 지나고 오른쪽 위로 증가하는 곡선이다. 따라서 이 그래프가 두 점 $(5,3)$, $(3,5)$를 이은 선분과 만나려면 점 $(5,3)$을 지날 때의 $m$의 값 이상이고 점 $(3,5)$를 지날 때의 $m$의 값 이하이어야 한다. (i) 함수 $y=\\sqrt{mx+4}$의 그래프가 점 $(5,3)$을 지날 때: $$3=\\sqrt{5m+4} \\implies 9=5m+4 \\implies m=1$$ (ii) 함수 $y=\\sqrt{mx+4}$의 그래프가 점 $(3,5)$를 지날 때: $$5=\\sqrt{3m+4} \\implies 25=3m+4 \\implies m=7$$ (i), (ii)에서 $m$의 값의 범위는 $1 \\le m \\le 7$이므로 $\\alpha=1$, $\\beta=7$이다. $$\\therefore; \\beta-\\alpha=7-1=6$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 점을 이은 선분과 무리함수의 그래프가 만날 양수 m의 범위를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수가 선분과 만날 조건을 선분 양 끝점 통과 조건으로 환원하여 경계값을 구하는 2단계 문항이다.",
+    "primaryMethod": "함수 y=√(mx+4)(m>0)가 선분의 양 끝점 (5,3)과 (3,5)를 지날 때의 경계값 m=1(α)과 m=7(β)을 구해 β-α=6을 계산한다.",
+    "decisiveStep": "m>0이 커질수록 제1사분면에서 그래프가 위쪽으로 올라가므로 양 끝점 (5,3), (3,5)를 지날 때가 m의 최소·최대 경계임을 파악하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-272",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+    "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+  },
+  {
+    "id": 9,
+    "sourceQid": "P115-Q09",
+    "sourceLocation": "P115 #09",
+    "displayNo": 9,
+    "sourceOrdinal": 9,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "보기의 함수 중 그 그래프가 제$2$사분면을 지나는 것만을 있는 대로 고른 것은?\n\n\nㄱ. $y=\\sqrt{3(x-1)}-2$ ㄴ. $y=\\sqrt{-3(x-1)}-1$ ㄷ. $y=\\sqrt{3(x+3)}-2$ ㄹ. $y=-\\sqrt{3(x+3)}-1$",
+    "choices": [
+      "ㄱ, ㄴ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ",
+      "ㄴ, ㄹ",
+      "ㄷ, ㄹ"
+    ],
+    "answer": "③",
+    "solution": "각 무리함수의 시작점과 뻗어 나가는 방향 및 $y$절편을 조사하면 다음과 같다. ㄱ. 시작점이 $(1,-2)$이고 오른쪽 위로 뻗어 나가므로 정의역이 $x\\ge 1$이어서 제$2$사분면을 지나지 않는다. ㄴ. 시작점이 $(1,-1)$이고 왼쪽 위로 뻗어 나가며, $x=0$일 때 $y=\\sqrt{3}-1>0$이므로 제$2$사분면을 지난다. ㄷ. 시작점이 $(-3,-2)$이고 오른쪽 위로 뻗어 나가며, $x=0$일 때 $y=\\sqrt{9}-2=1>0$이므로 제$2$사분면을 지난다. ㄹ. 시작점이 $(-3,-1)$이고 오른쪽 아래로 뻗어 나가므로 치역이 $y\\le -1$이어서 제$2$사분면을 지나지 않는다. 따라서 그래프가 제$2$사분면을 지나는 것은 ㄴ, ㄷ이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "네 무리함수 식으로부터 그래프가 제2사분면을 지나는지 판별하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 시작점과 방향, y절편의 부호로 통과하는 사분면을 판정하는 2단계 문항이다.",
+    "primaryMethod": "각 무리함수의 시작점, 뻗는 방향(정의역·치역 부호), y절편의 부호를 확인하여 제2사분면(x<0, y>0)을 지나는 함수 ㄴ, ㄷ을 고른다.",
+    "decisiveStep": "시작점이 x<0 또는 왼쪽 위로 뻗는 함수에서 x=0일 때의 함숫값(y절편)이 양수인지 확인하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-269",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+    "templateKey": "TPL_GRAPH_ORDER_INTERVAL"
+  },
+  {
+    "id": 10,
+    "sourceQid": "P115-Q10",
+    "sourceLocation": "P115 #10",
+    "displayNo": 10,
+    "sourceOrdinal": 10,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{3x+a}+b$의 그래프가 점 $(-3,-2)$를 시작점으로 하고 오른쪽 위로 뻗어 나갈 때, 상수 $a$, $b$에 대하여 $a+b$의 값은?",
+    "choices": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$"
+    ],
+    "answer": "⑤",
+    "solution": "주어진 그래프의 시작점의 좌표가 $(-3,-2)$이므로 함수 $y=\\sqrt{3x+a}+b$의 그래프는 함수 $y=\\sqrt{3x}$의 그래프를 $x$축의 방향으로 $-3$만큼, $y$축의 방향으로 $-2$만큼 평행이동한 것이다. 따라서 $$y=\\sqrt{3(x+3)}-2=\\sqrt{3x+9}-2$$ 이므로 $a=9$, $b=-2$이다. $$\\therefore; a+b=9+(-2)=7$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문 그림에서 읽은 시작점 (-3, -2)를 표준형 y=√(3(x+3))-2에 바로 대입해 전개하는 1~2단계 대수 풀이이므로 별도의 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수 그래프의 시작점 좌표를 읽어 함수의 식을 바로 복원하는 1~2단계 기본 문항이다.",
+    "primaryMethod": "그래프의 시작점 (-3,-2)로부터 표준형 y=√(3(x+3))-2=√(3x+9)-2를 세워 a=9, b=-2 및 a+b=7을 구한다.",
+    "decisiveStep": "시작점 (-3,-2)와 x의 계수 3을 이용해 표준형 y=√(3(x+3))-2를 세우는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-270",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 11,
+    "sourceQid": "P116-Q11",
+    "sourceLocation": "P116 #11",
+    "displayNo": 11,
+    "sourceOrdinal": 11,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "다음 중 함수 $y=\\sqrt{6-3x}+2$에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "정의역은 $\\{x\\mid x\\le 2\\}$이다.",
+      "치역은 $\\{y\\mid y\\ge 2\\}$이다.",
+      "그래프는 점 $(-1,5)$를 지난다.",
+      "함수 $y=\\sqrt{3x}$의 그래프를 $x$축의 방향으로 $2$만큼, $y$축의 방향으로 $2$만큼 평행이동한 것이다.",
+      "그래프는 제$1$, $2$사분면을 지난다."
+    ],
+    "answer": "④",
+    "solution": "$$y=\\sqrt{6-3x}+2=\\sqrt{-3(x-2)}+2$$ ① 근호 안이 $0$ 이상이어야 하므로 $6-3x\\ge 0$에서 정의역은 $\\{x\\mid x\\le 2\\}$이다. (참) ② $\\sqrt{6-3x}\\ge 0$이므로 치역은 $\\{y\\mid y\\ge 2\\}$이다. (참) ③ $x=-1$을 대입하면 $y=\\sqrt{6-3(-1)}+2=3+2=5$이므로 점 $(-1,5)$를 지난다. (참) ④ 함수 $y=\\sqrt{-3x}$의 그래프를 $x$축의 방향으로 $2$만큼, $y$축의 방향으로 $2$만큼 평행이동한 것이다. $y=\\sqrt{3x}$는 평행이동만으로 $y=\\sqrt{-3(x-2)}+2$와 겹쳐지지 않는다. (거짓) ⑤ 시작점이 제$1$사분면의 점 $(2,2)$이고 왼쪽 위로 뻗어 나가므로 제$1$, $2$사분면을 지난다. (참) 따라서 옳지 않은 것은 ④이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "주어진 무리함수 식으로부터 정의역, 치역, 평행이동, 통과 사분면의 진위를 판별하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 표준형 변형을 통해 정의역, 치역, 통과점, 평행이동 기본형, 통과 사분면을 종합 판별하는 2단계 문항이다.",
+    "primaryMethod": "무리함수 y=√(6-3x)+2=√(-3(x-2))+2의 시작점 (2,2), 정의역 x<=2, 치역 y>=2, 기본형 y=√(-3x)의 평행이동 여부를 판별한다.",
+    "decisiveStep": "근호 안의 x의 계수가 -3이므로 y=√(3x)가 아니라 y=√(-3x)를 평행이동한 그래프임을 식별하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-266",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+    "templateKey": "TPL_FUNCTION_GRAPH_PROPERTY_JUDGMENT"
+  },
+  {
+    "id": 12,
+    "sourceQid": "P116-Q12",
+    "sourceLocation": "P116 #12",
+    "displayNo": 12,
+    "sourceOrdinal": 12,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{x}$의 그래프 위의 점 $\\mathrm{P}$와 $x$축 위의 두 점 $\\mathrm{Q}$, $\\mathrm{R}$를 꼭짓점으로 하는 삼각형 $\\mathrm{PQR}$는 정삼각형이다. $\\triangle\\mathrm{PQR}=4\\sqrt{3}$일 때, 점 $\\mathrm{R}$의 $x$좌표의 값은? (단, 점 $\\mathrm{Q}$의 $x$좌표는 점 $\\mathrm{R}$의 $x$좌표보다 작다.)",
+    "choices": [
+      "$12$",
+      "$14$",
+      "$16$",
+      "$18$",
+      "$20$"
+    ],
+    "answer": "②",
+    "solution": "정삼각형 $\\mathrm{PQR}$의 한 변의 길이를 $s$ ($s>0$)라 하면 넓이가 $4\\sqrt{3}$이므로 $$\\frac{\\sqrt{3}}{4}s^2=4\\sqrt{3} \\implies s^2=16 \\implies s=4$$ 점 $\\mathrm{P}$에서 선분 $\\mathrm{QR}$에 내린 수선의 발을 $\\mathrm{H}$라 하면 정삼각형 $\\mathrm{PQR}$의 높이는 $$\\overline{\\mathrm{PH}}=\\frac{\\sqrt{3}}{2}s=\\frac{\\sqrt{3}}{2}\\times 4=2\\sqrt{3}$$ 이다. 점 $\\mathrm{P}$는 함수 $y=\\sqrt{x}$의 그래프 위의 점이므로 점 $\\mathrm{P}$의 좌표를 $(a,\\sqrt{a})$ ($a>0$)라 하면 $$\\sqrt{a}=2\\sqrt{3} \\implies a=12$$ 따라서 $\\mathrm{H}(12,0)$이고, 수선의 발 $\\mathrm{H}$는 밑변 $\\mathrm{QR}$를 이등분하므로 $\\overline{\\mathrm{HR}}=\\dfrac{s}{2}=2$이다. $$\\therefore; (\\text{점 }\\mathrm{R}\\text{의 }x\\text{좌표})=12+2=14$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "정삼각형의 넓이 4√3에서 한 변의 길이 s=4와 높이 2√3을 구해 P(12, 2√3) 및 R의 x좌표 12+2=14를 계산하는 대수 풀이이므로 별도의 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "정삼각형의 넓이·높이 공식과 무리함수 위의 점의 좌표를 연결해 수선의 발과 꼭짓점 좌표를 구하는 3단계 문항이다.",
+    "primaryMethod": "정삼각형 PQR의 넓이 (√3/4)s^2=4√3에서 한 변의 길이 s=4와 높이 2√3을 구하고, √a=2√3에서 P의 x좌표 a=12를 얻어 R의 x좌표 12+2=14를 계산한다.",
+    "decisiveStep": "정삼각형의 높이 2√3이 곡선 y=√x 위의 점 P의 y좌표 √a와 같음을 이용해 a=12를 구하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-269",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+    "templateKey": "TPL_GRAPH_ORDER_INTERVAL"
+  },
+  {
+    "id": 13,
+    "sourceQid": "P116-Q13",
+    "sourceLocation": "P116 #13",
+    "displayNo": 13,
+    "sourceOrdinal": 13,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "점 $\\mathrm{A}(a,0)$을 지나고 $x$축에 수직인 직선이 곡선 $y=\\sqrt{8x}$와 만나는 점을 $\\mathrm{B}$, 점 $\\mathrm{B}$를 지나고 $x$축에 평행한 직선이 곡선 $y=\\sqrt{4x}$와 만나는 점을 $\\mathrm{C}$, 점 $\\mathrm{C}$에서 $x$축에 내린 수선의 발을 $\\mathrm{D}$라 하자. 사각형 $\\mathrm{ADCB}$가 정사각형일 때, 양수 $a$의 값은?",
+    "choices": [
+      "$8$",
+      "$10$",
+      "$12$",
+      "$14$",
+      "$16$"
+    ],
+    "answer": "①",
+    "solution": "점 $\\mathrm{A}(a,0)$ ($a>0$)을 지나고 $x$축에 수직인 직선이 곡선 $y=\\sqrt{8x}$와 만나는 점이 $\\mathrm{B}$이므로 $$\\mathrm{B}(a,\\sqrt{8a})$$ 이다. 두 점 $\\mathrm{B}$, $\\mathrm{C}$의 $y$좌표가 서로 같고 점 $\\mathrm{C}$는 곡선 $y=\\sqrt{4x}$ 위의 점이므로 $$\\sqrt{4x}=\\sqrt{8a} \\implies 4x=8a \\implies x=2a$$ 따라서 $\\mathrm{C}(2a,\\sqrt{8a})$, $\\mathrm{D}(2a,0)$이다. 사각형 $\\mathrm{ADCB}$가 정사각형이므로 $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AB}}$에서 $$2a-a=\\sqrt{8a} \\implies a=\\sqrt{8a}$$ 양변을 제곱하면 $$a^2=8a \\implies a(a-8)=0$$ $$\\therefore; a=8 \\quad (\\because,a>0)$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "B(a, √(8a))와 y좌표가 같은 C(2a, √(8a))를 구해 정사각형 조건 AD=AB(a=√(8a))를 푸는 대수 풀이이므로 별도의 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "두 무리함수 위의 점의 좌표를 매개변수 a로 연쇄적으로 표현하고 정사각형의 변 길이 조건을 세우는 3단계 문항이다.",
+    "primaryMethod": "점 B(a, √(8a))와 y좌표가 같은 y=√(4x) 위의 점 C(2a, √(8a))를 구하고 정사각형 조건 AD=AB에서 2a-a=√(8a)를 풀어 양수 a=8을 구한다.",
+    "decisiveStep": "점 B와 C의 y좌표가 √(8a)로 같음을 이용해 C의 x좌표가 2a임을 구하고 가로 길이 a와 세로 길이 √(8a)를 같다고 놓는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-269",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+    "templateKey": "TPL_GRAPH_ORDER_INTERVAL"
+  },
+  {
+    "id": 14,
+    "sourceQid": "P116-Q14",
+    "sourceLocation": "P116 #14",
+    "displayNo": 14,
+    "sourceOrdinal": 14,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "$-8 \\le x \\le 0$에서 함수 $y=\\sqrt{-2x+a}-1$의 최댓값이 $4$, 최솟값이 $b$일 때, $a+b$의 값은? (단, $a$는 상수이다.)",
+    "choices": [
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$",
+      "$11$"
+    ],
+    "answer": "⑤",
+    "solution": "함수 $y=\\sqrt{-2x+a}-1=\\sqrt{-2\\left(x-\\dfrac{a}{2}\\right)}-1$은 $x$의 계수가 $-2<0$이므로 정의역에서 $x$의 값이 증가할 때 $y$의 값은 감소한다. 따라서 구간 $-8 \\le x \\le 0$에서 $x=-8$일 때 최댓값 $4$를 갖고, $x=0$일 때 최솟값 $b$를 갖는다. $x=-8$일 때 최댓값이 $4$이므로 $$\\sqrt{16+a}-1=4 \\implies \\sqrt{16+a}=5 \\implies 16+a=25 \\implies a=9$$ 따라서 함수 $y=\\sqrt{-2x+9}-1$은 $x=0$일 때 최솟값 $$b=\\sqrt{9}-1=3-1=2$$ 를 갖는다. $$\\therefore; a+b=9+2=11$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "닫힌구간에서 무리함수의 최댓값 조건으로 미정계수와 최솟값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 단조감소 성질을 이용해 닫힌구간 양 끝점에서 최댓값과 최솟값을 구하는 2단계 문항이다.",
+    "primaryMethod": "단조감소하는 무리함수 y=√(-2x+a)-1이 구간 [-8,0]의 왼쪽 끝 x=-8에서 최댓값 √(16+a)-1=4를 가짐을 이용해 a=9를 구하고 x=0에서 최솟값 b=2를 구한다.",
+    "decisiveStep": "근호 안의 x계수가 음수(-2<0)이므로 단조감소임을 판정하여 x=-8에서 최댓값, x=0에서 최솟값을 대입하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-270",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 15,
+    "sourceQid": "P116-Q15",
+    "sourceLocation": "P116 #15",
+    "displayNo": 15,
+    "sourceOrdinal": 15,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "$x\\le -2$에서 함수 $y=-\\sqrt{-4x+a}+5$의 최댓값이 $2$이고, 그래프가 점 $(b,0)$을 지날 때, $ab$의 값은? (단, $a$는 상수이다.)",
+    "choices": [
+      "$-10$",
+      "$-8$",
+      "$-6$",
+      "$-4$",
+      "$-2$"
+    ],
+    "answer": "③",
+    "solution": "함수 $y=-\\sqrt{-4x+a}+5=-\\sqrt{-4\\left(x-\\dfrac{a}{4}\\right)}+5$의 그래프는 시작점에서 왼쪽 아래로 뻗어 나가므로 $x$의 값이 증가할 때 $y$의 값도 증가한다. 따라서 $x\\le -2$에서 함수 $y=-\\sqrt{-4x+a}+5$는 $x=-2$일 때 최댓값 $2$를 갖는다. $$-\\sqrt{8+a}+5=2 \\implies \\sqrt{8+a}=3 \\implies 8+a=9 \\implies a=1$$ 또, 함수 $y=-\\sqrt{-4x+1}+5$의 그래프가 점 $(b,0)$을 지나므로 $$0=-\\sqrt{-4b+1}+5 \\implies \\sqrt{-4b+1}=5 \\implies -4b+1=25 \\implies b=-6$$ $$\\therefore; ab=1\\times(-6)=-6$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "반직선 구간에서 무리함수의 최댓값과 x절편 조건으로 미정계수를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "근호 안팎의 음수 부호로부터 무리함수의 단조증가를 판정해 최댓값 조건과 통과점 좌표를 푸는 2단계 문항이다.",
+    "primaryMethod": "증가함수 y=-√(-4x+a)+5가 x<=-2의 오른쪽 끝 x=-2에서 최댓값 -√(8+a)+5=2를 가짐을 이용해 a=1을 구하고, y=0을 대입해 x절편 b=-6을 구한다.",
+    "decisiveStep": "근호 안의 x계수가 음수이고 근호 앞 부호도 음수이므로 x가 커질수록 y가 증가함을 판정해 x=-2에서 최댓값 2를 대입하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-270",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 16,
+    "sourceQid": "P117-Q16",
+    "sourceLocation": "P117 #16",
+    "displayNo": 16,
+    "sourceOrdinal": 16,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{4x+8}$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 값의 범위는 $\\alpha \\le k < \\beta$이다. $\\beta-\\alpha$의 값은?",
+    "choices": [
+      "$1$",
+      "$\\dfrac{5}{4}$",
+      "$\\dfrac{3}{2}$",
+      "$\\dfrac{7}{4}$",
+      "$2$"
+    ],
+    "answer": "①",
+    "solution": "$$y=\\sqrt{4x+8}=\\sqrt{4(x+2)}$$ 이므로 주어진 무리함수의 그래프는 시작점이 $(-2,0)$이고 오른쪽 위로 뻗어 나간다. (i) 직선 $y=x+k$가 시작점 $(-2,0)$을 지날 때: $$0=-2+k \\implies k=2$$ (ii) 직선 $y=x+k$가 함수 $y=\\sqrt{4x+8}$의 그래프에 접할 때: $\\sqrt{4x+8}=x+k$의 양변을 제곱하여 정리하면 $$4x+8=x^2+2kx+k^2 \\implies x^2+2(k-2)x+k^2-8=0$$ 이 이차방정식의 판별식을 $D$라 하면 $$\\frac{D}{4}=(k-2)^2-(k^2-8)=-4k+12=0 \\implies k=3$$ 함수 $y=\\sqrt{4x+8}$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나려면 직선이 (i)이거나 (i)과 (ii) 사이에 있어야 하므로 $$2 \\le k < 3$$ 따라서 $\\alpha=2$, $\\beta=3$이므로 $$\\beta-\\alpha=3-2=1$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수의 그래프와 기울기가 1인 직선이 서로 다른 두 점에서 만날 y절편 k의 범위를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수와 직선이 두 점에서 만날 조건을 시작점 통과(k=2)와 접선 판별식(k=3) 두 경계로 결합해야 하는 3단계 문항이다.",
+    "primaryMethod": "무리함수 y=√(4x+8)의 시작점 (-2,0)을 직선 y=x+k가 지날 때 k=2와 접할 때(D/4=-4k+12=0) k=3을 구해 두 점 교차 범위 2<=k<3에서 β-α=1을 구한다.",
+    "decisiveStep": "판별식만 쓰지 않고 시작점 (-2,0)을 지날 때(k=2, 등호 포함)와 접할 때(k=3, 등호 제외)를 함께 구하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-272",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+    "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+  },
+  {
+    "id": 17,
+    "sourceQid": "P117-Q17",
+    "sourceLocation": "P117 #17",
+    "displayNo": 17,
+    "sourceOrdinal": 17,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{|4x+1|}$의 그래프와 직선 $y=mx$가 서로 다른 두 점에서 만나도록 하는 실수 $m$의 값은?",
+    "choices": [
+      "$-4$",
+      "$-3$",
+      "$-\\dfrac{5}{2}$",
+      "$-2$",
+      "$-1$"
+    ],
+    "answer": "④",
+    "solution": "함수 $y=\\sqrt{|4x+1|}$은 $$y=\\begin{cases} \\sqrt{4x+1} & \\left(x\\ge -\\dfrac{1}{4}\\right) \\\\ \\sqrt{-4x-1} & \\left(x<-\\dfrac{1}{4}\\right) \\end{cases}$$ 이다. 원점을 지나는 직선 $y=mx$가 이 그래프와 서로 다른 두 점에서 만나려면 $m<0$이어야 하고, 직선 $y=mx$가 $x<-\\dfrac{1}{4}$에서의 곡선 $y=\\sqrt{-4x-1}$에 접해야 한다(이때 $x\\ge -\\dfrac{1}{4}$에서의 곡선 $y=\\sqrt{4x+1}$과도 한 점에서 만난다). $\\sqrt{-4x-1}=mx$의 양변을 제곱하여 정리하면 $$-4x-1=m^2x^2 \\implies m^2x^2+4x+1=0$$ 이 이차방정식의 판별식을 $D$라 하면 $$\\frac{D}{4}=4-m^2=0 \\implies m^2=4$$ $$\\therefore; m=-2 \\quad (\\because,m<0)$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "절댓값이 포함된 무리함수의 그래프와 원점을 지나는 직선이 두 점에서 만날 기울기 m을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "절댓값 무리함수의 두 가지를 나누어 개형을 파악하고 원점 직선이 왼쪽 가지에 접할 때 교점이 2개가 됨을 추론하는 3단계 문항이다.",
+    "primaryMethod": "함수 y=√|4x+1|을 x>=-1/4과 x<-1/4 두 가지로 나누고 원점을 지나는 직선 y=mx(m<0)가 왼쪽 가지 y=√(-4x-1)에 접할 판별식 D/4=4-m^2=0을 풀어 m=-2를 구한다.",
+    "decisiveStep": "원점을 지나는 직선 y=mx가 두 가지와 총 두 점에서 만나려면 m<0이고 왼쪽 가지 y=√(-4x-1)에 접해야 함을 파악하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-272",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+    "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+  },
+  {
+    "id": 18,
+    "sourceQid": "P117-Q18",
+    "sourceLocation": "P117 #18",
+    "displayNo": 18,
+    "sourceOrdinal": 18,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{4x}$의 그래프 위의 점 $\\mathrm{P}$가 두 점 $\\mathrm{O}(0,0)$, $\\mathrm{A}(4,4)$ 사이를 움직일 때, 삼각형 $\\mathrm{OAP}$의 넓이의 최댓값은?",
+    "choices": [
+      "$1$",
+      "$\\dfrac{3}{2}$",
+      "$2$",
+      "$\\dfrac{5}{2}$",
+      "$3$"
+    ],
+    "answer": "③",
+    "solution": "직선 $\\mathrm{OA}$의 기울기는 $\\dfrac{4-0}{4-0}=1$이고 방정식은 $y=x$이다. 삼각형 $\\mathrm{OAP}$의 밑변 $\\overline{\\mathrm{OA}}$의 길이는 일정하므로 넓이가 최대인 경우는 점 $\\mathrm{P}$가 기울기가 $1$인 직선 $y=x+k$와 함수 $y=\\sqrt{4x}$의 그래프의 접점일 때이다. $x+k=\\sqrt{4x}$의 양변을 제곱하여 정리하면 $$x^2+2kx+k^2=4x \\implies x^2+2(k-2)x+k^2=0$$ 이 이차방정식의 판별식을 $D$라 하면 $$\\frac{D}{4}=(k-2)^2-k^2=-4k+4=0 \\implies k=1$$ (이때 접점의 좌표는 $\\mathrm{P}(1,2)$로 두 점 $\\mathrm{O}$, $\\mathrm{A}$ 사이에 있다.) 삼각형 $\\mathrm{OAP}$에서 밑변을 $\\overline{\\mathrm{OA}}=\\sqrt{4^2+4^2}=4\\sqrt{2}$라 하면 높이는 원점 $\\mathrm{O}(0,0)$과 접선 $x-y+1=0$ 사이의 거리와 같으므로 $$h=\\frac{|1|}{\\sqrt{1^2+(-1)^2}}=\\frac{1}{\\sqrt{2}}$$ 이다. 따라서 삼각형 $\\mathrm{OAP}$의 넓이의 최댓값은 $$\\frac{1}{2}\\times 4\\sqrt{2}\\times\\frac{1}{\\sqrt{2}}=2$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수 호 위를 움직이는 점 P와 현 OA가 이루는 삼각형 넓이의 최댓값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "곡선 위를 움직이는 삼각형의 최대 넓이를 현 OA에 평행한 접선과 점과 직선 사이의 거리로 해결하는 3단계 문항이다.",
+    "primaryMethod": "직선 OA(y=x)와 평행하고 곡선 y=√(4x)에 접하는 직선 y=x+k를 판별식 D/4=-4k+4=0으로 구해(k=1) 평행한 두 직선 사이의 거리 1/√2와 OA=4√2로 최대 넓이 2를 계산한다.",
+    "decisiveStep": "삼각형 OAP의 넓이가 최대가 되는 점 P가 직선 OA와 평행한 접선의 접점임을 파악하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-02-RELATION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "REINTERPRETATION",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-272",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+    "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+  },
+  {
+    "id": 19,
+    "sourceQid": "P117-Q19",
+    "sourceLocation": "P117 #19",
+    "displayNo": 19,
+    "sourceOrdinal": 19,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_INVERSE",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_INVERSE",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "정의역이 $\\{x\\mid x>0\\}$인 함수 $f(x)=\\begin{cases} \\dfrac{x-1}{x} & (0<x<1) \\\\ \\sqrt{x-1} & (x\\ge 1) \\end{cases}$에 대하여 $f^{-1}(-2)\\times f^{-1}(3)$의 값은?",
+    "choices": [
+      "$3$",
+      "$\\dfrac{10}{3}$",
+      "$\\dfrac{11}{3}$",
+      "$4$",
+      "$\\dfrac{13}{3}$"
+    ],
+    "answer": "②",
+    "solution": "$0<x<1$일 때 $f(x)=\\dfrac{x-1}{x}=1-\\dfrac{1}{x}<0$이고, $x\\ge 1$일 때 $f(x)=\\sqrt{x-1}\\ge 0$이다. $f^{-1}(-2)=a$라 하면 $f(a)=-2<0$이므로 $0<a<1$이다. $$\\frac{a-1}{a}=-2 \\implies a-1=-2a \\implies 3a=1 \\implies a=\\frac{1}{3}$$ 즉, $f^{-1}(-2)=\\dfrac{1}{3}$이다. 또, $f^{-1}(3)=b$라 하면 $f(b)=3\\ge 0$이므로 $b\\ge 1$이다. $$\\sqrt{b-1}=3 \\implies b-1=9 \\implies b=10$$ 즉, $f^{-1}(3)=10$이다. $$\\therefore; f^{-1}(-2)\\times f^{-1}(3)=\\frac{1}{3}\\times 10=\\frac{10}{3}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "구간별로 유리함수와 무리함수로 정의된 함수의 역함숫값의 곱을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "구간별 함수의 치역 부호를 비교하여 각 역함숫값에 대응하는 구간 식을 선택해 푸는 2단계 문항이다.",
+    "primaryMethod": "구간 (0,1)에서 치역이 y<0이고 [1,∞)에서 치역이 y>=0임을 이용해 f(a)=-2는 (a-1)/a=-2(a=1/3), f(b)=3은 √(b-1)=3(b=10)에 대입해 곱 10/3을 구한다.",
+    "decisiveStep": "각 구간의 치역의 부호(y<0과 y>=0)로 역함숫값 -2와 3이 어느 구간 식에서 나오는지 판별하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-271",
+    "problemTypeKey": "PT_INVERSE_VALUE",
+    "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+  },
+  {
+    "id": 20,
+    "sourceQid": "P117-Q20",
+    "sourceLocation": "P117 #20",
+    "displayNo": 20,
+    "sourceOrdinal": 20,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_INVERSE",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_INVERSE",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $f(x)=\\sqrt{ax+b}$에 대하여 $y=f(x)$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프가 모두 점 $(2,4)$를 지날 때, $b-a$의 값은? (단, $a$, $b$는 상수이다.)",
+    "choices": [
+      "$26$",
+      "$28$",
+      "$30$",
+      "$32$",
+      "$34$"
+    ],
+    "answer": "⑤",
+    "solution": "함수 $f(x)=\\sqrt{ax+b}$의 그래프가 점 $(2,4)$를 지나므로 $$f(2)=\\sqrt{2a+b}=4 \\implies 2a+b=16 \\quad \\cdots\\cdots,\\text{㉠}$$ 또, 역함수 $y=f^{-1}(x)$의 그래프가 점 $(2,4)$를 지나므로 함수 $y=f(x)$의 그래프는 점 $(4,2)$를 지난다. $$f(4)=\\sqrt{4a+b}=2 \\implies 4a+b=4 \\quad \\cdots\\cdots,\\text{㉡}$$ ㉠, ㉡을 연립하여 풀면 $$2a=-12 \\implies a=-6,\\quad b=28$$ $$\\therefore; b-a=28-(-6)=34$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수와 그 역함수가 모두 점 (2, 4)를 지날 조건으로 미정계수를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "f(2)=4와 f(4)=2를 제곱하여 연립일차방정식 2a+b=16, 4a+b=4를 푸는 단순 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "역함수의 그래프 위의 점을 원래 함수의 통과점으로 바꾸어 연립방정식을 푸는 1~2단계 기본 문항이다.",
+    "primaryMethod": "y=f(x)와 y=f^{-1}(x)가 모두 점 (2,4)를 지남을 이용해 f(2)=4(2a+b=16)와 f(4)=2(4a+b=4)를 연립하여 a=-6, b=28 및 b-a=34를 구한다.",
+    "decisiveStep": "역함수가 점 (2,4)를 지난다는 조건을 원래 함수가 점 (4,2)를 지난다는 조건 f(4)=2로 바꾸는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-271",
+    "problemTypeKey": "PT_INVERSE_VALUE",
+    "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+  },
+  {
+    "id": 21,
+    "sourceQid": "P118-Q21",
+    "sourceLocation": "P118 #21",
+    "displayNo": 21,
+    "sourceOrdinal": 21,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_INVERSE",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_INVERSE",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $f(x)=\\sqrt{x+a}+b$에 대하여 $y=f(x)$의 그래프가 점 $(-4,2)$를 시작점으로 할 때, 함수 $y=f(x)$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프의 교점의 좌표를 $(p,q)$라 하자. $p+q$의 값은? (단, $a$, $b$는 상수이다.)",
+    "choices": [
+      "$6$",
+      "$8$",
+      "$10$",
+      "$12$",
+      "$14$"
+    ],
+    "answer": "③",
+    "solution": "함수 $y=f(x)$의 그래프는 시작점이 $(-4,2)$이므로 함수 $y=\\sqrt{x}$의 그래프를 $x$축의 방향으로 $-4$만큼, $y$축의 방향으로 $2$만큼 평행이동한 것이다. $$f(x)=\\sqrt{x+4}+2$$ 증가하는 함수 $y=f(x)$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프의 교점은 함수 $y=f(x)$의 그래프와 직선 $y=x$의 교점과 같다. $$\\sqrt{x+4}+2=x \\implies \\sqrt{x+4}=x-2 \\quad (x\\ge 2)$$ 양변을 제곱하여 정리하면 $$x+4=x^2-4x+4 \\implies x^2-5x=0 \\implies x(x-5)=0$$ 이때 $x\\ge 2$이므로 $x=5$이다. 따라서 교점의 좌표는 $(5,5)$이므로 $p=5$, $q=5$이다. $$\\therefore; p+q=5+5=10$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "그래프에서 무리함수 식을 구한 뒤 직선 y=x와 연립하고 치역 조건으로 교점을 확정하는 2단계 문항이다.",
+    "primaryMethod": "그래프의 시작점 (-4,2)에서 f(x)=√(x+4)+2를 구하고 직선 y=x와의 연립방정식 √(x+4)=x-2(x>=2)를 풀어 교점 (5,5)에서 p+q=10을 구한다.",
+    "decisiveStep": "f(x)와 역함수의 교점을 y=x와의 교점으로 바꾸고 치역 조건 x>=2로 무연근 x=0을 배제하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-271",
+    "problemTypeKey": "PT_INVERSE_VALUE",
+    "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+  },
+  {
+    "id": 22,
+    "sourceQid": "P118-Q22",
+    "sourceLocation": "P118 #22",
+    "displayNo": 22,
+    "sourceOrdinal": 22,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_INVERSE",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_INVERSE",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $f(x)=\\sqrt{x-4}+k$에 대하여 $y=f(x)$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프가 서로 다른 두 점에서 만날 때, 상수 $k$의 최댓값은?",
+    "choices": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "answer": "①",
+    "solution": "증가하는 무리함수 $y=f(x)=\\sqrt{x-4}+k$의 그래프와 그 역함수 $y=f^{-1}(x)$의 그래프가 서로 다른 두 점에서 만나려면 함수 $y=f(x)$의 그래프가 직선 $y=x$와 서로 다른 두 점에서 만나야 한다. 함수 $y=\\sqrt{x-4}+k$의 그래프의 시작점은 $(4,k)$이다. 직선 $y=x$와 서로 다른 두 점에서 만나는 상수 $k$의 값이 최대인 경우는 시작점 $(4,k)$가 직선 $y=x$ 위에 놓일 때이므로 $$k=4$$ 이다. (참고: 직선 $y=x$가 곡선에 접할 때 $k=\\dfrac{15}{4}$이므로 두 점에서 만나는 범위는 $\\dfrac{15}{4}<k\\le 4$이다.) 따라서 상수 $k$의 최댓값은 $4$이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수와 그 역함수의 그래프가 서로 다른 두 점에서 만날 상수 k의 최댓값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "역함수와의 두 교점 조건을 y=x와의 교점으로 전환하고 시작점이 y=x 위에 놓일 때 k가 최대임을 기하학적으로 판단하는 3단계 문항이다.",
+    "primaryMethod": "증가하는 무리함수 f(x)=√(x-4)+k와 역함수가 서로 다른 두 점에서 만날 조건을 y=x와의 두 점 교차 조건으로 바꾸어 시작점 (4,k)가 y=x 위에 있을 때의 최댓값 k=4를 구한다.",
+    "decisiveStep": "함수 y=√(x-4)+k와 직선 y=x가 두 점에서 만날 때 k의 최댓값은 접할 때가 아니라 시작점 (4,k)가 직선 y=x 위에 놓일 때임을 판정하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "REINTERPRETATION",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-271",
+    "problemTypeKey": "PT_INVERSE_VALUE",
+    "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+  },
+  {
+    "id": 23,
+    "sourceQid": "P118-Q23",
+    "sourceLocation": "P118 #23",
+    "displayNo": 23,
+    "sourceOrdinal": 23,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_INVERSE",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_INVERSE",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $f(x)=\\begin{cases} 2-\\sqrt{x} & (x\\ge 0) \\\\ \\sqrt{4-x} & (x<0) \\end{cases}$에 대하여 $(f^{-1}\\circ f^{-1})(3)$의 값은?",
+    "choices": [
+      "$16$",
+      "$25$",
+      "$36$",
+      "$49$",
+      "$64$"
+    ],
+    "answer": "④",
+    "solution": "$x\\ge 0$일 때 $f(x)=2-\\sqrt{x}\\le 2$이고, $x<0$일 때 $f(x)=\\sqrt{4-x}>2$이다. $f^{-1}(3)=k$라 하면 $f(k)=3>2$이므로 $k<0$이다. $$\\sqrt{4-k}=3 \\implies 4-k=9 \\implies k=-5$$ 즉, $f^{-1}(3)=-5$이므로 $$(f^{-1}\\circ f^{-1})(3)=f^{-1}(f^{-1}(3))=f^{-1}(-5)$$ 이다. $f^{-1}(-5)=l$이라 하면 $f(l)=-5\\le 2$이므로 $l\\ge 0$이다. $$2-\\sqrt{l}=-5 \\implies \\sqrt{l}=7 \\implies l=49$$ $$\\therefore; (f^{-1}\\circ f^{-1})(3)=49$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 구간에서 정의된 무리함수의 역함수 2회 합성값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "역함수의 2회 합성을 단계적으로 풀 때 각 함숫값이 속하는 치역 구간(y>2와 y<=2)을 구분하여 적용해야 하는 3단계 문항이다.",
+    "primaryMethod": "x>=0에서 f(x)<=2, x<0에서 f(x)>2임을 이용해 f(k)=3>2에서 k=-5(k<0)를 구하고, 다시 f(l)=-5<=2에서 2-√l=-5를 풀어 l=49를 구한다.",
+    "decisiveStep": "첫 번째 역함숫값 f^{-1}(3)=-5는 y>2인 x<0 구간에서, 두 번째 역함숫값 f^{-1}(-5)=49는 y<=2인 x>=0 구간에서 구하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_COMPOSITION",
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-271",
+    "problemTypeKey": "PT_INVERSE_VALUE",
+    "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+  },
+  {
+    "id": 24,
+    "sourceQid": "P118-Q24",
+    "sourceLocation": "P118 #24",
+    "displayNo": 24,
+    "sourceOrdinal": 24,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\dfrac{ax+b}{x+c}$의 그래프가 두 직선 $x=-1$, $y=3$을 점근선으로 하고 점 $(-2,0)$을 지날 때, 함수 $y=-\\sqrt{ax+b}+c$의 그래프의 개형에 대한 설명으로 옳은 것은? (단, $a$, $b$, $c$는 상수이다.)",
+    "choices": [
+      "시작점이 $(-2,1)$이고 오른쪽 위로 뻗어 나간다.",
+      "시작점이 $(-2,1)$이고 오른쪽 아래로 뻗어 나가며 $y$절편이 음수이다.",
+      "시작점이 $(-2,-1)$이고 오른쪽 아래로 뻗어 나간다.",
+      "시작점이 $(2,1)$이고 왼쪽 아래로 뻗어 나간다.",
+      "시작점이 $(-2,1)$이고 왼쪽 위로 뻗어 나간다."
+    ],
+    "answer": "②",
+    "solution": "주어진 유리함수의 그래프의 점근선의 방정식이 $x=-1$, $y=3$이므로 함수의 식을 $$y=\\frac{k}{x+1}+3 \\quad (k\\ne 0)$$ 이라 하자. 이 그래프가 점 $(-2,0)$을 지나므로 $$0=\\frac{k}{-2+1}+3 \\implies k=3$$ 따라서 $$y=\\frac{3}{x+1}+3=\\frac{3+3(x+1)}{x+1}=\\frac{3x+6}{x+1}$$ 이므로 $a=3$, $b=6$, $c=1$이다. 이를 무리함수의 식에 대입하면 $$y=-\\sqrt{3x+6}+1=-\\sqrt{3(x+2)}+1$$ 이므로 이 그래프는 함수 $y=-\\sqrt{3x}$의 그래프를 $x$축의 방향으로 $-2$만큼, $y$축의 방향으로 $1$만큼 평행이동한 것이다. 따라서 시작점이 $(-2,1)$이고 오른쪽 아래로 뻗어 나가며, $x=0$일 때 $y=1-\\sqrt{6}<0$이므로 $y$절편이 음수인 ②가 옳다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리함수의 그래프에서 계수 a, b, c를 복원하고 이를 무리함수에 대입하여 시작점과 개형을 찾는 3단계 통합 문항이다.",
+    "primaryMethod": "유리함수 그래프의 점근선 x=-1, y=3과 통과점 (-2,0)으로 a=3, b=6, c=1을 구한 뒤 무리함수 y=-√(3x+6)+1=-√(3(x+2))+1의 시작점 (-2,1), 방향, y절편 부호를 판별한다.",
+    "decisiveStep": "유리함수에서 구한 계수 a=3, b=6, c=1을 무리함수에 대입해 표준형 y=-√(3(x+2))+1로 변형하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-08-FUNCTION_BASIC"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-269",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+    "templateKey": "TPL_GRAPH_ORDER_INTERVAL"
+  },
+  {
+    "id": 25,
+    "sourceQid": "P118-Q25",
+    "sourceLocation": "P118 #25",
+    "displayNo": 25,
+    "sourceOrdinal": 25,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_INVERSE",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_INVERSE",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "$x>2$에서 정의된 두 함수 $f(x)=\\sqrt{3x-2}$, $g(x)=\\dfrac{4x-5}{x-2}$에 대하여 $\\left(f\\circ(g^{-1}\\circ f)^{-1}\\circ f^{-1}\\right)(5)$의 값은?",
+    "choices": [
+      "$\\dfrac{27}{7}$",
+      "$4$",
+      "$\\dfrac{29}{7}$",
+      "$\\dfrac{30}{7}$",
+      "$\\dfrac{31}{7}$"
+    ],
+    "answer": "⑤",
+    "solution": "역함수와 합성함수의 성질 $(g^{-1}\\circ f)^{-1}=f^{-1}\\circ g$에 의하여 $$\\left(f\\circ(g^{-1}\\circ f)^{-1}\\circ f^{-1}\\right)(5)=\\left(f\\circ f^{-1}\\circ g\\circ f^{-1}\\right)(5)$$ $$=(g\\circ f^{-1})(5)=g(f^{-1}(5))$$ 이다. $f^{-1}(5)=k$ ($k>2$)라 하면 $f(k)=5$이므로 $$\\sqrt{3k-2}=5 \\implies 3k-2=25 \\implies 3k=27 \\implies k=9$$ 즉, $f^{-1}(5)=9$이므로 $$g(f^{-1}(5))=g(9)=\\frac{4\\times 9-5}{9-2}=\\frac{31}{7}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수와 유리함수의 합성함수·역함수 성질을 이용해 함숫값을 계산하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "(g^{-1}∘f)^{-1}=f^{-1}∘g로 합성식을 g(f^{-1}(5))로 간단히 한 후 f(k)=5와 g(9)를 대수적으로 계산하는 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "합성함수의 역함수 성질로 식을 단순화한 뒤 무리함수의 역함숫값과 유리함수의 함숫값을 차례로 구하는 2~3단계 문항이다.",
+    "primaryMethod": "역함수의 성질 (g^{-1}∘f)^{-1}=f^{-1}∘g와 f∘f^{-1}=I를 이용해 주어진 식을 g(f^{-1}(5))로 간단히 한 뒤 √(3k-2)=5에서 k=9를 구해 g(9)=31/7을 계산한다.",
+    "decisiveStep": "(f∘(g^{-1}∘f)^{-1}∘f^{-1})(5)를 역함수 성질로 정리해 (g∘f^{-1})(5)로 단순화하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-07-FUNCTION_COMPOSITION",
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-271",
+    "problemTypeKey": "PT_INVERSE_VALUE",
+    "templateKey": "TPL_INVERSE_FUNCTION_FORM"
+  }
+];

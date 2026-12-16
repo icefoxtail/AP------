@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -11,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "-1/2",
+          "13/2"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점과 두 절편을 이은 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선의 꼭짓점과 두 절편을 이은 삼각형이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점과 두 절편을 이은 삼각형이다."
+  ]
+}

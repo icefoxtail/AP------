@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      6,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-7/8",
+          "3/4",
+          "1/8"
+        ],
+        "domain": [
+          "-7",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9/2",
+          "3",
+          "-3/2"
+        ],
+        "domain": [
+          "-3/2",
+          "7/2"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "-2"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "6"
+        },
+        {
+          "id": "D",
+          "x": "-3",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선의 꼭짓점 A, C와 가로축 위의 점 B, D를 이어 만든 사각형이다.",
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점 A, C와 가로축 위의 점 B, D를 이어 만든 사각형이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 포물선의 꼭짓점 A, C와 가로축 위의 점 B, D를 이어 만든 사각형이다.",
+      "mappedTo": "graphPlan"
+    }
+  ]
+}

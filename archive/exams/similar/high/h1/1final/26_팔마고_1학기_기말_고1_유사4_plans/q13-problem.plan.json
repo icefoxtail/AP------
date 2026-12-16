@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -3,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "8"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 두 가로축 교점과 세로축 교점을 연결한 삼각형이다.",
+  "newVisualInformation": [
+    "포물선의 두 가로축 교점과 세로축 교점을 연결한 삼각형이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선의 두 가로축 교점과 세로축 교점을 연결한 삼각형이다.",
+      "mappedTo": "graphPlan"
+    }
+  ]
+}

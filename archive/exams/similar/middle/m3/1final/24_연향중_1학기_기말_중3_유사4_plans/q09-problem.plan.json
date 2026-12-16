@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -2,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2/4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "-4",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "4",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "포물선과 가로축 사이의 직사각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선과 가로축 사이의 직사각형이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 가로축 사이의 직사각형이다."
+  ]
+}

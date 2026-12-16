@@ -1,0 +1,188 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "U1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "U1",
+    "U2",
+    "U3",
+    "T1",
+    "T2",
+    "T3"
+  ],
+  "displaySegments": [
+    {
+      "id": "sU1U2",
+      "refs": [
+        "U1",
+        "U2"
+      ]
+    },
+    {
+      "id": "sU2U3",
+      "refs": [
+        "U2",
+        "U3"
+      ]
+    },
+    {
+      "id": "sT1T2",
+      "refs": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "sT2T3",
+      "refs": [
+        "T2",
+        "T3"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 390
+  },
+  "sourceQuote": "그림과 같이 한 줄에 $3$개씩 모두 $6$개의 좌석이 앞",
+  "caption": "위쪽과 아래쪽에 좌석이 각각 세 자리씩 있다. 한 줄에서는 바로 옆 자리만 선으로 연결했다.",
+  "accessibilityDescription": "두 줄에 세 자리씩 배치된 좌석이다. 각 줄의 좌석만 이웃 관계를 표시하며 사람은 배치하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 줄의 세 자리",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "c2",
+      "condition": "같은 줄의 바로 옆 자리만 연결",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [
+    "2행×3좌석의 배치와 인접 방향만 표시한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q15-problem.svg"
+}
