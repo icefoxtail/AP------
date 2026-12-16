@@ -141,6 +141,7 @@ function main() {
   for (const uid of byUid.keys()) {
     if (!identityByUid.has(uid)) throw new Error('metadata row without canonical identity: ' + uid);
   }
+  const explicitSources = new Set((identity.explicitSourceFiles || []).map(normalizeFile));
   let relocated = 0;
   const relocatedFiles = new Set();
   for (const identityRecord of identity.records || []) {
@@ -148,7 +149,25 @@ function main() {
     if (!existing) continue;
     const currentFile = normalizeFile(identityRecord.sourceArchiveFile);
     const metadataFile = normalizeFile(existing.sourceArchiveFile);
-    if (metadataFile === currentFile) continue;
+    if (metadataFile === currentFile) {
+      // An insertion can move an enrolled question within the same file.
+      // Verify the live UID and source before moving its location. Keep the
+      // original review fingerprints and subject evidence on the same UID.
+      const ordinal = Number(identityRecord.sourceOrdinal);
+      if (!explicitSources.has(currentFile) || Number(existing.sourceOrdinal) === ordinal) continue;
+      const question = loadBank(currentFile)[ordinal - 1];
+      if (!question || question.questionUid !== identityRecord.questionUid ||
+          !Number.isInteger(ordinal) || ordinal < 1 ||
+          String(question.id ?? question.number ?? '') !== String(identityRecord.sourceQuestionNo ?? '') ||
+          sourceFingerprint(question) !== identityRecord.sourceFingerprint) {
+        throw new Error('explicit UID source position mismatch: ' + identityRecord.questionUid);
+      }
+      existing.sourceOrdinal = ordinal;
+      existing.sourceQuestionNo = identityRecord.sourceQuestionNo;
+      relocated += 1;
+      relocatedFiles.add(currentFile);
+      continue;
+    }
     if (renamePairs.get(metadataFile) !== currentFile) {
       throw new Error('metadata/identity source path drift without approved rename migration: ' +
         identityRecord.questionUid + ' ' + metadataFile + ' -> ' + currentFile);
