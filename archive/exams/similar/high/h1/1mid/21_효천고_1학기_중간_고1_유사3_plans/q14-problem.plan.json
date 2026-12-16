@@ -1,0 +1,88 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 5,
+        "y": -6
+      }
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "1/4",
+          "-5/2",
+          "1/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "functionName": "g",
+    "domain": [
+      -2,
+      12
+    ],
+    "viewport": [
+      -3,
+      14,
+      -8,
+      8
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        5,
+        11
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "f",
+          "slope": "1/2",
+          "intercept": "-5/2",
+          "label": "y=f(x)"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1"
+        },
+        {
+          "id": "B",
+          "curveX": "11"
+        }
+      ],
+      "guides": [
+        {
+          "id": "aa",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "bb",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "가로 좌표가 일과 십일인 두 점에서 만나는 직선과 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "가로 좌표가 일과 십일인 두 점에서 만나는 직선과 포물선이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "가로 좌표가 일과 십일인 두 점에서 만나는 직선과 포물선이다."
+  ]
+}
