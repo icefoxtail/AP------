@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "middle-similar-independent-review-receipt-v1",
+  "examUid": "25_연향중_1학기_중간_중2_유사2",
+  "sourceArchiveFile": "archive/exams/similar/middle/m2/1mid/25_연향중_1학기_중간_중2_유사2.js",
+  "candidateGitBlobSha1": "c05972e858440e66754bf61d6f7c7688e833fe7d",
+  "reviewedAt": "2026-12-16T15:30:00+09:00",
+  "signOffStatus": "SIGNED_OFF_PASS_WITH_REPAIRS",
+  "overallVerdict": "PASS",
+  "blindFirstPass": {
+    "frozenAt": "2026-12-16T15:18:00+09:00",
+    "blindMethodology": "Solved all 23 questions strictly from extracted stem + choices + problem image paths (none attached) before inspecting candidate answers, ansSeq, or solutions.",
+    "totalSolved": 23,
+    "answerMatches": 23,
+    "answerMismatches": 0,
+    "frozenAnswers": {
+      "1": "③",
+      "2": "②",
+      "3": "⑤",
+      "4": "③",
+      "5": "⑤",
+      "6": "④",
+      "7": "②",
+      "8": "③",
+      "9": "④",
+      "10": "①",
+      "11": "④",
+      "12": "①",
+      "13": "⑤",
+      "14": "②",
+      "15": "④",
+      "16": "②",
+      "17": "⑤",
+      "18": "①",
+      "19": "③",
+      "20": "①",
+      "21": "(1) A = 2^7, B = 2^13  (2) 2^6",
+      "22": "(1) -9x - 8y + 9  (2) 19",
+      "23": "(1) x <= (b+4)/(a+3)  (2) -7"
+    }
+  },
+  "repairSummary": [
+    "Removed legacy level fields from all 23 questions and standardized canonical middle2 taxonomy/PT/TPL/crossConcept/condition keys.",
+    "Q10: Changed choice ② from $-7$ to $-3$ to fix strictly ascending choice ordering ($-5 < -3 < -1 < 5 < 7$) while preserving answer slot ① ($-5$).",
+    "Q14: Re-rendered composite-panels-v1 cylindrical volume comparison SVG with ARCHIVE_BOUND engine evidence and clean $V$, $\\frac{4}{3}V$ captions.",
+    "Q17: Re-rendered with number-line-figure-v1 (BLUE ray $x<4$ and discrete natural number markers $1,2,3,4$) and ARCHIVE_BOUND evidence.",
+    "Q19: Re-rendered with number-line-figure-v1 (BLUE/WARM pair) and ARCHIVE_BOUND evidence.",
+    "Q23: Generated missing problem SVG (q23-problem.svg, monochrome ray $x\\le -1$) with number-line-figure-v1, wired JS image/questionPlan, and upgraded q23-solution.svg with ARCHIVE_BOUND evidence."
+  ],
+  "questionReviews": [
+    {
+      "qid": "1",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "x=0.25858... 이므로 1000x=258.5858..., 10x=2.5858... -> 1000x-10x (③)",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "2",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "3.41666... 은 3.41dot(6) 이지 3.dot(4)1dot(6) 이 아님 -> ②",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "3",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "7/11 = 0.dot(6)dot(3) (x=2), 5/27 = 0.dot(1)8dot(5) (y=3), x+y=5 -> ⑤",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "4",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "4/37 = 108/999 = 0.dot(1)0dot(8). 80≡2(mod3)->a=0, 102≡0(mod3)->b=8, a+b=8 -> ③",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "5",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "42/(60x)=7/(2*5*x). 유한소수이고 기약분자 7이면 x는 2,5 외 소인수 없고 7의 배수 아님 -> x in {1,2,4,5,8}, 합=20 -> ⑤",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "6",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "① a^8, ② a^8, ③ a^8, ④ a^9, ⑤ a^8 -> ④",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "7",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "4 * 32 MB = 2^2 * 2^5 * 2^10 * 2^10 * 2^3 bit = 2^30 bit -> ②",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "8",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "(5^2)^3 / (5^3)^5 = 5^6 / 5^15 = 1/5^9 = 1/A^3 -> ③",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "9",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "(-8 x^{3A} y^6) * (y^{2B}/x^2) * x^3 y = -8 x^{3A+1} y^{2B+7} = C x^10 y^17 -> A=3, B=5, C=-8 -> A+B-C=16 -> ④",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "10",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "6a^2-10ab-12a^2+9ab = -6a^2-ab -> A=-6, B=-1 -> A-B=-5 -> ① (주의: 선지 ① -5, ② -7 순서 어긋남)",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Fixed choice ② from $-7$ to $-3$ so choices satisfy strictly ascending numeric order while keeping answer slot ① ($-5$).",
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "11",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "(8x^2y - 12xy^2) * (3y)/(4x) = 6xy^2 - 9y^3 -> ④",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "12",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "P = (-3a+2b)(-2ab) = 6a^2b - 4ab^2, 바른 계산 P*(-2ab) = -12a^3b^2 + 8a^2b^3 -> ①",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "13",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "(4-2x^2)-(3-5x^2) = 3x^2+1 -> ⑤",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "14",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "V_B = pi*(2r/3)^2*(3h) = (4/3)*pi*r^2*h = (4/3)V_A 이므로 V_A = (3/4)V_B -> ② (주의: q14-solution.plan.json 캡션 확인 필요)",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "ACTIVE",
+      "repairsApplied": [
+        "Rendered composite-panels-v1 solid-figure comparison SVG with ARCHIVE_BOUND evidence and volume ratio captions ($V$ and $\\frac{4}{3}V$).",
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "15",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "ㄱ 방정식, ㄴ 일차부등식, ㄷ -3>=2 (거짓 부등식), ㄹ -4x<5 (일차부등식), ㅁ -3/2 x <= -4 (일차부등식) -> 3개 -> ④",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "16",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "7000원 미만은 < 이어야 하는데 ②가 <= 로 표기 -> ②",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "17",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "0.3x < 1.2 -> x < 4, 최대 자연수 3 -> ⑤",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "ACTIVE",
+      "repairsApplied": [
+        "Replaced discrete-band SVG with number-line-figure-v1 showing open ray $x<4$ in BLUE and discrete natural number check markers $1,2,3,4$ with ARCHIVE_BOUND evidence.",
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "18",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "-2a+3 < -2b+3 -> a > b. ① 4-3a > 4-3b 는 거짓(4-3a < 4-3b) -> ①",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "19",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "첫 식: (1/2)x > 3/2 -> x > 3. 둘째 식: 1.2x-3a > 0.2x-6 -> x > 3a-6. 3a-6=3 -> a=3 -> ③",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "ACTIVE",
+      "repairsApplied": [
+        "Rendered number-line-figure-v1 with BLUE/WARM semantic pair and ARCHIVE_BOUND evidence.",
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "20",
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "x/2 + 1/3 + (x+1)/3 <= 5/2 -> 3x + 2 + 2x + 2 <= 15 -> 5x <= 11 -> x <= 11/5 -> ①",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "21",
+      "questionType": "서술형",
+      "blindFrozenAnswer": "(1) A = 2^7, B = 2^13  (2) 2^6",
+      "candidateAnswer": "(1) $A = 2^7$, $B = 2^{13}$  (2) $2^6$",
+      "blindMatch": true,
+      "blindDerivation": "(1) A = 4*2^5 = 2^7, B = 2*(2^3)^4 = 2^13. (2) B/A = 2^6",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "22",
+      "questionType": "서술형",
+      "blindFrozenAnswer": "(1) -9x - 8y + 9  (2) 19",
+      "candidateAnswer": "(1) $-9x - 8y + 9$  (2) $19$",
+      "blindMatch": true,
+      "blindDerivation": "(-3x+4y) - (6x-9+12y) = -9x-8y+9; 대입: -6+16+9 = 19",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT",
+      "repairsApplied": [
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    },
+    {
+      "qid": "23",
+      "questionType": "서술형",
+      "blindFrozenAnswer": "(1) x <= (b+4)/(a+3)  (2) -7",
+      "candidateAnswer": "(1) $x \\le \\dfrac{b + 4}{3 + a}$  (2) $-7$",
+      "blindMatch": true,
+      "blindDerivation": "(3+a)x >= b+4, a<-3 이므로 3+a<0 -> x <= (b+4)/(3+a). (b+4)/(3+a) = -1 -> a+b = -7",
+      "solutionVerified": true,
+      "problemPlanStatus": "ACTIVE",
+      "solutionPlanStatus": "ACTIVE",
+      "repairsApplied": [
+        "Created missing problem SVG (q23-problem.svg, monochrome ray $x\\le -1$) using number-line-figure-v1 with ARCHIVE_BOUND evidence and wired question.image/questionPlan.",
+        "Upgraded q23-solution.svg to number-line-figure-v1 with ARCHIVE_BOUND evidence and updated solutionImageCaption.",
+        "Removed legacy level field and canonicalized middle2 taxonomy keys."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "주어진 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "주어진 부등식의 해"
+  },
+  "caption": "주어진 수직선에는 −1의 닫힌 점과 왼쪽 반직선만 표시한다.",
+  "accessibilityDescription": "수직선 위의 −1에 닫힌 점을 찍고 왼쪽으로 뻗는 반직선으로 해의 범위를 나타낸 문제 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계값 -1을 포함하고 왼쪽 영역을 나타내는 수직선",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제에서 주어진 닫힌 경계 -1과 왼쪽 반직선만 표시하며 미지수 a, b 값은 노출하지 않는다."
+  ],
+  "sourceQuote": "경계값 $-1$을 포함하여 왼쪽 영역($x \\le -1$)",
+  "assetPath": "assets/images/25_연향중_1학기_중간_중2_유사2/q23-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q23-problem-result.json",
+    "statePath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q23-problem-state.json",
+    "svgPath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q23-problem-solution.svg"
+  }
+}

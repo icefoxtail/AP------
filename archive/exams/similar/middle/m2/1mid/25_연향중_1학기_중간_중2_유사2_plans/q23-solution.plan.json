@@ -1,54 +1,54 @@
 {
-  "capability": "composite-panels-v1",
-  "chain": "number-line-figure-v1",
-  "panels": [
-    {
-      "caption": {
-        "text": "식에서 얻은 경계를 −1과 비교"
-      },
-      "plan": {
-        "capability": "number-line-v1",
-        "numberLine": {
-          "variable": "x",
-          "rows": [
-            {
-              "kind": "SET",
-              "label": "주어진 해",
-              "pieces": [
-                {
-                  "lo": null,
-                  "hi": {
-                    "value": "-1",
-                    "state": "CLOSED"
-                  }
-                }
-              ]
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "주어진 해",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
             }
-          ]
-        }
+          }
+        ]
       }
-    }
-  ],
-  "sourceQuote": "수직선에 나타낸 일차부등식의 해가 $x \\le -1$",
-  "caption": "음수로 나누면 해의 방향이 왼쪽으로 바뀐다. 닫힌 경계 −1은 (b+4)/(3+a)와 같다.",
-  "accessibilityDescription": "수직선의 −1에는 닫힌 점이 있고 왼쪽만 칠했다. 이 점을 일차부등식을 풀어 얻은 경계 (b+4)/(3+a)와 같다고 놓는다.",
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 경계 일치",
+    "math": "\\frac{b+4}{3+a}=-1"
+  },
+  "caption": "음수로 나누면 해의 방향이 왼쪽으로 바뀐다. 닫힌 경계 −1은 (b+4)/(3+a)와 같으므로 a+b=−7이다.",
+  "accessibilityDescription": "수직선의 −1에 닫힌 점을 찍고 왼쪽 반직선 x≤−1을 나타내어, 일차부등식의 경계 (b+4)/(3+a)와 일치시킴을 보이는 해설 그림이다.",
   "sourceConditions": [
     {
       "id": "direction",
-      "condition": "≤에 대응하는 왼쪽 반직선, −1 닫힘",
+      "condition": "3+a<0으로 부등호 반전된 해 x≤-1",
       "mappedTo": [
-        "panels[0].plan.numberLine.rows[0].pieces[0]"
+        "numberLine.rows[0].pieces[0]"
       ]
     },
     {
       "id": "comparison",
-      "condition": "기호로 얻은 경계를 −1과 비교",
+      "condition": "닫힌 경계 -1과 (b+4)/(3+a) 일치",
       "mappedTo": [
-        "panels[0].caption.text"
+        "numberLineCaption.math"
       ]
     }
   ],
   "newVisualInformation": [
-    "음수로 나누면 해의 방향이 왼쪽으로 바뀐다. 닫힌 경계 −1은 (b+4)/(3+a)와 같다."
-  ]
+    "음수 3+a로 나누어 얻은 왼쪽 반직선의 경계 (b+4)/(3+a)를 -1과 같게 놓음을 보인다."
+  ],
+  "sourceQuote": "수직선에 나타낸 일차부등식의 해가 $x \\le -1$",
+  "assetPath": "assets/images/25_연향중_1학기_중간_중2_유사2/q23-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q23-solution-result.json",
+    "statePath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q23-solution-state.json",
+    "svgPath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q23-solution-solution.svg"
+  }
 }
