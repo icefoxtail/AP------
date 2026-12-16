@@ -150,6 +150,13 @@
         if (control) {
           control.textContent = pinned ? "고정됨" : "고정";
           control.setAttribute("aria-pressed", String(pinned));
+          if (state.worksheetSeries) {
+            const editor = window.Archive2SeriesEditor;
+            const index = Number(control.dataset.index);
+            row.querySelector('[data-action="replace"]').disabled = !editor.canEditAt(index);
+            for (const move of row.querySelectorAll('[data-action="series-move"]'))
+              move.disabled = !editor.canMove(index, Number(move.dataset.step));
+          }
         }
       });
   }

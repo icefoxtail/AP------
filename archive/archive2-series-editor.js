@@ -298,9 +298,16 @@
     state.selected = next; state.undo = []; state.ackWarnings = false;
     A.save(); A.render();
   }
+  function canEditAt(i) {
+    const item = state.selected[i];
+    return Boolean(item && !state.sealed && !A.lockedIndex(i) && !state.pins.includes(item.questionUid));
+  }
+  function canMove(i, step) {
+    return canEditAt(i) && canEditAt(i + step);
+  }
   function moveMarkup(i) {
     return [-1, 1].map(step => button("series-move", step === 1 ? "아래로" : "위로",
-      `class="small" data-index="${i}" data-step="${step}" aria-label="${i + 1}번 ${step === 1 ? "아래로" : "위로"}" ${state.selected[i + step] ? "" : "disabled"}`)).join("");
+      `class="small" data-index="${i}" data-step="${step}" aria-label="${i + 1}번 ${step === 1 ? "아래로" : "위로"}" ${canMove(i, step) ? "" : "disabled"}`)).join("");
   }
   async function action(name, b) {
     if (!permitted()) return;
@@ -336,6 +343,8 @@
     return JSON.stringify({ id: state.draftId, version: state.catalog?.indexVersion, header: state.header,
       qpp: state.qpp, includeQr: state.includeQr, rounds: s.rounds, parents: s.parents });
   }
+  const progressLabel = () => `${state.round}/${state.worksheetSeries.rounds.length}회`;
+  const printLabel = () => `${state.round}회 출력`;
   function titleFor(i) {
     const title = String(state.header.title || state.title).trim();
     return state.worksheetSeries.rounds.length > 1 ? `${title} · ${i + 1}회` : title;
@@ -425,7 +434,7 @@
   }
   Object.assign(A, { startWorksheetSeries });
   window.Archive2SeriesEditor = {
-    enabled, change, fields, current, reset, action, resultMarkup, candidates, orderCandidates, moveMarkup,
-    updateReview, requestFor, rebuild, signature, titleFor, filtersForSave, buildPapers, openBundle, restoreDraft,
+    enabled, change, fields, current, reset, action, resultMarkup, candidates, orderCandidates, canEditAt, canMove, moveMarkup,
+    updateReview, requestFor, rebuild, signature, progressLabel, printLabel, titleFor, filtersForSave, buildPapers, openBundle, restoreDraft,
   };
 })();

@@ -13,6 +13,79 @@ const file = "original/high/h2/2final/26_금당고_2학기_기말_고2_기하와
 const origin = "https://archive-search.invalid";
 const legacy = process.argv.includes("--with-selected-exam-route");
 
+async function verifySeries(page, width, exams) {
+  await page.goto(origin + "/archive/workspace.html?view=find&material=exam");
+  await page.waitForSelector(".exam-row");
+  const finder = page.locator("#finder-query");
+  await finder.fill("왕운중");
+  await finder.press("Enter");
+  await page.locator('[data-action="finder-grade"][data-grade="중1"]').click();
+  const index = exams.findIndex(e => e.file.endsWith("/26_왕운중_2학기_기말_중1_기출.js"));
+  assert.notEqual(index, -1);
+  const row = page.locator("article.exam-row").filter({
+    has: page.locator('[data-action="source-toggle"][data-exam="' + index + '"]'),
+  }).first();
+  await row.locator("summary").first().click();
+  await row.locator('[data-action="school-trend"]').click();
+  await page.locator('[data-trend-start="mock"]:enabled').click();
+  const round = n => page.locator('[data-series-round="' + n + '"]').click();
+  const action = (key, i, step) => page.locator('#question-list [data-action="' + key + '"]' +
+    (i == null ? "" : '[data-index="' + i + '"]') + (step ? '[data-step="' + step + '"]' : ""));
+  await round(2);
+  assert.equal(await page.locator(".cz-parts").innerText(), "2/5회");
+  assert.equal(await page.locator(".cz-bar-count").textContent(), "2/5회 · 23문항");
+  for (const [name, label] of [["print", "2회 출력"], ["save-paper", "5회분 전체 저장"]]) {
+    for (const scope of ["[data-cz-finish]", ".cz-bar"])
+      assert.equal(await page.locator(scope + ' [data-action="' + name + '"]').textContent(), label);
+  }
+  const menu = page.locator(".cz-bar-more summary");
+  if (width < 1000) await menu.click();
+  const visibleSave = page.locator((width < 1000 ? ".cz-bar" : "[data-cz-finish]") + ' [data-action="save-paper"]');
+  assert.ok(await visibleSave.isVisible());
+  assert.equal(await visibleSave.evaluate(button => {
+    const range = document.createRange();
+    range.selectNodeContents(button);
+    return range.getClientRects().length;
+  }), 1);
+  if (width < 1000) await menu.click();
+  const checkPin = async pinned => {
+    for (const control of [action("replace", 1), action("series-move", 1, -1), action("series-move", 1, 1),
+      action("series-move", 0, 1), action("series-move", 2, -1)]) assert.equal(await control.isDisabled(), pinned);
+    assert.ok(await action("series-move", 0, -1).isDisabled());
+    assert.ok(await action("series-move", 22, 1).isDisabled());
+    assert.ok(await action("pin", 1).isEnabled());
+  };
+  await checkPin(false);
+  await action("pin", 1).click();
+  await checkPin(true);
+  assert.ok(await action("series-move", 2, 1).isEnabled());
+  await round(3);
+  await checkPin(false);
+  await round(2);
+  await checkPin(true);
+  await action("pin", 1).click();
+  await checkPin(false);
+  await action("pin-all").click();
+  await checkPin(true);
+  await action("pin-clear").click();
+  await checkPin(false);
+  await action("replace", 1).click();
+  await page.getByText(/^2회 2번 교체/).waitFor();
+  const candidate = page.locator(".candidate").first();
+  const preview = await candidate.locator('[data-action="candidate-preview"]').boundingBox();
+  const use = await candidate.locator('[data-action="candidate-use"]').boundingBox();
+  assert.ok(preview && use && Math.abs(preview.y - use.y) < 1 && preview.x + preview.width < use.x);
+  assert.ok(Math.abs(preview.width - use.width) < 1 && preview.height >= 44 && use.height >= 44);
+  if (width <= 500) {
+    const detail = await candidate.locator(".muted").boundingBox();
+    assert.ok(preview.y >= detail.y + detail.height && use.x + use.width <= width);
+  }
+  await candidate.locator('[data-action="candidate-use"]').click();
+  await action("undo").click();
+  await checkPin(false);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+}
+
 async function verify(browser, width, list) {
   const mobile = width < 1000;
   const ctx = await browser.newContext({ viewport: { width, height: 950 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block" });
@@ -157,6 +230,7 @@ async function verify(browser, width, list) {
     assert.deepEqual(scope, ["고2", "GEOMETRY", exact, [file]]);
     await checkWidth();
   }
+  await verifySeries(page, width, exams);
   assert.deepEqual(errors, []);
   console.log({ chrome: browser.version(), width, strict, firstSearchMs: elapsed, auxiliary, level4, exact, legacy });
   await ctx.close();

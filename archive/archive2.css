@@ -5205,3 +5205,28 @@ button.multi-pick.lead:hover {
     padding-bottom: calc(194px + var(--archive2-mobile-bottom-nav-offset, 0px));
   }
 }
+
+/* Keep long metadata from squeezing the two replacement actions. */
+.candidate > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.candidate-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  align-self: center;
+  flex-shrink: 0;
+}
+.candidate-actions button.small {
+  white-space: nowrap;
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  .candidate {
+    flex-direction: column;
+  }
+  .candidate-actions {
+    align-self: stretch;
+  }
+}

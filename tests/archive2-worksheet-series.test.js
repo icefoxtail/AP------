@@ -166,3 +166,29 @@ test("교체 후 고정하고 되돌리면 다른 고정과 회차를 유지하�
   assert.deepEqual(Papers.undoReplacement(selected, pins, { ...change, wasPinned: true }).pins,
     [...original.pins, before.questionUid]);
 });
+
+test("회차 편집은 고정한 문항과 그 자리를 바꾸는 이웃만 잠그고 잠긴 권은 그대로 둔다", () => {
+  const { readFileSync } = require("node:fs");
+  const { runInNewContext } = require("node:vm");
+  const { plan, take, byUid } = fixture(12, 4);
+  plan.rounds = [take(), take()];
+  const selected = S.recordsFor(plan.rounds[1], byUid);
+  const state = { worksheetSeries: plan, round: 2, selected, pins: [selected[1].questionUid] };
+  let locked = false;
+  const window = { Archive2Workspace: { api: { state, lockedIndex: () => locked } } };
+  runInNewContext(readFileSync(require.resolve("../archive/archive2-series-editor.js"), "utf8"), { window });
+  const editor = window.Archive2SeriesEditor;
+  assert.equal(editor.progressLabel(), "2/2회");
+  assert.equal(editor.printLabel(), "2회 출력");
+  assert.equal(editor.canEditAt(1), false);
+  assert.equal(editor.canMove(0, 1), false);
+  assert.equal(editor.canMove(2, -1), false);
+  assert.equal(editor.canMove(2, 1), true);
+  state.pins = [];
+  assert.equal(editor.canMove(0, 1), true);
+  assert.equal(editor.canMove(0, -1), false);
+  assert.equal(editor.canMove(3, 1), false);
+  locked = true;
+  assert.equal(editor.canEditAt(1), false);
+  assert.equal(editor.canMove(0, 1), false);
+});

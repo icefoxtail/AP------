@@ -975,8 +975,8 @@
     const assignDisabled = state.assignBusy || state.saveBusy || (!alreadySaved && saveBlocked);
     return {
       printDisabled,
-      print: button("print", "출력", `class="cz-secondary" ${printDisabled ? "disabled" : ""}`),
-      save: button("save-paper", state.saveBusy ? "저장 중…" : state.worksheetSeries ? "묶음 저장" : "보관함에 저장", `class="cz-secondary" ${state.saveBusy || saveBlocked ? "disabled" : ""}`),
+      print: button("print", state.worksheetSeries ? window.Archive2SeriesEditor.printLabel() : "출력", `class="cz-secondary" ${printDisabled ? "disabled" : ""}`),
+      save: button("save-paper", state.saveBusy ? "저장 중…" : state.worksheetSeries ? `${state.worksheetSeries.rounds.length}회분 전체 저장` : "보관함에 저장", `class="cz-secondary" ${state.saveBusy || saveBlocked ? "disabled" : ""}`),
       assign: button("save-and-assign", state.assignBusy ? "여는 중…" : alreadySaved ? "저장한 문제지 출제" : "저장하고 출제", `class="primary cz-primary"${state.assignBusy ? "" : ` aria-label="${alreadySaved ? "저장한 문제지 반에 출제" : "저장하고 반에 출제"}"`} ${assignDisabled ? "disabled" : ""}`),
     };
   }
@@ -998,7 +998,7 @@
   function recoveryOutputMarkup() {
     if (!state.selected.length) return button("backup", "작업 백업 다운로드", 'class="small"');
     const r = review();
-    return `${button("print", "출력", `class="small" ${r.status === "HARD_BLOCK" ? "disabled" : ""}`)}${button("backup", "작업 백업 다운로드", 'class="small"')}${
+    return `${button("print", state.worksheetSeries ? window.Archive2SeriesEditor.printLabel() : "출력", `class="small" ${r.status === "HARD_BLOCK" ? "disabled" : ""}`)}${button("backup", "작업 백업 다운로드", 'class="small"')}${
       r.warnings.length && r.status !== "HARD_BLOCK"
         ? `<label class="check"><input type="checkbox" id="ack-warnings-recovery" ${state.ackWarnings ? "checked" : ""}>출력 전 안내를 확인했습니다.</label>`
         : ""}`;
@@ -1030,7 +1030,7 @@
         return `<article class="compose-saved-continuity-paper" data-saved-paper-id="${esc(id)}">
           <strong>${part}</strong>
           <div class="actions" role="group" aria-label="${part} 출제·출력">
-            ${button("saved-paper-issue", ids.length > 1 ? `${part} 출제` : "이 저장본 출제", `data-paper-id="${esc(id)}" class="primary" aria-label="${ids.length > 1 ? `${index + 1}권 반에 출제` : "이 저장본 반에 출제"}"`)}
+            ${button("saved-paper-issue", ids.length > 1 ? `${part} 출제` : "이 저장본 출제", `data-paper-id="${esc(id)}" class="primary" aria-label="${ids.length > 1 ? `${part} 반에 출제` : "이 저장본 반에 출제"}"`)}
             ${button("saved-output", "시험지", `data-paper-id="${esc(id)}" data-mode="exam" class="small"`)}
             ${button("saved-output", "해설", `data-paper-id="${esc(id)}" data-mode="sol" class="small"`)}
             ${button("saved-output", "정답", `data-paper-id="${esc(id)}" data-mode="ans" class="small"`)}
@@ -1636,7 +1636,7 @@
       const byId = new Map((Array.isArray(data?.papers) ? data.papers : []).map((paper) => [paper.id, paper]));
       const parts = ids.map((id) => byId.get(id)).filter((paper) => paper && (paper.library_status || "ACTIVE") !== "TRASHED");
       if (parts.length !== ids.length)
-        throw new Error("저장한 문제지 " + ids.length + "권을 모두 확인하지 못했습니다. 위의 권별 출제 버튼이나 보관함에서 출제해 주세요.");
+        throw new Error("저장한 문제지 " + ids.length + (state.worksheetSeries ? "회분을 모두 확인하지 못했습니다. 위의 회차별 출제 버튼이나 보관함에서 출제해 주세요." : "권을 모두 확인하지 못했습니다. 위의 권별 출제 버튼이나 보관함에서 출제해 주세요."));
       await openSavedPaperAssign(parts[0].id, { papers: parts });
     } finally {
       state.assignBusy = false;

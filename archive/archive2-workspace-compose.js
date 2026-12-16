@@ -1689,11 +1689,11 @@
         `<li>${esc(composeStepLabel(item))}: ${item.requested - item.got}문항 모자람 (요청 ${item.requested}, 넣은 문항 ${item.got})</li>`).join("")}</ul></div>`
       : "";
     return `<div class="cz-summary" data-cz-summary><h2 class="cz-result-title" data-cz-result-title>만들어진 문제지</h2>
-      <div class="cz-count"><span class="cz-big">${state.selected.length}문항</span><span class="cz-parts">${parts}권</span></div>
+      <div class="cz-count"><span class="cz-big">${state.selected.length}문항</span><span class="cz-parts">${state.worksheetSeries ? window.Archive2SeriesEditor.progressLabel() : `${parts}권`}</span></div>
       <p class="cz-mix">${unitText}</p><p class="cz-mix">${stepText}</p>
       ${shortage}
       ${deriveNoteMarkup()}
-      <div class="cz-facts"><div class="summary-line"><span>회차</span><strong>${esc(state.round)}차</strong></div><div class="summary-line"><span>선택 범위</span><strong>${state.derivationSource ? "원본 유지" : `${selectedScopeOptions().length}개`}</strong></div><div class="summary-line"><span>고정 문항</span><strong>${state.pins.length}개</strong></div><div class="summary-line"><span>이전 회차 사용</span><strong>${state.worksheetSeries ? window.Archive2Series.counts(state.worksheetSeries.rounds.slice(0, state.worksheetSeries.active)).size : unique(state.rounds.flatMap((round) => round.questionUids)).length}문항</strong></div>
+      <div class="cz-facts"><div class="summary-line"><span>회차</span><strong>${esc(state.round)}${state.worksheetSeries ? "회" : "차"}</strong></div><div class="summary-line"><span>선택 범위</span><strong>${state.derivationSource ? "원본 유지" : `${selectedScopeOptions().length}개`}</strong></div><div class="summary-line"><span>고정 문항</span><strong>${state.pins.length}개</strong></div><div class="summary-line"><span>이전 회차 사용</span><strong>${state.worksheetSeries ? window.Archive2Series.counts(state.worksheetSeries.rounds.slice(0, state.worksheetSeries.active)).size : unique(state.rounds.flatMap((round) => round.questionUids)).length}문항</strong></div>
       ${typeCoverageLine()}
       ${state.selected.length ? `<div class="summary-line" data-year-distribution><span>출제 연도</span><strong>${yearDistribution(state.selected).map((item) => `${esc(item.label)} ${item.count}문항`).join(" · ")}</strong></div>` : ""}</div>
       ${r ? `<div class="callout ${r.status === "HARD_BLOCK" ? "danger" : r.status === "PASS" ? "good" : ""}"><strong>${r.status === "PASS" ? "검증 통과" : r.status === "WARN" ? "확인할 내용이 있습니다" : "출력·출제 차단"}</strong>${[...r.hardFailures, ...r.warnings].map((m) => `<div>${esc(m)}</div>`).join("")}<div>중복 없이 ${r.metrics.uniqueUidCount}문항 · 원본 ${r.metrics.sourceCount}개 시험</div></div>` : ""}
@@ -1745,7 +1745,7 @@
   function renderCompose() {
     const unknown = state.saveResultState === "RESULT_UNKNOWN";
     const r = state.selected.length ? review() : null;
-    return `<p class="visually-hidden" role="status" aria-live="polite" data-cz-announce>${esc(state.composeAnnounce)}</p><div class="intro cz-intro"><div><h1>${esc(state.title)} <span class="badge">${esc(state.round)}차</span></h1><p class="muted">${state.derivationSource ? "저장한 시험지에서 만든 새 문제지입니다. 원래 시험지는 그대로 보존됩니다." : ""}</p></div><div class="actions"><button type="button" class="phone-quick-link" data-view="five-minute">빠른 평가</button>${button("new-draft", "새 작업")}</div></div>
+    return `<p class="visually-hidden" role="status" aria-live="polite" data-cz-announce>${esc(state.composeAnnounce)}</p><div class="intro cz-intro"><div><h1>${esc(state.title)} <span class="badge">${esc(state.round)}${state.worksheetSeries ? "회" : "차"}</span></h1><p class="muted">${state.derivationSource ? "저장한 시험지에서 만든 새 문제지입니다. 원래 시험지는 그대로 보존됩니다." : ""}</p></div><div class="actions"><button type="button" class="phone-quick-link" data-view="five-minute">빠른 평가</button>${button("new-draft", "새 작업")}</div></div>
     <div class="cz${state.selected.length ? " has-result" : ""}"><section class="cz-conditions" aria-label="문제지 조건" data-cz-conditions ${unknown ? "inert" : ""}>${renderConditions()}</section><section class="cz-result" aria-label="만들어진 문제지" data-cz-result>${renderResult(r)}</section></div>${renderMobileActions(r)}`;
   }
   // 준비(prepare)가 만드는 문제지가 달라지는 입력 전부: 문항 순서(UID), 머리글, 문항 수/쪽, 회차, QR, 파생 원본.
@@ -2003,13 +2003,13 @@
     ).sort(C.compareRecency);
     if (state.worksheetSeries) window.Archive2SeriesEditor.orderCandidates(V.candidateRecords);
     showDialog(
-      `${Math.floor(index / 50) + 1}권 ${(index % 50) + 1}번 교체 · ${current.L2}`,
+      `${state.worksheetSeries ? state.round + "회" : Math.floor(index / 50) + 1 + "권"} ${(index % 50) + 1}번 교체 · ${current.L2}`,
       `<p class="muted">현재 출제 조건·출처·학생 이력을 유지합니다. 후보 ${V.candidateRecords.length}문항</p>${
         V.candidateRecords
           .slice(0, 30)
           .map(
             (r, i) =>
-              `<div class="candidate"><div><strong>${esc(r.year)} ${esc(r.school)} · 원본 ${esc(r.sourceQuestionNo)}번</strong><p class="muted">${esc(displayTemplate(r))} · 난이도 ${r.difficultyBucket}</p></div><div>${button("candidate-preview", "원본 확인", `data-candidate="${i}" class="small"`)}${button("candidate-use", "교체", `data-candidate="${i}" class="small"`)}</div></div>`,
+              `<div class="candidate"><div><strong>${esc(r.year)} ${esc(r.school)} · 원본 ${esc(r.sourceQuestionNo)}번</strong><p class="muted">${esc(displayTemplate(r))} · 난이도 ${r.difficultyBucket}</p></div><div class="candidate-actions">${button("candidate-preview", "원본 확인", `data-candidate="${i}" class="small"`)}${button("candidate-use", "교체", `data-candidate="${i}" class="small"`)}</div></div>`,
           )
           .join("") ||
         '<div class="empty">같은 조건으로 교체할 새 문항이 없습니다.</div>'
