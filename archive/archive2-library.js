@@ -208,6 +208,9 @@
         classId: String(row.class_id ?? "").trim(),
         className: String(row.class_name ?? "").trim(),
         date: String(row.exam_date ?? "").slice(0, 10),
+        // 기존 비공개 배정을 새 출제의 공개 기본값으로 바꾸지 않도록 D09에 넘긴다.
+        ...([true, 1].includes(row.student_hidden) ? { student_hidden: true } : {}),
+        ...(row.answer_visibility === "withheld" ? { hide_answers_solutions: true } : {}),
         recipients: countOrNull(row.recipient_count),
         submitted: countOrNull(row.submitted_count),
         provisional: countOrNull(row.provisional_count),

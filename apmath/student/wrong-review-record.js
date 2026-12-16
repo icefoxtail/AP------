@@ -17,7 +17,9 @@
   const sortEvents = (a, b) => Date.parse(a.attempted_at) - Date.parse(b.attempted_at);
   const sessionId = exam => text(exam?.grading?.sid || exam?.session_id);
   const writable = exam => [1, '1', true].includes(exam?.is_submitted) && !exam.is_review_only && !exam.is_cancelled &&
-    !exam.is_replaced && !exam.is_excluded && !exam.student_hidden && Boolean(exam.archive_file && exam.assignment_id);
+    !exam.is_replaced && !exam.is_excluded && !exam.student_hidden && Boolean(exam.assignment_id) &&
+    (exam.answer_visibility || exam.source_type === 'd09_restricted_v1'
+      ? exam.answer_visibility === 'released' && Boolean(exam.session_id) : Boolean(exam.archive_file));
 
   // Review the original first, then one new problem per due original. One success is not mastery.
   // An occasional repeat is practice; it must not count as solving an unseen variant on first try.

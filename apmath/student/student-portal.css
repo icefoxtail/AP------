@@ -612,3 +612,31 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 }
 
 .omr-submit-sheet::backdrop { background: rgb(15 23 42 / 55%); }
+
+/* Recipient-scoped exam, answer and explanation. Keep the same warm surfaces
+   and tap targets as the exam list; no popup, printer or archive link. */
+.omr-card[data-answer-visibility="held"] .card-desc { color: var(--text-soft); margin: 4px 0 12px; }
+.omr-card[data-answer-visibility="held"] > .exam-open { min-height: 46px; }
+html:has(#assignment-paper[open]) { overflow: hidden; }
+#assignment-paper { width: min(720px, calc(100% - 24px)); max-width: 100%; max-height: 90dvh; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); overscroll-behavior: contain; }
+#assignment-paper::backdrop { background: rgb(28 25 23 / .45); }
+#assignment-paper > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+#assignment-paper .eyebrow { margin-bottom: 2px; }
+#assignment-paper-title { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+#assignment-paper .btn { flex: none; }
+.assignment-paper-body { padding: 0 20px 8px; }
+.assignment-paper-body > p { margin: 16px 0 8px; word-break: keep-all; }
+.assignment-paper-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 20px 0; font-size: 16px; line-height: 1.8; }
+.assignment-paper-row + .assignment-paper-row { border-top: 1px solid var(--border-soft); }
+.assignment-paper-row h3 { font-size: 15px; font-weight: 600; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.assignment-paper-row > div { overflow-x: auto; overflow-wrap: anywhere; word-break: keep-all; }
+.assignment-paper-row p, .assignment-paper-row li { white-space: pre-wrap; }
+.assignment-paper-row strong + p { margin-top: 10px; }
+.assignment-paper-row ol { padding: 0; margin: 12px 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.assignment-paper-content[data-mode="ans"] .assignment-paper-row { padding: 12px 0; }
+@media (max-width: 480px) {
+  #assignment-paper > header { padding: 12px 14px; }
+  .assignment-paper-body { padding-inline: 14px; }
+  .assignment-paper-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
+  .assignment-paper-content[data-mode="ans"] .assignment-paper-row { grid-template-columns: 36px minmax(0, 1fr); }
+}

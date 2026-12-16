@@ -1,3 +1,7 @@
+import {
+  ANSWER_POLICY_TABLE, isRestrictedAnswerAssignment, loadAssignmentAnswerPolicies,
+  releasedAssignmentPayload, studentAssignmentPayload,
+} from '../helpers/assignment-answer-policy.js';
 import { loadGradingOutput } from '../helpers/exam-grading-rubric.js';
 import { sha256hex } from '../helpers/admin-db.js';
 import { jsonResponse } from '../helpers/response.js';
@@ -35,6 +39,26 @@ import {
 
 const columnCacheByEnv = new WeakMap();
 const STUDENT_EXAM_LIST_LIMIT = 150;
+
+// Assignment visibility can change between reads. Never leave a previous
+// student's paper (including an explicitly released answer key) in HTTP cache.
+function studentExamResponse(data, status = 200) {
+  const response = jsonResponse(data, status);
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+}
+
+function answerReleaseRequired() {
+  return studentExamResponse({
+    ok: false, success: false, code: 'ANSWER_RELEASE_REQUIRED',
+    message: '선생님이 정답·해설을 공개하면 채점할 수 있어요.',
+  }, 409);
+}
+
+async function studentReleaseSnapshot(env, row, studentId) {
+  const raw = await releasedAssignmentPayload(env, row.id || row.assignment_id, studentId);
+  return studentAssignmentPayload(row, raw, true);
+}
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -399,7 +423,8 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
   }
   const legacyByAssignment = new Map();
   const ambiguousLegacyAssignments = new Set();
-  const legacyAssignmentIds = scopedAssignmentRows.filter(row => !row.grading_mode && !row.is_review_only &&
+  const legacyAssignmentIds = scopedAssignmentRows.filter(row => !isRestrictedAnswerAssignment(row) &&
+    !row.grading_mode && !row.is_review_only &&
     !sessionByAssignment.has(String(row.id))).map(row => row.id);
   if (unlinkedSessions.size && legacyAssignmentIds.length) {
     const { results } = await env.DB.prepare(`
@@ -450,9 +475,30 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     for (const row of history.results || []) historicalByAssignment.set(String(row.history_assignment_id), row);
   }
 
+  const answerPolicies = await loadAssignmentAnswerPolicies(env, scopedAssignmentRows, studentId);
   const exams = dedupeClassExamAssignments(scopedAssignmentRows, sessionByAssignment).map(row => {
-    const linked = sessionByAssignment.get(String(row.id)) || null;
-    const historical = historicalByAssignment.get(String(row.id)) || null;
+    const restricted = isRestrictedAnswerAssignment(row);
+    const unavailable = row.is_student_hidden || row.is_cancelled || row.is_excluded ||
+      row.is_review_only || row.replaced_by_assignment_id;
+    const policy = restricted && !unavailable ? answerPolicies.get(row.id) : null;
+    const withheld = restricted && policy?.answer_visibility !== 'released';
+    if (restricted) {
+      // Never forward an internal archive locator, stale PDF, or source metadata.
+      // Lists carry status only. Exact detail alone may carry a validated snapshot.
+      row = {
+        ...row, archive_file: '', pack_id: null, pdf_status: 'pending', pdf_object_key: null,
+        pdf_page_count: 0, pdf_byte_size: 0,
+        // No submission can be graded through the portal before release.
+        // Never infer correctness from an unrelated legacy or staff entry.
+        ...(withheld ? { has_live_session: 0, has_historical_session: 0,
+          grading_mode: null, grade_state: null, locked_at: null, confirmed_at: null,
+          active_rubric_v: null, paper_epoch: null } : {}),
+        mixed_payload_json: exactAssignmentId && !unavailable && withheld
+          ? studentAssignmentPayload(row, row.mixed_payload_json, false) || '' : '',
+      };
+    }
+    const linked = withheld ? null : sessionByAssignment.get(String(row.id)) || null;
+    const historical = withheld ? null : historicalByAssignment.get(String(row.id)) || null;
     const legacy = legacyByAssignment.get(row.id);
     const session = linked || historical || legacy;
     const hidden = Number(row.is_student_hidden) === 1;
@@ -484,6 +530,8 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       archive_file: hidden ? '' : row.archive_file || '',
       mixed_payload_json: hidden ? '' : row.mixed_payload_json || '',
       source_type: row.source_type || '',
+      ...(restricted ? { answer_visibility: withheld ? 'withheld' : 'released',
+        released_at: withheld ? null : policy.released_at } : {}),
       pdf_status: hidden ? 'pending' : row.pdf_status || 'pending',
       pdf_ready: !hidden && row.pdf_status === 'ready' && !!row.pdf_object_key,
       pdf_page_count: hidden ? 0 : Number(row.pdf_page_count || 0),
@@ -494,7 +542,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       subject: row.subject || null,
       created_at: row.created_at || '',
       updated_at: row.updated_at || '',
-      ...(qualityConfigured(env) && row.has_live_session && !row.is_review_only && !hidden &&
+      ...(!restricted && qualityConfigured(env) && row.has_live_session && !row.is_review_only && !hidden &&
           !row.replaced_by_assignment_id && !row.is_cancelled && !row.is_excluded ? { question_reports_enabled: true } : {}),
       has_live_session: Boolean(row.has_live_session || legacy),
       has_historical_session: Boolean(row.has_historical_session),
@@ -507,7 +555,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       session_id: session?.id || null,
       score: session?.score ?? null,
       submitted_at: session?.updated_at || session?.created_at || null,
-      wrong_ids: wrongRows === null && session && !historical
+      wrong_ids: withheld ? [] : wrongRows === null && session && !historical
         ? null
         : normalizeWrongIds(historical ? JSON.parse(historical.historical_wrongs) : wrongBySession.get(String(session?.id)) || [],
           Number(row.question_count || session?.question_count || 0))
@@ -515,7 +563,8 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
   });
   if (!notebook) return exams;
   return {
-    exams: exams.filter(exam => (exam.is_submitted || (exam.is_review_only && exam.has_historical_session)) &&
+    exams: exams.filter(exam => exam.answer_visibility !== 'withheld' &&
+      (exam.is_submitted || (exam.is_review_only && exam.has_historical_session)) &&
       (exam.wrong_ids === null || exam.wrong_ids.length > 0))
       .map(toWrongNotebookExam),
     ...reviewProtection(exams),
@@ -529,7 +578,7 @@ function toWrongNotebookExam(exam) {
   const { assignment_id, exam_title, exam_date, archive_file, grade_label,
     is_submitted, is_review_only, has_historical_session, wrong_ids } = exam;
   const wrong_sources = {};
-  let has_snapshot = false;
+  let has_snapshot = exam.answer_visibility === 'released';
   if (exam.mixed_payload_json) {
     try {
       const payload = JSON.parse(exam.mixed_payload_json);
@@ -545,6 +594,7 @@ function toWrongNotebookExam(exam) {
   }
   return { assignment_id, exam_title, exam_date, archive_file, grade_label, grade_mode: exam.grade_mode,
     is_submitted, is_review_only, has_historical_session, wrong_ids, wrong_sources, has_snapshot,
+    ...(exam.answer_visibility === 'released' ? { answer_visibility: 'released', source_type: exam.source_type } : {}),
     is_replaced: exam.is_replaced, is_excluded: exam.is_excluded, is_cancelled: exam.is_cancelled,
     student_hidden: exam.student_hidden, session_id: exam.session_id, question_count: exam.question_count };
 }
@@ -666,6 +716,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
 
     const assignment = await findStudentOwnAssignment(env, verified.student.id, assignmentId);
     if (!assignment) return jsonResponse({ success: false, message: '다운로드할 시험지를 찾을 수 없습니다.' }, 404);
+    if (isRestrictedAnswerAssignment(assignment))
+      return studentExamResponse({ success: false, code: 'STUDENT_VIEW_ONLY', message: '이 시험지는 내 시험지에서 열어 주세요.' }, 403);
     return createAssignmentPdfDownloadResponse(env, assignment, { refreshManaged: true });
   }
 
@@ -761,7 +813,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       loadStudentClassExamAssignments(env, studentId, STUDENT_EXAM_LIST_LIMIT, '', allowedClassIds)
     ]);
 
-    return jsonResponse({
+    return studentExamResponse({
       success: true,
       access_mode: verified.accessMode,
       read_only: verified.readOnly,
@@ -810,10 +862,10 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     if (!exactAssignmentId && url.searchParams.has('notebook_offset')) {
       const offset = Number(url.searchParams.get('notebook_offset'));
       if (!Number.isSafeInteger(offset) || offset < 0) {
-        return jsonResponse({ success: false, message: 'invalid notebook offset' }, 400);
+        return studentExamResponse({ success: false, message: 'invalid notebook offset' }, 400);
       }
       const notebook = await loadStudentClassExamAssignments(env, verified.student.id, 60, '', allowedClassIds, offset);
-      return jsonResponse({ success: true, access_mode: verified.accessMode, read_only: verified.readOnly, ...notebook });
+      return studentExamResponse({ success: true, access_mode: verified.accessMode, read_only: verified.readOnly, ...notebook });
     }
     const exams = await loadStudentClassExamAssignments(
       env,
@@ -822,6 +874,17 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       exactAssignmentId,
       allowedClassIds,
     );
+    if (exactAssignmentId && exams.length && isRestrictedAnswerAssignment(exams[0])) {
+      const exam = exams[0];
+      if (exam.answer_visibility === 'released') {
+        exam.mixed_payload_json = await studentReleaseSnapshot(env, exam, verified.student.id);
+        if (!exam.mixed_payload_json) return answerReleaseRequired();
+        if (exam.is_submitted === 1 && exam.session_id)
+          exam.result_items_pending = !(await hasAllLegacyOmrItems(env, exam.session_id, verified.student.id));
+      }
+      // No legacy grade overlay, clinic rehydration or fallback if unavailable.
+      return studentExamResponse({ success: true, access_mode: verified.accessMode, read_only: verified.readOnly, exams });
+    }
     if (exactAssignmentId && exams.length) {
       const exam = exams[0];
       if (exam.is_submitted === 1 && !exam.grading_mode && exam.session_id) {
@@ -867,7 +930,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     try {
       lineage = await buildStudentClinicLineage(env, {
         studentId: verified.student.id,
-        assignments: exams,
+        assignments: exams.filter(exam => exam.answer_visibility !== 'withheld'),
         allowedClassIds,
       });
     } catch (error) {
@@ -875,9 +938,9 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       lineage = unavailableClinicLineage(exams, 'LINEAGE_READ_FAILED');
     }
     if (!lineage || !lineage.byAssignmentId.size) {
-      return jsonResponse({ success: true, access_mode: verified.accessMode, read_only: verified.readOnly, exams });
+      return studentExamResponse({ success: true, access_mode: verified.accessMode, read_only: verified.readOnly, exams });
     }
-    return jsonResponse({
+    return studentExamResponse({
       success: true,
       access_mode: verified.accessMode,
       read_only: verified.readOnly,
@@ -990,6 +1053,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     if (!write) return jsonResponse(await listReviewEvents(env.DB, scope, studentId, assignmentId, cursor));
     const assignment = await findStudentOwnAssignment(env, studentId, assignmentId);
     if (!assignment) return jsonResponse({ ok: false, code: 'ASSIGNMENT_NOT_FOUND' }, 404);
+    if (isRestrictedAnswerAssignment(assignment) && !await studentReleaseSnapshot(env, assignment, studentId))
+      return answerReleaseRequired();
     const result = await appendReview(env, scope, assignment, studentId, body, events,
       async () => (await loadStudentClassExamAssignments(env, studentId, 1, assignmentId))[0]);
     return jsonResponse(result, result.status || 200);
@@ -1025,6 +1090,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     const assignment = await findStudentOwnAssignment(env, verified.student.id, assignmentId);
     if (!assignment) return jsonResponse({ ok: false, success: false, message: '시험지를 찾을 수 없습니다.' }, 404);
 
+    if (isRestrictedAnswerAssignment(assignment) && !await studentReleaseSnapshot(env, assignment, verified.student.id))
+      return answerReleaseRequired();
     const setInput = {
       studentId: verified.student.id,
       assignmentId,
@@ -1108,7 +1175,11 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       return jsonResponse({ success: false, message: '시험지를 찾을 수 없습니다.' }, 404);
     }
 
+    const restricted = isRestrictedAnswerAssignment(assignment);
+    if (restricted && !await studentReleaseSnapshot(env, assignment, verified.student.id)) return answerReleaseRequired();
     const paper = await gradingPaper(env, assignment);
+    if (restricted && (paper || method !== 'POST' || id !== 'omr-submit'))
+      return studentExamResponse({ success: false, code: 'OMR_ASSIGNMENT_CHANGED', message: '시험지의 제출 상태를 다시 확인해 주세요.' }, 409);
     if (paper) {
       const operation = id === 'omr-withdraw' ? 'student_withdraw' : method === 'PATCH' ? 'student_edit' : 'student_submit';
       return gradingResponse(() => writeGrades(env, {
@@ -1137,7 +1208,15 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
         WHERE EXISTS (SELECT 1 FROM (${ownQuery.sql}) AS assigned
           WHERE assigned.class_id IS ? AND assigned.exam_date IS ? AND assigned.exam_title IS ?
             AND assigned.question_count IS ? AND assigned.archive_file IS ?
-            ${comparePack ? 'AND assigned.pack_id IS ?' : ''})
+            ${comparePack ? 'AND assigned.pack_id IS ?' : ''}
+            ${restricted ? `AND assigned.source_type = ? AND EXISTS (
+              SELECT 1 FROM ${ANSWER_POLICY_TABLE} p
+              JOIN students s ON s.id = ? AND s.status IN ('재원','active')
+              WHERE p.assignment_id=assigned.id AND p.released_at IS NOT NULL
+                AND EXISTS (SELECT 1 FROM json_each(p.released_recipient_ids_json) WHERE value=s.id)
+                AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events le
+                  WHERE le.related_assignment_id=assigned.id AND le.operation='REPLACEMENT_ASSIGNMENT')
+            )` : ''})
           ${examTables.ready ? 'AND NOT EXISTS (SELECT 1 FROM exam_grade_paper WHERE a = ?)' : ''}
           AND NOT EXISTS (SELECT 1 FROM exam_sessions WHERE assignment_id = ? AND student_id = ?)
           AND NOT EXISTS (
@@ -1149,6 +1228,7 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
         questionCount, assignment.class_id || '', assignment.archive_file || '', assignmentId,
         ...ownQuery.binds, assignment.class_id, assignment.exam_date, assignment.exam_title,
         assignment.question_count, assignment.archive_file, ...(comparePack ? [assignment.pack_id] : []),
+        ...(restricted ? [assignment.source_type, verified.student.id] : []),
         ...(examTables.ready ? [assignmentId] : []),
         assignmentId, verified.student.id, verified.student.id, assignmentId,
       ),

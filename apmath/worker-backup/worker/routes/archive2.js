@@ -2,6 +2,7 @@ import { canAccessClass, isStaffUser } from "../helpers/foundation-db.js";
 import { sha256hex } from "../helpers/admin-db.js";
 import { jsonResponse } from "../helpers/response.js";
 import { ensureAssignmentPdf } from "./exam-pdf.js";
+import { isRestrictedAnswerAssignment } from "../helpers/assignment-answer-policy.js";
 import {
   ARCHIVE2_CONTRACT,
   buildQuestionSnapshot,
@@ -72,6 +73,19 @@ async function hasAssignmentContextSnapshots(env) {
   ).first().catch(() => null));
 }
 
+// student_hidden hides the entire assignment. Never silently issue a public
+// copy when a caller asks to withhold just the answers and worked solutions.
+// Both issuance paths stay closed until student delivery supports that policy.
+export function rejectUnsupportedAnswerVisibility(input) {
+  if (!Object.hasOwn(input, "hide_answers_solutions") || input.hide_answers_solutions === false)
+    return null;
+  if (typeof input.hide_answers_solutions !== "boolean")
+    return jsonResponse({ success: false, saved: false, code: "INVALID_ANSWER_VISIBILITY",
+      error: "정답·해설 공개 설정을 확인해 주세요." }, 400);
+  return jsonResponse({ success: false, saved: false, code: "ANSWER_VISIBILITY_UNAVAILABLE",
+    error: "정답·해설 숨기기를 지원하지 않아 출제하지 않았습니다." }, 409);
+}
+
 export async function handleArchive2(
   request,
   env,
@@ -129,6 +143,8 @@ export async function handleArchive2(
       .bind(input.class_id)
       .first();
     if (!classRow) fail("class not found", 404);
+    const visibilityError = rejectUnsupportedAnswerVisibility(input);
+    if (visibilityError) return visibilityError;
     const targetIds = uniqueIds(input.student_ids);
     if (!targetIds.length) fail("출제 대상 학생을 선택하세요.");
     if (input.source_assignment_id !== undefined) {
@@ -211,6 +227,8 @@ export async function handleArchive2(
         if (!relatedAssignment) fail("원본 Assignment를 찾을 수 없습니다.", 404);
         if (!(await canAccessClass(teacher, relatedAssignment.class_id, env)))
           fail("Forbidden", 403);
+        if (isRestrictedAnswerAssignment(relatedAssignment))
+          fail("정답·해설 숨김 출제는 학생 추가나 대체 출제로 바꿀 수 없습니다. 보관함에서 새로 출제하세요.", 409);
         if (addRecipientsMode) {
           if (String(relatedAssignment.saved_paper_id || "") !== paperId)
             fail("ADD_RECIPIENTS must reuse the original Saved Paper identity", 409);
@@ -255,6 +273,8 @@ export async function handleArchive2(
         409,
       );
     const existing = existingRows[0];
+    if (isRestrictedAnswerAssignment(existing))
+      fail("이 요청은 정답·해설 숨김 상태로 이미 출제되었습니다. 공개 출제로 다시 저장하지 않습니다.", 409);
     if (!existing && savedPaperMode) await validateCalculationForIssue(env, savedSnapshot);
     if (addRecipientsMode && relatedAssignment.cancelled_at && !existing)
       fail("취소된 Assignment에 학생을 추가할 수 없습니다.", 409);

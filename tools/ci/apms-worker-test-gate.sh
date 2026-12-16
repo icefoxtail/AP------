@@ -33,6 +33,7 @@ run "tests/archive2-ux-retrieval-d1.test.mjs" node --test tests/archive2-ux-retr
 run "tests/apmath-omr-result-identity.test.mjs" node --test tests/apmath-omr-result-identity.test.mjs
 run "tests/apms-result-clinic-uid-bridge.test.mjs" node --test tests/apms-result-clinic-uid-bridge.test.mjs
 run "Exam grading parser, D1 writers, and consumers" node --test tests/exam-grading-parser.test.mjs tests/exam-grading-runtime.test.mjs tests/exam-grading-concurrency.test.mjs tests/exam-grading-consumers.test.mjs tests/student-portal-exam-visibility.test.mjs
+run "D09 restricted assignment issuance and manual release" node --test tests/assignment-answer-visibility.test.mjs
 run "Exam grading load, staged recovery, and backfill" node --test tests/exam-grading-backfill.test.mjs
 run "Exam grading browser and Worker integration" env EXAM_GRADING_BROWSER_REQUIRED=1 node --test tests/exam-grading-browser-e2e.test.mjs
 

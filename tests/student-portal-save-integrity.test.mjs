@@ -610,3 +610,142 @@ test('APMS operations access uses a scoped grant without changing the teacher ac
   f.db.exec("INSERT INTO staff_permissions (id, teacher_id, branch, permission_key) VALUES ('ops-eie', 'teacher', 'eie', 'apms.all_master')");
   assert.strictEqual(await resolve(teacher), teacher);
 });
+
+async function manualReleaseFixture(t) {
+  const f = fixture(t);
+  const { projectAnswerVisibilitySnapshot, commitAnswerRelease, releaseScope } =
+    await import('../apmath/worker-backup/worker/helpers/assignment-answer-policy.js');
+  f.db.exec(`
+    ALTER TABLE class_exam_assignments ADD COLUMN saved_paper_id TEXT;
+    ALTER TABLE class_exam_assignments ADD COLUMN archive2_write_key TEXT;
+    ALTER TABLE class_exam_assignments ADD COLUMN archive2_snapshot_hash TEXT;
+    ALTER TABLE class_exam_assignments ADD COLUMN cancelled_at TEXT;
+  `);
+  f.db.exec(readFileSync(new URL('../apmath/worker-backup/worker/migrations/20261216_class_exam_answer_visibility.sql', import.meta.url), 'utf8'));
+  const snapshot = projectAnswerVisibilitySnapshot({
+    meta: { qpp: 4 }, questions: Array.from({ length: 5 }, (_, i) => ({
+      content: '합성 발문 ' + (i + 1), choices: ['하나', '둘'],
+      answer: 'PRIVATE-ANSWER', solution: 'PRIVATE-SOLUTION', sourceArchiveFile: 'source-key.js',
+    })),
+  }, '시험 A');
+  f.db.prepare(`UPDATE class_exam_assignments SET archive_file='MIXED:private-key',
+    source_type='d09_restricted_v1', mixed_payload_json=?, pdf_status='ready',
+    pdf_object_key='not-distributable' WHERE id='paper'`).run(snapshot.examOnly);
+  f.db.prepare(`INSERT INTO class_exam_answer_visibility_v1 (assignment_id, request_hash, release_payload_json)
+    VALUES ('paper', ?, ?)`).run('0'.repeat(64), snapshot.afterRelease);
+  const token = await f.login();
+  const read = (query, teacher = null) => f.portal('GET', 'student-portal/' + query + '?student_id=learner',
+    null, teacher ? null : token, teacher);
+  const exact = (teacher = null) => f.portal('GET', 'student-portal/exams?student_id=learner&assignment_id=paper',
+    null, teacher ? null : token, teacher);
+  const release = async () => {
+    const scope = await releaseScope(f.env, 'paper');
+    assert.deepEqual(scope.targets, ['learner']);
+    assert.equal(await commitAnswerRelease(f.env, scope, 'teacher', false), true);
+  };
+  return { ...f, token, read, exact, release };
+}
+
+test('hidden answers: home/list/preview, detail, stale PDF and every OMR write wait for teacher release', async t => {
+  const f = await manualReleaseFixture(t);
+  const preview = { id: 'teacher', role: 'teacher' };
+  const privateClues = /PRIVATE-ANSWER|PRIVATE-SOLUTION|private-key|source-key|not-distributable/;
+  for (const result of [await f.read('home'), await f.read('exams'), await f.exact(), await f.exact(preview)]) {
+    assert.equal(result.status, 200);
+    assert.match(result.headers.get('Cache-Control'), /no-store/);
+    assert.doesNotMatch(JSON.stringify(result.body), privateClues);
+    const [exam] = result.body.exams || result.body.class_exam_assignments;
+    assert.equal(exam.answer_visibility, 'withheld');
+    assert.equal(exam.archive_file, '');
+    assert.equal(exam.pdf_ready, false);
+  }
+  const question = JSON.parse((await f.exact()).body.exams[0].mixed_payload_json).questions[0];
+  assert.equal(question.content, '합성 발문 1');
+  assert.deepEqual(question.choices, ['하나', '둘']);
+  assert(!('answer' in question) && !('solution' in question));
+  const pdf = () => f.portal('GET', 'student-portal/exam-pdf?student_id=learner&assignment_id=paper', null, f.token);
+  assert.equal((await pdf()).status, 403);
+  for (const [method, op] of [['POST', 'omr-submit'], ['PATCH', 'omr-submit'], ['POST', 'omr-withdraw']]) {
+    const blocked = await f.portal(method, 'student-portal/' + op,
+      { student_id:'learner', student_token:f.token, assignment_id:'paper', wrong_ids:[2] });
+    assert.equal(blocked.status, 409);
+    assert.equal(blocked.body.code, 'ANSWER_RELEASE_REQUIRED');
+  }
+  for (const table of ['exam_sessions', 'wrong_answers', 'assessment_result_items'])
+    assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM ' + table).get().n, 0);
+  assert.equal(f.db.prepare('SELECT released_at FROM class_exam_answer_visibility_v1').get().released_at, null);
+
+  await f.release();
+  for (const result of [await f.read('home'), await f.read('exams')]) {
+    assert.doesNotMatch(JSON.stringify(result.body), privateClues);
+    assert.equal((result.body.exams || result.body.class_exam_assignments)[0].answer_visibility, 'released');
+  }
+  for (const result of [await f.exact(), await f.exact(preview)]) {
+    assert.equal(result.status, 200);
+    const [exam] = result.body.exams;
+    const payload = JSON.parse(exam.mixed_payload_json);
+    assert.equal(exam.answer_visibility, 'released');
+    assert.equal(payload.questions[0].answer, 'PRIVATE-ANSWER');
+    assert.equal(payload.questions[0].solution, 'PRIVATE-SOLUTION');
+    assert.doesNotMatch(JSON.stringify(exam), /private-key|source-key|not-distributable/);
+  }
+  assert.equal((await pdf()).status, 403);
+  const received = await f.submit(f.token, [2]);
+  assert.equal(received.status, 200, JSON.stringify(received.body));
+  assert.equal(received.body.session.score, 80);
+  const replay = await f.submit(f.token, [2]);
+  assert.equal(replay.body.already_submitted, true);
+  assert.equal(replay.body.session.id, received.body.session.id);
+  assert.equal((await f.submit(f.token, [1])).body.code, 'OMR_ALREADY_SUBMITTED');
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM assessment_result_items').get().n, 5);
+  assert.deepEqual((await f.exact()).body.exams[0].wrong_ids, [2]);
+  const notebook = await f.portal('GET', 'student-portal/exams?student_id=learner&notebook_offset=0', null, f.token);
+  assert.equal(notebook.body.exams[0].has_snapshot, true);
+  assert.equal(notebook.body.exams[0].answer_visibility, 'released');
+  assert.doesNotMatch(JSON.stringify(notebook.body), privateClues);
+  f.db.exec("UPDATE class_exam_assignments SET student_hidden=1 WHERE id='paper'");
+  assert.doesNotMatch(JSON.stringify((await f.exact()).body), privateClues);
+});
+
+test('a restricted assignment cannot be graded on unavailable policy or a replacement during submission', async t => {
+  const f = await manualReleaseFixture(t);
+  await f.release();
+  f.hooks.beforeBatch = () => {
+    f.db.exec(`INSERT INTO class_exam_assignment_lifecycle_events
+      (event_id, assignment_id, related_assignment_id, actor_teacher_id, operation, operation_identity)
+      VALUES ('h', 'new-paper', 'paper', 'teacher', 'REPLACEMENT_ASSIGNMENT', 'h')`);
+    f.hooks.beforeBatch = null;
+  };
+  assert.equal((await f.submit(f.token, [2])).status, 409);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM exam_sessions').get().n, 0);
+  assert.doesNotMatch(JSON.stringify((await f.exact()).body), /PRIVATE-ANSWER|PRIVATE-SOLUTION/);
+  f.db.exec('DROP TABLE class_exam_answer_visibility_v1');
+  assert.equal((await f.submit(f.token, [2])).status, 409);
+  assert.doesNotMatch(JSON.stringify((await f.exact()).body), /PRIVATE-ANSWER|PRIVATE-SOLUTION/);
+});
+
+test('held assignments do not surface linked or legacy score and wrong-answer metadata', async t => {
+  const f = await manualReleaseFixture(t);
+  f.db.exec(`
+    INSERT INTO exam_sessions(id,student_id,exam_title,exam_date,question_count,class_id,archive_file,score,assignment_id)
+    VALUES ('staff-session','learner','시험 A','2026-12-01',5,'class-a','MIXED:private-key',80,'paper');
+    INSERT INTO wrong_answers(session_id,question_id,student_id) VALUES ('staff-session','2','learner');
+  `);
+  for (const assignment of ['paper', null]) {
+    f.db.prepare("UPDATE exam_sessions SET assignment_id=? WHERE id='staff-session'").run(assignment);
+    for (const response of [await f.read('home'), await f.read('exams'), await f.exact()]) {
+      const [exam] = response.body.exams || response.body.class_exam_assignments;
+      assert.equal(exam.answer_visibility, 'withheld');
+      assert.equal(exam.is_submitted, 0);
+      assert.equal(exam.has_live_session, false);
+      assert.equal(exam.score, null);
+      assert.equal(exam.session_id, null);
+      assert.deepEqual(exam.wrong_ids, []);
+      assert.doesNotMatch(JSON.stringify(response.body), /staff-session|private-key/);
+    }
+  }
+  await f.release();
+  const released = (await f.exact()).body.exams[0];
+  assert.equal(released.is_submitted, 0);
+  assert.equal(released.session_id, null);
+});

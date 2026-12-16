@@ -96,7 +96,7 @@ test('굵은 글씨 나누기와 말풍선 자리', () => {
   assert.equal(phoneBottom.dock, 'bottom');
 });
 
-test('따라 하기 자동 시작: 학생이 시험지를 푸는 화면(OMR 입력)은 저절로 띄우지 않고, 다른 화면은 처음 한 번만', () => {
+test('따라 하기 자동 시작: 학생 OMR 입력과 출제 내역은 직접 열고, 기존 아카이브 화면은 유지', () => {
   const screens = Help.validateDef(CONTENT.student).def.screens;
   assert.equal(screens['omr-input'].autoTour, false, 'OMR 입력은 autoTour:false');
   assert.ok(screens['omr-input'].tour.length >= 3, 'OMR 입력의 따라 하기는 "처음 안내 다시 보기"로 볼 수 있게 남아 있다');
@@ -104,7 +104,12 @@ test('따라 하기 자동 시작: 학생이 시험지를 푸는 화면(OMR 입�
   assert.equal(Help.shouldAutoTour(screens['omr-list'], false, false), true);
   assert.equal(Help.shouldAutoTour(screens['omr-list'], true, false), false, '이미 봤으면 다시 띄우지 않음');
   assert.equal(Help.shouldAutoTour(screens['omr-list'], false, true), false, '자동 시험 브라우저에서는 띄우지 않음');
-  for (const screen of Object.values(Help.validateDef(CONTENT.archive).def.screens)) assert.equal(screen.autoTour, true);
+  const archive = Help.validateDef(CONTENT.archive).def.screens;
+  assert.equal(archive.recent.autoTour, false, '출제 내역에서는 도움말을 직접 연다');
+  assert.equal(Help.shouldAutoTour(archive.recent, false, false), false);
+  for (const [key, screen] of Object.entries(archive)) {
+    if (key !== 'recent') assert.equal(screen.autoTour, true);
+  }
 });
 
 test('"?" 자리: 화면 아래 고정 막대의 단추와 겹치지 않게 올라가고, 오른쪽이 차면 왼쪽·사이로 간다', () => {

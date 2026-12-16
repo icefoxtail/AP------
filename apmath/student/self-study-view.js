@@ -266,6 +266,7 @@
 
   /** The exam's own file questions (never the frozen snapshot); only for an exam that is one plain past-exam file. */
   function loadExamFile(exam, options) {
+    if (exam?.answer_visibility || exam?.source_type === 'd09_restricted_v1') return Promise.reject(new Error('STUDENT_VIEW_ONLY'));
     const archiveFile = String(exam?.archive_file || '').trim();
     if (!archiveFile || archiveFile.startsWith('MIXED:')) return Promise.reject(new Error('EXAM_SOURCE_UNAVAILABLE'));
     return fetchQuestionList(archiveFile, options);
@@ -277,6 +278,14 @@
     let frozen = null;
     try { frozen = JSON.parse(String(exam?.mixed_payload_json || 'null')); } catch (error) { frozen = null; }
     let questions = Array.isArray(frozen?.questions) && frozen.questions.length ? frozen.questions : null;
+    if (exam?.answer_visibility || exam?.source_type === 'd09_restricted_v1' ||
+        ['assignment-exam-only-v1', 'assignment-answers-released-v1'].includes(frozen?.meta?.sourceKind)) {
+      if (exam?.answer_visibility !== 'released' || frozen?.meta?.sourceKind !== 'assignment-answers-released-v1' ||
+          !questions || questions.length !== Number(exam.question_count)) throw new Error('STUDENT_VIEW_ONLY');
+      // Never overlay a public original or refresh its SVG. Use only the
+      // single displayed stem approved for this assignment.
+      return questions.map(q => ({ ...q, content: q.content || q.question }));
+    }
     if (!questions) {
       questions = await loadExamFile(exam, { fetchImpl, baseUrl });
     } else if (root.StudentCurrentContent?.overlay) {
@@ -347,6 +356,16 @@
         }
       }
     };
+  }
+
+  // Restricted assignment papers need math only, not the archive or its
+  // external asset fallbacks. The local script loader is shared with study.
+  async function typesetAssignment(element) {
+    const archive = new URL('../../archive/', root.location.href).href;
+    configureMathJax(`${archive}vendor/`);
+    if (!await loadScript(archive + MATHJAX_LOCAL, element.ownerDocument)) throw new Error('MATH_UNAVAILABLE');
+    await root.MathJax.startup.promise;
+    if (element.isConnected) await root.MathJax.typesetPromise([element]);
   }
 
   let assetsPromise = null;
@@ -654,6 +673,6 @@
 
   return {
     normalizeNumbers, buildWrongSet, buildTitle, hasRealSolution, hasAnswer, renderCard, failedCardHtml, applyCard,
-    stripDifficultyTag, loadFailureHtml, parseExamSource, safeExamPath, fetchQuestionList, loadExamFile, loadExamQuestions, ensureAssets, show, FAIL_CARD_TEXT, RECORD_NOTE
+    stripDifficultyTag, loadFailureHtml, parseExamSource, safeExamPath, fetchQuestionList, loadExamFile, loadExamQuestions, typesetAssignment, ensureAssets, show, FAIL_CARD_TEXT, RECORD_NOTE
   };
 });

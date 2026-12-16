@@ -9,6 +9,29 @@
  */
 (function (root) {
   "use strict";
+  // 홈의 같은 이름 바로가기와 시험지 보관함은 다른 화면이다. 새 출제는 왼쪽 메뉴를 통해 연다.
+  // 휴대폰에서 닫힌 서랍은 화면 밖에도 크기가 남으므로 열린 서랍만 안내 대상으로 쓴다.
+  var archiveItem = '#app-drawer.drw-open .drw-item[aria-label="아카이브"], #app-drawer.drw-expanded .drw-item[aria-label="아카이브"]';
+  var archiveLocation = "왼쪽 메뉴에서 **아카이브**를 열고 **출제 내역 → 보관함**으로 가세요.";
+  var issueGuide = {
+    title: "문제만 먼저 주고 나중에 채점하기",
+    lines: [
+      archiveLocation,
+      "저장한 문제지에서 **출제**를 누르고 반과 학생을 고르세요.",
+      "**정답·해설 숨기기**가 있는 문제지는 그대로 **출제**하면 모두 보여요. 체크하고 출제하면 문제만 보여요.",
+      "채점할 때 **출제 내역 → 학생별 확인 → 정답·해설 공개**에서 문제지와 대상을 확인하고 **공개하기**를 누르세요."
+    ],
+    action: { label: "메뉴 위치 보기", targets: [
+      { sel: archiveItem, hint: "여기서 아카이브를 열고 보관함으로 가세요." },
+      { sel: ".mobile-header-menu", hint: archiveLocation },
+      { sel: "#app-drawer .drw-rail-toggle", hint: archiveLocation }
+    ] }
+  };
+  var issueTour = [
+    { sel: ".mobile-header-menu", text: archiveLocation },
+    { sel: "#app-drawer .drw-rail-toggle", text: archiveLocation },
+    { sel: archiveItem, text: "아카이브의 **보관함**에서 출제하세요. 숨겨 둔 정답과 해설은 **출제 내역 → 학생별 확인**에서 직접 공개합니다." }
+  ];
   var def = {
     host: "apms",
     // 출력 센터(clinic-print.js)는 .clinic-print-layout, 원내평가·OMR(ws-exam-workspace.js)은 #wsx-root 가 있는 동안 열려 있다.
@@ -28,12 +51,14 @@
       "home": {
         title: "APMS 처음 쓰기",
         autoTour: false,
+        tour: issueTour,
         cards: [
+          issueGuide,
           {
             title: "시험부터 오답 클리닉까지 순서",
             lines: [
-              "① 시험 배정: 서랍 **시험지 보관함**에서 시험지를 골라 **출제**하거나, **원내평가·OMR**에서 **+ 새 시험**을 만듭니다.",
-              "② 학생 응시: 학생이 학생 포털에서 OMR로 답을 냅니다. 종이로 봤다면 **원내평가·OMR**에서 학생 줄의 **입력**을 누르세요.",
+              "① 시험 배정: 왼쪽 메뉴의 **아카이브**에서 문제지를 **출제**하거나, **원내평가·OMR**에서 **+ 새 시험**을 만듭니다.",
+              "② 학생 채점: 학생은 **내 시험지**에서 직접 채점하고 틀린 번호를 제출합니다. 선생님이 입력할 때는 **원내평가·OMR**에서 학생 줄의 **입력**을 누르세요.",
               "③ 결과 보기: **원내평가·OMR**에서 시험을 고르면 학생별 점수와 틀린 번호가 보입니다.",
               "④ 오답 클리닉: **클리닉**에서 오답 클리닉 출력 센터를 열어 **출제하기**를 누르면 학생 포털 **클리닉**으로 갑니다."
             ]
@@ -96,7 +121,9 @@
       "home-admin": {
         title: "APMS 원장 메뉴",
         autoTour: false,
+        tour: issueTour,
         cards: [
+          issueGuide,
           {
             title: "학생 관리 메뉴",
             lines: [

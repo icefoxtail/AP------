@@ -10,11 +10,16 @@
 (function (root) {
   "use strict";
   var KEYS = { "login": 1, "home": 1, "wrong-notebook": 1, "omr-list": 1, "omr-input": 1, "omr-result": 1, "omr-self-study": 1 };
+  // 이 학생의 현재 화면에 실제로 대기 중인 시험지가 있을 때만 전용 안내를 쓴다.
+  var recentHeld = '#student-portal-omr-home-section .portal-recent-item[data-answer-visibility="held"]';
+  var listHeld = '.omr-card[data-answer-visibility="held"]';
   var def = {
     host: "student",
     resolveKey: function () {
       try {
         var view = (root.document.body && root.document.body.dataset.studentView) || "";
+        if (view === "home" && root.document.querySelector(recentHeld)) return "home-held";
+        if (view === "omr-list" && root.document.querySelector(listHeld)) return "omr-list-held";
         return KEYS[view] ? view : "";
       } catch (e) { return ""; }
     },
@@ -282,6 +287,50 @@
         tour: []
       }
     }
+  };
+  // 새 걸음은 학생이 ?를 눌렀을 때만. 기존 화면의 첫 안내와 이미 본 기록은 바꾸지 않는다.
+  var waitingText = "선생님이 정답과 해설을 공개하면 직접 채점할 수 있어요.";
+  function waitingCard(selector) {
+    return {
+      title: "‘시험지 보기’만 보일 때",
+      lines: [
+        "**시험지 보기**를 눌러 문제부터 풀어요.",
+        waitingText,
+        "지금은 틀린 번호를 제출할 수 없어요."
+      ],
+      action: { label: "시험지 위치 보기", targets: [
+        { sel: selector + " .exam-open", hint: "먼저 문제를 풀어요. " + waitingText },
+        { sel: selector, hint: waitingText }
+      ] }
+    };
+  }
+  var home = def.screens.home;
+  def.screens["home-held"] = {
+    title: home.title,
+    autoTour: false,
+    cards: [waitingCard(recentHeld), home.cards[0]].concat(home.cards.slice(2)),
+    tour: [
+      { sel: recentHeld + " .exam-open", text: "**시험지 보기**를 눌러 문제부터 풀어요." },
+      { sel: recentHeld, text: waitingText },
+      { sel: '[data-portal-feature="exams"]', text: "다른 시험지는 **내 시험지**에서 열어요." }
+    ].concat(home.tour.slice(2))
+  };
+  var list = def.screens["omr-list"];
+  def.screens["omr-list-held"] = {
+    title: list.title,
+    autoTour: false,
+    cards: [waitingCard(listHeld), {
+      title: "정답이 공개되면",
+      lines: [
+        "**정답 보기**로 채점하고, 풀이가 궁금하면 **해설 보기**를 눌러요.",
+        "채점한 뒤 **틀린 번호 체크**를 눌러 틀린 번호를 제출해요."
+      ]
+    }].concat(list.cards.slice(2)),
+    tour: [
+      { sel: listHeld + " .exam-open", text: "**시험지 보기**를 눌러 문제부터 풀어요." },
+      { sel: listHeld, text: waitingText + " 채점을 마친 뒤 **틀린 번호 체크**를 눌러요." },
+      list.tour[0]
+    ]
   };
   if (typeof module === "object" && module.exports) module.exports = def;
   else if (root.APHelp) root.APHelp.mount(def);

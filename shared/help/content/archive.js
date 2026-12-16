@@ -20,10 +20,35 @@
           var p = new URLSearchParams(root.location.search);
           return p.get("clinic_class") && p.get("issue") === "1" ? "clinicIssue" : "clinic";
         }
-        return view === "home" || view === "find" || view === "compose" ? view : "";
+        return view === "home" || view === "find" || view === "compose" || view === "recent" ? view : "";
       } catch (e) { return ""; }
     },
     screens: {
+      recent: {
+        title: "출제 내역 사용법",
+        autoTour: false,
+        cards: [
+          {
+            title: "정답·해설을 나중에 공개하기",
+            lines: [
+              "정답·해설을 숨겨 출제한 시험지는 학생에게 문제만 보여요.",
+              "해당 문제지의 **학생별 확인**을 누르세요.",
+              "**정답·해설 공개**를 누르세요.",
+              "대상을 확인한 뒤 **공개하기**를 누르세요."
+            ],
+            action: { label: "학생별 확인 위치 보기", targets: [{ sel: '[data-action="assignment-status"]', hint: "실제 공개할 문제지와 반이 맞는지 먼저 확인하세요." }] }
+          },
+          {
+            title: "문제지 전체를 숨길 때",
+            lines: ["**학생에게 숨김**은 문제지 자체를 감춥니다. 정답·해설만 숨기는 설정과는 달라요."]
+          }
+        ],
+        tour: [
+          { sel: '.history-title-filter', text: "여기에서 출제한 문제지 제목으로 찾아보세요." },
+          { sel: ".history-card .history-title", text: "공개하려는 문제지 이름과 반인지 확인하세요." },
+          { sel: '[data-action="assignment-status"]', text: "**학생별 확인**에서 정답·해설의 공개 상태와 대상을 확인할 수 있어요." }
+        ]
+      },
       home: {
         title: "홈에서 시작하기",
         cards: [

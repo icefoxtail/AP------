@@ -1,5 +1,6 @@
 import { sha256hex } from "./admin-db.js";
 import { canAccessClass } from "./foundation-db.js";
+import { isRestrictedAnswerAssignment } from "./assignment-answer-policy.js";
 import { checkTargetClassGrade, checkTargetGrades, fail, requireStudentAccess } from "./archive2-questions.js";
 import { SAVED_PAPER_BATCH_ID } from "./archive-saved-papers.js";
 import { gradingPaper } from "./exam-grading-store.js";
@@ -55,6 +56,8 @@ export async function issueFromHistory(env, teacher, input, targetIds, classRow)
   const source = await db.prepare("SELECT * FROM class_exam_assignments WHERE id=?").bind(sourceId).first();
   if (!source) fail("원래 출제 내역을 찾을 수 없습니다.", 404);
   if (!(await canAccessClass(teacher, source.class_id, env))) fail("Forbidden", 403);
+  if (isRestrictedAnswerAssignment(source))
+    fail("정답·해설 숨김 출제는 이력에서 공개로 재출제하지 않습니다. 보관함에서 새로 출제하세요.", 409);
   let paper;
   try { paper = JSON.parse(source.mixed_payload_json || "null"); } catch {}
   if (!Array.isArray(paper?.questions) || !paper.questions.length ||
