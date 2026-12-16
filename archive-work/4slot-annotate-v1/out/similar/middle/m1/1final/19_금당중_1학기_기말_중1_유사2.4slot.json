@@ -1,0 +1,1827 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/1final/19_금당중_1학기_기말_중1_유사2.js",
+  "sourceGitBlobSha": "4bf5582b677391a97b8c6cf07401ef1b331d73ef",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m11final",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_2fe8f0bab97d51527dbccdba67b8b9e2f812cc0ee654dc53cbe882f30cfe8774",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "a=−3, b=2이다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "a=−3, b=2이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "a−3b의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "−3−3×2=−3−6=−9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수에서 양수의 세 배를 빼 준다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "−3−3×2=−3−6=−9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수에서 양수의 세 배를 빼 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "a=−3, b=2이다. a−3b의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3ef072584c52baa298710142444af27ec0c5c6b2a8c51be7a9db354f05443a0d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "58e5ed3f2c4a56021822c1e35e1251e8e83d77aa450b595d0875e62acb39457a"
+        }
+      ],
+      "reasons": {
+        "given": "a=−3, b=2이다.",
+        "goal": "a−3b의 값은?",
+        "method": "음수에서 양수의 세 배를 빼 준다.",
+        "condition": "곱셈을 먼저 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_abc9fb88f6e4e56c942512e62a574c2deadb9442ff0c3210c36909414d42fb5f",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 4x²−7x+3에서 x의 계수는 a, 상수항은 b이다."
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "다항식 4x²−7x+3에서 x의 계수는 a, 상수항은 b이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "b−a의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "x의 계수는 −7이고 상수항은 3이다. 따라서 3−(−7)=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호를 포함한 두 값을 찾아 뺀다."
+          },
+          {
+            "term": "상수항",
+            "src": "solution",
+            "quote": "x의 계수는 −7이고 상수항은 3이다. 따라서 3−(−7)=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호를 포함한 두 값을 찾아 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "다항식 4x²−7x+3에서 x의 계수는 a, 상수항은 b이다. b−a의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8a5f14610fe9912e9028becbdb927f7ee12c5be570bfa12a3db72b5a51c0d434"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c388125bef73cba1e33c97b8677c935f13ee0ac2c8759339cf8ad4646c493733"
+        }
+      ],
+      "reasons": {
+        "given": "다항식 4x²−7x+3에서 x의 계수는 a, 상수항은 b이다.",
+        "goal": "b−a의 값은?",
+        "method": "부호를 포함한 두 값을 찾아 뺀다.",
+        "condition": "x²의 계수는 쓰지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b36959902bcb9fd6583375f8631fb0c87f88fe69ef26550e03e248a3d11d5bcc",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "차례로 놓인 세 카드의 식이 3x−2, 4−x, 2x+5이다. 이웃한 두 식의 합을 왼쪽부터 A, B라 한다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "차례로 놓인 세 카드의 식이 3x−2, 4−x, 2x+5이다. 이웃한 두 식의 합을 왼쪽부터 A, B라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "B−A를 간단히 한 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소거",
+            "src": "solution",
+            "quote": "공통인 가운데 식이 사라져 B−A=(2x+5)−(3x−2)=−x+7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공통인 항을 소거한 뒤 뺀다."
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "공통인 가운데 식이 사라져 B−A=(2x+5)−(3x−2)=−x+7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공통인 항을 소거한 뒤 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "차례로 놓인 세 카드의 식이 3x−2, 4−x, 2x+5이다. 이웃한 두 식의 합을 왼쪽부터 A, B라 한다. B−A를 간단히 한 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b0bfd93bcdfe4064001eaa1ca3386e2db55e078b44a80ee1fb35249e74433f57"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "81cbf4ce2531bd24923c0ecdbd4dc33a1ba69fbe70d2c512227ba0052bad52fe"
+        }
+      ],
+      "reasons": {
+        "given": "차례로 놓인 세 카드의 식이 3x−2, 4−x, 2x+5이다. 이웃한 두 식의 합을 왼쪽부터 A, B라 한다.",
+        "goal": "B−A를 간단히 한 것은?",
+        "method": "공통인 항을 소거한 뒤 뺀다.",
+        "condition": "빼는 식의 두 항 모두 부호가 바뀐다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d8bb670fded63328f907e9dfd9e632fc165bf0b503f55f8599e99308502959de",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "식 (6x−9)/3−2(x−4)를 정리한다."
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "식 (6x−9)/3−2(x−4)를 정리한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "식 (6x−9)/3−2(x−4)를 정리한다. 결과는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "2x−3−2x+8=5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "나눗셈을 각 항에 적용하고 괄호를 푼다."
+          },
+          {
+            "term": "소거",
+            "src": "solution",
+            "quote": "2x−3−2x+8=5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "나눗셈을 각 항에 적용하고 괄호를 푼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "동류항",
+            "src": "stem",
+            "quote": "식 (6x−9)/3−2(x−4)를 정리한다. 결과는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "555b10e4c7cb6473f4426cc90b3fbd6b8f5e1b01a7a12798aac72ddbe1e8e829"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0f0755668ff431f157ef553182d9e37dd3669066af71f931cecbd29447e11c25"
+        }
+      ],
+      "reasons": {
+        "given": "식 (6x−9)/3−2(x−4)를 정리한다.",
+        "goal": "결과는?",
+        "method": "나눗셈을 각 항에 적용하고 괄호를 푼다.",
+        "condition": "두 일차항은 소거된다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ea47e48f735f6ec6a004ddda8a7729a3d0a67e996aba3f31100f08f7531ce93d",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "5−2x=13에서 양변에서 5를 뺀 후 양변을 같은 수로 나누어 x를 구했다."
+          },
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "5−2x=13에서 양변에서 5를 뺀 후 양변을 같은 수로 나누어 x를 구했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "5−2x=13에서 양변에서 5를 뺀 후 양변을 같은 수로 나누어 x를 구했다. 나눈 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "−2x=8에서 x의 계수를 1로 만들려면 양변을 −2로 나눈다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수항을 제거하고 계수를 읽는다."
+          },
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "−2x=8에서 x의 계수를 1로 만들려면 양변을 −2로 나눈다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수항을 제거하고 계수를 읽는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "5−2x=13에서 양변에서 5를 뺀 후 양변을 같은 수로 나누어 x를 구했다. 나눈 수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "daa92bd3ce4bfaa75484d9ee5bc616482e14a0c00e157bc1f52fb31678f8cad3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "355d0522c235d5b417ac316ada09af4652fa60fea6d8df22470e7a3353fa47f4"
+        }
+      ],
+      "reasons": {
+        "given": "5−2x=13에서 양변에서 5를 뺀 후 양변을 같은 수로 나누어 x를 구했다.",
+        "goal": "나눈 수는?",
+        "method": "상수항을 제거하고 계수를 읽는다.",
+        "condition": "나누는 수는 0이 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ba35e3de5e1aad24796ec6b693bb73f31681657511ad7f3c67c539895b3319d0",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "ㄱ. 3(x+2)=3x　ㄴ. 2x−1=x+4　ㄷ. x²+x=x²+2　ㄹ. 2(x−1)=2x−2"
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "ㄱ. 3(x+2)=3x　ㄴ. 2x−1=x+4　ㄷ. x²+x=x²+2　ㄹ. 2(x−1)=2x−2"
+          }
+        ],
+        "goal": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "정리한 뒤 x에 대한 일차방정식인 것만 고르면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "ㄱ은 6=0, ㄹ은 −2=−2라서 x항이 없다. ㄴ은 x=5, ㄷ은 x=2로 일차방정식이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양변의 같은 항을 지우고 일차항이 남는지 확인한다."
+          },
+          {
+            "term": "소거",
+            "src": "solution",
+            "quote": "ㄱ은 6=0, ㄹ은 −2=−2라서 x항이 없다. ㄴ은 x=5, ㄷ은 x=2로 일차방정식이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양변의 같은 항을 지우고 일차항이 남는지 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "ㄱ. 3(x+2)=3x　ㄴ. 2x−1=x+4　ㄷ. x²+x=x²+2　ㄹ. 2(x−1)=2x−2 정리한 뒤 x에 대한 일차방정식인 것만 고르면?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3b959b0920cae4aaff6dfaf229fbffce09671e0b159ecbf437ce51645dad0e88"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2e30016227fa18372412d8d276e5e8536ceef02cb78c268b6546ed4e4334b4fd"
+        }
+      ],
+      "reasons": {
+        "given": "ㄱ. 3(x+2)=3x　ㄴ. 2x−1=x+4　ㄷ. x²+x=x²+2　ㄹ. 2(x−1)=2x−2",
+        "goal": "정리한 뒤 x에 대한 일차방정식인 것만 고르면?",
+        "method": "양변의 같은 항을 지우고 일차항이 남는지 확인한다.",
+        "condition": "일차항의 계수가 0이면 제외한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a8d9ca73e65d6a77238edddf1c07c1cc2fd7b387e44ea851b17c4da4a7a6028b",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "다음 등식의 왼쪽에 x=−2를 대입한다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "다음 등식의 왼쪽에 x=−2를 대입한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "등식이 성립하는 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "왼쪽은 차례로 1, 7, 6, −4, −6이다. 오른쪽과 같은 것은 3−2x=7뿐이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 좌변을 계산하여 우변과 대조한다."
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "왼쪽은 차례로 1, 7, 6, −4, −6이다. 오른쪽과 같은 것은 3−2x=7뿐이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 좌변을 계산하여 우변과 대조한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "다음 등식의 왼쪽에 x=−2를 대입한다. 등식이 성립하는 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ee6bf8687c6288a2c4bfafb8c982482ed1612982df0fcb11bbafb43e8582c620"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f83173b3826c43d5b0224cb154c383895309ea3a7bf07a2ac45401b4238c92c9"
+        }
+      ],
+      "reasons": {
+        "given": "다음 등식의 왼쪽에 x=−2를 대입한다.",
+        "goal": "등식이 성립하는 것은?",
+        "method": "각 좌변을 계산하여 우변과 대조한다.",
+        "condition": "음수를 괄호로 묶어 곱한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a37432e6656d8b82861cc926c57c9caa2c664fc9e5f292f937e0e31a8bd081e5",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "방정식 2(x−a)=x+5의 해는 x=−3이다."
+          },
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "방정식 2(x−a)=x+5의 해는 x=−3이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "a+1의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "−6−2a=2에서 a=−4이다. 따라서 a+1=−3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "해를 넣어 a를 구한 뒤 1을 더한다."
+          },
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "−6−2a=2에서 a=−4이다. 따라서 a+1=−3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "해를 넣어 a를 구한 뒤 1을 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "방정식 2(x−a)=x+5의 해는 x=−3이다. a+1의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ce097109652164c3e453532ac60872b0b2d299572e282c41b6b53fdb1faea996"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e5652b8a4d92f8b3099b1c8ee7550f0c4338f1cbb06daa0c8b37a0767744d952"
+        }
+      ],
+      "reasons": {
+        "given": "방정식 2(x−a)=x+5의 해는 x=−3이다.",
+        "goal": "a+1의 값은?",
+        "method": "해를 넣어 a를 구한 뒤 1을 더한다.",
+        "condition": "괄호 안의 a에도 2가 곱해진다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_5d1b0abd5a273fbc8881a85b81be6cea1a62b29eda0ef8a21dcdc8ca79f334d3",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "항등식",
+            "src": "stem",
+            "quote": "등식 2(x+a)=bx−6이 모든 x에 대해 성립한다."
+          },
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "등식 2(x+a)=bx−6이 모든 x에 대해 성립한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "a+b의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "좌변이 2x+2a이므로 b=2, 2a=−6이다. 따라서 a+b=−3+2=−1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전개한 뒤 계수와 상수항을 각각 맞춘다."
+          },
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "좌변이 2x+2a이므로 b=2, 2a=−6이다. 따라서 a+b=−3+2=−1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전개한 뒤 계수와 상수항을 각각 맞춘다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "등식 2(x+a)=bx−6이 모든 x에 대해 성립한다. a+b의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "472bb3a71f2b4b3a60ac2adf68768b478587a62a89b87b54138878fa169eee55"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "91fba7742b46b005a48bbeccd7f1e8b873788b6ea252ef2d77a50afbf95ceb65"
+        }
+      ],
+      "reasons": {
+        "given": "등식 2(x+a)=bx−6이 모든 x에 대해 성립한다.",
+        "goal": "a+b의 값은?",
+        "method": "전개한 뒤 계수와 상수항을 각각 맞춘다.",
+        "condition": "모든 x에서 양변이 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f3ceec77e8a40b5a8797307157f45cfc7ae2e85f0f592bb7d582bc884284b419",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "방정식 7−2(x−3)=3x−2를 푼다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "방정식 7−2(x−3)=3x−2를 푼다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "방정식 7−2(x−3)=3x−2를 푼다. 해는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "13−2x=3x−2에서 15=5x이므로 x=3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙을 적용해 이항한다."
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "13−2x=3x−2에서 15=5x이므로 x=3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙을 적용해 이항한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "방정식 7−2(x−3)=3x−2를 푼다. 해는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d79603f71bc6018d972c65f2f2113b9a19fbbcf5b49e6e4e7e5a6e8682faac91"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d950d62718ac1b77db6d6d9fd3e9d2927bb80832bf2df5fd03154eeb42a96888"
+        }
+      ],
+      "reasons": {
+        "given": "방정식 7−2(x−3)=3x−2를 푼다.",
+        "goal": "해는?",
+        "method": "분배법칙을 적용해 이항한다.",
+        "condition": "−2와 −3의 곱은 양수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_27ea82440dc6fc9d5ed67ca5fbcbea9cbf04636ecd24cbeaee2c3376d5e63f39",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 3x+11=2a의 해가 음의 정수이다."
+          },
+          {
+            "term": "정수해",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 3x+11=2a의 해가 음의 정수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "가능한 a의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "범위",
+            "src": "solution",
+            "quote": "x=(2a−11)/3이다. 2a가 11보다 작아 a는 1부터 5까지이고, 2a−11이 3의 배수인 a는 1, 4이다. 합은 5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수가 되는 범위에서 3의 배수를 찾는다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "x=(2a−11)/3이다. 2a가 11보다 작아 a는 1부터 5까지이고, 2a−11이 3의 배수인 a는 1, 4이다. 합은 5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수가 되는 범위에서 3의 배수를 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 3x+11=2a의 해가 음의 정수이다. 가능한 a의 합은?"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 3x+11=2a의 해가 음의 정수이다. 가능한 a의 합은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "59cf7482dcc0d8d3bd041e1563a9c087432c0b1eb1eafb3ef40f72448d888504"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a74b0a7d1183a8b0f052587898bfd8495bd09110f673393ed13104708e1b4190"
+        }
+      ],
+      "reasons": {
+        "given": "자연수 a에 대하여 3x+11=2a의 해가 음의 정수이다.",
+        "goal": "가능한 a의 합은?",
+        "method": "음수가 되는 범위에서 3의 배수를 찾는다.",
+        "condition": "a는 양의 정수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2c4fdb29e531aadaa417923515f28731da06f455d3da40cf0fea91e899ef027b",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "현재 삼촌의 나이는 조카의 3배이다. 4년 전에는 삼촌의 나이가 조카의 4배였다."
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "현재 삼촌의 나이는 조카의 3배이다. 4년 전에는 삼촌의 나이가 조카의 4배였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "현재 조카의 나이는 몇 살인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "조카가 현재 x살이면 3x−4=4(x−4)이다. 3x−4=4x−16이므로 x=12이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 나이에서 4를 뺀 뒤 배수 관계를 세운다."
+          },
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "조카가 현재 x살이면 3x−4=4(x−4)이다. 3x−4=4x−16이므로 x=12이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 나이에서 4를 뺀 뒤 배수 관계를 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "현재 삼촌의 나이는 조카의 3배이다. 4년 전에는 삼촌의 나이가 조카의 4배였다. 현재 조카의 나이는 몇 살인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1dd544f9dce8e32d459f945614ff6cfa2289b4d0e25a6fd893cfb645807a5a4c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "47c1240ec498ecf5251db7a07e7ad52a6dbe6e58d9ae4a52dd11c253e035493a"
+        }
+      ],
+      "reasons": {
+        "given": "현재 삼촌의 나이는 조카의 3배이다. 4년 전에는 삼촌의 나이가 조카의 4배였다.",
+        "goal": "현재 조카의 나이는 몇 살인가?",
+        "method": "각 나이에서 4를 뺀 뒤 배수 관계를 세운다.",
+        "condition": "두 사람의 나이 차는 일정하다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7a82dea9aa5414611849966132adc700d4c6da55dd97ee3f45588915dded435f",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "두 방정식 0.4(x+1)=0.2x+2, 3x+a=2(x+1)의 해가 같다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "두 방정식 0.4(x+1)=0.2x+2, 3x+a=2(x+1)의 해가 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "두 방정식 0.4(x+1)=0.2x+2, 3x+a=2(x+1)의 해가 같다. a의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "첫 식에 10을 곱하면 4x+4=2x+20에서 x=8이다. 둘째 식에 대입하면 24+a=18이므로 a=−6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소수를 없애고 첫 해를 둘째 식에 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "첫 식에 10을 곱하면 4x+4=2x+20에서 x=8이다. 둘째 식에 대입하면 24+a=18이므로 a=−6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소수를 없애고 첫 해를 둘째 식에 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통근",
+            "src": "stem",
+            "quote": "두 방정식 0.4(x+1)=0.2x+2, 3x+a=2(x+1)의 해가 같다. a의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f99fdcd7044697dd103e108b50b037d6c31ea394fa393c22173e6df03f002708"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dd2cd045e0c8c818a821a6b9d78118d0fdd7da12e7b75b211050be4eb8324e04"
+        }
+      ],
+      "reasons": {
+        "given": "두 방정식 0.4(x+1)=0.2x+2, 3x+a=2(x+1)의 해가 같다.",
+        "goal": "a의 값은?",
+        "method": "소수를 없애고 첫 해를 둘째 식에 대입한다.",
+        "condition": "두 식의 해가 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8dcd003cab0bec8751c4647f04416b8bbbeaa2ee6c335501f7a80bffef138134",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "세 점 (−5, −2), (3, −2), (−1, 3)을 연결했다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "세 점 (−5, −2), (3, −2), (−1, 3)을 연결했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "이 삼각형의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "수평인 밑변의 길이는 3−(−5)=8, 높이는 3−(−2)=5이다. 넓이는 8×5÷2=20이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수평인 변과 세로 길이를 찾는다."
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "수평인 밑변의 길이는 3−(−5)=8, 높이는 3−(−2)=5이다. 넓이는 8×5÷2=20이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수평인 변과 세로 길이를 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "세 점 (−5, −2), (3, −2), (−1, 3)을 연결했다. 이 삼각형의 넓이는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6169bd441b60df2cd583ffd4c63800a6a9dc60e108443388111955bdd6d51c58"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5e7bf69b6d26d4866a19af48485387bc9d13b76e94ed1f94a968bfdbb14cea5e"
+        }
+      ],
+      "reasons": {
+        "given": "세 점 (−5, −2), (3, −2), (−1, 3)을 연결했다.",
+        "goal": "이 삼각형의 넓이는?",
+        "method": "수평인 변과 세로 길이를 찾는다.",
+        "condition": "높이는 밑변에 수직이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3be1c25895925bda1fdb3a0921cdd4e8140904a88ae4890672a4754e504f9c28",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "점 (a+2, 3)이 y축, 점 (−4, 2b−6)이 x축 위에 있다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 (a+2, 3)이 y축, 점 (−4, 2b−6)이 x축 위에 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "점 (a+2, 3)이 y축, 점 (−4, 2b−6)이 x축 위에 있다. ab의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "a+2=0, 2b−6=0에서 a=−2, b=3이다. 따라서 ab=−6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 축에서 0인 좌표를 정하고 두 해를 곱한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "a+2=0, 2b−6=0에서 a=−2, b=3이다. 따라서 ab=−6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 축에서 0인 좌표를 정하고 두 해를 곱한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "좌표축",
+            "src": "stem",
+            "quote": "점 (a+2, 3)이 y축, 점 (−4, 2b−6)이 x축 위에 있다. ab의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "84137748965e62df8a17cb56bd0082a512923d3e04b8666c1e1968f329521db7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f19ca7c334d68a771b845885ab147752cf8b6990a5818e175e0dcd8159ff8bc0"
+        }
+      ],
+      "reasons": {
+        "given": "점 (a+2, 3)이 y축, 점 (−4, 2b−6)이 x축 위에 있다.",
+        "goal": "ab의 값은?",
+        "method": "각 축에서 0인 좌표를 정하고 두 해를 곱한다.",
+        "condition": "두 점의 기준 축이 서로 다르다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d2ae0cfe21bc5aafec5cc4d4edc69648ac400624503abdce33b78a84b54d1f75",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 (−a, b)는 제3사분면에 있다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "점 (−a, b)는 제3사분면에 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "점 (−b, −a)가 속한 곳은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "−a와 b가 모두 음수이므로 −b는 양수, −a는 음수이다. 따라서 제4사분면이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 좌표의 부호를 순서대로 비교한다."
+          },
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "−a와 b가 모두 음수이므로 −b는 양수, −a는 음수이다. 따라서 제4사분면이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 좌표의 부호를 순서대로 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "점 (−a, b)는 제3사분면에 있다. 점 (−b, −a)가 속한 곳은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "780cf59c1d706d0cde2ba7d81948279c882f4e16dab4cfec2e1b3ace1939b59f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "72ec3ca99183804bf3ddd0ed2c6425eb240ba94994f6fc860c32bc5c8a7e169f"
+        }
+      ],
+      "reasons": {
+        "given": "점 (−a, b)는 제3사분면에 있다.",
+        "goal": "점 (−b, −a)가 속한 곳은?",
+        "method": "두 좌표의 부호를 순서대로 비교한다.",
+        "condition": "두 성분은 0이 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c56121d3c49b9764180543eac18bb940e8103686f142dc4214fe8daba3311ad3",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "정비례식 y=ax에서 y=−12일 때 x=4이다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "정비례식 y=ax에서 y=−12일 때 x=4이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "a는 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "−12=4a이므로 a=−12÷4=−3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "y를 x로 나눈다."
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "−12=4a이므로 a=−12÷4=−3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "y를 x로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변수",
+            "src": "stem",
+            "quote": "정비례식 y=ax에서 y=−12일 때 x=4이다. a는 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "81ec60c173147784f57c37c4dfbbe674bd2b95c74497410770bc16c8d3380c1c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a4d2c355d300dc84eb3c36773df1b3c09df6390f969cabdf0e7983b6a2727526"
+        }
+      ],
+      "reasons": {
+        "given": "정비례식 y=ax에서 y=−12일 때 x=4이다.",
+        "goal": "a는 얼마인가?",
+        "method": "y를 x로 나눈다.",
+        "condition": "x가 0이 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_5707bbeb1ed097c56c6b1afeda54b1ab62c5875844c780b0e89958469dc686bb",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "정비례 그래프가 (−2, 6)을 지난다."
+          },
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "정비례 그래프가 (−2, 6)을 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "같은 그래프 위에 있는 점은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "비례상수가 6÷(−2)=−3이다. 다섯 x좌표에 대응하는 값은 12, 3, −3, −6, −9이므로 마지막 점만 맞는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수를 복원하고 좌표를 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "비례상수가 6÷(−2)=−3이다. 다섯 x좌표에 대응하는 값은 12, 3, −3, −6, −9이므로 마지막 점만 맞는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수를 복원하고 좌표를 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "정비례 그래프가 (−2, 6)을 지난다. 같은 그래프 위에 있는 점은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "53b5680ced7e160f63b7bb1e643f3445ad53a4a6db7f47fbdea09e89e3824a73"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7dac037d63bbbc07f52ee79d0479012244705cb9e661b04b626f44a5e96dea19"
+        }
+      ],
+      "reasons": {
+        "given": "정비례 그래프가 (−2, 6)을 지난다.",
+        "goal": "같은 그래프 위에 있는 점은?",
+        "method": "상수를 복원하고 좌표를 대입한다.",
+        "condition": "각 점에서 y/x가 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0978db595a0a9e1d846285840adc5056b0d67d690d3609f378c38f75f3bfda7e",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "다음 다섯 관계식을 그래프로 나타낸다."
+          },
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "다음 다섯 관계식을 그래프로 나타낸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "제2사분면을 지나는 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "제2사분면에서는 x가 음수이고 y가 양수이다. 두 부호가 다른 식은 y=−6/x뿐이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 변수의 부호가 반대인 식을 찾는다."
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "제2사분면에서는 x가 음수이고 y가 양수이다. 두 부호가 다른 식은 y=−6/x뿐이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 변수의 부호가 반대인 식을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "다음 다섯 관계식을 그래프로 나타낸다. 제2사분면을 지나는 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bbb0687d11d51f41a9d32efcbbcc7080e5936f8414b5fdd666d6b70310eeb9d7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "61e37608e5c5d98322ab34599d02329eb08ced7f8e921189d91312c8d4e979de"
+        }
+      ],
+      "reasons": {
+        "given": "다음 다섯 관계식을 그래프로 나타낸다.",
+        "goal": "제2사분면을 지나는 것은?",
+        "method": "두 변수의 부호가 반대인 식을 찾는다.",
+        "condition": "제2사분면에서는 xy가 음수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_aa2b190c31609d4b80619e52ea73d0791b73fe03b15fc4a1a049c239faecc016",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "반비례 그래프가 (−3, 6)을 지난다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "반비례 그래프가 (−3, 6)을 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "두 좌표가 모두 정수인 점은 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "약수",
+            "src": "solution",
+            "quote": "xy=−18이다. x의 절댓값은 1, 2, 3, 6, 9, 18이고 각 부호마다 y가 하나씩 정해져 6×2=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수의 약수를 구해 양수와 음수로 나눈다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "xy=−18이다. x의 절댓값은 1, 2, 3, 6, 9, 18이고 각 부호마다 y가 하나씩 정해져 6×2=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수의 약수를 구해 양수와 음수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "반비례 그래프가 (−3, 6)을 지난다. 두 좌표가 모두 정수인 점은 몇 개인가?"
+          },
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "반비례 그래프가 (−3, 6)을 지난다. 두 좌표가 모두 정수인 점은 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "083d5496400a3fb4152ac953d426a518835f70dec7f4388dc83f0538d7f97d5b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f21bac29a2e37216b8065550f802ee33984536fcec7ad64ba1b3302d56aede12"
+        }
+      ],
+      "reasons": {
+        "given": "반비례 그래프가 (−3, 6)을 지난다.",
+        "goal": "두 좌표가 모두 정수인 점은 몇 개인가?",
+        "method": "상수의 약수를 구해 양수와 음수로 나눈다.",
+        "condition": "x는 0이 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_429e3d0cf74f639804f6fcaf0a786c96049e8acb03e8b15b18d8978cfcb34a0e",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "가로 16 cm, 세로 12 cm인 종이에서 오른쪽 폭 x cm와 위쪽 폭 (x+2) cm의 띠를 잘라 냈다. x는 0보다 크고 10보다 작다."
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "가로 16 cm, 세로 12 cm인 종이에서 오른쪽 폭 x cm와 위쪽 폭 (x+2) cm의 띠를 잘라 냈다. x는 0보다 크고 10보다 작다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "남은 직사각형의 가로, 세로, 둘레를 차례로 x의 식으로 나타내시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "가로는 (16−x) cm, 세로는 12−(x+2)=10−x(cm)이다. 둘레는 2{(16−x)+(10−x)}=52−4x(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 변에서 폭을 빼고 합을 두 배 한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "가로는 (16−x) cm, 세로는 12−(x+2)=10−x(cm)이다. 둘레는 2{(16−x)+(10−x)}=52−4x(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 변에서 폭을 빼고 합을 두 배 한다."
+          },
+          {
+            "term": "배수",
+            "src": "solution",
+            "quote": "가로는 (16−x) cm, 세로는 12−(x+2)=10−x(cm)이다. 둘레는 2{(16−x)+(10−x)}=52−4x(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 변에서 폭을 빼고 합을 두 배 한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "가로 16 cm, 세로 12 cm인 종이에서 오른쪽 폭 x cm와 위쪽 폭 (x+2) cm의 띠를 잘라 냈다. x는 0보다 크고 10보다 작다. 남은 직사각형의 가로, 세로, 둘레를 차례로 x의 식으로 나타내시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eeb8b39105d55ae7a3fc11ce5fbabb202344561a08b5f42e2fa715c41fe8f10f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4dad29526908efb20795eca3bd90ab939bd90f0cf51db3c37f2a756b51cd5ca5"
+        }
+      ],
+      "reasons": {
+        "given": "가로 16 cm, 세로 12 cm인 종이에서 오른쪽 폭 x cm와 위쪽 폭 (x+2) cm의 띠를 잘라 냈다. x는 0보다 크고 10보다 작다.",
+        "goal": "남은 직사각형의 가로, 세로, 둘레를 차례로 x의 식으로 나타내시오.",
+        "method": "각 변에서 폭을 빼고 합을 두 배 한다.",
+        "condition": "두 변의 길이가 양수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8a37cd28738918a89e124004fa86e4258bb8ec4904658eb388ae4b9a5a43de54",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "방정식 (x+1)/3−(x−3)/4=2가 있다."
+          },
+          {
+            "term": "분모",
+            "src": "stem",
+            "quote": "방정식 (x+1)/3−(x−3)/4=2가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "분모를 없애는 과정과 해를 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "src": "solution",
+            "quote": "양변에 12를 곱하면 4(x+1)−3(x−3)=24이다. 4x+4−3x+9=24에서 x+13=24이므로 x=11이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분모의 최소공배수를 곱해 전개한다."
+          },
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "양변에 12를 곱하면 4(x+1)−3(x−3)=24이다. 4x+4−3x+9=24에서 x+13=24이므로 x=11이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분모의 최소공배수를 곱해 전개한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "방정식 (x+1)/3−(x−3)/4=2가 있다. 분모를 없애는 과정과 해를 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c180c64c251c621740dcd8d73d4607c04c1ee7aa25bffd8945dbac929bae6cf3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1d804f8bbbcdc54b7e48832705cfd8d23c9b24d8e9c28171168125d1e6dfa854"
+        }
+      ],
+      "reasons": {
+        "given": "방정식 (x+1)/3−(x−3)/4=2가 있다.",
+        "goal": "분모를 없애는 과정과 해를 쓰시오.",
+        "method": "분모의 최소공배수를 곱해 전개한다.",
+        "condition": "두 번째 괄호 앞의 부호는 음수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e02e2df59af7dca99d02719fe043a030fef11c5e8b3587eadd63314130853445",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "속력",
+            "src": "stem",
+            "quote": "분속 70 m로 걷는 친구를 같은 출발점에서 6분 뒤 분속 105 m로 뒤따라갔다. 두 사람은 곧은 길을 같은 방향으로 움직였다."
+          },
+          {
+            "term": "시점",
+            "src": "stem",
+            "quote": "분속 70 m로 걷는 친구를 같은 출발점에서 6분 뒤 분속 105 m로 뒤따라갔다. 두 사람은 곧은 길을 같은 방향으로 움직였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "두 사람이 만난 곳은 출발점에서 몇 m 떨어져 있는지 식을 세워 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "뒤따라간 시간을 x분이라 하면 105x=70(x+6)이다. 35x=420에서 x=12이므로 거리는 105×12=1260 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이동 거리가 같을 때의 시간을 찾아 속력을 곱한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "뒤따라간 시간을 x분이라 하면 105x=70(x+6)이다. 35x=420에서 x=12이므로 거리는 105×12=1260 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이동 거리가 같을 때의 시간을 찾아 속력을 곱한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "경로",
+            "src": "stem",
+            "quote": "분속 70 m로 걷는 친구를 같은 출발점에서 6분 뒤 분속 105 m로 뒤따라갔다. 두 사람은 곧은 길을 같은 방향으로 움직였다. 두 사람이 만난 곳은 출발점에서 몇 m 떨어져 있는지 식을 세워 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "198c06e2b8b9d61f4998e95d5000cc02ad388e3ef49e6223ace937aac0456f03"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2c9f73073ced7ce8e42808f0c6b40b06b6aa9e8bdba8d50df8dffc2b0b9872b8"
+        }
+      ],
+      "reasons": {
+        "given": "분속 70 m로 걷는 친구를 같은 출발점에서 6분 뒤 분속 105 m로 뒤따라갔다. 두 사람은 곧은 길을 같은 방향으로 움직였다.",
+        "goal": "두 사람이 만난 곳은 출발점에서 몇 m 떨어져 있는지 식을 세워 구하시오.",
+        "method": "이동 거리가 같을 때의 시간을 찾아 속력을 곱한다.",
+        "condition": "먼저 출발한 사람은 6분 더 걷는다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9bbbb11ff61063f286551f57fb8c3dacc183daf3d587aa25e9ef572a56b6cbcd",
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "같은 분량의 책자를 분당 24장씩 인쇄하면 15분이 걸린다. 분당 x장씩 일정하게 인쇄할 때 걸리는 시간을 y분이라 한다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "같은 분량의 책자를 분당 24장씩 인쇄하면 15분이 걸린다. 분당 x장씩 일정하게 인쇄할 때 걸리는 시간을 y분이라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "관계식과 9분에 끝내는 데 필요한 분당 인쇄 장수를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "총 24×15=360장으로 일정하므로 xy=360에서 y=360/x이다. y=9를 대입하면 x=360÷9=40이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분당 인쇄 장수와 걸리는 시간의 곱이 360으로 일정함을 이용해 y=9를 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "총 24×15=360장으로 일정하므로 xy=360에서 y=360/x이다. y=9를 대입하면 x=360÷9=40이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분당 인쇄 장수와 걸리는 시간의 곱이 360으로 일정함을 이용해 y=9를 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "같은 분량의 책자를 분당 24장씩 인쇄하면 15분이 걸린다. 분당 x장씩 일정하게 인쇄할 때 걸리는 시간을 y분이라 한다. 관계식과 9분에 끝내는 데 필요한 분당 인쇄 장수를 구하시오."
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "같은 분량의 책자를 분당 24장씩 인쇄하면 15분이 걸린다. 분당 x장씩 일정하게 인쇄할 때 걸리는 시간을 y분이라 한다. 관계식과 9분에 끝내는 데 필요한 분당 인쇄 장수를 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2029b343de65fadd05ac55e43122686be385f17b538ae8005c97fdd85e7877d3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c2b62f1160b5eadecb1712683fb799799b98db7c774759f0e73930cb8c483b39"
+        }
+      ],
+      "reasons": {
+        "given": "같은 분량의 책자를 분당 24장씩 인쇄하면 15분이 걸린다. 분당 x장씩 일정하게 인쇄할 때 걸리는 시간을 y분이라 한다.",
+        "goal": "관계식과 9분에 끝내는 데 필요한 분당 인쇄 장수를 구하시오.",
+        "method": "분당 인쇄 장수와 걸리는 시간의 곱이 360으로 일정함을 이용해 y=9를 대입한다.",
+        "condition": "x와 y는 양수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 24,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m11mid",
+    "sampled": [
+      1,
+      12,
+      24
+    ],
+    "at": "2026-12-16",
+    "notes": "1번 대입, 12번 나이 비교의 등식, 24번 일정한 곱을 활용하는 해설에 부합한다. 24번 목표에 반비례 관계식도 추가하면 더 정확하다."
+  }
+}

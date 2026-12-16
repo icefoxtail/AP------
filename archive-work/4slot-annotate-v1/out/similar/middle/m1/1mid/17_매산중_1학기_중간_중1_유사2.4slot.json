@@ -1,0 +1,1805 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/1mid/17_매산중_1학기_중간_중1_유사2.js",
+  "sourceGitBlobSha": "6c60bb421ca24e1f3f1ccf82a6a411440364c978",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m11mid",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_f7b85598635f14506f5b3b294ca492c93750ab0ac1b72c6831ec780330a404f7",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "다음 중 옳은 설명은?"
+          },
+          {
+            "term": "합성수",
+            "src": "stem",
+            "quote": "다음 중 옳은 설명은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 옳은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "약수",
+            "src": "solution",
+            "quote": "2보다 큰 짝수는 2로 나누어져 합성수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "2보다 큰 짝수는 2로 나누어져 합성수이다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "2보다 큰 짝수는 2로 나누어져 합성수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "2보다 큰 짝수는 2로 나누어져 합성수이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "짝수",
+            "src": "stem",
+            "quote": "다음 중 옳은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c330ee121b307f7fb32ea4306b7a447de08137986e4e7b38ab4e1a0d99c63da1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "127caf0f5231001da1305069a5e928a0930c4cb0438aae1a27b31171aa5a6cb3"
+        }
+      ],
+      "reasons": {
+        "given": "소수의 성질",
+        "goal": "옳은 소수 설명",
+        "method": "2보다 큰 짝수는 2로 나누어져 합성수이다.",
+        "condition": "2의 예외 고려"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_62008ba36ac60edf788781e3303e2853b31fb4b67101e0b2017cf40731bdf51a",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "자연수 m, n에 대하여 16×27=2ᵐ×3ⁿ일 때 m+n은?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "자연수 m, n에 대하여 16×27=2ᵐ×3ⁿ일 때 m+n은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "자연수 m, n에 대하여 16×27=2ᵐ×3ⁿ일 때 m+n은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "16=2⁴, 27=3³이므로 자연수 m, n은 각각 4와 3이다. 따라서 m+n=4+3=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "16=2⁴, 27=3³으로 나타낸다."
+          },
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "16=2⁴, 27=3³이므로 자연수 m, n은 각각 4와 3이다. 따라서 m+n=4+3=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "16=2⁴, 27=3³으로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 m, n에 대하여 16×27=2ᵐ×3ⁿ일 때 m+n은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cd7b24d26d00968a1de75f5c423d95a323e63ef4c3bc444bde1aea452097a648"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0f6958d50e4639acf4ffaf4812768a26ac78c33f56fb43a0013a3cfad169e466"
+        }
+      ],
+      "reasons": {
+        "given": "16과 27의 곱을 밑이 2와 3인 거듭제곱의 곱으로 나타낸 등식",
+        "goal": "지수의 합",
+        "method": "16=2⁴, 27=3³으로 나타낸다.",
+        "condition": "m과 n은 자연수"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c200908090cb99bc55f4a3ab3c845274821f5728b464e5c5819c25915cfe8e63",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "5²×11ᵃ의 약수 중 1을 제외하면 17개이다. 자연수 a는?"
+          },
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "5²×11ᵃ의 약수 중 1을 제외하면 17개이다. 자연수 a는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "지수",
+            "src": "stem",
+            "quote": "5²×11ᵃ의 약수 중 1을 제외하면 17개이다. 자연수 a는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "1을 포함하여 18개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "1을 포함하여 18개이다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "1을 포함하여 18개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "1을 포함하여 18개이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "5²×11ᵃ의 약수 중 1을 제외하면 17개이다. 자연수 a는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8081d00b2e806a7d3eacaff8195f51b8922f15a033bf23a2685516458ad5f344"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "38bd128e3c07ed80c1511392ac54393a32b41f988e14a89d3bc9da13503063a7"
+        }
+      ],
+      "reasons": {
+        "given": "1 이외 약수 17개",
+        "goal": "약수 개수로 지수 결정",
+        "method": "1을 포함하여 18개이다.",
+        "condition": "1을 다시 포함"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a1992e30716e8f886ccd431b3926d627eb3382a999cfc92469d66264ed151b3d",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "최대공약수",
+            "src": "stem",
+            "quote": "2ᵃ×3²×5와 2²×3ᵇ×p의 최대공약수는 12, 최소공배수는 2⁵×3²×5×7이다. p가 5보다 큰 소수이면 a+b+p는?"
+          },
+          {
+            "term": "최소공배수",
+            "src": "stem",
+            "quote": "2ᵃ×3²×5와 2²×3ᵇ×p의 최대공약수는 12, 최소공배수는 2⁵×3²×5×7이다. p가 5보다 큰 소수이면 a+b+p는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "2ᵃ×3²×5와 2²×3ᵇ×p의 최대공약수는 12, 최소공배수는 2⁵×3²×5×7이다. p가 5보다 큰 소수이면 a+b+p는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "최소공배수에 7이 있으므로 p=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "최소공배수에 7이 있으므로 p=7이다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "최소공배수에 7이 있으므로 p=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "최소공배수에 7이 있으므로 p=7이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "2ᵃ×3²×5와 2²×3ᵇ×p의 최대공약수는 12, 최소공배수는 2⁵×3²×5×7이다. p가 5보다 큰 소수이면 a+b+p는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d6390bda8a2ad326813785f3f061c6baa2768f99e70f0719fc3e54263cf88e2d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fce70cd08b8738ac48ae8e83fe044da3427effeb0c8348d2a1cb6c2aef323b43"
+        }
+      ],
+      "reasons": {
+        "given": "두 소인수분해식",
+        "goal": "두 지수와 소수의 합",
+        "method": "최소공배수에 7이 있으므로 p=7이다.",
+        "condition": "p는 5보다 큰 소수"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_af0e3dab8620d3d401c80dfb8d25d9a994e13ed4b1ccbb13772ef9de4095d321",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "기약분수",
+            "src": "stem",
+            "quote": "20 이상 130 이하인 자연수 n 중 n×(3/8)과 n×(5/12)가 모두 자연수인 경우는 몇 개인가?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "20 이상 130 이하인 자연수 n 중 n×(3/8)과 n×(5/12)가 모두 자연수인 경우는 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "20 이상 130 이하인 자연수 n 중 n×(3/8)과 n×(5/12)가 모두 자연수인 경우는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "src": "solution",
+            "quote": "두 분수가 기약분수이므로 n은 8과 12의 공배수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 분수가 기약분수이므로 n은 8과 12의 공배수이다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "두 분수가 기약분수이므로 n은 8과 12의 공배수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 분수가 기약분수이므로 n은 8과 12의 공배수이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "20 이상 130 이하인 자연수 n 중 n×(3/8)과 n×(5/12)가 모두 자연수인 경우는 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "67313bfe65a3354a4e05ba3e6694595d56ac8c1e3c8892a314bc67e4247db798"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c6b19b63c2193a66a4221e439bedde4610307c97b82576679a89205167dc5e4d"
+        }
+      ],
+      "reasons": {
+        "given": "두 분수와 범위",
+        "goal": "두 곱이 자연수인 경우",
+        "method": "두 분수가 기약분수이므로 n은 8과 12의 공배수이다.",
+        "condition": "두 곱 모두 자연수"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e30a297ab8ffd8001cbcf86cf780829ff353852491fb4f7f1c15a61492ecef08",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "묶음",
+            "src": "stem",
+            "quote": "꽃을 4송이, 6송이, 9송이씩 묶을 때 항상 3송이가 남는다. 꽃이 50송이 이상 90송이 이하라면 6송이짜리 완성된 묶음은 몇 개인가?"
+          },
+          {
+            "term": "나머지",
+            "src": "stem",
+            "quote": "꽃을 4송이, 6송이, 9송이씩 묶을 때 항상 3송이가 남는다. 꽃이 50송이 이상 90송이 이하라면 6송이짜리 완성된 묶음은 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "꽃을 4송이, 6송이, 9송이씩 묶을 때 항상 3송이가 남는다. 꽃이 50송이 이상 90송이 이하라면 6송이짜리 완성된 묶음은 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "src": "solution",
+            "quote": "3을 뺀 수는 최소공배수 36의 배수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "3을 뺀 수는 최소공배수 36의 배수이다."
+          },
+          {
+            "term": "배수",
+            "src": "solution",
+            "quote": "3을 뺀 수는 최소공배수 36의 배수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "3을 뺀 수는 최소공배수 36의 배수이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "꽃을 4송이, 6송이, 9송이씩 묶을 때 항상 3송이가 남는다. 꽃이 50송이 이상 90송이 이하라면 6송이짜리 완성된 묶음은 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b1998c0189bb0b39268c215761d1d9fc35d14db416e39c23809739d3c22b6b0c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "41d244375a382de44275bc5474d7dd6a93d66dd7d7bed628cef47fc04d4fc6b5"
+        }
+      ],
+      "reasons": {
+        "given": "꽃다발과 여분",
+        "goal": "묶음 수",
+        "method": "3을 뺀 수는 최소공배수 36의 배수이다.",
+        "condition": "항상 3송이 남음"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2255ea9f28694307d563375eb32e2c94d90505e5a896b5f5d92ae6becc19cbf7",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "−6, −1/3, 0, 8/4, 0.7에 대한 설명 중 옳은 것은?"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "−6, −1/3, 0, 8/4, 0.7에 대한 설명 중 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "−6, −1/3, 0, 8/4, 0.7에 대한 설명 중 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "8/4를 2로 약분하면 정수는 −6, 0, 2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "8/4를 2로 약분하면 정수는 −6, 0, 2이다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "8/4를 2로 약분하면 정수는 −6, 0, 2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "8/4를 2로 약분하면 정수는 −6, 0, 2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "−6, −1/3, 0, 8/4, 0.7에 대한 설명 중 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cee5d5718f6c92898192e3eeaece742a17598dce73e956a5730f6d956c301f98"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3296526ba6b8e82206d419b19dfab47dbf1b205c11b341a4c971b58ab276f40f"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 유리수",
+        "goal": "수의 분류",
+        "method": "8/4를 2로 약분하면 정수는 −6, 0, 2이다.",
+        "condition": "0은 정수"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a6db203320e8e05a0680518da7e1603f2c71d33dae4cf96129668eba8b8badbe",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "수직선",
+            "src": "stem",
+            "quote": "수직선에 A, B, C, D, E를 왼쪽부터 등간격으로 표시했다. A가 −5이고 D가 4이면 E는?"
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "수직선에 A, B, C, D, E를 왼쪽부터 등간격으로 표시했다. A가 −5이고 D가 4이면 E는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "수직선에 A, B, C, D, E를 왼쪽부터 등간격으로 표시했다. A가 −5이고 D가 4이면 E는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "세 칸의 길이는 4−(−5)=9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 칸의 길이는 4−(−5)=9이다."
+          },
+          {
+            "term": "분할",
+            "src": "solution",
+            "quote": "세 칸의 길이는 4−(−5)=9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 칸의 길이는 4−(−5)=9이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "수직선에 A, B, C, D, E를 왼쪽부터 등간격으로 표시했다. A가 −5이고 D가 4이면 E는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d2cbbf4e6e364b7ef99d0d481dc527fc098ff036cbe219aee1e5b6d66f2b8bce"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b617536fdf247fd2d1c37b5f1c4bb7f5308f226b0310931b38a626872d1de37c"
+        }
+      ],
+      "reasons": {
+        "given": "두 눈금의 좌표",
+        "goal": "끝 눈금의 좌표",
+        "method": "세 칸의 길이는 4−(−5)=9이다.",
+        "condition": "간격 일정"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6ba96ccce66786206a233f3aac0e1662eb8f2076d2ef7f3287b96c5989a65c53",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "−6 이상 2 미만인 정수 중 음수는 몇 개인가?"
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "−6 이상 2 미만인 정수 중 음수는 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "−6 이상 2 미만인 정수 중 음수는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "−6은 포함하고 0은 제외한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−6은 포함하고 0은 제외한다."
+          },
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "−6은 포함하고 0은 제외한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−6은 포함하고 0은 제외한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "경계조건",
+            "src": "stem",
+            "quote": "−6 이상 2 미만인 정수 중 음수는 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9afebd69e2b5888095f4a8b20b097f1cadec3833a729a5b5d21112d448cda69c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b38e31a0540e9a41e0d0e8d8de01c0478420403083117e3399b4498f60697699"
+        }
+      ],
+      "reasons": {
+        "given": "양 끝값",
+        "goal": "범위 안 음의 정수 수",
+        "method": "−6은 포함하고 0은 제외한다.",
+        "condition": "음수만 선택"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8e2a2291e9579576890455c801be368d0dc60fea511cc1e487953b53473ae95f",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "절댓값을 계산한 뒤 대소 관계를 확인할 때 옳은 것은?"
+          },
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "절댓값을 계산한 뒤 대소 관계를 확인할 때 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "절댓값을 계산한 뒤 대소 관계를 확인할 때 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "절댓값은 차례로 3, 2, 4, 0, 2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값은 차례로 3, 2, 4, 0, 2이다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "절댓값은 차례로 3, 2, 4, 0, 2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값은 차례로 3, 2, 4, 0, 2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "절댓값을 계산한 뒤 대소 관계를 확인할 때 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5fcfa89c29789a8e9c2fe00003b6fa06beeab1c445f9654e4483b7159808f519"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4d1add52ddd93b636ef31fd076e88dc9ebe36d7155c6e2b460809e508e574466"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 대소 비교",
+        "goal": "옳은 대소 관계",
+        "method": "절댓값은 차례로 3, 2, 4, 0, 2이다.",
+        "condition": "원점까지 거리 사용"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_54d8374bb451352f2a8e0c2a0d92d7440f79188b5cd493d96cf3f87022d0668b",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "수직선",
+            "src": "stem",
+            "quote": "수직선의 0에서 오른쪽 6칸, 왼쪽 10칸을 이동했다. 한 칸이 1일 때 이동 순서를 나타낸 식은?"
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "수직선의 0에서 오른쪽 6칸, 왼쪽 10칸을 이동했다. 한 칸이 1일 때 이동 순서를 나타낸 식은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "수직선의 0에서 오른쪽 6칸, 왼쪽 10칸을 이동했다. 한 칸이 1일 때 이동 순서를 나타낸 식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "오른쪽을 양수로, 왼쪽을 음수로 나타낸다.",
+            "evidenceType": "IMPLIED",
+            "justification": "오른쪽을 양수로, 왼쪽을 음수로 나타낸다."
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "오른쪽을 양수로, 왼쪽을 음수로 나타낸다.",
+            "evidenceType": "IMPLIED",
+            "justification": "오른쪽을 양수로, 왼쪽을 음수로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "수직선의 0에서 오른쪽 6칸, 왼쪽 10칸을 이동했다. 한 칸이 1일 때 이동 순서를 나타낸 식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f8f8d1a8b9f5caff15311201e50a6b4aa7d377cd379fe1383c89e7ae3f14ae14"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fd4341b2741f7b0f2b6e95677813ac1548419f6e09723655f788fd15b94a1a77"
+        }
+      ],
+      "reasons": {
+        "given": "두 이동 방향",
+        "goal": "이동을 나타낸 덧셈",
+        "method": "오른쪽을 양수로, 왼쪽을 음수로 나타낸다.",
+        "condition": "순서 보존"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2d609f67a3774b53f49ceb4a3e245c74e35d8c88ca28c4368a485cd3b403e278",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "식 (a+b)+c에서 덧셈의 결합법칙만 한 번 적용하여 얻는 식은?"
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "식 (a+b)+c에서 덧셈의 결합법칙만 한 번 적용하여 얻는 식은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "식 (a+b)+c에서 덧셈의 결합법칙만 한 번 적용하여 얻는 식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "항의 순서는 그대로 두고 먼저 더하는 두 수만 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "항의 순서는 그대로 두고 먼저 더하는 두 수만 바꾼다."
+          },
+          {
+            "term": "묶음",
+            "src": "solution",
+            "quote": "항의 순서는 그대로 두고 먼저 더하는 두 수만 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "항의 순서는 그대로 두고 먼저 더하는 두 수만 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "식 (a+b)+c에서 덧셈의 결합법칙만 한 번 적용하여 얻는 식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9efcc7f1a10b3ee48376df7aa527db8673b9563764b4811b9bbdf1fd0f08dca8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3045286dd8fa5540faefd85a67633c9fbbbf6127cebf5dfd3493f038e6edc56a"
+        }
+      ],
+      "reasons": {
+        "given": "세 항의 합",
+        "goal": "결합법칙의 적용",
+        "method": "항의 순서는 그대로 두고 먼저 더하는 두 수만 바꾼다.",
+        "condition": "순서는 유지"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c394ab813c5399df3fb113e9032e7b6ff6e4ad6e0bcaa96973d2d6b7b9514ee8",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "수직선",
+            "src": "stem",
+            "quote": "수직선에서 한 점을 오른쪽으로 7만큼 옮기니 3에 도착했다. 출발점은?"
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "수직선에서 한 점을 오른쪽으로 7만큼 옮기니 3에 도착했다. 출발점은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "수직선에서 한 점을 오른쪽으로 7만큼 옮기니 3에 도착했다. 출발점은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "반대 방향으로 7만큼 되돌린다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반대 방향으로 7만큼 되돌린다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "반대 방향으로 7만큼 되돌린다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반대 방향으로 7만큼 되돌린다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "수직선에서 한 점을 오른쪽으로 7만큼 옮기니 3에 도착했다. 출발점은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7916362634258a640603a65475cdc4ce570999fa002ced975bd4a94b04220a47"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5f04ba83884fbcbaaa666a072f9e6fc48b56d89e6e4784861d21d6b293fad514"
+        }
+      ],
+      "reasons": {
+        "given": "도착점 3",
+        "goal": "이동 전 좌표",
+        "method": "반대 방향으로 7만큼 되돌린다.",
+        "condition": "오른쪽 이동"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_857f59c594e208f1c69d708fe96b6bc81f40701358d355551778d778c3ac114c",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "세 줄의 수 (−5, 3, 4, 1), (A, −7, 1, 3), (B, A, −6, 2)의 합이 모두 같다. A−B는?"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "세 줄의 수 (−5, 3, 4, 1), (A, −7, 1, 3), (B, A, −6, 2)의 합이 모두 같다. A−B는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "세 줄의 수 (−5, 3, 4, 1), (A, −7, 1, 3), (B, A, −6, 2)의 합이 모두 같다. A−B는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "첫 줄의 합은 3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 줄의 합은 3이다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "첫 줄의 합은 3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 줄의 합은 3이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "세 줄의 수 (−5, 3, 4, 1), (A, −7, 1, 3), (B, A, −6, 2)의 합이 모두 같다. A−B는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3c797640b359de3f62317caa6c34d65f2b67180fc30a1faf09c3d58b0b82f28b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6676390f87fcb979466399d259cfa70b696e6e7cd7415218f88095f616d4aa8f"
+        }
+      ],
+      "reasons": {
+        "given": "세 줄의 정수",
+        "goal": "같은 합 조건의 차",
+        "method": "첫 줄의 합은 3이다.",
+        "condition": "각 줄의 합 동일"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_532a5b9b41b76d3e1cd1185f6f5c1c7493202450ede7ef1c78e5564d1d9f197f",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "다음 식 중 값이 가장 작은 것은?"
+          },
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "다음 식 중 값이 가장 작은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "다음 식 중 값이 가장 작은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "거듭제곱부터 계산하여 값을 비교한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "거듭제곱부터 계산하여 값을 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "거듭제곱부터 계산하여 값을 비교한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "거듭제곱부터 계산하여 값을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "다음 식 중 값이 가장 작은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6b514e7f4a115aafa001c71ab85dd32f44d38979877188722ed92dae39da6ffa"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9e0dfea8367159904cb2f9e9a5379f8230ea9a65a3984c6412099db2cbf7d205"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 수식",
+        "goal": "가장 작은 계산값",
+        "method": "거듭제곱부터 계산하여 값을 비교한다.",
+        "condition": "괄호에 주의"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f0282b860a78a624e461415931db0308690788094afe872d0be202b755587453",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "a는 음수, b는 양수이다. 항상 음수인 것은?"
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "a는 음수, b는 양수이다. 항상 음수인 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "a는 음수, b는 양수이다. 항상 음수인 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "음수에서 양수를 빼면 더 작은 음수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수에서 양수를 빼면 더 작은 음수이다."
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "음수에서 양수를 빼면 더 작은 음수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수에서 양수를 빼면 더 작은 음수이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "a는 음수, b는 양수이다. 항상 음수인 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5f769d4aacb16e1caeec79f42d2094c7494a6135a7e6d3dc7551d99115260b9a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4cd68b0d44d62826612be7180b8c79f7960a83b6a41d2847bfd87493781db059"
+        }
+      ],
+      "reasons": {
+        "given": "두 수의 부호",
+        "goal": "항상 음수인 식",
+        "method": "음수에서 양수를 빼면 더 작은 음수이다.",
+        "condition": "a와 b는 0이 아님"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4c55fc3a452ff9e8e09569cc6198eba75816af0397f9e8866af696c6b7b06f17",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "0이 아닌 수 x에 대하여 x÷□=x×(−2/5)이다. □의 값은?"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "0이 아닌 수 x에 대하여 x÷□=x×(−2/5)이다. □의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "0이 아닌 수 x에 대하여 x÷□=x×(−2/5)이다. □의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "역수",
+            "src": "solution",
+            "quote": "나누는 수의 역수가 −2/5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "나누는 수의 역수가 −2/5이다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "나누는 수의 역수가 −2/5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "나누는 수의 역수가 −2/5이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "0이 아닌 수 x에 대하여 x÷□=x×(−2/5)이다. □의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0dff869ebfe88b2814a1649e8c08553cda75c374f3b151a1d31aad7d72063ada"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "be81426fafb9bfcac4553a6085d516ee3fe4ff71fb00231ae07d208e188e5477"
+        }
+      ],
+      "reasons": {
+        "given": "같은 값인 두 식",
+        "goal": "나누는 수 복원",
+        "method": "나누는 수의 역수가 −2/5이다.",
+        "condition": "x는 0이 아님"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fbfbd47e7e15cf60ba2fd564048a95af795fba4d157f822e4c8909e230b3007c",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "식 (−2)³×{(−5)×3/4+3×3/4}÷(−3)+1의 값은?"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "식 (−2)³×{(−5)×3/4+3×3/4}÷(−3)+1의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "식 (−2)³×{(−5)×3/4+3×3/4}÷(−3)+1의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "3/4를 묶으면 중괄호는 −2×3/4=−3/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "3/4를 묶으면 중괄호는 −2×3/4=−3/2이다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "3/4를 묶으면 중괄호는 −2×3/4=−3/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "3/4를 묶으면 중괄호는 −2×3/4=−3/2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "식 (−2)³×{(−5)×3/4+3×3/4}÷(−3)+1의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6942ae5ba757b5e7d0cc52ea6f84255d629de55a9e0862e04f5453db9ef6db5e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bdb80932618979e47582b6557dbdecfdec07b8fe665edaba7bfdcff6e730fd85"
+        }
+      ],
+      "reasons": {
+        "given": "분수와 거듭제곱",
+        "goal": "거듭제곱과 분배법칙",
+        "method": "3/4를 묶으면 중괄호는 −2×3/4=−3/2이다.",
+        "condition": "괄호 먼저"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0d8171d611c7e6232d22c61fc694cdb95cb03f87e1d0552f0b890be4d331a06f",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "a, b가 0이 아닐 때 4a/b와 항상 같은 것은?"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "a, b가 0이 아닐 때 4a/b와 항상 같은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "a, b가 0이 아닐 때 4a/b와 항상 같은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분자",
+            "src": "solution",
+            "quote": "분자 4a는 4와 a의 곱이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분자 4a는 4와 a의 곱이다."
+          },
+          {
+            "term": "분모",
+            "src": "solution",
+            "quote": "분자 4a는 4와 a의 곱이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분자 4a는 4와 a의 곱이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "a, b가 0이 아닐 때 4a/b와 항상 같은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2dfa353b50dd35e5364c403328b3630399b52ec5b9bfe4ab95b96fd632211d13"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ae9106a028cebd1df4e590826e4bb3b3ab5220fc285959a7e1d3e9e8a525a05f"
+        }
+      ],
+      "reasons": {
+        "given": "문자 분수",
+        "goal": "기호를 복원한 식",
+        "method": "분자 4a는 4와 a의 곱이다.",
+        "condition": "분모 0 제외"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8444fbfeb5d0f9ad345591007957dd22d244f8fb948e25ce9271420f65d7972c",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "길이가 250 cm인 끈에서 x cm씩 6조각을 잘랐다. 남은 길이를 cm로 나타낸 것은?"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "길이가 250 cm인 끈에서 x cm씩 6조각을 잘랐다. 남은 길이를 cm로 나타낸 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "길이가 250 cm인 끈에서 x cm씩 6조각을 잘랐다. 남은 길이를 cm로 나타낸 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "자른 전체 길이는 6x cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "자른 전체 길이는 6x cm이다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "자른 전체 길이는 6x cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "자른 전체 길이는 6x cm이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "길이가 250 cm인 끈에서 x cm씩 6조각을 잘랐다. 남은 길이를 cm로 나타낸 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "83444dc96d432714904ec3b9ecc8369db3852891b61466ebf5ab19b440d32353"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "247350fb671ad4ad947f191da794cc16d784dae5059d8bb4793b047b25a9965c"
+        }
+      ],
+      "reasons": {
+        "given": "처음 길이와 조각 수",
+        "goal": "남은 길이의 식",
+        "method": "자른 전체 길이는 6x cm이다.",
+        "condition": "같은 길이 여섯 조각"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_438c55449dde6ac71155b6a084f310e331a7b8dd5ce7df0662dd39cbcfe27ebb",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "공통인수",
+            "src": "stem",
+            "quote": "분배법칙을 이용하여 18.6×35+35×1.4의 값을 풀이와 함께 구하시오."
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "분배법칙을 이용하여 18.6×35+35×1.4의 값을 풀이와 함께 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "분배법칙을 이용하여 18.6×35+35×1.4의 값을 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "곱셈의 순서를 바꿔 35를 묶는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱셈의 순서를 바꿔 35를 묶는다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "곱셈의 순서를 바꿔 35를 묶는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱셈의 순서를 바꿔 35를 묶는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "교환법칙",
+            "src": "stem",
+            "quote": "분배법칙을 이용하여 18.6×35+35×1.4의 값을 풀이와 함께 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "46ae771d0d6c7611285b85bd7def0f964c0fa86f7b0302f7e2c1883129754dd0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "afb79e26de1250ba6854f107ab7b4279fe885e35b4a86f90deae85f0add1a690"
+        }
+      ],
+      "reasons": {
+        "given": "공통 인수 35",
+        "goal": "분배법칙을 이용한 값",
+        "method": "곱셈의 순서를 바꿔 35를 묶는다.",
+        "condition": "분배법칙 사용"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_10da23f4ad738631667e3a8c10221429daa05d1e3b16c180d28c02f7cb1b090b",
+      "sourceOrdinal": 22,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] −4와 2의 역수끼리 곱한 값 (2) [4점] −0.6과 5/3의 역수끼리 곱한 값 (3) [5점] A가 −2/3의 역수이고 B/8의 역수가 −4/5일 때 AB의 값"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] −4와 2의 역수끼리 곱한 값 (2) [4점] −0.6과 5/3의 역수끼리 곱한 값 (3) [5점] A가 −2/3의 역수이고 B/8의 역수가 −4/5일 때 AB의 값"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] −4와 2의 역수끼리 곱한 값 (2) [4점] −0.6과 5/3의 역수끼리 곱한 값 (3) [5점] A가 −2/3의 역수이고 B/8의 역수가 −4/5일 때 AB의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "역수",
+            "src": "solution",
+            "quote": "(1) 분자와 분모를 바꾸면 (−1/4)×(1/2)=−1/8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 분자와 분모를 바꾸면 (−1/4)×(1/2)=−1/8이다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "(1) 분자와 분모를 바꾸면 (−1/4)×(1/2)=−1/8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 분자와 분모를 바꾸면 (−1/4)×(1/2)=−1/8이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] −4와 2의 역수끼리 곱한 값 (2) [4점] −0.6과 5/3의 역수끼리 곱한 값 (3) [5점] A가 −2/3의 역수이고 B/8의 역수가 −4/5일 때 AB의 값"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0dc5e2a046c23a706530d449f1ee6f4b895afa712420cbe98bb9a64c7bfb42a8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a27db44bb508ec9ec6c12b006b0a8218f72a5dfa339164541d10fc0d3a6129a6"
+        }
+      ],
+      "reasons": {
+        "given": "두 역수 조건",
+        "goal": "역수의 곱",
+        "method": "(1) 분자와 분모를 바꾸면 (−1/4)×(1/2)=−1/8이다.",
+        "condition": "한 문항 선택"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fd451398b58172d451a07ac39f68d7d0877d13839653898831b180097a8965b3",
+      "sourceOrdinal": 23,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. n은 자연수이다. (1) [3점] 18/n이 자연수인 n의 개수 (2) [4점] 42/n과 70/n이 모두 자연수인 n의 개수 (3) [5점] 45/(3n−1)이 자연수인 n의 개수"
+          },
+          {
+            "term": "분모",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. n은 자연수이다. (1) [3점] 18/n이 자연수인 n의 개수 (2) [4점] 42/n과 70/n이 모두 자연수인 n의 개수 (3) [5점] 45/(3n−1)이 자연수인 n의 개수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. n은 자연수이다. (1) [3점] 18/n이 자연수인 n의 개수 (2) [4점] 42/n과 70/n이 모두 자연수인 n의 개수 (3) [5점] 45/(3n−1)이 자연수인 n의 개수"
+          }
+        ],
+        "method": [
+          {
+            "term": "약수",
+            "src": "solution",
+            "quote": "(1) 18의 약수를 열거하면 1, 2, 3, 6, 9, 18로 6개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 18의 약수를 열거하면 1, 2, 3, 6, 9, 18로 6개이다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "(1) 18의 약수를 열거하면 1, 2, 3, 6, 9, 18로 6개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 18의 약수를 열거하면 1, 2, 3, 6, 9, 18로 6개이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. n은 자연수이다. (1) [3점] 18/n이 자연수인 n의 개수 (2) [4점] 42/n과 70/n이 모두 자연수인 n의 개수 (3) [5점] 45/(3n−1)이 자연수인 n의 개수"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5c87655542bfa798c0ae7d8ae92fc2d4791dc112135f993f70b88a999cd0e5ad"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "41cc4b4270ef46ee16e9be83a73580a137de19758e443c88807143f637b401f2"
+        }
+      ],
+      "reasons": {
+        "given": "분모에 n을 포함한 분수",
+        "goal": "자연수인 몫의 조건",
+        "method": "(1) 18의 약수를 열거하면 1, 2, 3, 6, 9, 18로 6개이다.",
+        "condition": "자연수 n만 고려"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_20fd0de610828111c7c0633e480887bda14b9f78ed8c0ff7cbd16e110c6485ee",
+      "sourceOrdinal": 24,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] x=−3일 때 2x+5 (2) [4점] x=−4, y=3/2일 때 −x²에 xy의 절댓값을 더한 값 (3) [5점] x=−1일 때 x²+x³+⋯+x¹⁰⁰²의 값"
+          },
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] x=−3일 때 2x+5 (2) [4점] x=−4, y=3/2일 때 −x²에 xy의 절댓값을 더한 값 (3) [5점] x=−1일 때 x²+x³+⋯+x¹⁰⁰²의 값"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] x=−3일 때 2x+5 (2) [4점] x=−4, y=3/2일 때 −x²에 xy의 절댓값을 더한 값 (3) [5점] x=−1일 때 x²+x³+⋯+x¹⁰⁰²의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "(1) 2×(−3)+5=−1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 2×(−3)+5=−1이다."
+          },
+          {
+            "term": "교대",
+            "src": "solution",
+            "quote": "(1) 2×(−3)+5=−1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 2×(−3)+5=−1이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "다음 중 한 문제를 선택하여 풀이와 답을 쓰시오. (1) [3점] x=−3일 때 2x+5 (2) [4점] x=−4, y=3/2일 때 −x²에 xy의 절댓값을 더한 값 (3) [5점] x=−1일 때 x²+x³+⋯+x¹⁰⁰²의 값"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cb9bdb5930aa3facfdc50c8c5f245b7f5968676507d84469e9a4e80ce607d533"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "24beaa2c1f1affd80bb35d14a6e8974540cb692821d93704c01e7d5156d3f4db"
+        }
+      ],
+      "reasons": {
+        "given": "주어진 문자 값",
+        "goal": "대입과 교대합",
+        "method": "(1) 2×(−3)+5=−1이다.",
+        "condition": "한 문항 선택"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 24,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m11final",
+    "sampled": [
+      1,
+      12,
+      24
+    ],
+    "at": "2026-12-16",
+    "notes": "1번 소수 구분과 12번 결합법칙, 24번 대입과 교대가 해설에 대응한다. 24번의 선택형 소문항 중 절댓값을 방법에 추가 권장."
+  }
+}

@@ -1,0 +1,3844 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "types/middle/m1/중1_1학기_AP_공백보강.js",
+  "sourceGitBlobSha": "a9cbbf6c33fd0b69c2268014e681eadf14aed757",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m11final",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_bee3daebe46d0d6073ff3ea3199ecb0d8c9ce59feb620a8ba220cb860b30b39f",
+      "sourceOrdinal": 1,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 2ᵃ×3²이 2⁵×3³의 약수이다."
+          },
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 2ᵃ×3²이 2⁵×3³의 약수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "가능한 a의 최댓값은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "3의 지수는 2가 3 이하라서 조건을 만족한다. 2의 지수 a는 5 이하이고 5일 때도 약수이므로 최댓값은 5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 소인수인 2의 지수를 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "3의 지수는 2가 3 이하라서 조건을 만족한다. 2의 지수 a는 5 이하이고 5일 때도 약수이므로 최댓값은 5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 소인수인 2의 지수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 2ᵃ×3²이 2⁵×3³의 약수이다. 가능한 a의 최댓값은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cd4fa44fce046e30672c4f2ab3d9ecff08034bfe483b1c9f27fe015e70211f5b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eb855b344c31b8994becfecc7e98b19fa7f1fd6f43e0a34bf811b315f3398cc6"
+        }
+      ],
+      "reasons": {
+        "given": "자연수 a에 대하여 2ᵃ×3²이 2⁵×3³의 약수이다.",
+        "goal": "가능한 a의 최댓값은 얼마인가?",
+        "method": "같은 소인수인 2의 지수를 비교한다.",
+        "condition": "약수에 들어 있는 각 소인수의 지수는 원래 수의 해당 지수 이하여야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8d6cfdbab265b5d1f70e32c0022c0d85dd7b07a7ecffdc9c20a6182db7070d08",
+      "sourceOrdinal": 2,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 5ᵃ×7은 5⁵×7³의 약수이고, (5ᵃ×7)²은 5⁸×7³의 약수이다."
+          },
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 5ᵃ×7은 5⁵×7³의 약수이고, (5ᵃ×7)²은 5⁸×7³의 약수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "가능한 a의 최댓값은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "첫째 조건에서 a는 5 이하이다. 제곱하면 5의 지수가 2a가 되므로 2a는 8 이하이다. 7의 지수 1과 2는 각각 3 이하이다. 두 조건을 함께 만족하는 가장 큰 a는 4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 지수와 제곱한 지수의 상한을 각각 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "첫째 조건에서 a는 5 이하이다. 제곱하면 5의 지수가 2a가 되므로 2a는 8 이하이다. 7의 지수 1과 2는 각각 3 이하이다. 두 조건을 함께 만족하는 가장 큰 a는 4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 지수와 제곱한 지수의 상한을 각각 비교한다."
+          },
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "첫째 조건에서 a는 5 이하이다. 제곱하면 5의 지수가 2a가 되므로 2a는 8 이하이다. 7의 지수 1과 2는 각각 3 이하이다. 두 조건을 함께 만족하는 가장 큰 a는 4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 지수와 제곱한 지수의 상한을 각각 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 5ᵃ×7은 5⁵×7³의 약수이고, (5ᵃ×7)²은 5⁸×7³의 약수이다. 가능한 a의 최댓값은 얼마인가?"
+          },
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "자연수 a에 대하여 5ᵃ×7은 5⁵×7³의 약수이고, (5ᵃ×7)²은 5⁸×7³의 약수이다. 가능한 a의 최댓값은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32344c2ee5ad6c0eb8da0cf8bd6b47d174a976fc0060071b42470ab5bc7d0d95"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7e9da97d723c5cc27ee4e912d43b9a8c154bc6bcee782462e493193311c38b4e"
+        }
+      ],
+      "reasons": {
+        "given": "자연수 a에 대하여 5ᵃ×7은 5⁵×7³의 약수이고, (5ᵃ×7)²은 5⁸×7³의 약수이다.",
+        "goal": "가능한 a의 최댓값은 얼마인가?",
+        "method": "원래 지수와 제곱한 지수의 상한을 각각 비교한다.",
+        "condition": "원래 수와 그 제곱 모두 각각의 약수 조건을 만족한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_006cc9408584ec91f8ff9b5b7e4b605356ad1eca600ed8345dbe9b0f5bdd4df1",
+      "sourceOrdinal": 3,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "3²×5ᵃ이 675의 약수이고 a는 자연수이다."
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "3²×5ᵃ이 675의 약수이고 a는 자연수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "가능한 a의 합을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "675=3³×5²이다. 5의 지수는 2 이하이고 a가 자연수이므로 1, 2가 가능하다. 합은 3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 수를 소인수분해하고 지수를 열거한다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "675=3³×5²이다. 5의 지수는 2 이하이고 a가 자연수이므로 1, 2가 가능하다. 합은 3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 수를 소인수분해하고 지수를 열거한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "지수",
+            "src": "stem",
+            "quote": "3²×5ᵃ이 675의 약수이고 a는 자연수이다. 가능한 a의 합을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "caf02d07ba26f3a4e2ef3c6d6e6b9f5d90c705c7619edb223faebf1e82f0dda7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1966ab6fa3d88b59e9a2f7c0b20b9cad35e88162af0d9bd165d8338c01d66802"
+        }
+      ],
+      "reasons": {
+        "given": "3²×5ᵃ이 675의 약수이고 a는 자연수이다.",
+        "goal": "가능한 a의 합을 구하시오.",
+        "method": "주어진 수를 소인수분해하고 지수를 열거한다.",
+        "condition": "약수에 들어 있는 각 소인수의 지수는 원래 수의 해당 지수 이하여야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_89c6278df02a55f3f16c5cdc1b6212ce5903baadeb0cbd363c54b2f497f97aa4",
+      "sourceOrdinal": 4,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "2ᵃ×3은 144의 약수이지만 72의 약수는 아니다. a는 자연수이다."
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "2ᵃ×3은 144의 약수이지만 72의 약수는 아니다. a는 자연수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "a의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "144=2⁴×3², 72=2³×3²이다. 3의 지수 조건은 두 수에서 모두 맞는다. 2의 지수는 4 이하이면서 3을 넘어야 하므로 a=4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 수의 소인수분해에서 서로 다른 지수만 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "144=2⁴×3², 72=2³×3²이다. 3의 지수 조건은 두 수에서 모두 맞는다. 2의 지수는 4 이하이면서 3을 넘어야 하므로 a=4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 수의 소인수분해에서 서로 다른 지수만 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "2ᵃ×3은 144의 약수이지만 72의 약수는 아니다. a는 자연수이다. a의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2ce708ef87d598a6454d5fbad35f120e17218f38dcbdda0607a9583d1b346adf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5c20960bb4775ee14b05cc7fa6837e28413e37a2fc30976e93ba710f31206171"
+        }
+      ],
+      "reasons": {
+        "given": "2ᵃ×3은 144의 약수이지만 72의 약수는 아니다. a는 자연수이다.",
+        "goal": "a의 값을 구하시오.",
+        "method": "두 수의 소인수분해에서 서로 다른 지수만 비교한다.",
+        "condition": "약수에 들어 있는 각 소인수의 지수는 원래 수의 해당 지수 이하여야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3cd1090e57ac1fb84d7262a425b14935d67af3deddcd84583fbcaba3027ed9a1",
+      "sourceOrdinal": 5,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "자연수 a, b에 대하여 2ᵃ×3ᵇ은 432의 약수이며 a+b=5이다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "자연수 a, b에 대하여 2ᵃ×3ᵇ은 432의 약수이며 a+b=5이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "가능한 약수 중 가장 큰 수를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "432=2⁴×3³이다. 가능한 (a, b)는 (2, 3), (3, 2), (4, 1)이다. 약수는 108, 72, 48이므로 가장 큰 수는 108이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "지수의 합과 상한을 동시에 만족하는 쌍을 비교한다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "432=2⁴×3³이다. 가능한 (a, b)는 (2, 3), (3, 2), (4, 1)이다. 약수는 108, 72, 48이므로 가장 큰 수는 108이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "지수의 합과 상한을 동시에 만족하는 쌍을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "지수",
+            "src": "stem",
+            "quote": "자연수 a, b에 대하여 2ᵃ×3ᵇ은 432의 약수이며 a+b=5이다. 가능한 약수 중 가장 큰 수를 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "698ea09d585a1d65f9a290368161b23e5ddd123b28973b908123e435324fb756"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "97024bcbf52e10fcfb964fa950ce211ba7167193d728a98b2d934dacc6cc8c2d"
+        }
+      ],
+      "reasons": {
+        "given": "자연수 a, b에 대하여 2ᵃ×3ᵇ은 432의 약수이며 a+b=5이다.",
+        "goal": "가능한 약수 중 가장 큰 수를 구하시오.",
+        "method": "지수의 합과 상한을 동시에 만족하는 쌍을 비교한다.",
+        "condition": "약수에 들어 있는 각 소인수의 지수는 원래 수의 해당 지수 이하여야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1ec14315910523b9dffb4d278d31dd8cdfa1f089919886ee770ed00a9806749f",
+      "sourceOrdinal": 6,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "72의 약수 중 홀수만 고른다."
+          },
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "72의 약수 중 홀수만 고른다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "그 수들을 작은 것부터 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "72=2³×3²에서 2를 사용하지 않으면 1, 3, 9가 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소인수 2를 제외하고 3의 거듭제곱을 찾는다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "72=2³×3²에서 2를 사용하지 않으면 1, 3, 9가 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소인수 2를 제외하고 3의 거듭제곱을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "72의 약수 중 홀수만 고른다. 그 수들을 작은 것부터 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "790fac334b32fc4390f5a064d48ceb5e8f858bda501b1534090d1d9c56c3f777"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f640370bd4d3f1eaf371626aca51702cfdf511e21a804b3fb3f69f2e31fd6947"
+        }
+      ],
+      "reasons": {
+        "given": "72의 약수 중 홀수만 고른다.",
+        "goal": "그 수들을 작은 것부터 쓰시오.",
+        "method": "소인수 2를 제외하고 3의 거듭제곱을 찾는다.",
+        "condition": "약수는 양의 정수이며 특정 소인수가 없는 경우도 고려한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_379e4eebb09a45b1cf64675a0d4a094f96c02bfd9295f4eed62756ac8c725fd7",
+      "sourceOrdinal": 7,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "600의 양의 약수 중 6과 서로소인 수만 고른다."
+          },
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "600의 양의 약수 중 6과 서로소인 수만 고른다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "그 수들을 작은 것부터 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "600=2³×3×5²이고 6=2×3이다. 2와 3이 들어가지 않는 약수는 1, 5, 25이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6과 공통인 두 소인수를 제외하고 5의 거듭제곱을 나열한다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "600=2³×3×5²이고 6=2×3이다. 2와 3이 들어가지 않는 약수는 1, 5, 25이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6과 공통인 두 소인수를 제외하고 5의 거듭제곱을 나열한다."
+          },
+          {
+            "term": "서로소",
+            "src": "solution",
+            "quote": "600=2³×3×5²이고 6=2×3이다. 2와 3이 들어가지 않는 약수는 1, 5, 25이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6과 공통인 두 소인수를 제외하고 5의 거듭제곱을 나열한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "600의 양의 약수 중 6과 서로소인 수만 고른다. 그 수들을 작은 것부터 쓰시오."
+          },
+          {
+            "term": "서로소",
+            "src": "stem",
+            "quote": "600의 양의 약수 중 6과 서로소인 수만 고른다. 그 수들을 작은 것부터 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4b4236b61fdc76a982e88c5c9880b4b3430a12a7f71ce950b808ef921b5b92d6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "363ee8857bfe23964b50285bc2e7ab3e12b3151e1a70487ee77ffa267be8d033"
+        }
+      ],
+      "reasons": {
+        "given": "600의 양의 약수 중 6과 서로소인 수만 고른다.",
+        "goal": "그 수들을 작은 것부터 쓰시오.",
+        "method": "6과 공통인 두 소인수를 제외하고 5의 거듭제곱을 나열한다.",
+        "condition": "약수에 2와 3이 모두 없어야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_79e2727f87219660aa4d71f3b5c7c587b68629aacd8319a4fc30f09655cfb70e",
+      "sourceOrdinal": 8,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "108의 약수 중 3의 배수가 아닌 수를 모았다."
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "108의 약수 중 3의 배수가 아닌 수를 모았다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "그 합은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "108=2²×3³에서 3을 쓰지 않는 약수는 1, 2, 4이다. 따라서 합은 7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소인수 3이 없는 약수를 더한다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "108=2²×3³에서 3을 쓰지 않는 약수는 1, 2, 4이다. 따라서 합은 7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소인수 3이 없는 약수를 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "108의 약수 중 3의 배수가 아닌 수를 모았다. 그 합은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "90b50aa0095ad21e029dd22f6488a33fe11523587fc9d75d3391d02739e719d3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "061c3fe4df86e899f5152a40465a56457442896a63d7884688c215393fa222f1"
+        }
+      ],
+      "reasons": {
+        "given": "108의 약수 중 3의 배수가 아닌 수를 모았다.",
+        "goal": "그 합은 얼마인가?",
+        "method": "소인수 3이 없는 약수를 더한다.",
+        "condition": "약수는 양의 정수이며 특정 소인수가 없는 경우도 고려한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3a9ac2c15cfdf40daf8ddb8f4424c87776c2beb7f35c41bf54ae5dc5f754ef53",
+      "sourceOrdinal": 9,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "150의 약수 중 10의 배수인 것을 찾는다."
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "150의 약수 중 10의 배수인 것을 찾는다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "가장 큰 수와 가장 작은 수의 차는 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "150=2×3×5²이다. 2와 5를 반드시 쓰면 가장 작은 수는 10이고 가장 큰 수는 150이다. 차는 140이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반드시 들어가는 두 소인수로 최솟값을 정한다."
+          },
+          {
+            "term": "최솟값",
+            "src": "solution",
+            "quote": "150=2×3×5²이다. 2와 5를 반드시 쓰면 가장 작은 수는 10이고 가장 큰 수는 150이다. 차는 140이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반드시 들어가는 두 소인수로 최솟값을 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "150의 약수 중 10의 배수인 것을 찾는다. 가장 큰 수와 가장 작은 수의 차는 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d57bb1dde2b9eda388b373e97e51d9567140b9dbb8fa42edab56354b2dd1b3cf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1252fff2ce54653f1f4d085c18f684e0f7e48c24e8695add954f2d78c2c0c65d"
+        }
+      ],
+      "reasons": {
+        "given": "150의 약수 중 10의 배수인 것을 찾는다.",
+        "goal": "가장 큰 수와 가장 작은 수의 차는 얼마인가?",
+        "method": "반드시 들어가는 두 소인수로 최솟값을 정한다.",
+        "condition": "약수는 양의 정수이며 특정 소인수가 없는 경우도 고려한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_77dfd6d4507fb8fd0fd5b0c5f098f9493c1eb3fea46b40ed1c08a21dc6116041",
+      "sourceOrdinal": 10,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "360의 약수 중 6의 배수이면서 4의 배수가 아닌 수를 고른다."
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "360의 약수 중 6의 배수이면서 4의 배수가 아닌 수를 고른다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "그 수를 모두 더하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "360=2³×3²×5이다. 2는 한 번만, 3은 한 번 또는 두 번, 5는 쓰지 않거나 한 번 쓴다. 따라서 6+18+30+90=144이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "2와 3의 지수를 제한하고 조합을 열거한다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "360=2³×3²×5이다. 2는 한 번만, 3은 한 번 또는 두 번, 5는 쓰지 않거나 한 번 쓴다. 따라서 6+18+30+90=144이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "2와 3의 지수를 제한하고 조합을 열거한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "360의 약수 중 6의 배수이면서 4의 배수가 아닌 수를 고른다. 그 수를 모두 더하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3e273142d516ac192da146d98b0f8e5d6a722d0ffacf981f2458776d8a96bb67"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "029a02f1f1a1584fe7befef09a57e52ae71872e325380bc34135f19780fb99b4"
+        }
+      ],
+      "reasons": {
+        "given": "360의 약수 중 6의 배수이면서 4의 배수가 아닌 수를 고른다.",
+        "goal": "그 수를 모두 더하시오.",
+        "method": "2와 3의 지수를 제한하고 조합을 열거한다.",
+        "condition": "약수는 양의 정수이며 특정 소인수가 없는 경우도 고려한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_efa40896dc72ed67830141266a02bec062f5b9306a44f90288b9c2311a2b959b",
+      "sourceOrdinal": 11,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "여섯 수 −2, 0, +3/5, −0.8, 4, 1이 있다."
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "여섯 수 −2, 0, +3/5, −0.8, 4, 1이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "양수는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "0보다 큰 수는 +3/5, 4, 1이므로 3개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0보다 큰 유리수만 센다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "0보다 큰 수는 +3/5, 4, 1이므로 3개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0보다 큰 유리수만 센다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "여섯 수 −2, 0, +3/5, −0.8, 4, 1이 있다. 양수는 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "61208e55a612c26663be84fe008c658c5ee1c7b0268658f6f40a416f2f642e41"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b07edcb96796039ad47aaeba7907542e44ef367ed09b1c42555f438f813ea20d"
+        }
+      ],
+      "reasons": {
+        "given": "여섯 수 −2, 0, +3/5, −0.8, 4, 1이 있다.",
+        "goal": "양수는 몇 개인가?",
+        "method": "0보다 큰 유리수만 센다.",
+        "condition": "0은 양수도 음수도 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_799b4b43dcf3f2a2ad5d7295eedc614cfab3da72afb096c7d9ab1136040b6dcb",
+      "sourceOrdinal": 12,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "여섯 수 −5, +1/3, 0, −1.2, −(−9), −7이 있다."
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "여섯 수 −5, +1/3, 0, −1.2, −(−9), −7이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "양수는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. +1/3과 9만 0보다 크므로 2개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. 0보다 큰 유리수만 센다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. +1/3과 9만 0보다 크므로 2개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. 0보다 큰 유리수만 센다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. +1/3과 9만 0보다 크므로 2개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. 0보다 큰 유리수만 센다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "−5, +1/3, 0, −1.2, −(−9), −7"
+          },
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "−5, +1/3, 0, −1.2, −(−9), −7"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5825878eba4b3b633c7d4fde97b27fe58e402a561dcf97ff75ad246e6a9b01e0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4044d182a792c959b164ce698a6a219d478fb1a640d5ba73ca0313171cc35db7"
+        }
+      ],
+      "reasons": {
+        "given": "여섯 수 −5, +1/3, 0, −1.2, −(−9), −7이 있다.",
+        "goal": "양수는 몇 개인가?",
+        "method": "음수의 반대 부호를 취한 −(−9)는 양수 9이다. 0보다 큰 유리수만 센다.",
+        "condition": "−5, +1/3, 0, −1.2, −(−9), −7"
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_70b313865f1ef55eb9c64331055eb8585e24adb328d6d1d34b878cbdcc690b44",
+      "sourceOrdinal": 13,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "수 0, −4/2, 0.6, −3/7, 8, −2.1 중 음수를 모은다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "수 0, −4/2, 0.6, −3/7, 8, −2.1 중 음수를 모은다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "분류",
+            "src": "stem",
+            "quote": "그중 정수가 아닌 수를 모두 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "음수는 −4/2, −3/7, −2.1이다. −4/2=−2는 정수이므로 나머지는 −3/7과 −2.1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수 중 약분한 결과가 정수인 것을 뺀다."
+          },
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "음수는 −4/2, −3/7, −2.1이다. −4/2=−2는 정수이므로 나머지는 −3/7과 −2.1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수 중 약분한 결과가 정수인 것을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "수 0, −4/2, 0.6, −3/7, 8, −2.1 중 음수를 모은다. 그중 정수가 아닌 수를 모두 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "11fc14cb29404d76f87089f6de822248ee1a3a1f40abd976ed7fbd5e434bbb80"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a32df944ec92e0dbdd794ae9886b0b0239c886f51463aea03a255f50ff903e23"
+        }
+      ],
+      "reasons": {
+        "given": "수 0, −4/2, 0.6, −3/7, 8, −2.1 중 음수를 모은다.",
+        "goal": "그중 정수가 아닌 수를 모두 쓰시오.",
+        "method": "음수 중 약분한 결과가 정수인 것을 뺀다.",
+        "condition": "0은 양수도 음수도 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d4acfa0a66089b5595280c44bb4bfc78e111eb186744d0a6bc6eb669d67e76c6",
+      "sourceOrdinal": 14,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "네 수 −(−2), 0, −3, −(+5)에서 양수의 개수를 p, 음수의 개수를 n이라 한다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "네 수 −(−2), 0, −3, −(+5)에서 양수의 개수를 p, 음수의 개수를 n이라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "n−p를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "주어진 수는 2, 0, −3, −5이다. n=2, p=1이므로 2−1=1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호 앞 부호를 처리한 뒤 두 개수를 비교한다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "주어진 수는 2, 0, −3, −5이다. n=2, p=1이므로 2−1=1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호 앞 부호를 처리한 뒤 두 개수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "네 수 −(−2), 0, −3, −(+5)에서 양수의 개수를 p, 음수의 개수를 n이라 한다. n−p를 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5b4c13a34ffe059a2fda9c6014a070e012ed1c29f8ad87d17b4b421e212a2852"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "732b8b684378510fefcdb068dbc316dd1f50ff458b0f697861fd32df46cd1ad5"
+        }
+      ],
+      "reasons": {
+        "given": "네 수 −(−2), 0, −3, −(+5)에서 양수의 개수를 p, 음수의 개수를 n이라 한다.",
+        "goal": "n−p를 구하시오.",
+        "method": "괄호 앞 부호를 처리한 뒤 두 개수를 비교한다.",
+        "condition": "0은 양수도 음수도 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0d7a7f41840e6290e9a130c923f6bcd12139d2c304b22e26fb67ae515da4b8ce",
+      "sourceOrdinal": 15,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "서로 다른 일곱 유리수 중 0이 들어 있다. 양수의 개수는 음수의 두 배이다."
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "서로 다른 일곱 유리수 중 0이 들어 있다. 양수의 개수는 음수의 두 배이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "양수는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "0을 제외한 여섯 수를 양수와 음수로 나눈다. 양수와 음수의 개수 비가 2∶1이므로 양수는 6÷3×2=4개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0을 제외한 수를 개수의 비로 나눈다."
+          },
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "0을 제외한 여섯 수를 양수와 음수로 나눈다. 양수와 음수의 개수 비가 2∶1이므로 양수는 6÷3×2=4개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0을 제외한 수를 개수의 비로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "서로 다른 일곱 유리수 중 0이 들어 있다. 양수의 개수는 음수의 두 배이다. 양수는 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "35a69e6811f4efba38dc7a7c959f3fed468ebbd92029d86d64f57b1942f6cb05"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b2580f2552d7c50b3ffd771444d44d1dec52629e463d491d9618ad7a5afc6095"
+        }
+      ],
+      "reasons": {
+        "given": "서로 다른 일곱 유리수 중 0이 들어 있다. 양수의 개수는 음수의 두 배이다.",
+        "goal": "양수는 몇 개인가?",
+        "method": "0을 제외한 수를 개수의 비로 나눈다.",
+        "condition": "0은 양수도 음수도 아니다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_17ff6a6b358f8c1e99f97e42480703dddd7ee237d659bac513f3e2fadc0a72ee",
+      "sourceOrdinal": 16,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "기준보다 5 m 높은 곳을 +5 m로 기록한다."
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "기준보다 5 m 높은 곳을 +5 m로 기록한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "기준보다 8 m 낮은 곳의 기록을 부호를 붙여 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "낮은 곳은 높은 곳의 반대 방향이므로 8에 음의 부호를 붙여 −8 m로 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준보다 낮으면 음수로 쓴다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "낮은 곳은 높은 곳의 반대 방향이므로 8에 음의 부호를 붙여 −8 m로 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준보다 낮으면 음수로 쓴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "기준보다 5 m 높은 곳을 +5 m로 기록한다. 기준보다 8 m 낮은 곳의 기록을 부호를 붙여 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7bc49ae5f926414f6ffaf838106d658e9c7b8d75b9333e99bcfc6339b2051a02"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "16cf229c76c86eb3e96611a6df7d824a46ed4079e54cb04f659e09e882e16672"
+        }
+      ],
+      "reasons": {
+        "given": "기준보다 5 m 높은 곳을 +5 m로 기록한다.",
+        "goal": "기준보다 8 m 낮은 곳의 기록을 부호를 붙여 쓰시오.",
+        "method": "기준보다 낮으면 음수로 쓴다.",
+        "condition": "기준과 같으면 0이고 기준을 벗어난 방향에 따라 부호가 달라진다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fd38e3ae345374d8a5ae00100e03fde56d32c601162ba70aae07348fa43e4848",
+      "sourceOrdinal": 17,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "기준보다 9 m 높은 곳을 +9 m로 기록한다. 여기서 12 m 내려갔다."
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "기준보다 9 m 높은 곳을 +9 m로 기록한다. 여기서 12 m 내려갔다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "내려간 뒤의 기록을 부호를 붙여 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 높은 쪽이 양수이므로 낮은 쪽은 음수이다. 따라서 −3 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 기준보다 낮으면 음수로 쓴다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 높은 쪽이 양수이므로 낮은 쪽은 음수이다. 따라서 −3 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 기준보다 낮으면 음수로 쓴다."
+          },
+          {
+            "term": "변화량",
+            "src": "solution",
+            "quote": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 높은 쪽이 양수이므로 낮은 쪽은 음수이다. 따라서 −3 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 기준보다 낮으면 음수로 쓴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "기준보다 9 m 높은 곳을 +9 m로 기록한다. 여기서 12 m 내려갔다."
+          },
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "기준보다 9 m 높은 곳을 +9 m로 기록한다. 여기서 12 m 내려갔다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4157cb11b832c5868e80840a996596af3586c09b3e8aff974f6d14cf9925a840"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c9606e402d038e549d43101e347f4c1d49af31db27150a8d96ad7ec9250250dd"
+        }
+      ],
+      "reasons": {
+        "given": "기준보다 9 m 높은 곳을 +9 m로 기록한다. 여기서 12 m 내려갔다.",
+        "goal": "내려간 뒤의 기록을 부호를 붙여 쓰시오.",
+        "method": "현재 위치에서 12 m 내려가면 기준보다 3 m 낮다. 기준보다 낮으면 음수로 쓴다.",
+        "condition": "기준보다 9 m 높은 곳을 +9 m로 기록한다. 여기서 12 m 내려갔다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_05e94e083c76f6d6679293d7e5f651840f2e4d3b8b462e7a32b65453a0d2e82a",
+      "sourceOrdinal": 18,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "시점",
+            "src": "stem",
+            "quote": "기준 시각보다 4분 일찍 오면 +4로 기록한다. 한 사람의 기록이 −7이었다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "기준 시각보다 4분 일찍 오면 +4로 기록한다. 한 사람의 기록이 −7이었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해석",
+            "src": "stem",
+            "quote": "이 사람은 기준 시각보다 몇 분 일찍 또는 늦게 왔는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "음수는 늦게 온 경우를 뜻하고 −7의 절댓값은 7이므로 7분 늦게 왔다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수가 가리키는 방향을 먼저 해석한다."
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "음수는 늦게 온 경우를 뜻하고 −7의 절댓값은 7이므로 7분 늦게 왔다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수가 가리키는 방향을 먼저 해석한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "기준 시각보다 4분 일찍 오면 +4로 기록한다. 한 사람의 기록이 −7이었다. 이 사람은 기준 시각보다 몇 분 일찍 또는 늦게 왔는가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f4e03bb849ea89994a92e3fbe0770db647eee09c60fd1e46b499b3895b7306b6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "72abe3f337ee6ab23bded1a086a0c58011724f6dd2e088089ec657f243165804"
+        }
+      ],
+      "reasons": {
+        "given": "기준 시각보다 4분 일찍 오면 +4로 기록한다. 한 사람의 기록이 −7이었다.",
+        "goal": "이 사람은 기준 시각보다 몇 분 일찍 또는 늦게 왔는가?",
+        "method": "음수가 가리키는 방향을 먼저 해석한다.",
+        "condition": "기준과 같으면 0이고 기준을 벗어난 방향에 따라 부호가 달라진다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_bac04eef2229ee0534f235e49ad116dfe167c8c939a645ee28d6faa674d2429b",
+      "sourceOrdinal": 19,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "강물의 기준 높이는 120 cm이고 이보다 높으면 양수로 기록한다. 관측값은 117 cm, 120 cm, 126 cm이다."
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "강물의 기준 높이는 120 cm이고 이보다 높으면 양수로 기록한다. 관측값은 117 cm, 120 cm, 126 cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "음수로 기록할 값을 부호와 함께 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "120 cm보다 낮은 것은 117 cm뿐이다. 차가 3 cm이고 낮은 쪽은 음수이므로 −3 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준과 비교해 낮은 관측값의 차를 구한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "120 cm보다 낮은 것은 117 cm뿐이다. 차가 3 cm이고 낮은 쪽은 음수이므로 −3 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준과 비교해 낮은 관측값의 차를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "강물의 기준 높이는 120 cm이고 이보다 높으면 양수로 기록한다. 관측값은 117 cm, 120 cm, 126 cm이다. 음수로 기록할 값을 부호와 함께 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "451806f4721f3bcfcde22cabbb79f6e4009cc1bf229aceb78813a4ef6f53b2b2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9296a07e40dbb8a6002e8a2ce8e6da890e789007bf225c6794615bfa9a953a90"
+        }
+      ],
+      "reasons": {
+        "given": "강물의 기준 높이는 120 cm이고 이보다 높으면 양수로 기록한다. 관측값은 117 cm, 120 cm, 126 cm이다.",
+        "goal": "음수로 기록할 값을 부호와 함께 쓰시오.",
+        "method": "기준과 비교해 낮은 관측값의 차를 구한다.",
+        "condition": "기준과 같으면 0이고 기준을 벗어난 방향에 따라 부호가 달라진다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f061640f3fd63a0196b2bdc7e24939871ef11e21d8cc1205872bcceedb4d29c2",
+      "sourceOrdinal": 20,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "위치",
+            "src": "stem",
+            "quote": "어떤 지점 동쪽을 양수로 표시했더니 A는 +4 m, B는 −3 m였다. 이제 A를 새 기준으로 삼고 서쪽을 양수로 표시한다."
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "어떤 지점 동쪽을 양수로 표시했더니 A는 +4 m, B는 −3 m였다. 이제 A를 새 기준으로 삼고 서쪽을 양수로 표시한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "B의 새 기록은 무엇인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "B는 처음 기준에서 서쪽 3 m, A는 동쪽 4 m에 있다. 따라서 B는 A의 서쪽 7 m에 있어 +7 m로 표시한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 지점 사이의 거리를 구하고 새 방향을 적용한다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "B는 처음 기준에서 서쪽 3 m, A는 동쪽 4 m에 있다. 따라서 B는 A의 서쪽 7 m에 있어 +7 m로 표시한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 지점 사이의 거리를 구하고 새 방향을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "어떤 지점 동쪽을 양수로 표시했더니 A는 +4 m, B는 −3 m였다. 이제 A를 새 기준으로 삼고 서쪽을 양수로 표시한다. B의 새 기록은 무엇인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3f700e6f813caa13c1a50edff4266f830de8e6a64d3d194aab5ddf45806db3b4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4851b398de7d3595920ce685581399f679f12bc0a0160447b8a09e9c50acdba9"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 지점 동쪽을 양수로 표시했더니 A는 +4 m, B는 −3 m였다. 이제 A를 새 기준으로 삼고 서쪽을 양수로 표시한다.",
+        "goal": "B의 새 기록은 무엇인가?",
+        "method": "두 지점 사이의 거리를 구하고 새 방향을 적용한다.",
+        "condition": "기준과 같으면 0이고 기준을 벗어난 방향에 따라 부호가 달라진다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_358b90f594a786e63f66f9bb30281f3470e63d6a7f65159123d78c659aa3dacf",
+      "sourceOrdinal": 21,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "두 수 −17과 +9가 있다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "두 수 −17과 +9가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 수의 합을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "17이 9보다 크므로 음의 부호를 붙여 −(17−9)=−8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 절댓값의 차에 부호를 붙인다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "17이 9보다 크므로 음의 부호를 붙여 −(17−9)=−8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 절댓값의 차에 부호를 붙인다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "두 수 −17과 +9가 있다. 두 수의 합을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c1017217c93356b57418d8f0a6f9236c9d1685a7cf21c5689368ce80a0e39e5c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2083e051786266252233921ad9138364fb168b159e8ade5b7c490006096d667c"
+        }
+      ],
+      "reasons": {
+        "given": "두 수 −17과 +9가 있다.",
+        "goal": "두 수의 합을 구하시오.",
+        "method": "두 절댓값의 차에 부호를 붙인다.",
+        "condition": "부호가 다르면 절댓값이 큰 쪽의 부호를 따른다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_12f72020fdc5e5a9a6096b8921ac88fb12a85c84365ef77f3c0224b8a799f425",
+      "sourceOrdinal": 22,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "절댓값이 12인 음수와 절댓값이 19인 양수가 있다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "절댓값이 12인 음수와 절댓값이 19인 양수가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 수의 합을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "부호에 따라 두 수는 −12와 +19이다. 19가 12보다 크므로 양의 부호를 붙여 +(19−12)=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호에 따라 두 수는 −12와 +19이다. 두 절댓값의 차에 부호를 붙인다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "부호에 따라 두 수는 −12와 +19이다. 19가 12보다 크므로 양의 부호를 붙여 +(19−12)=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호에 따라 두 수는 −12와 +19이다. 두 절댓값의 차에 부호를 붙인다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "절댓값이 12인 음수와 절댓값이 19인 양수가 있다."
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "절댓값이 12인 음수와 절댓값이 19인 양수가 있다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ff688e1717a8b0d8c1b884583da9bae81ecb1c5a4e8ff1f77afa8221a01f16b2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "edbd7091b3f9e195f56e9746f29e3f7eb5ffa03b9bfe036d668ef52c8adec066"
+        }
+      ],
+      "reasons": {
+        "given": "절댓값이 12인 음수와 절댓값이 19인 양수가 있다.",
+        "goal": "두 수의 합을 구하시오.",
+        "method": "부호에 따라 두 수는 −12와 +19이다. 두 절댓값의 차에 부호를 붙인다.",
+        "condition": "절댓값이 12인 음수와 절댓값이 19인 양수가 있다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fb28e05ca203e50f4e0ccfdfb99f091089a885b890c766113b2b0b0ab818ffb6",
+      "sourceOrdinal": 23,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "두 분수 −5/6과 +3/4를 더한다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "두 분수 −5/6과 +3/4를 더한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "기약분수",
+            "src": "stem",
+            "quote": "합을 기약분수로 나타내시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "통분",
+            "src": "solution",
+            "quote": "분모를 12로 맞추면 −10/12+9/12=−1/12이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "통분한 뒤 분자를 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "분모를 12로 맞추면 −10/12+9/12=−1/12이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "통분한 뒤 분자를 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "분모",
+            "src": "stem",
+            "quote": "두 분수 −5/6과 +3/4를 더한다. 합을 기약분수로 나타내시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fceb3fc66fbf59f2a5d42f20348301fb09051c18138d97059c8dd4090d2ec7cf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "66f8460090706c16b62021394233f7746e2496038ed6e122ef1df5ec56e6e949"
+        }
+      ],
+      "reasons": {
+        "given": "두 분수 −5/6과 +3/4를 더한다.",
+        "goal": "합을 기약분수로 나타내시오.",
+        "method": "통분한 뒤 분자를 더한다.",
+        "condition": "부호가 다르면 절댓값이 큰 쪽의 부호를 따른다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d1591b55cb15311e860f29f62c71c32b4b0b9d4ad459ccb4c0e90f1859300143",
+      "sourceOrdinal": 24,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "첫 번째 수는 −1.25이고 두 번째 수는 +7/8이다."
+          },
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "첫 번째 수는 −1.25이고 두 번째 수는 +7/8이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 수의 합을 소수로 나타내시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "변환",
+            "src": "solution",
+            "quote": "7/8=0.875이다. 1.25가 더 크므로 −(1.25−0.875)=−0.375이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분수를 소수로 바꾸고 절댓값을 비교한다."
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "7/8=0.875이다. 1.25가 더 크므로 −(1.25−0.875)=−0.375이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분수를 소수로 바꾸고 절댓값을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "첫 번째 수는 −1.25이고 두 번째 수는 +7/8이다. 두 수의 합을 소수로 나타내시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "86081479a134e7a79ae5e534144f254585216543a764cc78ddfd6a7fefcb98a3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6a3f45fbca7c1caaca5a9e90b0b41b3d199201bc20c6ceb36f145691b0fdb930"
+        }
+      ],
+      "reasons": {
+        "given": "첫 번째 수는 −1.25이고 두 번째 수는 +7/8이다.",
+        "goal": "두 수의 합을 소수로 나타내시오.",
+        "method": "분수를 소수로 바꾸고 절댓값을 비교한다.",
+        "condition": "부호가 다르면 절댓값이 큰 쪽의 부호를 따른다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c71c84b8d351f75e7d94b520dce471de1359e0edf4ac4560a88e68bfa58bbdbc",
+      "sourceOrdinal": 25,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "화면에 −2/3, +0.75, −5/12가 떠 있다."
+          },
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "화면에 −2/3, +0.75, −5/12가 떠 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "기약분수",
+            "src": "stem",
+            "quote": "세 수의 합을 기약분수로 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "통분",
+            "src": "solution",
+            "quote": "0.75=3/4이므로 세 수의 합은 (−8+9−5)/12=−4/12=−1/3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소수를 분수로 고친 뒤 통분해 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "0.75=3/4이므로 세 수의 합은 (−8+9−5)/12=−4/12=−1/3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소수를 분수로 고친 뒤 통분해 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "약분",
+            "src": "stem",
+            "quote": "화면에 −2/3, +0.75, −5/12가 떠 있다. 세 수의 합을 기약분수로 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4490ff25ac87286c001420cf2a88cc7cdc01905d24ab20301c2303d74ecd486d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "61761a16f3d7a0a55421bf4acfc1d6e22dd7aeacd4ffc00f0c7f22a60dab3fef"
+        }
+      ],
+      "reasons": {
+        "given": "화면에 −2/3, +0.75, −5/12가 떠 있다.",
+        "goal": "세 수의 합을 기약분수로 쓰시오.",
+        "method": "소수를 분수로 고친 뒤 통분해 더한다.",
+        "condition": "부호가 다르면 절댓값이 큰 쪽의 부호를 따른다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0ccddbf733761e441d966feed17bbf25f3bf03ae5aeacad4efbc8a2955675114",
+      "sourceOrdinal": 26,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "네 수 +18, −7, −18, +4가 있다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "네 수 +18, −7, −18, +4가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "네 수의 합은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "교환법칙",
+            "src": "solution",
+            "quote": "18과 −18을 먼저 더하면 0이다. 남은 합은 −7+4=−3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호만 다른 쌍을 먼저 더한다."
+          },
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "18과 −18을 먼저 더하면 0이다. 남은 합은 −7+4=−3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호만 다른 쌍을 먼저 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "네 수 +18, −7, −18, +4가 있다. 네 수의 합은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d6b92e9495331050439bfde6e4cd8ee03e6e89b8834c5f7a2fa21dfa54022a86"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "beaf7f669e821365ef8dfb8f6c33781a427b6e5ca23e6498379908c1ef4a85bc"
+        }
+      ],
+      "reasons": {
+        "given": "네 수 +18, −7, −18, +4가 있다.",
+        "goal": "네 수의 합은 얼마인가?",
+        "method": "부호만 다른 쌍을 먼저 더한다.",
+        "condition": "합이 0인 쌍을 제외해도 전체 합은 바뀌지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_997d447073b3742f1ca13c73129341d100c920c654d2ebdbd4d9200218ce3ec7",
+      "sourceOrdinal": 27,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "네 수 +21, −9, a, +15가 있다. 첫 수와 셋째 수의 합이 0이다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "네 수 +21, −9, a, +15가 있다. 첫 수와 셋째 수의 합이 0이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "네 수의 합은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "교환법칙",
+            "src": "solution",
+            "quote": "21+a=0에서 a=−21이다. 21과 −21의 합이 0이므로 남은 합은 −9+15=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "21+a=0에서 a=−21이다. 부호만 다른 쌍을 먼저 더한다."
+          },
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "21+a=0에서 a=−21이다. 21과 −21의 합이 0이므로 남은 합은 −9+15=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "21+a=0에서 a=−21이다. 부호만 다른 쌍을 먼저 더한다."
+          },
+          {
+            "term": "등식",
+            "src": "solution",
+            "quote": "21+a=0에서 a=−21이다. 21과 −21의 합이 0이므로 남은 합은 −9+15=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "21+a=0에서 a=−21이다. 부호만 다른 쌍을 먼저 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "첫 수와 셋째 수의 합이 0이다."
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "첫 수와 셋째 수의 합이 0이다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "225cc0cc92323ed49018e35669dd2803cadf7992bd4cd454395609f2897e4539"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "be7f79ddbc508200f72d926d4eb661fd6d9ac2ad51c227d610f16ad574d7a895"
+        }
+      ],
+      "reasons": {
+        "given": "네 수 +21, −9, a, +15가 있다. 첫 수와 셋째 수의 합이 0이다.",
+        "goal": "네 수의 합은 얼마인가?",
+        "method": "21+a=0에서 a=−21이다. 부호만 다른 쌍을 먼저 더한다.",
+        "condition": "첫 수와 셋째 수의 합이 0이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1880709eaad8eb43a70792fc500f9fbdd2aae74d41f5fe3e8c39b2cc21a2dbfb",
+      "sourceOrdinal": 28,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "다섯 수 −0.6, +1/4, −3, +3/5, −1/4가 있다."
+          },
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "다섯 수 −0.6, +1/4, −3, +3/5, −1/4가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "다섯 수의 합을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "변환",
+            "src": "solution",
+            "quote": "−0.6=−3/5이므로 +3/5와 합이 0이다. +1/4와 −1/4도 상쇄되어 −3만 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소수를 분수로 바꾸어 두 쌍을 찾는다."
+          },
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "−0.6=−3/5이므로 +3/5와 합이 0이다. +1/4와 −1/4도 상쇄되어 −3만 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "소수를 분수로 바꾸어 두 쌍을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "다섯 수 −0.6, +1/4, −3, +3/5, −1/4가 있다. 다섯 수의 합을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ab31894f0162c498c52d8fa6d6b54a9f5ad2ddc1716be72b8c1aed921556109a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8cf20f4e11ef6cd51dd7113df51ad5083f404976646f860964008a6274117495"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 수 −0.6, +1/4, −3, +3/5, −1/4가 있다.",
+        "goal": "다섯 수의 합을 구하시오.",
+        "method": "소수를 분수로 바꾸어 두 쌍을 찾는다.",
+        "condition": "합이 0인 쌍을 제외해도 전체 합은 바뀌지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d94bf84492a107a0f470f72d3e641741e5dffeacbbb82802e038d2a4bca1848f",
+      "sourceOrdinal": 29,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "−4부터 5까지의 모든 정수를 한 번씩 썼다."
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "−4부터 5까지의 모든 정수를 한 번씩 썼다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "쓴 수의 합은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "−4부터 4까지는 0을 제외하면 절댓값이 같은 양수와 음수가 한 쌍씩 있다. 이들의 합은 0이므로 5만 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0을 기준으로 같은 거리의 수끼리 묶는다."
+          },
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "−4부터 4까지는 0을 제외하면 절댓값이 같은 양수와 음수가 한 쌍씩 있다. 이들의 합은 0이므로 5만 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0을 기준으로 같은 거리의 수끼리 묶는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "−4부터 5까지의 모든 정수를 한 번씩 썼다. 쓴 수의 합은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2318f81b41a466584db3e4bb3d11c10178e62bfbe0225ea5794cc92d70a12b56"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "af4851ac27ce8cf28e6ce4c3ab3d8c9c0b50f4d18a91ba133abe50c939822ace"
+        }
+      ],
+      "reasons": {
+        "given": "−4부터 5까지의 모든 정수를 한 번씩 썼다.",
+        "goal": "쓴 수의 합은 얼마인가?",
+        "method": "0을 기준으로 같은 거리의 수끼리 묶는다.",
+        "condition": "합이 0인 쌍을 제외해도 전체 합은 바뀌지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_aadf30ce0c2f9f294b49c8d6c2a9aa51bcd98addb6f93730bdf420b95fc869a1",
+      "sourceOrdinal": 30,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "−12부터 12까지의 정수를 한 번씩 적은 뒤 −8과 +3을 지웠다."
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "−12부터 12까지의 정수를 한 번씩 적은 뒤 −8과 +3을 지웠다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "남은 정수의 합을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "처음에는 반대 부호인 수끼리 합이 0이다. 두 수를 지우면 짝을 잃은 +8과 −3만 남아 전체 합은 5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "지운 수와 짝인 수만 더한다."
+          },
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "처음에는 반대 부호인 수끼리 합이 0이다. 두 수를 지우면 짝을 잃은 +8과 −3만 남아 전체 합은 5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "지운 수와 짝인 수만 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "−12부터 12까지의 정수를 한 번씩 적은 뒤 −8과 +3을 지웠다. 남은 정수의 합을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6e494498ce036ab0e298098a4ac678814e81472ffca17b87c2a1fa3332eb4080"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1e5ee1d756746988367b8ead04ab17c7c7e87ef7a21c228df63c615d8dcc952b"
+        }
+      ],
+      "reasons": {
+        "given": "−12부터 12까지의 정수를 한 번씩 적은 뒤 −8과 +3을 지웠다.",
+        "goal": "남은 정수의 합을 구하시오.",
+        "method": "지운 수와 짝인 수만 더한다.",
+        "condition": "합이 0인 쌍을 제외해도 전체 합은 바뀌지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_29f5856789a29d30bbb642ee3beb46eed5f75011b4ba096dc4918674eb654e6c",
+      "sourceOrdinal": 31,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "x+y=−4이다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "x+y=−4이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "3(x+y)+2의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "x+y 대신 −4를 넣으면 3×(−4)+2=−10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합을 한 덩어리로 대입한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "x+y 대신 −4를 넣으면 3×(−4)+2=−10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합을 한 덩어리로 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "x+y=−4이다. 3(x+y)+2의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "29dd0470a7172832bc29eb616a41967c25b1926b00bc865d56fc3bc398ffb741"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5616b6ece83a8f76a54e4b6c8d658800d3896b6c1f10648f17e1ef44dbf6b16a"
+        }
+      ],
+      "reasons": {
+        "given": "x+y=−4이다.",
+        "goal": "3(x+y)+2의 값을 구하시오.",
+        "method": "합을 한 덩어리로 대입한다.",
+        "condition": "조건에 주어진 문자식의 값은 같은 식이 등장할 때마다 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9b5f4b6be0d9a85b9db2cc69387761ac66caf606fc849efe5b8fe301e8e20b58",
+      "sourceOrdinal": 32,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "3x+3y=−21이다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "3x+3y=−21이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "2(x+y)+5의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "3(x+y)=−21이므로 x+y=−7이다. 따라서 2(x+y)+5=2×(−7)+5=−9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 등식 양변을 3으로 나누어 x+y를 구하고 목표식에 대입한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "3(x+y)=−21이므로 x+y=−7이다. 따라서 2(x+y)+5=2×(−7)+5=−9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 등식 양변을 3으로 나누어 x+y를 구하고 목표식에 대입한다."
+          },
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "3(x+y)=−21이므로 x+y=−7이다. 따라서 2(x+y)+5=2×(−7)+5=−9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 등식 양변을 3으로 나누어 x+y를 구하고 목표식에 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "3x+3y=−21이다. 2(x+y)+5의 값을 구하시오."
+          },
+          {
+            "term": "등식의성질",
+            "src": "stem",
+            "quote": "3x+3y=−21이다. 2(x+y)+5의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3c2526a71ba497ea2f9cdbea18b299631bcc6079f0b611b4a32960e38c9c08e2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "39c6e9dc7926bac576ed3719b54c2715102841079c59b8046d2b521dc2872fd5"
+        }
+      ],
+      "reasons": {
+        "given": "3x+3y=−21이다.",
+        "goal": "2(x+y)+5의 값을 구하시오.",
+        "method": "주어진 등식 양변을 3으로 나누어 x+y를 구하고 목표식에 대입한다.",
+        "condition": "세 배인 식을 3으로 나누어 합을 먼저 구한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f809404acb8dd0ee919ddaf29c1edabe4d36c8c2d6aa0c1ea28ab8b86987132b",
+      "sourceOrdinal": 33,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "2a−b=5이다."
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "2a−b=5이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "6a−3b−4의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "6a−3b=3(2a−b)이므로 3×5−4=11이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙으로 공통인수를 묶어 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "6a−3b=3(2a−b)이므로 3×5−4=11이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙으로 공통인수를 묶어 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통인수",
+            "src": "stem",
+            "quote": "2a−b=5이다. 6a−3b−4의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b1ed18677a4089674bf147932e25a236a7ad7802cbff3fb6d7890ee28de70f28"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "06a08eb1bcde8f08575df6c8e623ca69e444930d657250cd8cda130bdbc4444d"
+        }
+      ],
+      "reasons": {
+        "given": "2a−b=5이다.",
+        "goal": "6a−3b−4의 값을 구하시오.",
+        "method": "분배법칙으로 공통인수를 묶어 대입한다.",
+        "condition": "조건에 주어진 문자식의 값은 같은 식이 등장할 때마다 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_aae305f02cbbba468dcb4ddc6d590beb51c970b7398bc9a8ab65c56c912fb231",
+      "sourceOrdinal": 34,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "m−n=−3이다."
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "m−n=−3이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "(m−n)²+2(m−n)의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "주어진 차를 넣으면 (−3)²+2×(−3)=9−6=3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "차를 대입하고 거듭제곱을 먼저 계산한다."
+          },
+          {
+            "term": "거듭제곱",
+            "src": "solution",
+            "quote": "주어진 차를 넣으면 (−3)²+2×(−3)=9−6=3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "차를 대입하고 거듭제곱을 먼저 계산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "m−n=−3이다. (m−n)²+2(m−n)의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7504d8075a9974b8d34af2d7d846934b3d1195a4f25241172076b3483ea34c32"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ad333b9266f1d7f672d041564a98709b3c5afe025a124bccd3ec5e185ba349ad"
+        }
+      ],
+      "reasons": {
+        "given": "m−n=−3이다.",
+        "goal": "(m−n)²+2(m−n)의 값을 구하시오.",
+        "method": "차를 대입하고 거듭제곱을 먼저 계산한다.",
+        "condition": "조건에 주어진 문자식의 값은 같은 식이 등장할 때마다 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0bdb9bc9bbb2a8161a5baba876e94aa9c580e38c12165edb64ec2259e47a67f5",
+      "sourceOrdinal": 35,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "a+b=7이고 b+c=−2이다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "a+b=7이고 b+c=−2이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "2a+5b+3c의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "5b를 2b+3b로 나누면 2(a+b)+3(b+c)이다. 따라서 2×7+3×(−2)=8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 항을 나누어 두 조건식을 만든다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "5b를 2b+3b로 나누면 2(a+b)+3(b+c)이다. 따라서 2×7+3×(−2)=8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 항을 나누어 두 조건식을 만든다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "a+b=7이고 b+c=−2이다. 2a+5b+3c의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cf59a5fa306c9a90def28cc35e2f54543e28f34ed1e666a97eefff5a8b640eaf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "50ed3b3894fa1474c2e90ffa8de81f5ed85cdf9af8cadf186ea7bc255da39da3"
+        }
+      ],
+      "reasons": {
+        "given": "a+b=7이고 b+c=−2이다.",
+        "goal": "2a+5b+3c의 값을 구하시오.",
+        "method": "가운데 항을 나누어 두 조건식을 만든다.",
+        "condition": "조건에 주어진 문자식의 값은 같은 식이 등장할 때마다 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b2b17dda0cc111d184369177cf9d4273ee94c5630c7f3b44162e16495f602bdc",
+      "sourceOrdinal": 36,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "a는 음수이고 |a|=4이다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "a는 음수이고 |a|=4이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "2a+3의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "결정",
+            "src": "solution",
+            "quote": "절댓값이 4인 음수는 −4이다. 따라서 2×(−4)+3=−5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수인 해를 정해 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "절댓값이 4인 음수는 −4이다. 따라서 2×(−4)+3=−5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "음수인 해를 정해 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "a는 음수이고 |a|=4이다. 2a+3의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b126aa26d517f04265610ed85e39a0d632648a8305c3fdbe1a5a9f94546c60e2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bece33ec5c174478a1e9945cbbeeb28f6705d51da81819ff5970e24456f8a22d"
+        }
+      ],
+      "reasons": {
+        "given": "a는 음수이고 |a|=4이다.",
+        "goal": "2a+3의 값은?",
+        "method": "음수인 해를 정해 대입한다.",
+        "condition": "절댓값 조건과 부호 조건을 동시에 만족해야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2c9ff5d7e61f4f192578ae55a42aa81734e91284ea254b06b7da192efd19a021",
+      "sourceOrdinal": 37,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "a+1은 음수이고 |a|=6이다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "a+1은 음수이고 |a|=6이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "3a+5의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "결정",
+            "src": "solution",
+            "quote": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 절댓값이 6인 음수는 −6이므로 3×(−6)+5=−13이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 음수인 해를 정해 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 절댓값이 6인 음수는 −6이므로 3×(−6)+5=−13이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 음수인 해를 정해 대입한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 절댓값이 6인 음수는 −6이므로 3×(−6)+5=−13이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 음수인 해를 정해 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "a+1은 음수이고 |a|=6이다. 3a+5의 값은?"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "a+1은 음수이고 |a|=6이다. 3a+5의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8e38fb3bbea75bace9de0ce0889fa3d11ee8e68de242f15e51ce950d9d0cc87f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7151a81dfdc3d71686bfbc2b3ca6287925b968d93c19b57c80510892236191bf"
+        }
+      ],
+      "reasons": {
+        "given": "a+1은 음수이고 |a|=6이다.",
+        "goal": "3a+5의 값은?",
+        "method": "6과 −6 중 1을 더한 값이 음수인 것은 −6이다. 음수인 해를 정해 대입한다.",
+        "condition": "a에 1을 더한 값은 음수이고 a의 절댓값은 6이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_320692f30aa1d994cacfd17982efa3529f92214e6eecbf5fd5f0f548c75a1f5a",
+      "sourceOrdinal": 38,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "b는 양수이고 |−b|=5이다."
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "b는 양수이고 |−b|=5이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "−b²+2b의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "b=5이다. 제곱을 먼저 계산하여 −5²+2×5=−25+10=−15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양수인 b를 찾아 제곱과 부호를 처리한다."
+          },
+          {
+            "term": "거듭제곱",
+            "src": "solution",
+            "quote": "b=5이다. 제곱을 먼저 계산하여 −5²+2×5=−25+10=−15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양수인 b를 찾아 제곱과 부호를 처리한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "b는 양수이고 |−b|=5이다. −b²+2b의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a4a316abb766aa25ef801855d75e22e3755e8bdb9ec7aedaa17d5a91491dd0b2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "62705e67bfc6f31bb7b8ca911aab93fce58d1035dada6cee8e3f7e622d7d4058"
+        }
+      ],
+      "reasons": {
+        "given": "b는 양수이고 |−b|=5이다.",
+        "goal": "−b²+2b의 값은?",
+        "method": "양수인 b를 찾아 제곱과 부호를 처리한다.",
+        "condition": "절댓값 조건과 부호 조건을 동시에 만족해야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ce2136f2c16384de7ac8b81d2daab5a379b5f0d7069fa4de7baa2a076b30e5eb",
+      "sourceOrdinal": 39,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "a와 b는 절댓값이 3이고 a가 b보다 작다."
+          },
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "a와 b는 절댓값이 3이고 a가 b보다 작다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "4a−b의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "가능한 값은 −3, 3이고 a가 작으므로 a=−3, b=3이다. 따라서 4×(−3)−3=−15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대소 관계로 두 값의 순서를 정한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "가능한 값은 −3, 3이고 a가 작으므로 a=−3, b=3이다. 따라서 4×(−3)−3=−15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대소 관계로 두 값의 순서를 정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "a와 b는 절댓값이 3이고 a가 b보다 작다. 4a−b의 값은?"
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "a와 b는 절댓값이 3이고 a가 b보다 작다. 4a−b의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cd758595646be02c8b5ff277189ffbe193a1f5723bcab2b8b7bd38395f57e9a2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "10e4966af2a670bb81256d0f8e902491a752e1fe866b3cf21b90ddc84fe03ef5"
+        }
+      ],
+      "reasons": {
+        "given": "a와 b는 절댓값이 3이고 a가 b보다 작다.",
+        "goal": "4a−b의 값은?",
+        "method": "대소 관계로 두 값의 순서를 정한다.",
+        "condition": "a와 b의 절댓값은 각각 3이고 a가 b보다 작다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7ed169fed05738b1c25b5b34d5b566f83ed8a0f732b99a24478e80d29d8cedc1",
+      "sourceOrdinal": 40,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "|x−2|=5이고 x는 음수이다."
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "|x−2|=5이고 x는 음수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "x²−2x의 값을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "x−2가 5 또는 −5이므로 x는 7 또는 −3이다. 음수인 −3을 대입하면 9+6=15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 경우의 x를 구하고 음수인 값을 고른다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "x−2가 5 또는 −5이므로 x는 7 또는 −3이다. 음수인 −3을 대입하면 9+6=15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 경우의 x를 구하고 음수인 값을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "|x−2|=5이고 x는 음수이다. x²−2x의 값을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5fc47c319419119d3a899c2f8e8121a513fb792492ef8d4b231b47f8f6303aba"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c6262adb6e99aeb27810ba65fc3ae009e28e67c5641e05e5903d5aabb1b2caf2"
+        }
+      ],
+      "reasons": {
+        "given": "|x−2|=5이고 x는 음수이다.",
+        "goal": "x²−2x의 값을 구하시오.",
+        "method": "두 경우의 x를 구하고 음수인 값을 고른다.",
+        "condition": "절댓값 조건과 부호 조건을 동시에 만족해야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e9dbd7266aa1fd581c116f634769781860416fd98d023558c8a4e9c16f5044e6",
+      "sourceOrdinal": 41,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "올해 과학 동아리 회원 수는 작년보다 20% 늘어 48명이다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "올해 과학 동아리 회원 수는 작년보다 20% 늘어 48명이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "작년 회원 수는 몇 명인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "작년 회원을 x명이라 하면 1.2x=48이다. 따라서 x=48÷1.2=40이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "작년 인원에 증가분을 더한 식을 세운다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "작년 회원을 x명이라 하면 1.2x=48이다. 따라서 x=48÷1.2=40이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "작년 인원에 증가분을 더한 식을 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "올해 과학 동아리 회원 수는 작년보다 20% 늘어 48명이다. 작년 회원 수는 몇 명인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a52b560beb9a287aecab135769a6b4a024441aa5962143bc05bfe5c686089dac"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3219af67effe90357074dd504c6dc7d5e41caf8b62eacf06b9e627364306997b"
+        }
+      ],
+      "reasons": {
+        "given": "올해 과학 동아리 회원 수는 작년보다 20% 늘어 48명이다.",
+        "goal": "작년 회원 수는 몇 명인가?",
+        "method": "작년 인원에 증가분을 더한 식을 세운다.",
+        "condition": "증가율과 감소율은 변하기 전 수량을 기준으로 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fa30289277cf0ac22fe4ea2e04e08e3ba4afb0520f4eed9ae8b216a9cbf9fc66",
+      "sourceOrdinal": 42,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "올해 과학 동아리 회원 수는 작년보다 25% 늘었고 이 중 5명이 결석해 출석자는 60명이었다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "올해 과학 동아리 회원 수는 작년보다 25% 늘었고 이 중 5명이 결석해 출석자는 60명이었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "작년 회원 수는 몇 명인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "회원은 결석자까지 60+5=65명이다. 작년 인원을 x명이라 놓으면 1.25x=65이다. 나누면 x=52이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "회원은 결석자까지 60+5=65명이다. 작년 인원에 증가분을 더한 식을 세운다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "회원은 결석자까지 60+5=65명이다. 작년 인원을 x명이라 놓으면 1.25x=65이다. 나누면 x=52이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "회원은 결석자까지 60+5=65명이다. 작년 인원에 증가분을 더한 식을 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "25% 늘었고 이 중 5명이 결석해 출석자는 60명이었다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "25% 늘었고 이 중 5명이 결석해 출석자는 60명이었다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f1d68016c22a34a6f9f3dbdf60105700215bf72c12c07e33c14762569ba192b6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "479d09abf2ee4042da8d30c695b97c6c186927168ee0b688557980c13e609023"
+        }
+      ],
+      "reasons": {
+        "given": "올해 과학 동아리 회원 수는 작년보다 25% 늘었고 이 중 5명이 결석해 출석자는 60명이었다.",
+        "goal": "작년 회원 수는 몇 명인가?",
+        "method": "회원은 결석자까지 60+5=65명이다. 작년 인원에 증가분을 더한 식을 세운다.",
+        "condition": "25% 늘었고 이 중 5명이 결석해 출석자는 60명이었다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b7d289a871fb9ca16af48ab647390831e2376c9e353db5e29bd9e4f9cb38aea8",
+      "sourceOrdinal": 43,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "재활용품 배출량을 지난달보다 15% 줄여 이번 달에는 170 kg을 배출했다."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "재활용품 배출량을 지난달보다 15% 줄여 이번 달에는 170 kg을 배출했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "지난달보다 몇 kg 줄었는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "지난달 배출량을 x kg이라 하면 0.85x=170이므로 x=200이다. 줄어든 양은 200−170=30 kg이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준량을 복원하고 이번 달 양을 뺀다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "지난달 배출량을 x kg이라 하면 0.85x=170이므로 x=200이다. 줄어든 양은 200−170=30 kg이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준량을 복원하고 이번 달 양을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "증가감소",
+            "src": "stem",
+            "quote": "재활용품 배출량을 지난달보다 15% 줄여 이번 달에는 170 kg을 배출했다. 지난달보다 몇 kg 줄었는가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7fabb6bdab0c92c3052b6dd049a2e7bd15e177e7f3e803373cac87ec52ffda58"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "091630dfb38408599f6dc5da60a159a2610ebbbe218022846d5daa41983ee46f"
+        }
+      ],
+      "reasons": {
+        "given": "재활용품 배출량을 지난달보다 15% 줄여 이번 달에는 170 kg을 배출했다.",
+        "goal": "지난달보다 몇 kg 줄었는가?",
+        "method": "기준량을 복원하고 이번 달 양을 뺀다.",
+        "condition": "증가율과 감소율은 변하기 전 수량을 기준으로 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_06d8b27e21a892595f663b4732430db97ca534af2d31359b9340c362a994527d",
+      "sourceOrdinal": 44,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "원래 있던 도서의 10%를 기증한 후 새 책 35권을 들였더니 305권이 되었다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "원래 있던 도서의 10%를 기증한 후 새 책 35권을 들였더니 305권이 되었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "처음에 있던 책은 몇 권인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "처음 x권이라 하면 0.9x+35=305이다. 0.9x=270이므로 x=300이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기증 직후 남은 양에 새 책 수를 더한다."
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "처음 x권이라 하면 0.9x+35=305이다. 0.9x=270이므로 x=300이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기증 직후 남은 양에 새 책 수를 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "원래 있던 도서의 10%를 기증한 후 새 책 35권을 들였더니 305권이 되었다. 처음에 있던 책은 몇 권인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "75b8efc17d79c935ad8e843b8493bb63aad7164686b2452f4d2b3340a8e24d32"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7deed0a2b8ec50bf2751e4629712be68ad1af5b7e67be2765f7f76de5db11253"
+        }
+      ],
+      "reasons": {
+        "given": "원래 있던 도서의 10%를 기증한 후 새 책 35권을 들였더니 305권이 되었다.",
+        "goal": "처음에 있던 책은 몇 권인가?",
+        "method": "기증 직후 남은 양에 새 책 수를 더한다.",
+        "condition": "증가율과 감소율은 변하기 전 수량을 기준으로 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b16dae4e4c91c1c78d926408fd0bd2316661d323222d25bf7f566bdd0cf6c7ee",
+      "sourceOrdinal": 45,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "어떤 학교의 학생 수가 첫해에 20% 늘고 다음 해에는 그때의 인원에서 10% 줄었다. 처음보다 32명 많아졌다."
+          },
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "어떤 학교의 학생 수가 첫해에 20% 늘고 다음 해에는 그때의 인원에서 10% 줄었다. 처음보다 32명 많아졌다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "처음 인원은 몇 명인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "처음을 x명이라 하면 첫해 뒤 1.2x명, 다음 해 뒤 0.9×1.2x명이다. 1.08x=x+32에서 0.08x=32이므로 x=400이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 인원에 첫해의 배율 1.2와 다음 해의 배율 0.9를 차례로 곱한 뒤 처음 인원과의 차를 이용한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "처음을 x명이라 하면 첫해 뒤 1.2x명, 다음 해 뒤 0.9×1.2x명이다. 1.08x=x+32에서 0.08x=32이므로 x=400이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 인원에 첫해의 배율 1.2와 다음 해의 배율 0.9를 차례로 곱한 뒤 처음 인원과의 차를 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "어떤 학교의 학생 수가 첫해에 20% 늘고 다음 해에는 그때의 인원에서 10% 줄었다. 처음보다 32명 많아졌다. 처음 인원은 몇 명인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6f05290518e529bdb698b077107d56c7e069b7633ee71347c014491af7a2ac9d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5e80e9588f71490d32a94aec0bb7a41746269612ef663c7ff7e191243a9bce74"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 학교의 학생 수가 첫해에 20% 늘고 다음 해에는 그때의 인원에서 10% 줄었다. 처음보다 32명 많아졌다.",
+        "goal": "처음 인원은 몇 명인가?",
+        "method": "처음 인원에 첫해의 배율 1.2와 다음 해의 배율 0.9를 차례로 곱한 뒤 처음 인원과의 차를 이용한다.",
+        "condition": "증가율과 감소율은 변하기 전 수량을 기준으로 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_207e826661f8b1e7536c0c1fae436eccb33fe75cbab7bd622e28f45cd0f60565",
+      "sourceOrdinal": 46,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "작년 A반과 B반의 책은 모두 200권이었다. 올해는 작년보다 A반은 20% 늘고 B반은 10% 줄어 두 반을 합쳐 10권 늘었다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "작년 A반과 B반의 책은 모두 200권이었다. 올해는 작년보다 A반은 20% 늘고 B반은 10% 줄어 두 반을 합쳐 10권 늘었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "작년 A반의 책은 몇 권인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "작년 A반의 책을 x권이라 하면 0.2x−0.1(200−x)=10이다. 0.3x=30이므로 x=100이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 증가량을 두 집단의 증감량으로 나타낸다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "작년 A반의 책을 x권이라 하면 0.2x−0.1(200−x)=10이다. 0.3x=30이므로 x=100이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 증가량을 두 집단의 증감량으로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "작년 A반과 B반의 책은 모두 200권이었다. 올해는 작년보다 A반은 20% 늘고 B반은 10% 줄어 두 반을 합쳐 10권 늘었다. 작년 A반의 책은 몇 권인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8e53d85fb3cf122695a2e5718752d73670f9afd03fb98c332bf1d2240bae23e0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ccc06c01494938fd26dfa5320682d57f61adf1e77f2a4fba66451cc7e262e992"
+        }
+      ],
+      "reasons": {
+        "given": "작년 A반과 B반의 책은 모두 200권이었다. 올해는 작년보다 A반은 20% 늘고 B반은 10% 줄어 두 반을 합쳐 10권 늘었다.",
+        "goal": "작년 A반의 책은 몇 권인가?",
+        "method": "전체 증가량을 두 집단의 증감량으로 나타낸다.",
+        "condition": "각 변화율은 해당 집단의 변화 전 수량에 적용한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b55fc07cb4a9dd927ccafcd5ec29ba3ae5d5c693cfea15d5182048c07cc3fa29",
+      "sourceOrdinal": 47,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "작년 A반과 B반의 책은 모두 300권이었다. 올해는 작년보다 A반은 15% 늘고 B반은 5% 줄어 두 반을 합친 책의 수가 3% 증가했다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "작년 A반과 B반의 책은 모두 300권이었다. 올해는 작년보다 A반은 15% 늘고 B반은 5% 줄어 두 반을 합친 책의 수가 3% 증가했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "작년 A반의 책은 몇 권인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "전체 증가량은 300×0.03=9권이다. 작년 A반의 책이 x권이면 0.15x−0.05(300−x)=9이다. 0.2x=24이므로 x=120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 증가량은 300×0.03=9권이다. 전체 증가량을 두 집단의 증감량으로 나타낸다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "전체 증가량은 300×0.03=9권이다. 작년 A반의 책이 x권이면 0.15x−0.05(300−x)=9이다. 0.2x=24이므로 x=120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 증가량은 300×0.03=9권이다. 전체 증가량을 두 집단의 증감량으로 나타낸다."
+          },
+          {
+            "term": "비율",
+            "src": "solution",
+            "quote": "전체 증가량은 300×0.03=9권이다. 작년 A반의 책이 x권이면 0.15x−0.05(300−x)=9이다. 0.2x=24이므로 x=120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 증가량은 300×0.03=9권이다. 전체 증가량을 두 집단의 증감량으로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "두 반을 합친 책의 수가 3% 증가했다."
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "두 반을 합친 책의 수가 3% 증가했다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bdfd1d1f8930ab82797e13c2fbb4f025c1c30b874f3fdde6d5a291a5ed3d7081"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4343f218504604c4907b841d3560b126780b23e7cefb3294dc7c6afd15594c02"
+        }
+      ],
+      "reasons": {
+        "given": "작년 A반과 B반의 책은 모두 300권이었다. 올해는 작년보다 A반은 15% 늘고 B반은 5% 줄어 두 반을 합친 책의 수가 3% 증가했다.",
+        "goal": "작년 A반의 책은 몇 권인가?",
+        "method": "전체 증가량은 300×0.03=9권이다. 전체 증가량을 두 집단의 증감량으로 나타낸다.",
+        "condition": "두 반을 합친 책의 수가 3% 증가했다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0337fa2ceaa90f8cf113018232632a03726a431ca5b2e73d89055efa30aaeeb6",
+      "sourceOrdinal": 48,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "두 모둠이 지난주에 만든 종이꽃은 총 180개였다. 이번 주에는 첫 모둠은 10%, 둘째 모둠은 25% 더 만들어 총 216개였다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "두 모둠이 지난주에 만든 종이꽃은 총 180개였다. 이번 주에는 첫 모둠은 10%, 둘째 모둠은 25% 더 만들어 총 216개였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "지난주 둘째 모둠은 몇 개를 만들었는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "지난주 둘째 모둠이 x개를 만들었다면 1.1(180−x)+1.25x=216이다. 198+0.15x=216에서 x=120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 집단의 새 수량을 더해 전체와 비교한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "지난주 둘째 모둠이 x개를 만들었다면 1.1(180−x)+1.25x=216이다. 198+0.15x=216에서 x=120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 집단의 새 수량을 더해 전체와 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "증가감소",
+            "src": "stem",
+            "quote": "두 모둠이 지난주에 만든 종이꽃은 총 180개였다. 이번 주에는 첫 모둠은 10%, 둘째 모둠은 25% 더 만들어 총 216개였다. 지난주 둘째 모둠은 몇 개를 만들었는가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6711994a772bfc7135dd43e38275be0048cfa84448d44ce8fb54825187d9dfe2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "49d5846aca78e05254bbd020af5555af00f07648e9ecac691da00dad62db0b3c"
+        }
+      ],
+      "reasons": {
+        "given": "두 모둠이 지난주에 만든 종이꽃은 총 180개였다. 이번 주에는 첫 모둠은 10%, 둘째 모둠은 25% 더 만들어 총 216개였다.",
+        "goal": "지난주 둘째 모둠은 몇 개를 만들었는가?",
+        "method": "두 집단의 새 수량을 더해 전체와 비교한다.",
+        "condition": "각 변화율은 해당 집단의 변화 전 수량에 적용한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2a822c1d3f09181170f13e5bf53d76bb395c142254073979fd2ee01dedebabaf",
+      "sourceOrdinal": 49,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "두 농장이 어제 수확한 감자는 모두 350 kg이었다. 오늘은 어제보다 첫 농장은 20% 줄고 둘째 농장은 10% 늘었는데 전체 수확량은 같았다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 농장이 어제 수확한 감자는 모두 350 kg이었다. 오늘은 어제보다 첫 농장은 20% 줄고 둘째 농장은 10% 늘었는데 전체 수확량은 같았다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "오늘 첫 농장의 수확량은 몇 kg인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "어제 첫 농장이 x kg이면 0.2x=0.1(350−x)이다. 3x=350이므로 오늘은 0.8×350/3=280/3 kg이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "증가량과 감소량을 같게 놓고 오늘 양을 구한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "어제 첫 농장이 x kg이면 0.2x=0.1(350−x)이다. 3x=350이므로 오늘은 0.8×350/3=280/3 kg이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "증가량과 감소량을 같게 놓고 오늘 양을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "두 농장이 어제 수확한 감자는 모두 350 kg이었다. 오늘은 어제보다 첫 농장은 20% 줄고 둘째 농장은 10% 늘었는데 전체 수확량은 같았다. 오늘 첫 농장의 수확량은 몇 kg인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e83c07c5007af100c0d19c2766f0f8c472475456d170b986254f7c83be298eb2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f3e5168ffac090931f77b845758db9a2725706d69ef716db5d82125e2c6a3ff1"
+        }
+      ],
+      "reasons": {
+        "given": "두 농장이 어제 수확한 감자는 모두 350 kg이었다. 오늘은 어제보다 첫 농장은 20% 줄고 둘째 농장은 10% 늘었는데 전체 수확량은 같았다.",
+        "goal": "오늘 첫 농장의 수확량은 몇 kg인가?",
+        "method": "증가량과 감소량을 같게 놓고 오늘 양을 구한다.",
+        "condition": "각 변화율은 해당 집단의 변화 전 수량에 적용한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ba3e85bd75a8a1ab9b8486d5eb48bd120366e3952eb64214d87c8cf7d698583b",
+      "sourceOrdinal": 50,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "작년 두 행사 참가자는 합하여 500명이었다. 올해는 첫 행사가 10% 늘고 둘째 행사가 20% 줄었다. 올해 두 행사의 참가자 수의 비는 첫째와 둘째 순으로 11∶12이다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "작년 두 행사 참가자는 합하여 500명이었다. 올해는 첫 행사가 10% 늘고 둘째 행사가 20% 줄었다. 올해 두 행사의 참가자 수의 비는 첫째와 둘째 순으로 11∶12이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "올해 두 행사의 참가자 수의 합은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "작년 첫 행사를 x명이라 하면 올해는 1.1x명과 0.8(500−x)명이다. 12×1.1x=11×0.8(500−x)에서 22x=4400이므로 x=200이다. 올해는 220+240=460명이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "증감 후의 두 수로 비례식을 세우고 합을 구한다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "작년 첫 행사를 x명이라 하면 올해는 1.1x명과 0.8(500−x)명이다. 12×1.1x=11×0.8(500−x)에서 22x=4400이므로 x=200이다. 올해는 220+240=460명이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "증감 후의 두 수로 비례식을 세우고 합을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변화량",
+            "src": "stem",
+            "quote": "작년 두 행사 참가자는 합하여 500명이었다. 올해는 첫 행사가 10% 늘고 둘째 행사가 20% 줄었다. 올해 두 행사의 참가자 수의 비는 첫째와 둘째 순으로 11∶12이다. 올해 두 행사의 참가자 수의 합은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "953f09a750d421c898be4e6e3c213cc6a5f618eafa1d52b298b379c0d1779651"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "871e33989dfba2824bc120b044b5f843deda0ff6a60ad7c22ce2df04d7bba503"
+        }
+      ],
+      "reasons": {
+        "given": "작년 두 행사 참가자는 합하여 500명이었다. 올해는 첫 행사가 10% 늘고 둘째 행사가 20% 줄었다. 올해 두 행사의 참가자 수의 비는 첫째와 둘째 순으로 11∶12이다.",
+        "goal": "올해 두 행사의 참가자 수의 합은 얼마인가?",
+        "method": "증감 후의 두 수로 비례식을 세우고 합을 구한다.",
+        "condition": "각 변화율은 해당 집단의 변화 전 수량에 적용한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 50,
+    "fail": 0,
+    "warn": [
+      "#22 same 4-slot set as #21",
+      "#42 same 4-slot set as #41",
+      "#47 same 4-slot set as #46"
+    ]
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m11mid",
+    "sampled": [
+      22,
+      42,
+      47
+    ],
+    "at": "2026-12-16",
+    "notes": "22번 부호와 절댓값, 42번 출석자와 결석자 합계, 47번 집단별 증감량을 이용한 식의 근거를 확인했다. 22번 given에 양수도 함께 담으면 더 구체적이다."
+  }
+}

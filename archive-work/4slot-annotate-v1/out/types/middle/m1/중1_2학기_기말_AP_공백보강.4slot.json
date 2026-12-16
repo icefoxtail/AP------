@@ -1,0 +1,3190 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "types/middle/m1/중1_2학기_기말_AP_공백보강.js",
+  "sourceGitBlobSha": "fc208f1e12e20dd11d93ec8570d00695f3685640",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m12final",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_1d1f46547c562b44f2b5ff00bd9a15303466f729a4e0ef5d73bc6bc3eb996120",
+      "sourceOrdinal": 1,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정팔면체",
+            "src": "stem",
+            "quote": "정팔면체의 여덟 면은 모두 정삼각형이다."
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "정팔면체의 여덟 면은 모두 정삼각형이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "모서리는 모두 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "면별로 세면 8×3=24번이고 각 모서리는 두 면에 속하므로 24÷2=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "면의 변 수의 합을 반으로 나눈다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "면별로 세면 8×3=24번이고 각 모서리는 두 면에 속하므로 24÷2=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "면의 변 수의 합을 반으로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "정팔면체의 여덟 면은 모두 정삼각형이다. 모서리는 모두 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3e3f0943affe14791a93b5fca39231e7a6646fa01b40db9847434b26e7f668ab"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bb63fb4865abcd00a3dd00bd89571dfb14a798c8965f1be2a1a479d165d4439e"
+        }
+      ],
+      "reasons": {
+        "given": "정팔면체의 여덟 면은 모두 정삼각형이다.",
+        "goal": "모서리는 모두 몇 개인가?",
+        "method": "면의 변 수의 합을 반으로 나눈다.",
+        "condition": "한 모서리가 두 면에 속한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1e10bc4a80c5efdc727b1da5591c373146fcd5fbe5a96edd5b5567f10061380a",
+      "sourceOrdinal": 2,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "어떤 정다면체는 모든 면이 정삼각형이다. 서로 마주 보는 두 면을 제외한 나머지가 18개이다."
+          },
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "어떤 정다면체는 모든 면이 정삼각형이다. 서로 마주 보는 두 면을 제외한 나머지가 18개이다."
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "어떤 정다면체는 모든 면이 정삼각형이다. 서로 마주 보는 두 면을 제외한 나머지가 18개이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "모서리는 모두 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "두 면을 더하면 전체는 20면이다. 면별로 세면 20×3=60번이고 각 모서리는 두 면에 속하므로 60÷2=30개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 면을 더하면 전체는 20면이다. 면의 변 수의 합을 반으로 나눈다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "두 면을 더하면 전체는 20면이다. 면별로 세면 20×3=60번이고 각 모서리는 두 면에 속하므로 60÷2=30개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 면을 더하면 전체는 20면이다. 면의 변 수의 합을 반으로 나눈다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "두 면을 더하면 전체는 20면이다. 면별로 세면 20×3=60번이고 각 모서리는 두 면에 속하므로 60÷2=30개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 면을 더하면 전체는 20면이다. 면의 변 수의 합을 반으로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "어떤 정다면체는 모든 면이 정삼각형이다. 서로 마주 보는 두 면을 제외한 나머지가 18개이다. 모서리는 모두 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e4762ed3b81075bba504ed7ac40562127397ce9aab5a75efd03feabd9d7496cc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7448e148b66b35904d329c02497089776e0246e1eb613fee8472ab1f1e12d807"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 정다면체는 모든 면이 정삼각형이다. 서로 마주 보는 두 면을 제외한 나머지가 18개이다.",
+        "goal": "모서리는 모두 몇 개인가?",
+        "method": "두 면을 더하면 전체는 20면이다. 면의 변 수의 합을 반으로 나눈다.",
+        "condition": "마주 보는 두 면 제외."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3331f662ee2b1d98ea3ee03df009afde8cc231c74cf7a55fc82bd7dd8591635d",
+      "sourceOrdinal": 3,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "모서리가 30개인 정다면체의 각 면은 정오각형이다."
+          },
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "모서리가 30개인 정다면체의 각 면은 정오각형이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "면은 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "모서리마다 두 면에서 한 번씩 세면 60번이다. 면마다 다섯 번이므로 60÷5=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모서리 수의 두 배를 한 면의 변 수로 나눈다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "모서리마다 두 면에서 한 번씩 세면 60번이다. 면마다 다섯 번이므로 60÷5=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모서리 수의 두 배를 한 면의 변 수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정오각형",
+            "src": "stem",
+            "quote": "모서리가 30개인 정다면체의 각 면은 정오각형이다. 면은 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "989a958d69ec638344b1eac3bfc7000ef5b010b1a83e146617b3ea0e2afed2aa"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8f98edf941926507c9e3a5f27a90d6feac8c20483629a14ba79fbcb51554893c"
+        }
+      ],
+      "reasons": {
+        "given": "모서리가 30개인 정다면체의 각 면은 정오각형이다.",
+        "goal": "면은 몇 개인가?",
+        "method": "모서리 수의 두 배를 한 면의 변 수로 나눈다.",
+        "condition": "각 면의 변은 다섯 개다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f8e7670cdd70ac60c43c94b8ca4b327c201f6df29ade4a6544a8d4b3af60deac",
+      "sourceOrdinal": 4,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "어떤 정다면체의 면은 6개이고 모서리는 12개이다."
+          },
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "어떤 정다면체의 면은 6개이고 모서리는 12개이다."
+          },
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "어떤 정다면체의 면은 6개이고 모서리는 12개이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "한 면은 어떤 정다각형인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "한 면의 변 수는 12×2÷6=4이다. 네 변을 가진 정다각형은 정사각형이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 면에 속하는 모서리 수를 구한다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "한 면의 변 수는 12×2÷6=4이다. 네 변을 가진 정다각형은 정사각형이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 면에 속하는 모서리 수를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "합동",
+            "src": "stem",
+            "quote": "어떤 정다면체의 면은 6개이고 모서리는 12개이다. 한 면은 어떤 정다각형인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b8a3c61b3615a3a40c0aab4c6323f67fec729c994ac660a9136c8234b0d8192c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6eb9c07a4dc95207bab2929e5a58942c896be4cd6bb1409140d458d93a712117"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 정다면체의 면은 6개이고 모서리는 12개이다.",
+        "goal": "한 면은 어떤 정다각형인가?",
+        "method": "한 면에 속하는 모서리 수를 구한다.",
+        "condition": "모든 면이 합동이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_769a5775b83eb950808bdc46af9a51b3656ec04aef8fcc11add28da41caf6e6e",
+      "sourceOrdinal": 5,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "삼각형으로만 이루어진 정다면체의 모서리 수는 면 수보다 4 크다."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형으로만 이루어진 정다면체의 모서리 수는 면 수보다 4 크다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "모서리와 면의 수의 합은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "면 수가 x이면 모서리는 3x÷2개이다. 3x÷2−x=4에서 x=8이다. 모서리는 12개이므로 합은 20이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모서리와 면의 차로 방정식을 세운다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "면 수가 x이면 모서리는 3x÷2개이다. 3x÷2−x=4에서 x=8이다. 모서리는 12개이므로 합은 20이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모서리와 면의 차로 방정식을 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "삼각형으로만 이루어진 정다면체의 모서리 수는 면 수보다 4 크다. 모서리와 면의 수의 합은 얼마인가?"
+          },
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "삼각형으로만 이루어진 정다면체의 모서리 수는 면 수보다 4 크다. 모서리와 면의 수의 합은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "52970fd843db5dfbb161454efda6d6d073dfb858552c33bb3f2bc8fa0706b02d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e46586ae42c2830b1bd69ddc3128ab127ba7c9bafc3d1e1a9080ff2a18a9516b"
+        }
+      ],
+      "reasons": {
+        "given": "삼각형으로만 이루어진 정다면체의 모서리 수는 면 수보다 4 크다.",
+        "goal": "모서리와 면의 수의 합은 얼마인가?",
+        "method": "모서리와 면의 차로 방정식을 세운다.",
+        "condition": "모서리는 두 면이 공유한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_997f50986980d18d0b94dfbc01f91cd7b0cb9e7819bb24cd15ff3321b304c50c",
+      "sourceOrdinal": 6,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정팔면체",
+            "src": "stem",
+            "quote": "정팔면체는 정삼각형 8개로 이루어지며 한 꼭짓점에 네 면이 모인다."
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "정팔면체는 정삼각형 8개로 이루어지며 한 꼭짓점에 네 면이 모인다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "꼭짓점은 모두 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "면마다 꼭짓점을 세면 8×3=24번이다. 네 번씩 세었으므로 24÷4=6개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "면별 꼭짓점의 합을 겹친 횟수로 나눈다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "면마다 꼭짓점을 세면 8×3=24번이다. 네 번씩 세었으므로 24÷4=6개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "면별 꼭짓점의 합을 겹친 횟수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "정팔면체는 정삼각형 8개로 이루어지며 한 꼭짓점에 네 면이 모인다. 꼭짓점은 모두 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b8568a5fbd97f8e02413364149694b1a06ee7cb3980b21a3ba5bd9a3153b4144"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "005c2b51dee0d5cd9cad39a1c45c3fcf48b2bd0dcaa88c8dedeff89e5e8f7a74"
+        }
+      ],
+      "reasons": {
+        "given": "정팔면체는 정삼각형 8개로 이루어지며 한 꼭짓점에 네 면이 모인다.",
+        "goal": "꼭짓점은 모두 몇 개인가?",
+        "method": "면별 꼭짓점의 합을 겹친 횟수로 나눈다.",
+        "condition": "각 꼭짓점에는 네 면이 모인다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_cdbd49aef1862267bf9ea8bf6ece3380b8ef71ee83d3087f6931096eadd1de37",
+      "sourceOrdinal": 7,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "정삼각형 20개로 이루어진 정다면체가 있다. 한 꼭짓점에 모이는 면 중 한 면을 색칠하니 그 꼭짓점에 모인 나머지 면은 네 개였다."
+          },
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "정삼각형 20개로 이루어진 정다면체가 있다. 한 꼭짓점에 모이는 면 중 한 면을 색칠하니 그 꼭짓점에 모인 나머지 면은 네 개였다."
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "정삼각형 20개로 이루어진 정다면체가 있다. 한 꼭짓점에 모이는 면 중 한 면을 색칠하니 그 꼭짓점에 모인 나머지 면은 네 개였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "꼭짓점은 모두 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "기준 면도 포함해야 하므로 꼭짓점에 모이는 면은 4+1=5개이다. 면마다 꼭짓점을 세면 20×3=60번이다. 다섯 번씩 세었으므로 60÷5=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준 면도 포함해야 하므로 꼭짓점에 모이는 면은 4+1=5개이다. 면별 꼭짓점의 합을 겹친 횟수로 나눈다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "기준 면도 포함해야 하므로 꼭짓점에 모이는 면은 4+1=5개이다. 면마다 꼭짓점을 세면 20×3=60번이다. 다섯 번씩 세었으므로 60÷5=12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기준 면도 포함해야 하므로 꼭짓점에 모이는 면은 4+1=5개이다. 면별 꼭짓점의 합을 겹친 횟수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "정삼각형 20개로 이루어진 정다면체가 있다. 한 꼭짓점에 모이는 면 중 한 면을 색칠하니 그 꼭짓점에 모인 나머지 면은 네 개였다. 꼭짓점은 모두 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6ef67c4a1d152fdb942b9b0a3a03ba35a432072bc08beb40852da1f91a82a685"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a6886e09794345306cba4db394e66dffffa4b7d022e66c943465b49425065d93"
+        }
+      ],
+      "reasons": {
+        "given": "정삼각형 20개로 이루어진 정다면체가 있다. 한 꼭짓점에 모이는 면 중 한 면을 색칠하니 그 꼭짓점에 모인 나머지 면은 네 개였다.",
+        "goal": "꼭짓점은 모두 몇 개인가?",
+        "method": "기준 면도 포함해야 하므로 꼭짓점에 모이는 면은 4+1=5개이다. 면별 꼭짓점의 합을 겹친 횟수로 나눈다.",
+        "condition": "기준 면을 뺀 나머지 수."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_38c149eefcf81a6617e41091eab16a8b9f5f3c5a285ec1748500e9323a0cca47",
+      "sourceOrdinal": 8,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정오각형",
+            "src": "stem",
+            "quote": "정오각형 12개로 이루어진 정다면체에 꼭짓점이 20개 있다."
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "정오각형 12개로 이루어진 정다면체에 꼭짓점이 20개 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "한 꼭짓점에 몇 면이 모이는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "면마다 꼭짓점을 세면 12×5=60번이다. 20개에 고르게 모이므로 60÷20=3개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 횟수를 꼭짓점 수로 나눈다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "면마다 꼭짓점을 세면 12×5=60번이다. 20개에 고르게 모이므로 60÷20=3개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 횟수를 꼭짓점 수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "정오각형 12개로 이루어진 정다면체에 꼭짓점이 20개 있다. 한 꼭짓점에 몇 면이 모이는가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f5e4bb57bb227bf8fda602fc395db93bcf6fcf05d93f60eb93268ffc4ea728af"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "55dec94bad27f5de961a5b6a1a6ac307b69188b1525026d3dfd5898a35afd382"
+        }
+      ],
+      "reasons": {
+        "given": "정오각형 12개로 이루어진 정다면체에 꼭짓점이 20개 있다.",
+        "goal": "한 꼭짓점에 몇 면이 모이는가?",
+        "method": "전체 횟수를 꼭짓점 수로 나눈다.",
+        "condition": "면이 모이는 수가 일정하다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_aaa5445c7fc6c4c4262b685f23b1579c88e2c6ab5c6757acdce34f2bb6aaba21",
+      "sourceOrdinal": 9,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "정삼각형으로만 이루어진 정다면체에 꼭짓점이 12개 있다. 한 꼭짓점에는 다섯 면이 모인다."
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "정삼각형으로만 이루어진 정다면체에 꼭짓점이 12개 있다. 한 꼭짓점에는 다섯 면이 모인다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "면 수는 꼭짓점 수보다 몇 개 더 많은가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "면별로 센 꼭짓점의 총수는 12×5=60이다. 한 면당 세 개씩이므로 면은 20개이고 20−12=8개 더 많다.",
+            "evidenceType": "IMPLIED",
+            "justification": "면 수를 먼저 복원하고 차를 구한다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "면별로 센 꼭짓점의 총수는 12×5=60이다. 한 면당 세 개씩이므로 면은 20개이고 20−12=8개 더 많다.",
+            "evidenceType": "IMPLIED",
+            "justification": "면 수를 먼저 복원하고 차를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "정삼각형으로만 이루어진 정다면체에 꼭짓점이 12개 있다. 한 꼭짓점에는 다섯 면이 모인다. 면 수는 꼭짓점 수보다 몇 개 더 많은가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "311a143054166573e7b3c587dc8e5ac0c44b231b765731caf1358f9bb0d4cf85"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6b1a355695bf0308053f411e758df6c6c467db536433414fb1dd05dbad7a8fc9"
+        }
+      ],
+      "reasons": {
+        "given": "정삼각형으로만 이루어진 정다면체에 꼭짓점이 12개 있다. 한 꼭짓점에는 다섯 면이 모인다.",
+        "goal": "면 수는 꼭짓점 수보다 몇 개 더 많은가?",
+        "method": "면 수를 먼저 복원하고 차를 구한다.",
+        "condition": "한 면은 삼각형이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_abbacce0b9b4ff09fcf5865b2305de19aea6686982d62d6c2f8444b3e62dd08e",
+      "sourceOrdinal": 10,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "어떤 정다면체에서 꼭짓점마다 세 모서리가 만나고 면마다 모서리가 다섯 개이다. 모서리가 모두 30개이다."
+          },
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "어떤 정다면체에서 꼭짓점마다 세 모서리가 만나고 면마다 모서리가 다섯 개이다. 모서리가 모두 30개이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "꼭짓점의 수와 면의 수의 차를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "모서리의 끝은 60번 세어지고 꼭짓점은 60÷3=20개이다. 면별로 모서리를 세어도 60번이므로 면은 60÷5=12개이다. 차는 8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모서리의 양 끝과 양옆 면을 따로 센다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "모서리의 끝은 60번 세어지고 꼭짓점은 60÷3=20개이다. 면별로 모서리를 세어도 60번이므로 면은 60÷5=12개이다. 차는 8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모서리의 양 끝과 양옆 면을 따로 센다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "어떤 정다면체에서 꼭짓점마다 세 모서리가 만나고 면마다 모서리가 다섯 개이다. 모서리가 모두 30개이다. 꼭짓점의 수와 면의 수의 차를 구하시오."
+          },
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "어떤 정다면체에서 꼭짓점마다 세 모서리가 만나고 면마다 모서리가 다섯 개이다. 모서리가 모두 30개이다. 꼭짓점의 수와 면의 수의 차를 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7f5665df3d88d5d94f717eb492da89f30fe687e55d48c1ef2367e84301f88713"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b66501c09bf2f0fd4afd5e43071c6160ec966882f0be82c8845266dfda0c0f9a"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 정다면체에서 꼭짓점마다 세 모서리가 만나고 면마다 모서리가 다섯 개이다. 모서리가 모두 30개이다.",
+        "goal": "꼭짓점의 수와 면의 수의 차를 구하시오.",
+        "method": "모서리의 양 끝과 양옆 면을 따로 센다.",
+        "condition": "양쪽 끝과 양쪽 면을 각각 센다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9185852d4e33e1d8d72a646782e87c3b59538de9377fc4d22940ae87a05c7d66",
+      "sourceOrdinal": 11,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "두 직각변이 3 cm와 7 cm인 직각삼각형을 긴 직각변을 축으로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "두 직각변이 3 cm와 7 cm인 직각삼각형을 긴 직각변을 축으로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "원뿔",
+            "src": "solution",
+            "quote": "빗변이 원뿔의 옆면을 만들며 짧은 직각변 3 cm가 원형 밑면의 반지름이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축에 수직인 변과 빗변을 추적한다."
+          },
+          {
+            "term": "직각",
+            "src": "solution",
+            "quote": "빗변이 원뿔의 옆면을 만들며 짧은 직각변 3 cm가 원형 밑면의 반지름이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축에 수직인 변과 빗변을 추적한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "두 직각변이 3 cm와 7 cm인 직각삼각형을 긴 직각변을 축으로 한 바퀴 돌렸다. 생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "10b8f1cbb3e487ff94db2a89ba61509add58e4ead1aec4eb82d820c1e76aead8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "54d3bc533b69ef7e418afb36e50a2be0ad5d9b679c95a31cbade1ce8358c62b4"
+        }
+      ],
+      "reasons": {
+        "given": "두 직각변이 3 cm와 7 cm인 직각삼각형을 긴 직각변을 축으로 한 바퀴 돌렸다.",
+        "goal": "생긴 입체의 이름과 밑면 반지름을 쓰시오.",
+        "method": "축에 수직인 변과 빗변을 추적한다.",
+        "condition": "긴 직각변이 축이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1ddfe696f8cc8723409fa5dc32c5a661b548e0e9b2655e57dcfbc70eb45f733e",
+      "sourceOrdinal": 12,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 직각변의 합이 17 cm이고 차가 7 cm인 직각삼각형을 긴 직각변 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "두 직각변의 합이 17 cm이고 차가 7 cm인 직각삼각형을 긴 직각변 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "두 직각변의 합이 17 cm이고 차가 7 cm인 직각삼각형을 긴 직각변 둘레로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 빗변이 원뿔의 옆면을 만들며 짧은 직각변 5 cm가 원형 밑면의 반지름이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 축에 수직인 변과 빗변을 추적한다."
+          },
+          {
+            "term": "원뿔",
+            "src": "solution",
+            "quote": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 빗변이 원뿔의 옆면을 만들며 짧은 직각변 5 cm가 원형 밑면의 반지름이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 축에 수직인 변과 빗변을 추적한다."
+          },
+          {
+            "term": "직각",
+            "src": "solution",
+            "quote": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 빗변이 원뿔의 옆면을 만들며 짧은 직각변 5 cm가 원형 밑면의 반지름이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 축에 수직인 변과 빗변을 추적한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 직각변의 합이 17 cm이고 차가 7 cm인 직각삼각형을 긴 직각변 둘레로 한 바퀴 돌렸다. 생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          },
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "두 직각변의 합이 17 cm이고 차가 7 cm인 직각삼각형을 긴 직각변 둘레로 한 바퀴 돌렸다. 생긴 입체의 이름과 밑면 반지름을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "178c393c28191c2164f1741bc39c6a862b06dae0d1b59a6606375a1b04488062"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a71fad70d7e1019ef941f5606f8fc730eb5570a8fbf168c289b8073c3fd41863"
+        }
+      ],
+      "reasons": {
+        "given": "두 직각변의 합이 17 cm이고 차가 7 cm인 직각삼각형을 긴 직각변 둘레로 한 바퀴 돌렸다.",
+        "goal": "생긴 입체의 이름과 밑면 반지름을 쓰시오.",
+        "method": "두 길이는 (17+7)÷2=12(cm), (17−7)÷2=5(cm)이다. 축에 수직인 변과 빗변을 추적한다.",
+        "condition": "합과 차로 구성."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3c9e2dbd7dd0fbfad4879b5b1ab3044211294238016e52db7b684466cb8066b7",
+      "sourceOrdinal": 13,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "평행한 두 변의 길이가 4 cm, 9 cm인 직각사다리꼴을 두 평행변에 수직인 변 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "평행한 두 변의 길이가 4 cm, 9 cm인 직각사다리꼴을 두 평행변에 수직인 변 둘레로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "생긴 입체의 이름과 큰 밑면의 지름을 쓰시오."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "생긴 입체의 이름과 큰 밑면의 지름을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "두 평행변이 반지름 4 cm, 9 cm인 원을 만들고 비스듬한 변이 옆면을 만들어 원뿔대가 된다. 큰 지름은 2×9=18(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평행한 두 변이 만드는 원을 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "두 평행변이 반지름 4 cm, 9 cm인 원을 만들고 비스듬한 변이 옆면을 만들어 원뿔대가 된다. 큰 지름은 2×9=18(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평행한 두 변이 만드는 원을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "평행한 두 변의 길이가 4 cm, 9 cm인 직각사다리꼴을 두 평행변에 수직인 변 둘레로 한 바퀴 돌렸다. 생긴 입체의 이름과 큰 밑면의 지름을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f9bd8da3bd94cfb5d5bd32f38093b2a0a69ce24ce2410a6b54b7ac6ade65b0b9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "732b51c81246d6f7b3a6981bdac2fb054a93d8f0316b3d789f4b098e677bc70d"
+        }
+      ],
+      "reasons": {
+        "given": "평행한 두 변의 길이가 4 cm, 9 cm인 직각사다리꼴을 두 평행변에 수직인 변 둘레로 한 바퀴 돌렸다.",
+        "goal": "생긴 입체의 이름과 큰 밑면의 지름을 쓰시오.",
+        "method": "평행한 두 변이 만드는 원을 비교한다.",
+        "condition": "회전축은 평행변과 직각이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_16bc377cad826378817cc9c285a870d38c1d7e97a4d9eba994271bb9db4f4c1d",
+      "sourceOrdinal": 14,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "반지름이 7 cm인 반원을 지름 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "반지름이 7 cm인 반원을 지름 둘레로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "입체의 이름과 중심에서 표면까지의 거리를 쓰시오."
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "입체의 이름과 중심에서 표면까지의 거리를 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "반원호의 모든 점이 중심까지 거리 7 cm를 유지하며 돌기 때문에 반지름이 7 cm인 구가 된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중심과 호의 거리가 유지됨을 이용한다."
+          },
+          {
+            "term": "호",
+            "src": "solution",
+            "quote": "반원호의 모든 점이 중심까지 거리 7 cm를 유지하며 돌기 때문에 반지름이 7 cm인 구가 된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중심과 호의 거리가 유지됨을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "반지름이 7 cm인 반원을 지름 둘레로 한 바퀴 돌렸다. 입체의 이름과 중심에서 표면까지의 거리를 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ace77278395bf2ad98cb61007ff5f3556cfe81a601d53f8194e4d9df9bf8b35a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "60128e8d0c26801b8eff46e53939641846b5bc2558bfdd3fc5ca30185ad9f6d2"
+        }
+      ],
+      "reasons": {
+        "given": "반지름이 7 cm인 반원을 지름 둘레로 한 바퀴 돌렸다.",
+        "goal": "입체의 이름과 중심에서 표면까지의 거리를 쓰시오.",
+        "method": "중심과 호의 거리가 유지됨을 이용한다.",
+        "condition": "지름이 축이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4a7dc54ec1d8c835e5d112c0106c962044670192c9c82418188992c583f23a51",
+      "sourceOrdinal": 15,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형의 꼭짓점에서 빗변에 내린 수선의 발이 빗변을 길이 4 cm, 9 cm인 두 선분으로 나눈다. 수선을 내린 꼭짓점은 직각인 꼭짓점이다. 빗변을 축으로 한 바퀴 돌린다."
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "직각삼각형의 꼭짓점에서 빗변에 내린 수선의 발이 빗변을 길이 4 cm, 9 cm인 두 선분으로 나눈다. 수선을 내린 꼭짓점은 직각인 꼭짓점이다. 빗변을 축으로 한 바퀴 돌린다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "생긴 입체를 밑면끼리 붙인 두 입체로 볼 때 두 입체의 공통된 이름과 높이의 차를 쓰시오."
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "생긴 입체를 밑면끼리 붙인 두 입체로 볼 때 두 입체의 공통된 이름과 높이의 차를 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분할",
+            "src": "solution",
+            "quote": "수선으로 나뉜 각 직각삼각형이 원뿔을 만든다. 수선이 공통 밑면의 반지름이고 높이는 4 cm와 9 cm이므로 차는 5 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수선으로 나뉜 두 도형을 따로 회전한다."
+          },
+          {
+            "term": "원뿔",
+            "src": "solution",
+            "quote": "수선으로 나뉜 각 직각삼각형이 원뿔을 만든다. 수선이 공통 밑면의 반지름이고 높이는 4 cm와 9 cm이므로 차는 5 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수선으로 나뉜 두 도형을 따로 회전한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "직각삼각형의 꼭짓점에서 빗변에 내린 수선의 발이 빗변을 길이 4 cm, 9 cm인 두 선분으로 나눈다. 수선을 내린 꼭짓점은 직각인 꼭짓점이다. 빗변을 축으로 한 바퀴 돌린다. 생긴 입체를 밑면끼리 붙인 두 입체로 볼 때 두 입체의 공통된 이름과 높이의 차를 쓰시오."
+          },
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "직각삼각형의 꼭짓점에서 빗변에 내린 수선의 발이 빗변을 길이 4 cm, 9 cm인 두 선분으로 나눈다. 수선을 내린 꼭짓점은 직각인 꼭짓점이다. 빗변을 축으로 한 바퀴 돌린다. 생긴 입체를 밑면끼리 붙인 두 입체로 볼 때 두 입체의 공통된 이름과 높이의 차를 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "edd057e624ce623dbe173a6b896cd656fcadaefc0122767d41129a76905eb6ba"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4136a785834f2fad4c8c21dc307f777f04264b75b0f660f2137c5ddf937c9877"
+        }
+      ],
+      "reasons": {
+        "given": "직각삼각형의 꼭짓점에서 빗변에 내린 수선의 발이 빗변을 길이 4 cm, 9 cm인 두 선분으로 나눈다. 수선을 내린 꼭짓점은 직각인 꼭짓점이다. 빗변을 축으로 한 바퀴 돌린다.",
+        "goal": "생긴 입체를 밑면끼리 붙인 두 입체로 볼 때 두 입체의 공통된 이름과 높이의 차를 쓰시오.",
+        "method": "수선으로 나뉜 두 도형을 따로 회전한다.",
+        "condition": "축은 빗변이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0ad90356a07887304a32cd14a4448df5f36f08f6f37225a5544327fe882db594",
+      "sourceOrdinal": 16,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "가로 6 cm, 세로 10 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "가로 6 cm, 세로 10 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "입체의 이름과 밑면의 지름을 쓰시오."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "입체의 이름과 밑면의 지름을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "가로변이 반지름 6 cm인 원을 만들고 세로변은 원기둥의 옆면을 만든다. 지름은 12 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축에서 가장 먼 변까지의 거리를 찾는다."
+          },
+          {
+            "term": "원기둥",
+            "src": "solution",
+            "quote": "가로변이 반지름 6 cm인 원을 만들고 세로변은 원기둥의 옆면을 만든다. 지름은 12 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축에서 가장 먼 변까지의 거리를 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "가로 6 cm, 세로 10 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다. 입체의 이름과 밑면의 지름을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a26121198264117af0ead8d76857d7de8a92636dc7a9a2c0d4b42112352c1e96"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "44b57561c38379fb10bdfbb053a8f428686581e5e203a4e0cec13dcbbbbcc4ab"
+        }
+      ],
+      "reasons": {
+        "given": "가로 6 cm, 세로 10 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다.",
+        "goal": "입체의 이름과 밑면의 지름을 쓰시오.",
+        "method": "축에서 가장 먼 변까지의 거리를 찾는다.",
+        "condition": "한 세로변이 축이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_18b6bb75ea4561acea2e91d38a70bdd61c96918fd8fe5d8dc771ec5e924311f4",
+      "sourceOrdinal": 17,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "둘레가 46 cm이고 세로가 14 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "둘레가 46 cm이고 세로가 14 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "둘레가 46 cm이고 세로가 14 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "입체의 이름과 밑면의 지름을 쓰시오."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "입체의 이름과 밑면의 지름을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "가로는 46÷2−14=9(cm)이다. 가로변이 반지름 9 cm인 원을 만들고 세로변은 원기둥의 옆면을 만든다. 지름은 18 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로는 46÷2−14=9(cm)이다. 축에서 가장 먼 변까지의 거리를 찾는다."
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "가로는 46÷2−14=9(cm)이다. 가로변이 반지름 9 cm인 원을 만들고 세로변은 원기둥의 옆면을 만든다. 지름은 18 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로는 46÷2−14=9(cm)이다. 축에서 가장 먼 변까지의 거리를 찾는다."
+          },
+          {
+            "term": "원기둥",
+            "src": "solution",
+            "quote": "가로는 46÷2−14=9(cm)이다. 가로변이 반지름 9 cm인 원을 만들고 세로변은 원기둥의 옆면을 만든다. 지름은 18 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로는 46÷2−14=9(cm)이다. 축에서 가장 먼 변까지의 거리를 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "둘레가 46 cm이고 세로가 14 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다. 입체의 이름과 밑면의 지름을 쓰시오."
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "둘레가 46 cm이고 세로가 14 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다. 입체의 이름과 밑면의 지름을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "79833cddde0131a6bed3e202b32e4d072d0c93e3a31ee1c9bdd635504215ec95"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c3763693ed4a67a60f6dfea47f7c4c973d0f082730bb8aa5f81a9939061e4e4e"
+        }
+      ],
+      "reasons": {
+        "given": "둘레가 46 cm이고 세로가 14 cm인 직사각형을 한 세로변 둘레로 한 바퀴 돌렸다.",
+        "goal": "입체의 이름과 밑면의 지름을 쓰시오.",
+        "method": "가로는 46÷2−14=9(cm)이다. 축에서 가장 먼 변까지의 거리를 찾는다.",
+        "condition": "둘레로 가로 결정."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_450af72db0c7c0769f6254cd4ec2f3aa0b92640c340c4798ec4322b1202debc8",
+      "sourceOrdinal": 18,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "가로 12 cm, 세로 8 cm인 직사각형을 두 가로변의 중점을 잇는 직선 둘레로 한 바퀴 돌렸다."
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "가로 12 cm, 세로 8 cm인 직사각형을 두 가로변의 중점을 잇는 직선 둘레로 한 바퀴 돌렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "생긴 원기둥의 반지름과 높이를 차례로 쓰시오."
+          },
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "생긴 원기둥의 반지름과 높이를 차례로 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분할",
+            "src": "solution",
+            "quote": "축이 가로변을 반으로 나누므로 반지름은 12÷2=6(cm)이다. 세로변 길이 8 cm가 높이이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축이 가로변을 나눈 길이를 구한다."
+          },
+          {
+            "term": "길이",
+            "src": "solution",
+            "quote": "축이 가로변을 반으로 나누므로 반지름은 12÷2=6(cm)이다. 세로변 길이 8 cm가 높이이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축이 가로변을 나눈 길이를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "원기둥",
+            "src": "stem",
+            "quote": "가로 12 cm, 세로 8 cm인 직사각형을 두 가로변의 중점을 잇는 직선 둘레로 한 바퀴 돌렸다. 생긴 원기둥의 반지름과 높이를 차례로 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "35122fb6c78da2bd5ef73986a3ac576df77818f206dbbca3f95a20bccc1b1797"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "30b37eb5cd9c0958b29851685dd53ededd82e6a5002acd26d47455df05ded4f0"
+        }
+      ],
+      "reasons": {
+        "given": "가로 12 cm, 세로 8 cm인 직사각형을 두 가로변의 중점을 잇는 직선 둘레로 한 바퀴 돌렸다.",
+        "goal": "생긴 원기둥의 반지름과 높이를 차례로 쓰시오.",
+        "method": "축이 가로변을 나눈 길이를 구한다.",
+        "condition": "축이 직사각형 안을 지난다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0914d412e89e0a6ddb2a4840daeec96a0343fc01c6cadcf8d6e1a540861abf68",
+      "sourceOrdinal": 19,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "가로 4 cm, 세로 7 cm인 직사각형 바깥에 세로변과 평행한 축이 있다. 축과 가까운 세로변의 거리는 2 cm이다. 한 바퀴 돌려 속이 빈 입체를 만들었다."
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "가로 4 cm, 세로 7 cm인 직사각형 바깥에 세로변과 평행한 축이 있다. 축과 가까운 세로변의 거리는 2 cm이다. 한 바퀴 돌려 속이 빈 입체를 만들었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "안쪽과 바깥쪽 옆면의 반지름을 차례로 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "가까운 변이 반지름 2 cm인 안쪽 면을 만든다. 먼 변까지의 거리는 2+4=6(cm)이므로 바깥 반지름은 6 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양쪽 세로변에서 축까지 거리를 구한다."
+          },
+          {
+            "term": "회전체",
+            "src": "solution",
+            "quote": "가까운 변이 반지름 2 cm인 안쪽 면을 만든다. 먼 변까지의 거리는 2+4=6(cm)이므로 바깥 반지름은 6 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양쪽 세로변에서 축까지 거리를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "가로 4 cm, 세로 7 cm인 직사각형 바깥에 세로변과 평행한 축이 있다. 축과 가까운 세로변의 거리는 2 cm이다. 한 바퀴 돌려 속이 빈 입체를 만들었다. 안쪽과 바깥쪽 옆면의 반지름을 차례로 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1cc956cad555d2c67a2544087ec7471928198fc06d960c557a6d45a79a26d235"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ee0fbc359c0fe72deaf2fc0a320e6dcb0e414083be14ef15b29bb07c64e29a4a"
+        }
+      ],
+      "reasons": {
+        "given": "가로 4 cm, 세로 7 cm인 직사각형 바깥에 세로변과 평행한 축이 있다. 축과 가까운 세로변의 거리는 2 cm이다. 한 바퀴 돌려 속이 빈 입체를 만들었다.",
+        "goal": "안쪽과 바깥쪽 옆면의 반지름을 차례로 쓰시오.",
+        "method": "양쪽 세로변에서 축까지 거리를 구한다.",
+        "condition": "축은 직사각형 밖에 있다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_485f5820f2ba751696c3dbd9287e545bf6813d9d86f4283a4ac8c755ba8eb987",
+      "sourceOrdinal": 20,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "가로 15 cm, 세로 6 cm인 직사각형의 한 가로변을 4∶1로 나누는 점을 지나고 세로변과 평행한 직선을 회전축으로 하여 한 바퀴 돌린다."
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "가로 15 cm, 세로 6 cm인 직사각형의 한 가로변을 4∶1로 나누는 점을 지나고 세로변과 평행한 직선을 회전축으로 하여 한 바퀴 돌린다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "생긴 원기둥의 밑면 지름을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "축 양쪽 길이는 15×4/5=12(cm), 15×1/5=3(cm)이다. 작은 쪽이 만드는 부분은 큰 쪽에 포함된다. 반지름은 12 cm이고 지름은 24 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양쪽 길이를 비례배분해 큰 쪽을 고른다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "축 양쪽 길이는 15×4/5=12(cm), 15×1/5=3(cm)이다. 작은 쪽이 만드는 부분은 큰 쪽에 포함된다. 반지름은 12 cm이고 지름은 24 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양쪽 길이를 비례배분해 큰 쪽을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "가로 15 cm, 세로 6 cm인 직사각형의 한 가로변을 4∶1로 나누는 점을 지나고 세로변과 평행한 직선을 회전축으로 하여 한 바퀴 돌린다. 생긴 원기둥의 밑면 지름을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "525c5a4f486e3a6e3f24bafd49a0db65e4c497072f72f4c342dcf8bbf9d16af2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18cbd9fb43196da361d4bf4939e3d2c7bcfe7b5e0c0ee26e4881212211e03d40"
+        }
+      ],
+      "reasons": {
+        "given": "가로 15 cm, 세로 6 cm인 직사각형의 한 가로변을 4∶1로 나누는 점을 지나고 세로변과 평행한 직선을 회전축으로 하여 한 바퀴 돌린다.",
+        "goal": "생긴 원기둥의 밑면 지름을 구하시오.",
+        "method": "양쪽 길이를 비례배분해 큰 쪽을 고른다.",
+        "condition": "두 쪽의 회전 영역이 겹친다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_dd286860123fc9a9b108d52789cc9d2289857ccff4c2910c499424aed18a350b",
+      "sourceOrdinal": 21,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수가 8, 12, 11, 6, 13권이다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수가 8, 12, 11, 6, 13권이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "하루 평균 몇 권을 대여했는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "합이 8+12+11+6+13=50권이므로 50÷5=10권이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모든 기록의 합을 날짜 수로 나눈다."
+          },
+          {
+            "term": "산술평균",
+            "src": "solution",
+            "quote": "합이 8+12+11+6+13=50권이므로 50÷5=10권이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "모든 기록의 합을 날짜 수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수가 8, 12, 11, 6, 13권이다. 하루 평균 몇 권을 대여했는가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c12d258c3453f8e7ca67aed764d1a41f202f931ecad06852b696f5f8a2b366e1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "601282b555367dcf830130d1dbaaa6df9d534769342bc67ac43703dba1328ead"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 날의 대여 권수가 8, 12, 11, 6, 13권이다.",
+        "goal": "하루 평균 몇 권을 대여했는가?",
+        "method": "모든 기록의 합을 날짜 수로 나눈다.",
+        "condition": "하루씩 같은 비중으로 센다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ca31e72502de7ef1d24875d99c1971be0a795454e6eb9dd719a54c5c32f58793",
+      "sourceOrdinal": 22,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수는 앞의 나흘이 차례로 9, 14, 10, 7권이고 마지막 날은 첫날보다 6권 많았다."
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수는 앞의 나흘이 차례로 9, 14, 10, 7권이고 마지막 날은 첫날보다 6권 많았다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수는 앞의 나흘이 차례로 9, 14, 10, 7권이고 마지막 날은 첫날보다 6권 많았다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "하루 평균 몇 권을 대여했는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "마지막 날은 9+6=15권이다. 합이 9+14+10+7+15=55권이므로 55÷5=11권이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "마지막 날은 9+6=15권이다. 모든 기록의 합을 날짜 수로 나눈다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "마지막 날은 9+6=15권이다. 합이 9+14+10+7+15=55권이므로 55÷5=11권이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "마지막 날은 9+6=15권이다. 모든 기록의 합을 날짜 수로 나눈다."
+          },
+          {
+            "term": "산술평균",
+            "src": "solution",
+            "quote": "마지막 날은 9+6=15권이다. 합이 9+14+10+7+15=55권이므로 55÷5=11권이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "마지막 날은 9+6=15권이다. 모든 기록의 합을 날짜 수로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수는 앞의 나흘이 차례로 9, 14, 10, 7권이고 마지막 날은 첫날보다 6권 많았다. 하루 평균 몇 권을 대여했는가?"
+          },
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "다섯 날의 대여 권수는 앞의 나흘이 차례로 9, 14, 10, 7권이고 마지막 날은 첫날보다 6권 많았다. 하루 평균 몇 권을 대여했는가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bb7771ae84e61e5cff04cbea456fbda5076807b163788b9b5dace62168b2372f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7eb17381b1b59139ae183aff3a004bf1a7b3bbdd418e8973c20809e438d62c38"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 날의 대여 권수는 앞의 나흘이 차례로 9, 14, 10, 7권이고 마지막 날은 첫날보다 6권 많았다.",
+        "goal": "하루 평균 몇 권을 대여했는가?",
+        "method": "마지막 날은 9+6=15권이다. 모든 기록의 합을 날짜 수로 나눈다.",
+        "condition": "빠진 기록을 첫날과 비교."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fac92cb687efa219607d7d466b5b18701ac5646e8bb89629582395e6c41cfc64",
+      "sourceOrdinal": 23,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "일주일 중 2일은 하루 15분, 4일은 하루 10분 운동했고 나머지 하루는 쉬었다."
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "일주일 중 2일은 하루 15분, 4일은 하루 10분 운동했고 나머지 하루는 쉬었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "일주일 전체의 하루 평균 운동 시간은 몇 분인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "총 운동 시간은 2×15+4×10=70분이다. 쉬는 날도 포함해 7로 나누면 10분이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "일수에 따라 총 운동 시간을 계산한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "총 운동 시간은 2×15+4×10=70분이다. 쉬는 날도 포함해 7로 나누면 10분이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "일수에 따라 총 운동 시간을 계산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "일주일 중 2일은 하루 15분, 4일은 하루 10분 운동했고 나머지 하루는 쉬었다. 일주일 전체의 하루 평균 운동 시간은 몇 분인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0e268bafb25de782cdf92bdce15274aa5a1d8f081d9c6f9643836aa30fcb43d7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7fd699e0a84bb5a4679938f3361149e74c9ecdaa0ab96807fb3d33a796afeee8"
+        }
+      ],
+      "reasons": {
+        "given": "일주일 중 2일은 하루 15분, 4일은 하루 10분 운동했고 나머지 하루는 쉬었다.",
+        "goal": "일주일 전체의 하루 평균 운동 시간은 몇 분인가?",
+        "method": "일수에 따라 총 운동 시간을 계산한다.",
+        "condition": "쉰 날도 포함한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8317f57505b2485f022c330f97819cbb423a1816bc07f3644f46bfae8d93df22",
+      "sourceOrdinal": 24,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "점수 2점을 받은 학생이 3명, 5점이 2명, 8점이 5명이고 다른 학생은 없다."
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "점수 2점을 받은 학생이 3명, 5점이 2명, 8점이 5명이고 다른 학생은 없다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "학생 한 명당 평균 점수는 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "총점은 2×3+5×2+8×5=56점이다. 학생이 10명이므로 평균은 56÷10=5.6점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "점수별 인원을 곱해 총점을 구한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "총점은 2×3+5×2+8×5=56점이다. 학생이 10명이므로 평균은 56÷10=5.6점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "점수별 인원을 곱해 총점을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "점수 2점을 받은 학생이 3명, 5점이 2명, 8점이 5명이고 다른 학생은 없다. 학생 한 명당 평균 점수는 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e272b0d2c4b9968ce6f62cd9b1ecc1c93f789ff603e1991025e7209818ff6820"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f7123ede39b64d78e09320bb25eb199cf606896a37cbf48a32f3843b29bdba7d"
+        }
+      ],
+      "reasons": {
+        "given": "점수 2점을 받은 학생이 3명, 5점이 2명, 8점이 5명이고 다른 학생은 없다.",
+        "goal": "학생 한 명당 평균 점수는 얼마인가?",
+        "method": "점수별 인원을 곱해 총점을 구한다.",
+        "condition": "세 점수의 출현 횟수가 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3fd0ad7df70c7d134e72493ae107fd3b912acf332d35864b05a1df33d24a1c92",
+      "sourceOrdinal": 25,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "여섯 기록을 작은 순서로 쓰면 12, 15, 15, 18, 20, 28이다. 가장 큰 기록 한 개와 가장 작은 기록 한 개를 뺀다."
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "여섯 기록을 작은 순서로 쓰면 12, 15, 15, 18, 20, 28이다. 가장 큰 기록 한 개와 가장 작은 기록 한 개를 뺀다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "남은 기록의 평균을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "남은 네 기록의 합은 15+15+18+20=68이다. 68÷4=17이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양 끝을 지우고 남은 값만 평균한다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "남은 네 기록의 합은 15+15+18+20=68이다. 68÷4=17이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양 끝을 지우고 남은 값만 평균한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "여섯 기록을 작은 순서로 쓰면 12, 15, 15, 18, 20, 28이다. 가장 큰 기록 한 개와 가장 작은 기록 한 개를 뺀다. 남은 기록의 평균을 구하시오."
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "여섯 기록을 작은 순서로 쓰면 12, 15, 15, 18, 20, 28이다. 가장 큰 기록 한 개와 가장 작은 기록 한 개를 뺀다. 남은 기록의 평균을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "004e1c41766f95c8a770e4910b65a636eb48ce684ffd87f0c53fce2b7c513ad9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7fbb29ab2edc342bdb7173d138739e3018254bbcb65da799c752bbd78e87ce15"
+        }
+      ],
+      "reasons": {
+        "given": "여섯 기록을 작은 순서로 쓰면 12, 15, 15, 18, 20, 28이다. 가장 큰 기록 한 개와 가장 작은 기록 한 개를 뺀다.",
+        "goal": "남은 기록의 평균을 구하시오.",
+        "method": "양 끝을 지우고 남은 값만 평균한다.",
+        "condition": "반복된 값은 모두 센다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a32b6b94a0fd15f5639fa536cc08653b7ae4b459c7e44bef3ab177e8fb0209d4",
+      "sourceOrdinal": 26,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "A조 4명의 평균이 12점이고 B조 6명의 평균이 17점이다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "A조 4명의 평균이 12점이고 B조 6명의 평균이 17점이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "산술평균",
+            "src": "stem",
+            "quote": "두 조 전체의 평균은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "두 조 총점은 4×12+6×17=150점이다. 10명으로 나누면 15점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 총점을 더해 인원 합으로 나눈다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "두 조 총점은 4×12+6×17=150점이다. 10명으로 나누면 15점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 총점을 더해 인원 합으로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "A조 4명의 평균이 12점이고 B조 6명의 평균이 17점이다. 두 조 전체의 평균은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4717d961f04c1f51c174a58cd81381a01e2d76e55ba2781ab5a9e455396453c0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "031c20f49e5852975955b01b9ed9b2e356b2edaea93efcfa00beb59f885b1c72"
+        }
+      ],
+      "reasons": {
+        "given": "A조 4명의 평균이 12점이고 B조 6명의 평균이 17점이다.",
+        "goal": "두 조 전체의 평균은 얼마인가?",
+        "method": "두 총점을 더해 인원 합으로 나눈다.",
+        "condition": "두 조의 인원이 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e51cafec5233c04a5526d79df6340db6520469b1fe19e8a7d53f1dfdd2a14e60",
+      "sourceOrdinal": 27,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "A조와 B조는 합하여 10명이며 인원 비가 3∶7이다. 평균은 각각 14점과 24점이다."
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "A조와 B조는 합하여 10명이며 인원 비가 3∶7이다. 평균은 각각 14점과 24점이다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "A조와 B조는 합하여 10명이며 인원 비가 3∶7이다. 평균은 각각 14점과 24점이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "산술평균",
+            "src": "stem",
+            "quote": "두 조 전체의 평균은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 조 총점은 3×14+7×24=210점이다. 10명으로 나누면 21점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 총점을 더해 인원 합으로 나눈다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 조 총점은 3×14+7×24=210점이다. 10명으로 나누면 21점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 총점을 더해 인원 합으로 나눈다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 조 총점은 3×14+7×24=210점이다. 10명으로 나누면 21점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 총점을 더해 인원 합으로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "A조와 B조는 합하여 10명이며 인원 비가 3∶7이다. 평균은 각각 14점과 24점이다. 두 조 전체의 평균은 얼마인가?"
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "A조와 B조는 합하여 10명이며 인원 비가 3∶7이다. 평균은 각각 14점과 24점이다. 두 조 전체의 평균은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d5772ba10a031fbda65d53a8e80066f1b65c45e3ab0bee88e5dbaecd818e09ea"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7c15836a9cc6d1a40249321de056307c48a110ca25c5e9409b3927f44e218ce1"
+        }
+      ],
+      "reasons": {
+        "given": "A조와 B조는 합하여 10명이며 인원 비가 3∶7이다. 평균은 각각 14점과 24점이다.",
+        "goal": "두 조 전체의 평균은 얼마인가?",
+        "method": "인원 합이 10명이므로 A조는 3명, B조는 7명이다. 두 총점을 더해 인원 합으로 나눈다.",
+        "condition": "인원 합과 비."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e19118c8b560d7c9f8549b9bdf08577f70207d6845c7234239a0eb9b9c461ed7",
+      "sourceOrdinal": 28,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "평균 16점인 네 명의 모둠에 11점과 15점을 얻은 두 학생이 들어왔다."
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평균 16점인 네 명의 모둠에 11점과 15점을 얻은 두 학생이 들어왔다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "산술평균",
+            "src": "stem",
+            "quote": "합류 후 여섯 명의 평균은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "원래 총점은 16×4=64점이다. 새 총점은 64+11+15=90점이므로 90÷6=15점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기존 총점에 새 점수를 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "원래 총점은 16×4=64점이다. 새 총점은 64+11+15=90점이므로 90÷6=15점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "기존 총점에 새 점수를 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "평균 16점인 네 명의 모둠에 11점과 15점을 얻은 두 학생이 들어왔다. 합류 후 여섯 명의 평균은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "52fa34922ec624b8256a9da3aa381e4d75b684c67848811af82692e1186a0fc4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8bcd48eabcacbcd8dba611ee042edc7a52562aaf9d8dbe918a823fc770710008"
+        }
+      ],
+      "reasons": {
+        "given": "평균 16점인 네 명의 모둠에 11점과 15점을 얻은 두 학생이 들어왔다.",
+        "goal": "합류 후 여섯 명의 평균은 얼마인가?",
+        "method": "기존 총점에 새 점수를 더한다.",
+        "condition": "합류 뒤 인원이 늘어난다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_be0a99926b436896cd08f464afcff300f3d62e4fb12e88a09ea7969845624572",
+      "sourceOrdinal": 29,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "같은 시험에서 A조 8명의 평균은 18점이다. B조 4명의 총점은 48점이다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "같은 시험에서 A조 8명의 평균은 18점이다. B조 4명의 총점은 48점이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "산술평균",
+            "src": "stem",
+            "quote": "두 조를 합친 평균은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "A조 총점은 8×18=144점이다. B조는 총점이 주어졌으므로 (144+48)÷12=16점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평균으로 준 값만 총점으로 바꾼다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "A조 총점은 8×18=144점이다. B조는 총점이 주어졌으므로 (144+48)÷12=16점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평균으로 준 값만 총점으로 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "같은 시험에서 A조 8명의 평균은 18점이다. B조 4명의 총점은 48점이다. 두 조를 합친 평균은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7a1a22d0fff64a327307b93592ba1681e5cd1d3f20b0ac8f3df5830f966bafe2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "45073ea26447d376cd544931d346aa18b1669410bc4986c7a3f0c299a8b0a9ef"
+        }
+      ],
+      "reasons": {
+        "given": "같은 시험에서 A조 8명의 평균은 18점이다. B조 4명의 총점은 48점이다.",
+        "goal": "두 조를 합친 평균은 얼마인가?",
+        "method": "평균으로 준 값만 총점으로 바꾼다.",
+        "condition": "B조의 48점은 총점이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7206037035a7f2b138de293ee5046c925757a156761a0fb93115b74e17ca27af",
+      "sourceOrdinal": 30,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "세 반의 학생 수의 비는 2∶3∶5이고 평균 점수는 차례로 70점, 80점, 84점이다."
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "세 반의 학생 수의 비는 2∶3∶5이고 평균 점수는 차례로 70점, 80점, 84점이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "산술평균",
+            "src": "stem",
+            "quote": "세 반 전체의 평균은 얼마인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "학생 수가 2n, 3n, 5n명이면 총점은 140n+240n+420n=800n점이다. 학생 수 10n으로 나누면 평균은 80점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원 비를 가중치로 사용한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "학생 수가 2n, 3n, 5n명이면 총점은 140n+240n+420n=800n점이다. 학생 수 10n으로 나누면 평균은 80점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원 비를 가중치로 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "세 반의 학생 수의 비는 2∶3∶5이고 평균 점수는 차례로 70점, 80점, 84점이다. 세 반 전체의 평균은 얼마인가?"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "세 반의 학생 수의 비는 2∶3∶5이고 평균 점수는 차례로 70점, 80점, 84점이다. 세 반 전체의 평균은 얼마인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2b3700061c121b6f7ab94776d1f59ea4d62d78828eeaf3a4d5e3deafc1393a3f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4e98b236679abd5aa40162eaa81205af705cb1e3d7d28874d40387ea9991ca0f"
+        }
+      ],
+      "reasons": {
+        "given": "세 반의 학생 수의 비는 2∶3∶5이고 평균 점수는 차례로 70점, 80점, 84점이다.",
+        "goal": "세 반 전체의 평균은 얼마인가?",
+        "method": "인원 비를 가중치로 사용한다.",
+        "condition": "인원과 평균의 순서가 같다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b47b71830b04bead8323a59e1a2be028b6f5c16ba710b48971ecfba2c91c84ef",
+      "sourceOrdinal": 31,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "통학 시간이 8, 10, 12, 13, 92분이다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다."
+          },
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "통학 시간이 8, 10, 12, 13, 92분이다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "평균은 92분 때문에 커지고 반복된 시간도 없다. 작은 순서로 세 번째 기록을 쓰는 중앙값이 맞으므로 12분이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 순위에 해당하는 값을 고른다."
+          },
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "평균은 92분 때문에 커지고 반복된 시간도 없다. 작은 순서로 세 번째 기록을 쓰는 중앙값이 맞으므로 12분이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 순위에 해당하는 값을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "통학 시간이 8, 10, 12, 13, 92분이다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다. 평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c3a7d1947e414c418004d1effe5147b7b89af865211d7c229163e6ca510f8d97"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b9c626530019c6d62e8ccedd5f131c838e1482711695ab117b0d05b8d1e581ff"
+        }
+      ],
+      "reasons": {
+        "given": "통학 시간이 8, 10, 12, 13, 92분이다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다.",
+        "goal": "평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오.",
+        "method": "가운데 순위에 해당하는 값을 고른다.",
+        "condition": "가장 긴 기록의 영향을 줄인다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_80411e38e747d583a04ef10a82a09a9512dd81772a1960ec5d856504599b2cf9",
+      "sourceOrdinal": 32,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "통학 시간이 9, 11, 15, 18, 87, 94분이다. 조사 대상이 아닌 94분 기록을 먼저 제외한다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다."
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "통학 시간이 9, 11, 15, 18, 87, 94분이다. 조사 대상이 아닌 94분 기록을 먼저 제외한다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다."
+          },
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "통학 시간이 9, 11, 15, 18, 87, 94분이다. 조사 대상이 아닌 94분 기록을 먼저 제외한다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "94분을 빼면 다섯 기록이 남는다. 평균은 87분 때문에 커지고 반복된 시간도 없다. 작은 순서로 세 번째 기록을 쓰는 중앙값이 맞으므로 15분이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "94분을 빼면 다섯 기록이 남는다. 가운데 순위에 해당하는 값을 고른다."
+          },
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "94분을 빼면 다섯 기록이 남는다. 평균은 87분 때문에 커지고 반복된 시간도 없다. 작은 순서로 세 번째 기록을 쓰는 중앙값이 맞으므로 15분이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "94분을 빼면 다섯 기록이 남는다. 가운데 순위에 해당하는 값을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "통학 시간이 9, 11, 15, 18, 87, 94분이다. 조사 대상이 아닌 94분 기록을 먼저 제외한다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다. 평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오."
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "통학 시간이 9, 11, 15, 18, 87, 94분이다. 조사 대상이 아닌 94분 기록을 먼저 제외한다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다. 평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "23984842da4e33002acbbd51973b18dca007651b18e8570f28a6f43985341b6e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "74a751d7545bed46d5da9c7f8f389911a5bde9255706f71bbcf2379fd99c1dd9"
+        }
+      ],
+      "reasons": {
+        "given": "통학 시간이 9, 11, 15, 18, 87, 94분이다. 조사 대상이 아닌 94분 기록을 먼저 제외한다. 가장 긴 한 기록의 영향을 줄이고 크기순으로 가운데 있는 학생의 시간을 제시한다.",
+        "goal": "평균, 중앙값, 최빈값 중 적합한 대푯값의 이름과 값을 쓰시오.",
+        "method": "94분을 빼면 다섯 기록이 남는다. 가운데 순위에 해당하는 값을 고른다.",
+        "condition": "특정 기록을 제외하고 순위 판단."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_17b78ba5efed1ce69565d06de7147b22727bd4bb51b6522098e7a88db4bc3441",
+      "sourceOrdinal": 33,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "주문 금액이 2, 3, 3, 5, 7, 70천 원이다. 비싼 한 건의 영향을 줄이고 아래쪽 세 건과 위쪽 세 건의 경계를 대표하는 금액을 찾는다."
+          },
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "주문 금액이 2, 3, 3, 5, 7, 70천 원이다. 비싼 한 건의 영향을 줄이고 아래쪽 세 건과 위쪽 세 건의 경계를 대표하는 금액을 찾는다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 알맞은 이름과 금액을 원 단위로 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "전체 평균은 70천 원의 영향을 받고 최빈값 3천 원은 횟수 기준이다. 가운데 두 값의 평균 (3+5)÷2=4천 원이므로 중앙값은 4000원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 두 금액의 평균을 원으로 환산한다."
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "전체 평균은 70천 원의 영향을 받고 최빈값 3천 원은 횟수 기준이다. 가운데 두 값의 평균 (3+5)÷2=4천 원이므로 중앙값은 4000원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 두 금액의 평균을 원으로 환산한다."
+          },
+          {
+            "term": "변환",
+            "src": "solution",
+            "quote": "전체 평균은 70천 원의 영향을 받고 최빈값 3천 원은 횟수 기준이다. 가운데 두 값의 평균 (3+5)÷2=4천 원이므로 중앙값은 4000원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가운데 두 금액의 평균을 원으로 환산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "짝수",
+            "src": "stem",
+            "quote": "주문 금액이 2, 3, 3, 5, 7, 70천 원이다. 비싼 한 건의 영향을 줄이고 아래쪽 세 건과 위쪽 세 건의 경계를 대표하는 금액을 찾는다. 평균, 중앙값, 최빈값 중 알맞은 이름과 금액을 원 단위로 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "49dc899bb98a866bd055a42b066d80210e322f7ae60d3c1e62a1182cf90ffccd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "503a3f91e360f88f0a030d176870a88fcee7081bfaacc57527718be0dcb71279"
+        }
+      ],
+      "reasons": {
+        "given": "주문 금액이 2, 3, 3, 5, 7, 70천 원이다. 비싼 한 건의 영향을 줄이고 아래쪽 세 건과 위쪽 세 건의 경계를 대표하는 금액을 찾는다.",
+        "goal": "평균, 중앙값, 최빈값 중 알맞은 이름과 금액을 원 단위로 쓰시오.",
+        "method": "가운데 두 금액의 평균을 원으로 환산한다.",
+        "condition": "자료가 여섯 개이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7652e99061790305b54da00e137ad760fcbf9574712458fa482fa00ee90cf728",
+      "sourceOrdinal": 34,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "연습 점수는 1, 70, 72, 74, 75, 75, 79이다. 첫 기록이 0점으로 정정되더라도 변하지 않는 대푯값 중 순위를 반영하는 것을 고른다."
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "연습 점수는 1, 70, 72, 74, 75, 75, 79이다. 첫 기록이 0점으로 정정되더라도 변하지 않는 대푯값 중 순위를 반영하는 것을 고른다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 알맞은 이름과 값을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "평균은 합이 줄어 변한다. 최빈값은 75점으로 같지만 빈도를 반영한다. 가운데 순위인 네 번째는 그대로 74점이므로 중앙값이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "순위 기준과 빈도 기준을 구별한다."
+          },
+          {
+            "term": "최빈값",
+            "src": "solution",
+            "quote": "평균은 합이 줄어 변한다. 최빈값은 75점으로 같지만 빈도를 반영한다. 가운데 순위인 네 번째는 그대로 74점이므로 중앙값이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "순위 기준과 빈도 기준을 구별한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "연습 점수는 1, 70, 72, 74, 75, 75, 79이다. 첫 기록이 0점으로 정정되더라도 변하지 않는 대푯값 중 순위를 반영하는 것을 고른다. 평균, 중앙값, 최빈값 중 알맞은 이름과 값을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fea81872f33ddd69549112306547b41477f62cffe537f6c76d09a1215641ead7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "51315d35f52db1062245f021261f6ae4c071a353888a9a067bb01d797bb4d69b"
+        }
+      ],
+      "reasons": {
+        "given": "연습 점수는 1, 70, 72, 74, 75, 75, 79이다. 첫 기록이 0점으로 정정되더라도 변하지 않는 대푯값 중 순위를 반영하는 것을 고른다.",
+        "goal": "평균, 중앙값, 최빈값 중 알맞은 이름과 값을 쓰시오.",
+        "method": "순위 기준과 빈도 기준을 구별한다.",
+        "condition": "가장 작은 값만 줄어든다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0e4aafd736a9f658ebddd037eac1a599eb9e1f9efe42fab4f9241c170c9cccb9",
+      "sourceOrdinal": 35,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "판매된 화분의 가격은 2, 2, 4, 6, 8, 10, 38천 원이다. 최고가가 더 올라도 변하지 않고, 전체에서 가운데 순위의 가격을 나타내는 값을 고른다."
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "판매된 화분의 가격은 2, 2, 4, 6, 8, 10, 38천 원이다. 최고가가 더 올라도 변하지 않고, 전체에서 가운데 순위의 가격을 나타내는 값을 고른다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 적합한 이름과 현재 평균과의 차를 천 원 단위로 쓰시오."
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 적합한 이름과 현재 평균과의 차를 천 원 단위로 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "최빈값 2천 원은 판매 횟수 기준이다. 가운데 네 번째인 중앙값은 6천 원이다. 평균은 70÷7=10천 원이므로 차는 4천 원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대푯값 선택 후 평균과 비교한다."
+          },
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "최빈값 2천 원은 판매 횟수 기준이다. 가운데 네 번째인 중앙값은 6천 원이다. 평균은 70÷7=10천 원이므로 차는 4천 원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대푯값 선택 후 평균과 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "판매된 화분의 가격은 2, 2, 4, 6, 8, 10, 38천 원이다. 최고가가 더 올라도 변하지 않고, 전체에서 가운데 순위의 가격을 나타내는 값을 고른다. 평균, 중앙값, 최빈값 중 적합한 이름과 현재 평균과의 차를 천 원 단위로 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "25dcb68d0c699de18d6e93eddb0e70c147f4aad10ae9d52a323d5e2eaeca9359"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6aa6dffc29f0d89d9bb76edf7e6ea3ce68a837ceb5a301694d46b3fbd43af270"
+        }
+      ],
+      "reasons": {
+        "given": "판매된 화분의 가격은 2, 2, 4, 6, 8, 10, 38천 원이다. 최고가가 더 올라도 변하지 않고, 전체에서 가운데 순위의 가격을 나타내는 값을 고른다.",
+        "goal": "평균, 중앙값, 최빈값 중 적합한 이름과 현재 평균과의 차를 천 원 단위로 쓰시오.",
+        "method": "대푯값 선택 후 평균과 비교한다.",
+        "condition": "최고가가 계속 가장 크다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_71ce930cda9be513e66ad7ac14922adc8fd504471af65c532c469cf26ed09441",
+      "sourceOrdinal": 36,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "요청한 공책 색은 파랑, 빨강, 파랑, 초록, 파랑, 빨강이다. 한 가지 색만 골라 가장 많은 요청을 충족한다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "요청한 공책 색은 파랑, 빨강, 파랑, 초록, 파랑, 빨강이다. 한 가지 색만 골라 가장 많은 요청을 충족한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 알맞은 이름과 색을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "색에는 수의 크기나 합을 적용할 수 없다. 파랑 3회, 빨강 2회, 초록 1회이므로 최빈값인 파랑을 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "색별 도수를 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "색에는 수의 크기나 합을 적용할 수 없다. 파랑 3회, 빨강 2회, 초록 1회이므로 최빈값인 파랑을 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "색별 도수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "가장 많은 요청을 충족한다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a80b9dd0bccfb3670914566408da262af7241c6b9d2bf0be1113be0f5fe93286"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8ae8ea0c55afc3fcd245f698c1924688d2c091f34213172efb5b7dfc99492b71"
+        }
+      ],
+      "reasons": {
+        "given": "요청한 공책 색은 파랑, 빨강, 파랑, 초록, 파랑, 빨강이다. 한 가지 색만 골라 가장 많은 요청을 충족한다.",
+        "goal": "평균, 중앙값, 최빈값 중 알맞은 이름과 색을 쓰시오.",
+        "method": "색별 도수를 비교한다.",
+        "condition": "가장 많은 요청을 충족한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e2264d0c69e7b43ac03f358d2a5832c81cb7b32fb94db53e6bc0dfdb269486df",
+      "sourceOrdinal": 37,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "처음 공책 요청은 노랑 세 명, 보라 두 명, 초록 한 명이다. 노랑을 원한 한 명이 보라로 바꿨다. 한 가지 색만 골라 가장 많은 요청을 충족한다."
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "처음 공책 요청은 노랑 세 명, 보라 두 명, 초록 한 명이다. 노랑을 원한 한 명이 보라로 바꿨다. 한 가지 색만 골라 가장 많은 요청을 충족한다."
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "처음 공책 요청은 노랑 세 명, 보라 두 명, 초록 한 명이다. 노랑을 원한 한 명이 보라로 바꿨다. 한 가지 색만 골라 가장 많은 요청을 충족한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 알맞은 이름과 색을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색에는 수의 크기나 합을 적용할 수 없다. 보라 3회, 노랑 2회, 초록 1회이므로 최빈값인 보라를 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색별 도수를 비교한다."
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색에는 수의 크기나 합을 적용할 수 없다. 보라 3회, 노랑 2회, 초록 1회이므로 최빈값인 보라를 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색별 도수를 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색에는 수의 크기나 합을 적용할 수 없다. 보라 3회, 노랑 2회, 초록 1회이므로 최빈값인 보라를 고른다.",
+            "evidenceType": "IMPLIED",
+            "justification": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색별 도수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "처음 공책 요청은 노랑 세 명, 보라 두 명, 초록 한 명이다. 노랑을 원한 한 명이 보라로 바꿨다. 한 가지 색만 골라 가장 많은 요청을 충족한다. 평균, 중앙값, 최빈값 중 알맞은 이름과 색을 쓰시오."
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "처음 공책 요청은 노랑 세 명, 보라 두 명, 초록 한 명이다. 노랑을 원한 한 명이 보라로 바꿨다. 한 가지 색만 골라 가장 많은 요청을 충족한다. 평균, 중앙값, 최빈값 중 알맞은 이름과 색을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9727431805813fa54de372c2ad9a8415c13678d7033e583af008074d084d0e46"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c11d5e34a2651a93d895e4e3ea98c24c71cd220e1f4e515b280f9bb44dac27a9"
+        }
+      ],
+      "reasons": {
+        "given": "처음 공책 요청은 노랑 세 명, 보라 두 명, 초록 한 명이다. 노랑을 원한 한 명이 보라로 바꿨다. 한 가지 색만 골라 가장 많은 요청을 충족한다.",
+        "goal": "평균, 중앙값, 최빈값 중 알맞은 이름과 색을 쓰시오.",
+        "method": "변경 뒤 노랑 두 명, 보라 세 명, 초록 한 명이다. 색별 도수를 비교한다.",
+        "condition": "한 명이 선택을 변경."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6fb8a1eba34ff01a75b15eeb00d27a5d261e67283e0c0281ca77743687bd23c8",
+      "sourceOrdinal": 38,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "네 모둠이 모은 종이의 무게는 1, 1, 3, 7 kg이다. 이 종이를 빠짐없이 섞어 네 모둠에 똑같이 다시 나눈다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "네 모둠이 모은 종이의 무게는 1, 1, 3, 7 kg이다. 이 종이를 빠짐없이 섞어 네 모둠에 똑같이 다시 나눈다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 한 모둠이 받을 양을 나타내는 대푯값의 이름과 값을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "전체 12 kg을 네 모둠에 똑같이 나누므로 평균 12÷4=3(kg)이다. 중앙값 2 kg이나 최빈값 1 kg씩 주면 종이가 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "총량 보존에 맞는 대푯값을 고른다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "전체 12 kg을 네 모둠에 똑같이 나누므로 평균 12÷4=3(kg)이다. 중앙값 2 kg이나 최빈값 1 kg씩 주면 종이가 남는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "총량 보존에 맞는 대푯값을 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "네 모둠이 모은 종이의 무게는 1, 1, 3, 7 kg이다. 이 종이를 빠짐없이 섞어 네 모둠에 똑같이 다시 나눈다. 평균, 중앙값, 최빈값 중 한 모둠이 받을 양을 나타내는 대푯값의 이름과 값을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a6a4208a9c4d93aaab4f31043070a74c7ef5a6e025c17027a30e8f0dfa37089e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ff17eb9506229e2d308e52989d185f21d94ea784243139ae87ae318399a8d4ea"
+        }
+      ],
+      "reasons": {
+        "given": "네 모둠이 모은 종이의 무게는 1, 1, 3, 7 kg이다. 이 종이를 빠짐없이 섞어 네 모둠에 똑같이 다시 나눈다.",
+        "goal": "평균, 중앙값, 최빈값 중 한 모둠이 받을 양을 나타내는 대푯값의 이름과 값을 쓰시오.",
+        "method": "총량 보존에 맞는 대푯값을 고른다.",
+        "condition": "같은 양으로 모두 배분한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_dc6f5e6f5ef188bf4a23f3e0b4a10540641c3f4a879594c9a3ac33b51bc126d2",
+      "sourceOrdinal": 39,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "원하는 끈의 길이를 조사하니 20 cm가 4명, 25 cm가 3명, 40 cm가 2명이다. 딱 한 길이만 만들어 원하는 길이와 일치하는 사람 수를 최대로 한다."
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "원하는 끈의 길이를 조사하니 20 cm가 4명, 25 cm가 3명, 40 cm가 2명이다. 딱 한 길이만 만들어 원하는 길이와 일치하는 사람 수를 최대로 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 알맞은 이름과 끈의 길이를 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "가운데 순위나 전체 길이가 아니라 요청의 도수가 기준이다. 4명이 요청한 20 cm가 가장 많아 최빈값 20 cm를 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "길이별 요청 수를 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "가운데 순위나 전체 길이가 아니라 요청의 도수가 기준이다. 4명이 요청한 20 cm가 가장 많아 최빈값 20 cm를 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "길이별 요청 수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "원하는 끈의 길이를 조사하니 20 cm가 4명, 25 cm가 3명, 40 cm가 2명이다. 딱 한 길이만 만들어 원하는 길이와 일치하는 사람 수를 최대로 한다. 평균, 중앙값, 최빈값 중 알맞은 이름과 끈의 길이를 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "747faff2e447e707b92deb18a0ab807f6c865faa0e0274e0f79b52b2f83cbf3c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bc5f5b4eb07279d11cb7eff4a3452552af0310a99c013d4eead28c94ec9bb652"
+        }
+      ],
+      "reasons": {
+        "given": "원하는 끈의 길이를 조사하니 20 cm가 4명, 25 cm가 3명, 40 cm가 2명이다. 딱 한 길이만 만들어 원하는 길이와 일치하는 사람 수를 최대로 한다.",
+        "goal": "평균, 중앙값, 최빈값 중 알맞은 이름과 끈의 길이를 쓰시오.",
+        "method": "길이별 요청 수를 비교한다.",
+        "condition": "요청 길이와 정확히 같아야 한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c2b2d98c1b57773236b5286261d6023a2cc3bb9c8443dd1da41350d237bd1f18",
+      "sourceOrdinal": 40,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "일주일 중 4일은 물 2 L씩, 2일은 5 L씩, 하루는 10 L를 썼다. 다음 주에도 총량을 유지하며 매일 똑같이 쓸 계획이다."
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "일주일 중 4일은 물 2 L씩, 2일은 5 L씩, 하루는 10 L를 썼다. 다음 주에도 총량을 유지하며 매일 똑같이 쓸 계획이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 적합한 이름과 그 값이 지난주의 최빈값보다 몇 L 큰지 쓰시오."
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "평균, 중앙값, 최빈값 중 적합한 이름과 그 값이 지난주의 최빈값보다 몇 L 큰지 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "총량은 4×2+2×5+10=28(L)이다. 총량을 보존하려면 평균인 28÷7=4(L)씩 써야 한다. 최빈값 2 L와의 차는 2 L이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "총량으로 평균을 구해 최빈값과 비교한다."
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "총량은 4×2+2×5+10=28(L)이다. 총량을 보존하려면 평균인 28÷7=4(L)씩 써야 한다. 최빈값 2 L와의 차는 2 L이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "총량으로 평균을 구해 최빈값과 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "일주일 중 4일은 물 2 L씩, 2일은 5 L씩, 하루는 10 L를 썼다. 다음 주에도 총량을 유지하며 매일 똑같이 쓸 계획이다. 평균, 중앙값, 최빈값 중 적합한 이름과 그 값이 지난주의 최빈값보다 몇 L 큰지 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c7a8dd4d19b246728af7737f7fbc27740b5926b90516cbc95214f44850f028ae"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a00159b9b84c5fda3b7578c26e298dd1548d7c3ba356c74934e4755b374ed072"
+        }
+      ],
+      "reasons": {
+        "given": "일주일 중 4일은 물 2 L씩, 2일은 5 L씩, 하루는 10 L를 썼다. 다음 주에도 총량을 유지하며 매일 똑같이 쓸 계획이다.",
+        "goal": "평균, 중앙값, 최빈값 중 적합한 이름과 그 값이 지난주의 최빈값보다 몇 L 큰지 쓰시오.",
+        "method": "총량으로 평균을 구해 최빈값과 비교한다.",
+        "condition": "일주일의 총량은 변하지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 40,
+    "fail": 0,
+    "warn": [
+      "#24 same 4-slot set as #23"
+    ]
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m12mid",
+    "sampled": [
+      24,
+      1,
+      20
+    ],
+    "at": "2026-12-16",
+    "notes": "24번 도수별 곱과 합으로 평균, 1번 면의 모서리 중복 집계, 20번 축 양쪽 길이의 비례배분과 비교로 지름을 구한다. 24번 동일 용어 집합은 허용한다. 공식 검사 FAIL 0, 표본 인용 일치."
+  }
+}

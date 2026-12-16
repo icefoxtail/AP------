@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "types/middle/m1/중1_2학기_AP_공백보강.js",
+  "sourceGitBlobSha": "b82210dbf6cd61d7b6ee17979c6c565a5f94538a",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "construct",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_93464b69d9280d97c82250dca6955370eba8990a2ca090663458c214f2b6d132",
+      "sourceOrdinal": 1,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "길이가 10 cm인 선분 AB의 수직이등분선을 작도한다. A와 B를 중심으로 반지름이 같은 두 원을 그려 서로 다른 두 교점을 얻으려 한다. 반지름을 자연수 cm로 잡을 때 가장 작은 값은?"
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "길이가 10 cm인 선분 AB의 수직이등분선을 작도한다. A와 B를 중심으로 반지름이 같은 두 원을 그려 서로 다른 두 교점을 얻으려 한다. 반지름을 자연수 cm로 잡을 때 가장 작은 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "길이가 10 cm인 선분 AB의 수직이등분선을 작도한다. A와 B를 중심으로 반지름이 같은 두 원을 그려 서로 다른 두 교점을 얻으려 한다. 반지름을 자연수 cm로 잡을 때 가장 작은 값은?"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "길이가 10 cm인 선분 AB의 수직이등분선을 작도한다. A와 B를 중심으로 반지름이 같은 두 원을 그려 서로 다른 두 교점을 얻으려 한다. 반지름을 자연수 cm로 잡을 때 가장 작은 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "두 원이 서로 다른 두 점에서 만나려면 두 반지름의 합이 10 cm보다 커야 한다. 각각의 반지름은 5 cm보다 커야 하므로 가장 작은 자연수는 6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반지름의 합을 중심 사이 거리와 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "두 원이 서로 다른 두 점에서 만나려면 두 반지름의 합이 10 cm보다 커야 한다. 각각의 반지름은 5 cm보다 커야 하므로 가장 작은 자연수는 6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반지름의 합을 중심 사이 거리와 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "길이가 10 cm인 선분 AB의 수직이등분선을 작도한다. A와 B를 중심으로 반지름이 같은 두 원을 그려 서로 다른 두 교점을 얻으려 한다. 반지름을 자연수 cm로 잡을 때 가장 작은 값은?"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "길이가 10 cm인 선분 AB의 수직이등분선을 작도한다. A와 B를 중심으로 반지름이 같은 두 원을 그려 서로 다른 두 교점을 얻으려 한다. 반지름을 자연수 cm로 잡을 때 가장 작은 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b68ebd839d73217587940d20bea8c362b20474186a8a35718306d23b92ae5aa1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a19e194d5432449c2fb539e48e82996419e160cdad3d8a861281931b06e291d0"
+        }
+      ],
+      "reasons": {
+        "given": "두 중심의 거리 10 cm",
+        "goal": "최소 반지름",
+        "method": "두 반지름의 합을 중심 사이 거리와 비교한다.",
+        "condition": "두 교점이 서로 다르고 반지름은 자연수 cm이다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_34e3687e054c7f718cc5058dc6667e799c94e13d4f97e5579f1fd522bf151e0b",
+      "sourceOrdinal": 2,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "중점",
+            "src": "solution",
+            "quote": "두 원이 중점에서만 만나면 줄인 반지름은 AB의 절반인 8 cm이다. 처음에는 1 cm 더 컸으므로 9 cm이다. 처음 두 원은 두 점에서 만난다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 교점이 한 점으로 합쳐지는 경계에서 반지름을 구하고 변화를 거꾸로 되돌린다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "두 원이 중점에서만 만나면 줄인 반지름은 AB의 절반인 8 cm이다. 처음에는 1 cm 더 컸으므로 9 cm이다. 처음 두 원은 두 점에서 만난다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 교점이 한 점으로 합쳐지는 경계에서 반지름을 구하고 변화를 거꾸로 되돌린다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오."
+          },
+          {
+            "term": "등거리",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "17dbe9f246c606fbff36582eb4d5c33bc8d6dbc1df17f725e85a50ba80b02a43"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0acf7a64c2679e4968059dbcbb03382a2fa9143389ecf2baa93808dec750f869"
+        }
+      ],
+      "reasons": {
+        "given": "AB=16 cm이고 반지름을 1 cm 줄이면 교점이 한 개이다.",
+        "goal": "처음 반지름",
+        "method": "두 교점이 한 점으로 합쳐지는 경계에서 반지름을 구하고 변화를 거꾸로 되돌린다.",
+        "condition": "같은 반지름을 양쪽에서 함께 줄인다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c12a415033afb9d01dc2e3a916b77fe0eb92bfe2b36794c2710ed68cec08fa29",
+      "sourceOrdinal": 3,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점을 중심으로 각각 반지름이 7 cm인 원을 그린 뒤, 두 교점을 이어 수직이등분선을 작도했다. AB가 자연수 cm일 때 가능한 가장 긴 길이는?"
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점을 중심으로 각각 반지름이 7 cm인 원을 그린 뒤, 두 교점을 이어 수직이등분선을 작도했다. AB가 자연수 cm일 때 가능한 가장 긴 길이는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점을 중심으로 각각 반지름이 7 cm인 원을 그린 뒤, 두 교점을 이어 수직이등분선을 작도했다. AB가 자연수 cm일 때 가능한 가장 긴 길이는?"
+          },
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점을 중심으로 각각 반지름이 7 cm인 원을 그린 뒤, 두 교점을 이어 수직이등분선을 작도했다. AB가 자연수 cm일 때 가능한 가장 긴 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "두 원이 한 점에서만 만나면 교점을 이을 수 없다. AB는 7+7=14 cm보다 짧아야 하므로 가장 긴 자연수 길이는 13 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반지름의 합보다 작은 가장 큰 정수를 찾는다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "두 원이 한 점에서만 만나면 교점을 이을 수 없다. AB는 7+7=14 cm보다 짧아야 하므로 가장 긴 자연수 길이는 13 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반지름의 합보다 작은 가장 큰 정수를 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점을 중심으로 각각 반지름이 7 cm인 원을 그린 뒤, 두 교점을 이어 수직이등분선을 작도했다. AB가 자연수 cm일 때 가능한 가장 긴 길이는?"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "선분 AB의 양 끝점을 중심으로 각각 반지름이 7 cm인 원을 그린 뒤, 두 교점을 이어 수직이등분선을 작도했다. AB가 자연수 cm일 때 가능한 가장 긴 길이는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bcd0185ad72ed45f07ac73beb3926b1d48c5810acf4c030ec1074a25cb485a32"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "851709f37ece3ac0ece890f5233394c584105f06bfb431b039d2b226c8babc69"
+        }
+      ],
+      "reasons": {
+        "given": "같은 반지름 7 cm로 그린 두 원",
+        "goal": "선분 AB 길이의 최댓값",
+        "method": "두 반지름의 합보다 작은 가장 큰 정수를 찾는다.",
+        "condition": "서로 다른 두 교점이 필요하다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_aced2bafe8b5b2aedc5bc38a7d5125c1fe0684ce42209470ba5b32018b0ccad4",
+      "sourceOrdinal": 4,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?"
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "수직이등분선",
+            "src": "solution",
+            "quote": "P와 Q는 각각 A, B까지의 거리가 같으므로 직선 PQ는 선분 AB의 수직이등분선이다. AM=BM에서 2x+1=13이므로 x=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수직이등분선이 중점을 지난다는 성질로 방정식을 세운다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "P와 Q는 각각 A, B까지의 거리가 같으므로 직선 PQ는 선분 AB의 수직이등분선이다. AM=BM에서 2x+1=13이므로 x=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수직이등분선이 중점을 지난다는 성질로 방정식을 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등거리",
+            "src": "stem",
+            "quote": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?"
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9e4c2ca24f0950e1a4cd6981c89154bd875c5cd050f86d75b67c90e8be2c0968"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7437c358986428ba09e42a82a1c23172b0c11e4f2aac29ecd1b2de02dbd5dc76"
+        }
+      ],
+      "reasons": {
+        "given": "작도한 직선과 선분의 교점 M",
+        "goal": "미지수 x",
+        "method": "수직이등분선이 중점을 지난다는 성질로 방정식을 세운다.",
+        "condition": "양 끝점에서 같은 반지름을 사용한다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_30db138b1034a91a3563457e16033e5fbd0c4d8fba548ae651ed1811ee66b9ee",
+      "sourceOrdinal": 5,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "길이가 18 cm인 선분 AB의 수직이등분선을 작도한다. 양 끝점에서 같은 반지름 r cm로 원을 그려 교점 두 개를 얻어야 한다. 8≤r≤13이고 r가 자연수일 때 가능한 모든 r의 합은?"
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "길이가 18 cm인 선분 AB의 수직이등분선을 작도한다. 양 끝점에서 같은 반지름 r cm로 원을 그려 교점 두 개를 얻어야 한다. 8≤r≤13이고 r가 자연수일 때 가능한 모든 r의 합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "길이가 18 cm인 선분 AB의 수직이등분선을 작도한다. 양 끝점에서 같은 반지름 r cm로 원을 그려 교점 두 개를 얻어야 한다. 8≤r≤13이고 r가 자연수일 때 가능한 모든 r의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "두 교점이 생기려면 2r>18이므로 r>9이다. 주어진 범위에서 10, 11, 12, 13이 가능하므로 합은 46이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "교점의 수를 결정하는 조건으로 자연수를 추린다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "두 교점이 생기려면 2r>18이므로 r>9이다. 주어진 범위에서 10, 11, 12, 13이 가능하므로 합은 46이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "교점의 수를 결정하는 조건으로 자연수를 추린다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "길이가 18 cm인 선분 AB의 수직이등분선을 작도한다. 양 끝점에서 같은 반지름 r cm로 원을 그려 교점 두 개를 얻어야 한다. 8≤r≤13이고 r가 자연수일 때 가능한 모든 r의 합은?"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "길이가 18 cm인 선분 AB의 수직이등분선을 작도한다. 양 끝점에서 같은 반지름 r cm로 원을 그려 교점 두 개를 얻어야 한다. 8≤r≤13이고 r가 자연수일 때 가능한 모든 r의 합은?"
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "길이가 18 cm인 선분 AB의 수직이등분선을 작도한다. 양 끝점에서 같은 반지름 r cm로 원을 그려 교점 두 개를 얻어야 한다. 8≤r≤13이고 r가 자연수일 때 가능한 모든 r의 합은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "01f6e213e8c189e9af993ce18a2027c4ceee6f50592d062c308d796acfdd5697"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a12be09cc6dc95e47d4a315b3e991daa73a090a32235355af81c5b9576364b9f"
+        }
+      ],
+      "reasons": {
+        "given": "중심 사이 거리 18 cm와 반지름 범위",
+        "goal": "가능한 반지름의 합",
+        "method": "교점의 수를 결정하는 조건으로 자연수를 추린다.",
+        "condition": "8 이상 13 이하의 자연수이며 두 원이 두 점에서 만난다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_47feab4a4f47d4e27193d1e1909fb3254afd3a72f96d59aef084062da8c21e29",
+      "sourceOrdinal": 6,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?"
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동조건",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR은 공통이므로 두 삼각형 OPR과 OQR은 세 변의 길이가 각각 같아 합동이다. 두 각의 크기가 같으므로 ∠AOR=74°÷2=37°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 변이 같은 두 삼각형의 합동을 이용한다."
+          },
+          {
+            "term": "이등분선",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR은 공통이므로 두 삼각형 OPR과 OQR은 세 변의 길이가 각각 같아 합동이다. 두 각의 크기가 같으므로 ∠AOR=74°÷2=37°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 변이 같은 두 삼각형의 합동을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?"
+          },
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "68dc49e4fb4c7fe4fa6129cd073bb338c39788b5d3b5b85917aa74dc2a2ef3b6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "24d937874c122aab9ce6794143531a1024b29def7ec3f59727c9f7f301c82c47"
+        }
+      ],
+      "reasons": {
+        "given": "크기가 74°인 각과 두 쌍의 같은 길이",
+        "goal": "각 AOR의 크기",
+        "method": "세 변이 같은 두 삼각형의 합동을 이용한다.",
+        "condition": "R은 각 내부에 있고 두 원의 반지름이 같다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_787a56eb16b58f19aceb9d88c94d50b32d35adc4d1a4c37593cf7d1f2eb7e85c",
+      "sourceOrdinal": 7,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "각 AOB의 두 변 위에 각각 P, Q를 잡아 OP=OQ가 되게 하였다. 두 점에서 같은 반지름으로 원호를 그려 각 내부에서 만나는 점 R을 표시했다. ∠AOR은 ∠AOB의 바깥쪽에 이웃한 각보다 15° 작다. 두 이웃한 각의 합이 180°일 때 ∠AOR의 크기는?"
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "각 AOB의 두 변 위에 각각 P, Q를 잡아 OP=OQ가 되게 하였다. 두 점에서 같은 반지름으로 원호를 그려 각 내부에서 만나는 점 R을 표시했다. ∠AOR은 ∠AOB의 바깥쪽에 이웃한 각보다 15° 작다. 두 이웃한 각의 합이 180°일 때 ∠AOR의 크기는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "각 AOB의 두 변 위에 각각 P, Q를 잡아 OP=OQ가 되게 하였다. 두 점에서 같은 반지름으로 원호를 그려 각 내부에서 만나는 점 R을 표시했다. ∠AOR은 ∠AOB의 바깥쪽에 이웃한 각보다 15° 작다. 두 이웃한 각의 합이 180°일 때 ∠AOR의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동조건",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR, OR은 공통이므로 삼각형 OPR과 OQR은 SSS 합동이다. ∠AOR을 x°라 하면 ∠AOB는 2x°, 그 이웃각은 (x+15)°이다. 2x+x+15=180이므로 x=55이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "SSS 합동으로 얻은 두 각과 이웃각의 합이 평각이라는 식을 푼다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR, OR은 공통이므로 삼각형 OPR과 OQR은 SSS 합동이다. ∠AOR을 x°라 하면 ∠AOB는 2x°, 그 이웃각은 (x+15)°이다. 2x+x+15=180이므로 x=55이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "SSS 합동으로 얻은 두 각과 이웃각의 합이 평각이라는 식을 푼다."
+          },
+          {
+            "term": "이등분선",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR, OR은 공통이므로 삼각형 OPR과 OQR은 SSS 합동이다. ∠AOR을 x°라 하면 ∠AOB는 2x°, 그 이웃각은 (x+15)°이다. 2x+x+15=180이므로 x=55이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "SSS 합동으로 얻은 두 각과 이웃각의 합이 평각이라는 식을 푼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평각",
+            "src": "stem",
+            "quote": "각 AOB의 두 변 위에 각각 P, Q를 잡아 OP=OQ가 되게 하였다. 두 점에서 같은 반지름으로 원호를 그려 각 내부에서 만나는 점 R을 표시했다. ∠AOR은 ∠AOB의 바깥쪽에 이웃한 각보다 15° 작다. 두 이웃한 각의 합이 180°일 때 ∠AOR의 크기는?"
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "각 AOB의 두 변 위에 각각 P, Q를 잡아 OP=OQ가 되게 하였다. 두 점에서 같은 반지름으로 원호를 그려 각 내부에서 만나는 점 R을 표시했다. ∠AOR은 ∠AOB의 바깥쪽에 이웃한 각보다 15° 작다. 두 이웃한 각의 합이 180°일 때 ∠AOR의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "97a9cdbb2eed64d0fafd90d88e6b5101c078b188d8a8dee80d85e168a23c2432"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b5068bfefc4335316a1a64e7824207363e932e3c7fb9d244bd4eb9cc6c962764"
+        }
+      ],
+      "reasons": {
+        "given": "두 쌍의 같은 길이와 이웃각과의 차 15°",
+        "goal": "이등분한 각 AOR의 크기",
+        "method": "SSS 합동으로 얻은 두 각과 이웃각의 합이 평각이라는 식을 푼다.",
+        "condition": "이웃각은 이등분한 각보다 15° 크고 전체 각과의 합은 180°이다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fd8c4c163d85bb623c55417218c342291fcd89d886ce41fbfe80bd90d8b456c3",
+      "sourceOrdinal": 8,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에서 O까지 거리가 같은 점 P와 Q를 각각 잡았다. 같은 반지름으로 P와 Q에서 그린 두 원의 교점 R이 각 내부에 있다. ∠AOR=39°일 때 ∠AOB의 크기는?"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에서 O까지 거리가 같은 점 P와 Q를 각각 잡았다. 같은 반지름으로 P와 Q에서 그린 두 원의 교점 R이 각 내부에 있다. ∠AOR=39°일 때 ∠AOB의 크기는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에서 O까지 거리가 같은 점 P와 Q를 각각 잡았다. 같은 반지름으로 P와 Q에서 그린 두 원의 교점 R이 각 내부에 있다. ∠AOR=39°일 때 ∠AOB의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR이 공통이므로 삼각형 OPR과 OQR은 합동이다. 각의 이등분선 OR 양쪽이 각각 39°이므로 39°+39°=78°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 삼각형의 합동으로 양쪽 각을 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR이 공통이므로 삼각형 OPR과 OQR은 합동이다. 각의 이등분선 OR 양쪽이 각각 39°이므로 39°+39°=78°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 삼각형의 합동으로 양쪽 각을 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등거리",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에서 O까지 거리가 같은 점 P와 Q를 각각 잡았다. 같은 반지름으로 P와 Q에서 그린 두 원의 교점 R이 각 내부에 있다. ∠AOR=39°일 때 ∠AOB의 크기는?"
+          },
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에서 O까지 거리가 같은 점 P와 Q를 각각 잡았다. 같은 반지름으로 P와 Q에서 그린 두 원의 교점 R이 각 내부에 있다. ∠AOR=39°일 때 ∠AOB의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0d2d46242b861ca0ec36bd94477cd59101593f4717f31306a3a97e66f02485e1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7fa33b6857d88221ed78ab3d5191bdca6cbd46a90f490e47129cc3d36242bf9b"
+        }
+      ],
+      "reasons": {
+        "given": "이등분된 한 각의 크기 39°",
+        "goal": "원래 각의 크기",
+        "method": "두 삼각형의 합동으로 양쪽 각을 더한다.",
+        "condition": "R은 두 변 사이의 교점이다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_89ee4b3588489b3029769d730d1285bb9f61fcc1dedd5534e11205d59ec5136e",
+      "sourceOrdinal": 9,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?"
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동조건",
+            "src": "solution",
+            "quote": "OP=OQ이고 OR이 공통이므로 PR=QR이면 된다. 3x−2=x+8에서 x=5이다. 이때 PR=QR=13이어서 SSS 합동이 성립한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공통변을 제외하고 필요한 길이의 등식을 푼다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "OP=OQ이고 OR이 공통이므로 PR=QR이면 된다. 3x−2=x+8에서 x=5이다. 이때 PR=QR=13이어서 SSS 합동이 성립한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공통변을 제외하고 필요한 길이의 등식을 푼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?"
+          },
+          {
+            "term": "등거리",
+            "src": "stem",
+            "quote": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1c0722100e886893d89648f4a324e18a950850d149f264944a4b9235c0302c7e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "650273dbd7f109202dc24cd5939aa2b611c1973066777c31cd9d80438f4af285"
+        }
+      ],
+      "reasons": {
+        "given": "등거리인 P와 Q, 길이 식 두 개",
+        "goal": "미지수 x",
+        "method": "공통변을 제외하고 필요한 길이의 등식을 푼다.",
+        "condition": "세 변의 길이가 각각 같아야 한다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f346fc62a55ef56591e422afe261061fe3668f1d54610afd14a7d307450e2381",
+      "sourceOrdinal": 10,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠AOB는 180°보다 작다. 두 변 위에서 OP=OQ인 P, Q를 잡고, 각 내부에 PR=QR인 R을 잡았다. ∠AOR=2x+7°, ∠ROB=3x−9°이다. ∠AOB의 크기는?"
+          },
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "∠AOB는 180°보다 작다. 두 변 위에서 OP=OQ인 P, Q를 잡고, 각 내부에 PR=QR인 R을 잡았다. ∠AOR=2x+7°, ∠ROB=3x−9°이다. ∠AOB의 크기는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "∠AOB는 180°보다 작다. 두 변 위에서 OP=OQ인 P, Q를 잡고, 각 내부에 PR=QR인 R을 잡았다. ∠AOR=2x+7°, ∠ROB=3x−9°이다. ∠AOB의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동조건",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR은 공통이므로 두 삼각형은 SSS 합동이다. 따라서 2x+7=3x−9에서 x=16이다. 두 각은 각각 39°이므로 전체는 78°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "SSS 합동을 확인하고 두 식을 같게 놓은 뒤 전체 각을 복원한다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR은 공통이므로 두 삼각형은 SSS 합동이다. 따라서 2x+7=3x−9에서 x=16이다. 두 각은 각각 39°이므로 전체는 78°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "SSS 합동을 확인하고 두 식을 같게 놓은 뒤 전체 각을 복원한다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "OP=OQ, PR=QR이고 OR은 공통이므로 두 삼각형은 SSS 합동이다. 따라서 2x+7=3x−9에서 x=16이다. 두 각은 각각 39°이므로 전체는 78°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "SSS 합동을 확인하고 두 식을 같게 놓은 뒤 전체 각을 복원한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등거리",
+            "src": "stem",
+            "quote": "∠AOB는 180°보다 작다. 두 변 위에서 OP=OQ인 P, Q를 잡고, 각 내부에 PR=QR인 R을 잡았다. ∠AOR=2x+7°, ∠ROB=3x−9°이다. ∠AOB의 크기는?"
+          },
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "∠AOB는 180°보다 작다. 두 변 위에서 OP=OQ인 P, Q를 잡고, 각 내부에 PR=QR인 R을 잡았다. ∠AOR=2x+7°, ∠ROB=3x−9°이다. ∠AOB의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f6439c6226327d0b4edce99cd1886b4e6c6c62e0f6f6ca08e1f13670507c6032"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2d49a99153188924a8902a94790483fe7a3b381b7794b0cf51a1c5ca5923c7e6"
+        }
+      ],
+      "reasons": {
+        "given": "두 각의 크기를 나타낸 일차식",
+        "goal": "두 각의 합",
+        "method": "SSS 합동을 확인하고 두 식을 같게 놓은 뒤 전체 각을 복원한다.",
+        "condition": "R은 내부에 있고 두 쌍의 길이가 같다."
+      },
+      "judgedBy": {
+        "agent": "construct",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 10,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m12mid",
+    "sampled": [
+      1,
+      5,
+      10
+    ],
+    "at": "2026-12-16",
+    "notes": "1번과 5번 두 교점 조건과 자연수 후보 판정, 10번 SSS 합동 뒤 방정식으로 전체 각 복원을 확인했다. 10번 목표 합은 각의 크기를 보완하면 더 분명하다. 공식 검사 FAIL 0, 표본 인용 일치."
+  }
+}

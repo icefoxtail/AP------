@@ -1,0 +1,1817 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/1mid/16_연향중_1학기_중간_중1_유사2.js",
+  "sourceGitBlobSha": "a6c481da2343497a62f42928462e30ab63ab29b8",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m11mid",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_6b0daec04eac851ee0c21c2248056dc8b32b97078c94eeea5fb9b9ea3d8f17c9",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "다음 중 틀린 것은?"
+          },
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "다음 중 틀린 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 틀린 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "약수",
+            "src": "solution",
+            "quote": "9는 홀수지만 3×3이므로 합성수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "9는 홀수지만 3×3이므로 합성수이다."
+          },
+          {
+            "term": "합성수",
+            "src": "solution",
+            "quote": "9는 홀수지만 3×3이므로 합성수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "9는 홀수지만 3×3이므로 합성수이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "다음 중 틀린 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4ff73ab1672dda086c86a0067a7e8622bbc9bc3e7be5c382bd6a3fc082b058d3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0d6badd6bf39a8e9eedccd6b95abf409341946fbee168eeb3c8a1a64f269b5b2"
+        }
+      ],
+      "reasons": {
+        "given": "자연수의 성질",
+        "goal": "잘못된 소수 설명",
+        "method": "9는 홀수지만 3×3이므로 합성수이다.",
+        "condition": "반례 한 개로 충분"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b45a576d561c6505b60e33e9b123d011b0250131b788d52eb2f5de2d1c8b919e",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "소인수분해",
+            "src": "stem",
+            "quote": "2³×3, 2²×3², 2×3×7의 최대공약수와 최소공배수를 순서대로 쓴 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최대공약수",
+            "src": "stem",
+            "quote": "2³×3, 2²×3², 2×3×7의 최대공약수와 최소공배수를 순서대로 쓴 것은?"
+          },
+          {
+            "term": "최소공배수",
+            "src": "stem",
+            "quote": "2³×3, 2²×3², 2×3×7의 최대공약수와 최소공배수를 순서대로 쓴 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "작은 지수끼리 택하면 2×3=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "작은 지수끼리 택하면 2×3=6이다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "작은 지수끼리 택하면 2×3=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "작은 지수끼리 택하면 2×3=6이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "2³×3, 2²×3², 2×3×7의 최대공약수와 최소공배수를 순서대로 쓴 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1c60a7c4cf0fa1155ddfaaba5f9adcf46c95dcecc7d27c5c3eba2f1487821270"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6fab01d5edaec654eb226d071fa20d24b9ed3fda0650a80df39ee2278c5ee44f"
+        }
+      ],
+      "reasons": {
+        "given": "세 소인수분해식",
+        "goal": "공약수와 공배수의 쌍",
+        "method": "작은 지수끼리 택하면 2×3=6이다.",
+        "condition": "모든 수를 고려"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d24c5f2ffe8c163febab8c9ca3d4b2cd7aa67330afca0b7e5a4dc3f23b8948e0",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수로 95를 나누면 5가 남고 157을 나누면 7이 남는다. 나누는 수로 가능한 가장 작은 수는?"
+          },
+          {
+            "term": "나머지",
+            "src": "stem",
+            "quote": "자연수로 95를 나누면 5가 남고 157을 나누면 7이 남는다. 나누는 수로 가능한 가장 작은 수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "자연수로 95를 나누면 5가 남고 157을 나누면 7이 남는다. 나누는 수로 가능한 가장 작은 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최대공약수",
+            "src": "solution",
+            "quote": "90과 150의 최대공약수는 30이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "90과 150의 최대공약수는 30이다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "90과 150의 최대공약수는 30이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "90과 150의 최대공약수는 30이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "자연수로 95를 나누면 5가 남고 157을 나누면 7이 남는다. 나누는 수로 가능한 가장 작은 수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b501aaa55062116697637aed1f305304577d1034bcb4f0233cdd6d5778bf54c3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "89c5731b78d5bcce768e32824df33f168a7925556c6ba653e351db791db93574"
+        }
+      ],
+      "reasons": {
+        "given": "두 나머지",
+        "goal": "가능한 나눗수",
+        "method": "90과 150의 최대공약수는 30이다.",
+        "condition": "나눗수는 7 초과"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3df98ccd7dcfa3e2e1a4da20e5d3642ef67df70d2ebca822f46731d15c227896",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "주기",
+            "src": "stem",
+            "quote": "두 학생이 트랙 한 바퀴에 각각 48초, 72초가 걸린다. 동시에 출발한 뒤 처음으로 출발점에 함께 돌아왔을 때 둘이 달린 바퀴 수의 합은?"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "두 학생이 트랙 한 바퀴에 각각 48초, 72초가 걸린다. 동시에 출발한 뒤 처음으로 출발점에 함께 돌아왔을 때 둘이 달린 바퀴 수의 합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 학생이 트랙 한 바퀴에 각각 48초, 72초가 걸린다. 동시에 출발한 뒤 처음으로 출발점에 함께 돌아왔을 때 둘이 달린 바퀴 수의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "src": "solution",
+            "quote": "최소공배수 144초 뒤 처음 함께 돌아온다.",
+            "evidenceType": "IMPLIED",
+            "justification": "최소공배수 144초 뒤 처음 함께 돌아온다."
+          },
+          {
+            "term": "배수",
+            "src": "solution",
+            "quote": "최소공배수 144초 뒤 처음 함께 돌아온다.",
+            "evidenceType": "IMPLIED",
+            "justification": "최소공배수 144초 뒤 처음 함께 돌아온다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "두 학생이 트랙 한 바퀴에 각각 48초, 72초가 걸린다. 동시에 출발한 뒤 처음으로 출발점에 함께 돌아왔을 때 둘이 달린 바퀴 수의 합은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "496d3f357bd022c7ff9725fc35b50188e02a5f7cb21057f90c99dec2f748b0ba"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8cc402d0bff5e80430b49ea1cb14a68c5aefdeab38d6a73fbfe47bf26bce1284"
+        }
+      ],
+      "reasons": {
+        "given": "두 회전 주기",
+        "goal": "달린 바퀴 합",
+        "method": "최소공배수 144초 뒤 처음 함께 돌아온다.",
+        "condition": "최초 동시 귀환"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_cca6c163e6eecedfcc0dcdd43e9caf5cbe4f3f6bebfb00bb58b8addb7d488054",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "−2.1, 0, −6/2, 3/4, 5의 분류로 옳은 것은?"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "−2.1, 0, −6/2, 3/4, 5의 분류로 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "−2.1, 0, −6/2, 3/4, 5의 분류로 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "−6/2=−3으로 약분한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−6/2=−3으로 약분한다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "−6/2=−3으로 약분한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−6/2=−3으로 약분한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "−2.1, 0, −6/2, 3/4, 5의 분류로 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "96bd001dcd0320f1b94505d0e6d8788804ee1229fa7c6a6ea1fa57beb706167f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a13c2e2fa321d9b79d28c0fe6db1debe2d0834809907b6978d27bd86dd6af077"
+        }
+      ],
+      "reasons": {
+        "given": "분수와 소수 등 다섯 수",
+        "goal": "수 분류 판정",
+        "method": "−6/2=−3으로 약분한다.",
+        "condition": "0은 정수"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c948dff2d0bde3b7a9ce110b335202ae8fd6eb74f7b798cce10cd3200ab293c5",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "−5/4, 0, −1.4, 3, −3/2를 큰 수부터 나열할 때 세 번째 수는?"
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "−5/4, 0, −1.4, 3, −3/2를 큰 수부터 나열할 때 세 번째 수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "−5/4, 0, −1.4, 3, −3/2를 큰 수부터 나열할 때 세 번째 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "−5/4=−1.25이고 −3/2=−1.5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−5/4=−1.25이고 −3/2=−1.5이다."
+          },
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "−5/4=−1.25이고 −3/2=−1.5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−5/4=−1.25이고 −3/2=−1.5이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "−5/4, 0, −1.4, 3, −3/2를 큰 수부터 나열할 때 세 번째 수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "032b155b87f31d3880d35482779c5c0105532cee53117d679931d46f61d98479"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "93ef936362ba9991f7cd0ed9d89ac83bd7b1a50fb1ed4b361ac5d64baafdc2d2"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 유리수",
+        "goal": "큰 순서 세 번째 수",
+        "method": "−5/4=−1.25이고 −3/2=−1.5이다.",
+        "condition": "내림차순"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_035fb1462a60eda428a80a984b9a055c9bf650ebbf32d379620df3cdf7659e23",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "−6＜x≤1을 말로 옳게 나타낸 것은?"
+          },
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "−6＜x≤1을 말로 옳게 나타낸 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "−6＜x≤1을 말로 옳게 나타낸 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "왼쪽에는 등호가 없어 −6보다 크다.",
+            "evidenceType": "IMPLIED",
+            "justification": "왼쪽에는 등호가 없어 −6보다 크다."
+          },
+          {
+            "term": "해석",
+            "src": "solution",
+            "quote": "왼쪽에는 등호가 없어 −6보다 크다.",
+            "evidenceType": "IMPLIED",
+            "justification": "왼쪽에는 등호가 없어 −6보다 크다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "경계조건",
+            "src": "stem",
+            "quote": "−6＜x≤1을 말로 옳게 나타낸 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "905c7a2e56458edc155c292e0a2029b39b28c87f492082d6ca332bd35ccd9518"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7a4e2e71c5f593153653fa362a083b86cd0513a2414fe17ebad1f2f2a32ea8dc"
+        }
+      ],
+      "reasons": {
+        "given": "두 부등호",
+        "goal": "범위의 해석",
+        "method": "왼쪽에는 등호가 없어 −6보다 크다.",
+        "condition": "1은 포함"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fb221431988dbb39a3434b7898ecdfd95038f38522474c9b4a3ae3457033be05",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "서로 다른 세 정수 a, b, c 중 a는 절댓값이 3이고 −3보다 크다. b는 음수이며 c는 b보다 크고 원점에서 b보다 더 멀다. b의 절댓값이 4일 때 옳은 것은?"
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "서로 다른 세 정수 a, b, c 중 a는 절댓값이 3이고 −3보다 크다. b는 음수이며 c는 b보다 크고 원점에서 b보다 더 멀다. b의 절댓값이 4일 때 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "서로 다른 세 정수 a, b, c 중 a는 절댓값이 3이고 −3보다 크다. b는 음수이며 c는 b보다 크고 원점에서 b보다 더 멀다. b의 절댓값이 4일 때 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "a=3, b=−4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a=3, b=−4이다."
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "a=3, b=−4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a=3, b=−4이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "서로 다른 세 정수 a, b, c 중 a는 절댓값이 3이고 −3보다 크다. b는 음수이며 c는 b보다 크고 원점에서 b보다 더 멀다. b의 절댓값이 4일 때 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5a7233a83ac41c69fccaa0c9cb30c6bac5e7534505c6b6c4ac16751ba4999e30"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7a7a8b6cb3df8c60a192a8b54b1932027aad2ffdbdd76c1d7a1f6a91d1902840"
+        }
+      ],
+      "reasons": {
+        "given": "세 정수의 절댓값",
+        "goal": "세 정수의 순서",
+        "method": "a=3, b=−4이다.",
+        "condition": "원점에서의 거리 비교"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c56d39dde9ae0bc69529c60d7f94922bc79baa20ef3afc05d54ff67b36c211bf",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "다음 중 두 수가 모두 360의 약수인 것은?"
+          },
+          {
+            "term": "약수",
+            "src": "stem",
+            "quote": "다음 중 두 수가 모두 360의 약수인 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 두 수가 모두 360의 약수인 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "360=2³×3²×5로 분해한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "360=2³×3²×5로 분해한다."
+          },
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "360=2³×3²×5로 분해한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "360=2³×3²×5로 분해한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "다음 중 두 수가 모두 360의 약수인 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b187ec8a66d77a994eec918bb144251e845213f01503ea55fd26e231d3484e18"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "91dc6b299d2019d6e8cc043e9e3d9afd6094b19dfe4fb649d59ac1e9efb66137"
+        }
+      ],
+      "reasons": {
+        "given": "360과 다섯 수 쌍",
+        "goal": "두 약수의 조합",
+        "method": "360=2³×3²×5로 분해한다.",
+        "condition": "두 수 모두 약수"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e454d0b94b44c940bbb75713d56e8e6e3fdb836113c7667814dc6ed888a0821e",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "12에 50 이하의 자연수 n을 곱하여 자연수의 제곱을 얻는다. 가능한 n의 합은?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "12에 50 이하의 자연수 n을 곱하여 자연수의 제곱을 얻는다. 가능한 n의 합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "12에 50 이하의 자연수 n을 곱하여 자연수의 제곱을 얻는다. 가능한 n의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "12=2²×3이므로 n은 3에 제곱수를 곱한 꼴이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "12=2²×3이므로 n은 3에 제곱수를 곱한 꼴이다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "12=2²×3이므로 n은 3에 제곱수를 곱한 꼴이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "12=2²×3이므로 n은 3에 제곱수를 곱한 꼴이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "완전제곱수",
+            "src": "stem",
+            "quote": "12에 50 이하의 자연수 n을 곱하여 자연수의 제곱을 얻는다. 가능한 n의 합은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "138b50870138f9af5f7383927c75b2720984a76bdfc3d6baea01d9aeb71e35af"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ab9319b82311c747cc62591dea04aac5549ac72070843657bcd47571cf1f0400"
+        }
+      ],
+      "reasons": {
+        "given": "12와 승수의 범위",
+        "goal": "제곱수를 만드는 승수의 합",
+        "method": "12=2²×3이므로 n은 3에 제곱수를 곱한 꼴이다.",
+        "condition": "n은 50 이하"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1e520e77079958b6fbb583d9873267ab5739ce1a3262aae02e876284baca999f",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "세 수를 (a, b, c)로 적을 때 a와 b의 합은 c의 제곱이다. (17, 19, 6), (39, 25, 8), (88, □, 11)에서 □는?"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "세 수를 (a, b, c)로 적을 때 a와 b의 합은 c의 제곱이다. (17, 19, 6), (39, 25, 8), (88, □, 11)에서 □는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "세 수를 (a, b, c)로 적을 때 a와 b의 합은 c의 제곱이다. (17, 19, 6), (39, 25, 8), (88, □, 11)에서 □는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거듭제곱",
+            "src": "solution",
+            "quote": "셋째 묶음은 88+□=11²이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "셋째 묶음은 88+□=11²이다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "셋째 묶음은 88+□=11²이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "셋째 묶음은 88+□=11²이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "세 수를 (a, b, c)로 적을 때 a와 b의 합은 c의 제곱이다. (17, 19, 6), (39, 25, 8), (88, □, 11)에서 □는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "58f7e208fb1346982bdd61735f300ff7337e29a4adaad5a57edd967e2f1ed5a1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "380989bd5c65d130472df0aebc4342f0977ed0b2d59836273ea03d321780c72e"
+        }
+      ],
+      "reasons": {
+        "given": "합과 제곱의 관계",
+        "goal": "규칙에 맞는 빈칸",
+        "method": "셋째 묶음은 88+□=11²이다.",
+        "condition": "한 묶음에 같은 규칙 적용"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_38fc5bf58c45466bd741e15f1367c7a8101a84282545ab7f02e8341049f1d364",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "다음 중 계산이 잘못된 것은?"
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "다음 중 계산이 잘못된 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 계산이 잘못된 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "통분",
+            "src": "solution",
+            "quote": "첫 식을 통분하면 −2/6−3/6=−5/6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 식을 통분하면 −2/6−3/6=−5/6이다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "첫 식을 통분하면 −2/6−3/6=−5/6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 식을 통분하면 −2/6−3/6=−5/6이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "다음 중 계산이 잘못된 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8b619aa307c35c4e84ab6fa557db694f12ba8d89606949cadfbb7f674b0af53b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5cbeba18ab5bc9bba0d07747858863e0852cd6c785b6d854e74f19990374a0cb"
+        }
+      ],
+      "reasons": {
+        "given": "분수와 소수의 등식",
+        "goal": "잘못된 등식",
+        "method": "첫 식을 통분하면 −2/6−3/6=−5/6이다.",
+        "condition": "음수에서 양수를 뺌"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4aa919e106dab1847a70a70767fb05567fcce739384cabb44a956b49fb2e6904",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "1+2+3+4를 1+4+2+3으로 순서를 바꾼 후 (1+4)+(2+3)으로 묶었다. 사용한 덧셈 법칙의 순서는?"
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "1+2+3+4를 1+4+2+3으로 순서를 바꾼 후 (1+4)+(2+3)으로 묶었다. 사용한 덧셈 법칙의 순서는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "덧셈 법칙의 순서"
+          }
+        ],
+        "method": [
+          {
+            "term": "교환법칙",
+            "src": "solution",
+            "quote": "항의 순서를 바꾸는 것은 교환법칙이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "항의 순서를 바꾸는 것은 교환법칙이다."
+          },
+          {
+            "term": "결합법칙",
+            "src": "solution",
+            "quote": "항의 순서를 바꾸는 것은 교환법칙이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "항의 순서를 바꾸는 것은 교환법칙이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "묶음",
+            "src": "stem",
+            "quote": "1+2+3+4를 1+4+2+3으로 순서를 바꾼 후 (1+4)+(2+3)으로 묶었다. 사용한 덧셈 법칙의 순서는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fb3f1be8f0179130208e0c446307f2f95cee44240b0355629a082d9e060edccc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dc47fabbcbdf20af687e9f7ff8601b66d5843abdf1f4aee9364813a1a9cb148f"
+        }
+      ],
+      "reasons": {
+        "given": "덧셈의 두 변형",
+        "goal": "덧셈 법칙의 순서",
+        "method": "항의 순서를 바꾸는 것은 교환법칙이다.",
+        "condition": "먼저 순서 변경"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_356f9db07a5e23886e8d3fcc86199419f51dd6623dd07060e8c8f9b2e7f6d1a6",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "다음 중 계산이 옳은 것은?"
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "다음 중 계산이 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 계산이 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "분배법칙과 동류항 계산을 적용한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙과 동류항 계산을 적용한다."
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "분배법칙과 동류항 계산을 적용한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙과 동류항 계산을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "다음 중 계산이 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "51707ce0a21ab691a03d45a5347e7c4ac40f0fb8b586dfd96f874c64bb0db8fb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ae9558d269962bf4e911bcbbef130017296ce221ca81d3321b9152984d5d207c"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 일차식",
+        "goal": "옳은 일차식 계산",
+        "method": "분배법칙과 동류항 계산을 적용한다.",
+        "condition": "모든 항에 분배"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d6de5d47b659d4d516de22142756aecd9c9a12b4652aab886ab4bf750ddd752a",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "A는 −1.2의 역수이고 B는 6의 역수이다. A÷B는?"
+          },
+          {
+            "term": "역수",
+            "src": "stem",
+            "quote": "A는 −1.2의 역수이고 B는 6의 역수이다. A÷B는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "A는 −1.2의 역수이고 B는 6의 역수이다. A÷B는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "−1.2=−6/5이므로 A=−5/6, B=1/6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−1.2=−6/5이므로 A=−5/6, B=1/6이다."
+          },
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "−1.2=−6/5이므로 A=−5/6, B=1/6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−1.2=−6/5이므로 A=−5/6, B=1/6이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "A는 −1.2의 역수이고 B는 6의 역수이다. A÷B는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7d3f27c72a301cb2ee033780845cd348f851ae7388d5c502bc6fc23778dcc3f2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d3c7e3e16e18fa513d907af85af7216dee62a91a59547b7584bc869b727dc970"
+        }
+      ],
+      "reasons": {
+        "given": "두 역수",
+        "goal": "역수끼리 나눈 결과",
+        "method": "−1.2=−6/5이므로 A=−5/6, B=1/6이다.",
+        "condition": "음수를 양수로 나눔"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d492300927198b2452dcdcdcf197e3c3198a353e279cabcf10df032ae3a8c6c9",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "십의 자리가 7이고 일의 자리가 x인 두 자리 수에 2를 더한 식은?"
+          },
+          {
+            "term": "자릿수",
+            "src": "stem",
+            "quote": "십의 자리가 7이고 일의 자리가 x인 두 자리 수에 2를 더한 식은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "십의 자리가 7이고 일의 자리가 x인 두 자리 수에 2를 더한 식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "원래 수는 70+x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 수는 70+x이다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "원래 수는 70+x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 수는 70+x이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "십의 자리가 7이고 일의 자리가 x인 두 자리 수에 2를 더한 식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2cf8b4f2e1247adf7883f191262af4da922646702aacce27142abb4b156432a0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f7caa942b5d903826b9f99765e1aadc76764c7eff527601bf5c22bda0e9337a3"
+        }
+      ],
+      "reasons": {
+        "given": "두 자리의 숫자",
+        "goal": "십의 자리와 일의 자리 표현",
+        "method": "원래 수는 70+x이다.",
+        "condition": "십의 자리 7"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_213e5a68ae648ef9083187cf7c8d1586860eaf2464a8ae5a32e73dd8a6573f95",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "a×b×b÷3을 간단히 나타내면?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "a×b×b÷3을 간단히 나타내면?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "a×b×b÷3을 간단히 나타내면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "지수",
+            "src": "solution",
+            "quote": "b가 두 번 곱해져 b²이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "b가 두 번 곱해져 b²이다."
+          },
+          {
+            "term": "거듭제곱",
+            "src": "solution",
+            "quote": "b가 두 번 곱해져 b²이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "b가 두 번 곱해져 b²이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "분모",
+            "src": "stem",
+            "quote": "a×b×b÷3을 간단히 나타내면?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "682ae0ff760a4b6a5b9989aad1be977ecde525c234b1e884aa6414768a9963ed"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7f0aada20c7feefe8b7799cf194d9c1600414865d2be66f3d09355e0f5eeccb5"
+        }
+      ],
+      "reasons": {
+        "given": "문자의 곱과 몫",
+        "goal": "축약한 문자식",
+        "method": "b가 두 번 곱해져 b²이다.",
+        "condition": "b만 반복"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2dd59bd3a28eb2ab585cee14c71bca26aa196f914cd4b21a58e1e5b372b3a402",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "x=−1일 때 식의 값이 나머지 넷과 다른 것은?"
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "x=−1일 때 식의 값이 나머지 넷과 다른 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "x=−1일 때 식의 값이 나머지 넷과 다른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "짝수 거듭제곱은 1이고 −x⁴은 그 반대인 −1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "짝수 거듭제곱은 1이고 −x⁴은 그 반대인 −1이다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "짝수 거듭제곱은 1이고 −x⁴은 그 반대인 −1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "짝수 거듭제곱은 1이고 −x⁴은 그 반대인 −1이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "x=−1일 때 식의 값이 나머지 넷과 다른 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b7f3710ac74256ea3aeaca65b01eda2d70c76bda9f4735557a8f92c1ced850de"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9b6cf6651dc3a30eb3feabfc271163c21e572e4f2866fcc1b70b83afecca208a"
+        }
+      ],
+      "reasons": {
+        "given": "음수 대입",
+        "goal": "다른 대입값",
+        "method": "짝수 거듭제곱은 1이고 −x⁴은 그 반대인 −1이다.",
+        "condition": "제곱 앞의 부호 구분"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c923ad6bf62d18b864046f4d3e9d539663dd09e00f133a43138ccb97aa46e31a",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "(−18)×103=(−18)×100+□로 계산했다. 빈칸과 사용한 법칙의 짝은?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "(−18)×103=(−18)×100+□로 계산했다. 빈칸과 사용한 법칙의 짝은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "(−18)×103=(−18)×100+□로 계산했다. 빈칸과 사용한 법칙의 짝은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "103=100+3으로 보고 분배법칙을 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "103=100+3으로 보고 분배법칙을 쓴다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "103=100+3으로 보고 분배법칙을 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "103=100+3으로 보고 분배법칙을 쓴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "(−18)×103=(−18)×100+□로 계산했다. 빈칸과 사용한 법칙의 짝은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "da0a08ddbe5e9236b8d29674ca462db7c1e1ce75553e5058049d2fbd82ee08b9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "50ac5deb94d35790e42235ab36b79f09ed26c1e8cdad3b7d29a10fdfcc4e66cb"
+        }
+      ],
+      "reasons": {
+        "given": "103을 분해한 곱",
+        "goal": "분배법칙의 빈칸",
+        "method": "103=100+3으로 보고 분배법칙을 쓴다.",
+        "condition": "100을 먼저 곱함"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b7049a820a5aa5d69e5a4c4da970ee715b0404b751111cd0fb048716a5dc006f",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 5−x²/2+3x의 설명 중 옳은 것은?"
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "다항식 5−x²/2+3x의 설명 중 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "다항식 5−x²/2+3x의 설명 중 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차수",
+            "src": "solution",
+            "quote": "각 항은 5, −x²/2, 3x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 항은 5, −x²/2, 3x이다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "각 항은 5, −x²/2, 3x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 항은 5, −x²/2, 3x이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "다항식 5−x²/2+3x의 설명 중 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f67956bf7e91a8ac7247812d4c4a5207ac4abd5a93c0c37b73ebea9f77829f5b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "07d24cec03bf9f78516a25745db9867522f84789b32f102e9f43ad12e6bfd4ea"
+        }
+      ],
+      "reasons": {
+        "given": "이차 다항식",
+        "goal": "다항식의 성질",
+        "method": "각 항은 5, −x²/2, 3x이다.",
+        "condition": "부호도 계수에 포함"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_031ee5a013eb14a4d34b9e60c2942016100d246f0624dfd2bf84e7ac75aa0b37",
+      "sourceOrdinal": 21,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "2(4x−1)−(6x−12)/3을 ax+b로 정리할 때 a−b는?"
+          },
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "2(4x−1)−(6x−12)/3을 ax+b로 정리할 때 a−b는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "2(4x−1)−(6x−12)/3을 ax+b로 정리할 때 a−b는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "각 괄호를 풀면 8x−2−2x+4=6x+2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 괄호를 풀면 8x−2−2x+4=6x+2이다."
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "각 괄호를 풀면 8x−2−2x+4=6x+2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 괄호를 풀면 8x−2−2x+4=6x+2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "2(4x−1)−(6x−12)/3을 ax+b로 정리할 때 a−b는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f656cf23ace2d0d9dea190820d62914e0de07874df589d5d77527b845abb6f7f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7b2bfc4dfe4bc8cf8012f1e9a2f36540c2c3eb6be534c4d9aef8401f26de0232"
+        }
+      ],
+      "reasons": {
+        "given": "분수 포함 일차식",
+        "goal": "계수와 상수항의 차",
+        "method": "각 괄호를 풀면 8x−2−2x+4=6x+2이다.",
+        "condition": "괄호 전체를 뺌"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fec537537a6cecc0ce98614818a4ef3b0f467c46d820895358fcd209a00488f0",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "다음 물음에 풀이와 답을 쓰시오. (1) 24, 40, 60의 최소공배수 [3점] (2) 세 수의 세 자리 공배수 전체 [2점] (3) 세 수로 각각 나누면 항상 7이 남는 가장 큰 세 자리 자연수 [2점]"
+          },
+          {
+            "term": "나머지",
+            "src": "stem",
+            "quote": "다음 물음에 풀이와 답을 쓰시오. (1) 24, 40, 60의 최소공배수 [3점] (2) 세 수의 세 자리 공배수 전체 [2점] (3) 세 수로 각각 나누면 항상 7이 남는 가장 큰 세 자리 자연수 [2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "다음 물음에 풀이와 답을 쓰시오. (1) 24, 40, 60의 최소공배수 [3점] (2) 세 수의 세 자리 공배수 전체 [2점] (3) 세 수로 각각 나누면 항상 7이 남는 가장 큰 세 자리 자연수 [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "src": "solution",
+            "quote": "(1) 24=2³×3, 40=2³×5, 60=2²×3×5이므로 최소공배수는 120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 24=2³×3, 40=2³×5, 60=2²×3×5이므로 최소공배수는 120이다."
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "(1) 24=2³×3, 40=2³×5, 60=2²×3×5이므로 최소공배수는 120이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 24=2³×3, 40=2³×5, 60=2²×3×5이므로 최소공배수는 120이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자릿수",
+            "src": "stem",
+            "quote": "다음 물음에 풀이와 답을 쓰시오. (1) 24, 40, 60의 최소공배수 [3점] (2) 세 수의 세 자리 공배수 전체 [2점] (3) 세 수로 각각 나누면 항상 7이 남는 가장 큰 세 자리 자연수 [2점]"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6cd15a315f88628ed54e2130e98d0974a500579dd604e266e4daa98077cfa37b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6abaf82e914b33ad192c60d5f675ebc10a74e560e7b4a9f4d21099882368f949"
+        }
+      ],
+      "reasons": {
+        "given": "세 수와 같은 나머지",
+        "goal": "공배수와 나머지의 세 단계",
+        "method": "(1) 24=2³×3, 40=2³×5, 60=2²×3×5이므로 최소공배수는 120이다.",
+        "condition": "세 자리 조건"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_7d0ed2fd7ce8cb715fb7dad527c3211b58f46753426f9b3be9dbdbe39c30bf2e",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "A=6−[2−{3−4÷(−2)}]×2, B=[(−18)÷{3×(−4)+6}−5]×3이다. (1) A [2점]와 (2) B [2점]에서 각각 먼저 계산하는 연산부터 기호를 순서대로 쓰고 식의 값을 구하시오. (3) B÷A의 값과 풀이를 쓰시오. [2점]"
+          },
+          {
+            "term": "연산",
+            "src": "stem",
+            "quote": "A=6−[2−{3−4÷(−2)}]×2, B=[(−18)÷{3×(−4)+6}−5]×3이다. (1) A [2점]와 (2) B [2점]에서 각각 먼저 계산하는 연산부터 기호를 순서대로 쓰고 식의 값을 구하시오. (3) B÷A의 값과 풀이를 쓰시오. [2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "A=6−[2−{3−4÷(−2)}]×2, B=[(−18)÷{3×(−4)+6}−5]×3이다. (1) A [2점]와 (2) B [2점]에서 각각 먼저 계산하는 연산부터 기호를 순서대로 쓰고 식의 값을 구하시오. (3) B÷A의 값과 풀이를 쓰시오. [2점]"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "A=6−[2−{3−4÷(−2)}]×2, B=[(−18)÷{3×(−4)+6}−5]×3이다. (1) A [2점]와 (2) B [2점]에서 각각 먼저 계산하는 연산부터 기호를 순서대로 쓰고 식의 값을 구하시오. (3) B÷A의 값과 풀이를 쓰시오. [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "(1) A의 계산 순서는 ÷, −, −, ×, −이다. 4÷(−2)=−2, 3−(−2)=5, 2−5=−3, (−3)×2=−6이므로 A=6−(−6)=12이다. (2) B의 계산 순서는 ×, +, ÷, −, ×이다. 3×(−4)=−12, −12+6=−6, (−18)÷(−6)=3, 3−5=−2이므로 B=(−2)×3=−6이다. (3) B÷A=−6÷12=−1/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호 안부터 각 연산의 순서를 정한 뒤 B를 A로 나누어 약분한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "(1) A의 계산 순서는 ÷, −, −, ×, −이다. 4÷(−2)=−2, 3−(−2)=5, 2−5=−3, (−3)×2=−6이므로 A=6−(−6)=12이다. (2) B의 계산 순서는 ×, +, ÷, −, ×이다. 3×(−4)=−12, −12+6=−6, (−18)÷(−6)=3, 3−5=−2이므로 B=(−2)×3=−6이다. (3) B÷A=−6÷12=−1/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호 안부터 각 연산의 순서를 정한 뒤 B를 A로 나누어 약분한다."
+          },
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "(1) A의 계산 순서는 ÷, −, −, ×, −이다. 4÷(−2)=−2, 3−(−2)=5, 2−5=−3, (−3)×2=−6이므로 A=6−(−6)=12이다. (2) B의 계산 순서는 ×, +, ÷, −, ×이다. 3×(−4)=−12, −12+6=−6, (−18)÷(−6)=3, 3−5=−2이므로 B=(−2)×3=−6이다. (3) B÷A=−6÷12=−1/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호 안부터 각 연산의 순서를 정한 뒤 B를 A로 나누어 약분한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "A=6−[2−{3−4÷(−2)}]×2, B=[(−18)÷{3×(−4)+6}−5]×3이다. (1) A [2점]와 (2) B [2점]에서 각각 먼저 계산하는 연산부터 기호를 순서대로 쓰고 식의 값을 구하시오. (3) B÷A의 값과 풀이를 쓰시오. [2점]"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6548bfb33f713577b91f1651d27c29ae8869ba756658bbe3d9085bc8ceceb534"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "092f9c55b7ae2553f0303d547aecfa4c77ea726ccbf08e30fc2caca018e2368a"
+        }
+      ],
+      "reasons": {
+        "given": "두 중첩 괄호 식",
+        "goal": "두 식의 연산 순서와 몫",
+        "method": "괄호 안부터 각 연산의 순서를 정한 뒤 B를 A로 나누어 약분한다.",
+        "condition": "부호는 연산 기호에서 제외"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9bcb84450348cc96f13ffee67bf078c762ebd2f770ee6be2ec8bb1b54d2a2586",
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "네 학생이 종이꽃을 만들었다. 가는 x개, 나는 가보다 4개 더, 다는 가의 3배, 라는 나와 다를 합친 것보다 2개 적게 만들었다. 풀이와 함께 (1) 나, 다, 라의 개수를 각각 식으로 나타내고 [각 1점] (2) 네 사람의 총개수를 식으로 나타내고 [2점] (3) x=3일 때 총개수를 구하시오. [2점]"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "네 학생이 종이꽃을 만들었다. 가는 x개, 나는 가보다 4개 더, 다는 가의 3배, 라는 나와 다를 합친 것보다 2개 적게 만들었다. 풀이와 함께 (1) 나, 다, 라의 개수를 각각 식으로 나타내고 [각 1점] (2) 네 사람의 총개수를 식으로 나타내고 [2점] (3) x=3일 때 총개수를 구하시오. [2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "네 학생이 종이꽃을 만들었다. 가는 x개, 나는 가보다 4개 더, 다는 가의 3배, 라는 나와 다를 합친 것보다 2개 적게 만들었다. 풀이와 함께 (1) 나, 다, 라의 개수를 각각 식으로 나타내고 [각 1점] (2) 네 사람의 총개수를 식으로 나타내고 [2점] (3) x=3일 때 총개수를 구하시오. [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "(1) 나는 x+4, 다는 3x, 라는 x+4+3x−2=4x+2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 나는 x+4, 다는 3x, 라는 x+4+3x−2=4x+2이다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "(1) 나는 x+4, 다는 3x, 라는 x+4+3x−2=4x+2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(1) 나는 x+4, 다는 3x, 라는 x+4+3x−2=4x+2이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "네 학생이 종이꽃을 만들었다. 가는 x개, 나는 가보다 4개 더, 다는 가의 3배, 라는 나와 다를 합친 것보다 2개 적게 만들었다. 풀이와 함께 (1) 나, 다, 라의 개수를 각각 식으로 나타내고 [각 1점] (2) 네 사람의 총개수를 식으로 나타내고 [2점] (3) x=3일 때 총개수를 구하시오. [2점]"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "292a143c357a89bc3bf55f3a5895403f4c4fcb2dbe4384bfca541aa9b607f7c8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "55303130607fb3437163f575c27b0cee40be0b16338bc676c174267c66b88dfb"
+        }
+      ],
+      "reasons": {
+        "given": "네 학생의 상대적 작업량",
+        "goal": "네 사람의 작업량",
+        "method": "(1) 나는 x+4, 다는 3x, 라는 x+4+3x−2=4x+2이다.",
+        "condition": "기준은 가의 x개"
+      },
+      "judgedBy": {
+        "agent": "m11mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 24,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m11final",
+    "sampled": [
+      1,
+      12,
+      24
+    ],
+    "at": "2026-12-16",
+    "notes": "1번 합성수 반례, 12번 통분, 24번 동류항 정리와 대입에 근거가 있다. 24번 goal에는 대입 결과의 개수도 보완 권장."
+  }
+}

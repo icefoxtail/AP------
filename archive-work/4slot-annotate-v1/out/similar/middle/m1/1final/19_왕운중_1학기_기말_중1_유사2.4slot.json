@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/1final/19_왕운중_1학기_기말_중1_유사2.js",
+  "sourceGitBlobSha": "47a3503ed23248f5157d4229a1317ee0d62fb14c",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "wangun",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_c51f58d2c63d83cded5758662795ef25db6d9c263acf755435abac1d117e78ee",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "점 P의 x좌표와 y좌표가 모두 음수이다. P가 될 수 있는 점은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "점 P의 x좌표와 y좌표가 모두 음수이다. P가 될 수 있는 점은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "순서쌍의 앞과 뒤가 모두 음수여야 한다. 두 좌표가 모두 음수인 (−3, −2)는 제3사분면에 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "순서쌍의 두 성분을 각각 비교"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "순서쌍의 앞과 뒤가 모두 음수여야 한다. 두 좌표가 모두 음수인 (−3, −2)는 제3사분면에 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "순서쌍의 두 성분을 각각 비교"
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "점 P의 x좌표와 y좌표가 모두 음수이다. P가 될 수 있는 점은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dac236b14997b127fa0d3acfc046ddff7e182427527fd778ded719fdbcd44f27"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7b94df487436fc94321fa816deb3b1d95821def40458cee75ea8e1ff5aa0cb59"
+        }
+      ],
+      "reasons": {
+        "given": "두 좌표의 부호",
+        "goal": "점 P의 좌표",
+        "method": "순서쌍의 두 성분을 각각 비교",
+        "condition": "두 성분 모두 0보다 작음"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_5eb87b10c4d00195ba4bc599cbe3f645de350e85d846f190cb57411af9d5a0cf",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "x=−3일 때 식의 값이 가장 큰 것은?"
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "x=−3일 때 식의 값이 가장 큰 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "x=−3일 때 식의 값이 가장 큰 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "−3을 괄호로 묶어 대입하면 차례로 8, 6, 5, 4, 3이다. 가장 큰 값은 8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호에 주의하여 대입 후 비교"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "−3을 괄호로 묶어 대입하면 차례로 8, 6, 5, 4, 3이다. 가장 큰 값은 8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "부호에 주의하여 대입 후 비교"
+          }
+        ],
+        "condition": [
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "x=−3일 때 식의 값이 가장 큰 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dbcdea36a541706211e173447710b0119118bf443ee915cebe478efad2f05040"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "48b113690e756f817f97cd528c7b5a2ddca25c8dd417b1d8aa1c3418fd7a4d7b"
+        }
+      ],
+      "reasons": {
+        "given": "x=−3과 다섯 식",
+        "goal": "최댓값을 갖는 식",
+        "method": "부호에 주의하여 대입 후 비교",
+        "condition": "제곱은 음수 전체에 적용"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a218d91f903d24e44e049cc776a10b6ec3b928eaba122eaf2e6aab0f6ab529cb",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "방정식 3(x−2)=2x−1의 해는?"
+          },
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "방정식 3(x−2)=2x−1의 해는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "방정식 3(x−2)=2x−1의 해는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "괄호를 풀면 3x−6=2x−1이다. 이항하면 3x−2x=6−1이므로 x=5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙 적용 후 이항"
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "괄호를 풀면 3x−6=2x−1이다. 이항하면 3x−2x=6−1이므로 x=5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙 적용 후 이항"
+          }
+        ],
+        "condition": [
+          {
+            "term": "분배법칙",
+            "src": "stem",
+            "quote": "방정식 3(x−2)=2x−1의 해는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bd70e9fdee5f7a70468ab0ab730fdc1c154911cba9aa14f2c6c3bb4aea6a9083"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aed4266ff3f99058542dd7df56d23be1e3e61e8ef2c24184c3bcea01e90ab79a"
+        }
+      ],
+      "reasons": {
+        "given": "괄호를 포함하는 등식",
+        "goal": "x의 값",
+        "method": "분배법칙 적용 후 이항",
+        "condition": "양변에 미지수가 있음"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0732c8ab656041fc505e5716b2cd4b6e3aee226a6e08fc4a51b9e68e95289582",
+      "sourceOrdinal": 4,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 4−3x²+x에 대한 설명 중 옳지 않은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "다항식 4−3x²+x에 대한 설명 중 옳지 않은 것은?"
+          },
+          {
+            "term": "차수",
+            "src": "stem",
+            "quote": "다항식 4−3x²+x에 대한 설명 중 옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "세 항은 4, −3x², x이다. x=1×x이므로 x의 계수는 1이다. 가장 높은 차수가 2이고 상수항은 4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "항별 계수와 차수 판별"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "세 항은 4, −3x², x이다. x=1×x이므로 x의 계수는 1이다. 가장 높은 차수가 2이고 상수항은 4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "항별 계수와 차수 판별"
+          }
+        ],
+        "condition": [
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "다항식 4−3x²+x에 대한 설명 중 옳지 않은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "53380072877a78b868d663ca1fdfcafea90c07460b76070eb71df5ad2dc26d48"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "194919d703c8968ee16ee97a02036fc7865a9458674ed0b9f7003f4b53a9ae07"
+        }
+      ],
+      "reasons": {
+        "given": "4−3x²+x",
+        "goal": "잘못된 설명",
+        "method": "항별 계수와 차수 판별",
+        "condition": "생략된 계수는 1"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3edb5ac665def83860e6c29c60783411a7cc39f40d837595b34ddbfb351ede87",
+      "sourceOrdinal": 5,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "원점",
+            "src": "stem",
+            "quote": "각 보기에서 원점부터 출발해 적힌 순서대로 이동한다. 도착점의 좌표가 잘못된 것은?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "각 보기에서 원점부터 출발해 적힌 순서대로 이동한다. 도착점의 좌표가 잘못된 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "각 보기에서 원점부터 출발해 적힌 순서대로 이동한다. 도착점의 좌표가 잘못된 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "오른쪽은 x가 증가하고 아래쪽은 y가 감소한다. 아래로 2, 오른쪽으로 3 이동하면 (3, −2)이다. 나머지는 가로와 세로의 방향 및 이동량이 각각 일치한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로 이동과 세로 이동을 분리"
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "오른쪽은 x가 증가하고 아래쪽은 y가 감소한다. 아래로 2, 오른쪽으로 3 이동하면 (3, −2)이다. 나머지는 가로와 세로의 방향 및 이동량이 각각 일치한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로 이동과 세로 이동을 분리"
+          }
+        ],
+        "condition": [
+          {
+            "term": "이동",
+            "src": "stem",
+            "quote": "각 보기에서 원점부터 출발해 적힌 순서대로 이동한다. 도착점의 좌표가 잘못된 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "382e3b5149d68d9a8f36b15667ce0519f687230a80f8a86be3abaae3c85ffdcb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b0e96f358d25e2ca2dca4e144fe8c007dddefecca21ad11333ed4d7dac73875b"
+        }
+      ],
+      "reasons": {
+        "given": "원점과 이동 방향",
+        "goal": "좌표 오류",
+        "method": "가로 이동과 세로 이동을 분리",
+        "condition": "이동 순서와 좌표 순서를 구별"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6b575cdc7d9395ab69e66745ea9dc13052686abb3d2587612ec698ce5121b3f0",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "빈 수조에 일정한 속도로 물을 채운다. 시간(분)과 물의 양(L)의 그래프는 (0, 0)과 (8, 12)를 지나는 직선이다. 20분 뒤 물의 양은 몇 L인가?"
+          },
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "빈 수조에 일정한 속도로 물을 채운다. 시간(분)과 물의 양(L)의 그래프는 (0, 0)과 (8, 12)를 지나는 직선이다. 20분 뒤 물의 양은 몇 L인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "빈 수조에 일정한 속도로 물을 채운다. 시간(분)과 물의 양(L)의 그래프는 (0, 0)과 (8, 12)를 지나는 직선이다. 20분 뒤 물의 양은 몇 L인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "8분에 12 L씩 들어오므로 1분에 12÷8=1.5 L가 들어온다. 20분 뒤에는 1.5×20=30 L이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "단위 시간당 증가량에 시간 곱하기"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "8분에 12 L씩 들어오므로 1분에 12÷8=1.5 L가 들어온다. 20분 뒤에는 1.5×20=30 L이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "단위 시간당 증가량에 시간 곱하기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "빈 수조에 일정한 속도로 물을 채운다. 시간(분)과 물의 양(L)의 그래프는 (0, 0)과 (8, 12)를 지나는 직선이다. 20분 뒤 물의 양은 몇 L인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "92f9a7cd3fc6fe8b0bc7cc7d71f34a3501084c3503e2ab4ba69f14320beb7090"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18f1982c6ddf58831099c0017136756a2391c81c50500ff389c058773413cbb6"
+        }
+      ],
+      "reasons": {
+        "given": "그래프 위의 두 점",
+        "goal": "20분 뒤의 양",
+        "method": "단위 시간당 증가량에 시간 곱하기",
+        "condition": "유입 속도가 일정함"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e57c2969a7390d48f7bbfbccee0cfbd7664c0b68464c22afc9c552efbb624057",
+      "sourceOrdinal": 7,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "모든 x에 대하여 성립하는 등식은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "항등식",
+            "src": "stem",
+            "quote": "모든 x에 대하여 성립하는 등식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "넷째 식의 좌변은 5−2x+2=7−2x로 우변과 같다. 나머지는 x=0만 넣어도 성립하지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호를 전개하고 양변 비교"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "넷째 식의 좌변은 5−2x+2=7−2x로 우변과 같다. 나머지는 x=0만 넣어도 성립하지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호를 전개하고 양변 비교"
+          }
+        ],
+        "condition": [
+          {
+            "term": "항상성립",
+            "src": "stem",
+            "quote": "모든 x에 대하여 성립하는 등식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "47de10554b5aa7e821dced34975b73e37f6d3027f9cb33f990c12fc1591e627d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "08d53177f9f8dd7442463af3d5d2e7e0883567785db6e7ce3c75996d4da5467f"
+        }
+      ],
+      "reasons": {
+        "given": "x에 관한 등식 5개",
+        "goal": "항등식",
+        "method": "괄호를 전개하고 양변 비교",
+        "condition": "모든 x에서 성립"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d3d51d1bd169c90d41876e09dac6bfe2a0c8d2bce9244fadefbe70c80b1bf227",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "y가 x에 정비례한다. 표의 두 열이 각각 (x, y)=(−4, 10), (6, □)일 때 □의 값은?"
+          },
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "y가 x에 정비례한다. 표의 두 열이 각각 (x, y)=(−4, 10), (6, □)일 때 □의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "y가 x에 정비례한다. 표의 두 열이 각각 (x, y)=(−4, 10), (6, □)일 때 □의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "y=ax에서 a=10÷(−4)=−5/2이다. x=6을 대입하여 y=−15를 얻는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "비례상수 계산 후 대입"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "y=ax에서 a=10÷(−4)=−5/2이다. x=6을 대입하여 y=−15를 얻는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "비례상수 계산 후 대입"
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "y가 x에 정비례한다. 표의 두 열이 각각 (x, y)=(−4, 10), (6, □)일 때 □의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "38e7b36d5c1c711877208bbf569d1225c53916260aa1f735c31eab2f44409e4f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3470f8f4118862fa4f6c21bdd7e61e114b063604c4ad91549b4a87f8db1146a8"
+        }
+      ],
+      "reasons": {
+        "given": "정비례 표의 두 열",
+        "goal": "빠진 y값",
+        "method": "비례상수 계산 후 대입",
+        "condition": "x의 부호가 바뀜"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_143effec7ff696c9458dbe4a590a2e33508c0b1a1d8462a64d593365b209f1ec",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "어떤 식에 3a−4를 더한 결과가 a+3이다. 처음 식은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "복원",
+            "src": "stem",
+            "quote": "어떤 식에 3a−4를 더한 결과가 a+3이다. 처음 식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "더한 식을 빼면 (a+3)−(3a−4)=a+3−3a+4=−2a+7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "뺄셈으로 되돌리고 동류항 정리"
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "더한 식을 빼면 (a+3)−(3a−4)=a+3−3a+4=−2a+7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "뺄셈으로 되돌리고 동류항 정리"
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "어떤 식에 3a−4를 더한 결과가 a+3이다. 처음 식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "075302d8bd0145aca699801ce7628ba9af08897cc519d83152c3a7a38c3fd7e2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1d32b48e73b51d5ef454b9fcdd7afa3ad7d0b1ba36cd93e4d868a11b236cfd5f"
+        }
+      ],
+      "reasons": {
+        "given": "덧셈 결과와 더한 식",
+        "goal": "처음 일차식",
+        "method": "뺄셈으로 되돌리고 동류항 정리",
+        "condition": "괄호 안 각 항의 부호 반전"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_df942dced9cb87e1aa5822d243d72eea7fe85ab2351ec30726853bfb4167b44c",
+      "sourceOrdinal": 10,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "관계",
+            "src": "stem",
+            "quote": "다음 관계 중 y가 x에 정비례하지 않는 것은? 단, x는 양수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "다음 관계 중 y가 x에 정비례하지 않는 것은? 단, x는 양수이다."
+          }
+        ],
+        "method": [
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "정비례하면 y÷x가 일정하다. 둘째 식은 y÷x=3+1/x로 x에 따라 달라진다. 나머지 비는 각각 0.5, 1/4, 7, 2π이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "y와 x의 비가 일정한지 판별"
+          },
+          {
+            "term": "일정",
+            "src": "solution",
+            "quote": "정비례하면 y÷x가 일정하다. 둘째 식은 y÷x=3+1/x로 x에 따라 달라진다. 나머지 비는 각각 0.5, 1/4, 7, 2π이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "y와 x의 비가 일정한지 판별"
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "정비례하면 y÷x가 일정하다. 둘째 식은 y÷x=3+1/x로 x에 따라 달라진다. 나머지 비는 각각 0.5, 1/4, 7, 2π이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "y와 x의 비가 일정한지 판별"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "다음 관계 중 y가 x에 정비례하지 않는 것은? 단, x는 양수이다."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aed2452883bf40a08aa06388a264fa771c1edd54e772d1d7546ec6037fa043f0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0edf0dfb986f46740e6f08a89eb40c52ea7dbbd25b42888c58e40a3c6ed2a302"
+        }
+      ],
+      "reasons": {
+        "given": "다섯 관계식",
+        "goal": "정비례가 아닌 식",
+        "method": "y와 x의 비가 일정한지 판별",
+        "condition": "x>0"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_494e4341916f72b039435a77397c2430a18e8a4342fce0beb7a33ffb050be0b1",
+      "sourceOrdinal": 11,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "시간(초)과 속력(m/s)의 그래프가 (0, 0), (4, 6), (9, 6), (12, 0)을 차례로 선분으로 연결한 모양이다. 옳은 설명은?"
+          },
+          {
+            "term": "속력",
+            "src": "stem",
+            "quote": "시간(초)과 속력(m/s)의 그래프가 (0, 0), (4, 6), (9, 6), (12, 0)을 차례로 선분으로 연결한 모양이다. 옳은 설명은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "시간(초)과 속력(m/s)의 그래프가 (0, 0), (4, 6), (9, 6), (12, 0)을 차례로 선분으로 연결한 모양이다. 옳은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "처음 4초간 속력은 0에서 6까지 증가한다. 4초부터 9초까지 9−4=5초간 초속 6 m로 일정하고 마지막 3초간 0까지 감소한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수평 구간 양 끝의 시간 차 계산"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "처음 4초간 속력은 0에서 6까지 증가한다. 4초부터 9초까지 9−4=5초간 초속 6 m로 일정하고 마지막 3초간 0까지 감소한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "수평 구간 양 끝의 시간 차 계산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "시간(초)과 속력(m/s)의 그래프가 (0, 0), (4, 6), (9, 6), (12, 0)을 차례로 선분으로 연결한 모양이다. 옳은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cb7697b5e95bf9d4a268e7c1feedde98ecb404a1aab0c283b1322c6c2c78e099"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2414f8826d7ac527a7a5271d4a9c451bd206895ce5a2b9d1f40ba84215c1101c"
+        }
+      ],
+      "reasons": {
+        "given": "시간과 속력 그래프의 꼭짓점",
+        "goal": "옳은 구간 설명",
+        "method": "수평 구간 양 끝의 시간 차 계산",
+        "condition": "가로축은 시간, 세로축은 속력"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4117de076cff504dbcd05eb41197ce2d6ac35003a3ca723d96ceef3d6c052d82",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "평행한 두 변의 길이가 a, b이고 높이가 h인 사다리꼴의 넓이는?"
+          },
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "평행한 두 변의 길이가 a, b이고 높이가 h인 사다리꼴의 넓이는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "사다리꼴의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동",
+            "src": "solution",
+            "quote": "합동인 사다리꼴 두 개를 붙이면 밑변이 a+b, 높이가 h인 평행사변형이 된다. 그 넓이의 절반이므로 (a+b)h/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 변의 합에 높이를 곱하고 2로 나누기"
+          },
+          {
+            "term": "평행사변형",
+            "src": "solution",
+            "quote": "합동인 사다리꼴 두 개를 붙이면 밑변이 a+b, 높이가 h인 평행사변형이 된다. 그 넓이의 절반이므로 (a+b)h/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 변의 합에 높이를 곱하고 2로 나누기"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "합동인 사다리꼴 두 개를 붙이면 밑변이 a+b, 높이가 h인 평행사변형이 된다. 그 넓이의 절반이므로 (a+b)h/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 변의 합에 높이를 곱하고 2로 나누기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "평행한 두 변의 길이가 a, b이고 높이가 h인 사다리꼴의 넓이는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "30d20c13de0737cff678c166ce9c540fa3b8308ce5d0ad32fb6a7f3bb3a35ddf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aeca0a311f6fd4531888bc615568c6aa8d036c9131b1489bde13cd29a515663b"
+        }
+      ],
+      "reasons": {
+        "given": "평행한 두 변과 높이",
+        "goal": "사다리꼴의 넓이",
+        "method": "두 변의 합에 높이를 곱하고 2로 나누기",
+        "condition": "평행한 변 사이의 거리가 높이"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3ed3713e25dacdbb90c1859170d94efc023e6e30caf55a19615b0a34f261c2ba",
+      "sourceOrdinal": 13,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "계산 결과가 옳은 것을 모두 고른 것은? ㄱ. −2(x−3)=−2x+6   ㄴ. (6x−9)÷3=2x−9   ㄷ. 3(x+1)−x=2x+3"
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "계산 결과가 옳은 것을 모두 고른 것은? ㄱ. −2(x−3)=−2x+6   ㄴ. (6x−9)÷3=2x−9   ㄷ. 3(x+1)−x=2x+3"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "계산 결과가 옳은 것을 모두 고른 것은? ㄱ. −2(x−3)=−2x+6   ㄴ. (6x−9)÷3=2x−9   ㄷ. 3(x+1)−x=2x+3"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "ㄱ은 −2를 두 항에 곱하므로 옳다. ㄴ은 상수항도 3으로 나누어야 하므로 2x−3이다. ㄷ은 3x+3−x=2x+3으로 옳다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙 적용 후 동류항 정리"
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "ㄱ은 −2를 두 항에 곱하므로 옳다. ㄴ은 상수항도 3으로 나누어야 하므로 2x−3이다. ㄷ은 3x+3−x=2x+3으로 옳다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분배법칙 적용 후 동류항 정리"
+          }
+        ],
+        "condition": [
+          {
+            "term": "분배법칙",
+            "src": "stem",
+            "quote": "계산 결과가 옳은 것을 모두 고른 것은? ㄱ. −2(x−3)=−2x+6   ㄴ. (6x−9)÷3=2x−9   ㄷ. 3(x+1)−x=2x+3"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "38d54e128d0e3960bc23d2342b11af540fbfa3d65724471c94d5daabd4239000"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e98a200ed357687d70bb96ddd519ac58499fc330a7f52d6dbe3c2d84400194da"
+        }
+      ],
+      "reasons": {
+        "given": "일차식 계산 세 가지",
+        "goal": "옳은 계산의 조합",
+        "method": "분배법칙 적용 후 동류항 정리",
+        "condition": "모든 항에 연산 적용"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_00d4936fbe1d91b319102ecaaf1fb19577ea725bc7bcc13d7070ff47483e9d88",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "반비례 그래프 y=a/x 위에 (−3, 4), (2, b)가 있다. b−a의 값은?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "반비례 그래프 y=a/x 위에 (−3, 4), (2, b)가 있다. b−a의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "반비례 그래프 y=a/x 위에 (−3, 4), (2, b)가 있다. b−a의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "두 좌표의 곱이 a이므로 a=−3×4=−12이다. 2b=−12에서 b=−6이므로 b−a=−6+12=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱이 일정함을 이용한 연속 대입"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "두 좌표의 곱이 a이므로 a=−3×4=−12이다. 2b=−12에서 b=−6이므로 b−a=−6+12=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱이 일정함을 이용한 연속 대입"
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "반비례 그래프 y=a/x 위에 (−3, 4), (2, b)가 있다. b−a의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7324fccdace162a6a96f06a4b0ccbe8b21d2c2897dbc384b8222af9f6ba10f80"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32c53b45cbabaa407fe38b5f7af48ebf7a810bd827dc6ee25c4b20a07c9f0bad"
+        }
+      ],
+      "reasons": {
+        "given": "같은 그래프 위의 두 점",
+        "goal": "b−a",
+        "method": "곱이 일정함을 이용한 연속 대입",
+        "condition": "두 점의 비례상수가 같음"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_63b54eac7467212a96c44bab474c874751e50102760cc50306f18664587a87e9",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "식 4−[2x−3{1−(x−2)/3}]을 간단히 한 것은?"
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "식 4−[2x−3{1−(x−2)/3}]을 간단히 한 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "식 4−[2x−3{1−(x−2)/3}]을 간단히 한 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "3{1−(x−2)/3}=3−(x−2)=5−x이다. 따라서 4−[2x−(5−x)]=4−(3x−5)=−3x+9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안쪽부터 괄호를 풀고 동류항 정리"
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "3{1−(x−2)/3}=3−(x−2)=5−x이다. 따라서 4−[2x−(5−x)]=4−(3x−5)=−3x+9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안쪽부터 괄호를 풀고 동류항 정리"
+          }
+        ],
+        "condition": [
+          {
+            "term": "분배법칙",
+            "src": "stem",
+            "quote": "식 4−[2x−3{1−(x−2)/3}]을 간단히 한 것은?"
+          },
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "식 4−[2x−3{1−(x−2)/3}]을 간단히 한 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fb400f1aa77aebf91530f94ac5ec2ae96734b9dcfa34aa341a51b529d266e889"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "15f1104b42183f98afb7807c6b11fb9d92cb355e7c936f670cf96a3bc984f2a5"
+        }
+      ],
+      "reasons": {
+        "given": "중괄호와 대괄호를 포함한 일차식",
+        "goal": "정리한 식",
+        "method": "안쪽부터 괄호를 풀고 동류항 정리",
+        "condition": "괄호 앞의 음수에 유의"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6cd69b8fd2f7ccecaa1c8b4376a2ccb8b7e55c46c636f874b637a13c40b5a295",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "가로와 세로가 각각 좌표축과 평행한 직사각형의 마주 보는 두 꼭짓점이 (1, 4), (7, 8)이다. 직선 y=ax가 이 직사각형의 넓이를 이등분한다. a의 값은?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "가로와 세로가 각각 좌표축과 평행한 직사각형의 마주 보는 두 꼭짓점이 (1, 4), (7, 8)이다. 직선 y=ax가 이 직사각형의 넓이를 이등분한다. a의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "가로와 세로가 각각 좌표축과 평행한 직사각형의 마주 보는 두 꼭짓점이 (1, 4), (7, 8)이다. 직선 y=ax가 이 직사각형의 넓이를 이등분한다. a의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중점",
+            "src": "solution",
+            "quote": "직사각형의 가로와 세로의 한가운데는 각각 (1+7)÷2=4, (4+8)÷2=6이다. 중심 (4, 6)을 지나는 직선은 반 바퀴 돌렸을 때 양쪽이 포개진다. 중심을 지나지 않고 평행하게 옮기면 한쪽이 더 넓어진다. 따라서 6=4a에서 a=3/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중심의 좌표를 구해 직선에 대입"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "직사각형의 가로와 세로의 한가운데는 각각 (1+7)÷2=4, (4+8)÷2=6이다. 중심 (4, 6)을 지나는 직선은 반 바퀴 돌렸을 때 양쪽이 포개진다. 중심을 지나지 않고 평행하게 옮기면 한쪽이 더 넓어진다. 따라서 6=4a에서 a=3/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중심의 좌표를 구해 직선에 대입"
+          }
+        ],
+        "condition": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "가로와 세로가 각각 좌표축과 평행한 직사각형의 마주 보는 두 꼭짓점이 (1, 4), (7, 8)이다. 직선 y=ax가 이 직사각형의 넓이를 이등분한다. a의 값은?"
+          },
+          {
+            "term": "대칭성",
+            "src": "stem",
+            "quote": "가로와 세로가 각각 좌표축과 평행한 직사각형의 마주 보는 두 꼭짓점이 (1, 4), (7, 8)이다. 직선 y=ax가 이 직사각형의 넓이를 이등분한다. a의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8b7333e9b463a3db5aa1b563deca1d80ac26b27d54ceb63bdd438cad040ad118"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a2f93f2f623b1f3d84f01a013583efded54135f077b64ac4ce3c5a21b2ddfc7f"
+        }
+      ],
+      "reasons": {
+        "given": "대각선 양 끝점",
+        "goal": "정비례 상수",
+        "method": "중심의 좌표를 구해 직선에 대입",
+        "condition": "넓이가 같은 두 부분"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6ebc1ed40343a1b3d3241ea27c5da28554e58036b821acf70d75241e167708b0",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "속력",
+            "src": "stem",
+            "quote": "집에서 도서관까지 갈 때는 시속 4 km, 같은 길로 돌아올 때는 시속 6 km로 걸었다. 도서관에 머문 20분을 포함하여 2시간 걸렸다. 편도 거리는 몇 km인가?"
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "집에서 도서관까지 갈 때는 시속 4 km, 같은 길로 돌아올 때는 시속 6 km로 걸었다. 도서관에 머문 20분을 포함하여 2시간 걸렸다. 편도 거리는 몇 km인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "집에서 도서관까지 갈 때는 시속 4 km, 같은 길로 돌아올 때는 시속 6 km로 걸었다. 도서관에 머문 20분을 포함하여 2시간 걸렸다. 편도 거리는 몇 km인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "이동 시간은 100분, 즉 5/3시간이다. 편도 거리를 x km라 하면 x/4+x/6=5/3이다. 양변에 12를 곱하면 5x=20이므로 x=4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "거리÷속력으로 시간을 나타내어 합산"
+          },
+          {
+            "term": "변환",
+            "src": "solution",
+            "quote": "이동 시간은 100분, 즉 5/3시간이다. 편도 거리를 x km라 하면 x/4+x/6=5/3이다. 양변에 12를 곱하면 5x=20이므로 x=4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "거리÷속력으로 시간을 나타내어 합산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "집에서 도서관까지 갈 때는 시속 4 km, 같은 길로 돌아올 때는 시속 6 km로 걸었다. 도서관에 머문 20분을 포함하여 2시간 걸렸다. 편도 거리는 몇 km인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "73c780b622ee0d05476fcb92d532371d142d7ef8b4ff56a2f2aefd09afe4cbd1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6c77e2a8f7743bd5922cfdc9f9fcfd0847685f9a7d19bd4d6dcfe70613b5c866"
+        }
+      ],
+      "reasons": {
+        "given": "두 속력과 총 소요 시간",
+        "goal": "편도 거리",
+        "method": "거리÷속력으로 시간을 나타내어 합산",
+        "condition": "왕복 거리는 같고 정지 시간 제외"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_19124c6ea6586aeca357b69cb406ba13b11c2660fa41fca89074531a89631336",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "막대로 정사각형 x개와 정오각형 x개를 각각 한 줄로 만든다. 각 줄에서 새 도형은 바로 앞 도형과만 한 변을 공유한다. 두 줄 사이에 공유하는 변은 없고 한 변에 막대 한 개를 쓴다. 두 줄에 필요한 막대 수의 합은?"
+          },
+          {
+            "term": "정오각형",
+            "src": "stem",
+            "quote": "막대로 정사각형 x개와 정오각형 x개를 각각 한 줄로 만든다. 각 줄에서 새 도형은 바로 앞 도형과만 한 변을 공유한다. 두 줄 사이에 공유하는 변은 없고 한 변에 막대 한 개를 쓴다. 두 줄에 필요한 막대 수의 합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "막대로 정사각형 x개와 정오각형 x개를 각각 한 줄로 만든다. 각 줄에서 새 도형은 바로 앞 도형과만 한 변을 공유한다. 두 줄 사이에 공유하는 변은 없고 한 변에 막대 한 개를 쓴다. 두 줄에 필요한 막대 수의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "규칙",
+            "src": "solution",
+            "quote": "정사각형 줄은 4+3(x−1)=3x+1개, 정오각형 줄은 5+4(x−1)=4x+1개이다. 더하면 7x+2개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 도형에 증가량을 반복하여 더하기"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "정사각형 줄은 4+3(x−1)=3x+1개, 정오각형 줄은 5+4(x−1)=4x+1개이다. 더하면 7x+2개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 도형에 증가량을 반복하여 더하기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "막대로 정사각형 x개와 정오각형 x개를 각각 한 줄로 만든다. 각 줄에서 새 도형은 바로 앞 도형과만 한 변을 공유한다. 두 줄 사이에 공유하는 변은 없고 한 변에 막대 한 개를 쓴다. 두 줄에 필요한 막대 수의 합은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "175c3afbee8bcbaa761f47defd3644ef6372d07e4c1f4e786295bf4bd96c73f8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "30fd9f3650e21e95cf7f65afc883c4e432eaf2fa1908e48b52a5579104783c03"
+        }
+      ],
+      "reasons": {
+        "given": "정다각형 두 줄",
+        "goal": "막대 수의 합",
+        "method": "첫 도형에 증가량을 반복하여 더하기",
+        "condition": "매번 한 변만 공유하며 x는 자연수"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8a9ba19db6e2a9aac71bdbcdf480c13d53424d1d5a042cb8b5416949ff481011",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "같은 성능의 프린터 8대를 15분 가동하면 인쇄를 마친다. 같은 양을 프린터 x대로 동시에 인쇄할 때 걸리는 시간을 y분이라 하자. 각 기기의 인쇄 속력이 일정하고 일감을 똑같이 나누면 관계식은?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "같은 성능의 프린터 8대를 15분 가동하면 인쇄를 마친다. 같은 양을 프린터 x대로 동시에 인쇄할 때 걸리는 시간을 y분이라 하자. 각 기기의 인쇄 속력이 일정하고 일감을 똑같이 나누면 관계식은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "관계",
+            "src": "stem",
+            "quote": "같은 성능의 프린터 8대를 15분 가동하면 인쇄를 마친다. 같은 양을 프린터 x대로 동시에 인쇄할 때 걸리는 시간을 y분이라 하자. 각 기기의 인쇄 속력이 일정하고 일감을 똑같이 나누면 관계식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "전체 일의 양은 프린터 한 대로 8×15=120분 동안 하는 일이다. xy=120이므로 y=120/x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 작업량을 두 방식으로 나타내기"
+          },
+          {
+            "term": "반비례",
+            "src": "solution",
+            "quote": "전체 일의 양은 프린터 한 대로 8×15=120분 동안 하는 일이다. xy=120이므로 y=120/x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 작업량을 두 방식으로 나타내기"
+          },
+          {
+            "term": "모델링",
+            "src": "solution",
+            "quote": "전체 일의 양은 프린터 한 대로 8×15=120분 동안 하는 일이다. xy=120이므로 y=120/x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 작업량을 두 방식으로 나타내기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "같은 성능의 프린터 8대를 15분 가동하면 인쇄를 마친다. 같은 양을 프린터 x대로 동시에 인쇄할 때 걸리는 시간을 y분이라 하자. 각 기기의 인쇄 속력이 일정하고 일감을 똑같이 나누면 관계식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "739045b5c9ca75b3e58133dba846a597172e8d6f416af4d99589bf72da120cc7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cff0cd8a8f718d6d64500487eceb329e37333b460cab6426b0a414288884cce6"
+        }
+      ],
+      "reasons": {
+        "given": "기기 수와 소요 시간",
+        "goal": "시간의 관계식",
+        "method": "전체 작업량을 두 방식으로 나타내기",
+        "condition": "기기별 성능 동일, 일 균등 분배"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0683944894667c3c6ae68ee3e739edbd1a435c63450924c8feb4eaf4373001e6",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?"
+          },
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "높이",
+            "src": "solution",
+            "quote": "가로가 6이므로 세로 PQ는 24÷6=4이다. Q의 높이는 6÷2=3이고 P의 높이는 3+4=7이다. P의 두 좌표의 곱은 a이므로 a=6×7=42이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세로의 길이로 위쪽 점의 높이를 복원한 뒤 좌표 곱하기"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "가로가 6이므로 세로 PQ는 24÷6=4이다. Q의 높이는 6÷2=3이고 P의 높이는 3+4=7이다. P의 두 좌표의 곱은 a이므로 a=6×7=42이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세로의 길이로 위쪽 점의 높이를 복원한 뒤 좌표 곱하기"
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "가로가 6이므로 세로 PQ는 24÷6=4이다. Q의 높이는 6÷2=3이고 P의 높이는 3+4=7이다. P의 두 좌표의 곱은 a이므로 a=6×7=42이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세로의 길이로 위쪽 점의 높이를 복원한 뒤 좌표 곱하기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?"
+          },
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a7878ea7af47ef594b68c513497ab5847c954e907d733774fbff2f58a0a03d73"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2523d9ea6aa7489ba232bf6e7506e9d16671c2c21340591fe12acd46288c1900"
+        }
+      ],
+      "reasons": {
+        "given": "두 그래프와 직사각형의 넓이",
+        "goal": "반비례 상수",
+        "method": "세로의 길이로 위쪽 점의 높이를 복원한 뒤 좌표 곱하기",
+        "condition": "P가 Q보다 위쪽"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c3659080c42b421dd5d42173f2b354cd9f76662d2c46005e5c58bedd7ccb2f22",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "두 그래프 y=ax, y=b/x가 점 (−4, 6)에서 만난다. a와 b를 각각 구하고 b/a의 값을 구하는 과정을 쓰시오."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "두 그래프 y=ax, y=b/x가 점 (−4, 6)에서 만난다. a와 b를 각각 구하고 b/a의 값을 구하는 과정을 쓰시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "두 그래프 y=ax, y=b/x가 점 (−4, 6)에서 만난다. a와 b를 각각 구하고 b/a의 값을 구하는 과정을 쓰시오."
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "두 그래프 y=ax, y=b/x가 점 (−4, 6)에서 만난다. a와 b를 각각 구하고 b/a의 값을 구하는 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "교점은 두 식을 모두 만족한다. 6=−4a에서 a=−3/2이고, 6=b/(−4)에서 b=−24이다. 따라서 b/a=(−24)÷(−3/2)=16이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 관계식에 각각 대입하여 나누기"
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "교점은 두 식을 모두 만족한다. 6=−4a에서 a=−3/2이고, 6=b/(−4)에서 b=−24이다. 따라서 b/a=(−24)÷(−3/2)=16이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 관계식에 각각 대입하여 나누기"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "교점은 두 식을 모두 만족한다. 6=−4a에서 a=−3/2이고, 6=b/(−4)에서 b=−24이다. 따라서 b/a=(−24)÷(−3/2)=16이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 관계식에 각각 대입하여 나누기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "두 그래프 y=ax, y=b/x가 점 (−4, 6)에서 만난다. a와 b를 각각 구하고 b/a의 값을 구하는 과정을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "75405719142cf2c6366374a32e7573445e2c55774070004fb4f1dabaa0e37675"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "00cdf838c762c894cf18d6f5cda4c43272b8c4f3058bc64767e2f9fa1c7910ce"
+        }
+      ],
+      "reasons": {
+        "given": "교점의 좌표",
+        "goal": "두 상수와 그 비",
+        "method": "두 관계식에 각각 대입하여 나누기",
+        "condition": "같은 점이 두 그래프 위에 있음"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8fea9e08dda837fe727be610c9567911c46bdeea81abf47a549b82736c169fed",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "두 방정식 0.4x−0.2=0.2(x+3), (x+2)/3=x/2+a의 해가 같다. a의 값을 구하는 과정을 쓰시오."
+          },
+          {
+            "term": "공통근",
+            "src": "stem",
+            "quote": "두 방정식 0.4x−0.2=0.2(x+3), (x+2)/3=x/2+a의 해가 같다. a의 값을 구하는 과정을 쓰시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "두 방정식 0.4x−0.2=0.2(x+3), (x+2)/3=x/2+a의 해가 같다. a의 값을 구하는 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "첫 식에 10을 곱하면 4x−2=2x+6이므로 2x=8, x=4이다. 둘째 식에 4를 대입하면 6/3=4/2+a이다. 2=2+a이므로 a=0이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 방정식을 풀어 둘째 방정식에 대입"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "첫 식에 10을 곱하면 4x−2=2x+6이므로 2x=8, x=4이다. 둘째 식에 4를 대입하면 6/3=4/2+a이다. 2=2+a이므로 a=0이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 방정식을 풀어 둘째 방정식에 대입"
+          }
+        ],
+        "condition": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "두 방정식 0.4x−0.2=0.2(x+3), (x+2)/3=x/2+a의 해가 같다. a의 값을 구하는 과정을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "adb95239ec75f61298cd97daf67cd9f798c3a67bea36be6086c21e59bd361f6e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a2ee6f83827e5081833fa4e7e0a806c6a6a1edb5f4b9417d4e5daaa5d34996f4"
+        }
+      ],
+      "reasons": {
+        "given": "소수와 분수를 포함한 두 일차방정식",
+        "goal": "미지의 상수 a",
+        "method": "첫 방정식을 풀어 둘째 방정식에 대입",
+        "condition": "두 해가 같음"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8e852413be87069b1a3dab2bfee838fdd078513d90a16f89e7e20dab1cd2b5d0",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "십의 자리 숫자가 4인 두 자리 자연수가 있다. 두 자리 숫자를 서로 바꾼 수는 처음 수보다 27 크다. 처음 수를 구하는 과정을 쓰시오."
+          },
+          {
+            "term": "자릿수",
+            "src": "stem",
+            "quote": "십의 자리 숫자가 4인 두 자리 자연수가 있다. 두 자리 숫자를 서로 바꾼 수는 처음 수보다 27 크다. 처음 수를 구하는 과정을 쓰시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "십의 자리 숫자가 4인 두 자리 자연수가 있다. 두 자리 숫자를 서로 바꾼 수는 처음 수보다 27 크다. 처음 수를 구하는 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "일의 자리 숫자를 x라 하면 처음 수는 40+x, 바꾼 수는 10x+4이다. 10x+4=40+x+27에서 9x=63이므로 x=7이다. 처음 수는 47이고 74−47=27이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "자릿값으로 두 수를 나타내고 방정식 풀기"
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "일의 자리 숫자를 x라 하면 처음 수는 40+x, 바꾼 수는 10x+4이다. 10x+4=40+x+27에서 9x=63이므로 x=7이다. 처음 수는 47이고 74−47=27이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "자릿값으로 두 수를 나타내고 방정식 풀기"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "십의 자리 숫자가 4인 두 자리 자연수가 있다. 두 자리 숫자를 서로 바꾼 수는 처음 수보다 27 크다. 처음 수를 구하는 과정을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aa00507edccc7b6d6ec58f903f827285c37e369b7a2fafd8ec5bf937a01d49f7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "97260598404b67d0c7698ca1885325358e56538e79790bdbe1ae2350529058da"
+        }
+      ],
+      "reasons": {
+        "given": "십의 자리와 두 수의 차",
+        "goal": "처음 두 자리 수",
+        "method": "자릿값으로 두 수를 나타내고 방정식 풀기",
+        "condition": "일의 자리는 0~9인 정수"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_017b5c1247017ccac15c2843496d465c6e7164756a9691187fe05e9998b0c61d",
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "점 A(2a−1, 3a−6)는 x축 위에 있고 B(b+3, 2b+1)은 y축 위에 있다. A의 x좌표와 B의 y좌표의 합을 구하는 과정을 쓰시오."
+          },
+          {
+            "term": "좌표축",
+            "src": "stem",
+            "quote": "점 A(2a−1, 3a−6)는 x축 위에 있고 B(b+3, 2b+1)은 y축 위에 있다. A의 x좌표와 B의 y좌표의 합을 구하는 과정을 쓰시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "점 A(2a−1, 3a−6)는 x축 위에 있고 B(b+3, 2b+1)은 y축 위에 있다. A의 x좌표와 B의 y좌표의 합을 구하는 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "A의 y좌표가 0이므로 3a−6=0에서 a=2이다. B의 x좌표가 0이므로 b+3=0에서 b=−3이다. A는 (3, 0), B는 (0, −5)이므로 구하는 합은 3−5=−2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표축 조건으로 문자를 구해 대입"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "A의 y좌표가 0이므로 3a−6=0에서 a=2이다. B의 x좌표가 0이므로 b+3=0에서 b=−3이다. A는 (3, 0), B는 (0, −5)이므로 구하는 합은 3−5=−2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표축 조건으로 문자를 구해 대입"
+          }
+        ],
+        "condition": [
+          {
+            "term": "좌표축",
+            "src": "stem",
+            "quote": "점 A(2a−1, 3a−6)는 x축 위에 있고 B(b+3, 2b+1)은 y축 위에 있다. A의 x좌표와 B의 y좌표의 합을 구하는 과정을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f4e4ee8db7f682e6b7c4c5b238103969657aeafe0b9257ada23dd1c05563fee9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fb2544349728e27257306c1682a2d645644af307b62da678a640a82966b546eb"
+        }
+      ],
+      "reasons": {
+        "given": "문자를 포함한 두 점의 좌표",
+        "goal": "두 좌표의 합",
+        "method": "좌표축 조건으로 문자를 구해 대입",
+        "condition": "x축은 y=0, y축은 x=0"
+      },
+      "judgedBy": {
+        "agent": "wangun",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 24,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m11final",
+    "sampled": [
+      1,
+      12,
+      24
+    ],
+    "at": "2026-12-16",
+    "notes": "1번과 24번은 동일 판본 유지. 12번을 다시 확인해 합동인 사다리꼴 두 개를 붙여 평행사변형 넓이의 절반을 구하는 방법 및 인용 일치를 확인했다."
+  }
+}

@@ -1,0 +1,1731 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/2final/24_연향중_2학기_기말_중1_유사2.js",
+  "sourceGitBlobSha": "77f659982ec6fd01607d5b0452a1ab13b02682cf",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m12mid",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_ac1b55adb1d8d6bc16684329b0733b58094bb3d0190750b1a63c2d91e7a46f29",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "볼록다각형에 관한 설명을 모았다."
+          },
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "볼록다각형에 관한 설명을 모았다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "정다각형이 아니어도 항상 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평각",
+            "src": "solution",
+            "quote": "이웃한 내각과 외각은 평각을 이룬다",
+            "evidenceType": "IMPLIED",
+            "justification": "이웃한 내각과 외각은 평각을 이룬다"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "이웃한 내각과 외각은 평각을 이룬다",
+            "evidenceType": "IMPLIED",
+            "justification": "이웃한 내각과 외각은 평각을 이룬다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "볼록다각형에 관한 설명을 모았다. 정다각형이 아니어도 항상 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f5b8dd0ee7ffa96e55d92713ba4f33df94768933ddd00bdab0d59d0c6005d81e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "30438476b8c2cade1548ec9a2c513a192bb2aa823545163f7c1d70fd1aa34b9e"
+        }
+      ],
+      "reasons": {
+        "given": "볼록다각형에 관한 설명을 모았다.",
+        "goal": "정다각형이 아니어도 항상 옳은 것은?",
+        "method": "이웃한 내각과 외각은 평각을 이룬다",
+        "condition": "변의 길이나 각의 크기가 같다는 조건은 없다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_975101250dcfc2516dd950040b37002721e3ba13e9b61d8dcc22b01b2aa05e4f",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "정십각형의 모든 꼭짓점에서 한 외각씩을 표시했다."
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "정십각형의 모든 꼭짓점에서 한 외각씩을 표시했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "표시된 각 하나의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "정십각형의 외각은 10개가 모두 같고 합이 360°이다",
+            "evidenceType": "IMPLIED",
+            "justification": "정십각형의 외각은 10개가 모두 같고 합이 360°이다"
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "정십각형의 외각은 10개가 모두 같고 합이 360°이다",
+            "evidenceType": "IMPLIED",
+            "justification": "정십각형의 외각은 10개가 모두 같고 합이 360°이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "정십각형의 모든 꼭짓점에서 한 외각씩을 표시했다. 표시된 각 하나의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e81b6486ad8f96422dd58bd1588633b9c913b32750b6cf2af4d349c9f4fc87f2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dbe69cbaaeff8a99cfd0972b258f4cb0354e4f1e05b6cb7dcb29977d306482ca"
+        }
+      ],
+      "reasons": {
+        "given": "정십각형의 모든 꼭짓점에서 한 외각씩을 표시했다.",
+        "goal": "표시된 각 하나의 크기는?",
+        "method": "정십각형의 외각은 10개가 모두 같고 합이 360°이다",
+        "condition": "외각을 꼭짓점마다 하나씩 택한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_70ea525049d46ee583fc6011f94fec3c5565ae44c04b210cfff6f28858269831",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "볼록 오각형의 외각 중 세 개의 크기가 63°, 82°, 75°이고 나머지 두 외각은 크기가 같다."
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록 오각형의 외각 중 세 개의 크기가 63°, 82°, 75°이고 나머지 두 외각은 크기가 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "크기가 같은 두 외각 중 하나의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "외각의 합 360°에서 63°+82°+75°=220°를 빼면 140°이다",
+            "evidenceType": "IMPLIED",
+            "justification": "외각의 합 360°에서 63°+82°+75°=220°를 빼면 140°이다"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "외각의 합 360°에서 63°+82°+75°=220°를 빼면 140°이다",
+            "evidenceType": "IMPLIED",
+            "justification": "외각의 합 360°에서 63°+82°+75°=220°를 빼면 140°이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "분할",
+            "src": "stem",
+            "quote": "볼록 오각형의 외각 중 세 개의 크기가 63°, 82°, 75°이고 나머지 두 외각은 크기가 같다. 크기가 같은 두 외각 중 하나의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "afda5486f1979c37231091673018b236a6a82551dc21fa6d17806750fa0b3324"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "68b877e63b2f46c72c1bdc6238d5ae43707941770cf4da226e6009a0a61ec8fa"
+        }
+      ],
+      "reasons": {
+        "given": "볼록 오각형의 외각 중 세 개의 크기가 63°, 82°, 75°이고 나머지 두 외각은 크기가 같다.",
+        "goal": "크기가 같은 두 외각 중 하나의 크기는?",
+        "method": "외각의 합 360°에서 63°+82°+75°=220°를 빼면 140°이다",
+        "condition": "두 미지의 외각은 서로 같다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_57de5b7a9a8a3f4d3c6aba4a323e6aff7649697574b36e08e2d564fcf7a59ea7",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "원형 산책로의 쉼터 11곳 중 이웃한 곳끼리는 이미 길이 있다. 이웃하지 않는 두 쉼터마다 양방향으로 쓸 수 있는 지름길 하나를 낸다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원형 산책로의 쉼터 11곳 중 이웃한 곳끼리는 이미 길이 있다. 이웃하지 않는 두 쉼터마다 양방향으로 쓸 수 있는 지름길 하나를 낸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "새로 내는 길의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대각선",
+            "src": "solution",
+            "quote": "각 쉼터에서 자신과 양옆을 제외하면 8곳이 남는다",
+            "evidenceType": "IMPLIED",
+            "justification": "각 쉼터에서 자신과 양옆을 제외하면 8곳이 남는다"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "각 쉼터에서 자신과 양옆을 제외하면 8곳이 남는다",
+            "evidenceType": "IMPLIED",
+            "justification": "각 쉼터에서 자신과 양옆을 제외하면 8곳이 남는다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중복불허",
+            "src": "stem",
+            "quote": "원형 산책로의 쉼터 11곳 중 이웃한 곳끼리는 이미 길이 있다. 이웃하지 않는 두 쉼터마다 양방향으로 쓸 수 있는 지름길 하나를 낸다. 새로 내는 길의 개수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1555a8473eda41429356da6bc96857037068270a89c5a0ee247130518da57790"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b209eb4d49a40ab1da6b1930817fd2fabf6589bec8e630faa4ae917d6c01a6c0"
+        }
+      ],
+      "reasons": {
+        "given": "원형 산책로의 쉼터 11곳 중 이웃한 곳끼리는 이미 길이 있다. 이웃하지 않는 두 쉼터마다 양방향으로 쓸 수 있는 지름길 하나를 낸다.",
+        "goal": "새로 내는 길의 개수는?",
+        "method": "각 쉼터에서 자신과 양옆을 제외하면 8곳이 남는다",
+        "condition": "두 방향으로 이용해도 한 길이다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8fb5cccbd77f121308ddf723fd58137c7a1a225e598070cec7682e45089be61f",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 O에서 AB는 지름이고 C는 A, B와 다른 원 위의 점이다."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "원 O에서 AB는 지름이고 C는 A, B와 다른 원 위의 점이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "옳지 않은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "OA와 OC는 반지름이다",
+            "evidenceType": "IMPLIED",
+            "justification": "OA와 OC는 반지름이다"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "OA와 OC는 반지름이다",
+            "evidenceType": "IMPLIED",
+            "justification": "OA와 OC는 반지름이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "끝점",
+            "src": "stem",
+            "quote": "원 O에서 AB는 지름이고 C는 A, B와 다른 원 위의 점이다. 옳지 않은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "759219abf5f0c717a1673b5103f1b275bb607e0deb587dffc19d716f82a367c3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ec9c54091cc7d83fe1f946ae62e0215315c0f2ccf649ec793a3ebcffd913ea0c"
+        }
+      ],
+      "reasons": {
+        "given": "원 O에서 AB는 지름이고 C는 A, B와 다른 원 위의 점이다.",
+        "goal": "옳지 않은 설명은?",
+        "method": "OA와 OC는 반지름이다",
+        "condition": "C는 지름의 끝점과 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1305548d9facb67fbcf6f299c2fa7f5c96ec381145e3e357084a070072c6c11b",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "한 원에서 중심각 45°인 부채꼴의 넓이가 7 cm²이다."
+          },
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "한 원에서 중심각 45°인 부채꼴의 넓이가 7 cm²이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "중심각이 135°인 부채꼴의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "중심각이 135÷45=3배이므로 넓이도 3배이다",
+            "evidenceType": "IMPLIED",
+            "justification": "중심각이 135÷45=3배이므로 넓이도 3배이다"
+          },
+          {
+            "term": "비례",
+            "src": "solution",
+            "quote": "중심각이 135÷45=3배이므로 넓이도 3배이다",
+            "evidenceType": "IMPLIED",
+            "justification": "중심각이 135÷45=3배이므로 넓이도 3배이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "한 원에서 중심각 45°인 부채꼴의 넓이가 7 cm²이다. 중심각이 135°인 부채꼴의 넓이는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b37abb23c77f18fbc1be2b57171b43acf0e39086f0cb99d8ae1e75d0b2966aef"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f0b8cd8f781c584c621892e2e5216b06ff17ebc80a896d5bd395921c1bab3cba"
+        }
+      ],
+      "reasons": {
+        "given": "한 원에서 중심각 45°인 부채꼴의 넓이가 7 cm²이다.",
+        "goal": "중심각이 135°인 부채꼴의 넓이는?",
+        "method": "중심각이 135÷45=3배이므로 넓이도 3배이다",
+        "condition": "두 부채꼴은 같은 원에서 잘라 낸다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c6d7f5c0d4b99b8132ffbcd2a4ce3dac05d3bb177bf38e22301fc95f32a2f63d",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "반지름 12 cm, 중심각 120°인 부채꼴의 두 반지름을 각각 지름으로 삼아 바깥쪽에 반원을 하나씩 붙였다. 두 반원은 부채꼴의 중심에서만 만난다."
+          },
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "반지름 12 cm, 중심각 120°인 부채꼴의 두 반지름을 각각 지름으로 삼아 바깥쪽에 반원을 하나씩 붙였다. 두 반원은 부채꼴의 중심에서만 만난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "합친 도형의 둘레는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "호",
+            "src": "solution",
+            "quote": "공유한 두 반지름은 경계에서 빠진다",
+            "evidenceType": "IMPLIED",
+            "justification": "공유한 두 반지름은 경계에서 빠진다"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "공유한 두 반지름은 경계에서 빠진다",
+            "evidenceType": "IMPLIED",
+            "justification": "공유한 두 반지름은 경계에서 빠진다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "반지름 12 cm, 중심각 120°인 부채꼴의 두 반지름을 각각 지름으로 삼아 바깥쪽에 반원을 하나씩 붙였다. 두 반원은 부채꼴의 중심에서만 만난다. 합친 도형의 둘레는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d553e768a8a26cc6b4ce8573b9ce8465915b167be6a3036d8b92f7d9947d8b28"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "978cb28275dbc5ff75f0649b2125c1a4e01488eab3205f6fbf1461d5837735c6"
+        }
+      ],
+      "reasons": {
+        "given": "반지름 12 cm, 중심각 120°인 부채꼴의 두 반지름을 각각 지름으로 삼아 바깥쪽에 반원을 하나씩 붙였다. 두 반원은 부채꼴의 중심에서만 만난다.",
+        "goal": "합친 도형의 둘레는?",
+        "method": "공유한 두 반지름은 경계에서 빠진다",
+        "condition": "두 반원은 부채꼴의 중심에서만 만나며 공유한 반지름은 둘레에서 뺀다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f4f3dee35259f2e180c396a54339817ac1b73f4ca3da412a6b84645c8c13a0b3",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각기둥",
+            "src": "stem",
+            "quote": "삼각기둥과 삼각뿔을 한 개씩 만들어 비교했다."
+          },
+          {
+            "term": "각뿔",
+            "src": "stem",
+            "quote": "삼각기둥과 삼각뿔을 한 개씩 만들어 비교했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "두 입체에 공통으로 해당하는 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "삼각기둥은 밑면 2개, 꼭짓점 6개, 모서리 9개이고 옆면은 직사각형이다",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각기둥은 밑면 2개, 꼭짓점 6개, 모서리 9개이고 옆면은 직사각형이다"
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "삼각기둥은 밑면 2개, 꼭짓점 6개, 모서리 9개이고 옆면은 직사각형이다",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각기둥은 밑면 2개, 꼭짓점 6개, 모서리 9개이고 옆면은 직사각형이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각기둥과 삼각뿔을 한 개씩 만들어 비교했다. 두 입체에 공통으로 해당하는 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9d45edb7f6c32c28e0f904d56ff8fb4ce7075f18dc6443cc07420a3ef9057cb1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e72c50ba3226784c66a708a656e9115acbf3939a204fb40c1f555a8f23920bef"
+        }
+      ],
+      "reasons": {
+        "given": "삼각기둥과 삼각뿔을 한 개씩 만들어 비교했다.",
+        "goal": "두 입체에 공통으로 해당하는 설명은?",
+        "method": "삼각기둥은 밑면 2개, 꼭짓점 6개, 모서리 9개이고 옆면은 직사각형이다",
+        "condition": "두 입체에서 모두 참이어야 한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d6ddaecf36a5b2fce4ca4b4c847350a5ad093ccd483557e6ca73a14d7f8956ef",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔대",
+            "src": "stem",
+            "quote": "옆면이 모두 사다리꼴인 각뿔대에서 꼭짓점 수와 두 밑면을 포함한 면 수의 합이 20이다."
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "옆면이 모두 사다리꼴인 각뿔대에서 꼭짓점 수와 두 밑면을 포함한 면 수의 합이 20이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "이 각뿔대의 이름은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "밑면이 n각형이면 꼭짓점은 2n개이고 면은 n+2개이다",
+            "evidenceType": "IMPLIED",
+            "justification": "밑면이 n각형이면 꼭짓점은 2n개이고 면은 n+2개이다"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "밑면이 n각형이면 꼭짓점은 2n개이고 면은 n+2개이다",
+            "evidenceType": "IMPLIED",
+            "justification": "밑면이 n각형이면 꼭짓점은 2n개이고 면은 n+2개이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "옆면이 모두 사다리꼴인 각뿔대에서 꼭짓점 수와 두 밑면을 포함한 면 수의 합이 20이다. 이 각뿔대의 이름은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "92023743adc13f1a2f807fab821c5240147beca2e905e72723811f5253fe6e9f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9ad0b8b063208440b94bd02ea82026d337d9a4f898272e7dc0e39b700c519687"
+        }
+      ],
+      "reasons": {
+        "given": "옆면이 모두 사다리꼴인 각뿔대에서 꼭짓점 수와 두 밑면을 포함한 면 수의 합이 20이다.",
+        "goal": "이 각뿔대의 이름은?",
+        "method": "밑면이 n각형이면 꼭짓점은 2n개이고 면은 n+2개이다",
+        "condition": "밑면 두 개도 면의 수에 포함한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6bd211d2a46671850b6b075b2140a0d7fcd8863dd687e4bf64fe63eee8da9d4b",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "한 회전체를 회전축을 포함하는 평면으로 잘랐더니 서로 평행한 변이 한 쌍뿐인 등변사다리꼴이 나왔다."
+          },
+          {
+            "term": "단면",
+            "src": "stem",
+            "quote": "한 회전체를 회전축을 포함하는 평면으로 잘랐더니 서로 평행한 변이 한 쌍뿐인 등변사다리꼴이 나왔다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "원뿔대",
+            "src": "stem",
+            "quote": "한 회전체를 회전축을 포함하는 평면으로 잘랐더니 서로 평행한 변이 한 쌍뿐인 등변사다리꼴이 나왔다. 이 회전체는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "등변사다리꼴",
+            "src": "solution",
+            "quote": "원기둥, 원뿔, 구, 반구의 축을 포함한 단면은 각각 직사각형, 이등변삼각형, 원, 반원이다",
+            "evidenceType": "IMPLIED",
+            "justification": "원기둥, 원뿔, 구, 반구의 축을 포함한 단면은 각각 직사각형, 이등변삼각형, 원, 반원이다"
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "원기둥, 원뿔, 구, 반구의 축을 포함한 단면은 각각 직사각형, 이등변삼각형, 원, 반원이다",
+            "evidenceType": "IMPLIED",
+            "justification": "원기둥, 원뿔, 구, 반구의 축을 포함한 단면은 각각 직사각형, 이등변삼각형, 원, 반원이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "한 회전체를 회전축을 포함하는 평면으로 잘랐더니 서로 평행한 변이 한 쌍뿐인 등변사다리꼴이 나왔다. 이 회전체는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d0f58e0c2830264d6f389d8cd427d72cb5a3b9dd6287617aa072e7cface3fc3a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e99d63ea92cf5d59b8d9e7a4ca3325e27002fdcdacf0e65d620da11801d9b49c"
+        }
+      ],
+      "reasons": {
+        "given": "한 회전체를 회전축을 포함하는 평면으로 잘랐더니 서로 평행한 변이 한 쌍뿐인 등변사다리꼴이 나왔다.",
+        "goal": "이 회전체는?",
+        "method": "원기둥, 원뿔, 구, 반구의 축을 포함한 단면은 각각 직사각형, 이등변삼각형, 원, 반원이다",
+        "condition": "평행한 두 변의 길이가 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a26ac74a2e41c879cacc1f742c5444990efa495e9d19e186a8c4550ef3c29be0",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "직사각형과 같은 평면에 직선 l이 있다. 직사각형의 두 변이 l과 평행하며 두 변은 l의 같은 쪽에서 각각 3 cm, 8 cm 떨어져 있다. 직사각형 내부까지 l을 축으로 한 바퀴 회전시켰다."
+          },
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직사각형과 같은 평면에 직선 l이 있다. 직사각형의 두 변이 l과 평행하며 두 변은 l의 같은 쪽에서 각각 3 cm, 8 cm 떨어져 있다. 직사각형 내부까지 l을 축으로 한 바퀴 회전시켰다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "단면",
+            "src": "stem",
+            "quote": "높이의 중간에서 축에 수직으로 자른 단면의 경계는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "높이의 중간에서 축과의 거리가 3 cm 이상 8 cm 이하인 부분만 채워진다",
+            "evidenceType": "IMPLIED",
+            "justification": "높이의 중간에서 축과의 거리가 3 cm 이상 8 cm 이하인 부분만 채워진다"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "높이의 중간에서 축과의 거리가 3 cm 이상 8 cm 이하인 부분만 채워진다",
+            "evidenceType": "IMPLIED",
+            "justification": "높이의 중간에서 축과의 거리가 3 cm 이상 8 cm 이하인 부분만 채워진다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "동심원",
+            "src": "stem",
+            "quote": "직사각형과 같은 평면에 직선 l이 있다. 직사각형의 두 변이 l과 평행하며 두 변은 l의 같은 쪽에서 각각 3 cm, 8 cm 떨어져 있다. 직사각형 내부까지 l을 축으로 한 바퀴 회전시켰다. 높이의 중간에서 축에 수직으로 자른 단면의 경계는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8ea921bcd9ca636479d374816c71eab1ab9204f292a4db28cdbedd8469544f64"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e8802981dff0fe9a13cd0eea82e15ae429f2eacab5cd4b2bda4a30bbbe146618"
+        }
+      ],
+      "reasons": {
+        "given": "직사각형과 같은 평면에 직선 l이 있다. 직사각형의 두 변이 l과 평행하며 두 변은 l의 같은 쪽에서 각각 3 cm, 8 cm 떨어져 있다. 직사각형 내부까지 l을 축으로 한 바퀴 회전시켰다.",
+        "goal": "높이의 중간에서 축에 수직으로 자른 단면의 경계는?",
+        "method": "높이의 중간에서 축과의 거리가 3 cm 이상 8 cm 이하인 부분만 채워진다",
+        "condition": "회전축은 직사각형과 같은 평면에 있고 직사각형 밖에 있다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9df1275a808cd1702e09d74b0dd88822d4fb5380d64a6dfb35f820a9faa35626",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각기둥",
+            "src": "stem",
+            "quote": "사각기둥의 밑면인 사다리꼴에서 두 평행한 변의 길이의 합은 18 cm이고 두 변 사이의 거리는 4 cm이다. 기둥의 높이는 이 거리의 두 배이다."
+          },
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "사각기둥의 밑면인 사다리꼴에서 두 평행한 변의 길이의 합은 18 cm이고 두 변 사이의 거리는 4 cm이다. 기둥의 높이는 이 거리의 두 배이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "기둥의 부피는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "밑넓이",
+            "src": "solution",
+            "quote": "밑넓이는 18×4÷2=36 cm²이고 기둥 높이는 4×2=8 cm이다",
+            "evidenceType": "IMPLIED",
+            "justification": "밑넓이는 18×4÷2=36 cm²이고 기둥 높이는 4×2=8 cm이다"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "밑넓이는 18×4÷2=36 cm²이고 기둥 높이는 4×2=8 cm이다",
+            "evidenceType": "IMPLIED",
+            "justification": "밑넓이는 18×4÷2=36 cm²이고 기둥 높이는 4×2=8 cm이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "사각기둥의 밑면인 사다리꼴에서 두 평행한 변의 길이의 합은 18 cm이고 두 변 사이의 거리는 4 cm이다. 기둥의 높이는 이 거리의 두 배이다. 기둥의 부피는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c1bf6148a326f75a401a18fe5776e6e931e6f069b87c92d2aa7a42ae3e205c0c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c222c4b5cdb0cd8111359eb5caedd4d13c300a221cbe5f46b8b09f1f489b4679"
+        }
+      ],
+      "reasons": {
+        "given": "사각기둥의 밑면인 사다리꼴에서 두 평행한 변의 길이의 합은 18 cm이고 두 변 사이의 거리는 4 cm이다. 기둥의 높이는 이 거리의 두 배이다.",
+        "goal": "기둥의 부피는?",
+        "method": "밑넓이는 18×4÷2=36 cm²이고 기둥 높이는 4×2=8 cm이다",
+        "condition": "기둥 높이와 밑면의 높이를 구분한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4d17a91ac1d6a776f75434f0437096ff1b2a04172b0ae4db57fffc942423462c",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원기둥",
+            "src": "stem",
+            "quote": "바깥 지름 14 cm, 안쪽 지름 6 cm인 곧은 원기둥 모양의 관이 있다. 양 끝은 열려 있고 관의 길이는 8 cm이다."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "바깥 지름 14 cm, 안쪽 지름 6 cm인 곧은 원기둥 모양의 관이 있다. 양 끝은 열려 있고 관의 길이는 8 cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "src": "stem",
+            "quote": "바깥과 안쪽의 곡면 및 양 끝 고리를 모두 합한 겉넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "옆넓이",
+            "src": "solution",
+            "quote": "두 반지름은 7 cm와 3 cm이다",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반지름은 7 cm와 3 cm이다"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "두 반지름은 7 cm와 3 cm이다",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반지름은 7 cm와 3 cm이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "바깥 지름 14 cm, 안쪽 지름 6 cm인 곧은 원기둥 모양의 관이 있다. 양 끝은 열려 있고 관의 길이는 8 cm이다. 바깥과 안쪽의 곡면 및 양 끝 고리를 모두 합한 겉넓이는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "49438b9aeb55c543cd15980db2c86dd5e773faafacb90d8aed5f58e4ae9cb4b4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eb1598ad10184d980db3b306921fe88e0c79ac93a33c14545f3011e436026824"
+        }
+      ],
+      "reasons": {
+        "given": "바깥 지름 14 cm, 안쪽 지름 6 cm인 곧은 원기둥 모양의 관이 있다. 양 끝은 열려 있고 관의 길이는 8 cm이다.",
+        "goal": "바깥과 안쪽의 곡면 및 양 끝 고리를 모두 합한 겉넓이는?",
+        "method": "두 반지름은 7 cm와 3 cm이다",
+        "condition": "관 안쪽도 겉넓이에 포함한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_5653da72723ef2bb61f2241ede85a624737a7068a8cee9416f9e83f5a8c2908a",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원뿔",
+            "src": "stem",
+            "quote": "원뿔 모양의 컵 A는 입구 지름이 12 cm이고 깊이가 8 cm이다. 원뿔 모양의 컵 B는 입구 지름이 8 cm이고 깊이가 6 cm이다. 컵의 두께는 무시한다."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "원뿔 모양의 컵 A는 입구 지름이 12 cm이고 깊이가 8 cm이다. 원뿔 모양의 컵 B는 입구 지름이 8 cm이고 깊이가 6 cm이다. 컵의 두께는 무시한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피비",
+            "src": "stem",
+            "quote": "A에 가득 찬 물은 B를 가득 채우는 물의 몇 배인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "부피는 반지름의 제곱과 높이의 곱에 비례한다",
+            "evidenceType": "IMPLIED",
+            "justification": "부피는 반지름의 제곱과 높이의 곱에 비례한다"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "부피는 반지름의 제곱과 높이의 곱에 비례한다",
+            "evidenceType": "IMPLIED",
+            "justification": "부피는 반지름의 제곱과 높이의 곱에 비례한다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "원뿔 모양의 컵 A는 입구 지름이 12 cm이고 깊이가 8 cm이다. 원뿔 모양의 컵 B는 입구 지름이 8 cm이고 깊이가 6 cm이다. 컵의 두께는 무시한다. A에 가득 찬 물은 B를 가득 채우는 물의 몇 배인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "384b8c1c5efda19a6a1c22844c1ac65d708a4a40248c5ab244101c7eb0a9faa8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "25e3177135cbb449107e291aaffa0777ba79bfb30bc8be83b346dd330ea25e11"
+        }
+      ],
+      "reasons": {
+        "given": "원뿔 모양의 컵 A는 입구 지름이 12 cm이고 깊이가 8 cm이다. 원뿔 모양의 컵 B는 입구 지름이 8 cm이고 깊이가 6 cm이다. 컵의 두께는 무시한다.",
+        "goal": "A에 가득 찬 물은 B를 가득 채우는 물의 몇 배인가?",
+        "method": "부피는 반지름의 제곱과 높이의 곱에 비례한다",
+        "condition": "두 컵은 모두 원뿔 모양이다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0b002b80cc5bb0f29c355aee81834f16359467e863406d42bde0b1b543d79198",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "src": "stem",
+            "quote": "반지름 8 cm인 금속 구 하나를 녹여 반지름 4 cm인 작은 구만 만들었다. 재료의 손실은 없다."
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "반지름 8 cm인 금속 구 하나를 녹여 반지름 4 cm인 작은 구만 만들었다. 재료의 손실은 없다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "src": "stem",
+            "quote": "작은 구 전체의 겉넓이에서 원래 구의 겉넓이를 뺀 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부피비",
+            "src": "solution",
+            "quote": "부피의 비가 8³ : 4³=8 : 1이므로 작은 구는 8개다",
+            "evidenceType": "IMPLIED",
+            "justification": "부피의 비가 8³ : 4³=8 : 1이므로 작은 구는 8개다"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "부피의 비가 8³ : 4³=8 : 1이므로 작은 구는 8개다",
+            "evidenceType": "IMPLIED",
+            "justification": "부피의 비가 8³ : 4³=8 : 1이므로 작은 구는 8개다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "반지름 8 cm인 금속 구 하나를 녹여 반지름 4 cm인 작은 구만 만들었다. 재료의 손실은 없다. 작은 구 전체의 겉넓이에서 원래 구의 겉넓이를 뺀 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "906afb4efbec5f68c320d9a811989ca92b5d232ca42976717be8fe6eb0d86360"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1e1b120b6b8ca1e7ba40fff480bdb02af0f12be218425d27777cc57efb01b17c"
+        }
+      ],
+      "reasons": {
+        "given": "반지름 8 cm인 금속 구 하나를 녹여 반지름 4 cm인 작은 구만 만들었다. 재료의 손실은 없다.",
+        "goal": "작은 구 전체의 겉넓이에서 원래 구의 겉넓이를 뺀 값은?",
+        "method": "부피의 비가 8³ : 4³=8 : 1이므로 작은 구는 8개다",
+        "condition": "전체 부피는 일정하다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ac0beeb9972b7064df98d9ffab57683c8c9f4492b50faae746378dc19d52cb02",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "직각사다리꼴 ABCD에서 AB와 CD는 평행하고 AD는 AB에 수직이다. AB=8 cm, CD=4 cm, AD=3 cm이다. 내부까지 직선 AB, CD, AD를 축으로 각각 한 바퀴 회전시켜 얻은 부피를 차례로 a, b, c라 한다."
+          },
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직각사다리꼴 ABCD에서 AB와 CD는 평행하고 AD는 AB에 수직이다. AB=8 cm, CD=4 cm, AD=3 cm이다. 내부까지 직선 AB, CD, AD를 축으로 각각 한 바퀴 회전시켜 얻은 부피를 차례로 a, b, c라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "부피를 작은 것부터 나열한 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원기둥",
+            "src": "solution",
+            "quote": "AB를 축으로 하면 반지름 3 cm, 높이 4 cm인 원기둥과 같은 밑면과 높이의 원뿔이 생겨 a=(36+12)π이다",
+            "evidenceType": "IMPLIED",
+            "justification": "AB를 축으로 하면 반지름 3 cm, 높이 4 cm인 원기둥과 같은 밑면과 높이의 원뿔이 생겨 a=(36+12)π이다"
+          },
+          {
+            "term": "원뿔",
+            "src": "solution",
+            "quote": "AB를 축으로 하면 반지름 3 cm, 높이 4 cm인 원기둥과 같은 밑면과 높이의 원뿔이 생겨 a=(36+12)π이다",
+            "evidenceType": "IMPLIED",
+            "justification": "AB를 축으로 하면 반지름 3 cm, 높이 4 cm인 원기둥과 같은 밑면과 높이의 원뿔이 생겨 a=(36+12)π이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "직각사다리꼴 ABCD에서 AB와 CD는 평행하고 AD는 AB에 수직이다. AB=8 cm, CD=4 cm, AD=3 cm이다. 내부까지 직선 AB, CD, AD를 축으로 각각 한 바퀴 회전시켜 얻은 부피를 차례로 a, b, c라 한다. 부피를 작은 것부터 나열한 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1eb4cb21aa63b9b89a3143061d41384f138fd1d4c44ee8755a6bb7082ff774f2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1c539c5974a86e153756910c6109942d54f11c4bfff139c2beae91c40047491f"
+        }
+      ],
+      "reasons": {
+        "given": "직각사다리꼴 ABCD에서 AB와 CD는 평행하고 AD는 AB에 수직이다. AB=8 cm, CD=4 cm, AD=3 cm이다. 내부까지 직선 AB, CD, AD를 축으로 각각 한 바퀴 회전시켜 얻은 부피를 차례로 a, b, c라 한다.",
+        "goal": "부피를 작은 것부터 나열한 것은?",
+        "method": "AB를 축으로 하면 반지름 3 cm, 높이 4 cm인 원기둥과 같은 밑면과 높이의 원뿔이 생겨 a=(36+12)π이다",
+        "condition": "회전축에 따라 더할 부분과 뺄 부분이 달라진다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_204ac14444159e34fa48a3127c96356f80cd1801f2e94172877066676460549b",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "60명의 기록을 네 계급으로 나눈 상대도수표에서 첫째, 둘째, 넷째 계급의 상대도수는 0.15, 0.25, 0.20이다."
+          },
+          {
+            "term": "계급",
+            "src": "stem",
+            "quote": "60명의 기록을 네 계급으로 나눈 상대도수표에서 첫째, 둘째, 넷째 계급의 상대도수는 0.15, 0.25, 0.20이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "셋째 계급의 도수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "셋째 상대도수는 1−0.15−0.25−0.20=0.40이다",
+            "evidenceType": "IMPLIED",
+            "justification": "셋째 상대도수는 1−0.15−0.25−0.20=0.40이다"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "셋째 상대도수는 1−0.15−0.25−0.20=0.40이다",
+            "evidenceType": "IMPLIED",
+            "justification": "셋째 상대도수는 1−0.15−0.25−0.20=0.40이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "60명의 기록을 네 계급으로 나눈 상대도수표에서 첫째, 둘째, 넷째 계급의 상대도수는 0.15, 0.25, 0.20이다. 셋째 계급의 도수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8b4050594a3fe8f8cc6ac37fb9a44ca5f559c854d6b97bf871812a57c9dcb38f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9dece2bfca63fe968e8b4de9497b032a6ba2ccd39d2953ca4f015b23d3a6d8c1"
+        }
+      ],
+      "reasons": {
+        "given": "60명의 기록을 네 계급으로 나눈 상대도수표에서 첫째, 둘째, 넷째 계급의 상대도수는 0.15, 0.25, 0.20이다.",
+        "goal": "셋째 계급의 도수는?",
+        "method": "셋째 상대도수는 1−0.15−0.25−0.20=0.40이다",
+        "condition": "상대도수의 합은 1이다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_770783e3ec72b030d3efdd320b3a3b50dd7cc3f36b50c1188f741264e9a50a00",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "A반 30명과 B반 40명의 통학 시간을 10분 미만, 10분 이상 20분 미만, 20분 이상으로 나누었다. 각 구간의 상대도수는 A반이 0.20, 0.50, 0.30이고 B반이 0.25, 0.40, 0.35이다."
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "A반 30명과 B반 40명의 통학 시간을 10분 미만, 10분 이상 20분 미만, 20분 이상으로 나누었다. 각 구간의 상대도수는 A반이 0.20, 0.50, 0.30이고 B반이 0.25, 0.40, 0.35이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "A반 30명과 B반 40명의 통학 시간을 10분 미만, 10분 이상 20분 미만, 20분 이상으로 나누었다. 각 구간의 상대도수는 A반이 0.20, 0.50, 0.30이고 B반이 0.25, 0.40, 0.35이다. 옳은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "각 반 인원에 상대도수를 곱하면 A반은 6, 15, 9명이고 B반은 10, 16, 14명이다",
+            "evidenceType": "IMPLIED",
+            "justification": "각 반 인원에 상대도수를 곱하면 A반은 6, 15, 9명이고 B반은 10, 16, 14명이다"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "각 반 인원에 상대도수를 곱하면 A반은 6, 15, 9명이고 B반은 10, 16, 14명이다",
+            "evidenceType": "IMPLIED",
+            "justification": "각 반 인원에 상대도수를 곱하면 A반은 6, 15, 9명이고 B반은 10, 16, 14명이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "계급",
+            "src": "stem",
+            "quote": "A반 30명과 B반 40명의 통학 시간을 10분 미만, 10분 이상 20분 미만, 20분 이상으로 나누었다. 각 구간의 상대도수는 A반이 0.20, 0.50, 0.30이고 B반이 0.25, 0.40, 0.35이다. 옳은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6c2ff248862b036a0dee9b8a1f5d86759adc2fc721465ddbeacf9ae0e8046979"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1957135e21582feb28e2ffc2955336b53110f1521792b08f646834eeca649ae8"
+        }
+      ],
+      "reasons": {
+        "given": "A반 30명과 B반 40명의 통학 시간을 10분 미만, 10분 이상 20분 미만, 20분 이상으로 나누었다. 각 구간의 상대도수는 A반이 0.20, 0.50, 0.30이고 B반이 0.25, 0.40, 0.35이다.",
+        "goal": "옳은 설명은?",
+        "method": "각 반 인원에 상대도수를 곱하면 A반은 6, 15, 9명이고 B반은 10, 16, 14명이다",
+        "condition": "각 반의 총인원이 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b47501f524cb7ca39f3323ebd6e2c13e4cff766ee19a287e8aa7e31e85aeb96e",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포표",
+            "src": "stem",
+            "quote": "어느 학년의 운동 시간 분포표에서 첫 계급의 18명은 상대도수 0.30에 해당한다. 둘째 계급의 상대도수는 0.25이다."
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "어느 학년의 운동 시간 분포표에서 첫 계급의 18명은 상대도수 0.30에 해당한다. 둘째 계급의 상대도수는 0.25이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "두 계급을 제외한 나머지 학생은 몇 명인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "전체는 18÷0.30=60명이고 둘째 계급은 60×0.25=15명이다",
+            "evidenceType": "IMPLIED",
+            "justification": "전체는 18÷0.30=60명이고 둘째 계급은 60×0.25=15명이다"
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "전체는 18÷0.30=60명이고 둘째 계급은 60×0.25=15명이다",
+            "evidenceType": "IMPLIED",
+            "justification": "전체는 18÷0.30=60명이고 둘째 계급은 60×0.25=15명이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "어느 학년의 운동 시간 분포표에서 첫 계급의 18명은 상대도수 0.30에 해당한다. 둘째 계급의 상대도수는 0.25이다. 두 계급을 제외한 나머지 학생은 몇 명인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6f057f893c73df6fb92db774b234ffe6db1e71b1feb8a29b1d77902e94509b9b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "00ad7ce4f5090b3a9072301ae862173cc566cc0f6dbd55859d0081ce430d5e3a"
+        }
+      ],
+      "reasons": {
+        "given": "어느 학년의 운동 시간 분포표에서 첫 계급의 18명은 상대도수 0.30에 해당한다. 둘째 계급의 상대도수는 0.25이다.",
+        "goal": "두 계급을 제외한 나머지 학생은 몇 명인가?",
+        "method": "전체는 18÷0.30=60명이고 둘째 계급은 60×0.25=15명이다",
+        "condition": "계급은 겹치지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b6482198cba75182843a595fb7c5397ad7f337356e7ab1dd2b36a57383ee1d06",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "하루에 걷는 거리를 조사했다. 1 km 미만의 상대도수는 0.15, 1 km 이상 2 km 미만은 0.25이다."
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "하루에 걷는 거리를 조사했다. 1 km 미만의 상대도수는 0.15, 1 km 이상 2 km 미만은 0.25이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "하루에 2 km 미만을 걷는 사람은 전체의 몇 %인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "두 구간의 상대도수를 더하면 0.15+0.25=0.40이다",
+            "evidenceType": "IMPLIED",
+            "justification": "두 구간의 상대도수를 더하면 0.15+0.25=0.40이다"
+          },
+          {
+            "term": "구간",
+            "src": "solution",
+            "quote": "두 구간의 상대도수를 더하면 0.15+0.25=0.40이다",
+            "evidenceType": "IMPLIED",
+            "justification": "두 구간의 상대도수를 더하면 0.15+0.25=0.40이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "하루에 걷는 거리를 조사했다. 1 km 미만의 상대도수는 0.15, 1 km 이상 2 km 미만은 0.25이다. 하루에 2 km 미만을 걷는 사람은 전체의 몇 %인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "40ae564aa881503cddd0cfc0a6f50f1e22c4999449000e1ebf84167151cbdbe3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cddb32206797c1c5fac47dab0e83b5fca4984d924d9fc9a539c9e2f060af712c"
+        }
+      ],
+      "reasons": {
+        "given": "하루에 걷는 거리를 조사했다. 1 km 미만의 상대도수는 0.15, 1 km 이상 2 km 미만은 0.25이다.",
+        "goal": "하루에 2 km 미만을 걷는 사람은 전체의 몇 %인가?",
+        "method": "두 구간의 상대도수를 더하면 0.15+0.25=0.40이다",
+        "condition": "2 km인 사람은 제외한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0e0cea81a762ff36a269aecd7cc792a5cdc48723ccd436af4d331cc3b6b4a45c",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "부채꼴의 중심각은 90°이고 넓이는 25π cm²이다."
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "부채꼴의 중심각은 90°이고 넓이는 25π cm²이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "반지름과 호의 길이를 차례로 구하는 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "한 원의 1/4이므로 원의 넓이는 100π cm²이다",
+            "evidenceType": "IMPLIED",
+            "justification": "한 원의 1/4이므로 원의 넓이는 100π cm²이다"
+          },
+          {
+            "term": "원주",
+            "src": "solution",
+            "quote": "한 원의 1/4이므로 원의 넓이는 100π cm²이다",
+            "evidenceType": "IMPLIED",
+            "justification": "한 원의 1/4이므로 원의 넓이는 100π cm²이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "부채꼴의 중심각은 90°이고 넓이는 25π cm²이다. 반지름과 호의 길이를 차례로 구하는 과정을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c21d9c1bd65558156f372d30a142fd2392d1b7b7fd40450e32457a1369280ce9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2f9f89202e26efe741e8e9b6cd17b4e9a8d6cf75507d7b32e73efdfacca0848a"
+        }
+      ],
+      "reasons": {
+        "given": "부채꼴의 중심각은 90°이고 넓이는 25π cm²이다.",
+        "goal": "반지름과 호의 길이를 차례로 구하는 과정을 쓰시오.",
+        "method": "한 원의 1/4이므로 원의 넓이는 100π cm²이다",
+        "condition": "반지름은 양수이다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f1b53828d937f649be55e4f0761cbef5e2319285dfc37de7b5bb2f3f7ed7d527",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "합동인 정사면체 두 개를 한 면이 완전히 겹치도록 그 면의 양쪽에 붙였다. 밖에 드러난 여섯 면은 모두 합동인 정삼각형이다."
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "합동인 정사면체 두 개를 한 면이 완전히 겹치도록 그 면의 양쪽에 붙였다. 밖에 드러난 여섯 면은 모두 합동인 정삼각형이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "정다면체의 정의와 다섯 종류를 쓰고 이 입체가 정다면체인지 꼭짓점을 이용해 설명하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "정다면체는 모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 수가 일정한 다면체이다",
+            "evidenceType": "IMPLIED",
+            "justification": "정다면체는 모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 수가 일정한 다면체이다"
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "정다면체는 모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 수가 일정한 다면체이다",
+            "evidenceType": "IMPLIED",
+            "justification": "정다면체는 모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 수가 일정한 다면체이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "합동인 정사면체 두 개를 한 면이 완전히 겹치도록 그 면의 양쪽에 붙였다. 밖에 드러난 여섯 면은 모두 합동인 정삼각형이다. 정다면체의 정의와 다섯 종류를 쓰고 이 입체가 정다면체인지 꼭짓점을 이용해 설명하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c3d4b1b46ddf4931636af720dabf74a4d7bd5be183425274078e0b3403a3b930"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4df1fb3c1ad9839181c8a99a2a30e69770c9a77f054ffdfb510f5d724ffe8f6f"
+        }
+      ],
+      "reasons": {
+        "given": "합동인 정사면체 두 개를 한 면이 완전히 겹치도록 그 면의 양쪽에 붙였다. 밖에 드러난 여섯 면은 모두 합동인 정삼각형이다.",
+        "goal": "정다면체의 정의와 다섯 종류를 쓰고 이 입체가 정다면체인지 꼭짓점을 이용해 설명하시오.",
+        "method": "정다면체는 모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 수가 일정한 다면체이다",
+        "condition": "공유한 면은 겉면에서 제외한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_90805563ff839248fe178960485bbff2ce3289a06b843f07f3336e52b8d0e5eb",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원뿔대",
+            "src": "stem",
+            "quote": "원뿔의 꼭짓점 쪽을 밑면과 평행하게 잘라 떼었다. 남은 원뿔대의 두 밑면의 둘레는 6π cm와 18π cm이고 모선은 12 cm이다."
+          },
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "원뿔의 꼭짓점 쪽을 밑면과 평행하게 잘라 떼었다. 남은 원뿔대의 두 밑면의 둘레는 6π cm와 18π cm이고 모선은 12 cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "src": "stem",
+            "quote": "두 밑면과 옆면의 전개도를 그릴 수 있도록 반지름과 중심각을 구하고 겉넓이를 구하는 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "부채꼴",
+            "src": "solution",
+            "quote": "밑면 둘레를 2π로 나누면 반지름은 3 cm와 9 cm이다",
+            "evidenceType": "IMPLIED",
+            "justification": "밑면 둘레를 2π로 나누면 반지름은 3 cm와 9 cm이다"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "밑면 둘레를 2π로 나누면 반지름은 3 cm와 9 cm이다",
+            "evidenceType": "IMPLIED",
+            "justification": "밑면 둘레를 2π로 나누면 반지름은 3 cm와 9 cm이다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "원뿔의 꼭짓점 쪽을 밑면과 평행하게 잘라 떼었다. 남은 원뿔대의 두 밑면의 둘레는 6π cm와 18π cm이고 모선은 12 cm이다. 두 밑면과 옆면의 전개도를 그릴 수 있도록 반지름과 중심각을 구하고 겉넓이를 구하는 과정을 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3455df7bfc29af93eb25c74e085f4b4bf27b06762b0a19b385f8df5fcdcbb505"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "57ac350e50e9b367b62bd6aeaf2b46f4978d394d54ffb47d831497b21d351e77"
+        }
+      ],
+      "reasons": {
+        "given": "원뿔의 꼭짓점 쪽을 밑면과 평행하게 잘라 떼었다. 남은 원뿔대의 두 밑면의 둘레는 6π cm와 18π cm이고 모선은 12 cm이다.",
+        "goal": "두 밑면과 옆면의 전개도를 그릴 수 있도록 반지름과 중심각을 구하고 겉넓이를 구하는 과정을 쓰시오.",
+        "method": "밑면 둘레를 2π로 나누면 반지름은 3 cm와 9 cm이다",
+        "condition": "두 호는 각각 밑면의 둘레와 일치한다."
+      },
+      "judgedBy": {
+        "agent": "m12mid",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 23,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m12final",
+    "sampled": [
+      1,
+      12,
+      23
+    ],
+    "at": "2026-12-16",
+    "notes": "1번 평각의 합, 12번 사다리꼴 밑넓이와 기둥 높이의 곱, 23번 부채꼴의 반지름 복원이 핵심과 일치한다. 1번은 항상 성립한다는 조건, 23번은 전개도 반지름·중심각도 목표에 보충 권장. 표본 3건의 인용은 실제 문항에 존재하며 반려 기준에 해당하지 않는다."
+  }
+}

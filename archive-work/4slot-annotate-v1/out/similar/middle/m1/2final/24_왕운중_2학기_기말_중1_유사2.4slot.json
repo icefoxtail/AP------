@@ -1,0 +1,1918 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/2final/24_왕운중_2학기_기말_중1_유사2.js",
+  "sourceGitBlobSha": "300cefa29171e70c1719c5cb559a6be6cdec08cd",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m12final",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_5c473f09166231aa342c18b5c31bab08e7135e7e25876e5360768c7b80f49423",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "두 선분 AC와 BD가 각각의 내부인 점 O에서 교차한다. ∠OAB=48°, ∠OBA=67°, ∠OCD=38°이다."
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "두 선분 AC와 BD가 각각의 내부인 점 O에서 교차한다. ∠OAB=48°, ∠OBA=67°, ∠OCD=38°이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "∠ODC의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "맞꼭지각",
+            "src": "solution",
+            "quote": "삼각형 OAB에서 ∠AOB=180°−48°−67°=65°이다. 맞꼭지각 ∠COD도 65°이므로 ∠ODC=180°−65°−38°=77°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 삼각형의 각을 맞꼭지각으로 옮긴다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "삼각형 OAB에서 ∠AOB=180°−48°−67°=65°이다. 맞꼭지각 ∠COD도 65°이므로 ∠ODC=180°−65°−38°=77°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 삼각형의 각을 맞꼭지각으로 옮긴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "두 선분 AC와 BD가 각각의 내부인 점 O에서 교차한다. ∠OAB=48°, ∠OBA=67°, ∠OCD=38°이다. ∠ODC의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bcda0b8b2942a8b2494ebcf4c983c3efb471c598abb1b17c29ae4ff3537eab4b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5ce93bdfcba0e4cf9301dee77718e55502c24ceea18681f588478c55b0ec16ee"
+        }
+      ],
+      "reasons": {
+        "given": "두 선분 AC와 BD가 각각의 내부인 점 O에서 교차한다. ∠OAB=48°, ∠OBA=67°, ∠OCD=38°이다.",
+        "goal": "∠ODC의 크기는?",
+        "method": "첫 삼각형의 각을 맞꼭지각으로 옮긴다.",
+        "condition": "교점은 두 선분 안에 있다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_55ecb3b41140f761fbacd3c60f2940c1342ba57b9da2d025052d579329b76a4f",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "정다각형의 한 내각은 이웃한 외각보다 108° 크다."
+          },
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "정다각형의 한 내각은 이웃한 외각보다 108° 크다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "이 정다각형의 변의 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "이웃한 두 각의 합은 180°이므로 외각은 (180°−108°)÷2=36°이다. 외각의 합이 360°이므로 360÷36=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 각의 합과 차로 외각을 찾는다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "이웃한 두 각의 합은 180°이므로 외각은 (180°−108°)÷2=36°이다. 외각의 합이 360°이므로 360÷36=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 각의 합과 차로 외각을 찾는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "정다각형의 한 내각은 이웃한 외각보다 108° 크다. 이 정다각형의 변의 수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9e5b6365d73aceb443f185931b6972661b5cd716b42028a632cada2f2da00863"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9eb630967bb6085cc479ebc08e225a8a6d0c844ebfc4de5f8158dd98d792230c"
+        }
+      ],
+      "reasons": {
+        "given": "정다각형의 한 내각은 이웃한 외각보다 108° 크다.",
+        "goal": "이 정다각형의 변의 수는?",
+        "method": "두 각의 합과 차로 외각을 찾는다.",
+        "condition": "외각은 모두 같다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_18d1bc73918b8852fab41b75cdb779407a1cc1ae0c24adf3b0b4495dd8dfd981",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "볼록 n각형의 각 꼭짓점에서 내각 하나와 그에 이웃하는 외각 하나를 골랐다. 고른 각의 크기를 모두 더하면 1620°이다."
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "볼록 n각형의 각 꼭짓점에서 내각 하나와 그에 이웃하는 외각 하나를 골랐다. 고른 각의 크기를 모두 더하면 1620°이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "볼록 n각형의 각 꼭짓점에서 내각 하나와 그에 이웃하는 외각 하나를 골랐다. 고른 각의 크기를 모두 더하면 1620°이다. n은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "각 꼭짓점에서 내각과 외각의 합은 180°이다. 따라서 180n=1620에서 n=9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 꼭짓점의 각을 쌍으로 묶는다."
+          },
+          {
+            "term": "평각",
+            "src": "solution",
+            "quote": "각 꼭짓점에서 내각과 외각의 합은 180°이다. 따라서 180n=1620에서 n=9이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 꼭짓점의 각을 쌍으로 묶는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "볼록 n각형의 각 꼭짓점에서 내각 하나와 그에 이웃하는 외각 하나를 골랐다. 고른 각의 크기를 모두 더하면 1620°이다. n은?"
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록 n각형의 각 꼭짓점에서 내각 하나와 그에 이웃하는 외각 하나를 골랐다. 고른 각의 크기를 모두 더하면 1620°이다. n은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "22ac3508fe3533452acc4561d2053d53444ae3c812c91274a1461f6fec0c8f69"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b6c4e3827af6fcb79b40e7bf489708f1b4640a2fc49d870f9b4d20fd5e25384c"
+        }
+      ],
+      "reasons": {
+        "given": "볼록 n각형의 각 꼭짓점에서 내각 하나와 그에 이웃하는 외각 하나를 골랐다. 고른 각의 크기를 모두 더하면 1620°이다.",
+        "goal": "n은?",
+        "method": "각 꼭짓점의 각을 쌍으로 묶는다.",
+        "condition": "외각은 하나씩만 고른다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_920971d662c1ea8f3373e025f5961e9b6d1e8504ca0b688cbd3ba9f50764efbd",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사각형",
+            "src": "stem",
+            "quote": "볼록사각형 ABCD의 A, B에서 외각의 크기는 각각 x°, (x+24)°이다. ∠C=104°이고 ∠D는 ∠C보다 16° 작다."
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록사각형 ABCD의 A, B에서 외각의 크기는 각각 x°, (x+24)°이다. ∠C=104°이고 ∠D는 ∠C보다 16° 작다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "∠A의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "∠D=88°이다. A와 B의 내각 합은 360°−104°−88°=168°이고 (180−x)+(156−x)=168에서 x=84이다. ∠A는 180°−84°=96°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "외각을 내각으로 바꾸어 방정식을 세운다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "∠D=88°이다. A와 B의 내각 합은 360°−104°−88°=168°이고 (180−x)+(156−x)=168에서 x=84이다. ∠A는 180°−84°=96°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "외각을 내각으로 바꾸어 방정식을 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평각",
+            "src": "stem",
+            "quote": "볼록사각형 ABCD의 A, B에서 외각의 크기는 각각 x°, (x+24)°이다. ∠C=104°이고 ∠D는 ∠C보다 16° 작다. ∠A의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bb51a8c5df0957e07ca4340b45c8714b0ca2c388d0a7302bacdaa6ff2e8affbd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6133f577dcd603dedf3dece9f76b3bed0c3a41dd215cf4006377c057014d2f46"
+        }
+      ],
+      "reasons": {
+        "given": "볼록사각형 ABCD의 A, B에서 외각의 크기는 각각 x°, (x+24)°이다. ∠C=104°이고 ∠D는 ∠C보다 16° 작다.",
+        "goal": "∠A의 크기는?",
+        "method": "외각을 내각으로 바꾸어 방정식을 세운다.",
+        "condition": "서로 이웃한 내각과 외각의 합은 180°이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1c9759f831aa1ee124404ed08127b58594c9486d3db3129e581209ab22a8afa3",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "볼록팔각형에 대한 다섯 가지 주장이 있다."
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "볼록팔각형에 대한 다섯 가지 주장이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "항상 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "한 꼭짓점에서 8−3=5개이고 전체 대각선은 8×5÷2=20개이다. 내각의 합은 1080°, 외각의 합은 360°이다. 정팔각형이라는 조건이 없어 각 내각이 같을 필요는 없다.",
+            "evidenceType": "IMPLIED",
+            "justification": "변 수로 대각선 수와 각의 합을 계산한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "한 꼭짓점에서 8−3=5개이고 전체 대각선은 8×5÷2=20개이다. 내각의 합은 1080°, 외각의 합은 360°이다. 정팔각형이라는 조건이 없어 각 내각이 같을 필요는 없다.",
+            "evidenceType": "IMPLIED",
+            "justification": "변 수로 대각선 수와 각의 합을 계산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "볼록팔각형에 대한 다섯 가지 주장이 있다. 항상 옳은 것은?"
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록팔각형에 대한 다섯 가지 주장이 있다. 항상 옳은 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b923f62cb8b3a81aee602890ceb248c0e47bf5f8dd065a418829cce5c1e396df"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "60b0cc19fbbe62fe55da46b3e44222d22992fb84ae4a88952a8f666a59ee7064"
+        }
+      ],
+      "reasons": {
+        "given": "볼록팔각형에 대한 다섯 가지 주장이 있다.",
+        "goal": "항상 옳은 것은?",
+        "method": "변 수로 대각선 수와 각의 합을 계산한다.",
+        "condition": "정다각형으로 제한되지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c0e0a22572da29499b7fea4520dc79dbd629caac0ddfb0bb7324c01ca470a5b1",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정육각형",
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정육각형에서 서로 마주 보는 꼭짓점 두 개를 각각 중심으로 반지름 3 cm인 부채꼴을 안쪽에서 도려냈다. 각 부채꼴의 두 반지름은 꼭짓점에 닿은 두 변 위에 놓인다."
+          },
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정육각형에서 서로 마주 보는 꼭짓점 두 개를 각각 중심으로 반지름 3 cm인 부채꼴을 안쪽에서 도려냈다. 각 부채꼴의 두 반지름은 꼭짓점에 닿은 두 변 위에 놓인다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "남은 부분의 둘레는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "꼭짓점의 내각은 120°이다. 남은 직선은 60−4×3=48(cm)이고 두 호의 길이의 합은 2×6π×120/360=4π(cm)이다. 둘레는 (48+4π) cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "잘라낸 네 선분을 빼고 두 호를 더한다."
+          },
+          {
+            "term": "호",
+            "src": "solution",
+            "quote": "꼭짓점의 내각은 120°이다. 남은 직선은 60−4×3=48(cm)이고 두 호의 길이의 합은 2×6π×120/360=4π(cm)이다. 둘레는 (48+4π) cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "잘라낸 네 선분을 빼고 두 호를 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "꼭짓점의 내각은 120°이다. 남은 직선은 60−4×3=48(cm)이고 두 호의 길이의 합은 2×6π×120/360=4π(cm)이다. 둘레는 (48+4π) cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "잘라낸 네 선분을 빼고 두 호를 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정육각형에서 서로 마주 보는 꼭짓점 두 개를 각각 중심으로 반지름 3 cm인 부채꼴을 안쪽에서 도려냈다. 각 부채꼴의 두 반지름은 꼭짓점에 닿은 두 변 위에 놓인다. 남은 부분의 둘레는?"
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정육각형에서 서로 마주 보는 꼭짓점 두 개를 각각 중심으로 반지름 3 cm인 부채꼴을 안쪽에서 도려냈다. 각 부채꼴의 두 반지름은 꼭짓점에 닿은 두 변 위에 놓인다. 남은 부분의 둘레는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3e1bb36ed17805c8b90e4f7b90d70c623c63692dcd5676ac8afefed9acf2003b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e0bb33a0670db257aacbee459b3941a95fd94c0a86f245d94e7fdcd140fa3a7a"
+        }
+      ],
+      "reasons": {
+        "given": "한 변이 10 cm인 정육각형에서 서로 마주 보는 꼭짓점 두 개를 각각 중심으로 반지름 3 cm인 부채꼴을 안쪽에서 도려냈다. 각 부채꼴의 두 반지름은 꼭짓점에 닿은 두 변 위에 놓인다.",
+        "goal": "남은 부분의 둘레는?",
+        "method": "잘라낸 네 선분을 빼고 두 호를 더한다.",
+        "condition": "각 호의 중심각은 정육각형의 내각이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_eec78f86b41943cb9490a0a5587871675bc3335b9c800b774bd98c7c584a2e78",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "원 O의 한 반원 위에 끝점을 포함해 A, B, C, D가 이 순서로 있다. ∠AOB∶∠BOC∶∠COD=2∶3∶4이다. B의 반대편 지름 끝점을 E라 한다. 작은 호 CE는 작은 호 BC보다 9 cm 길다."
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "원 O의 한 반원 위에 끝점을 포함해 A, B, C, D가 이 순서로 있다. ∠AOB∶∠BOC∶∠COD=2∶3∶4이다. B의 반대편 지름 끝점을 E라 한다. 작은 호 CE는 작은 호 BC보다 9 cm 길다."
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "원 O의 한 반원 위에 끝점을 포함해 A, B, C, D가 이 순서로 있다. ∠AOB∶∠BOC∶∠COD=2∶3∶4이다. B의 반대편 지름 끝점을 E라 한다. 작은 호 CE는 작은 호 BC보다 9 cm 길다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "원주",
+            "src": "stem",
+            "quote": "이 원의 둘레는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "반원에서 한 몫은 180°÷9=20°이므로 ∠BOC=60°이다. BE가 지름이므로 ∠COE=120°이다. 호 길이 차 9 cm는 중심각 60°에 해당하므로 원주는 9×6=54(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반원의 비를 풀고 차에 해당하는 각을 얻는다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "반원에서 한 몫은 180°÷9=20°이므로 ∠BOC=60°이다. BE가 지름이므로 ∠COE=120°이다. 호 길이 차 9 cm는 중심각 60°에 해당하므로 원주는 9×6=54(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반원의 비를 풀고 차에 해당하는 각을 얻는다."
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "반원에서 한 몫은 180°÷9=20°이므로 ∠BOC=60°이다. BE가 지름이므로 ∠COE=120°이다. 호 길이 차 9 cm는 중심각 60°에 해당하므로 원주는 9×6=54(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반원의 비를 풀고 차에 해당하는 각을 얻는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "원 O의 한 반원 위에 끝점을 포함해 A, B, C, D가 이 순서로 있다. ∠AOB∶∠BOC∶∠COD=2∶3∶4이다. B의 반대편 지름 끝점을 E라 한다. 작은 호 CE는 작은 호 BC보다 9 cm 길다. 이 원의 둘레는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0d0677a13d235058d3dc60e50f5f28aff63931e309ef2e37239907559d65d77e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "52c803587fee3d61da510b0ce0a091b615fa08133b148dab9071e98cd658f237"
+        }
+      ],
+      "reasons": {
+        "given": "원 O의 한 반원 위에 끝점을 포함해 A, B, C, D가 이 순서로 있다. ∠AOB∶∠BOC∶∠COD=2∶3∶4이다. B의 반대편 지름 끝점을 E라 한다. 작은 호 CE는 작은 호 BC보다 9 cm 길다.",
+        "goal": "이 원의 둘레는?",
+        "method": "반원의 비를 풀고 차에 해당하는 각을 얻는다.",
+        "condition": "B와 E는 지름의 양 끝이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3b3384ffbf7b4c3ad99840d2fdcd579668018c6cceb4b0b2df1da2d31a4ad032",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정오각형",
+            "src": "stem",
+            "quote": "정오각형 ABCDE에서 대각선 AC를 그었다. 꼭짓점은 둘레를 따라 순서대로 붙였다."
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "정오각형 ABCDE에서 대각선 AC를 그었다. 꼭짓점은 둘레를 따라 순서대로 붙였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "옳지 않은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "한 내각은 108°이고 AB=BC이므로 ∠BAC=∠BCA=36°이다. 따라서 ∠ACD=108°−36°=72°이다. 대각선 수는 5×2÷2=5개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이등변삼각형의 밑각을 내각에서 뺀다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "한 내각은 108°이고 AB=BC이므로 ∠BAC=∠BCA=36°이다. 따라서 ∠ACD=108°−36°=72°이다. 대각선 수는 5×2÷2=5개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이등변삼각형의 밑각을 내각에서 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "정오각형 ABCDE에서 대각선 AC를 그었다. 꼭짓점은 둘레를 따라 순서대로 붙였다. 옳지 않은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bc62fa8528973b068944ddded420bd6de925508e6aa641001b8cf5508b6a1b21"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b6b32cb47d54313c46330106ba51ecfb669c928f7391f3207f77b352f555d3e8"
+        }
+      ],
+      "reasons": {
+        "given": "정오각형 ABCDE에서 대각선 AC를 그었다. 꼭짓점은 둘레를 따라 순서대로 붙였다.",
+        "goal": "옳지 않은 설명은?",
+        "method": "이등변삼각형의 밑각을 내각에서 뺀다.",
+        "condition": "꼭짓점은 둘레 순서이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3f4ea66977a23be2fd8d1d9d0f49881f964a2a461109fe307a6774e08da79968",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "정사각형 ABCD와 정육각형 ABEFGH를 직선 AB의 서로 반대쪽에 붙였다. 꼭짓점은 각 도형의 둘레 순서이다."
+          },
+          {
+            "term": "정육각형",
+            "src": "stem",
+            "quote": "정사각형 ABCD와 정육각형 ABEFGH를 직선 AB의 서로 반대쪽에 붙였다. 꼭짓점은 각 도형의 둘레 순서이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "B에서 두 다각형의 바깥쪽에 남는 ∠CBE의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "정사각형의 내각은 90°, 정육각형의 내각은 120°이다. 한 바퀴에서 두 각을 빼면 360°−90°−120°=150°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 점에 모인 각의 전체에서 두 내각을 뺀다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "정사각형의 내각은 90°, 정육각형의 내각은 120°이다. 한 바퀴에서 두 각을 빼면 360°−90°−120°=150°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 점에 모인 각의 전체에서 두 내각을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "정사각형 ABCD와 정육각형 ABEFGH를 직선 AB의 서로 반대쪽에 붙였다. 꼭짓점은 각 도형의 둘레 순서이다. B에서 두 다각형의 바깥쪽에 남는 ∠CBE의 크기는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8ef40de8de29111163ada3d8be5a49e1fc5770954902b7c60e0227075bcd540b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7a350692552f60a25501f22a8bfb881cc56027d02fe19e3e7d33ede84a3ae25a"
+        }
+      ],
+      "reasons": {
+        "given": "정사각형 ABCD와 정육각형 ABEFGH를 직선 AB의 서로 반대쪽에 붙였다. 꼭짓점은 각 도형의 둘레 순서이다.",
+        "goal": "B에서 두 다각형의 바깥쪽에 남는 ∠CBE의 크기는?",
+        "method": "한 점에 모인 각의 전체에서 두 내각을 뺀다.",
+        "condition": "두 다각형이 겹치지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8b55fe290562417271f17bf771a040b4ccd644fca4a2861131a6e49781b8eea0",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "지름 AB가 24 cm인 반원에서 AB 위에 A, C, D, B 순서로 점을 잡았다. AC=8 cm, DB=10 cm이다. AC와 DB를 지름으로 하는 두 반원을 큰 반원의 안쪽에서 도려냈다."
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "지름 AB가 24 cm인 반원에서 AB 위에 A, C, D, B 순서로 점을 잡았다. AC=8 cm, DB=10 cm이다. AC와 DB를 지름으로 하는 두 반원을 큰 반원의 안쪽에서 도려냈다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "남은 부분의 둘레는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "호",
+            "src": "solution",
+            "quote": "직선 CD는 24−8−10=6(cm)이다. 세 호의 길이를 더하면 (24+8+10)π÷2=21π(cm)이므로 둘레는 (6+21π) cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 반원호와 남은 직선을 더한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "직선 CD는 24−8−10=6(cm)이다. 세 호의 길이를 더하면 (24+8+10)π÷2=21π(cm)이므로 둘레는 (6+21π) cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 반원호와 남은 직선을 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "직선 CD는 24−8−10=6(cm)이다. 세 호의 길이를 더하면 (24+8+10)π÷2=21π(cm)이므로 둘레는 (6+21π) cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 반원호와 남은 직선을 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "지름 AB가 24 cm인 반원에서 AB 위에 A, C, D, B 순서로 점을 잡았다. AC=8 cm, DB=10 cm이다. AC와 DB를 지름으로 하는 두 반원을 큰 반원의 안쪽에서 도려냈다. 남은 부분의 둘레는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "138bf8952a8d943c11d558c5e87b94e4f645447a10a9a8c6eed4ac8595ce0331"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "90a5c4178b8feff99eefee9a89979287006bdf8b20c60750e2024b8d1e964c9d"
+        }
+      ],
+      "reasons": {
+        "given": "지름 AB가 24 cm인 반원에서 AB 위에 A, C, D, B 순서로 점을 잡았다. AC=8 cm, DB=10 cm이다. AC와 DB를 지름으로 하는 두 반원을 큰 반원의 안쪽에서 도려냈다.",
+        "goal": "남은 부분의 둘레는?",
+        "method": "세 반원호와 남은 직선을 더한다.",
+        "condition": "두 오목한 호도 포함한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c980b0860522f206e1371d15411332485e01a4bdfd1e270933b78c9cfcc1aa70",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔",
+            "src": "stem",
+            "quote": "어떤 각뿔의 옆면은 모두 6개이다."
+          },
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "어떤 각뿔의 옆면은 모두 6개이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "옳지 않은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "옆면이 6개인 육각뿔이다. 면과 꼭짓점은 각각 6+1=7개이다. 밑면의 변 6개와 옆모서리 6개가 있어 모서리는 12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "밑면과 옆면의 구조를 나눠 센다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "옆면이 6개인 육각뿔이다. 면과 꼭짓점은 각각 6+1=7개이다. 밑면의 변 6개와 옆모서리 6개가 있어 모서리는 12개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "밑면과 옆면의 구조를 나눠 센다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "어떤 각뿔의 옆면은 모두 6개이다. 옳지 않은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "05af259aa47c25a7d5843f7a7a415216ea4e8620329f8e3ec790c326dcece423"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "869921e9d0b17daf3f86a6d3a9d677a2b909e5cab6fa19439ca51a19e19d229f"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 각뿔의 옆면은 모두 6개이다.",
+        "goal": "옳지 않은 설명은?",
+        "method": "밑면과 옆면의 구조를 나눠 센다.",
+        "condition": "옆면은 모두 삼각형이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_32127581ea0df0acbb351ed7d79290aef5fc3b97ee88878ab4d1a79ea2f547e6",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "세로 4 cm, 가로 2 cm인 직사각형 바깥에 세로변과 평행한 직선이 있다. 이 직선과 가까운 세로변 사이의 거리는 1 cm이다. 직사각형을 그 직선 둘레로 한 바퀴 회전시켰다."
+          },
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "세로 4 cm, 가로 2 cm인 직사각형 바깥에 세로변과 평행한 직선이 있다. 이 직선과 가까운 세로변 사이의 거리는 1 cm이다. 직사각형을 그 직선 둘레로 한 바퀴 회전시켰다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "src": "stem",
+            "quote": "회전체의 겉넓이(cm²)와 부피(cm³)를 순서대로 쓴 것은?"
+          },
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "회전체의 겉넓이(cm²)와 부피(cm³)를 순서대로 쓴 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "옆넓이",
+            "src": "solution",
+            "quote": "바깥 반지름은 3 cm, 안쪽은 1 cm이다. 두 옆면은 2π×(3+1)×4=32π(cm²)이고 양 끝은 2π×(9−1)=16π(cm²)이므로 겉넓이는 48π cm²이다. 부피는 π×(9−1)×4=32π(cm³)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안팎의 옆면을 더하고 부피는 차로 구한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "바깥 반지름은 3 cm, 안쪽은 1 cm이다. 두 옆면은 2π×(3+1)×4=32π(cm²)이고 양 끝은 2π×(9−1)=16π(cm²)이므로 겉넓이는 48π cm²이다. 부피는 π×(9−1)×4=32π(cm³)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안팎의 옆면을 더하고 부피는 차로 구한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "바깥 반지름은 3 cm, 안쪽은 1 cm이다. 두 옆면은 2π×(3+1)×4=32π(cm²)이고 양 끝은 2π×(9−1)=16π(cm²)이므로 겉넓이는 48π cm²이다. 부피는 π×(9−1)×4=32π(cm³)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안팎의 옆면을 더하고 부피는 차로 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "세로 4 cm, 가로 2 cm인 직사각형 바깥에 세로변과 평행한 직선이 있다. 이 직선과 가까운 세로변 사이의 거리는 1 cm이다. 직사각형을 그 직선 둘레로 한 바퀴 회전시켰다. 회전체의 겉넓이(cm²)와 부피(cm³)를 순서대로 쓴 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cc6b83cfe498c1c67dca65d0597ef7221e534effc1d599303bd33c00f1945b34"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3ad779565db1a947caa4fe1599225774d5923b2e036ae3b5050f789db5ddb13c"
+        }
+      ],
+      "reasons": {
+        "given": "세로 4 cm, 가로 2 cm인 직사각형 바깥에 세로변과 평행한 직선이 있다. 이 직선과 가까운 세로변 사이의 거리는 1 cm이다. 직사각형을 그 직선 둘레로 한 바퀴 회전시켰다.",
+        "goal": "회전체의 겉넓이(cm²)와 부피(cm³)를 순서대로 쓴 것은?",
+        "method": "안팎의 옆면을 더하고 부피는 차로 구한다.",
+        "condition": "회전축은 직사각형 밖이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b43c9a068a4fdd31e0ae2d04f98ec4529fce93de52375de731932dcb857f757b",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "회전축을 포함하는 평면으로 자른 단면을 조사하였다. ㄱ. 원기둥은 직사각형이다. ㄴ. 원뿔은 원이다. ㄷ. 원뿔대는 사다리꼴이다. ㄹ. 구는 원이다."
+          },
+          {
+            "term": "단면",
+            "src": "stem",
+            "quote": "회전축을 포함하는 평면으로 자른 단면을 조사하였다. ㄱ. 원기둥은 직사각형이다. ㄴ. 원뿔은 원이다. ㄷ. 원뿔대는 사다리꼴이다. ㄹ. 구는 원이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "평면도형",
+            "src": "stem",
+            "quote": "옳은 것만 모두 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "축을 포함하므로 원기둥과 원뿔대의 단면은 각각 직사각형과 사다리꼴이다. 구는 중심을 지나 원이 된다. 원뿔은 이등변삼각형이므로 ㄴ만 틀리다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축이 포함된 단면의 경계를 확인한다."
+          },
+          {
+            "term": "사다리꼴",
+            "src": "solution",
+            "quote": "축을 포함하므로 원기둥과 원뿔대의 단면은 각각 직사각형과 사다리꼴이다. 구는 중심을 지나 원이 된다. 원뿔은 이등변삼각형이므로 ㄴ만 틀리다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축이 포함된 단면의 경계를 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "중심",
+            "src": "stem",
+            "quote": "회전축을 포함하는 평면으로 자른 단면을 조사하였다. ㄱ. 원기둥은 직사각형이다. ㄴ. 원뿔은 원이다. ㄷ. 원뿔대는 사다리꼴이다. ㄹ. 구는 원이다. 옳은 것만 모두 고른 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "28acba740cdd3e47072c8381fc2d74320c308842739229db76de30c88aa6661e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32f82645484b4bdab8dee239663d4dd4b0cf46004c0be5eda11882a43484e620"
+        }
+      ],
+      "reasons": {
+        "given": "회전축을 포함하는 평면으로 자른 단면을 조사하였다. ㄱ. 원기둥은 직사각형이다. ㄴ. 원뿔은 원이다. ㄷ. 원뿔대는 사다리꼴이다. ㄹ. 구는 원이다.",
+        "goal": "옳은 것만 모두 고른 것은?",
+        "method": "축이 포함된 단면의 경계를 확인한다.",
+        "condition": "축에 수직으로 자르지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b55a8b10940422be207fd2d8db0fbe129ceefceacbf59797b180a15809767981",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각기둥",
+            "src": "stem",
+            "quote": "삼각기둥의 밑면은 세 변이 3 cm, 4 cm, 5 cm인 직각삼각형이고 높이는 8 cm이다. 밑면이 한 변 6 cm인 정사각형인 사각기둥의 겉넓이는 이 삼각기둥 겉넓이의 두 배이다."
+          },
+          {
+            "term": "겉넓이",
+            "src": "stem",
+            "quote": "삼각기둥의 밑면은 세 변이 3 cm, 4 cm, 5 cm인 직각삼각형이고 높이는 8 cm이다. 밑면이 한 변 6 cm인 정사각형인 사각기둥의 겉넓이는 이 삼각기둥 겉넓이의 두 배이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "사각기둥의 높이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "옆넓이",
+            "src": "solution",
+            "quote": "삼각기둥의 겉넓이는 2×6+12×8=108(cm²)이다. 사각기둥에서 두 밑면을 빼면 216−72=144(cm²)이다. 밑면 둘레가 24 cm이므로 높이는 144÷24=6(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "겉넓이로부터 옆넓이를 복원한다."
+          },
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "삼각기둥의 겉넓이는 2×6+12×8=108(cm²)이다. 사각기둥에서 두 밑면을 빼면 216−72=144(cm²)이다. 밑면 둘레가 24 cm이므로 높이는 144÷24=6(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "겉넓이로부터 옆넓이를 복원한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "삼각기둥의 겉넓이는 2×6+12×8=108(cm²)이다. 사각기둥에서 두 밑면을 빼면 216−72=144(cm²)이다. 밑면 둘레가 24 cm이므로 높이는 144÷24=6(cm)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "겉넓이로부터 옆넓이를 복원한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "밑넓이",
+            "src": "stem",
+            "quote": "삼각기둥의 밑면은 세 변이 3 cm, 4 cm, 5 cm인 직각삼각형이고 높이는 8 cm이다. 밑면이 한 변 6 cm인 정사각형인 사각기둥의 겉넓이는 이 삼각기둥 겉넓이의 두 배이다. 사각기둥의 높이는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0e6f244d5a68f94e997fb6c2d4ff90de893e988804f248606d3e81e73f6e65cf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "09faf6c8f11986843c3203730342c9448cb25e6dd337644270ba4fbf76030655"
+        }
+      ],
+      "reasons": {
+        "given": "삼각기둥의 밑면은 세 변이 3 cm, 4 cm, 5 cm인 직각삼각형이고 높이는 8 cm이다. 밑면이 한 변 6 cm인 정사각형인 사각기둥의 겉넓이는 이 삼각기둥 겉넓이의 두 배이다.",
+        "goal": "사각기둥의 높이는?",
+        "method": "겉넓이로부터 옆넓이를 복원한다.",
+        "condition": "두 밑면을 모두 뺀다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_24b73c00a58dbb0cc08ff5d1a135d44ff943099d807ad5e82f9cef2091f64df5",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "src": "stem",
+            "quote": "반지름이 모두 r인 구, 원기둥, 원뿔이 있다. 원기둥의 높이는 구의 지름과 같고 원뿔의 높이는 원기둥의 두 배이다."
+          },
+          {
+            "term": "원기둥",
+            "src": "stem",
+            "quote": "반지름이 모두 r인 구, 원기둥, 원뿔이 있다. 원기둥의 높이는 구의 지름과 같고 원뿔의 높이는 원기둥의 두 배이다."
+          },
+          {
+            "term": "원뿔",
+            "src": "stem",
+            "quote": "반지름이 모두 r인 구, 원기둥, 원뿔이 있다. 원기둥의 높이는 구의 지름과 같고 원뿔의 높이는 원기둥의 두 배이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피비",
+            "src": "stem",
+            "quote": "구, 원기둥, 원뿔 순서의 부피의 비는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부피",
+            "src": "solution",
+            "quote": "높이는 각각 원기둥이 2r, 원뿔이 4r이다. 부피에서 공통인 πr³으로 나누고 계수만 비교하면 4/3∶2∶4/3=2∶3∶2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공통인 인수로 나누어 계수를 비교한다."
+          },
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "높이는 각각 원기둥이 2r, 원뿔이 4r이다. 부피에서 공통인 πr³으로 나누고 계수만 비교하면 4/3∶2∶4/3=2∶3∶2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "공통인 인수로 나누어 계수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "반지름이 모두 r인 구, 원기둥, 원뿔이 있다. 원기둥의 높이는 구의 지름과 같고 원뿔의 높이는 원기둥의 두 배이다. 구, 원기둥, 원뿔 순서의 부피의 비는?"
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "반지름이 모두 r인 구, 원기둥, 원뿔이 있다. 원기둥의 높이는 구의 지름과 같고 원뿔의 높이는 원기둥의 두 배이다. 구, 원기둥, 원뿔 순서의 부피의 비는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b672fc13a7130678900312c9d4f4787b8328dc0c019afedd0464532a92fe6930"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7094214911498e15c2a4dd07730aa2d06613d435d919b6c95c1071303a9eee89"
+        }
+      ],
+      "reasons": {
+        "given": "반지름이 모두 r인 구, 원기둥, 원뿔이 있다. 원기둥의 높이는 구의 지름과 같고 원뿔의 높이는 원기둥의 두 배이다.",
+        "goal": "구, 원기둥, 원뿔 순서의 부피의 비는?",
+        "method": "공통인 인수로 나누어 계수를 비교한다.",
+        "condition": "세 반지름은 같다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4ad2396e84c9c07e49a0c78e389b04d8d57c7449afbc88e6f7fb74333f339b67",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "볼록다면체의 모든 면이 합동인 정다각형이다."
+          },
+          {
+            "term": "합동",
+            "src": "stem",
+            "quote": "볼록다면체의 모든 면이 합동인 정다각형이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "정다면체가 될 수 없는 경우는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "면",
+            "src": "solution",
+            "quote": "앞의 네 경우는 각각 정사면체, 정육면체, 정이십면체, 정십이면체이다. 정다면체는 꼭짓점마다 모이는 면의 수가 같아야 하므로 마지막 경우는 불가능하다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 꼭짓점에 모인 면의 수를 비교한다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "앞의 네 경우는 각각 정사면체, 정육면체, 정이십면체, 정십이면체이다. 정다면체는 꼭짓점마다 모이는 면의 수가 같아야 하므로 마지막 경우는 불가능하다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 꼭짓점에 모인 면의 수를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "볼록다면체의 모든 면이 합동인 정다각형이다. 정다면체가 될 수 없는 경우는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dcc1f6c75dc334785aa882c42bb9c58cbfd3c1164dd9110e550c4349c69b1832"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e9dd7a0e024e55c7c1d37e8a27550c7c127e9b7e6c41979772253b114e580bf2"
+        }
+      ],
+      "reasons": {
+        "given": "볼록다면체의 모든 면이 합동인 정다각형이다.",
+        "goal": "정다면체가 될 수 없는 경우는?",
+        "method": "각 꼭짓점에 모인 면의 수를 비교한다.",
+        "condition": "모든 꼭짓점의 조건이 같아야 한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2186b9d0cb608b8294dc76737c58bce8f445bc5150b1d60bed75335565e43765",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "두 반의 독서 시간에 대한 상대도수 분포다각형에서 계급값 5, 15, 25, 35분의 높이는 A반이 0.10, 0.25, 0.40, 0.25이고 B반이 0.20, 0.30, 0.35, 0.15이다. 계급은 0분부터 폭 10분으로 아래 끝 이상, 위 끝 미만이다."
+          },
+          {
+            "term": "계급값",
+            "src": "stem",
+            "quote": "두 반의 독서 시간에 대한 상대도수 분포다각형에서 계급값 5, 15, 25, 35분의 높이는 A반이 0.10, 0.25, 0.40, 0.25이고 B반이 0.20, 0.30, 0.35, 0.15이다. 계급은 0분부터 폭 10분으로 아래 끝 이상, 위 끝 미만이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "20분 이상인 비율은 A반이 B반보다 얼마나 큰가? 상대도수의 차를 고르시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "계급값 25분과 35분에 해당하는 높이를 합하면 A반은 0.65, B반은 0.50이다. 차는 0.15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 분포에서 해당 계급을 합친 뒤 뺀다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "계급값 25분과 35분에 해당하는 높이를 합하면 A반은 0.65, B반은 0.50이다. 차는 0.15이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 분포에서 해당 계급을 합친 뒤 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "두 반의 독서 시간에 대한 상대도수 분포다각형에서 계급값 5, 15, 25, 35분의 높이는 A반이 0.10, 0.25, 0.40, 0.25이고 B반이 0.20, 0.30, 0.35, 0.15이다. 계급은 0분부터 폭 10분으로 아래 끝 이상, 위 끝 미만이다. 20분 이상인 비율은 A반이 B반보다 얼마나 큰가? 상대도수의 차를 고르시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0a115b9c8b9f63f1aad806bac3f3c11dbeefb102660b8dafc5b987cfefc6ddcc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "71ff356ecb29462115f7b66bd04356ac758d88a4d650850bf26abadf2272c099"
+        }
+      ],
+      "reasons": {
+        "given": "두 반의 독서 시간에 대한 상대도수 분포다각형에서 계급값 5, 15, 25, 35분의 높이는 A반이 0.10, 0.25, 0.40, 0.25이고 B반이 0.20, 0.30, 0.35, 0.15이다. 계급은 0분부터 폭 10분으로 아래 끝 이상, 위 끝 미만이다.",
+        "goal": "20분 이상인 비율은 A반이 B반보다 얼마나 큰가? 상대도수의 차를 고르시오.",
+        "method": "각 분포에서 해당 계급을 합친 뒤 뺀다.",
+        "condition": "두 반의 기준 구간은 같다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_03b698245e55bd9c029e5a72de3669b98763e1196e690efb24a84671574014d3",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "어떤 계급에 12명이 있고 그 상대도수는 0.15이다. 같은 표에서 상대도수 0.25인 계급의 인원을 a명, 도수가 16인 계급의 상대도수를 b라 한다."
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "어떤 계급에 12명이 있고 그 상대도수는 0.15이다. 같은 표에서 상대도수 0.25인 계급의 인원을 a명, 도수가 16인 계급의 상대도수를 b라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "a와 b를 순서대로 나열한 것은?"
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "a와 b를 순서대로 나열한 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "전체는 12÷0.15=80명이다. 따라서 a=80×0.25=20, b=16÷80=0.20이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원을 먼저 복원하고 양방향으로 환산한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "전체는 12÷0.15=80명이다. 따라서 a=80×0.25=20, b=16÷80=0.20이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인원을 먼저 복원하고 양방향으로 환산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "어떤 계급에 12명이 있고 그 상대도수는 0.15이다. 같은 표에서 상대도수 0.25인 계급의 인원을 a명, 도수가 16인 계급의 상대도수를 b라 한다. a와 b를 순서대로 나열한 것은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2bc332abae1d78118ecfd08ec1474c547dec1481d15a3011f2d3d60964100888"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "497065aadc16dc77315346953cdc75329cc0eff021918cc6672786c697af436c"
+        }
+      ],
+      "reasons": {
+        "given": "어떤 계급에 12명이 있고 그 상대도수는 0.15이다. 같은 표에서 상대도수 0.25인 계급의 인원을 a명, 도수가 16인 계급의 상대도수를 b라 한다.",
+        "goal": "a와 b를 순서대로 나열한 것은?",
+        "method": "인원을 먼저 복원하고 양방향으로 환산한다.",
+        "condition": "전체 인원이 같다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c8e94c2d7f7d6d6111976208e4024359a6eb41b11eba9ab56d0524e1f90a56fc",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "계급",
+            "src": "stem",
+            "quote": "네 계급의 도수는 차례로 9, A, 15, B이고 상대도수는 같은 순서로 0.15, 0.30, C, 0.30이다."
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "네 계급의 도수는 차례로 9, A, 15, B이고 상대도수는 같은 순서로 0.15, 0.30, C, 0.30이다."
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "네 계급의 도수는 차례로 9, A, 15, B이고 상대도수는 같은 순서로 0.15, 0.30, C, 0.30이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "A+B+100C의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "전체 도수는 9÷0.15=60이다. A와 B는 모두 60×0.30=18이고 C=15÷60=0.25이다. 따라서 18+18+25=61이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 계급의 완전한 정보에서 전체를 얻는다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "전체 도수는 9÷0.15=60이다. A와 B는 모두 60×0.30=18이고 C=15÷60=0.25이다. 따라서 18+18+25=61이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "한 계급의 완전한 정보에서 전체를 얻는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "네 계급의 도수는 차례로 9, A, 15, B이고 상대도수는 같은 순서로 0.15, 0.30, C, 0.30이다. A+B+100C의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d57a0cf81161a1793f456e54a60587f5e8578ec4877f5fbad31725bc4ca41c5e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e6926e1f75f2bce5d196a4dfc6d0585dd793ad931159406cbf5fc4dad55f9c22"
+        }
+      ],
+      "reasons": {
+        "given": "네 계급의 도수는 차례로 9, A, 15, B이고 상대도수는 같은 순서로 0.15, 0.30, C, 0.30이다.",
+        "goal": "A+B+100C의 값은?",
+        "method": "한 계급의 완전한 정보에서 전체를 얻는다.",
+        "condition": "도수와 상대도수의 순서가 같다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_096743d24cb1d1750667063253e4fef48a8c0c08b0799779e708424feb0293f3",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원뿔대",
+            "src": "stem",
+            "quote": "두 밑면의 반지름이 2 cm와 4 cm이고 모선의 길이가 5 cm인 원뿔대가 있다. 반지름 5 cm인 구도 있다."
+          },
+          {
+            "term": "구",
+            "src": "stem",
+            "quote": "두 밑면의 반지름이 2 cm와 4 cm이고 모선의 길이가 5 cm인 원뿔대가 있다. 반지름 5 cm인 구도 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "원뿔대의 겉넓이는 구의 겉넓이의 몇 배인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "옆넓이",
+            "src": "solution",
+            "quote": "옆넓이는 두 원주의 평균에 모선을 곱한 (4π+8π)÷2×5=30π(cm²)이다. 두 밑넓이 20π cm²를 더하면 50π cm²이다. 구의 겉넓이는 4π×25=100π(cm²)이므로 1/2배이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원뿔대의 세 면을 합하여 구와 비교한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "옆넓이는 두 원주의 평균에 모선을 곱한 (4π+8π)÷2×5=30π(cm²)이다. 두 밑넓이 20π cm²를 더하면 50π cm²이다. 구의 겉넓이는 4π×25=100π(cm²)이므로 1/2배이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원뿔대의 세 면을 합하여 구와 비교한다."
+          },
+          {
+            "term": "겉넓이",
+            "src": "solution",
+            "quote": "옆넓이는 두 원주의 평균에 모선을 곱한 (4π+8π)÷2×5=30π(cm²)이다. 두 밑넓이 20π cm²를 더하면 50π cm²이다. 구의 겉넓이는 4π×25=100π(cm²)이므로 1/2배이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원뿔대의 세 면을 합하여 구와 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "밑넓이",
+            "src": "stem",
+            "quote": "두 밑면의 반지름이 2 cm와 4 cm이고 모선의 길이가 5 cm인 원뿔대가 있다. 반지름 5 cm인 구도 있다. 원뿔대의 겉넓이는 구의 겉넓이의 몇 배인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "87b8d05b6010a4d2a529bc4c3180512912e0896d7401b13dbe231f3b06e5655a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ccc3c9f07b851f91171431e0bbe15e173d7488e7dbf0e7ee8b4f9321dea1ee72"
+        }
+      ],
+      "reasons": {
+        "given": "두 밑면의 반지름이 2 cm와 4 cm이고 모선의 길이가 5 cm인 원뿔대가 있다. 반지름 5 cm인 구도 있다.",
+        "goal": "원뿔대의 겉넓이는 구의 겉넓이의 몇 배인가?",
+        "method": "원뿔대의 세 면을 합하여 구와 비교한다.",
+        "condition": "두 원형 밑면을 포함한다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d1cb788a5594a0c1ed98a9523bcf6bc92917dc0887514e25f2f1d8b484361532",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형 ABC에서 세 꼭짓점마다 외각을 하나씩 잡았다. A의 외각은 B의 외각보다 24° 크고 C의 외각은 112°이다."
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "삼각형 ABC에서 세 꼭짓점마다 외각을 하나씩 잡았다. A의 외각은 B의 외각보다 24° 크고 C의 외각은 112°이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "A의 외각 크기를 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "세 외각의 합은 360°이다. A와 B의 외각 합은 360°−112°=248°이므로 큰 쪽인 A의 외각은 (248°+24°)÷2=136°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "외각의 합에서 하나를 빼고 합과 차를 쓴다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "세 외각의 합은 360°이다. A와 B의 외각 합은 360°−112°=248°이므로 큰 쪽인 A의 외각은 (248°+24°)÷2=136°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "외각의 합에서 하나를 빼고 합과 차를 쓴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "삼각형 ABC에서 세 꼭짓점마다 외각을 하나씩 잡았다. A의 외각은 B의 외각보다 24° 크고 C의 외각은 112°이다. A의 외각 크기를 풀이와 함께 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a9f330298899c2a298c56e7a6b3f85a4e201d02925a09bc37b16d7d815dc632d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fece0e3ae0ca95904a7310d653763d68861235eb50c230624a5b5deb0bb61a43"
+        }
+      ],
+      "reasons": {
+        "given": "삼각형 ABC에서 세 꼭짓점마다 외각을 하나씩 잡았다. A의 외각은 B의 외각보다 24° 크고 C의 외각은 112°이다.",
+        "goal": "A의 외각 크기를 풀이와 함께 구하시오.",
+        "method": "외각의 합에서 하나를 빼고 합과 차를 쓴다.",
+        "condition": "꼭짓점마다 한 개씩이다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a4a3dd7b35140bbc4ba2b0691657b5bc7b4fa19073be72ed48ec14fa96d9b699",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "볼록사다리꼴 ABCD에서 AB와 CD는 평행하다. ∠D=60°이고 ∠B는 ∠C보다 20° 크다. A, B, C의 내각을 각각 중심각으로 하고 반지름이 차례로 6 cm, 9 cm, 12 cm인 부채꼴을 별도의 종이에 그렸다. 각 넓이를 차례로 P, Q, R이라 한다."
+          },
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "볼록사다리꼴 ABCD에서 AB와 CD는 평행하다. ∠D=60°이고 ∠B는 ∠C보다 20° 크다. A, B, C의 내각을 각각 중심각으로 하고 반지름이 차례로 6 cm, 9 cm, 12 cm인 부채꼴을 별도의 종이에 그렸다. 각 넓이를 차례로 P, Q, R이라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "세 넓이를 각각 구하고 Q+R−P를 계산하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "평행선에서 ∠A=180°−60°=120°이다. ∠B와 ∠C의 합은 180°이고 차는 20°라서 100°, 80°이다. 따라서 P=36π×120/360=12π, Q=81π×100/360=45π/2, R=144π×80/360=32π이다. 단위는 cm²이고 Q+R−P=(45/2+32−12)π=85π/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평행한 밑변에서 이웃한 내각을 구하고 부채꼴 공식을 적용한다."
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "평행선에서 ∠A=180°−60°=120°이다. ∠B와 ∠C의 합은 180°이고 차는 20°라서 100°, 80°이다. 따라서 P=36π×120/360=12π, Q=81π×100/360=45π/2, R=144π×80/360=32π이다. 단위는 cm²이고 Q+R−P=(45/2+32−12)π=85π/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평행한 밑변에서 이웃한 내각을 구하고 부채꼴 공식을 적용한다."
+          },
+          {
+            "term": "비율",
+            "src": "solution",
+            "quote": "평행선에서 ∠A=180°−60°=120°이다. ∠B와 ∠C의 합은 180°이고 차는 20°라서 100°, 80°이다. 따라서 P=36π×120/360=12π, Q=81π×100/360=45π/2, R=144π×80/360=32π이다. 단위는 cm²이고 Q+R−P=(45/2+32−12)π=85π/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "평행한 밑변에서 이웃한 내각을 구하고 부채꼴 공식을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "볼록사다리꼴 ABCD에서 AB와 CD는 평행하다. ∠D=60°이고 ∠B는 ∠C보다 20° 크다. A, B, C의 내각을 각각 중심각으로 하고 반지름이 차례로 6 cm, 9 cm, 12 cm인 부채꼴을 별도의 종이에 그렸다. 각 넓이를 차례로 P, Q, R이라 한다. 세 넓이를 각각 구하고 Q+R−P를 계산하는 과정을 서술하시오."
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "볼록사다리꼴 ABCD에서 AB와 CD는 평행하다. ∠D=60°이고 ∠B는 ∠C보다 20° 크다. A, B, C의 내각을 각각 중심각으로 하고 반지름이 차례로 6 cm, 9 cm, 12 cm인 부채꼴을 별도의 종이에 그렸다. 각 넓이를 차례로 P, Q, R이라 한다. 세 넓이를 각각 구하고 Q+R−P를 계산하는 과정을 서술하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bdab633162dc02da99fd1662edfea09862cd6af671a5bce5fa3cb347053cfd61"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e5d6d0b859a067f3e22f655258915bd26ecec4c8dae7697bd83e99a273dad55a"
+        }
+      ],
+      "reasons": {
+        "given": "볼록사다리꼴 ABCD에서 AB와 CD는 평행하다. ∠D=60°이고 ∠B는 ∠C보다 20° 크다. A, B, C의 내각을 각각 중심각으로 하고 반지름이 차례로 6 cm, 9 cm, 12 cm인 부채꼴을 별도의 종이에 그렸다. 각 넓이를 차례로 P, Q, R이라 한다.",
+        "goal": "세 넓이를 각각 구하고 Q+R−P를 계산하는 과정을 서술하시오.",
+        "method": "평행한 밑변에서 이웃한 내각을 구하고 부채꼴 공식을 적용한다.",
+        "condition": "세 부채꼴의 반지름이 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d9cdecbeab1020cc30013a5005c2d0955f5e2454b6435c733816cf8a7637a028",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원기둥",
+            "src": "stem",
+            "quote": "밑면 반지름이 3 cm, 높이가 15 cm인 원기둥 통에 반지름 3 cm인 구 두 개가 바닥부터 세로로 포개져 있다. 두 구가 완전히 잠긴 채 물이 통의 입구까지 차 있다. 물을 흘리지 않고 두 구를 꺼낸다."
+          },
+          {
+            "term": "구",
+            "src": "stem",
+            "quote": "밑면 반지름이 3 cm, 높이가 15 cm인 원기둥 통에 반지름 3 cm인 구 두 개가 바닥부터 세로로 포개져 있다. 두 구가 완전히 잠긴 채 물이 통의 입구까지 차 있다. 물을 흘리지 않고 두 구를 꺼낸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "통에 남은 물의 높이를 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "부피",
+            "src": "solution",
+            "quote": "통은 9π×15=135π(cm³)이고 두 구는 2×4π×27÷3=72π(cm³)이다. 남는 물의 부피는 63π cm³로 일정하므로 밑넓이 9π cm²로 나누면 높이는 7 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "통에서 두 구의 부피를 빼고 수위로 환산한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "통은 9π×15=135π(cm³)이고 두 구는 2×4π×27÷3=72π(cm³)이다. 남는 물의 부피는 63π cm³로 일정하므로 밑넓이 9π cm²로 나누면 높이는 7 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "통에서 두 구의 부피를 빼고 수위로 환산한다."
+          },
+          {
+            "term": "밑넓이",
+            "src": "solution",
+            "quote": "통은 9π×15=135π(cm³)이고 두 구는 2×4π×27÷3=72π(cm³)이다. 남는 물의 부피는 63π cm³로 일정하므로 밑넓이 9π cm²로 나누면 높이는 7 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "통에서 두 구의 부피를 빼고 수위로 환산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "밑면 반지름이 3 cm, 높이가 15 cm인 원기둥 통에 반지름 3 cm인 구 두 개가 바닥부터 세로로 포개져 있다. 두 구가 완전히 잠긴 채 물이 통의 입구까지 차 있다. 물을 흘리지 않고 두 구를 꺼낸다. 통에 남은 물의 높이를 풀이와 함께 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fc4cd80c6695d26b85c5e92538065c2554bf2ed61229d7acd711d32a4a12cb5a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5fb9ac9963ccfeea4d1e665efe8086f2c558250fc02514a8ef6bbed767184657"
+        }
+      ],
+      "reasons": {
+        "given": "밑면 반지름이 3 cm, 높이가 15 cm인 원기둥 통에 반지름 3 cm인 구 두 개가 바닥부터 세로로 포개져 있다. 두 구가 완전히 잠긴 채 물이 통의 입구까지 차 있다. 물을 흘리지 않고 두 구를 꺼낸다.",
+        "goal": "통에 남은 물의 높이를 풀이와 함께 구하시오.",
+        "method": "통에서 두 구의 부피를 빼고 수위로 환산한다.",
+        "condition": "물의 양은 변하지 않는다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ba9158e821aca0a437b5c5d36b5ef5a5ee6be13cf7155cef8b6a1c0925a72248",
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "과학 동아리 A조 20명과 B조 30명의 실험 시간을 조사했다. 30분 이상 40분 미만인 계급의 상대도수는 A조가 0.35, B조가 0.20이다."
+          },
+          {
+            "term": "계급",
+            "src": "stem",
+            "quote": "과학 동아리 A조 20명과 B조 30명의 실험 시간을 조사했다. 30분 이상 40분 미만인 계급의 상대도수는 A조가 0.35, B조가 0.20이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "두 조를 합쳤을 때 이 계급의 상대도수를 구하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "각 조의 도수는 20×0.35=7과 30×0.20=6이다. 합친 도수 13을 전체 50으로 나누면 13÷50=0.26이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 도수를 구하고 합친 인원으로 나눈다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "각 조의 도수는 20×0.35=7과 30×0.20=6이다. 합친 도수 13을 전체 50으로 나누면 13÷50=0.26이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 도수를 구하고 합친 인원으로 나눈다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "각 조의 도수는 20×0.35=7과 30×0.20=6이다. 합친 도수 13을 전체 50으로 나누면 13÷50=0.26이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 도수를 구하고 합친 인원으로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "과학 동아리 A조 20명과 B조 30명의 실험 시간을 조사했다. 30분 이상 40분 미만인 계급의 상대도수는 A조가 0.35, B조가 0.20이다. 두 조를 합쳤을 때 이 계급의 상대도수를 구하는 과정을 서술하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1ef223519918a27cb630ac79b5fac3b257f7e79a6db87c4fc97d31bbf1256208"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3adebee84b04a3bf3416077d433f694d532738585b7f1a59278e5c759d6ec20b"
+        }
+      ],
+      "reasons": {
+        "given": "과학 동아리 A조 20명과 B조 30명의 실험 시간을 조사했다. 30분 이상 40분 미만인 계급의 상대도수는 A조가 0.35, B조가 0.20이다.",
+        "goal": "두 조를 합쳤을 때 이 계급의 상대도수를 구하는 과정을 서술하시오.",
+        "method": "각 도수를 구하고 합친 인원으로 나눈다.",
+        "condition": "두 집단의 크기가 다르다."
+      },
+      "judgedBy": {
+        "agent": "m12final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 24,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m12mid",
+    "sampled": [
+      1,
+      12,
+      24
+    ],
+    "at": "2026-12-16",
+    "notes": "1번 맞꼭지각과 내각합, 12번 회전체의 안팎 옆면 및 고리의 차, 24번 두 조의 도수 합과 전체 인원 대비 비율이 일치한다. 공식 검사 FAIL 0, 표본 인용 일치."
+  }
+}

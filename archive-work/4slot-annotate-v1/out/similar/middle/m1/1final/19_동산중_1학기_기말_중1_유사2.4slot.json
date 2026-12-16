@@ -1,0 +1,1884 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/1final/19_동산중_1학기_기말_중1_유사2.js",
+  "sourceGitBlobSha": "b809b74ae6089decbaa09a27ad645b34eb37aa6f",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "m11final",
+    "at": "2026-12-16"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_069685e22cc60bbdb799be2bd221ffb9558b7288de5be0e2799f3b9aecb52363",
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 −5x²+2−3x가 있다."
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "다항식 −5x²+2−3x가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다항식 −5x²+2−3x가 있다. 옳은 설명은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "−5x², 2, −3x의 세 항으로 이루어진 이차식이다. 상수항은 2, x²의 계수는 −5, x의 계수는 −3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 항을 구별하고 부호를 읽는다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "−5x², 2, −3x의 세 항으로 이루어진 이차식이다. 상수항은 2, x²의 계수는 −5, x의 계수는 −3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 항을 구별하고 부호를 읽는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차수",
+            "src": "stem",
+            "quote": "다항식 −5x²+2−3x가 있다. 옳은 설명은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a5c2dcbe5c7d39d349b44f928275249355e9ce740a79d70f24ed2a21fded1a5a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ecfe65fcfe9f91e14274c6abbda860d45a59bd2244fc225f3a9cac0abf221af8"
+        }
+      ],
+      "reasons": {
+        "given": "다항식 −5x²+2−3x가 있다.",
+        "goal": "옳은 설명은?",
+        "method": "각 항을 구별하고 부호를 읽는다.",
+        "condition": "차수는 항의 차수 중 최댓값이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d62583e060f976712facc161597acf7d4196926ccfc6db23c5bc6c61bbe207f3",
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 6−4x²+3x에서 x²의 계수를 a, x의 계수를 b, 상수항을 c라 한다."
+          },
+          {
+            "term": "상수항",
+            "src": "stem",
+            "quote": "다항식 6−4x²+3x에서 x²의 계수를 a, x의 계수를 b, 상수항을 c라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "ab+c의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "a=−4, b=3, c=6이므로 (−4)×3+6=−6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "계수를 부호와 함께 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "a=−4, b=3, c=6이므로 (−4)×3+6=−6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "계수를 부호와 함께 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "다항식 6−4x²+3x에서 x²의 계수를 a, x의 계수를 b, 상수항을 c라 한다. ab+c의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9383d45f2fe3495502813d239aeeb7d98c6ad3745637502aa62f3ffb5a6ed876"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c0c57e616a81373799886338f80c72e3deb5b672bd3b34d72be036fe18e02b0b"
+        }
+      ],
+      "reasons": {
+        "given": "다항식 6−4x²+3x에서 x²의 계수를 a, x의 계수를 b, 상수항을 c라 한다.",
+        "goal": "ab+c의 값은?",
+        "method": "계수를 부호와 함께 대입한다.",
+        "condition": "곱을 먼저 구한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_15e7800b3cf0c6fec6dfccd204dc8e721a923586c1d6b662472a6614d6776521",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "한 장에 x원인 엽서 4장과 한 장에 y원인 봉투 3장을 사고 500원 할인권을 한 번 썼다."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "한 장에 x원인 엽서 4장과 한 장에 y원인 봉투 3장을 사고 500원 할인권을 한 번 썼다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "지불액을 원 단위로 나타낸 식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "물건값은 4x+3y원이다. 전체에서 500원을 한 번 빼면 (4x+3y−500)원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 단가와 개수의 곱을 더한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "물건값은 4x+3y원이다. 전체에서 500원을 한 번 빼면 (4x+3y−500)원이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 단가와 개수의 곱을 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "한 장에 x원인 엽서 4장과 한 장에 y원인 봉투 3장을 사고 500원 할인권을 한 번 썼다. 지불액을 원 단위로 나타낸 식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "981f82c7ad6fe7cf101e03c1d0c5a95151e06ef65a4a749e8d8e52a7a8c5dd81"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4b3da706be86a4628fdbdd5de400e2044fda9637b253bac08eb16046ed151760"
+        }
+      ],
+      "reasons": {
+        "given": "한 장에 x원인 엽서 4장과 한 장에 y원인 봉투 3장을 사고 500원 할인권을 한 번 썼다.",
+        "goal": "지불액을 원 단위로 나타낸 식은?",
+        "method": "각 단가와 개수의 곱을 더한다.",
+        "condition": "전체에서 한 번만 뺀다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f460548589ccadcbcd35afaafd4ea087ef3e216aa479133b78f4d235629fc9b0",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "식 (8x+6)/2−(3x−12)/3을 ax+b로 정리한다."
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "식 (8x+6)/2−(3x−12)/3을 ax+b로 정리한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "a+b의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "4x+3−(x−4)=3x+7이므로 a+b=3+7=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 항을 나누고 두 일차식을 뺀다."
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "4x+3−(x−4)=3x+7이므로 a+b=3+7=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 항을 나누고 두 일차식을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "식 (8x+6)/2−(3x−12)/3을 ax+b로 정리한다. a+b의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "99c3fec068be41a38de2d3f9a7510ab0d68853fc78abf26471b65ce3f23b75dd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "75ce250d1ee4fab0d4c5544e2119d7daf27e2852ad2329e4e7e57afe337fe08c"
+        }
+      ],
+      "reasons": {
+        "given": "식 (8x+6)/2−(3x−12)/3을 ax+b로 정리한다.",
+        "goal": "a+b의 값은?",
+        "method": "각 항을 나누고 두 일차식을 뺀다.",
+        "condition": "뒤 괄호 안 두 항의 부호가 바뀐다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_af0e358736431ca596755557bbc7140a451e9f6091b4164211990f01a90dfda5",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "ㄱ. 4(x−1)=4x−4　ㄴ. 3x+1=3(x+1)　ㄷ. 2x−(x+3)=x−3"
+          },
+          {
+            "term": "일차식",
+            "src": "stem",
+            "quote": "ㄱ. 4(x−1)=4x−4　ㄴ. 3x+1=3(x+1)　ㄷ. 2x−(x+3)=x−3"
+          }
+        ],
+        "goal": [
+          {
+            "term": "항등식",
+            "src": "stem",
+            "quote": "x의 값에 관계없이 성립하는 등식만 고르면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "ㄱ의 좌변은 4x−4, ㄷ의 좌변은 x−3이다. ㄴ의 우변은 3x+3으로 좌변과 상수항이 다르다. 항등식은 ㄱ, ㄷ이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호를 풀어 양변을 비교한다."
+          },
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "ㄱ의 좌변은 4x−4, ㄷ의 좌변은 x−3이다. ㄴ의 우변은 3x+3으로 좌변과 상수항이 다르다. 항등식은 ㄱ, ㄷ이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "괄호를 풀어 양변을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "항상성립",
+            "src": "stem",
+            "quote": "ㄱ. 4(x−1)=4x−4　ㄴ. 3x+1=3(x+1)　ㄷ. 2x−(x+3)=x−3 x의 값에 관계없이 성립하는 등식만 고르면?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32185e99fcc96630f00b35a20261e46993277fb7c9f73b427369637d40043cfd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "84b5df3a0097d5eef673a12103d71a2ecfda7003ebed003acdea4e9c3c941778"
+        }
+      ],
+      "reasons": {
+        "given": "ㄱ. 4(x−1)=4x−4　ㄴ. 3x+1=3(x+1)　ㄷ. 2x−(x+3)=x−3",
+        "goal": "x의 값에 관계없이 성립하는 등식만 고르면?",
+        "method": "괄호를 풀어 양변을 비교한다.",
+        "condition": "모든 x에 대해 같아야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_05efdae47842b6192549433d45e69536d01eaa34ab7234977673be8b278ab7f7",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "ㄱ. x+4=7　ㄴ. 2(x−1)=6　ㄷ. 10−3x=1"
+          },
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "ㄱ. x+4=7　ㄴ. 2(x−1)=6　ㄷ. 10−3x=1"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "x=3을 해로 갖는 방정식만 고르면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "x=3을 넣으면 왼쪽은 차례로 7, 4, 1이다. 오른쪽과 같은 것은 ㄱ, ㄷ이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌변을 계산해 우변과 대조한다."
+          },
+          {
+            "term": "식의값",
+            "src": "solution",
+            "quote": "x=3을 넣으면 왼쪽은 차례로 7, 4, 1이다. 오른쪽과 같은 것은 ㄱ, ㄷ이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌변을 계산해 우변과 대조한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "ㄱ. x+4=7　ㄴ. 2(x−1)=6　ㄷ. 10−3x=1.  x=3을 해로 갖는 방정식만 고르면?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "19f8c78f1a490e66dad5a85be69557efa7b947b897319a7a13f2e5f46c829f94"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c650f613c463e4039b7fed07ad39dc9953ec652af57029529b2daedc8dd91091"
+        }
+      ],
+      "reasons": {
+        "given": "ㄱ. x+4=7　ㄴ. 2(x−1)=6　ㄷ. 10−3x=1",
+        "goal": "x=3을 해로 갖는 방정식만 고르면?",
+        "method": "좌변을 계산해 우변과 대조한다.",
+        "condition": "두 변의 값이 같아야 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_98734e67d1969ac27270708525845a05e704c619333fef008c30585a4ee74c2c",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "방정식 x/5−2=7의 양변에 a를 더해 x/5=9를 만들고 양변에 b를 곱해 x=45를 얻었다."
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "방정식 x/5−2=7의 양변에 a를 더해 x/5=9를 만들고 양변에 b를 곱해 x=45를 얻었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "a+b의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "−2를 없애려면 2를 더하고 5로 나누기 전으로 되돌리려면 5를 곱한다. a+b=2+5=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수항과 분모를 차례로 없앤다."
+          },
+          {
+            "term": "복원",
+            "src": "solution",
+            "quote": "−2를 없애려면 2를 더하고 5로 나누기 전으로 되돌리려면 5를 곱한다. a+b=2+5=7이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "상수항과 분모를 차례로 없앤다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "분모",
+            "src": "stem",
+            "quote": "방정식 x/5−2=7의 양변에 a를 더해 x/5=9를 만들고 양변에 b를 곱해 x=45를 얻었다. a+b의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6dd891c14df74567f0b605c6b5b2eecfed94953eab84743063a72403b4a24799"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "385d8d8d9afda25332cbde8302740b18b98ad433c739e4a52609e067b68f160d"
+        }
+      ],
+      "reasons": {
+        "given": "방정식 x/5−2=7의 양변에 a를 더해 x/5=9를 만들고 양변에 b를 곱해 x=45를 얻었다.",
+        "goal": "a+b의 값은?",
+        "method": "상수항과 분모를 차례로 없앤다.",
+        "condition": "양변에 같은 연산을 한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6eedc652f1ad494f2797de90ba05a872f471bfabe96e96c7b18932888a43d524",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "일차방정식 9−2x=x+21이 있다."
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "일차방정식 9−2x=x+21이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "이 방정식의 해는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "−2x−x=21−9에서 −3x=12이므로 x=−4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문자항을 왼쪽으로 모은다."
+          },
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "−2x−x=21−9에서 −3x=12이므로 x=−4이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문자항을 왼쪽으로 모은다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "일차방정식 9−2x=x+21이 있다. 이 방정식의 해는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6ef292233b0ab1fce5584f87c47abe6fe329e7f36f6e83221bad08883c0432ff"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "30d9062c1d48825429c524476ec0f359571687400b505fc0ac9c4177f16fe425"
+        }
+      ],
+      "reasons": {
+        "given": "일차방정식 9−2x=x+21이 있다.",
+        "goal": "이 방정식의 해는?",
+        "method": "문자항을 왼쪽으로 모은다.",
+        "condition": "이항할 때 부호가 바뀐다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_795b5b7f66df83f14dafcc927411c991593d41ce041b65b1282911f244b38b37",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "방정식 0.3x−0.6=(x+2)/5를 푼다."
+          },
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "방정식 0.3x−0.6=(x+2)/5를 푼다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "방정식 0.3x−0.6=(x+2)/5를 푼다. 해는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "양변에 10을 곱하면 3x−6=2(x+2)이다. 3x−6=2x+4이므로 x=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "10을 곱해 소수와 분모를 없앤다."
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "양변에 10을 곱하면 3x−6=2(x+2)이다. 3x−6=2x+4이므로 x=10이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "10을 곱해 소수와 분모를 없앤다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "분모",
+            "src": "stem",
+            "quote": "방정식 0.3x−0.6=(x+2)/5를 푼다. 해는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0b9720f452abd25cc3d9138675daf9b167c9aa84a22711b9e5a958084b671685"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "89daba09d4253fa94d767e2c0186cdc9ae398713b19aeedce1471eab4b072afd"
+        }
+      ],
+      "reasons": {
+        "given": "방정식 0.3x−0.6=(x+2)/5를 푼다.",
+        "goal": "해는?",
+        "method": "10을 곱해 소수와 분모를 없앤다.",
+        "condition": "우변 전체에 10을 곱한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_33bc0ed0b826ea2945a21b7f1137322cf36869a2d7762e78b56c60dc40f960db",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "색연필을 모둠마다 6자루씩 주면 4자루가 남고 8자루씩 주려면 6자루가 부족하다."
+          },
+          {
+            "term": "분배",
+            "src": "stem",
+            "quote": "색연필을 모둠마다 6자루씩 주면 4자루가 남고 8자루씩 주려면 6자루가 부족하다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "모둠은 모두 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "모둠 수를 x라 두면 6x+4=8x−6이다. 2x=10에서 x=5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 색연필 수를 두 식으로 나타낸다."
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "모둠 수를 x라 두면 6x+4=8x−6이다. 2x=10에서 x=5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 색연필 수를 두 식으로 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "색연필을 모둠마다 6자루씩 주면 4자루가 남고 8자루씩 주려면 6자루가 부족하다. 모둠은 모두 몇 개인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "013715302acac4f6b7ccef8d44ae96f78f1e548a5c0e54b6a5f8361ed06b51e5"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a96def002fd5850c9f36010aea024fb2b497085908fe443aeb0a7dd67027699d"
+        }
+      ],
+      "reasons": {
+        "given": "색연필을 모둠마다 6자루씩 주면 4자루가 남고 8자루씩 주려면 6자루가 부족하다.",
+        "goal": "모둠은 모두 몇 개인가?",
+        "method": "전체 색연필 수를 두 식으로 나타낸다.",
+        "condition": "부족한 양은 뺀다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6fd3aa313b22350fcb460539524ee3b28e4b57e7429a7fbf91dd97158c74553b",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "속력",
+            "src": "stem",
+            "quote": "같은 산책로를 갈 때는 시속 4 km, 올 때는 시속 6 km로 걸어 총 2시간 30분이 걸렸다."
+          },
+          {
+            "term": "경로",
+            "src": "stem",
+            "quote": "같은 산책로를 갈 때는 시속 4 km, 올 때는 시속 6 km로 걸어 총 2시간 30분이 걸렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "왕복 거리는 몇 km인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "편도 거리를 x km라 하면 x/4+x/6=5/2이다. 12를 곱하면 5x=30이므로 편도 6 km, 왕복 12 km이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가는 시간과 오는 시간의 합으로 편도 거리를 구한 뒤 그 거리를 두 배 한다."
+          },
+          {
+            "term": "통분",
+            "src": "solution",
+            "quote": "편도 거리를 x km라 하면 x/4+x/6=5/2이다. 12를 곱하면 5x=30이므로 편도 6 km, 왕복 12 km이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가는 시간과 오는 시간의 합으로 편도 거리를 구한 뒤 그 거리를 두 배 한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "같은 산책로를 갈 때는 시속 4 km, 올 때는 시속 6 km로 걸어 총 2시간 30분이 걸렸다. 왕복 거리는 몇 km인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "95dd963f089d3e2326bb77e46f570da963edb9161e11b24969fd015bd805b522"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "822086f092ac87adbe3f9f6836037193e833a5f3ab9efbf0800e40191dd4f406"
+        }
+      ],
+      "reasons": {
+        "given": "같은 산책로를 갈 때는 시속 4 km, 올 때는 시속 6 km로 걸어 총 2시간 30분이 걸렸다.",
+        "goal": "왕복 거리는 몇 km인가?",
+        "method": "가는 시간과 오는 시간의 합으로 편도 거리를 구한 뒤 그 거리를 두 배 한다.",
+        "condition": "가는 거리와 오는 거리가 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c7272d9e69a73340bf8c7b78684805374e165ec5d86867acaf285d0f225443ac",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "세 개의 연속한 홀수가 적힌 카드가 있다. 세 수의 합은 63이다."
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "세 개의 연속한 홀수가 적힌 카드가 있다. 세 수의 합은 63이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "가장 작은 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "가장 작은 수가 x라면 x+(x+2)+(x+4)=63이므로 3x=57에서 x=19이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 수를 기준으로 세 수를 나타낸다."
+          },
+          {
+            "term": "정리",
+            "src": "solution",
+            "quote": "가장 작은 수가 x라면 x+(x+2)+(x+4)=63이므로 3x=57에서 x=19이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 수를 기준으로 세 수를 나타낸다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "세 개의 연속한 홀수가 적힌 카드가 있다. 세 수의 합은 63이다. 가장 작은 수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5be628b599f8a2d8ebc9090525cc7342f374cc7306f2e308a945cdb8ffa7a174"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "700ab6e183d3a928132a257363789016cf47cfb5933955dc29abfe3dfefb9f48"
+        }
+      ],
+      "reasons": {
+        "given": "세 개의 연속한 홀수가 적힌 카드가 있다. 세 수의 합은 63이다.",
+        "goal": "가장 작은 수는?",
+        "method": "첫 수를 기준으로 세 수를 나타낸다.",
+        "condition": "홀수끼리 간격은 2이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_26573081fc55395286b08fea4f10bab9b3b6a9694cc01ca07ac80a23263c9bdd",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "세 식 2x+3=1, 3x−5=4, 7−x=12가 있다."
+          },
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "세 식 2x+3=1, 3x−5=4, 7−x=12가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "세 해 중 가장 작은 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "순서대로 2x=−2, 3x=9, −x=5이므로 해는 −1, 3, −5이다. 가장 작은 수는 −5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 방정식을 각각 풀고 순서를 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "순서대로 2x=−2, 3x=9, −x=5이므로 해는 −1, 3, −5이다. 가장 작은 수는 −5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 방정식을 각각 풀고 순서를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "세 식 2x+3=1, 3x−5=4, 7−x=12가 있다. 세 해 중 가장 작은 수는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e2d8230b922e83cc1cdcd407cb66d68f22952dce17f715f93300d37ad089efea"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0bd010e38adaba032b6edb5aecfa162391537b18b76457fe9db3d07d949255aa"
+        }
+      ],
+      "reasons": {
+        "given": "세 식 2x+3=1, 3x−5=4, 7−x=12가 있다.",
+        "goal": "세 해 중 가장 작은 수는?",
+        "method": "세 방정식을 각각 풀고 순서를 비교한다.",
+        "condition": "음수끼리는 절댓값이 클수록 작다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8f4b5c5854d918b57126e64d8049f1faafc7293fca6e9dff84f2948eb2520b9b",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "같은 구슬 5개와 10 g짜리 추를 한쪽에, 구슬 2개와 55 g짜리 추를 다른 쪽에 놓으면 양팔저울이 수평이다."
+          },
+          {
+            "term": "수평",
+            "src": "stem",
+            "quote": "같은 구슬 5개와 10 g짜리 추를 한쪽에, 구슬 2개와 55 g짜리 추를 다른 쪽에 놓으면 양팔저울이 수평이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "구슬 4개는 몇 g인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "한 개를 x g이라 하면 5x+10=2x+55이다. 3x=45에서 x=15이므로 4개는 60 g이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 무게를 양쪽에서 빼고 한 개를 구한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "한 개를 x g이라 하면 5x+10=2x+55이다. 3x=45에서 x=15이므로 4개는 60 g이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 무게를 양쪽에서 빼고 한 개를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "같은 구슬 5개와 10 g짜리 추를 한쪽에, 구슬 2개와 55 g짜리 추를 다른 쪽에 놓으면 양팔저울이 수평이다. 구슬 4개는 몇 g인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c48c9ef8fc9b9850b52c75e9244615678aaeba28a394a011b161b5aa1d079222"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "df69f5169ffa82b34948b7a260fb93349d163d0ab43d273ce0270517fadd878e"
+        }
+      ],
+      "reasons": {
+        "given": "같은 구슬 5개와 10 g짜리 추를 한쪽에, 구슬 2개와 55 g짜리 추를 다른 쪽에 놓으면 양팔저울이 수평이다.",
+        "goal": "구슬 4개는 몇 g인가?",
+        "method": "같은 무게를 양쪽에서 빼고 한 개를 구한다.",
+        "condition": "모든 구슬의 무게는 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f06ada56db85e3675a470d52204455ce41962516ae97e4c1546a3d51fd80f397",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원점",
+            "src": "stem",
+            "quote": "단위 격자에서 원점으로부터 왼쪽으로 3칸, 아래로 5칸 이동하였다."
+          },
+          {
+            "term": "격자점",
+            "src": "stem",
+            "quote": "단위 격자에서 원점으로부터 왼쪽으로 3칸, 아래로 5칸 이동하였다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "도착한 점의 좌표는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "이동",
+            "src": "solution",
+            "quote": "왼쪽은 x좌표가 −3, 아래쪽은 y좌표가 −5임을 뜻한다. 따라서 (−3, −5)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로 이동과 세로 이동을 구별한다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "왼쪽은 x좌표가 −3, 아래쪽은 y좌표가 −5임을 뜻한다. 따라서 (−3, −5)이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로 이동과 세로 이동을 구별한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "단위 격자에서 원점으로부터 왼쪽으로 3칸, 아래로 5칸 이동하였다. 도착한 점의 좌표는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "14cbb0874b468a219df9662f8de0db67987d2c9b526783c413011a439a5ee5a7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3c1f3a5a0daf9b3be93fb292e782a21641ad0c8625a464edcff5bdebe4245e48"
+        }
+      ],
+      "reasons": {
+        "given": "단위 격자에서 원점으로부터 왼쪽으로 3칸, 아래로 5칸 이동하였다.",
+        "goal": "도착한 점의 좌표는?",
+        "method": "가로 이동과 세로 이동을 구별한다.",
+        "condition": "두 방향은 모두 음의 방향이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f79ec17a6b7256b6f181c938220651a3eae0f3a93da962361bff62ab33355913",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "철사 한 개로 정사각형 한 변을 만든다. 정사각형 x개를 가로로 잇고 이웃한 둘은 한 변을 공유한다."
+          },
+          {
+            "term": "변",
+            "src": "stem",
+            "quote": "철사 한 개로 정사각형 한 변을 만든다. 정사각형 x개를 가로로 잇고 이웃한 둘은 한 변을 공유한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "전체 철사 개수 y를 나타낸 식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "규칙",
+            "src": "solution",
+            "quote": "첫 사각형은 4개, 그 뒤에는 3개씩 필요하다. y=4+3(x−1)=3x+1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 개수와 늘어나는 개수를 구분한다."
+          },
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "첫 사각형은 4개, 그 뒤에는 3개씩 필요하다. y=4+3(x−1)=3x+1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 개수와 늘어나는 개수를 구분한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "철사 한 개로 정사각형 한 변을 만든다. 정사각형 x개를 가로로 잇고 이웃한 둘은 한 변을 공유한다. 전체 철사 개수 y를 나타낸 식은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9f03518192b1d78eeb6707c43e48a3671b546cbbeea040d17c46dfce930da816"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b497b9bd6bee4c6243cc455885b7a986856e6eec788e42e277bb6e00f65d4fe1"
+        }
+      ],
+      "reasons": {
+        "given": "철사 한 개로 정사각형 한 변을 만든다. 정사각형 x개를 가로로 잇고 이웃한 둘은 한 변을 공유한다.",
+        "goal": "전체 철사 개수 y를 나타낸 식은?",
+        "method": "처음 개수와 늘어나는 개수를 구분한다.",
+        "condition": "공유하는 변은 한 번만 센다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_06379587216aff40fb0b1fdd5628d68c6959d2eba06fdb82c1c625fbe0e84265",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "출발 후 시간(초)과 속력(m/s)의 그래프가 점 (0, 2), (3, 8), (9, 8), (14, 0)을 차례로 선분으로 이었다."
+          },
+          {
+            "term": "속력",
+            "src": "stem",
+            "quote": "출발 후 시간(초)과 속력(m/s)의 그래프가 점 (0, 2), (3, 8), (9, 8), (14, 0)을 차례로 선분으로 이었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "시점",
+            "src": "stem",
+            "quote": "속력이 줄기 시작한 것은 출발 몇 초 후인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "구간",
+            "src": "solution",
+            "quote": "3초까지 속력이 커지고 3초에서 9초까지 일정하다. 9초부터 14초까지 줄어드므로 답은 9초 후이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 구간에서 세로좌표의 변화를 확인한다."
+          },
+          {
+            "term": "증가감소",
+            "src": "solution",
+            "quote": "3초까지 속력이 커지고 3초에서 9초까지 일정하다. 9초부터 14초까지 줄어드므로 답은 9초 후이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 구간에서 세로좌표의 변화를 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수평",
+            "src": "stem",
+            "quote": "출발 후 시간(초)과 속력(m/s)의 그래프가 점 (0, 2), (3, 8), (9, 8), (14, 0)을 차례로 선분으로 이었다. 속력이 줄기 시작한 것은 출발 몇 초 후인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b4609c2f9215153c46f024b1de49b860b3f1467696048436466e85d1c4143a1b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "10d4db2904cf0c154fa5e49391350b5f1f4a5f43a9b39d56641c50059e62cf60"
+        }
+      ],
+      "reasons": {
+        "given": "출발 후 시간(초)과 속력(m/s)의 그래프가 점 (0, 2), (3, 8), (9, 8), (14, 0)을 차례로 선분으로 이었다.",
+        "goal": "속력이 줄기 시작한 것은 출발 몇 초 후인가?",
+        "method": "각 구간에서 세로좌표의 변화를 확인한다.",
+        "condition": "수평인 동안 속력이 일정하다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_eca82460f0b1612502939762f6fbf2c6fbff53ed124c46834fa97ff0caec3bef",
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "ㄱ. y=−2x　ㄴ. y=−5/x　ㄷ. y=3/x　ㄹ. y=x/5"
+          },
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "ㄱ. y=−2x　ㄴ. y=−5/x　ㄷ. y=3/x　ㄹ. y=x/5"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "그래프가 제4사분면을 지나는 식만 고르면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "제4사분면에서 x는 양수, y는 음수이다. 양의 x에서 음수가 되는 식은 ㄱ, ㄴ이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양의 x에서 y의 부호를 본다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "제4사분면에서 x는 양수, y는 음수이다. 양의 x에서 음수가 되는 식은 ㄱ, ㄴ이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양의 x에서 y의 부호를 본다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "ㄱ. y=−2x　ㄴ. y=−5/x　ㄷ. y=3/x　ㄹ. y=x/5 그래프가 제4사분면을 지나는 식만 고르면?"
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "ㄱ. y=−2x　ㄴ. y=−5/x　ㄷ. y=3/x　ㄹ. y=x/5 그래프가 제4사분면을 지나는 식만 고르면?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b90eeb8f981274a6820e57531a256dd5c2fe05c4060cfe7c08f4d15d7253ee1f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aa7d6dd4eb01ea98ba43da8425e1dee71888cce28156430dec9a979c8dfb438c"
+        }
+      ],
+      "reasons": {
+        "given": "ㄱ. y=−2x　ㄴ. y=−5/x　ㄷ. y=3/x　ㄹ. y=x/5",
+        "goal": "그래프가 제4사분면을 지나는 식만 고르면?",
+        "method": "양의 x에서 y의 부호를 본다.",
+        "condition": "제4사분면은 오른쪽 아래이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_aae804e8205c8621f8173e2619e915d1d123ea526030df2efc0894e57571a939",
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "속력",
+            "src": "stem",
+            "quote": "초속 1.5 m로 움직이는 운반대에 상자를 놓았다. 상자는 운반대에 대해 움직이지 않는다."
+          },
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "초속 1.5 m로 움직이는 운반대에 상자를 놓았다. 상자는 운반대에 대해 움직이지 않는다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "상자가 12초 동안 이동한 거리는 몇 m인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "x초 동안 이동 거리는 1.5x m이므로 1.5×12=18 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "초속에 초 수를 곱한다."
+          },
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "x초 동안 이동 거리는 1.5x m이므로 1.5×12=18 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "초속에 초 수를 곱한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일정",
+            "src": "stem",
+            "quote": "초속 1.5 m로 움직이는 운반대에 상자를 놓았다. 상자는 운반대에 대해 움직이지 않는다. 상자가 12초 동안 이동한 거리는 몇 m인가?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5f6216a039bbd8dd76b52890c1ad2a8fd6195a26a0ad867706465e8991ad668d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1fdc39614c770253f14424a96b489a4b40e3a7e6bf206a7d7e921680582525cd"
+        }
+      ],
+      "reasons": {
+        "given": "초속 1.5 m로 움직이는 운반대에 상자를 놓았다. 상자는 운반대에 대해 움직이지 않는다.",
+        "goal": "상자가 12초 동안 이동한 거리는 몇 m인가?",
+        "method": "초속에 초 수를 곱한다.",
+        "condition": "속력은 일정하다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_01fbb467d6bf16e44201e059fd46b810a8220259d1c5d40b9421f91e1e880e7d",
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "시각(시)과 기온(℃)을 나타낸 그래프가 (0, 8), (6, 4), (14, 16), (18, 16), (24, 9)를 차례로 선분으로 잇는다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "시각(시)과 기온(℃)을 나타낸 그래프가 (0, 8), (6, 4), (14, 16), (18, 16), (24, 9)를 차례로 선분으로 잇는다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "기온이 계속 오른 구간 전체는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "증가감소",
+            "src": "solution",
+            "quote": "기온은 8에서 4로 내렸다가 16으로 오르고 일정해진 뒤 다시 내린다. 증가 구간은 6시부터 14시까지이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "연속한 두 시각의 기온을 비교한다."
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "기온은 8에서 4로 내렸다가 16으로 오르고 일정해진 뒤 다시 내린다. 증가 구간은 6시부터 14시까지이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "연속한 두 시각의 기온을 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수평",
+            "src": "stem",
+            "quote": "시각(시)과 기온(℃)을 나타낸 그래프가 (0, 8), (6, 4), (14, 16), (18, 16), (24, 9)를 차례로 선분으로 잇는다. 기온이 계속 오른 구간 전체는?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1cb6936b0171320c56ab57d5e72c9a6a530a5d662d05a65a6f374b024009cc63"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c317f7bdf56af2bf77c66688e167b6910b0c58defa863dbab043e58bafa17626"
+        }
+      ],
+      "reasons": {
+        "given": "시각(시)과 기온(℃)을 나타낸 그래프가 (0, 8), (6, 4), (14, 16), (18, 16), (24, 9)를 차례로 선분으로 잇는다.",
+        "goal": "기온이 계속 오른 구간 전체는?",
+        "method": "연속한 두 시각의 기온을 비교한다.",
+        "condition": "수평 구간은 제외한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_96293eab9721fd8b2860eb80ea348e3b56f349e2d878da0c2e4c86825bbd9c53",
+      "sourceOrdinal": 21,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "원점을 지나는 정비례 그래프 y=ax가 점 (−6, 9)를 지난다."
+          },
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "원점을 지나는 정비례 그래프 y=ax가 점 (−6, 9)를 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "원점을 지나는 정비례 그래프 y=ax가 점 (−6, 9)를 지난다. a의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "9=−6a이므로 a=−9/6=−3/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표를 대입해 y를 x로 나눈다."
+          },
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "9=−6a이므로 a=−9/6=−3/2이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표를 대입해 y를 x로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "원점을 지나는 정비례 그래프 y=ax가 점 (−6, 9)를 지난다. a의 값은?"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "58c2f0f9af9a4bd98d840795d30be950df54068da258438780b4d2cdacf4a4b5"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "caaea540d3699efc78035cb8d17730f6ec58318dc523f09e205a35f49a6c378a"
+        }
+      ],
+      "reasons": {
+        "given": "원점을 지나는 정비례 그래프 y=ax가 점 (−6, 9)를 지난다.",
+        "goal": "a의 값은?",
+        "method": "좌표를 대입해 y를 x로 나눈다.",
+        "condition": "두 좌표의 부호가 다르다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9577c1fc63e26f6080374691d9d47a3bfb1cf1adfa43cc67a9373449c80ea96b",
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "일차방정식 4(x−2)=2(3x+1)이 있다."
+          },
+          {
+            "term": "항",
+            "src": "stem",
+            "quote": "일차방정식 4(x−2)=2(3x+1)이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "해",
+            "src": "stem",
+            "quote": "풀이 과정과 해를 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "분배법칙",
+            "src": "solution",
+            "quote": "4x−8=6x+2에서 −2x=10이므로 x=−5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양쪽 괄호를 푼 뒤 이항한다."
+          },
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "4x−8=6x+2에서 −2x=10이므로 x=−5이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양쪽 괄호를 푼 뒤 이항한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "일차방정식 4(x−2)=2(3x+1)이 있다. 풀이 과정과 해를 쓰시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5011bbefd2156515b0f24f9ff34f7926f831c13b031026189e1f4c16e5c31754"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "78aa030dfd32d7f3609d8a9b30fd6889cbdc2cd91b6c7c66aa55f9ff2ad46078"
+        }
+      ],
+      "reasons": {
+        "given": "일차방정식 4(x−2)=2(3x+1)이 있다.",
+        "goal": "풀이 과정과 해를 쓰시오.",
+        "method": "양쪽 괄호를 푼 뒤 이항한다.",
+        "condition": "모든 항에 괄호 밖 수를 곱한다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f79f7f7a4009d7302b8992068543e75597b5b1bb2b6e8d23b103cb4601febadf",
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "직사각형 간판의 가로는 세로의 두 배보다 3 cm 짧고 둘레는 90 cm이다."
+          },
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "직사각형 간판의 가로는 세로의 두 배보다 3 cm 짧고 둘레는 90 cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "방정식을 세워 가로와 세로의 길이를 각각 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "세로를 x cm라 하면 가로는 (2x−3) cm이다. 2(x+2x−3)=90에서 3x=48이므로 x=16이다. 가로는 32−3=29 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "둘레의 절반이 가로와 세로의 합임을 쓴다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "세로를 x cm라 하면 가로는 (2x−3) cm이다. 2(x+2x−3)=90에서 3x=48이므로 x=16이다. 가로는 32−3=29 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "둘레의 절반이 가로와 세로의 합임을 쓴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "직사각형 간판의 가로는 세로의 두 배보다 3 cm 짧고 둘레는 90 cm이다. 방정식을 세워 가로와 세로의 길이를 각각 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9359dc63f86b465d855e22ca02dcac6326917d7c2e3a7d1086875ca548fcafd1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9232e557974449cc809db1acc1facb0d32688a821ae9edd7469f6cb5d4b23cda"
+        }
+      ],
+      "reasons": {
+        "given": "직사각형 간판의 가로는 세로의 두 배보다 3 cm 짧고 둘레는 90 cm이다.",
+        "goal": "방정식을 세워 가로와 세로의 길이를 각각 구하시오.",
+        "method": "둘레의 절반이 가로와 세로의 합임을 쓴다.",
+        "condition": "두 길이는 양수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_5c64c8685330465e8d82549597b2c14a882fd0022b1b4e9eec3044674e04361d",
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "일차방정식",
+            "src": "stem",
+            "quote": "두 방정식 4−x=2x+10, a(x−1)=x−7의 해가 같다."
+          },
+          {
+            "term": "공통근",
+            "src": "stem",
+            "quote": "두 방정식 4−x=2x+10, a(x−1)=x−7의 해가 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "공통인 해와 a를 풀이 과정과 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "이항",
+            "src": "solution",
+            "quote": "첫 식에서 −3x=6이므로 x=−2이다. 둘째 식에 대입하면 −3a=−9에서 a=3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 해를 둘째 식에 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "첫 식에서 −3x=6이므로 x=−2이다. 둘째 식에 대입하면 −3a=−9에서 a=3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "첫 해를 둘째 식에 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "두 방정식 4−x=2x+10, a(x−1)=x−7의 해가 같다. 공통인 해와 a를 풀이 과정과 함께 구하시오."
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ee52f61825dbb0c0d00f1e1ecd09887ca4294ed362b79828369a1c1a9456307c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8f67c0c3eb1a09f320ce1924359626e441f396d7e7b80526bc3ebb817ff30fde"
+        }
+      ],
+      "reasons": {
+        "given": "두 방정식 4−x=2x+10, a(x−1)=x−7의 해가 같다.",
+        "goal": "공통인 해와 a를 풀이 과정과 함께 구하시오.",
+        "method": "첫 해를 둘째 식에 대입한다.",
+        "condition": "두 식에서 x값이 같다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_648dd2dcd6e0f3c8c9185731e74d69ce5784e89a3488a0eb0350fdd9d37d26a2",
+      "sourceOrdinal": 25,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "넓이가 일정한 직사각형의 가로 x cm와 세로 y cm는 반비례한다. 그래프는 (8, 15)를 지난다."
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 일정한 직사각형의 가로 x cm와 세로 y cm는 반비례한다. 그래프는 (8, 15)를 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "반비례",
+            "src": "stem",
+            "quote": "⑴ 가로가 10 cm일 때 세로 ⑵ 세로가 6 cm일 때 가로 ⑶ x와 y의 관계식을 각각 구하시오. (각 2점)"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱",
+            "src": "solution",
+            "quote": "xy=8×15=120이다. ⑴ y=120÷10=12이다. ⑵ x=120÷6=20이다. ⑶ 양변을 x로 나누면 y=120/x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱이 일정함을 이용해 각각 대입한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "xy=8×15=120이다. ⑴ y=120÷10=12이다. ⑵ x=120÷6=20이다. ⑶ 양변을 x로 나누면 y=120/x이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱이 일정함을 이용해 각각 대입한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "넓이가 일정한 직사각형의 가로 x cm와 세로 y cm는 반비례한다. 그래프는 (8, 15)를 지난다. ⑴ 가로가 10 cm일 때 세로 ⑵ 세로가 6 cm일 때 가로 ⑶ x와 y의 관계식을 각각 구하시오. (각 2점)"
+          }
+        ]
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eece7ccf4223fabfe2d4050fa68d04409f9d3f5af8ad427e45b92426f387dfc9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c2d11b7ae8c345ad3014dfffad3002fe90581b669c3876601b51c4b9af0260da"
+        }
+      ],
+      "reasons": {
+        "given": "넓이가 일정한 직사각형의 가로 x cm와 세로 y cm는 반비례한다. 그래프는 (8, 15)를 지난다.",
+        "goal": "⑴ 가로가 10 cm일 때 세로 ⑵ 세로가 6 cm일 때 가로 ⑶ x와 y의 관계식을 각각 구하시오. (각 2점)",
+        "method": "곱이 일정함을 이용해 각각 대입한다.",
+        "condition": "가로와 세로는 양수이다."
+      },
+      "judgedBy": {
+        "agent": "m11final",
+        "at": "2026-12-16"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "checkedItems": 25,
+    "fail": 0,
+    "warn": []
+  },
+  "review": {
+    "status": "ACCEPTED_SAMPLE",
+    "agent": "m11mid",
+    "sampled": [
+      1,
+      13,
+      25
+    ],
+    "at": "2026-12-16",
+    "notes": "1번 항의 계수, 13번 해의 대소 비교, 25번 넓이 고정에 따른 곱과 대입이 맞다. 13번 음수는 주어진 제한이 아니라 풀이 결과이며 25번 목표에 길이 추가를 권장한다."
+  }
+}
