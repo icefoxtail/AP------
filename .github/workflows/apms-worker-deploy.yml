@@ -63,7 +63,7 @@ jobs:
     name: Test and deploy the APMS Worker
     # Production deploys come from main only (a manual dispatch on another branch must not deploy).
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.APMS_DEPLOY_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     defaults:
       run:

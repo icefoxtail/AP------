@@ -432,8 +432,8 @@ jobs:
     name: Deploy the verified student release
     needs: build
     if: needs.build.result == 'success' && needs.build.outputs.needed == 'true'
-    # Main-only job: repository variable MAIN_RUNNER selects the runner (unset = GitHub-hosted).
-    runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
+    # Main-only job: a dedicated label can override the shared MAIN_RUNNER fallback.
+    runs-on: ${{ vars.PAGES_DEPLOY_RUNNER || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       pages: write
