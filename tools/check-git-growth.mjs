@@ -9,6 +9,8 @@ export const FOOTPRINT_LIMITS = Object.freeze({
   transientBlobBytes: 8 * 1024 * 1024,
   // Per-file cap for ordinary changed blobs (analysis/transient have their own caps above).
   changedBlobBytes: 64 * 1024 * 1024,
+  // The UID map still contains the complete ordered records and four lookup tables.
+  identityMapBytes: 96 * 1024 * 1024,
   // Cap on the new object bytes one change set may introduce. Separate from the per-file
   // cap: image assets are leaving this repo and data PRs are legitimately large.
   changesetBytes: 512 * 1024 * 1024
@@ -232,6 +234,7 @@ function isForbiddenRawOutput(repoPath) {
 }
 
 function classify(repoPath) {
+  if (repoPath === 'archive/data/question_identity_map.json') return 'question-identity-map';
   if (CANONICAL_LARGE_DATA.includes(repoPath)) return 'canonical-production-data';
   if (PRODUCTION_ASSET_PREFIXES.some(prefix => repoPath.startsWith(prefix))) return 'production-asset';
   if (repoPath.toLowerCase().startsWith(ANALYSIS_ROOT)) return 'analysis';
@@ -326,7 +329,9 @@ export function auditGitGrowth({ root, base = 'HEAD^', head = 'HEAD', metrics = 
       ? FOOTPRINT_LIMITS.analysisBlobBytes
       : classification === 'transient'
         ? FOOTPRINT_LIMITS.transientBlobBytes
-        : FOOTPRINT_LIMITS.changedBlobBytes;
+        : classification === 'question-identity-map'
+          ? FOOTPRINT_LIMITS.identityMapBytes
+          : FOOTPRINT_LIMITS.changedBlobBytes;
     for (const oid of changedObjects) {
       const size = knownSizes.get(oid) ?? (currentWorkOid === oid ? workSize : null);
       if (size === null) continue;

@@ -76,6 +76,32 @@ test('ordinary change between 32 and 64 MiB passes the growth audit', () => {
   }
 });
 
+test('only the exact question identity map can grow to 96 MiB and its bytes still count', () => {
+  const repo = makeRepo();
+  const file = 'archive/data/question_identity_map.json';
+  const near = 'archive/data/question_identity_map-copy.json';
+  try {
+    const emittedBytes = 71742957;
+    const max = 96 * 1024 * 1024;
+    assert.equal(FOOTPRINT_LIMITS.identityMapBytes, max);
+    write(repo.root, file, Buffer.alloc(emittedBytes, 65));
+    const preview = opts => auditGitGrowth({ root: repo.root, base: repo.base, head: 'HEAD', ...opts });
+    const first = preview();
+    assert.equal(first.ok, true, first.errors.join('; '));
+    assert.equal(first.files.find(f => f.path === file).limitBytes, max);
+    assert.ok(preview({ changesetBytes: emittedBytes - 1 }).errors.some(e => e.startsWith('GIT_GROWTH_CHANGESET_LIMIT:')));
+    write(repo.root, file, Buffer.alloc(max, 66));
+    assert.equal(preview().ok, true);
+    write(repo.root, near, Buffer.alloc(emittedBytes, 67));
+    write(repo.root, file, Buffer.alloc(max + 1, 68));
+    const errors = preview().errors;
+    assert.ok(errors.some(e => e.startsWith('GIT_GROWTH_FILE_LIMIT:' + near + ':' + emittedBytes + ':67108864:')));
+    assert.ok(errors.some(e => e.startsWith('GIT_GROWTH_FILE_LIMIT:' + file + ':' + (max + 1) + ':' + max + ':')));
+  } finally {
+    cleanRepo(repo);
+  }
+});
+
 function makeRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'git-growth-policy-'));
   execFileSync('git', ['init', '--quiet'], { cwd: root, stdio: 'ignore' });
