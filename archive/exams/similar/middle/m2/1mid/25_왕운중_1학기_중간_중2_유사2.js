@@ -18,7 +18,7 @@ window.examMeta = {
   "questionCount": 23,
   "objectiveCount": 18,
   "subjectiveCount": 5,
-  "totalScore": 100.0,
+  "totalScore": 100,
   "ansSeq": [
     5,
     2,
@@ -47,7 +47,7 @@ window.examMeta = {
 };
 window.examData = {
   "title": "25_왕운중_1학기_중간_중2_유사2",
-  "totalScore": 100.0,
+  "totalScore": 100,
   "meta": {
     "stem": "25_왕운중_1학기_중간_중2_유사2",
     "sourceExamTitle": "25_왕운중_1학기_중간_중2_기출",
@@ -65,7 +65,7 @@ window.examData = {
     "questionCount": 23,
     "objectiveCount": 18,
     "subjectiveCount": 5,
-    "totalScore": 100.0,
+    "totalScore": 100,
     "ansSeq": [
       5,
       2,
@@ -102,9 +102,8 @@ window.examData = {
       "sourceOrdinal": 1,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 3.0,
-      "points": 3.0,
-      "level": "중",
+      "score": 3,
+      "points": 3,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -112,19 +111,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "RATIONAL_AND_REPEATING_DECIMAL_COUNT",
-      "problemTypeKey": "PT_M2_RATIONAL_REPEATING_COUNT",
-      "templateKey": "TPL_M2_DECIMAL_CLASSIFICATION_SUM",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_NUMBER_CLASSIFICATION"
+        "CC_CYCLIC_DECIMAL",
+        "CC_REPEATING_DECIMAL_RATIONAL"
       ],
       "conditionKeys": [
-        "COND_RATIONAL",
-        "COND_DECIMAL"
+        "COND_RATIONAL"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -194,10 +193,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q01-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q01-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q01",
       "metadata": {
         "sourceQid": 1,
@@ -219,23 +218,22 @@ window.examData = {
           "l4": "유리수와 소수의 분류"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_RATIONAL_REPEATING_COUNT",
-          "templateKey": "TPL_M2_DECIMAL_CLASSIFICATION_SUM",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "templateKey": "",
           "why": "주어진 수 목록에서 유리수의 개수와 순환소수의 개수를 각각 세어 합산하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_NUMBER_CLASSIFICATION"
+          "CC_CYCLIC_DECIMAL",
+          "CC_REPEATING_DECIMAL_RATIONAL"
         ],
         "conditionKeys": [
-          "COND_RATIONAL",
-          "COND_DECIMAL"
+          "COND_RATIONAL"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "유한소수, 순환소수, 순환하지 않는 무한소수가 섞인 목록에서 유리수와 순환소수를 각각 분류하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "유리수",
@@ -252,7 +250,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -264,9 +266,8 @@ window.examData = {
       "sourceOrdinal": 2,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 3.0,
-      "points": 3.0,
-      "level": "하",
+      "score": 3,
+      "points": 3,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -274,18 +275,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "REPEATING_DECIMAL_DOT_NOTATION",
-      "problemTypeKey": "PT_M2_REPEATING_DECIMAL_DOT_CHECK",
-      "templateKey": "TPL_M2_REPEATING_NOTATION_AUDIT",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_REPEATING_NOTATION"
+        "CC_CYCLIC_DECIMAL",
+        "CC_MATHEMATICAL_SYMBOLS"
       ],
       "conditionKeys": [
-        "COND_DECIMAL"
+        "COND_RATIONAL"
       ],
       "integrationPattern": "CASE_BRANCH",
       "difficultyBucket": 1,
@@ -353,10 +355,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q02-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q02-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q02",
       "metadata": {
         "sourceQid": 2,
@@ -378,22 +380,22 @@ window.examData = {
           "l4": "순환소수의 표현"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_REPEATING_DECIMAL_DOT_CHECK",
-          "templateKey": "TPL_M2_REPEATING_NOTATION_AUDIT",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "templateKey": "",
           "why": "순환소수의 순환마디 양 끝 점 표기법이 바른지 판별하는 기본 템플릿"
         },
         "crossConceptKeys": [
-          "CC_REPEATING_NOTATION"
+          "CC_CYCLIC_DECIMAL",
+          "CC_MATHEMATICAL_SYMBOLS"
         ],
         "conditionKeys": [
-          "COND_DECIMAL"
+          "COND_RATIONAL"
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "순환소수의 순환마디 시작과 끝 숫자 위에 점을 찍는 기본 표기 규칙을 확인하는 1단계 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "순환소수"
@@ -408,7 +410,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -420,9 +426,8 @@ window.examData = {
       "sourceOrdinal": 3,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -430,16 +435,16 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "RATIONAL_DECIMAL_CONCEPT_TRUE_FALSE",
-      "problemTypeKey": "PT_M2_RATIONAL_CONCEPT_TF_COUNT",
-      "templateKey": "TPL_M2_RATIONAL_DECIMAL_BOGI_COUNT",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_NUMBER_CLASSIFICATION",
-        "CC_TERMINATING_CONDITION"
+        "CC_REPEATING_DECIMAL_RATIONAL",
+        "CC_CLASSIFICATION"
       ],
       "conditionKeys": [
         "COND_RATIONAL"
@@ -512,10 +517,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q03-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q03-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q03",
       "metadata": {
         "sourceQid": 3,
@@ -537,13 +542,13 @@ window.examData = {
           "l4": "유리수와 순환소수의 관계"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_RATIONAL_CONCEPT_TF_COUNT",
-          "templateKey": "TPL_M2_RATIONAL_DECIMAL_BOGI_COUNT",
+          "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+          "templateKey": "",
           "why": "유리수와 소수의 분류 및 유한소수 판별법에 관한 명제 중 옳은 것의 개수를 구하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_NUMBER_CLASSIFICATION",
-          "CC_TERMINATING_CONDITION"
+          "CC_REPEATING_DECIMAL_RATIONAL",
+          "CC_CLASSIFICATION"
         ],
         "conditionKeys": [
           "COND_RATIONAL"
@@ -553,7 +558,6 @@ window.examData = {
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "유리수와 유한소수·무한소수·순환소수 사이의 포함 관계 명제 4개의 참·거짓을 판정하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "유리수",
@@ -570,7 +574,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -582,9 +590,8 @@ window.examData = {
       "sourceOrdinal": 4,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "하",
+      "score": 4,
+      "points": 4,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -592,18 +599,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "FRACTION_TO_TERMINATING_DECIMAL_CONVERSION",
-      "problemTypeKey": "PT_M2_FRACTION_TO_TERMINATING_CHECK",
-      "templateKey": "TPL_M2_TERMINATING_DECIMAL_VALUE_AUDIT",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_FRACTION_TO_DECIMAL"
+        "CC_FRACTION_ARITHMETIC",
+        "CC_PRIME_FACTORIZATION"
       ],
       "conditionKeys": [
-        "COND_DECIMAL"
+        "COND_RATIONAL"
       ],
       "integrationPattern": "CASE_BRANCH",
       "difficultyBucket": 1,
@@ -672,10 +680,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q04-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q04-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q04",
       "metadata": {
         "sourceQid": 4,
@@ -697,22 +705,22 @@ window.examData = {
           "l4": "분수를 유한소수로 나타내기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_FRACTION_TO_TERMINATING_CHECK",
-          "templateKey": "TPL_M2_TERMINATING_DECIMAL_VALUE_AUDIT",
+          "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+          "templateKey": "",
           "why": "분모가 2와 5의 거듭제곱인 분수를 유한소수로 바꾼 결과 중 틀린 것을 찾는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_FRACTION_TO_DECIMAL"
+          "CC_FRACTION_ARITHMETIC",
+          "CC_PRIME_FACTORIZATION"
         ],
         "conditionKeys": [
-          "COND_DECIMAL"
+          "COND_RATIONAL"
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "분모를 10의 거듭제곱으로 고쳐 분수를 유한소수로 변환할 때 계산 오류를 찾는 1단계 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "분수"
@@ -728,7 +736,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -740,9 +752,8 @@ window.examData = {
       "sourceOrdinal": 5,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "상",
+      "score": 4,
+      "points": 4,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -750,20 +761,20 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "NON_INTEGER_TERMINATING_DECIMAL_CLOSEST_MULTIPLE",
-      "problemTypeKey": "PT_M2_TWO_FRACTIONS_NON_INT_TERMINATING",
-      "templateKey": "TPL_M2_NON_INTEGER_TERMINATING_CLOSEST_N",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_LCM_MULTIPLE",
-        "CC_NON_INTEGER_RATIONAL_FILTER"
+        "CC_PRIME_FACTORIZATION",
+        "CC_LEAST_COMMON_MULTIPLE"
       ],
       "conditionKeys": [
-        "COND_RATIONAL",
-        "COND_NATURAL"
+        "COND_NATURAL",
+        "COND_DIVISIBILITY"
       ],
       "integrationPattern": "MULTI_CONSTRAINT",
       "difficultyBucket": 4,
@@ -828,16 +839,16 @@ window.examData = {
         "exemptReason": "유한소수 조건과 정수가 아닌 유리수 조건을 결합해 공배수를 판별하는 대수 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "소인수분해, 공배수 조건, 정수 배제 검증 과정이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "number-line-figure-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q05-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q05-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q05",
       "metadata": {
         "sourceQid": 5,
@@ -859,24 +870,23 @@ window.examData = {
           "l4": "두 분수를 모두 유한소수가 되게 하는 자연수"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_TWO_FRACTIONS_NON_INT_TERMINATING",
-          "templateKey": "TPL_M2_NON_INTEGER_TERMINATING_CLOSEST_N",
+          "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+          "templateKey": "",
           "why": "정수가 아닌 두 유리수가 모두 유한소수가 될 때 특정 수에 가장 가까운 분자 자연수를 찾는 고난도 템플릿"
         },
         "crossConceptKeys": [
-          "CC_LCM_MULTIPLE",
-          "CC_NON_INTEGER_RATIONAL_FILTER"
+          "CC_PRIME_FACTORIZATION",
+          "CC_LEAST_COMMON_MULTIPLE"
         ],
         "conditionKeys": [
-          "COND_RATIONAL",
-          "COND_NATURAL"
+          "COND_NATURAL",
+          "COND_DIVISIBILITY"
         ],
         "integrationPattern": "MULTI_CONSTRAINT",
         "difficultyBucket": 4,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "공배수 조건(21의 배수)뿐 아니라 '정수가 아닌 유리수' 조건에 의해 100에 가장 가까운 105와 84가 정수가 되어 탈락함을 검증해야 하는 4단계 고난도 발전 문항",
-        "level": "상",
         "item4slot": {
           "given": [
             "유리수",
@@ -894,7 +904,11 @@ window.examData = {
             "자연수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q05-solution.svg",
       "solutionImageCaption": "100 근처의 21의 배수 중 정수 조건에 어긋나는 후보 제외"
@@ -908,9 +922,8 @@ window.examData = {
       "sourceOrdinal": 6,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -918,19 +931,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "REPEATING_DECIMAL_TO_FRACTION_PROCESS_BLANK",
-      "problemTypeKey": "PT_M2_REPEATING_TO_FRACTION_STEP_BLANK",
-      "templateKey": "TPL_M2_REPEATING_FRACTION_AB_PQ_SUM",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_REPEATING_DECIMAL_SUBTRACTION",
-        "CC_IRREDUCIBLE_FRACTION"
+        "CC_CYCLIC_DECIMAL",
+        "CC_FRACTION_ARITHMETIC"
       ],
       "conditionKeys": [
-        "COND_IRREDUCIBLE"
+        "COND_NATURAL"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -1002,10 +1015,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q06-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q06-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q06",
       "metadata": {
         "sourceQid": 6,
@@ -1027,23 +1040,22 @@ window.examData = {
           "l4": "10의 거듭제곱을 이용하여 순환소수를 분수로 나타내기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_REPEATING_TO_FRACTION_STEP_BLANK",
-          "templateKey": "TPL_M2_REPEATING_FRACTION_AB_PQ_SUM",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "templateKey": "",
           "why": "순환소수를 분수로 바꾸는 단계별 과정에서 곱하는 수 a, b와 기약분수 q/p를 구해 식의 값을 계산하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_REPEATING_DECIMAL_SUBTRACTION",
-          "CC_IRREDUCIBLE_FRACTION"
+          "CC_CYCLIC_DECIMAL",
+          "CC_FRACTION_ARITHMETIC"
         ],
         "conditionKeys": [
-          "COND_IRREDUCIBLE"
+          "COND_NATURAL"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "혼순환소수를 분수로 변환하는 빈칸 추론 과정에서 10의 거듭제곱 배수와 기약분수의 분모·분자를 구해 합산하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "순환소수",
@@ -1062,7 +1074,11 @@ window.examData = {
             "자연수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -1074,9 +1090,8 @@ window.examData = {
       "sourceOrdinal": 7,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "하",
+      "score": 4,
+      "points": 4,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -1084,19 +1099,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "REPEATING_DECIMAL_TO_FRACTION_FORMULA",
-      "problemTypeKey": "PT_M2_REPEATING_TO_FRACTION_FORMULA_CHECK",
-      "templateKey": "TPL_M2_REPEATING_TO_IRREDUCIBLE_CHOICE",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_FRACTION_TO_DECIMAL",
-        "CC_IRREDUCIBLE_FRACTION"
+        "CC_CYCLIC_DECIMAL",
+        "CC_FRACTION_ARITHMETIC"
       ],
       "conditionKeys": [
-        "COND_DECIMAL"
+        "COND_RATIONAL"
       ],
       "integrationPattern": "CASE_BRANCH",
       "difficultyBucket": 1,
@@ -1165,10 +1180,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q07-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q07-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q07",
       "metadata": {
         "sourceQid": 7,
@@ -1190,23 +1205,22 @@ window.examData = {
           "l4": "공식을 이용하여 순환소수를 분수로 나타내기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_REPEATING_TO_FRACTION_FORMULA_CHECK",
-          "templateKey": "TPL_M2_REPEATING_TO_IRREDUCIBLE_CHOICE",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "templateKey": "",
           "why": "여러 순환소수를 분수로 변환한 선지 중 옳은 것을 고르는 기본 템플릿"
         },
         "crossConceptKeys": [
-          "CC_FRACTION_TO_DECIMAL",
-          "CC_IRREDUCIBLE_FRACTION"
+          "CC_CYCLIC_DECIMAL",
+          "CC_FRACTION_ARITHMETIC"
         ],
         "conditionKeys": [
-          "COND_DECIMAL"
+          "COND_RATIONAL"
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "순환소수를 분수로 바꾸는 공식과 약분을 적용하여 옳은 등식을 찾는 1단계 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "순환소수"
@@ -1222,7 +1236,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -1234,9 +1252,8 @@ window.examData = {
       "sourceOrdinal": 8,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 5.0,
-      "points": 5.0,
-      "level": "상",
+      "score": 5,
+      "points": 5,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -1244,16 +1261,16 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "REPEATING_DECIMAL_ODD_INDEX_DIGIT_SUM",
-      "problemTypeKey": "PT_M2_REPEATING_ODD_INDEX_SUM",
-      "templateKey": "TPL_M2_PERIODIC_SUBSEQUENCE_DIGIT_SUM",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_PERIODICITY_MODULO",
-        "CC_SUBSEQUENCE_CYCLE"
+        "CC_CYCLIC_DECIMAL",
+        "CC_PERIODICITY"
       ],
       "conditionKeys": [
         "COND_NATURAL"
@@ -1322,16 +1339,16 @@ window.examData = {
         "exemptReason": "순환마디의 주기와 홀수 번째 부분수열의 합을 구하는 대수 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "순환소수 전개, 홀수 항 주기 도출, 몫과 나머지 합산이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "construction-spike-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q08-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q08-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q08",
       "metadata": {
         "sourceQid": 8,
@@ -1353,13 +1370,13 @@ window.examData = {
           "l4": "소수점 아래 n번째 자리의 숫자의 합"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_REPEATING_ODD_INDEX_SUM",
-          "templateKey": "TPL_M2_PERIODIC_SUBSEQUENCE_DIGIT_SUM",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "templateKey": "",
           "why": "순환소수의 소수점 아래 홀수 번째 자리의 숫자들을 주기적으로 묶어 합을 구하는 고난도 템플릿"
         },
         "crossConceptKeys": [
-          "CC_PERIODICITY_MODULO",
-          "CC_SUBSEQUENCE_CYCLE"
+          "CC_CYCLIC_DECIMAL",
+          "CC_PERIODICITY"
         ],
         "conditionKeys": [
           "COND_NATURAL"
@@ -1369,7 +1386,6 @@ window.examData = {
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "순환마디 길이가 홀수(3)인 순환소수에서 홀수 번째 자릿수만 추출한 부분수열의 주기와 항의 개수(100개)를 결합해 합을 구하는 4단계 고난도 발전 문항",
-        "level": "상",
         "item4slot": {
           "given": [
             "분수",
@@ -1388,7 +1404,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q08-solution.svg",
       "solutionImageCaption": "홀수 자리만 골라 읽으면 2,6,1이 반복됨"
@@ -1402,9 +1422,8 @@ window.examData = {
       "sourceOrdinal": 9,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 3.0,
-      "points": 3.0,
-      "level": "하",
+      "score": 3,
+      "points": 3,
       "category": "단항식의 계산",
       "originalCategory": "단항식의 계산",
       "standardCourse": "중2",
@@ -1412,18 +1431,18 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-EXPONENT_LAW",
       "subUnit": "단항식의 계산",
       "conceptClusterKey": "EXPONENT_LAW_STUDENT_ERROR_CHECK",
-      "problemTypeKey": "PT_M2_EXPONENT_STUDENT_CHECK",
-      "templateKey": "TPL_M2_EXPONENT_LAW_CORRECT_STUDENTS",
+      "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+      "templateKey": "",
       "crossConceptKeys": [
         "CC_EXPONENT_LAWS"
       ],
       "conditionKeys": [
-        "COND_EXPONENT"
+        "COND_NATURAL"
       ],
       "integrationPattern": "CASE_BRANCH",
       "difficultyBucket": 1,
@@ -1492,10 +1511,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q09-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q09-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q09",
       "metadata": {
         "sourceQid": 9,
@@ -1517,22 +1536,21 @@ window.examData = {
           "l4": "지수법칙의 기본 적용"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_EXPONENT_STUDENT_CHECK",
-          "templateKey": "TPL_M2_EXPONENT_LAW_CORRECT_STUDENTS",
+          "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+          "templateKey": "",
           "why": "지수법칙을 적용한 학생들의 풀이 중 옳은 학생을 모두 고르는 템플릿"
         },
         "crossConceptKeys": [
           "CC_EXPONENT_LAWS"
         ],
         "conditionKeys": [
-          "COND_EXPONENT"
+          "COND_NATURAL"
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "지수법칙의 기본 공식(곱셈의 지수 합, 거듭제곱의 지수 곱, 지수 1 생략)을 바르게 적용한 학생을 찾는 1단계 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "거듭제곱",
@@ -1548,7 +1566,11 @@ window.examData = {
             "지수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "단항식의 계산",
+        "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+        "templateKey": ""
       }
     },
     {
@@ -1560,9 +1582,8 @@ window.examData = {
       "sourceOrdinal": 10,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "단항식의 계산",
       "originalCategory": "단항식의 계산",
       "standardCourse": "중2",
@@ -1570,19 +1591,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-EXPONENT_LAW",
       "subUnit": "단항식의 계산",
       "conceptClusterKey": "EXPONENT_LAW_STORAGE_CAPACITY_FRACTION",
-      "problemTypeKey": "PT_M2_STORAGE_UNIT_GIB_CONVERSION",
-      "templateKey": "TPL_M2_KIB_TO_GIB_FRACTION",
+      "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_POWER_OF_TWO_CONVERSION",
-        "CC_PRIME_FACTORIZATION"
+        "CC_EXPONENT_LAWS",
+        "CC_APPLIED_WORD_PROBLEMS"
       ],
       "conditionKeys": [
-        "COND_EXPONENT"
+        "COND_POSITIVE"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -1635,10 +1656,10 @@ window.examData = {
       "content": "용량이 $256\\text{ KiB}$인 고화질 사진 파일 $384$장의 전체 용량은 몇 $\\text{GiB}$인지 구하면? (단, $1\\text{ MiB} = 2^{10}\\text{ KiB}$, $1\\text{ GiB} = 2^{10}\\text{ MiB}$이다.) [4점]",
       "choices": [
         "$\\dfrac{3}{32}\\text{ GiB}$",
-        "$\\dfrac{3}{16}\\text{ GiB}$",
-        "$\\dfrac{5}{32}\\text{ GiB}$",
         "$\\dfrac{1}{8}\\text{ GiB}$",
-        "$\\dfrac{3}{64}\\text{ GiB}$"
+        "$\\dfrac{5}{32}\\text{ GiB}$",
+        "$\\dfrac{3}{16}\\text{ GiB}$",
+        "$\\dfrac{7}{32}\\text{ GiB}$"
       ],
       "answer": "①",
       "solution": "1. $256$과 $384$를 소인수분해하여 사진 $384$장의 전체 용량을 $\\text{KiB}$ 단위로 나타낸다.\n$$\n256 = 2^8, \\quad 384 = 3 \\times 128 = 3 \\times 2^7\n$$\n이므로 전체 용량은 다음과 같다.\n$$\n256 \\times 384\\text{ KiB} = 2^8 \\times \\left(3 \\times 2^7\\right)\\text{ KiB} = 3 \\times 2^{15}\\text{ KiB}\n$$\n\n2. $1\\text{ GiB} = 2^{10}\\text{ MiB} = 2^{10} \\times 2^{10}\\text{ KiB} = 2^{20}\\text{ KiB}$이므로 전체 용량을 $\\text{GiB}$ 단위로 환산한다.\n$$\n\\dfrac{3 \\times 2^{15}}{2^{20}}\\text{ GiB} = \\dfrac{3}{2^{20-15}}\\text{ GiB} = \\dfrac{3}{2^5}\\text{ GiB} = \\dfrac{3}{32}\\text{ GiB}\n$$",
@@ -1653,10 +1674,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q10-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q10-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q10",
       "metadata": {
         "sourceQid": 10,
@@ -1678,23 +1699,22 @@ window.examData = {
           "l4": "지수법칙의 실생활 활용(데이터 용량)"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_STORAGE_UNIT_GIB_CONVERSION",
-          "templateKey": "TPL_M2_KIB_TO_GIB_FRACTION",
+          "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+          "templateKey": "",
           "why": "KiB 단위의 파일 여러 개의 총 용량을 밑이 2인 거듭제곱 나눗셈으로 GiB 단위로 환산하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_POWER_OF_TWO_CONVERSION",
-          "CC_PRIME_FACTORIZATION"
+          "CC_EXPONENT_LAWS",
+          "CC_APPLIED_WORD_PROBLEMS"
         ],
         "conditionKeys": [
-          "COND_EXPONENT"
+          "COND_POSITIVE"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "파일 용량과 파일 개수를 소인수분해하여 2의 거듭제곱으로 나타낸 뒤 GiB 단위(2^20 KiB)로 나누어 기약분수로 구하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "거듭제곱",
@@ -1712,7 +1732,11 @@ window.examData = {
             "지수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "단항식의 계산",
+        "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+        "templateKey": ""
       }
     },
     {
@@ -1724,9 +1748,8 @@ window.examData = {
       "sourceOrdinal": 11,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "단항식의 계산",
       "originalCategory": "단항식의 계산",
       "standardCourse": "중2",
@@ -1734,19 +1757,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-EXPONENT_LAW",
       "subUnit": "단항식의 계산",
       "conceptClusterKey": "EXPONENT_LAW_COMPREHENSIVE_BOGI",
-      "problemTypeKey": "PT_M2_EXPONENT_LAW_BOGI_SELECT",
-      "templateKey": "TPL_M2_EXPONENT_BOGI_TRUE_SET",
+      "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+      "templateKey": "",
       "crossConceptKeys": [
         "CC_EXPONENT_LAWS",
-        "CC_REPEATED_ADDITION"
+        "CC_MONOMIAL_DIVISION"
       ],
       "conditionKeys": [
-        "COND_NONZERO_BASE",
+        "COND_NONZERO",
         "COND_NATURAL"
       ],
       "integrationPattern": "CASE_BRANCH",
@@ -1818,10 +1841,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q11-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q11-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q11",
       "metadata": {
         "sourceQid": 11,
@@ -1843,16 +1866,16 @@ window.examData = {
           "l4": "지수법칙과 단항식의 거듭제곱 종합"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_EXPONENT_LAW_BOGI_SELECT",
-          "templateKey": "TPL_M2_EXPONENT_BOGI_TRUE_SET",
+          "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+          "templateKey": "",
           "why": "지수법칙과 단항식의 거듭제곱에서 자주 틀리는 부호·지수 규칙을 <보기>로 점검하는 템플릿"
         },
         "crossConceptKeys": [
           "CC_EXPONENT_LAWS",
-          "CC_REPEATED_ADDITION"
+          "CC_MONOMIAL_DIVISION"
         ],
         "conditionKeys": [
-          "COND_NONZERO_BASE",
+          "COND_NONZERO",
           "COND_NATURAL"
         ],
         "integrationPattern": "CASE_BRANCH",
@@ -1860,7 +1883,6 @@ window.examData = {
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "지수법칙의 나눗셈(m=n, m<n), 같은 거듭제곱의 덧셈, 음수 부호와 거듭제곱의 결합을 종합 검증하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "거듭제곱",
@@ -1878,7 +1900,11 @@ window.examData = {
             "지수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "단항식의 계산",
+        "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+        "templateKey": ""
       }
     },
     {
@@ -1890,9 +1916,8 @@ window.examData = {
       "sourceOrdinal": 12,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 5.0,
-      "points": 5.0,
-      "level": "중",
+      "score": 5,
+      "points": 5,
       "category": "다항식의 계산",
       "originalCategory": "다항식의 계산",
       "standardCourse": "중2",
@@ -1900,20 +1925,20 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
       "subUnit": "다항식의 계산",
       "conceptClusterKey": "POLYNOMIAL_MIXED_OPERATIONS_AUDIT",
-      "problemTypeKey": "PT_M2_POLY_MIXED_OP_ERROR_FIND",
-      "templateKey": "TPL_M2_POLY_5CHOICES_CALC_AUDIT",
+      "problemTypeKey": "PT_M2_POLYNOMIAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_DISTRIBUTIVE_LAW",
-        "CC_LIKE_TERMS",
-        "CC_EXPONENT_LAWS"
+        "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL",
+        "CC_DISTRIBUTIVE_LAW_EXPANSION",
+        "CC_COMBINING_LIKE_TERMS"
       ],
       "conditionKeys": [
-        "COND_NONZERO_BASE"
+        "COND_NONZERO"
       ],
       "integrationPattern": "CASE_BRANCH",
       "difficultyBucket": 2,
@@ -1984,10 +2009,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q12-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q12-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q12",
       "metadata": {
         "sourceQid": 12,
@@ -2009,24 +2034,23 @@ window.examData = {
           "l4": "사칙연산이 혼합된 다항식의 계산"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_POLY_MIXED_OP_ERROR_FIND",
-          "templateKey": "TPL_M2_POLY_5CHOICES_CALC_AUDIT",
+          "problemTypeKey": "PT_M2_POLYNOMIAL",
+          "templateKey": "",
           "why": "단항식과 다항식의 여러 가지 혼합 계산식 중 계산 결과가 틀린 하나를 찾는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_DISTRIBUTIVE_LAW",
-          "CC_LIKE_TERMS",
-          "CC_EXPONENT_LAWS"
+          "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL",
+          "CC_DISTRIBUTIVE_LAW_EXPANSION",
+          "CC_COMBINING_LIKE_TERMS"
         ],
         "conditionKeys": [
-          "COND_NONZERO_BASE"
+          "COND_NONZERO"
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "단항식의 나눗셈, 다항식의 뺄셈, 단항식과 다항식의 혼합 계산, 중괄호·대괄호 정리, 분수형 다항식 부호 분배를 종합 점검하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "다항식",
@@ -2044,7 +2068,11 @@ window.examData = {
             "다항식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "다항식의 계산",
+        "problemTypeKey": "PT_M2_POLYNOMIAL",
+        "templateKey": ""
       }
     },
     {
@@ -2056,9 +2084,8 @@ window.examData = {
       "sourceOrdinal": 13,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "단항식의 계산",
       "originalCategory": "단항식의 계산",
       "standardCourse": "중2",
@@ -2066,20 +2093,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-EXPONENT_LAW",
       "subUnit": "단항식의 계산",
       "conceptClusterKey": "EXPONENT_LAW_NUMBER_OF_DIGITS_AND_DIGIT_SUM",
-      "problemTypeKey": "PT_M2_EXPONENT_DIGIT_COUNT_AND_SUM",
-      "templateKey": "TPL_M2_POWER_OF_10_DIGITS_SUM",
+      "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_POWER_OF_TEN_FACTORING",
-        "CC_DIGIT_COUNT"
+        "CC_EXPONENT_LAWS",
+        "CC_PLACE_VALUE"
       ],
       "conditionKeys": [
-        "COND_NATURAL",
-        "COND_EXPONENT"
+        "COND_NATURAL"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -2151,10 +2177,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q13-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q13-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q13",
       "metadata": {
         "sourceQid": 13,
@@ -2176,24 +2202,22 @@ window.examData = {
           "l4": "자릿수 구하기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_EXPONENT_DIGIT_COUNT_AND_SUM",
-          "templateKey": "TPL_M2_POWER_OF_10_DIGITS_SUM",
+          "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+          "templateKey": "",
           "why": "2^m * 5^n을 c * 10^k 꼴로 변형하여 자연수의 자릿수와 각 자리 숫자의 합을 구하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_POWER_OF_TEN_FACTORING",
-          "CC_DIGIT_COUNT"
+          "CC_EXPONENT_LAWS",
+          "CC_PLACE_VALUE"
         ],
         "conditionKeys": [
-          "COND_NATURAL",
-          "COND_EXPONENT"
+          "COND_NATURAL"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "2와 5의 지수를 작은 쪽(78)에 맞춰 10^78으로 묶어 자릿수와 각 자리 숫자의 합을 함께 구하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "거듭제곱",
@@ -2212,7 +2236,11 @@ window.examData = {
             "지수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "단항식의 계산",
+        "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+        "templateKey": ""
       }
     },
     {
@@ -2224,9 +2252,8 @@ window.examData = {
       "sourceOrdinal": 14,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "단항식의 계산",
       "originalCategory": "단항식의 계산",
       "standardCourse": "중2",
@@ -2234,19 +2261,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-EXPONENT_LAW",
       "subUnit": "단항식의 계산",
       "conceptClusterKey": "MONOMIAL_CONE_VOLUME_HEIGHT",
-      "problemTypeKey": "PT_M2_CONE_VOLUME_FIND_DIMENSION",
-      "templateKey": "TPL_M2_CONE_VOLUME_MONOMIAL_DIV",
+      "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+      "templateKey": "",
       "crossConceptKeys": [
         "CC_CONE_VOLUME",
-        "CC_EXPONENT_LAWS"
+        "CC_MONOMIAL_DIVISION"
       ],
       "conditionKeys": [
-        "COND_GEOMETRY_VOLUME"
+        "COND_POSITIVE"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -2312,16 +2339,16 @@ window.examData = {
         "exemptReason": "원뿔의 부피 공식과 단항식의 나눗셈으로 높이를 구하는 대수 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "원뿔 부피 공식 대입 및 단항식 나눗셈이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "solid-figure-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q14-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q14-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q14",
       "metadata": {
         "sourceQid": 14,
@@ -2343,23 +2370,22 @@ window.examData = {
           "l4": "단항식의 계산의 도형(부피)에의 활용"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_CONE_VOLUME_FIND_DIMENSION",
-          "templateKey": "TPL_M2_CONE_VOLUME_MONOMIAL_DIV",
+          "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+          "templateKey": "",
           "why": "원뿔의 부피 공식에 단항식을 대입하여 미지의 밑넓이 또는 높이를 구하는 템플릿"
         },
         "crossConceptKeys": [
           "CC_CONE_VOLUME",
-          "CC_EXPONENT_LAWS"
+          "CC_MONOMIAL_DIVISION"
         ],
         "conditionKeys": [
-          "COND_GEOMETRY_VOLUME"
+          "COND_POSITIVE"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "기출의 '높이와 부피가 주어질 때 밑넓이 구하기'에서 역할을 전환해 밑넓이와 부피로부터 원뿔의 높이를 구하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "넓이",
@@ -2378,7 +2404,11 @@ window.examData = {
             "부피"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "단항식의 계산",
+        "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q14-solution.svg",
       "solutionImageCaption": "입체의 밑면과 꼭짓점에서의 수직 높이를 구별"
@@ -2392,9 +2422,8 @@ window.examData = {
       "sourceOrdinal": 15,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 3.0,
-      "points": 3.0,
-      "level": "하",
+      "score": 3,
+      "points": 3,
       "category": "일차부등식",
       "originalCategory": "일차부등식",
       "standardCourse": "중2",
@@ -2402,18 +2431,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-02",
-      "standardUnit": "부등식과 연립방정식",
+      "standardUnit": "일차부등식",
       "standardUnitOrder": 2,
       "subUnitKey": "M2-02-LINEAR_INEQUALITY",
       "subUnit": "일차부등식",
       "conceptClusterKey": "REAL_LIFE_SIGN_TO_INEQUALITY",
-      "problemTypeKey": "PT_M2_TRAFFIC_SIGN_INEQUALITY",
-      "templateKey": "TPL_M2_LIMIT_SENTENCE_TO_INEQ",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_INEQUALITY_SYMBOLS"
+        "CC_INEQUALITY_IDENTIFICATION",
+        "CC_APPLIED_WORD_PROBLEMS"
       ],
       "conditionKeys": [
-        "COND_INEQUALITY"
+        "COND_INEQUALITY_CONSTRAINT"
       ],
       "integrationPattern": "NONE",
       "difficultyBucket": 1,
@@ -2481,10 +2511,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q15-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q15-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q15",
       "metadata": {
         "sourceQid": 15,
@@ -2506,22 +2536,22 @@ window.examData = {
           "l4": "부등식으로 나타내기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_TRAFFIC_SIGN_INEQUALITY",
-          "templateKey": "TPL_M2_LIMIT_SENTENCE_TO_INEQ",
+          "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+          "templateKey": "",
           "why": "교통 표지판이나 제한 기준 문장을 부등호로 변환하는 기본 템플릿"
         },
         "crossConceptKeys": [
-          "CC_INEQUALITY_SYMBOLS"
+          "CC_INEQUALITY_IDENTIFICATION",
+          "CC_APPLIED_WORD_PROBLEMS"
         ],
         "conditionKeys": [
-          "COND_INEQUALITY"
+          "COND_INEQUALITY_CONSTRAINT"
         ],
         "integrationPattern": "NONE",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "실생활 제한 표지판의 '초과할 수 없다(이하)' 표현을 부등호 기호로 바르게 나타내는 1단계 기본 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "부등식"
@@ -2536,7 +2566,11 @@ window.examData = {
             "부등식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "일차부등식",
+        "subUnit": "일차부등식",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+        "templateKey": ""
       }
     },
     {
@@ -2548,9 +2582,8 @@ window.examData = {
       "sourceOrdinal": 16,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "일차부등식",
       "originalCategory": "일차부등식",
       "standardCourse": "중2",
@@ -2558,16 +2591,16 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-02",
-      "standardUnit": "부등식과 연립방정식",
+      "standardUnit": "일차부등식",
       "standardUnitOrder": 2,
       "subUnitKey": "M2-02-LINEAR_INEQUALITY",
       "subUnit": "일차부등식",
       "conceptClusterKey": "LINEAR_INEQUALITY_FINITE_DOMAIN_SOLUTION_SUM",
-      "problemTypeKey": "PT_M2_INEQ_FINITE_SET_SUM",
-      "templateKey": "TPL_M2_LINEAR_INEQ_DOMAIN_SUM",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_SOLVING",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_INEQUALITY_SIGN_FLIP",
-        "CC_DISTRIBUTIVE_LAW"
+        "CC_LINEAR_INEQUALITY",
+        "CC_DIRECTION_OF_INEQUALITY"
       ],
       "conditionKeys": [
         "COND_INTEGER"
@@ -2636,16 +2669,16 @@ window.examData = {
         "exemptReason": "일차부등식을 풀어 주어진 정수 집합에서 해의 합을 구하는 대수 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "부등식 풀이와 원소 선별 합산이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "number-line-figure-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q16-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q16-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q16",
       "metadata": {
         "sourceQid": 16,
@@ -2667,13 +2700,13 @@ window.examData = {
           "l4": "주어진 범위에서 부등식의 해 구하기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_INEQ_FINITE_SET_SUM",
-          "templateKey": "TPL_M2_LINEAR_INEQ_DOMAIN_SUM",
+          "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_SOLVING",
+          "templateKey": "",
           "why": "미지수 x의 값의 후보가 유한개로 주어질 때 일차부등식의 해를 모두 찾아 더하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_INEQUALITY_SIGN_FLIP",
-          "CC_DISTRIBUTIVE_LAW"
+          "CC_LINEAR_INEQUALITY",
+          "CC_DIRECTION_OF_INEQUALITY"
         ],
         "conditionKeys": [
           "COND_INTEGER"
@@ -2683,7 +2716,6 @@ window.examData = {
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "괄호가 있는 일차부등식을 풀어 해의 범위를 구하고 주어진 유한개의 원소 중 해만 골라 합산하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "일차부등식",
@@ -2702,7 +2734,11 @@ window.examData = {
             "부등식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "일차부등식",
+        "subUnit": "일차부등식",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_SOLVING",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q16-solution.svg",
       "solutionImageCaption": "닫힌 경계를 포함해 여섯 후보 중 왼쪽의 세 값만 선택"
@@ -2716,9 +2752,8 @@ window.examData = {
       "sourceOrdinal": 17,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "하",
+      "score": 4,
+      "points": 4,
       "category": "일차부등식",
       "originalCategory": "일차부등식",
       "standardCourse": "중2",
@@ -2726,18 +2761,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-02",
-      "standardUnit": "부등식과 연립방정식",
+      "standardUnit": "일차부등식",
       "standardUnitOrder": 2,
       "subUnitKey": "M2-02-LINEAR_INEQUALITY",
       "subUnit": "일차부등식",
       "conceptClusterKey": "INEQUALITY_PROPERTY_DIRECTION_CHECK",
-      "problemTypeKey": "PT_M2_INEQUALITY_PROPERTY_FALSE_CHOICE",
-      "templateKey": "TPL_M2_INEQ_PROPERTY_5CHOICES",
+      "problemTypeKey": "PT_M2_INEQUALITY_PROPERTIES_TRUE_FALSE",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_INEQUALITY_SIGN_FLIP"
+        "CC_INEQUALITY_PROPERTIES",
+        "CC_DIRECTION_OF_INEQUALITY"
       ],
       "conditionKeys": [
-        "COND_INEQUALITY"
+        "COND_INEQUALITY_CONSTRAINT"
       ],
       "integrationPattern": "CASE_BRANCH",
       "difficultyBucket": 1,
@@ -2806,10 +2842,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q17-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q17-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q17",
       "metadata": {
         "sourceQid": 17,
@@ -2831,22 +2867,22 @@ window.examData = {
           "l4": "부등식의 성질"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_INEQUALITY_PROPERTY_FALSE_CHOICE",
-          "templateKey": "TPL_M2_INEQ_PROPERTY_5CHOICES",
+          "problemTypeKey": "PT_M2_INEQUALITY_PROPERTIES_TRUE_FALSE",
+          "templateKey": "",
           "why": "a <= b 조건에서 부등식의 성질을 적용했을 때 부등호 방향이 틀린 선지를 찾는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_INEQUALITY_SIGN_FLIP"
+          "CC_INEQUALITY_PROPERTIES",
+          "CC_DIRECTION_OF_INEQUALITY"
         ],
         "conditionKeys": [
-          "COND_INEQUALITY"
+          "COND_INEQUALITY_CONSTRAINT"
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "부등식의 양변에 음수를 곱할 때 부등호 방향이 바뀐다는 성질을 확인하는 1단계 기본 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "부등식"
@@ -2862,7 +2898,11 @@ window.examData = {
             "부등식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "일차부등식",
+        "subUnit": "일차부등식",
+        "problemTypeKey": "PT_M2_INEQUALITY_PROPERTIES_TRUE_FALSE",
+        "templateKey": ""
       }
     },
     {
@@ -2874,9 +2914,8 @@ window.examData = {
       "sourceOrdinal": 18,
       "type": "객관식",
       "questionType": "객관식",
-      "score": 4.0,
-      "points": 4.0,
-      "level": "중",
+      "score": 4,
+      "points": 4,
       "category": "일차부등식의 활용",
       "originalCategory": "일차부등식의 활용",
       "standardCourse": "중2",
@@ -2884,19 +2923,20 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-02",
-      "standardUnit": "부등식과 연립방정식",
+      "standardUnit": "일차부등식",
       "standardUnitOrder": 2,
       "subUnitKey": "M2-02-LINEAR_INEQUALITY_WORD",
       "subUnit": "일차부등식의 활용",
       "conceptClusterKey": "LINEAR_INEQUALITY_FAVORABLE_PURCHASE_COMPARISON",
-      "problemTypeKey": "PT_M2_INEQ_WORD_FAVORABLE_STORE",
-      "templateKey": "TPL_M2_STORE_COST_WITH_TRANSPORT_INEQ",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_COST_COMPARISON_MODELING"
+        "CC_APPLIED_WORD_PROBLEMS",
+        "CC_UNIT_PRICE"
       ],
       "conditionKeys": [
         "COND_NATURAL",
-        "COND_MINIMUM"
+        "COND_LOWER_BOUND"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -2962,16 +3002,16 @@ window.examData = {
         "exemptReason": "두 구매처의 총비용을 일차부등식으로 비교하는 문장제 대수 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "비용 부등식 수립과 최소 자연수 도출이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "piecewise-polynomial-spike-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q18-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q18-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q18",
       "metadata": {
         "sourceQid": 18,
@@ -2993,23 +3033,23 @@ window.examData = {
           "l4": "유리한 방법을 선택하는 문제"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_INEQ_WORD_FAVORABLE_STORE",
-          "templateKey": "TPL_M2_STORE_COST_WITH_TRANSPORT_INEQ",
+          "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+          "templateKey": "",
           "why": "교통비가 드는 할인 매장과 동네 매장의 총비용을 일차부등식으로 비교해 유리해지는 최소 개수를 구하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_COST_COMPARISON_MODELING"
+          "CC_APPLIED_WORD_PROBLEMS",
+          "CC_UNIT_PRICE"
         ],
         "conditionKeys": [
           "COND_NATURAL",
-          "COND_MINIMUM"
+          "COND_LOWER_BOUND"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "단가 차이와 왕복 교통비를 고려해 총비용 비교 일차부등식을 세우고 최소 구매 수량을 구하는 2단계 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "일차부등식",
@@ -3028,10 +3068,14 @@ window.examData = {
             "부등식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "일차부등식",
+        "subUnit": "일차부등식의 활용",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q18-solution.svg",
-      "solutionImageCaption": "비용 직선의 순서가 네 권과 다섯 권 사이에서 바뀜"
+      "solutionImageCaption": "비용 직선의 교점이 x=30/7이므로 네 권과 다섯 권 사이에서 대소가 바뀐다."
     },
     {
       "id": 19,
@@ -3042,9 +3086,8 @@ window.examData = {
       "sourceOrdinal": 19,
       "type": "서술형",
       "questionType": "서술형",
-      "score": 5.0,
-      "points": 5.0,
-      "level": "중",
+      "score": 5,
+      "points": 5,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -3052,19 +3095,20 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "REPEATING_DECIMAL_COMPLEMENT_COUNTING",
-      "problemTypeKey": "PT_M2_REPEATING_DECIMAL_COUNT_TWO_DIGIT",
-      "templateKey": "TPL_M2_COMPLEMENT_COUNT_REPEATING_FRACTION",
+      "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
         "CC_PRIME_FACTORIZATION",
-        "CC_LCM_MULTIPLE"
+        "CC_NUMBER_DIVISOR_MULTIPLE"
       ],
       "conditionKeys": [
-        "COND_NATURAL"
+        "COND_NATURAL",
+        "COND_DIVISIBILITY"
       ],
       "integrationPattern": "MULTI_CONSTRAINT",
       "difficultyBucket": 3,
@@ -3123,16 +3167,16 @@ window.examData = {
         "exemptReason": "분모의 소인수분해와 배수의 개수를 세는 순수 대수 서술형 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "조건 (가) 개수, 유한소수 조건 개수, 차집합 개수 도출이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "number-line-figure-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q19-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q19-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q19",
       "metadata": {
         "sourceQid": 19,
@@ -3154,23 +3198,23 @@ window.examData = {
           "l4": "순환소수가 되도록 하는 미지수의 개수"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_REPEATING_DECIMAL_COUNT_TWO_DIGIT",
-          "templateKey": "TPL_M2_COMPLEMENT_COUNT_REPEATING_FRACTION",
+          "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+          "templateKey": "",
           "why": "특정 배수인 두 자리 자연수 중 주어진 분수를 순환소수가 되게 하는 미지수의 개수를 유한소수 여사건으로 구하는 서술형 템플릿"
         },
         "crossConceptKeys": [
           "CC_PRIME_FACTORIZATION",
-          "CC_LCM_MULTIPLE"
+          "CC_NUMBER_DIVISOR_MULTIPLE"
         ],
         "conditionKeys": [
-          "COND_NATURAL"
+          "COND_NATURAL",
+          "COND_DIVISIBILITY"
         ],
         "integrationPattern": "MULTI_CONSTRAINT",
         "difficultyBucket": 3,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "전체 조건(5의 배수인 두 자리 자연수)의 개수에서 유한소수가 되는 공배수(15의 배수)의 개수를 여사건으로 빼서 순환소수 개수를 구하는 3단계 발전 서술형 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "분수",
@@ -3188,7 +3232,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q19-solution.svg",
       "solutionImageCaption": "x를 5로 나눈 눈금에서 3의 배수인 여섯 후보를 제외"
@@ -3202,9 +3250,8 @@ window.examData = {
       "sourceOrdinal": 20,
       "type": "서술형",
       "questionType": "서술형",
-      "score": 5.0,
-      "points": 5.0,
-      "level": "중",
+      "score": 5,
+      "points": 5,
       "category": "일차부등식",
       "originalCategory": "일차부등식",
       "standardCourse": "중2",
@@ -3212,20 +3259,20 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-02",
-      "standardUnit": "부등식과 연립방정식",
+      "standardUnit": "일차부등식",
       "standardUnitOrder": 2,
       "subUnitKey": "M2-02-LINEAR_INEQUALITY",
       "subUnit": "일차부등식",
       "conceptClusterKey": "LINEAR_INEQUALITY_SOLUTION_COUNT_PARAMETER_RANGE",
-      "problemTypeKey": "PT_M2_INEQ_GIVEN_SOLUTION_COUNT_PARAM_RANGE",
-      "templateKey": "TPL_M2_INEQ_FINITE_DOMAIN_BOUNDARY_RANGE",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_BOUNDARY_INCLUSION_ANALYSIS",
-        "CC_INEQUALITY_SIGN_FLIP"
+        "CC_BOUNDARY_VALUE_ANALYSIS",
+        "CC_LINEAR_INEQUALITY_BOUND"
       ],
       "conditionKeys": [
-        "COND_CONSTANT",
-        "COND_INTEGER"
+        "COND_INTEGER",
+        "COND_INEQUALITY_CONSTRAINT"
       ],
       "integrationPattern": "MULTI_CONSTRAINT",
       "difficultyBucket": 3,
@@ -3285,16 +3332,16 @@ window.examData = {
         "exemptReason": "유한 정의역에서 일차부등식의 해의 개수로 상수의 범위를 구하는 대수 서술형 문항"
       },
       "solutionPlan": {
-        "status": "EXEMPT",
-        "exemptReason": "경계값 등호 판정 및 부등식 변형 과정이 수식으로 완결됨"
+        "status": "ACTIVE",
+        "capability": "number-line-figure-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q20-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q20-solution.plan.json",
-      "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q20",
       "metadata": {
         "sourceQid": 20,
@@ -3316,24 +3363,23 @@ window.examData = {
           "l4": "해의 개수가 주어질 때 미지수의 값의 범위 구하기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_INEQ_GIVEN_SOLUTION_COUNT_PARAM_RANGE",
-          "templateKey": "TPL_M2_INEQ_FINITE_DOMAIN_BOUNDARY_RANGE",
+          "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+          "templateKey": "",
           "why": "주어진 정수 후보 중 일차부등식을 참이 되게 하는 x의 개수가 정해질 때 상수 n의 값의 범위를 구하는 서술형 템플릿"
         },
         "crossConceptKeys": [
-          "CC_BOUNDARY_INCLUSION_ANALYSIS",
-          "CC_INEQUALITY_SIGN_FLIP"
+          "CC_BOUNDARY_VALUE_ANALYSIS",
+          "CC_LINEAR_INEQUALITY_BOUND"
         ],
         "conditionKeys": [
-          "COND_CONSTANT",
-          "COND_INTEGER"
+          "COND_INTEGER",
+          "COND_INEQUALITY_CONSTRAINT"
         ],
         "integrationPattern": "MULTI_CONSTRAINT",
         "difficultyBucket": 3,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "일차부등식의 해가 x > 1-n 꼴(큰 쪽 영역)이 되도록 방향을 전환하고 경계값의 등호 포함 여부를 따져 n의 범위를 구하는 3단계 발전 서술형 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "일차부등식",
@@ -3352,7 +3398,11 @@ window.examData = {
             "부등식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "일차부등식",
+        "subUnit": "일차부등식",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q20-solution.svg",
       "solutionImageCaption": "x>t에서 큰 세 후보만 남는 경계값 t의 범위"
@@ -3366,9 +3416,8 @@ window.examData = {
       "sourceOrdinal": 21,
       "type": "서술형",
       "questionType": "서술형",
-      "score": 7.0,
-      "points": 7.0,
-      "level": "중",
+      "score": 7,
+      "points": 7,
       "category": "유리수와 순환소수",
       "originalCategory": "유리수와 순환소수",
       "standardCourse": "중2",
@@ -3376,16 +3425,16 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-REPEATING_DECIMAL",
       "subUnit": "유리수와 순환소수",
       "conceptClusterKey": "REPEATING_VS_TERMINATING_MULTIPLICATION_DIFF",
-      "problemTypeKey": "PT_M2_REPEATING_MULT_MISTAKE_DIFF",
-      "templateKey": "TPL_M2_REPEATING_VS_DECIMAL_EQ",
+      "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_FRACTION_TO_DECIMAL",
-        "CC_LINEAR_EQUATION"
+        "CC_CYCLIC_DECIMAL",
+        "CC_ERROR_CORRECTION"
       ],
       "conditionKeys": [
         "COND_NATURAL"
@@ -3453,10 +3502,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q21-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q21-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q21",
       "metadata": {
         "sourceQid": 21,
@@ -3478,13 +3527,13 @@ window.examData = {
           "l4": "순환소수의 사칙연산 활용"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_REPEATING_MULT_MISTAKE_DIFF",
-          "templateKey": "TPL_M2_REPEATING_VS_DECIMAL_EQ",
+          "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+          "templateKey": "",
           "why": "순환소수를 곱해야 할 것을 유한소수를 곱해 생긴 차로부터 원래 자연수를 구하는 서술형 템플릿"
         },
         "crossConceptKeys": [
-          "CC_FRACTION_TO_DECIMAL",
-          "CC_LINEAR_EQUATION"
+          "CC_CYCLIC_DECIMAL",
+          "CC_ERROR_CORRECTION"
         ],
         "conditionKeys": [
           "COND_NATURAL"
@@ -3494,7 +3543,6 @@ window.examData = {
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "순환소수와 유한소수를 각각 기약분수로 바꾼 뒤 어떤 자연수 x를 곱한 두 값의 차로 일차방정식을 세워 푸는 2단계 서술형 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "순환소수",
@@ -3512,7 +3560,11 @@ window.examData = {
             "소수"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "유리수와 순환소수",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": ""
       }
     },
     {
@@ -3524,9 +3576,8 @@ window.examData = {
       "sourceOrdinal": 22,
       "type": "서술형",
       "questionType": "서술형",
-      "score": 7.0,
-      "points": 7.0,
-      "level": "중",
+      "score": 7,
+      "points": 7,
       "category": "다항식의 계산",
       "originalCategory": "다항식의 계산",
       "standardCourse": "중2",
@@ -3534,19 +3585,19 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-01",
-      "standardUnit": "수와 식의 계산",
+      "standardUnit": "수와 식",
       "standardUnitOrder": 1,
       "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
       "subUnit": "다항식의 계산",
       "conceptClusterKey": "POLYNOMIAL_ADD_SUBTRACT_MISTAKE_RECOVERY",
-      "problemTypeKey": "PT_M2_POLY_ADD_SUB_MISTAKE_DESCRIPTIVE",
-      "templateKey": "TPL_M2_POLY_RECOVER_A_AND_CORRECT_OP",
+      "problemTypeKey": "PT_M2_POLYNOMIAL_ADDITION_SUBTRACTION_CORRECTION",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_INVERSE_OPERATION",
-        "CC_LIKE_TERMS"
+        "CC_POLYNOMIAL_ADDITION_SUBTRACTION",
+        "CC_ERROR_CORRECTION"
       ],
       "conditionKeys": [
-        "COND_POLYNOMIAL"
+        "COND_POLYNOMIAL_DEGREE_ONE"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 2,
@@ -3610,10 +3661,10 @@ window.examData = {
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q22-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q22-solution.plan.json",
       "imageStatus": "not_required",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q22",
       "metadata": {
         "sourceQid": 22,
@@ -3635,23 +3686,22 @@ window.examData = {
           "l4": "바르게 계산한 식 구하기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_POLY_ADD_SUB_MISTAKE_DESCRIPTIVE",
-          "templateKey": "TPL_M2_POLY_RECOVER_A_AND_CORRECT_OP",
+          "problemTypeKey": "PT_M2_POLYNOMIAL_ADDITION_SUBTRACTION_CORRECTION",
+          "templateKey": "",
           "why": "다항식의 덧셈·뺄셈을 잘못 적용한 식으로부터 원래 식 A를 구하고 바르게 계산한 식을 서술하는 템플릿"
         },
         "crossConceptKeys": [
-          "CC_INVERSE_OPERATION",
-          "CC_LIKE_TERMS"
+          "CC_POLYNOMIAL_ADDITION_SUBTRACTION",
+          "CC_ERROR_CORRECTION"
         ],
         "conditionKeys": [
-          "COND_POLYNOMIAL"
+          "COND_POLYNOMIAL_DEGREE_ONE"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 2,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "기출의 '빼야 할 것을 더함'을 '더해야 할 것을 뺌'으로 전환하여 어떤 다항식 A를 복원하고 바르게 계산한 이차식을 구하는 2단계 서술형 문항",
-        "level": "중",
         "item4slot": {
           "given": [
             "다항식",
@@ -3668,7 +3718,11 @@ window.examData = {
             "다항식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "수와 식",
+        "subUnit": "다항식의 계산",
+        "problemTypeKey": "PT_M2_POLYNOMIAL_ADDITION_SUBTRACTION_CORRECTION",
+        "templateKey": ""
       }
     },
     {
@@ -3680,9 +3734,8 @@ window.examData = {
       "sourceOrdinal": 23,
       "type": "서술형",
       "questionType": "서술형",
-      "score": 6.0,
-      "points": 6.0,
-      "level": "하",
+      "score": 6,
+      "points": 6,
       "category": "일차부등식",
       "originalCategory": "일차부등식",
       "standardCourse": "중2",
@@ -3690,19 +3743,20 @@ window.examData = {
       "curriculum": "2015",
       "curriculumKey": "2015",
       "standardUnitKey": "M2-02",
-      "standardUnit": "부등식과 연립방정식",
+      "standardUnit": "일차부등식",
       "standardUnitOrder": 2,
       "subUnitKey": "M2-02-LINEAR_INEQUALITY",
       "subUnit": "일차부등식",
       "conceptClusterKey": "LINEAR_INEQUALITY_SOLVE_AND_GRAPH_NUMBER_LINE",
-      "problemTypeKey": "PT_M2_LINEAR_INEQ_SOLVE_AND_NUMBER_LINE",
-      "templateKey": "TPL_M2_INEQ_SOLVE_DRAW_NUMBER_LINE",
+      "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_SOLVING",
+      "templateKey": "",
       "crossConceptKeys": [
-        "CC_INEQUALITY_SIGN_FLIP",
-        "CC_NUMBER_LINE_REPRESENTATION"
+        "CC_LINEAR_INEQUALITY",
+        "CC_DIRECTION_OF_INEQUALITY",
+        "CC_NUMBER_LINE"
       ],
       "conditionKeys": [
-        "COND_INEQUALITY"
+        "COND_INEQUALITY_CONSTRAINT"
       ],
       "integrationPattern": "SEQUENTIAL",
       "difficultyBucket": 1,
@@ -3760,37 +3814,16 @@ window.examData = {
         "exemptReason": "발문은 일차부등식 수식만 제시되는 서술형 문항"
       },
       "solutionPlan": {
-        "status": "ENGINE_CAPABILITY_PENDING",
-        "visualType": "number_line",
-        "reason": "해설에서 일차부등식의 해 x <= 2를 수직선 위에 나타내는 도식(경계점 2 채움 원 및 왼쪽 화살표 영역)",
-        "visualSpec": {
-          "range": [
-            -2,
-            5
-          ],
-          "ticks": [
-            -1,
-            0,
-            1,
-            2,
-            3,
-            4
-          ],
-          "boundaryPoint": {
-            "x": 2,
-            "inclusive": true,
-            "label": "2"
-          },
-          "direction": "left"
-        }
+        "status": "ACTIVE",
+        "capability": "number-line-figure-v1"
       },
       "problemPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q23-problem.plan.json",
       "solutionPlanRef": "archive/exams/similar/middle/m2/1mid/25_왕운중_1학기_중간_중2_유사2_plans/q23-solution.plan.json",
-      "imageStatus": "pending_engine",
-      "reviewStatus": "UNREVIEWED",
-      "solutionStatus": "created",
+      "imageStatus": "solution_svg_ready",
+      "reviewStatus": "INDEPENDENTLY_REVIEWED",
+      "solutionStatus": "INDEPENDENTLY_REVIEWED",
       "answerStatus": "verified",
-      "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
+      "pipelineState": "INDEPENDENT_REVIEW_PASS",
       "sourceIdentityKey": "25_왕운중_1학기_중간_중2_기출:q23",
       "metadata": {
         "sourceQid": 23,
@@ -3812,23 +3845,23 @@ window.examData = {
           "l4": "일차부등식의 해를 수직선 위에 나타내기"
         },
         "ptTplCandidate": {
-          "problemTypeKey": "PT_M2_LINEAR_INEQ_SOLVE_AND_NUMBER_LINE",
-          "templateKey": "TPL_M2_INEQ_SOLVE_DRAW_NUMBER_LINE",
+          "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_SOLVING",
+          "templateKey": "",
           "why": "일차부등식을 풀고 그 해를 수직선 위에 나타내는 기본 서술형 템플릿"
         },
         "crossConceptKeys": [
-          "CC_INEQUALITY_SIGN_FLIP",
-          "CC_NUMBER_LINE_REPRESENTATION"
+          "CC_LINEAR_INEQUALITY",
+          "CC_DIRECTION_OF_INEQUALITY",
+          "CC_NUMBER_LINE"
         ],
         "conditionKeys": [
-          "COND_INEQUALITY"
+          "COND_INEQUALITY_CONSTRAINT"
         ],
         "integrationPattern": "SEQUENTIAL",
         "difficultyBucket": 1,
         "difficultyConfidence": "high",
         "difficultyBoundaryFlag": "NONE",
         "difficultyReason": "일차부등식을 이항하고 음수 계수로 나누어 해를 구한 뒤 수직선 위에 경계점과 방향을 바르게 나타내는 1단계 서술형 문항",
-        "level": "하",
         "item4slot": {
           "given": [
             "일차부등식"
@@ -3845,7 +3878,11 @@ window.examData = {
             "부등식"
           ]
         },
-        "hold": ""
+        "hold": "",
+        "standardUnit": "일차부등식",
+        "subUnit": "일차부등식",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_SOLVING",
+        "templateKey": ""
       },
       "solutionImage": "assets/images/25_왕운중_1학기_중간_중2_유사2/q23-solution.svg",
       "solutionImageCaption": "2를 포함하고 왼쪽으로 이어지는 해의 수직선"
