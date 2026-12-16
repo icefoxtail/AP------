@@ -34780,7 +34780,7 @@ window.mainDB = {
       "examType": "mid",
       "subject": "대수",
       "contentType": "기출",
-      "qCount": 5,
+      "qCount": 24,
       "rangeStartUnitKey": "H22-A-01",
       "rangeStartUnit": "지수와 로그",
       "rangeStartUnitOrder": 1,
