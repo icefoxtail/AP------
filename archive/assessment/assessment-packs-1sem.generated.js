@@ -58657,13 +58657,13 @@
         {
           "id": 7,
           "level": "중",
-          "content": "$a>0, a\\ne 1$이고 $\\sqrt[3]{a^2} = \\sqrt{a\\sqrt[3]{a^m}}$일 때, 상수 $m$의 값은? [3.5점]",
+          "content": "$a>0$, $a\\ne1$이고 $\\sqrt[3]{a^2}=\\sqrt{a\\sqrt[3]{a^m}}$일 때, 상수 $m$의 값은? [3.5점]",
           "choices": [
-            "$\\frac{5}{2}$",
-            "3",
-            "2",
-            "1",
-            "$\\frac{3}{2}$"
+            "$\\dfrac52$",
+            "$3$",
+            "$2$",
+            "$1$",
+            "$\\dfrac32$"
           ],
           "answer": "④",
           "category": "지수법칙",
@@ -58686,7 +58686,7 @@
             "지수와 로그"
           ],
           "wide": false,
-          "solution": "<b>[Logical Anchor]</b> 거듭제곱근의 성질을 지수 법칙으로 변환하여 밑을 통일한 뒤 지수를 비교함.\\n주어진 식의 좌변과 우변을 유리수 지수 형태로 변형함.\\n$i) 좌변:  \\sqrt[3]{a^2} = a^{\\frac{2}{3}}$\\n$ii) 우변:  \\sqrt{a\\sqrt[3]{a^m}} = (a \\cdot a^{\\frac{m}{3}})^{\\frac{1}{2}} = (a^{1 + \\frac{m}{3}})^{\\frac{1}{2}}$\\n지수 법칙 $(a^n)^m = a^{nm}$을 적용하여 우변을 정리함.\\n$\\implies a^{(\\frac{3+m}{3}) \\cdot \\frac{1}{2}} = a^{\\frac{3+m}{6}}$\\n$\\because$ 밑 $a$가 양수이고 $1$이 아니므로, 등식이 성립하려면 지수가 동일해야 함.\\n$\\implies \\frac{2}{3} = \\frac{3+m}{6}$\\n양변에 $6$을 곱하여 일차방정식을 해결함.\\n$4 = 3 + m \\implies m = 1$\\n$\\therefore 1$",
+          "solution": "두 변을 밑이 $a$인 거듭제곱으로 나타내면 $a^{2/3}=a^{(3+m)/6}$이다. $a>0$, $a\\ne1$이므로 지수가 같아야 한다. 따라서 $4=3+m$에서 $m=1$이다.",
           "unitKey": "H2-MATH1-01",
           "_sourceTitle": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수",
           "_sourceFile": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js",
@@ -59013,7 +59013,7 @@
         {
           "id": 16,
           "level": "상",
-          "content": "1이 아닌 두 양수 $m, n$와 두 실수 $x, y$에 대하여 다음 두 조건이 성립할 때, $\\log_m(x^2y+xy^2)$의 값을 구하시오. <div class='box'>(가) $xy$의 $n$제곱근 중 실수인 것은 $m^3$이다.<br>(나) $n^{x+y}$의 제곱근 중 양수인 것은 $n^{\\frac{m}{2}}$이다.</div> [4.2점]",
+          "content": "$1$이 아닌 양수 $m$, $2$ 이상의 자연수 $n$과 두 실수 $x,y$에 대하여 다음 두 조건이 성립할 때, $\\log_m(x^2y+xy^2)$을 $m$ 또는 $n$으로 나타내면?\n<div class=\"box\">(가) $m^3$은 $xy$의 $n$제곱근이다.<br>(나) $n^{x+y}$의 양의 제곱근은 $n^{m/2}$이다.</div> [4.2점]",
           "choices": [
             "$3n+1$",
             "$m+n+2$",
@@ -59042,7 +59042,7 @@
             "지수와 로그"
           ],
           "wide": false,
-          "solution": "(가)에서 $m^3$이 $xy$의 $n$제곱근이므로\n$$(m^3)^n=xy \\quad \\therefore xy=m^{3n}$$\n(나)에서 $n^{\\frac{m}{2}}$는 $n^{x+y}>0$의 양의 제곱근이므로\n$$\\left(n^{\\frac{m}{2}}\\right)^2=n^{x+y} \\quad \\therefore n^m=n^{x+y}$$\n$n>0$, $n\\ne1$이므로 $x+y=m$이다.\n구하는 식은\n$$\\log_m(x^2y+xy^2)=\\log_m(xy(x+y))=\\log_m(m^{3n}\\cdot m)=\\log_m m^{3n+1}=3n+1$$\n따라서 정답은 ①이다.",
+          "solution": "(가)에서 $xy=(m^3)^n=m^{3n}$이다. (나)에서 $n^{x+y}=(n^{m/2})^2=n^m$이므로 $x+y=m$이다.\n따라서 $\\log_m(x^2y+xy^2)=\\log_m\\{xy(x+y)\\}=\\log_m m^{3n+1}=3n+1$이다.",
           "unitKey": "H2-MATH1-01",
           "_sourceTitle": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수",
           "_sourceFile": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js",
@@ -59903,15 +59903,9 @@
         {
           "id": 16,
           "level": "상",
-          "content": "[서술형3] $(\\log_3 x)^2 - 2\\log_3 x + k = 0$의 한 근이 $3x^2-4x+1=0$의 두 근 사이에 있을 때, 로그방정식 $(\\log_3 x)^2-2\\log_3 x+k=0$의 두 근의 곱과 상수 $k$의 범위를 구하시오. [5점]",
-          "choices": [
-            " ",
-            " ",
-            " ",
-            " ",
-            " "
-          ],
-          "answer": "9, -3 < k < 0",
+          "content": "[서술형 3] $x$에 대한 방정식 $(\\log_3 x)^2-2\\log_3 x+k=0$의 한 근이 이차방정식 $3x^2-4x+1=0$의 두 근 사이에 있을 때, 로그방정식의 두 근의 곱과 상수 $k$의 범위를 구하는 과정을 서술하시오. [5점]",
+          "choices": [],
+          "answer": "두 근의 곱은 $9$, $-3<k<0$",
           "category": "로그방정식의 근의 분리",
           "originalCategory": "로그방정식의 근의 분리",
           "standardCourse": "고12 수학Ⅰ",
@@ -59932,7 +59926,7 @@
             "지수함수와 로그함수"
           ],
           "wide": false,
-          "solution": "[키포인트] 기준 이차방정식의 두 근과 구하려는 로그방정식의 두 근을 구별한다.\n기준 이차방정식은\n$3x^2-4x+1=(3x-1)(x-1)=0$이므로 두 근은 $\\frac13,1$이다.\n로그방정식에서 $t=\\log_3x$라 두면 $t^2-2t+k=0$이다.\n한 근이 $\\frac13<x<1$에 있으므로 해당하는 $t$는 $-1<t<0$이다.\n치환방정식의 두 근을 $t_1,t_2$, 원래 로그방정식의 두 근을 $x_1,x_2$라 하면\n$t_1+t_2=2$이고 $x_1=3^{t_1}$, $x_2=3^{t_2}$이다.\n따라서 $x_1x_2=3^{t_1+t_2}=\\boxed9$이다.\n한편 $F(t)=t^2-2t+k$의 그래프는 축 $t=1$의 왼쪽에서 감소한다.\n따라서 $(-1,0)$에 한 근이 있을 조건은 $F(-1)>0$이고 $F(0)<0$이다.\n$F(-1)=k+3$, $F(0)=k$이므로\n$k+3>0$, $k<0$, 즉 $\\boxed{-3<k<0}$이다.",
+          "solution": "$3x^2-4x+1=(3x-1)(x-1)$이므로 로그방정식의 한 근은 $1/3<x<1$을 만족한다.\n$t=\\log_3x$라 하면 $t^2-2t+k=0$의 한 근은 $-1<t<0$이다. 이때 $1<1-t<2$이므로 $k=1-(1-t)^2$에서 $-3<k<0$이다. 역으로 이 범위에서 $t=1-\\sqrt{1-k}$는 $-1$과 $0$ 사이에 있다.\n두 근을 $t_1,t_2$라 하면 $t_1+t_2=2$이므로 원래 방정식의 두 근의 곱은 $3^{t_1}3^{t_2}=3^2=9$이다.",
           "unitKey": "H2-MATH1-02",
           "_sourceTitle": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수",
           "_sourceFile": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js",
@@ -59940,22 +59934,18 @@
           "_qKey": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js_5",
           "_assessmentSkill": "조건해석",
           "_assessmentQualityScore": 100,
-          "_assessmentPackId": "SUB_1SEM_H2_MATH1_02_20",
-          "solutionImage": "assets/images/23_중앙여고_1학기_중간_고2_대수/q5-solution.svg",
-          "solutionImageAlt": "해설 그림: 아래로 볼록한 포물선이 있고 t=−1에서의 점 A는 가로축 위쪽에, t=0에서의 점 B는 가로축 아래쪽에 있다. 두 점의 좌표가 표시되어 있다.",
-          "solutionImageCaption": "예시k=−1의치환함수F(t)=t²−2t+k를그렸다.기준방정식근1/3,1사이의x는−1<t<0에대응한다.이구간에근이있으려면F(−1)>0,F(0)<0이므로−3<k<0이다.원래로그방정식의두근곱은3^(t1+t2)=9이다.",
-          "solutionImageSize": "full"
+          "_assessmentPackId": "SUB_1SEM_H2_MATH1_02_20"
         },
         {
           "id": 17,
           "level": "상",
           "content": "$x > 0$에서 부등식 $x^{\\log_2 x} \\ge kx^2$이 항상 성립하도록 하는 양수 $k$의 범위는? [4.1점]",
           "choices": [
-            "$0 < k \\le \\frac{1}{2}$",
-            "32",
-            "$0 < k \\le \\frac{1}{4}$",
-            "$0 < k \\le \\frac{1}{5}$",
-            "$0 < k \\le \\frac{1}{6}$"
+            "$0<k\\le\\dfrac12$",
+            "$0<k\\le\\dfrac13$",
+            "$0<k\\le\\dfrac14$",
+            "$0<k\\le\\dfrac15$",
+            "$0<k\\le\\dfrac16$"
           ],
           "answer": "①",
           "category": "로그부등식의 활용",
@@ -59978,7 +59968,7 @@
             "지수함수와 로그함수"
           ],
           "wide": false,
-          "solution": "<b>[Logical Anchor]</b> 지수에 로그가 포함된 부등식은 양변에 로그를 취하여 이차부등식의 판별식 문제로 전환함.\\n지수의 밑이 $2$인 로그가 있으므로 양변에 밑이 $2$인 로그를 취함.\\n$\\log_2 (x^{\\log_2 x}) \\ge \\log_2 (kx^2)$\\n$\\implies (\\log_2 x) \\cdot (\\log_2 x) \\ge \\log_2 k + 2\\log_2 x$\\n$i) 치환 및 식 정리: $\\n$\\log_2 x = t$라 치환함. $x > 0$일 때 $t$는 모든 실수를 가짐.\\n$t^2 \\ge \\log_2 k + 2t$\\n$\\implies t^2 - 2t - \\log_2 k \\ge 0 \\quad \\cdots (*)$\\n$ii) 항상 성립할 조건 분석: $\\n모든 실수 $t$에 대해 $(*)$이 성립하려면, 이차함수의 그래프가 $t$축과 만나지 않거나 접해야 함.\\n$\\implies$ 판별식 $D \\le 0$ 이어야 함.\\n$\\frac{D}{4} = (-1)^2 - 1 \\cdot (-\\log_2 k) \\le 0$\\n$1 + \\log_2 k \\le 0 \\implies \\log_2 k \\le -1$\\n$iii)  k  의 범위 산출: $\\n$\\log_2 k \\le \\log_2 2^{-1} \\implies k \\le \\frac{1}{2}$\\n조건에서 $k$는 양수이므로,\\n$\\therefore 0 < k \\le \\frac{1}{2}$",
+          "solution": "$t=\\log_2x$라 하면 $x=2^t$이고 $t$는 모든 실숫값을 갖는다. 양변을 양수 $x^2$으로 나누면 $k\\le 2^{t^2-2t}=2^{(t-1)^2-1}$이다.\n우변은 $t=1$일 때 최솟값 $1/2$을 갖는다. 따라서 모든 $x>0$에서 성립하려면 $0<k\\le\\dfrac12$이다.",
           "unitKey": "H2-MATH1-02",
           "_sourceTitle": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수",
           "_sourceFile": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js",
@@ -59986,11 +59976,7 @@
           "_qKey": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js_4",
           "_assessmentSkill": "자료해석",
           "_assessmentQualityScore": 100,
-          "_assessmentPackId": "SUB_1SEM_H2_MATH1_02_20",
-          "solutionImage": "assets/images/23_중앙여고_1학기_중간_고2_대수/q4-solution-v2.svg",
-          "solutionImageAlt": "해설 그림: 아래로 볼록한 포물선이 가로축에 꼭짓점 V에서 접해 있고, V의 좌표가 표시되어 있다. 포물선의 나머지 부분은 모두 가로축 위쪽에 있다.",
-          "solutionImageCaption": "양변에 밑이 2인 로그를 취하고 t=log₂x로 두면 t²−2t−log₂k≥0이 모든 실수 t에서 성립해야 한다. h는 그 이차식의 경계 예 k=1/2일 때 h(t)=t²−2t+1의 그래프로 꼭짓점 V(1, 0)에서 t축에 접한다. 포물선이 t축 아래로 내려가지 않으려면 t축과 만나지 않거나 접해야 하므로 D/4=1+log₂k≤0이다. 따라서 0<k≤1/2이고 답은 ①이다.",
-          "solutionImageSize": "full"
+          "_assessmentPackId": "SUB_1SEM_H2_MATH1_02_20"
         },
         {
           "id": 18,
