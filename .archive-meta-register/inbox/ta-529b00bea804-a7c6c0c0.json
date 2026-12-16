@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-529b00bea804-a7c6c0c0",
+  "examUid": "25_연향중_2학기_기말_중1_기출",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/2final/25_연향중_2학기_기말_중1_기출.js",
+  "expectedSourceBlobSha1": "6ff4c131ba9244c51f75a4d5bbebae49531b3721",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-529b00bea804-a7c6c0c0.type-ledger.json",
+        "sha256": "d10228d279c179f130f17d56a305b1e52a20495a76270a53986a93af3c332716"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_53311861e37719615dc603db64c1ff8a413a01daec5580b8b0a5a129b9f5afbf",
+      "sourceOrdinal": 2,
+      "before": {
+        "problemTypeKey": "PT_M1_STRAIGHT_ANGLE_PARTITION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_STRAIGHT_ANGLE_PARTITION",
+        "templateKey": "TPL_M1_STRAIGHT_ANGLE_PARTITION_COMPARE"
+      },
+      "rationale": "한 직선 위 이웃한 두 각의 합이 180도인 점을 이용하여 각의 크기를 구하고 비교한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "fc1381224b8f340563646abf0c876eadcd9f076d94130008916e68527752853b",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-529b00bea804-a7c6c0c0.type-ledger.json",
+          "sha256": "d10228d279c179f130f17d56a305b1e52a20495a76270a53986a93af3c332716"
+        }
+      ]
+    }
+  ]
+}

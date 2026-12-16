@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "tr-87d66a57ee2d-394877bb",
+  "examUid": "23_신흥중_2학기_중간_중1_유사2",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/2mid/23_신흥중_2학기_중간_중1_유사2.js",
+  "expectedSourceBlobSha1": "b92220ade9ef56bcabd8824bd3a99225e1a6d9e9",
+  "expectedQuestionCount": 26,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "f10fd633326963b47041752cfa40ba9a0ba8fa4d",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/draftpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-87d66a57ee2d-394877bb.type-ledger.json",
+        "sha256": "e6cc8d489bf1343b772b879cc95d21b847076d0b219429d242292f84df7713cb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_a4c60f509c0b53fa3e6c7fdd1a398fb813794d33cebf3754574ceb96826b6d54",
+      "sourceOrdinal": 24,
+      "before": {
+        "problemTypeKey": "PT_M1_SPATIAL_LINE_PLANE_RELATIONS",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SPATIAL_LINE_PLANE_RELATIONS",
+        "templateKey": "TPL_M1_SPATIAL_PLANE_PAIR_CLASSIFICATION"
+      },
+      "rationale": "서로 다른 두 평면은 만나지 않으면 평행하고 만나면 한 직선을 공유한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "f7b6d1408d5a5d8ca62ee52060de484f4ce5be21cd5bd51ce185365f5b6e8047",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-87d66a57ee2d-394877bb.type-ledger.json",
+          "sha256": "e6cc8d489bf1343b772b879cc95d21b847076d0b219429d242292f84df7713cb"
+        }
+      ]
+    }
+  ]
+}

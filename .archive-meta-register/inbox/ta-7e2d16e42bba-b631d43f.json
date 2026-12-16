@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-7e2d16e42bba-b631d43f",
+  "examUid": "중1_1학기_일차식의계산",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+  "expectedSourceBlobSha1": "f15699a95305d97b9e60a7210fb2856c35675ccc",
+  "expectedQuestionCount": 58,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+        "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_bd549e9da0dd33323761ccd52ef5faf2507f33da44ccec6202c9512753608d01",
+      "sourceOrdinal": 9,
+      "before": {
+        "problemTypeKey": "PT_M1_EQUATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_EQUATION",
+        "templateKey": "TPL_M1_EQUATION_SOLUTION_SET"
+      },
+      "rationale": "식을 정리한 뒤 미지수 값에 따라 등식의 참과 거짓이 달라지는지 확인한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "6760b9106c894a8c5ff03a9140126aab0987a82228cf79e045b31ae839d22c42",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+          "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_0f318a25084ecf34a3913ddbd5d0c38e8d92de5c7ce571312b6abc3f8f9eeb42",
+      "sourceOrdinal": 43,
+      "before": {
+        "problemTypeKey": "PT_M1_LITERAL_VALUE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_LITERAL_VALUE",
+        "templateKey": "TPL_M1_LITERAL_VALUE_SUBSTITUTE"
+      },
+      "rationale": "음수는 괄호로 묶어 문자 자리에 대입하고 거듭제곱의 범위와 계산 순서를 지킨다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "28739db51fdaca114c7d151ded0b52e81d2a83f0e16ae9254213355500e6f547",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+          "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_b87b22bec7f0359ed3f5c3bdd26039794cfefcf8fd5f579f24b88d845a8e9676",
+      "sourceOrdinal": 45,
+      "before": {
+        "problemTypeKey": "PT_M1_LINEAR_EXPRESSION_STRUCTURE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_LINEAR_EXPRESSION_STRUCTURE",
+        "templateKey": "TPL_M1_LINEAR_EXPRESSION_SIGNED_SUM_DIFFERENCE"
+      },
+      "rationale": "홀수 지수인 4n-1에서 -1의 거듭제곱을 -1로 바꾸고 각 항의 부호를 반영하여 식을 정리한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "534c6aeedaea4d495be940141a97d633a27e8a885382c5aab81377089f0e9d81",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+          "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_681d718722ad8a8eab0ecd08cb3b0cff570d23646574c626b013b54f366e2a76",
+      "sourceOrdinal": 52,
+      "before": {
+        "problemTypeKey": "PT_M1_TRANSLATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_TRANSLATION",
+        "templateKey": "TPL_M1_TRANSLATION_AREA"
+      },
+      "rationale": "주어진 문자로 각 변의 길이를 표현하고 넓이 또는 둘레 공식에 대입하여 필요한 부분을 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "f666520eedd13354ff430852cf8edc6324358a150f464f8745e28cd693e1f5b0",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+          "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_1490218d3d9e4d74bc8ccbb1c897f33b5d409a415807bcedaf10d9da35a7bab9",
+      "sourceOrdinal": 55,
+      "before": {
+        "problemTypeKey": "PT_M1_RATIONAL_ARITHMETIC",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_RATIONAL_ARITHMETIC",
+        "templateKey": "TPL_M1_RATIONAL_ARITHMETIC_DISTRIBUTION"
+      },
+      "rationale": "999와 1001을 1000에서 1을 빼거나 더한 수로 바꾸고 분배법칙을 적용한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "435f46b0d4cb8ec3ca02c66d7091625666e6651686910cc9dfad722d1e510544",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+          "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-4d8ed5754fe1-4f1fa6ef",
+  "examUid": "AP수학학원_1학기_중간_중1_모의고사_2회",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_2회.js",
+  "expectedSourceBlobSha1": "387a8323338bdb01bcfdc616aa517fb89353756b",
+  "expectedQuestionCount": 25,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-4d8ed5754fe1-4f1fa6ef.type-ledger.json",
+        "sha256": "3f46763d8c3faeb96d1e9eb27e864b7f083c44cac53e3017eee4b09842fe4ef1"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_5355b061b80d8a99c83726f9410e67f5b8a7aa41ee272656ea859a0633323814",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "PT_BOUNDED_PRIME_COUNT",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_BOUNDED_PRIME_COUNT",
+        "templateKey": "TPL_BOUNDED_PRIME_COUNT_CORE"
+      },
+      "rationale": "40과 50 사이에서 합성수를 지우고 소수 41과 43과 47을 더한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "3d2dc37789da0a19601d40c9a063b53dbb841bc296087710a83058e73d905bf6",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-4d8ed5754fe1-4f1fa6ef.type-ledger.json",
+          "sha256": "3f46763d8c3faeb96d1e9eb27e864b7f083c44cac53e3017eee4b09842fe4ef1"
+        }
+      ]
+    }
+  ]
+}

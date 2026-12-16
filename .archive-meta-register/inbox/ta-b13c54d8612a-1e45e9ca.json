@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-b13c54d8612a-1e45e9ca",
+  "examUid": "17_금당중_1학기_중간_중1_수학",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/1mid/17_금당중_1학기_중간_중1_수학.js",
+  "expectedSourceBlobSha1": "b8916d928e2206537c3674d363fab063ccadc7f4",
+  "expectedQuestionCount": 25,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-b13c54d8612a-1e45e9ca.type-ledger.json",
+        "sha256": "794b55614ea18ef315385bd2e8ddf84ef0329cff89ab871e1cd27897b045838e"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_166fa40c76545fe976ba0662a7b8f71eb8b7c27414071ea3bb51ee3c28ad2daa",
+      "sourceOrdinal": 13,
+      "before": {
+        "problemTypeKey": "PT_SIGN_CONSTRAINT_DEDUCTION_FOR_RATIONALS",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_SIGN_CONSTRAINT_DEDUCTION_FOR_RATIONALS",
+        "templateKey": "TPL_SIGN_CONSTRAINT_DEDUCTION_FOR_RATIONALS_CORE"
+      },
+      "rationale": "주어진 수의 위치와 부호 조건에서 각 수의 부호를 결정하고 요구한 식의 부호를 판단한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "f517ca6e58fc0a6e0208734d9fc9db4185745afdf1ce58b7674c3fe2accd57c9",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-b13c54d8612a-1e45e9ca.type-ledger.json",
+          "sha256": "794b55614ea18ef315385bd2e8ddf84ef0329cff89ab871e1cd27897b045838e"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_adc6eadf8ff6805ad0e8c0576b866dc8ad8d28f89a95d4baae0c017c292ab891",
+      "sourceOrdinal": 21,
+      "before": {
+        "problemTypeKey": "PT_M1_INEQUALITY",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_INEQUALITY",
+        "templateKey": "TPL_M1_INEQUALITY_BOUND"
+      },
+      "rationale": "이상과 이하에는 등호를 포함하고 초과와 미만에는 등호를 제외하여 말과 부등호를 대응시킨다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "b010af90ae3e593ef830820db9da93767101f71617f6ee4699711895236ede5c",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-b13c54d8612a-1e45e9ca.type-ledger.json",
+          "sha256": "794b55614ea18ef315385bd2e8ddf84ef0329cff89ab871e1cd27897b045838e"
+        }
+      ]
+    }
+  ]
+}

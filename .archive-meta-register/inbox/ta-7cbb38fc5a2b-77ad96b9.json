@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-7cbb38fc5a2b-77ad96b9",
+  "examUid": "26_왕운중_2학기_중간_중1_유사",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/2mid/26_왕운중_2학기_중간_중1_유사.js",
+  "expectedSourceBlobSha1": "444960f583659524917d3384447b724365629a89",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7cbb38fc5a2b-77ad96b9.type-ledger.json",
+        "sha256": "fa3e18d7e339f439697c0ee3ed3c808b4d8fe02972ce5ad4e048e03215e89f8b"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_f362cbaf11d2752f63acf546a26c10482cb3d9ef770f5ac604a8984e272392d2",
+      "sourceOrdinal": 8,
+      "before": {
+        "problemTypeKey": "PT_M1_INVERSE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_INVERSE",
+        "templateKey": "TPL_M1_INVERSE_FORM"
+      },
+      "rationale": "대응하는 두 수의 곱으로 반비례 상수를 정하고 식 또는 그래프의 성질을 확인한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "772da7f9790cc93acbe710844daa92ec7759c1254b5db127e9fa3a86c6ea28d2",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7cbb38fc5a2b-77ad96b9.type-ledger.json",
+          "sha256": "fa3e18d7e339f439697c0ee3ed3c808b4d8fe02972ce5ad4e048e03215e89f8b"
+        }
+      ]
+    }
+  ]
+}

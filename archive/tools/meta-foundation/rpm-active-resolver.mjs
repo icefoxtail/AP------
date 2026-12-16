@@ -284,28 +284,45 @@ function crosswalkMatch(file, context, rpmPath, scopeRelation = 'CURRENT_SCOPE')
       // An appended, explicitly linked mapping can replace an unmapped placeholder
       // or the same PT/TPL's old binding gap in this decision only. Historical rows stay intact.
       const effective = applicable.filter(placeholder => {
+        // An explicit PT-only legacy row cannot provide any template for selection.
+        // Require an ACTIVE same-method alternative in this exact context before offering templates.
+        if (placeholder.mappingStatus === 'DIRECT_ACTIVE' && placeholder.bindingStatus === 'ACTIVE'
+          && placeholder.templateDisposition === 'NO_SEPARATE_L4' && !placeholder.templateKey
+          && !placeholder.templateCandidates?.length && text(placeholder.problemTypeKey) && text(placeholder.id)
+          && applicable.filter(row => row.id === placeholder.id).length === 1
+          && applicable.some(item => item.mappingStatus === 'DIRECT_ACTIVE' && item.bindingStatus === 'ACTIVE'
+            && item.standardCourse === context.standardCourse && item.subUnitKey === placeholder.subUnitKey
+            && item.problemTypeKey === placeholder.problemTypeKey && item.ownerPack === placeholder.ownerPack
+            && text(item.templateKey))) return false;
         const rpmOnly = placeholder.mappingStatus === 'RPM_ONLY' && placeholder.bindingStatus === 'NO_ACTIVE_MAPPING'
           && !placeholder.problemTypeKey && !placeholder.templateKey && !placeholder.templateCandidates?.length;
         const directGap = placeholder.mappingStatus === 'DIRECT_BINDING_GAP' && placeholder.bindingStatus === 'MISSING'
           && text(placeholder.problemTypeKey) && text(placeholder.templateKey) && !placeholder.templateCandidates?.length;
-        if ((!rpmOnly && !directGap) || !text(placeholder.id)
+        const familyGap = placeholder.mappingStatus === 'FAMILY_BINDING_GAP' && placeholder.bindingStatus === 'MISSING'
+          && text(placeholder.problemTypeKey) && !placeholder.templateKey
+          && Array.isArray(placeholder.templateCandidates) && placeholder.templateCandidates.length > 0;
+        if ((!rpmOnly && !directGap && !familyGap) || !text(placeholder.id)
           || applicable.filter(item => item.id === placeholder.id).length !== 1) return true;
         return !applicable.some(item => {
           const linked = rpmOnly ? item.promotesRpmOnlyRowId === placeholder.id : item.promotesBindingGapRowId === placeholder.id;
-          if (!linked || item.mappingStatus !== 'DIRECT_ACTIVE' || item.bindingStatus !== 'ACTIVE'
-            || !text(item.problemTypeKey) || !text(item.templateKey)
+          if (!linked || item.mappingStatus !== (familyGap ? 'FAMILY_ACTIVE' : 'DIRECT_ACTIVE') || item.bindingStatus !== 'ACTIVE'
+            || !text(item.problemTypeKey) || (!familyGap && !text(item.templateKey))
             || item.standardUnitKey !== placeholder.standardUnitKey || item.subUnitKey !== placeholder.subUnitKey
             || item.standardCourse !== context.standardCourse
             || (placeholder.standardCourse && item.standardCourse !== placeholder.standardCourse)) return false;
-          if (!directGap) return true;
+          if (rpmOnly) return true;
+          // A family repair retains every candidate and its decision rule. Selection remains mandatory.
+          const sameMethod = familyGap
+            ? !item.templateKey && equal(item.templateCandidates, placeholder.templateCandidates)
+              && item.selectionRule === placeholder.selectionRule
+            : item.templateKey === placeholder.templateKey && !item.templateCandidates?.length;
           // Binding repair is not permission to change the mapped method, native context, or RPM leaf.
           const binding = item.binding || {};
           return text(item.id) && item.id !== placeholder.id && applicable.filter(row => row.id === item.id).length === 1
             && item.curriculum === placeholder.curriculum && item.curriculum === context.curriculum
             && item.scope === placeholder.scope && item.scope === context.scope && equal(item.rpmPath, placeholder.rpmPath)
             && item.standardUnitKey === context.standardUnitKey && item.subUnitKey === context.subUnitKey
-            && item.problemTypeKey === placeholder.problemTypeKey && item.templateKey === placeholder.templateKey
-            && !item.templateCandidates?.length
+            && item.problemTypeKey === placeholder.problemTypeKey && sameMethod
             && (!binding.curriculum || binding.curriculum === item.curriculum)
             && (!binding.standardUnitKey || binding.standardUnitKey === item.standardUnitKey)
             && (!Object.hasOwn(binding, 'subUnitKey') || binding.subUnitKey === item.subUnitKey)

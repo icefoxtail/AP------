@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-497bea6226c7-0d6f683e",
+  "examUid": "24_향림중_2학기_중간_중1_기출",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/2mid/24_향림중_2학기_중간_중1_기출.js",
+  "expectedSourceBlobSha1": "947b0af292d6b6da241cf0b9527c955fac5876c4",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "1872d3affaa2fb53486c03e6107dc704e63df9be",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/pairpick.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-497bea6226c7-0d6f683e.type-ledger.json",
+        "sha256": "8338aa32f6e1fccab99b3de49eb2c8fe8960e2288ea42aae2eeca00a673d3302"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_656d726654c8e83093c55334c07dd6857b35ecbe20e2d3fe2878d5bc467fe7bd",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": "TPL_M2_COUNTING_UNORDERED_MATCH_PAIRS"
+      },
+      "rationale": "대표 7명 중 먼저 한 명을 고르고 다른 한 명을 고른 7×6에서 같은 경기의 순서를 바꾸어 센 중복을 없애면 21경기이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "44e7fbd4a3d4727b0fc60e7514471b523f9b2e679c47c538f87767c697d732a3",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-497bea6226c7-0d6f683e.type-ledger.json",
+          "sha256": "8338aa32f6e1fccab99b3de49eb2c8fe8960e2288ea42aae2eeca00a673d3302"
+        }
+      ]
+    }
+  ]
+}
