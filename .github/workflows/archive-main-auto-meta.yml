@@ -101,8 +101,8 @@ jobs:
           retention-days: 14
   register:
     if: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
-    # Main-only job: repository variable MAIN_RUNNER selects the runner (unset = GitHub-hosted).
-    runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
+    # Main-only job: a dedicated label can override the shared MAIN_RUNNER fallback.
+    runs-on: ${{ vars.ARCHIVE_REGISTRATION_RUNNER || vars.MAIN_RUNNER || 'ubuntu-latest' }}
     env:
       ARCHIVE_REGISTRATION_MODE: ${{ github.event_name == 'workflow_run' && 'merge' || 'digest' }}
     # reviewed inbox lane 120 + other lanes; persist may redo one full prepare.

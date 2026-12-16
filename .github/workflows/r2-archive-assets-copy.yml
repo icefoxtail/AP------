@@ -52,7 +52,7 @@ permissions:
 
 jobs:
   copy-archive-assets:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.ref == 'refs/heads/main' && vars.R2_COPY_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     env:
       # Safety limits: one run uploads at most this many images, otherwise it fails instead of uploading.
