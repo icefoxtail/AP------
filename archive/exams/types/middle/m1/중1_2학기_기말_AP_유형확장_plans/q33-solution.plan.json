@@ -1,0 +1,30 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE",
+      "radius": 5,
+      "height": 12,
+      "axis": true
+    }
+  ],
+  "dims": [
+    {
+      "height": true
+    },
+    {
+      "radius": "bottom"
+    }
+  ],
+  "section": {
+    "kind": "AXIAL"
+  },
+  "caption": "회전축을 포함한 단면과 밑면 반지름",
+  "sourceConditions": [
+    "높이가 12 cm인 원뿔을 회전축을 포함하는 평면으로 자른 단면의 넓이는 60 cm²이다. 밑면의 반지름을 구하시오."
+  ],
+  "newVisualInformation": [
+    "단면의 밑변은 60×2÷12=10(cm)이고 이는 지름이므로 2로 나눈다. 따라서 정답은 5 cm입니다."
+  ]
+}

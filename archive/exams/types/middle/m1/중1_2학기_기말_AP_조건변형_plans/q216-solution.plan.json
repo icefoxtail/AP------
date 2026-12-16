@@ -1,0 +1,71 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 5,
+        "depth": 5
+      },
+      "height": 5,
+      "names": "........",
+      "id": "s1"
+    },
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 5,
+        "depth": 5
+      },
+      "height": 5,
+      "names": "........",
+      "id": "s2"
+    },
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 5,
+        "depth": 5
+      },
+      "height": 5,
+      "names": "........",
+      "id": "s3"
+    }
+  ],
+  "highlights": [
+    {
+      "solid": "s1",
+      "face": "side1",
+      "fill": "LIGHT"
+    },
+    {
+      "solid": "s2",
+      "face": "side3",
+      "fill": "WARM"
+    },
+    {
+      "solid": "s2",
+      "face": "side1",
+      "fill": "LIGHT"
+    },
+    {
+      "solid": "s3",
+      "face": "side3",
+      "fill": "WARM"
+    }
+  ],
+  "solidCaption": {
+    "text": "서로 맞붙는 면"
+  },
+  "caption": "떼어 놓은 정육면체와 접촉면",
+  "sourceConditions": [
+    "같은 정육면체 세 개를 일렬로 붙이니 가장 긴 모서리가 15 cm이다. 이웃한 것끼리만 한 면 전체가 맞닿는다. 처음 겉넓이의 합보다 얼마나 줄었는지 구하시오."
+  ],
+  "newVisualInformation": [
+    "한 변은 15÷3=5(cm)이다. 접합 두 곳마다 두 면이 가려져 네 면만큼 줄어든다. 4×5²=100 cm²이다."
+  ]
+}

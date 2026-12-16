@@ -1,0 +1,35 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 8,
+      "id": "s2"
+    },
+    {
+      "kind": "HEMISPHERE",
+      "radius": 3,
+      "id": "s3",
+      "on": "s2"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "밑면에 반구를 맞붙인 입체",
+  "sourceConditions": [
+    "반지름 3 cm, 높이 8 cm인 원기둥의 윗면에 반지름 3 cm인 반구의 평평한 면을 맞붙였다. 완성된 입체의 겉넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "밑면에 반구를 맞붙인 입체"
+  ]
+}

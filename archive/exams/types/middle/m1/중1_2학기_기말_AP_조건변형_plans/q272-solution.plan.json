@@ -1,0 +1,49 @@
+{
+ "capability": "stat-chart-figure-v1",
+ "chart": {
+  "kind": "FREQUENCY_POLYGON",
+  "boundaries": [
+   "0",
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "series": [
+   {
+    "name": "이동 전",
+    "frequencies": [
+     3,
+     9,
+     6,
+     4
+    ]
+   },
+   {
+    "name": "이동 후",
+    "frequencies": [
+     3,
+     7,
+     8,
+     4
+    ]
+   }
+  ],
+  "grid": true,
+  "showValues": false,
+  "xTitle": "기록",
+  "yTitle": "도수"
+ },
+ "caption": "자료 이동 전후의 두 분포",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "새 도수는 3, 7, 8, 4이다. 최고점이 15에서 25로 옮겨져 증가량은 10이다.",
+   "mappedTo": "chart.series"
+  }
+ ],
+ "newVisualInformation": [
+  "자료 이동 전후의 두 분포에서 계급별 도수를 같은 눈금으로 비교한다."
+ ],
+ "sourceQuote": "새 도수는 3, 7, 8, 4이다. 최고점이 15에서 25로 옮겨져 증가량은 10이다."
+}

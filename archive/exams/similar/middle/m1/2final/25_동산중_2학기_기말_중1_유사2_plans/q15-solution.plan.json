@@ -1,0 +1,128 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": false
+    }
+  ],
+  "displayLines": [],
+  "coordinateLabels": [
+    "B"
+  ],
+  "axisTickValues": {
+    "x": [
+      1
+    ],
+    "y": [
+      -1,
+      -2,
+      -3
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "아래로 네 칸, 이어서 오른쪽으로 두 칸 이동한 경로",
+  "accessibilityDescription": "아래로 네 칸, 이어서 오른쪽으로 두 칸 이동한 경로",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "단위 격자에서 원점에서 아래로 4칸 이동한 다음 오른쪽으로 2칸 갔다. 도착한 점의 좌표는?",
+      "mappedTo": "mathPlan"
+    },
+    {
+      "id": "logic",
+      "condition": "오른쪽 2칸이므로 x=2, 아래 4칸이므로 y=−4이다. 따라서 (2, −4)이다.",
+      "mappedTo": "mathPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 네 칸, 이어서 오른쪽으로 두 칸 이동한 경로"
+  ],
+  "sourceQuote": "단위 격자에서 원점에서 아래로 4칸 이동한 다음 오른쪽으로 2칸 갔다. 도착한 점의 좌표는?"
+}

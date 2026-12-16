@@ -1,0 +1,30 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 15,
+      "stack": {
+        "count": 2,
+        "radius": 3
+      }
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    },
+    {
+      "height": true
+    }
+  ],
+  "caption": "물의 부피에서 제외되는 두 구",
+  "sourceConditions": [
+    "밑면 반지름이 3 cm, 높이가 15 cm인 원기둥 통에 반지름 3 cm인 구 두 개가 바닥부터 세로로 포개져 있다. 두 구가 완전히 잠긴 채 물이 통의 입구까지 차 있다. 물을 흘리지 않고 두 구를 꺼낸다. 통에 남은 물의 높이를 풀이와 함께 구하시오."
+  ],
+  "newVisualInformation": [
+    "통은 9π×15=135π(cm³)이고 두 구는 2×4π×27÷3=72π(cm³)이다. 남는 물의 부피는 63π cm³로 일정하므로 밑넓이 9π cm²로 나누면 높이는 7 cm이다."
+  ]
+}

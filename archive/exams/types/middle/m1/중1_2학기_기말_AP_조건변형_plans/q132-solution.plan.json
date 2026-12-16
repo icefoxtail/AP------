@@ -1,0 +1,482 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Z",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "-12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kZ1200",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "Z"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kE400",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "E"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kF400",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "F"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kG400",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "G"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "Z",
+    "Y",
+    "E",
+    "H",
+    "F",
+    "I",
+    "G"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sDH",
+      "refs": [
+        "D",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sHI",
+      "refs": [
+        "H",
+        "I"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sIC",
+      "refs": [
+        "I",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "m1ex0",
+        "ownerSegment": "sAD",
+        "text": "10",
+        "unit": "cm"
+      },
+      {
+        "id": "m1ex1",
+        "ownerSegment": "sAB",
+        "text": "24",
+        "unit": "cm"
+      },
+      {
+        "id": "m2ex2",
+        "ownerSegment": "sDH",
+        "text": "8",
+        "unit": "cm"
+      },
+      {
+        "id": "m2ex3",
+        "ownerSegment": "sHI",
+        "text": "8",
+        "unit": "cm"
+      },
+      {
+        "id": "m2ex4",
+        "ownerSegment": "sIC",
+        "text": "8",
+        "unit": "cm"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "m2ar0",
+        "circle": "kZ1200",
+        "center": "Z",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "m2ar1",
+        "circle": "kE400",
+        "center": "E",
+        "from": "D",
+        "to": "H",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "m2ar2",
+        "circle": "kF400",
+        "center": "F",
+        "from": "H",
+        "to": "I",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "m2ar3",
+        "circle": "kG400",
+        "center": "G",
+        "from": "I",
+        "to": "C",
+        "side": "CCW",
+        "highlight": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "m3re0",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "D"
+                },
+                {
+                  "to": "H",
+                  "arc": {
+                    "center": "E",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "I",
+                  "arc": {
+                    "center": "F",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "G",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "B"
+                },
+                {
+                  "to": "A",
+                  "arc": {
+                    "center": "Z",
+                    "side": "CW"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "각 반원의 지름을 점선으로 나타내어 호의 길이를 더한다.",
+  "accessibilityDescription": "각 반원의 지름을 점선으로 나타내어 호의 길이를 더한다.",
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "Z",
+    "Y",
+    "E",
+    "H",
+    "F",
+    "I",
+    "G"
+  ],
+  "hiddenPointStyle": "NONE"
+}

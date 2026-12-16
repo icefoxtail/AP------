@@ -1,0 +1,92 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 6,
+            "axis": true
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 6,
+            "axis": true
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔대"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE_FRUSTUM",
+            "radius": 3,
+            "height": 6,
+            "axis": true,
+            "topRadius": 2
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "구"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 3
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "1/2"
+        }
+      }
+    }
+  ],
+  "caption": "회전축을 포함한 단면의 모양",
+  "sourceConditions": [
+    "회전축을 포함하는 평면으로 자른 단면을 조사하였다. ㄱ. 원기둥은 직사각형이다. ㄴ. 원뿔은 원이다. ㄷ. 원뿔대는 사다리꼴이다. ㄹ. 구는 원이다. 옳은 것만 모두 고른 것은?"
+  ],
+  "newVisualInformation": [
+    "축을 포함하므로 원기둥과 원뿔대의 단면은 각각 직사각형과 사다리꼴이다. 구는 중심을 지나 원이 된다. 원뿔은 이등변삼각형이므로 ㄴ만 틀리다."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE_FRUSTUM",
+      "radius": 9,
+      "height": 9,
+      "axis": true,
+      "topRadius": 4
+    }
+  ],
+  "dims": [
+    {
+      "height": true
+    },
+    {
+      "radius": "bottom"
+    }
+  ],
+  "section": {
+    "kind": "AXIAL"
+  },
+  "caption": "회전축을 포함한 단면과 밑면 반지름",
+  "sourceConditions": [
+    "높이 9 cm인 원뿔대에서 회전축을 포함하는 단면의 넓이는 117 cm²이다. 작은 밑면의 지름은 8 cm이다. 큰 밑면의 반지름을 구하시오."
+  ],
+  "newVisualInformation": [
+    "단면인 사다리꼴의 평행변 합은 117×2÷9=26(cm)이다. 큰 지름이 18 cm이므로 반지름은 9 cm이다."
+  ],
+  "solidCaption": {
+    "text": "작은 밑면의 반지름 4 cm"
+  }
+}

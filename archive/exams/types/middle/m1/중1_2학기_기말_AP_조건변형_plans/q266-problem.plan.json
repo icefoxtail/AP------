@@ -1,0 +1,39 @@
+{
+ "capability": "stat-chart-figure-v1",
+ "chart": {
+  "kind": "HISTOGRAM",
+  "boundaries": [
+   "0",
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "series": [
+   {
+    "frequencies": [
+     3,
+     8,
+     6,
+     null
+    ]
+   }
+  ],
+  "grid": true,
+  "showValues": true,
+  "xTitle": "기록",
+  "yTitle": "도수(명)"
+ },
+ "caption": "미지의 도수를 비운 히스토그램",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "0부터 10 간격인 네 계급의 히스토그램에서 낮은 계급부터 막대 높이가 3, 8, 6, x명이고 마지막 막대가 첫 막대보다 2명 높다. 아래 끝 이상 위 끝 미만으로 나눈다. 높은 값부터 7번째 사람의 계급값을 구하시오.",
+   "mappedTo": "chart.series"
+  }
+ ],
+ "newVisualInformation": [
+  "미지의 도수를 비운 히스토그램에서 계급별 도수를 같은 눈금으로 비교한다."
+ ],
+ "sourceQuote": "0부터 10 간격인 네 계급의 히스토그램에서 낮은 계급부터 막대 높이가 3, 8, 6, x명이고 마지막 막대가 첫 막대보다 2명 높다. 아래 끝 이상 위 끝 미만으로 나눈다. 높은 값부터 7번째 사람의 계급값을 구하시오."
+}

@@ -1,0 +1,27 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CYLINDER",
+    "radius": 5,
+    "height": 6,
+    "dims": [
+      {
+        "part": "rect-width"
+      },
+      {
+        "part": "rect-height"
+      }
+    ],
+    "excluded": [
+      "top"
+    ]
+  },
+  "caption": "반구로 가려진 밑면은 점선으로 표시",
+  "sourceConditions": [
+    "반지름 5 cm인 원기둥 위에 같은 반지름의 반구를 밑면끼리 맞붙였더니 전체 높이가 11 cm였다. 완성된 입체의 겉넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "반구의 높이가 5 cm이므로 기둥 높이는 11−5=6(cm)이다. 옆면은 60π cm², 아랫면은 25π cm², 반구 곡면은 2π×5²=50π(cm²)이다. 세 값을 더한다. 따라서 정답은 135π cm²입니다."
+  ]
+}

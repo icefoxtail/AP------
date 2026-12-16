@@ -1,0 +1,39 @@
+{
+ "capability": "stat-chart-figure-v1",
+ "chart": {
+  "kind": "FREQUENCY_POLYGON",
+  "boundaries": [
+   "0",
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "series": [
+   {
+    "frequencies": [
+     3,
+     9,
+     6,
+     4
+    ]
+   }
+  ],
+  "grid": true,
+  "showValues": true,
+  "xTitle": "기록",
+  "yTitle": "도수"
+ },
+ "caption": "자료 이동 전 분포",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "도수분포다각형에서 계급값 5, 15, 25, 35의 도수는 3, 9, 6, 4이다. 둘째 계급의 자료 두 개가 셋째로 옮겨졌다. 최고점의 가로좌표가 증가한 양을 구하시오.",
+   "mappedTo": "chart.series"
+  }
+ ],
+ "newVisualInformation": [
+  "자료 이동 전 분포에서 계급별 도수를 같은 눈금으로 비교한다."
+ ],
+ "sourceQuote": "도수분포다각형에서 계급값 5, 15, 25, 35의 도수는 3, 9, 6, 4이다. 둘째 계급의 자료 두 개가 셋째로 옮겨졌다. 최고점의 가로좌표가 증가한 양을 구하시오."
+}

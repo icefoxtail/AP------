@@ -1,0 +1,101 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄱ"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 4
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄴ"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 4,
+            "id": "s2"
+          },
+          {
+            "kind": "HEMISPHERE",
+            "radius": 2,
+            "id": "s3",
+            "on": "s2"
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s2",
+            "height": true
+          },
+          {
+            "solid": "s2",
+            "radius": "bottom"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄷ"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "HEMISPHERE",
+            "radius": 2,
+            "id": "s1",
+            "orientation": "APEX_DOWN"
+          },
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 4,
+            "id": "s2",
+            "on": "s1"
+          },
+          {
+            "kind": "HEMISPHERE",
+            "radius": 2,
+            "id": "s3",
+            "on": "s2"
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s2",
+            "height": true
+          },
+          {
+            "solid": "s2",
+            "radius": "bottom"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "반구를 붙인 세 경우",
+  "sourceConditions": [
+    "반지름 2 cm, 높이 4 cm인 원기둥이 있다. ㄱ은 그대로 둔 것, ㄴ은 윗면에 같은 반지름의 반구 한 개를 평평한 면끼리 붙인 것, ㄷ은 양 끝에 같은 방식으로 반구를 하나씩 붙인 것이다. 겉넓이가 작은 것부터 나열한 것은?"
+  ],
+  "newVisualInformation": [
+    "반구를 붙인 세 경우"
+  ]
+}

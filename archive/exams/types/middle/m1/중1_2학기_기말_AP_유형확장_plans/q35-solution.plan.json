@@ -1,0 +1,62 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 9,
+            "axis": true
+          }
+        ],
+        "dims": [
+          {
+            "height": true
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 9,
+            "axis": true
+          }
+        ],
+        "dims": [
+          {
+            "height": true
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    }
+  ],
+  "caption": "같은 밑변과 높이의 두 단면",
+  "sourceConditions": [
+    "밑면과 높이가 각각 같은 원기둥과 원뿔을 각각 회전축을 포함하는 평면으로 잘랐다. 두 단면의 넓이의 합은 108 cm²이고 높이는 9 cm이다. 공통인 밑면의 지름을 구하시오."
+  ],
+  "newVisualInformation": [
+    "밑변과 높이가 같아 직사각형과 삼각형의 넓이 비는 2∶1이다. 직사각형의 넓이 72 cm²를 9 cm로 나눈다. 따라서 정답은 8 cm입니다."
+  ]
+}

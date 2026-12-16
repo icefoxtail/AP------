@@ -1,0 +1,38 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "HEMISPHERE",
+      "radius": 5,
+      "id": "s1",
+      "orientation": "APEX_DOWN"
+    },
+    {
+      "kind": "CYLINDER",
+      "radius": 5,
+      "height": 14,
+      "id": "s2",
+      "on": "s1"
+    },
+    {
+      "kind": "HEMISPHERE",
+      "radius": 5,
+      "id": "s3",
+      "on": "s2"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "밑면에 반구를 맞붙인 입체",
+  "sourceConditions": [
+    "반지름 5 cm인 원기둥 양쪽 밑면에 같은 반지름의 반구를 하나씩 맞붙였다. 완성된 입체의 축 방향 전체 길이는 24 cm이다. 겉넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "밑면에 반구를 맞붙인 입체"
+  ]
+}

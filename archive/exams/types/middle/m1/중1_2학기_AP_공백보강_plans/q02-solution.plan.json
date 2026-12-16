@@ -1,0 +1,218 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "17684",
+              "denominator": "4289"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-17684",
+              "denominator": "4289"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P",
+    "Q",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "traces": [
+      {
+        "id": "t1",
+        "center": "A",
+        "radius": {
+          "point": "P"
+        },
+        "through": [
+          "P",
+          "Q"
+        ],
+        "spanDeg": 14,
+        "label": "1"
+      },
+      {
+        "id": "t2",
+        "center": "B",
+        "radius": {
+          "point": "P"
+        },
+        "through": [
+          "P",
+          "Q"
+        ],
+        "spanDeg": 14,
+        "label": "2"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "m",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      }
+    ]
+  },
+  "caption": "양 끝점에서 같은 반지름으로 그린 두 쌍의 원호와 두 교점을 이은 수직이등분선",
+  "accessibilityDescription": "양 끝점에서 같은 반지름으로 그린 두 쌍의 원호와 두 교점을 이은 수직이등분선",
+  "figureRole": "solution",
+  "sourceQuote": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "선분 AB의 양 끝점에서 같은 반지름으로 두 원을 그려 수직이등분선을 작도한다. 반지름을 1 cm 줄였더니 두 원이 선분 AB의 중점 한 곳에서만 만났다. AB=16 cm일 때 처음 반지름을 구하시오.",
+      "mappedTo": "mathPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "양 끝점에서 같은 반지름으로 그린 두 쌍의 원호와 두 교점을 이은 수직이등분선"
+  ],
+  "hiddenPointNames": [
+    "P",
+    "Q",
+    "M"
+  ]
+}

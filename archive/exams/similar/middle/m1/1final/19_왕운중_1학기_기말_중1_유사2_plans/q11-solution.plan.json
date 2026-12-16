@@ -1,0 +1,91 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "3/2"
+        ]
+      },
+      {
+        "coefficients": [
+          "6"
+        ]
+      },
+      {
+        "coefficients": [
+          "24",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "4",
+        "y": "6"
+      },
+      {
+        "x": "9",
+        "y": "6"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "id": "B",
+        "x": 9,
+        "y": 6
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        12
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        4,
+        9,
+        12
+      ],
+      "y": [
+        6
+      ]
+    },
+    "axisTitles": {
+      "x": "시간",
+      "y": "속력"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1"
+    }
+  },
+  "figureRole": "solution",
+  "caption": "시간(초)에 따른 속력(m/s)",
+  "accessibilityDescription": "시간(초)에 따른 속력(m/s)",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "시간(초)과 속력(m/s)의 그래프가 (0, 0), (4, 6), (9, 6), (12, 0)을 차례로 선분으로 연결한 모양이다. 옳은 설명은?",
+      "mappedTo": "graphPlan"
+    },
+    {
+      "id": "logic",
+      "condition": "처음 4초간 속력은 0에서 6까지 증가한다. 4초부터 9초까지 9−4=5초간 초속 6 m로 일정하고 마지막 3초간 0까지 감소한다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "시간(초)에 따른 속력(m/s)"
+  ],
+  "sourceQuote": "시간(초)과 속력(m/s)의 그래프가 (0, 0), (4, 6), (9, 6), (12, 0)을 차례로 선분으로 연결한 모양이다. 옳은 설명은?"
+}

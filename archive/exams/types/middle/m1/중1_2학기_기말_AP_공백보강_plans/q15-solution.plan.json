@@ -1,0 +1,37 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE",
+      "radius": 6,
+      "height": 4,
+      "id": "s1",
+      "orientation": "APEX_DOWN"
+    },
+    {
+      "kind": "CONE",
+      "radius": 6,
+      "height": 9,
+      "id": "s2",
+      "on": "s1"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "height": true
+    }
+  ],
+  "caption": "밑면을 공유하는 두 원뿔",
+  "sourceConditions": [
+    "직각삼각형의 꼭짓점에서 빗변에 내린 수선의 발이 빗변을 길이 4 cm, 9 cm인 두 선분으로 나눈다. 수선을 내린 꼭짓점은 직각인 꼭짓점이다. 빗변을 축으로 한 바퀴 돌린다. 생긴 입체를 밑면끼리 붙인 두 입체로 볼 때 두 입체의 공통된 이름과 높이의 차를 쓰시오."
+  ],
+  "newVisualInformation": [
+    "수선으로 나뉜 각 직각삼각형이 원뿔을 만든다. 수선이 공통 밑면의 반지름이고 높이는 4 cm와 9 cm이므로 차는 5 cm이다."
+  ]
+}

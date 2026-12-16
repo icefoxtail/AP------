@@ -1,0 +1,101 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "14"
+        ]
+      },
+      {
+        "coefficients": [
+          "34",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "6",
+        "y": "14"
+      },
+      {
+        "x": "10",
+        "y": "14"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 6,
+        "y": 14
+      },
+      {
+        "id": "B",
+        "x": 10,
+        "y": 14
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        16
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        6,
+        10,
+        16
+      ],
+      "y": [
+        2,
+        14
+      ]
+    },
+    "axisTitles": {
+      "x": "시간",
+      "y": "높이"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "3/4"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "8",
+          "y": "14"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "한 주기에서 가장 높은 지점에 머무르는 구간",
+  "accessibilityDescription": "한 주기에서 가장 높은 지점에 머무르는 구간",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "승강대의 시간(초)과 높이(m)를 나타낸 그래프는 (0, 2), (6, 14), (10, 14), (16, 2)를 차례로 선분으로 이은 모양이 16초마다 반복된다. 옳지 않은 설명은?",
+      "mappedTo": "graphPlan"
+    },
+    {
+      "id": "logic",
+      "condition": "6초부터 10초까지 높이는 14 m이므로 8초 후도 14 m이다. 10−6=4초이고 16초 후 2 m로 돌아온다. 22초 후는 6초 후와 같아 14 m이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "한 주기에서 가장 높은 지점에 머무르는 구간"
+  ],
+  "sourceQuote": "승강대의 시간(초)과 높이(m)를 나타낸 그래프는 (0, 2), (6, 14), (10, 14), (16, 2)를 차례로 선분으로 이은 모양이 16초마다 반복된다. 옳지 않은 설명은?"
+}

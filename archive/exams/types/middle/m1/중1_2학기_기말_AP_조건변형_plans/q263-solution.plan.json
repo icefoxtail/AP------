@@ -1,0 +1,42 @@
+{
+ "capability": "stat-chart-figure-v1",
+ "chart": {
+  "kind": "HISTOGRAM",
+  "boundaries": [
+   "0",
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "series": [
+   {
+    "frequencies": [
+     2,
+     6,
+     8,
+     4
+    ]
+   }
+  ],
+  "grid": true,
+  "showValues": true,
+  "xTitle": "기록",
+  "yTitle": "도수(명)",
+  "highlightClasses": [
+   1
+  ]
+ },
+ "caption": "순위에 해당하는 계급을 강조한 히스토그램",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "첫 계급까지 2명, 둘째까지 8명이다. 둘째 계급 10 이상 20 미만의 가운데는 15이다.",
+   "mappedTo": "chart.series"
+  }
+ ],
+ "newVisualInformation": [
+  "순위에 해당하는 계급을 강조한 히스토그램에서 계급별 도수를 같은 눈금으로 비교한다."
+ ],
+ "sourceQuote": "첫 계급까지 2명, 둘째까지 8명이다. 둘째 계급 10 이상 20 미만의 가운데는 15이다."
+}
