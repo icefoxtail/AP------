@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -3,
+      18
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/5"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "y=ax^2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "9/5",
+          "coordinates": false
+        },
+        {
+          "id": "H",
+          "x": "-3",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "sqrt(15)",
+          "y": "15",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "sqrt(15)",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "E",
+          "x": "sqrt(15)",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AH",
+          "from": "A",
+          "to": "H"
+        },
+        {
+          "id": "CE",
+          "from": "C",
+          "to": "E"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선과 가로축을 잇는 세로 선분 두 개이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선과 가로축을 잇는 세로 선분 두 개이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선과 가로축을 잇는 세로 선분 두 개이다."
+  ]
+}

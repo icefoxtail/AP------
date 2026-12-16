@@ -1,0 +1,348 @@
+window.examTitle = "백발백중 대수 1학기말기출 사인법칙과코사인법칙 P056-058 유사";
+window.examDisplayTitle = "백발백중 대수 1학기말 기출문제집 수능형 기출·변형 P056-058 유사 6문항";
+window.examMeta = {
+  "stem": "백발백중_대수_1학기말기출_사인법칙과코사인법칙_P056-058_유사",
+  "sourceType": "TEXTBOOK",
+  "generationMode": "STRICT_VARIANT",
+  "bookName": "백발백중",
+  "sourcePdfTitle": "22개정 대수 백발백중 1학기말 기출문제집 본문.pdf",
+  "sourcePdfFileId": "1yckwOwjLKmIesR3_X6AlQ0zK995J_tDs",
+  "pageRange": "P056-058",
+  "grade": "고2",
+  "subject": "대수",
+  "curriculum": "2022",
+  "questionCount": 6,
+  "generatedAt": "2026-12-03"
+};
+window.questionBank = [
+  {
+    "id": 1,
+    "sourceQid": "P056-Q01",
+    "sourceLocation": "P056 #01",
+    "displayNo": "1",
+    "sourceOrdinal": 1,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-05",
+    "subUnitKey": "H22-A-05-CORE",
+    "conceptClusterKey": "H22-A-05-CORE",
+    "category": "사인법칙과 코사인법칙",
+    "tags": [
+      "코사인법칙",
+      "사인법칙",
+      "삼각형의 넓이"
+    ],
+    "content": "$\\overline{\\mathrm{AB}} : \\overline{\\mathrm{BC}} = 3 : 2$, $\\angle\\mathrm{ABC} = \\dfrac{\\pi}{3}$인 삼각형 $\\mathrm{ABC}$가 있다. 삼각형 $\\mathrm{ABC}$의 외접원의 넓이가 $14\\pi$일 때, 삼각형 $\\mathrm{ABC}$의 넓이는?",
+    "choices": [
+      "$\\dfrac{17}{2}\\sqrt{3}$",
+      "$9\\sqrt{3}$",
+      "$\\dfrac{19}{2}\\sqrt{3}$",
+      "$10\\sqrt{3}$",
+      "$\\dfrac{21}{2}\\sqrt{3}$"
+    ],
+    "answer": "②",
+    "solution": "$\\overline{\\mathrm{AB}} : \\overline{\\mathrm{BC}} = 3 : 2$이므로 $\\overline{\\mathrm{AB}} = 3k$, $\\overline{\\mathrm{BC}} = 2k$ ($k > 0$)라 하자.\n삼각형 $\\mathrm{ABC}$에서 코사인법칙에 의하여\n$$\\overline{\\mathrm{AC}}^2 = (3k)^2 + (2k)^2 - 2 \\times 3k \\times 2k \\times \\cos\\dfrac{\\pi}{3} = 9k^2 + 4k^2 - 6k^2 = 7k^2$$\n이므로 $\\overline{\\mathrm{AC}} = \\sqrt{7}k$이다.\n외접원의 반지름의 길이를 $R$라 하면 사인법칙에 의하여 $\\dfrac{\\sqrt{7}k}{\\sin\\frac{\\pi}{3}} = 2R$이므로 $R = \\dfrac{\\sqrt{21}}{3}k$이다.\n외접원의 넓이가 $14\\pi$이므로 $\\pi R^2 = \\dfrac{7}{3}\\pi k^2 = 14\\pi$에서 $k^2 = 6$이다.\n따라서 삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac{1}{2} \\times 3k \\times 2k \\times \\sin\\dfrac{\\pi}{3} = \\dfrac{3\\sqrt{3}}{2}k^2 = 9\\sqrt{3}$이다.",
+    "questionPlan": {
+      "status": "ENGINE_CAPABILITY_PENDING",
+      "reason": "외접원에 내접하는 삼각형 ABC와 ∠ABC=π/3이 표시된 도형",
+      "engine": "geometry-2d"
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "AB=3k, BC=2k로 두고 코사인법칙으로 AC=√7k를 구한 뒤 사인법칙으로 k²=6을 구하는 풀이"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "두 변의 비에서 비례상수 k를 도입해 코사인법칙과 사인법칙을 거쳐 외접원 넓이 조건으로 k²을 결정하는 수능형 문항이다.",
+    "primaryMethod": "AB=3k, BC=2k로 두고 AC=√7k와 외접원 반지름 R=(√21/3)k를 구해 k²=6을 얻는다.",
+    "decisiveStep": "k를 직접 구하지 않고 k² = 6을 삼각형 넓이 식 (3√3/2)k²에 바로 대입하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
+    "templateKey": "TPL_H22A_05_TRIANGLE_AREA_114",
+    "rpmPrimaryRecordId": "H2-M1-RPM-114"
+  },
+  {
+    "id": 2,
+    "sourceQid": "P056-Q02",
+    "sourceLocation": "P056 #02",
+    "displayNo": "2",
+    "sourceOrdinal": 2,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-05",
+    "subUnitKey": "H22-A-05-CORE",
+    "conceptClusterKey": "H22-A-05-CORE",
+    "category": "사인법칙과 코사인법칙",
+    "tags": [
+      "코사인법칙",
+      "사인법칙",
+      "삼각형의 넓이"
+    ],
+    "content": "$\\overline{\\mathrm{AB}} : \\overline{\\mathrm{BC}} = \\sqrt{3} : 1$, $\\angle\\mathrm{ABC} = \\dfrac{\\pi}{6}$인 삼각형 $\\mathrm{ABC}$가 있다. 삼각형 $\\mathrm{ABC}$의 외접원의 넓이가 $8\\pi$일 때, 삼각형 $\\mathrm{ABC}$의 넓이는?",
+    "choices": [
+      "$\\sqrt{3}$",
+      "$\\dfrac{3}{2}\\sqrt{3}$",
+      "$\\dfrac{5}{3}\\sqrt{3}$",
+      "$\\dfrac{7}{4}\\sqrt{3}$",
+      "$2\\sqrt{3}$"
+    ],
+    "answer": "⑤",
+    "solution": "$\\overline{\\mathrm{AB}} = \\sqrt{3}k$, $\\overline{\\mathrm{BC}} = k$ ($k > 0$)라 하면 삼각형 $\\mathrm{ABC}$에서 코사인법칙에 의하여\n$$\\overline{\\mathrm{AC}}^2 = (\\sqrt{3}k)^2 + k^2 - 2 \\times \\sqrt{3}k \\times k \\times \\cos\\dfrac{\\pi}{6} = 3k^2 + k^2 - 3k^2 = k^2$$\n이므로 $\\overline{\\mathrm{AC}} = k$이다.\n외접원의 반지름의 길이를 $R$라 하면 사인법칙에 의하여 $\\dfrac{k}{\\sin\\frac{\\pi}{6}} = 2R$이므로 $R = k$이다.\n외접원의 넓이가 $8\\pi$이므로 $\\pi k^2 = 8\\pi$에서 $k^2 = 8$이다.\n따라서 삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac{1}{2} \\times \\sqrt{3}k \\times k \\times \\sin\\dfrac{\\pi}{6} = \\dfrac{\\sqrt{3}}{4}k^2 = 2\\sqrt{3}$이다.",
+    "questionPlan": {
+      "status": "ENGINE_CAPABILITY_PENDING",
+      "reason": "외접원에 내접하는 삼각형 ABC와 ∠ABC=π/6이 표시된 도형",
+      "engine": "geometry-2d"
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "코사인법칙으로 AC=k를 구하고 사인법칙으로 R=k임을 얻어 k²=8을 구하는 풀이"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "AB:BC=√3:1과 끼인각 π/6에 코사인법칙을 적용해 AC=BC임을 밝히고 외접원 넓이로 넓이를 구하는 문항이다.",
+    "primaryMethod": "AB=√3k, BC=k에서 AC=k임을 구하고 사인법칙으로 R=k, k²=8을 얻는다.",
+    "decisiveStep": "sin(π/6) = 1/2이므로 외접원 반지름 R이 곧 k와 같아짐을 확인하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
+    "templateKey": "TPL_H22A_05_TRIANGLE_AREA_114",
+    "rpmPrimaryRecordId": "H2-M1-RPM-114"
+  },
+  {
+    "id": 3,
+    "sourceQid": "P057-Q03",
+    "sourceLocation": "P057 #03",
+    "displayNo": "3",
+    "sourceOrdinal": 3,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-05",
+    "subUnitKey": "H22-A-05-CORE",
+    "conceptClusterKey": "H22-A-05-CORE",
+    "category": "사인법칙과 코사인법칙",
+    "tags": [
+      "사인법칙",
+      "코사인법칙",
+      "내분점"
+    ],
+    "content": "$\\overline{\\mathrm{AB}} = 4\\sqrt{7}$인 삼각형 $\\mathrm{ABC}$에서 선분 $\\mathrm{BC}$의 중점을 $\\mathrm{P}$, 선분 $\\mathrm{BC}$를 $5 : 1$로 내분하는 점을 $\\mathrm{Q}$라 하자.\n$$\\overline{\\mathrm{AQ}} = 6\\sqrt{2}, \\quad \\sin(\\angle\\mathrm{QAP}) : \\sin(\\angle\\mathrm{APQ}) = \\sqrt{2} : 3$$\n일 때, 삼각형 $\\mathrm{ABC}$의 외접원의 넓이는?",
+    "choices": [
+      "$\\dfrac{340}{9}\\pi$",
+      "$\\dfrac{346}{9}\\pi$",
+      "$\\dfrac{352}{9}\\pi$",
+      "$\\dfrac{358}{9}\\pi$",
+      "$\\dfrac{364}{9}\\pi$"
+    ],
+    "answer": "③",
+    "solution": "삼각형 $\\mathrm{APQ}$에서 사인법칙에 의하여 $\\sin(\\angle\\mathrm{QAP}) : \\sin(\\angle\\mathrm{APQ}) = \\overline{\\mathrm{PQ}} : \\overline{\\mathrm{AQ}} = \\sqrt{2} : 3$이므로 $\\overline{\\mathrm{PQ}} : 6\\sqrt{2} = \\sqrt{2} : 3$, 즉 $\\overline{\\mathrm{PQ}} = 4$이다.\n이때 $\\overline{\\mathrm{BP}} : \\overline{\\mathrm{PQ}} : \\overline{\\mathrm{QC}} = 3 : 2 : 1$이므로 $\\overline{\\mathrm{BP}} = 6$, $\\overline{\\mathrm{PQ}} = 4$, $\\overline{\\mathrm{QC}} = 2$이고, $\\overline{\\mathrm{BQ}} = 10$, $\\overline{\\mathrm{BC}} = 12$이다.\n삼각형 $\\mathrm{ABQ}$에서 코사인법칙에 의하여\n$$\\cos B = \\dfrac{(4\\sqrt{7})^2 + 10^2 - (6\\sqrt{2})^2}{2 \\times 4\\sqrt{7} \\times 10} = \\dfrac{112 + 100 - 72}{80\\sqrt{7}} = \\dfrac{140}{80\\sqrt{7}} = \\dfrac{\\sqrt{7}}{4}$$\n삼각형 $\\mathrm{ABC}$에서 코사인법칙에 의하여\n$$\\overline{\\mathrm{AC}}^2 = (4\\sqrt{7})^2 + 12^2 - 2 \\times 4\\sqrt{7} \\times 12 \\times \\dfrac{\\sqrt{7}}{4} = 112 + 144 - 168 = 88 \\implies \\overline{\\mathrm{AC}} = 2\\sqrt{22}$$\n$0 < B < \\pi$에서 $\\sin B = \\sqrt{1 - \\dfrac{7}{16}} = \\dfrac{3}{4}$이므로 외접원의 반지름 $R = \\dfrac{2\\sqrt{22}}{2 \\times \\frac{3}{4}} = \\dfrac{4\\sqrt{22}}{3}$이고, 외접원의 넓이는 $\\pi R^2 = \\dfrac{352}{9}\\pi$이다.",
+    "questionPlan": {
+      "status": "ENGINE_CAPABILITY_PENDING",
+      "reason": "삼각형 ABC의 변 BC의 중점 P와 5:1 내분점 Q, 선분 AP, AQ가 표시된 도형",
+      "engine": "geometry-2d"
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "△APQ 사인법칙으로 PQ=4를 구해 BC=12를 찾고 △ABQ와 △ABC에 코사인법칙을 적용하는 풀이"
+    },
+    "difficultyBucket": 5,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "사인법칙으로 내분 선분 PQ를 먼저 구한 뒤 △ABQ와 △ABC에 코사인법칙, 사인법칙을 연쇄 적용하는 고난도 문항이다.",
+    "primaryMethod": "△APQ 사인법칙으로 PQ=4와 BC=12를 구한 후 △ABQ에서 cos B를 구해 △ABC의 AC와 R을 계산한다.",
+    "decisiveStep": "중점 P(1:1)와 5:1 내분점 Q로부터 BP:PQ:QC = 3:2:1임을 파악하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "problemTypeKey": "PT_H22A_05_SINE_LAW",
+    "templateKey": "TPL_H22A_05_SINE_LAW_109",
+    "rpmPrimaryRecordId": "H2-M1-RPM-109"
+  },
+  {
+    "id": 4,
+    "sourceQid": "P057-Q04",
+    "sourceLocation": "P057 #04",
+    "displayNo": "4",
+    "sourceOrdinal": 4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-05",
+    "subUnitKey": "H22-A-05-CORE",
+    "conceptClusterKey": "H22-A-05-CORE",
+    "category": "사인법칙과 코사인법칙",
+    "tags": [
+      "사인법칙",
+      "코사인법칙",
+      "내분점"
+    ],
+    "content": "$\\overline{\\mathrm{AB}} = 4\\sqrt{5}$인 삼각형 $\\mathrm{ABC}$에서 선분 $\\mathrm{BC}$의 중점을 $\\mathrm{P}$, 선분 $\\mathrm{BC}$를 $3 : 1$로 내분하는 점을 $\\mathrm{Q}$라 하자.\n$$\\overline{\\mathrm{AQ}} = 6, \\quad \\sin(\\angle\\mathrm{QAP}) : \\sin(\\angle\\mathrm{APQ}) = 1 : 3$$\n일 때, 삼각형 $\\mathrm{ABC}$의 외접원의 넓이는?",
+    "choices": [
+      "$21\\pi$",
+      "$22\\pi$",
+      "$23\\pi$",
+      "$24\\pi$",
+      "$25\\pi$"
+    ],
+    "answer": "①",
+    "solution": "삼각형 $\\mathrm{APQ}$에서 사인법칙에 의하여 $\\overline{\\mathrm{PQ}} : 6 = 1 : 3$이므로 $\\overline{\\mathrm{PQ}} = 2$이다.\n이때 $\\overline{\\mathrm{BP}} : \\overline{\\mathrm{PQ}} : \\overline{\\mathrm{QC}} = 2 : 1 : 1$이므로 $\\overline{\\mathrm{BP}} = 4$, $\\overline{\\mathrm{PQ}} = 2$, $\\overline{\\mathrm{QC}} = 2$이고, $\\overline{\\mathrm{BQ}} = 6$, $\\overline{\\mathrm{BC}} = 8$이다.\n삼각형 $\\mathrm{ABQ}$에서 코사인법칙에 의하여\n$$\\cos B = \\dfrac{(4\\sqrt{5})^2 + 6^2 - 6^2}{2 \\times 4\\sqrt{5} \\times 6} = \\dfrac{80}{48\\sqrt{5}} = \\dfrac{\\sqrt{5}}{3}$$\n삼각형 $\\mathrm{ABC}$에서 코사인법칙에 의하여\n$$\\overline{\\mathrm{AC}}^2 = (4\\sqrt{5})^2 + 8^2 - 2 \\times 4\\sqrt{5} \\times 8 \\times \\dfrac{\\sqrt{5}}{3} = 80 + 64 - \\dfrac{320}{3} = \\dfrac{112}{3} \\implies \\overline{\\mathrm{AC}} = \\dfrac{4\\sqrt{21}}{3}$$\n$\\sin B = \\sqrt{1 - \\dfrac{5}{9}} = \\dfrac{2}{3}$이므로 외접원의 반지름 $R = \\dfrac{\\frac{4\\sqrt{21}}{3}}{2 \\times \\frac{2}{3}} = \\sqrt{21}$이고, 외접원의 넓이는 $\\pi R^2 = 21\\pi$이다.",
+    "questionPlan": {
+      "status": "ENGINE_CAPABILITY_PENDING",
+      "reason": "삼각형 ABC의 변 BC의 중점 P와 3:1 내분점 Q, 선분 AP, AQ가 표시된 도형",
+      "engine": "geometry-2d"
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "△APQ 사인법칙으로 PQ=2를 구해 BC=8을 찾고 △ABQ와 △ABC에 코사인법칙을 적용하는 풀이"
+    },
+    "difficultyBucket": 5,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "중점과 3:1 내분점이 이루는 선분 비 2:1:1을 파악해 코사인법칙과 사인법칙으로 외접원 넓이를 구하는 문항이다.",
+    "primaryMethod": "△APQ에서 PQ=2를 구하고 BC=8, BQ=6을 얻어 △ABQ와 △ABC에 코사인법칙을 적용한다.",
+    "decisiveStep": "△ABQ에서 BQ=AQ=6이어서 cos B = √5/3이 간단히 계산되는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "problemTypeKey": "PT_H22A_05_SINE_LAW",
+    "templateKey": "TPL_H22A_05_SINE_LAW_109",
+    "rpmPrimaryRecordId": "H2-M1-RPM-109"
+  },
+  {
+    "id": 5,
+    "sourceQid": "P058-Q05",
+    "sourceLocation": "P058 #05",
+    "displayNo": "5",
+    "sourceOrdinal": 5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-05",
+    "subUnitKey": "H22-A-05-CORE",
+    "conceptClusterKey": "H22-A-05-CORE",
+    "category": "사인법칙과 코사인법칙",
+    "tags": [
+      "원주각",
+      "닮음",
+      "코사인법칙"
+    ],
+    "content": "한 원에 내접하는 사각형 $\\mathrm{ABCD}$에 대하여 $\\overline{\\mathrm{AB}} = 2$, $\\overline{\\mathrm{BC}} = \\sqrt{30}$, $\\overline{\\mathrm{CD}} = 4$이다. $\\angle\\mathrm{BAC} = \\alpha$, $\\angle\\mathrm{ACD} = \\beta$라 할 때, $\\cos(\\alpha + \\beta) = -\\dfrac{5}{12}$이다. 두 선분 $\\mathrm{AC}$와 $\\mathrm{BD}$의 교점을 $\\mathrm{E}$라 할 때, 선분 $\\mathrm{AE}$의 길이는? (단, $0 < \\alpha < \\dfrac{\\pi}{2}$, $0 < \\beta < \\dfrac{\\pi}{2}$)",
+    "choices": [
+      "$\\dfrac{\\sqrt{6}}{2}$",
+      "$\\dfrac{\\sqrt{26}}{4}$",
+      "$\\dfrac{\\sqrt{7}}{2}$",
+      "$\\sqrt{2}$",
+      "$\\dfrac{\\sqrt{30}}{4}$"
+    ],
+    "answer": "④",
+    "solution": "원주각의 성질에 의하여 $\\angle\\mathrm{BDC} = \\angle\\mathrm{BAC} = \\alpha$, $\\angle\\mathrm{ABD} = \\angle\\mathrm{ACD} = \\beta$이므로 $\\triangle\\mathrm{AEB} \\sim \\triangle\\mathrm{DEC}$ (AA 닮음)이고 닮음비는 $\\overline{\\mathrm{AB}} : \\overline{\\mathrm{DC}} = 2 : 4 = 1 : 2$이다.\n따라서 $\\overline{\\mathrm{BE}} = k$, $\\overline{\\mathrm{CE}} = 2k$ ($k > 0$)라 하자.\n삼각형 $\\mathrm{ABE}$의 외각 성질에 의하여 $\\angle\\mathrm{BEC} = \\alpha + \\beta$이므로 삼각형 $\\mathrm{EBC}$에서 코사인법칙에 의하여\n$$(\\sqrt{30})^2 = k^2 + (2k)^2 - 2 \\times k \\times 2k \\times \\left(-\\dfrac{5}{12}\\right) = 5k^2 + \\dfrac{5}{3}k^2 = \\dfrac{20}{3}k^2$$\n따라서 $k^2 = \\dfrac{9}{2}$, 즉 $\\overline{\\mathrm{BE}} = k = \\dfrac{3\\sqrt{2}}{2}$이다.\n이제 $\\overline{\\mathrm{AE}} = x$라 하면 $\\angle\\mathrm{AEB} = \\pi - (\\alpha + \\beta)$이므로 삼각형 $\\mathrm{ABE}$에서 코사인법칙에 의하여\n$$2^2 = x^2 + \\left(\\dfrac{3\\sqrt{2}}{2}\\right)^2 - 2 \\times x \\times \\dfrac{3\\sqrt{2}}{2} \\times \\dfrac{5}{12} \\implies 4x^2 - 5\\sqrt{2}x + 4 = 0$$\n$x = \\sqrt{2}$ 또는 $x = \\dfrac{\\sqrt{2}}{4}$인데, $0 < \\alpha < \\dfrac{\\pi}{2}$이므로 $\\overline{\\mathrm{AB}}^2 + \\overline{\\mathrm{AE}}^2 > \\overline{\\mathrm{BE}}^2$이어야 하여 $x = \\sqrt{2}$이다.",
+    "questionPlan": {
+      "status": "ENGINE_CAPABILITY_PENDING",
+      "reason": "원에 내접하는 사각형 ABCD와 대각선 교점 E, ∠BAC=α, ∠ACD=β가 표시된 도형",
+      "engine": "geometry-2d"
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "△AEB∽△DEC 닮음비 1:2와 외각 ∠BEC=α+β에 코사인법칙을 적용해 BE를 구한 뒤 △ABE에서 AE를 푸는 풀이"
+    },
+    "difficultyBucket": 5,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "원주각, AA 닮음, 삼각형의 외각, 코사인법칙, 예각 삼각형 판별까지 결합된 최고난도 문항이다.",
+    "primaryMethod": "닮음비 1:2로 BE=k, CE=2k를 두고 △EBC에서 k를 구한 뒤 △ABE 코사인법칙 이차방정식에서 예각 조건으로 근을 고른다.",
+    "decisiveStep": "이차방정식의 두 근 중 α < π/2 조건(AB² + AE² > BE²)으로 유일한 근을 가려내는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "problemTypeKey": "PT_H22A_05_COSINE_LAW",
+    "templateKey": "TPL_H22A_05_COSINE_LAW_111",
+    "rpmPrimaryRecordId": "H2-M1-RPM-111"
+  },
+  {
+    "id": 6,
+    "sourceQid": "P058-Q06",
+    "sourceLocation": "P058 #06",
+    "displayNo": "6",
+    "sourceOrdinal": 6,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-05",
+    "subUnitKey": "H22-A-05-CORE",
+    "conceptClusterKey": "H22-A-05-CORE",
+    "category": "사인법칙과 코사인법칙",
+    "tags": [
+      "원주각",
+      "닮음",
+      "코사인법칙"
+    ],
+    "content": "한 원에 내접하는 사각형 $\\mathrm{ABCD}$에 대하여 $\\overline{\\mathrm{AB}} = 4$, $\\overline{\\mathrm{BC}} = 8$, $\\overline{\\mathrm{CD}} = 6$이다. $\\angle\\mathrm{BAC} = \\alpha$, $\\angle\\mathrm{ACD} = \\beta$라 할 때, $\\cos(\\alpha + \\beta) = -\\dfrac{1}{4}$이다. 두 선분 $\\mathrm{AC}$와 $\\mathrm{BD}$의 교점을 $\\mathrm{E}$라 할 때, 선분 $\\mathrm{AE}$의 길이는? (단, $0 < \\alpha < \\dfrac{\\pi}{2}$, $0 < \\beta < \\dfrac{\\pi}{2}$)",
+    "choices": [
+      "$\\dfrac{2\\sqrt{6}}{3}$",
+      "$2$",
+      "$\\dfrac{\\sqrt{5}}{2}$",
+      "$\\sqrt{5}$",
+      "$\\dfrac{3\\sqrt{3}}{2}$"
+    ],
+    "answer": "②",
+    "solution": "원주각의 성질에 의하여 $\\triangle\\mathrm{AEB} \\sim \\triangle\\mathrm{DEC}$ (AA 닮음)이고 닮음비는 $\\overline{\\mathrm{AB}} : \\overline{\\mathrm{DC}} = 4 : 6 = 2 : 3$이므로 $\\overline{\\mathrm{BE}} = 2k$, $\\overline{\\mathrm{CE}} = 3k$ ($k > 0$)라 하자.\n$\\angle\\mathrm{BEC} = \\alpha + \\beta$이므로 삼각형 $\\mathrm{EBC}$에서 코사인법칙에 의하여\n$$8^2 = (2k)^2 + (3k)^2 - 2 \\times 2k \\times 3k \\times \\left(-\\dfrac{1}{4}\\right) = 4k^2 + 9k^2 + 3k^2 = 16k^2 \\quad \\therefore k = 2$$\n따라서 $\\overline{\\mathrm{BE}} = 4$이고 $\\angle\\mathrm{AEB} = \\pi - (\\alpha + \\beta)$이므로 $\\overline{\\mathrm{AE}} = x$ ($x > 0$)라 하면 삼각형 $\\mathrm{ABE}$에서 코사인법칙에 의하여\n$$4^2 = x^2 + 4^2 - 2 \\times x \\times 4 \\times \\dfrac{1}{4} \\implies x^2 - 2x = 0 \\quad \\therefore x = 2$$",
+    "questionPlan": {
+      "status": "ENGINE_CAPABILITY_PENDING",
+      "reason": "원에 내접하는 사각형 ABCD와 대각선 교점 E, AB=4, BC=8, CD=6이 표시된 도형",
+      "engine": "geometry-2d"
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "△AEB∽△DEC 닮음비 2:3으로 k=2를 구하고 △ABE 코사인법칙으로 AE=2를 푸는 풀이"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "원주각으로 닮음비 2:3을 찾고 외각 α+β에 대한 코사인법칙을 두 번 적용해 AE를 구하는 문항이다.",
+    "primaryMethod": "BE=2k, CE=3k로 두고 △EBC에서 k=2를 구한 뒤 △ABE 코사인법칙으로 x²-2x=0을 푼다.",
+    "decisiveStep": "BE = AB = 4가 되어 △ABE 코사인법칙 식에서 상수항 16이 소거되는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "problemTypeKey": "PT_H22A_05_COSINE_LAW",
+    "templateKey": "TPL_H22A_05_COSINE_LAW_111",
+    "rpmPrimaryRecordId": "H2-M1-RPM-111"
+  }
+];

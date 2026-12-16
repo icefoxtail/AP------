@@ -1,0 +1,1166 @@
+window.examTitle = "백발백중_대수_로그_P027-031_유사";
+window.examDisplayTitle = "백발백중_대수_로그_P027-031_유사";
+window.examMeta = {
+  "stem": "백발백중_대수_로그_P027-031_유사",
+  "sourceType": "TEXTBOOK",
+  "bookName": "백발백중",
+  "sourcePdfTitle": "(2022개정)100발100중 대수(상)_빔수업용.pdf",
+  "sourcePdfFileId": "1OQkOOLrqeglQTJQ1X6TYSjG2dyxoTl-o",
+  "pageRange": "P027-031",
+  "grade": "고2",
+  "subject": "대수",
+  "curriculum": "2022",
+  "questionCount": 21,
+  "generatedAt": "2026-11-28",
+  "generationMode": "STRICT_VARIANT"
+};
+window.questionBank = [
+  {
+    "id": 1,
+    "sourceQid": "P029-Q01",
+    "sourceLocation": "P029 #01",
+    "displayNo": "1",
+    "sourceOrdinal": 1,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 등식을 $x = \\log_a N$ 꼴로 나타내시오.\n(1) $5^3 = 125$\n(2) $2^{-5} = \\dfrac{1}{32}$\n(3) $49^{\\frac{1}{2}} = 7$\n\n\n(4) $9^0 = 1$",
+    "choices": [],
+    "answer": "(1) $3 = \\log_5 125$ (2) $-5 = \\log_2 \\dfrac{1}{32}$ (3) $\\dfrac{1}{2} = \\log_{49} 7$ (4) $0 = \\log_9 1$",
+    "solution": "로그의 정의 $a^x = N \\iff x = \\log_a N$ ($a > 0$, $a \\ne 1$, $N > 0$)에 의하여 (1) $5^3 = 125 \\iff 3 = \\log_5 125$\n\n\n(2) $2^{-5} = \\dfrac{1}{32} \\iff -5 = \\log_2 \\dfrac{1}{32}$\n\n\n(3) $49^{\\frac{1}{2}} = 7 \\iff \\dfrac{1}{2} = \\log_{49} 7$\n\n\n(4) $9^0 = 1 \\iff 0 = \\log_9 1$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "지수 등식을 로그 정의에 따라 로그 등식으로 변환하는 기본 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "a^x=N <=> x=log_a N의 정의에 직접 대입하는 1단계 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그의 정의를 이용해 지수 등식을 로그 등식으로 직접 바꾸는 1단계 개념 문항이다.",
+    "primaryMethod": "로그의 정의 a^x=N <=> x=log_a N에 따라 밑 a, 지수 x, 진수 N을 대응시켜 4개의 지수 등식을 로그 꼴로 나타낸다.",
+    "decisiveStep": "지수 등식 a^x=N에서 밑 a를 로그의 밑으로, 거듭제곱 값 N을 진수로, 지수 x를 로그 값으로 대응시키는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_073",
+    "rpmPrimaryRecordId": "H2-M1-RPM-073"
+  },
+  {
+    "id": 2,
+    "sourceQid": "P029-Q02",
+    "sourceLocation": "P029 #02",
+    "displayNo": "2",
+    "sourceOrdinal": 2,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 등식을 $a^x = N$ 꼴로 나타내시오.\n(1) $\\log_4 64 = 3$\n(2) $\\log_5 \\sqrt[3]{5} = \\dfrac{1}{3}$\n(3) $\\log_{\\frac{1}{3}} 27 = -3$\n\n\n(4) $\\log_{\\sqrt{7}} 7 = 2$",
+    "choices": [],
+    "answer": "(1) $4^3 = 64$ (2) $5^{\\frac{1}{3}} = \\sqrt[3]{5}$ (3) $\\left(\\dfrac{1}{3}\\right)^{-3} = 27$ (4) $(\\sqrt{7})^2 = 7$",
+    "solution": "로그의 정의 $\\log_a N = x \\iff a^x = N$ ($a > 0$, $a \\ne 1$, $N > 0$)에 의하여 (1) $\\log_4 64 = 3 \\iff 4^3 = 64$\n\n\n(2) $\\log_5 \\sqrt[3]{5} = \\dfrac{1}{3} \\iff 5^{\\frac{1}{3}} = \\sqrt[3]{5}$\n\n\n(3) $\\log_{\\frac{1}{3}} 27 = -3 \\iff \\left(\\dfrac{1}{3}\\right)^{-3} = 27$\n\n\n(4) $\\log_{\\sqrt{7}} 7 = 2 \\iff (\\sqrt{7})^2 = 7$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그 등식을 지수 등식 a^x=N 꼴로 변환하는 기본 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "log_a N=x <=> a^x=N의 정의에 따라 밑과 지수를 대응시키는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그의 정의에 따라 로그 등식을 지수 등식으로 직접 변환하는 1단계 개념 문항이다.",
+    "primaryMethod": "로그의 정의 log_a N=x <=> a^x=N에 따라 4개의 로그 등식을 밑 a의 x제곱이 진수 N과 같다는 지수 등식으로 나타낸다.",
+    "decisiveStep": "로그의 밑 a를 거듭제곱의 밑으로, 로그 값 x를 지수로, 진수 N을 우변의 값으로 대응시키는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_073",
+    "rpmPrimaryRecordId": "H2-M1-RPM-073"
+  },
+  {
+    "id": 3,
+    "sourceQid": "P029-Q03",
+    "sourceLocation": "P029 #03",
+    "displayNo": "3",
+    "sourceOrdinal": 3,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 값을 구하시오.\n(1) $\\log_2 256$\n(2) $\\log_3 81$\n(3) $\\log_{\\frac{1}{5}} 5$\n\n\n(4) $\\log_{\\sqrt{3}} 27$",
+    "choices": [],
+    "answer": "(1) $8$ (2) $4$ (3) $-1$ (4) $6$",
+    "solution": "(1) $\\log_2 256 = x$라 하면 $2^x = 256 = 2^8$이므로 $$x = 8$$\n\n\n(2) $\\log_3 81 = x$라 하면 $3^x = 81 = 3^4$이므로 $$x = 4$$\n\n\n(3) $\\log_{\\frac{1}{5}} 5 = x$라 하면 $\\left(\\dfrac{1}{5}\\right)^x = 5 = \\left(\\dfrac{1}{5}\\right)^{-1}$이므로 $$x = -1$$\n\n\n(4) $\\log_{\\sqrt{3}} 27 = x$라 하면 $(\\sqrt{3})^x = 27$에서 $$3^{\\frac{x}{2}} = 3^3 \\implies \\dfrac{x}{2} = 3 \\implies x = 6$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그의 정의를 이용해 각 로그의 값을 구하는 기본 계산 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "log_a N=x를 a^x=N으로 고치고 밑을 통일해 지수를 비교하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그를 지수 등식으로 변환한 뒤 밑을 통일하여 로그의 값을 구하는 1단계 기본 문항이다.",
+    "primaryMethod": "각 로그 값을 x로 놓고 지수 등식 2^x=2^8, 3^x=3^4, (1/5)^x=(1/5)^(-1), (sqrt(3))^x=3^3으로 바꾸어 8, 4, -1, 6을 구한다.",
+    "decisiveStep": "(4)에서 밑 sqrt(3)=3^(1/2)과 진수 27=3^3을 모두 밑이 3인 거듭제곱으로 통일해 x/2=3에서 x=6을 구하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_073",
+    "rpmPrimaryRecordId": "H2-M1-RPM-073"
+  },
+  {
+    "id": 4,
+    "sourceQid": "P029-Q04",
+    "sourceLocation": "P029 #04",
+    "displayNo": "4",
+    "sourceOrdinal": 4,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음이 정의되도록 하는 실수 $x$의 값의 범위를 구하시오.\n(1) $\\log_5 (-x+4)$\n(2) $\\log_7 (x^2-6x)$\n(3) $\\log_3 (x-5)^2$\n\n\n(4) $\\log_{x+4} 3$",
+    "choices": [],
+    "answer": "(1) $x < 4$ (2) $x < 0$ 또는 $x > 6$ (3) $x \\ne 5$인 모든 실수 (4) $-4 < x < -3$ 또는 $x > -3$",
+    "solution": "(1) 진수의 조건에서 $-x + 4 > 0$이어야 하므로 $$x < 4$$\n\n\n(2) 진수의 조건에서 $x^2 - 6x > 0$이어야 하므로 $$x(x - 6) > 0 \\implies x < 0 ;\\text{또는}; x > 6$$\n\n\n(3) 진수의 조건에서 $(x - 5)^2 > 0$이어야 하므로 $$x \\ne 5\\text{인 모든 실수}$$\n\n\n(4) 밑의 조건에서 $x + 4 > 0$, $x + 4 \\ne 1$이어야 하므로 $$x > -4, \\quad x \\ne -3$$ 따라서 구하는 $x$의 값의 범위는 $$-4 < x < -3 ;\\text{또는}; x > -3$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그가 정의되기 위한 밑과 진수의 조건을 부등식으로 푸는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "진수>0 및 밑>0, 밑!=1 조건을 일차·이차부등식으로 푸는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그의 밑 조건과 진수 조건을 일차·이차부등식으로 세워 실수 x의 범위를 구하는 2단계 기본 문항이다.",
+    "primaryMethod": "진수 조건(진수>0)과 밑 조건(밑>0, 밑!=1)을 각 식에 적용하여 (1) x<4, (2) x<0 또는 x>6, (3) x!=5, (4) -4<x<-3 또는 x>-3을 구한다.",
+    "decisiveStep": "(3)에서 완전제곱식 (x-5)^2>0의 해가 x!=5인 모든 실수이고, (4)에서 밑 조건 x+4>0과 x+4!=1을 동시에 만족시켜야 함을 구분하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_074",
+    "rpmPrimaryRecordId": "H2-M1-RPM-074"
+  },
+  {
+    "id": 5,
+    "sourceQid": "P029-Q05",
+    "sourceLocation": "P029 #05",
+    "displayNo": "5",
+    "sourceOrdinal": 5,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 등식을 만족시키는 양수 $N$ 또는 $a$의 값을 구하시오.\n(1) $\\log_5 N = -2$\n(2) $\\log_{\\frac{1}{9}} N = \\dfrac{1}{2}$\n(3) $\\log_a 27 = 3$\n\n\n(4) $\\log_a \\sqrt[5]{7} = \\dfrac{1}{5}$",
+    "choices": [],
+    "answer": "(1) $\\dfrac{1}{25}$ (2) $\\dfrac{1}{3}$ (3) $3$ (4) $7$",
+    "solution": "(1) $\\log_5 N = -2$에서 $$N = 5^{-2} = \\dfrac{1}{25}$$\n\n\n(2) $\\log_{\\frac{1}{9}} N = \\dfrac{1}{2}$에서 $$N = \\left(\\dfrac{1}{9}\\right)^{\\frac{1}{2}} = \\left\\{\\left(\\dfrac{1}{3}\\right)^2\\right\\}^{\\frac{1}{2}} = \\dfrac{1}{3}$$\n\n\n(3) $\\log_a 27 = 3$에서 $a^3 = 27 = 3^3$이고 $a > 0$이므로 $$a = 3$$\n\n\n(4) $\\log_a \\sqrt[5]{7} = \\dfrac{1}{5}$에서 $a^{\\frac{1}{5}} = \\sqrt[5]{7} = 7^{\\frac{1}{5}}$이므로 $$a = 7$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그 등식을 지수 등식으로 바꾸어 미지수 N 또는 a를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그의 정의와 유리수 지수 연산으로 N과 a를 구하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그의 정의를 이용해 지수 등식으로 바꾸고 유리수 지수 계산으로 진수 또는 밑을 구하는 1단계 기본 문항이다.",
+    "primaryMethod": "로그의 정의로 각 등식을 지수 꼴로 변환하여 N=5^(-2)=1/25, N=(1/9)^(1/2)=1/3, a^3=27(a=3), a^(1/5)=7^(1/5)(a=7)을 구한다.",
+    "decisiveStep": "로그 등식 log_a N=x를 a^x=N으로 변환한 뒤 양변에 지수법칙을 적용해 미지수를 구하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_073",
+    "rpmPrimaryRecordId": "H2-M1-RPM-073"
+  },
+  {
+    "id": 6,
+    "sourceQid": "P029-Q06",
+    "sourceLocation": "P029 #06",
+    "displayNo": "6",
+    "sourceOrdinal": 6,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 식을 간단히 하시오.\n(1) $\\log_7 7 + \\log_3 1 + \\log_5 \\dfrac{1}{5}$\n(2) $\\log_2 8\\sqrt{2}$\n(3) $\\log_3 54 - 2\\log_3 \\sqrt{6}$\n\n\n(4) $2\\log_3 \\dfrac{3}{2} + 4\\log_3 \\sqrt[4]{4}$",
+    "choices": [],
+    "answer": "(1) $0$ (2) $\\dfrac{7}{2}$ (3) $2$ (4) $2$",
+    "solution": "(1) $\\log_a a = 1$, $\\log_a 1 = 0$이므로 $$\\begin{aligned} \\log_7 7 + \\log_3 1 + \\log_5 \\dfrac{1}{5} &= 1 + 0 + \\log_5 5^{-1} \\\\ &= 1 - 1 = 0 \\end{aligned}$$\n\n\n(2) $8\\sqrt{2} = 2^3 \\times 2^{\\frac{1}{2}} = 2^{\\frac{7}{2}}$이므로 $$\\log_2 8\\sqrt{2} = \\log_2 2^{\\frac{7}{2}} = \\dfrac{7}{2}\\log_2 2 = \\dfrac{7}{2}$$\n\n\n(3) 로그의 성질에 의하여 $$\\begin{aligned} \\log_3 54 - 2\\log_3 \\sqrt{6} &= \\log_3 54 - \\log_3 (\\sqrt{6})^2 \\\\ &= \\log_3 54 - \\log_3 6 \\\\ &= \\log_3 \\dfrac{54}{6} = \\log_3 9 = \\log_3 3^2 = 2 \\end{aligned}$$\n\n\n(4) 로그의 성질에 의하여 $$\\begin{aligned} 2\\log_3 \\dfrac{3}{2} + 4\\log_3 \\sqrt[4]{4} &= \\log_3 \\left(\\dfrac{3}{2}\\right)^2 + \\log_3 \\left(\\sqrt[4]{4}\\right)^4 \\\\ &= \\log_3 \\dfrac{9}{4} + \\log_3 4 \\\\ &= \\log_3 \\left(\\dfrac{9}{4} \\times 4\\right) = \\log_3 9 = 2 \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑이 같은 로그의 덧셈·뺄셈·실수배 성질을 이용해 식을 간단히 하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그의 기본 성질로 진수의 곱과 몫을 계산하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "밑이 같은 로그의 기본 성질(진수의 곱·몫·거듭제곱)을 적용해 네 로그식을 간단히 하는 2단계 기본 문항이다.",
+    "primaryMethod": "로그의 성질 log_a(MN)=log_a M+log_a N, log_a(M/N)=log_a M-log_a N, log_a(M^k)=k*log_a M을 적용해 0, 7/2, 2, 2를 구한다.",
+    "decisiveStep": "로그 앞의 계수를 진수의 지수로 올려 밑이 같은 로그의 합을 진수의 곱으로, 차를 진수의 몫으로 합치는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_075",
+    "rpmPrimaryRecordId": "H2-M1-RPM-075"
+  },
+  {
+    "id": 7,
+    "sourceQid": "P029-Q07",
+    "sourceLocation": "P029 #07",
+    "displayNo": "7",
+    "sourceOrdinal": 7,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 식을 간단히 하시오.\n(1) $\\log_{\\frac{1}{5}} \\sqrt[3]{5}$\n(2) $\\log_3 5 \\times \\log_5 9$\n(3) $\\log_2 5 \\times \\log_5 13 \\times \\log_{13} 2$\n(4) $\\log_{27} 81$\n(5) $5^{\\log_5 6} + 7^{\\log_7 9}$\n\n\n(6) $3^{\\log_9 18}$",
+    "choices": [],
+    "answer": "(1) $-\\dfrac{1}{3}$ (2) $2$ (3) $1$ (4) $\\dfrac{4}{3}$ (5) $15$ (6) $3\\sqrt{2}$",
+    "solution": "(1) $\\log_{\\frac{1}{5}} \\sqrt[3]{5} = \\log_{5^{-1}} 5^{\\frac{1}{3}} = -\\dfrac{1}{3}\\log_5 5 = -\\dfrac{1}{3}$\n\n\n(2) 밑의 변환 공식에 의하여 $$\\log_3 5 \\times \\log_5 9 = \\log_3 5 \\times \\dfrac{\\log_3 3^2}{\\log_3 5} = 2$$\n\n\n(3) 상용로그로 밑을 변환하면 $$\\log_2 5 \\times \\log_5 13 \\times \\log_{13} 2 = \\dfrac{\\log 5}{\\log 2} \\times \\dfrac{\\log 13}{\\log 5} \\times \\dfrac{\\log 2}{\\log 13} = 1$$\n\n\n(4) $\\log_{27} 81 = \\log_{3^3} 3^4 = \\dfrac{4}{3}\\log_3 3 = \\dfrac{4}{3}$\n\n\n(5) $a^{\\log_a b} = b$이므로 $$5^{\\log_5 6} + 7^{\\log_7 9} = 6 + 9 = 15$$\n\n\n(6) $a^{\\log_c b} = b^{\\log_c a}$이므로 $$3^{\\log_9 18} = 18^{\\log_9 3} = 18^{\\log_{3^2} 3} = 18^{\\frac{1}{2}} = \\sqrt{18} = 3\\sqrt{2}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그의 밑의 변환 공식과 여러 가지 성질을 이용해 식을 간단히 하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑의 변환 공식과 지수에 로그가 있는 성질을 단계별로 적용하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그의 밑의 변환 공식과 여러 가지 성질을 이용해 6개의 기본 로그·지수식을 간단히 하는 2단계 문항이다.",
+    "primaryMethod": "밑의 변환 공식과 log_{a^m}(b^n)=(n/m)log_a b, a^(log_c b)=b^(log_c a)를 적용해 -1/3, 2, 1, 4/3, 15, 3*sqrt(2)를 구한다.",
+    "decisiveStep": "(6)에서 3^(log_9 18)을 밑과 진수를 바꾼 18^(log_9 3)=18^(1/2)=3*sqrt(2)로 변형하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 8,
+    "sourceQid": "P029-Q08",
+    "sourceLocation": "P029 #08",
+    "displayNo": "8",
+    "sourceOrdinal": 8,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "다음 상용로그의 값을 구하시오.\n(1) $\\log 100000$\n(2) $\\log \\sqrt{100000}$\n(3) $\\log \\dfrac{1}{100}$\n\n\n(4) $\\log \\sqrt[6]{100}$",
+    "choices": [],
+    "answer": "(1) $5$ (2) $\\dfrac{5}{2}$ (3) $-2$ (4) $\\dfrac{1}{3}$",
+    "solution": "(1) $\\log 100000 = \\log 10^5 = 5\\log 10 = 5$\n\n\n(2) $\\log \\sqrt{100000} = \\log \\sqrt{10^5} = \\log 10^{\\frac{5}{2}} = \\dfrac{5}{2}\\log 10 = \\dfrac{5}{2}$\n\n\n(3) $\\log \\dfrac{1}{100} = \\log 10^{-2} = -2\\log 10 = -2$\n\n\n(4) $\\log \\sqrt[6]{100} = \\log \\sqrt[6]{10^2} = \\log 10^{\\frac{2}{6}} = \\dfrac{1}{3}\\log 10 = \\dfrac{1}{3}$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "10의 거듭제곱과 거듭제곱근의 상용로그 값을 구하는 기본 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "진수를 10의 유리수 지수 거듭제곱으로 나타내어 상용로그 값을 구하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "진수를 10의 유리수 거듭제곱으로 바꾸어 상용로그의 값을 직접 구하는 1단계 기본 문항이다.",
+    "primaryMethod": "진수를 모두 밑이 10인 거듭제곱 10^5, 10^(5/2), 10^(-2), 10^(1/3)으로 고쳐 상용로그의 값 5, 5/2, -2, 1/3을 구한다.",
+    "decisiveStep": "근호와 역수로 표현된 진수를 10^k (k는 유리수) 꼴로 변환하여 log(10^k)=k를 적용하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_COMMON_LOG",
+    "templateKey": "TPL_H22A_01_COMMON_LOG_077",
+    "rpmPrimaryRecordId": "H2-M1-RPM-077"
+  },
+  {
+    "id": 9,
+    "sourceQid": "P029-Q09",
+    "sourceLocation": "P029 #09",
+    "displayNo": "9",
+    "sourceOrdinal": 9,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$\\log 4.25 = 0.6284$임을 이용하여 다음 값을 구하시오.\n(1) $\\log 4250$\n(2) $\\log 42.5$\n(3) $\\log 0.425$\n\n\n(4) $\\log 0.0425$",
+    "choices": [],
+    "answer": "(1) $3.6284$ (2) $1.6284$ (3) $-0.3716$ (4) $-1.3716$",
+    "solution": "(1) $\\log 4250 = \\log (4.25 \\times 10^3) = \\log 4.25 + \\log 10^3 = 0.6284 + 3 = 3.6284$\n\n\n(2) $\\log 42.5 = \\log (4.25 \\times 10) = \\log 4.25 + \\log 10 = 0.6284 + 1 = 1.6284$\n\n\n(3) $\\log 0.425 = \\log (4.25 \\times 10^{-1}) = \\log 4.25 + \\log 10^{-1} = 0.6284 - 1 = -0.3716$\n\n\n(4) $\\log 0.0425 = \\log (4.25 \\times 10^{-2}) = \\log 4.25 + \\log 10^{-2} = 0.6284 - 2 = -1.3716$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "숫자의 배열이 같은 수들의 상용로그 값을 소수점 이동으로 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "진수를 4.25*10^n 꼴로 변형해 정수 부분과 소수 부분의 합으로 계산하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유효숫자 배열이 같은 진수를 4.25*10^n으로 고쳐 상용로그의 값을 계산하는 2단계 기본 문항이다.",
+    "primaryMethod": "진수를 4.25*10^n 꼴로 나타내어 log 4.25=0.6284에 정수 3, 1, -1, -2를 더해 3.6284, 1.6284, -0.3716, -1.3716을 구한다.",
+    "decisiveStep": "1보다 작은 양수 0.425와 0.0425의 상용로그를 -1+0.6284=-0.3716, -2+0.6284=-1.3716으로 정확히 음수 소수로 계산하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_COMMON_LOG",
+    "templateKey": "TPL_H22A_01_COMMON_LOG_078",
+    "rpmPrimaryRecordId": "H2-M1-RPM-078"
+  },
+  {
+    "id": 10,
+    "sourceQid": "P030-Q01",
+    "sourceLocation": "P030 #01",
+    "displayNo": "10",
+    "sourceOrdinal": 10,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$\\log_2 (\\log_8 x) = 2$일 때, 양수 $x$의 값은?",
+    "choices": [
+      "$2^6$",
+      "$2^8$",
+      "$2^{10}$",
+      "$2^{12}$",
+      "$2^{14}$"
+    ],
+    "answer": "④",
+    "solution": "로그의 정의에 의하여 $\\log_2 (\\log_8 x) = 2$에서 $$\\log_8 x = 2^2 = 4$$ 다시 로그의 정의를 적용하면 $$\\begin{aligned} x &= 8^4 \\\\ &= \\left(2^3\\right)^4 = 2^{12} \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "이중 로그 등식에서 로그의 정의를 두 번 적용해 진수 x를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "바깥 로그부터 차례로 지수 꼴로 변환하는 2단계 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "중첩된 로그 등식에 로그의 정의를 연속 두 번 적용하고 밑을 2로 통일하는 2단계 기본 문항이다.",
+    "primaryMethod": "바깥 로그의 정의로 log_8 x=2^2=4를 구하고 다시 안쪽 로그의 정의로 x=8^4=(2^3)^4=2^12를 구한다.",
+    "decisiveStep": "log_2(log_8 x)=2에서 안쪽 로그 log_8 x를 진수로 보아 log_8 x=2^2=4를 먼저 도출하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_073",
+    "rpmPrimaryRecordId": "H2-M1-RPM-073"
+  },
+  {
+    "id": 11,
+    "sourceQid": "P030-Q02",
+    "sourceLocation": "P030 #02",
+    "displayNo": "11",
+    "sourceOrdinal": 11,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$\\log_{x-3} (-x^2 + 12x - 27)$이 정의되도록 하는 모든 정수 $x$의 값의 합은?",
+    "choices": [
+      "$26$",
+      "$28$",
+      "$30$",
+      "$32$",
+      "$34$"
+    ],
+    "answer": "①",
+    "solution": "밑의 조건에서 $x - 3 > 0$, $x - 3 \\ne 1$이어야 하므로 $$x > 3, \\quad x \\ne 4 \\quad \\cdots\\cdots; \\text{㉠}$$ 진수의 조건에서 $-x^2 + 12x - 27 > 0$이어야 하므로 $$\\begin{aligned} x^2 - 12x + 27 &< 0 \\\\ (x - 3)(x - 9) &< 0 \\ \\therefore  3 < x &< 9 \\quad \\cdots\\cdots; \\text{㉡} \\end{aligned}$$ ㉠, ㉡의 공통 범위를 구하면 $$3 < x < 4 \\quad \\text{또는} \\quad 4 < x < 9$$ 이다. 따라서 조건을 만족시키는 정수 $x$는 $5$, $6$, $7$, $8$이므로 모든 정수 $x$의 값의 합은 $$5 + 6 + 7 + 8 = 26$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그가 정의되기 위한 밑과 진수의 조건을 만족시키는 정수의 합을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑 조건(x>3, x!=4)과 진수 조건(3<x<9)의 연립부등식을 풀어 정수 해를 구하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "로그의 밑 조건(밑!=1 포함)과 이차식 진수 조건을 동시에 만족시키는 정수를 찾는 2단계 필수 유형 문항이다.",
+    "primaryMethod": "밑 조건(x>3, x!=4)과 진수 조건((x-3)(x-9)<0에서 3<x<9)의 공통 범위에 속하는 정수 5, 6, 7, 8의 합 26을 구한다.",
+    "decisiveStep": "진수 조건 3<x<9의 정수 4, 5, 6, 7, 8 중 밑이 1이 되는 x=4를 제외하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_DEFINITION",
+    "templateKey": "TPL_H22A_01_LOG_DEFINITION_074",
+    "rpmPrimaryRecordId": "H2-M1-RPM-074"
+  },
+  {
+    "id": 12,
+    "sourceQid": "P030-Q03",
+    "sourceLocation": "P030 #03",
+    "displayNo": "12",
+    "sourceOrdinal": 12,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$\\log_3 \\sqrt{3} - \\log_3 \\dfrac{9}{2} - \\log_3 \\sqrt{12}$의 값은?",
+    "choices": [
+      "$-6$",
+      "$-5$",
+      "$-4$",
+      "$-3$",
+      "$-2$"
+    ],
+    "answer": "⑤",
+    "solution": "밑이 $3$으로 같으므로 로그의 성질을 이용하여 하나의 로그로 합치면 $$\\begin{aligned} \\log_3 \\sqrt{3} - \\log_3 \\dfrac{9}{2} - \\log_3 \\sqrt{12} &= \\log_3 \\left(\\dfrac{\\sqrt{3}}{\\dfrac{9}{2} \\times \\sqrt{12}}\\right) \\[4pt] &= \\log_3 \\left(\\dfrac{\\sqrt{3}}{\\dfrac{9}{2} \\times 2\\sqrt{3}}\\right) \\[4pt] &= \\log_3 \\dfrac{1}{9} = \\log_3 3^{-2} = -2 \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑이 3으로 같은 세 로그의 차를 계산하는 순수 수식 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "진수의 나눗셈으로 합쳐 약분하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "밑이 같은 로그의 뺄셈을 진수의 나눗셈으로 통합하여 무리수 인수를 약분하는 2단계 기본 문항이다.",
+    "primaryMethod": "밑이 3인 세 로그의 차를 진수의 몫 sqrt(3)/((9/2)*2*sqrt(3))=1/9로 합쳐 log_3(3^(-2))=-2를 구한다.",
+    "decisiveStep": "sqrt(12)=2*sqrt(3)으로 변형하여 분모 (9/2)*2*sqrt(3)=9*sqrt(3)과 분자 sqrt(3)을 약분하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_075",
+    "rpmPrimaryRecordId": "H2-M1-RPM-075"
+  },
+  {
+    "id": 13,
+    "sourceQid": "P030-Q04",
+    "sourceLocation": "P030 #04",
+    "displayNo": "13",
+    "sourceOrdinal": 13,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "좌표평면에서 두 점 $\\mathrm{A}(2, \\log_3 2)$, $\\mathrm{B}(8, \\log_3 54)$를 지나는 직선의 기울기는?",
+    "choices": [
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{2}{3}$",
+      "$1$",
+      "$\\dfrac{3}{2}$"
+    ],
+    "answer": "②",
+    "solution": "두 점 $\\mathrm{A}(2, \\log_3 2)$, $\\mathrm{B}(8, \\log_3 54)$를 지나는 직선의 기울기는 $$\\begin{aligned} \\dfrac{\\log_3 54 - \\log_3 2}{8 - 2} &= \\dfrac{\\log_3 \\dfrac{54}{2}}{6} \\[4pt] &= \\dfrac{\\log_3 27}{6} \\[4pt] &= \\dfrac{\\log_3 3^3}{6} = \\dfrac{3}{6} = \\dfrac{1}{2} \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 점의 좌표가 수식으로 주어지고 직선의 기울기를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "type": "cartesian-2d",
+      "xRange": [
+        0,
+        10
+      ],
+      "yRange": [
+        0,
+        5
+      ],
+      "axes": {
+        "showX": true,
+        "showY": true,
+        "xLabel": "x",
+        "yLabel": "y"
+      },
+      "lines": [
+        {
+          "type": "segment",
+          "from": [
+            2,
+            0.631
+          ],
+          "to": [
+            8,
+            3.631
+          ],
+          "style": "solid",
+          "label": "AB"
+        },
+        {
+          "type": "segment",
+          "from": [
+            2,
+            0.631
+          ],
+          "to": [
+            8,
+            0.631
+          ],
+          "style": "dashed",
+          "label": "6"
+        },
+        {
+          "type": "segment",
+          "from": [
+            8,
+            0.631
+          ],
+          "to": [
+            8,
+            3.631
+          ],
+          "style": "dashed",
+          "label": "3"
+        }
+      ],
+      "points": [
+        {
+          "x": 2,
+          "y": 0.631,
+          "style": "filled",
+          "label": "A(2, log_3 2)"
+        },
+        {
+          "x": 8,
+          "y": 3.631,
+          "style": "filled",
+          "label": "B(8, log_3 54)"
+        }
+      ]
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "두 점을 지나는 직선의 기울기 공식과 밑이 같은 로그의 뺄셈 성질을 결합한 2단계 기본 문항이다.",
+    "primaryMethod": "두 점 A(2, log_3 2), B(8, log_3 54)의 기울기 공식 (log_3 54 - log_3 2)/(8-2) = log_3(27)/6 = 3/6 = 1/2을 계산한다.",
+    "decisiveStep": "y좌표의 차 log_3 54 - log_3 2를 로그의 성질로 log_3(54/2)=log_3 27=3으로 간단히 하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_075",
+    "rpmPrimaryRecordId": "H2-M1-RPM-075"
+  },
+  {
+    "id": 14,
+    "sourceQid": "P030-Q05",
+    "sourceLocation": "P030 #05",
+    "displayNo": "14",
+    "sourceOrdinal": 14,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$$\\dfrac{1}{\\log_{10} 5} - \\dfrac{1}{\\log_8 5} + \\dfrac{1}{\\log_{20} 5}$$ 의 값은?",
+    "choices": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": "③",
+    "solution": "밑의 변환 공식 $\\dfrac{1}{\\log_a b} = \\log_b a$에 의하여 $$\\begin{aligned} \\dfrac{1}{\\log_{10} 5} - \\dfrac{1}{\\log_8 5} + \\dfrac{1}{\\log_{20} 5} &= \\log_5 10 - \\log_5 8 + \\log_5 20 \\[4pt] &= \\log_5 \\left(\\dfrac{10 \\times 20}{8}\\right) \\[4pt] &= \\log_5 25 = \\log_5 5^2 = 2 \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "진수가 5로 같은 로그의 역수 합·차를 계산하는 수식 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑의 변환 공식 1/log_a 5 = log_5 a로 밑을 5로 통일해 계산하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "밑과 진수를 바꾸는 밑의 변환 공식을 적용해 밑을 통일한 뒤 로그의 성질로 값을 구하는 2단계 기본 문항이다.",
+    "primaryMethod": "밑의 변환 공식 1/log_a 5 = log_5 a로 각 항을 밑이 5인 로그로 바꾼 뒤 log_5(10*20/8)=log_5 25=2를 구한다.",
+    "decisiveStep": "진수가 모두 5인 세 분수 항에 1/log_a b = log_b a를 적용해 밑이 5인 로그의 덧셈·뺄셈으로 전환하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 15,
+    "sourceQid": "P030-Q06",
+    "sourceLocation": "P030 #06",
+    "displayNo": "15",
+    "sourceOrdinal": 15,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$3^{\\log_3 \\frac{3}{4} + \\log_3 32 - \\log_3 2}$의 값은?",
+    "choices": [
+      "$12$",
+      "$15$",
+      "$18$",
+      "$24$",
+      "$27$"
+    ],
+    "answer": "①",
+    "solution": "지수의 로그식을 정리하면 $$\\begin{aligned} \\log_3 \\dfrac{3}{4} + \\log_3 32 - \\log_3 2 &= \\log_3 \\left(\\dfrac{\\dfrac{3}{4} \\times 32}{2}\\right) \\[4pt] &= \\log_3 12 \\end{aligned}$$ 따라서 $a^{\\log_a b} = b$에 의하여 $$3^{\\log_3 \\frac{3}{4} + \\log_3 32 - \\log_3 2} = 3^{\\log_3 12} = 12$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "지수에 밑이 3인 로그의 합·차가 있는 거듭제곱의 값을 구하는 수식 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "지수를 log_3 12로 합친 뒤 3^(log_3 12)=12를 적용하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "지수 자리에 있는 밑이 같은 로그들을 하나로 합친 뒤 a^(log_a b)=b 성질을 적용하는 2단계 기본 문항이다.",
+    "primaryMethod": "지수의 세 로그를 log_3((3/4)*32/2)=log_3 12로 합친 뒤 로그의 성질 3^(log_3 12)=12를 적용한다.",
+    "decisiveStep": "지수 위치의 로그 합·차를 단일 로그 log_3 12로 먼저 정리하여 a^(log_a b)=b 공식을 적용하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 16,
+    "sourceQid": "P031-Q07",
+    "sourceLocation": "P031 #07",
+    "displayNo": "16",
+    "sourceOrdinal": 16,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$\\log 2 = a$, $\\log 3 = b$일 때, $\\log_5 1.2$를 $a$, $b$에 대한 식으로 나타내면?",
+    "choices": [
+      "$\\dfrac{a+2b-1}{1-a}$",
+      "$\\dfrac{2a+b}{1-a}$",
+      "$\\dfrac{a+2b}{1+a}$",
+      "$\\dfrac{2a+b-1}{1-a}$",
+      "$\\dfrac{2a+b-1}{1+a}$"
+    ],
+    "answer": "④",
+    "solution": "상용로그로 밑을 변환하고 $1.2 = \\dfrac{12}{10} = \\dfrac{2^2 \\times 3}{10}$, $5 = \\dfrac{10}{2}$를 대입하면 $$\\begin{aligned} \\log_5 1.2 &= \\dfrac{\\log 1.2}{\\log 5} \\[4pt] &= \\dfrac{\\log \\left(2^2 \\times 3 \\times 10^{-1}\\right)}{\\log \\dfrac{10}{2}} \\[4pt] &= \\dfrac{2\\log 2 + \\log 3 - 1}{1 - \\log 2} \\[4pt] &= \\dfrac{2a + b - 1}{1 - a} \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "주어진 상용로그 문자 a, b로 다른 밑의 로그를 나타내는 대수 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "상용로그로 밑을 변환하고 log 5 = 1 - log 2를 이용하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "밑의 변환 공식으로 상용로그로 통일한 뒤 log 5 = 1 - log 2 변형과 소수 진수의 소인수분해를 결합하는 3단계 문항이다.",
+    "primaryMethod": "상용로그로 밑을 변환하여 log 1.2 = 2*log 2 + log 3 - 1, log 5 = 1 - log 2로 나타낸 뒤 (2a+b-1)/(1-a)를 구한다.",
+    "decisiveStep": "log 5를 log(10/2) = 1 - log 2 = 1 - a로, log 1.2를 log(12/10) = 2a + b - 1로 각각 분해하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 17,
+    "sourceQid": "P031-Q08",
+    "sourceLocation": "P031 #08",
+    "displayNo": "17",
+    "sourceOrdinal": 17,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$3^a = 2$, $3^b = 5$일 때, $\\log_{30} 60$을 $a$, $b$에 대한 식으로 나타내면?",
+    "choices": [
+      "$\\dfrac{a+2b+1}{a+b+1}$",
+      "$\\dfrac{2a+b+1}{a+b+1}$",
+      "$\\dfrac{2a+b}{a+b+1}$",
+      "$\\dfrac{a+2b}{a+b+1}$",
+      "$\\dfrac{2a+2b+1}{a+b+1}$"
+    ],
+    "answer": "②",
+    "solution": "$3^a = 2$, $3^b = 5$에서 로그의 정의에 의하여 $$a = \\log_3 2, \\quad b = \\log_3 5$$ 이다. $\\log_{30} 60$을 밑이 $3$인 로그로 변환하고 $60 = 2^2 \\times 3 \\times 5$, $30 = 2 \\times 3 \\times 5$로 소인수분해하면 $$\\begin{aligned} \\log_{30} 60 &= \\dfrac{\\log_3 60}{\\log_3 30} \\[4pt] &= \\dfrac{\\log_3 \\left(2^2 \\times 3 \\times 5\\right)}{\\log_3 (2 \\times 3 \\times 5)} \\[4pt] &= \\dfrac{2\\log_3 2 + \\log_3 3 + \\log_3 5}{\\log_3 2 + \\log_3 3 + \\log_3 5} \\[4pt] &= \\dfrac{2a + b + 1}{a + b + 1} \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "지수 조건식을 로그로 바꾸고 밑의 변환으로 문자로 나타내는 대수 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "a=log_3 2, b=log_3 5로 고친 뒤 밑을 3으로 변환해 대입하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "지수 등식을 로그로 변환하고 공통 밑 3으로 밑의 변환 공식을 적용해 문자로 나타내는 3단계 문항이다.",
+    "primaryMethod": "a=log_3 2, b=log_3 5로 바꾼 뒤 log_{30} 60을 밑이 3인 로그로 변환하고 소인수분해하여 (2a+b+1)/(a+b+1)을 구한다.",
+    "decisiveStep": "주어진 지수 등식의 공통 밑이 3이므로 log_{30} 60을 밑이 3인 로그의 몫으로 변환하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 18,
+    "sourceQid": "P031-Q09",
+    "sourceLocation": "P031 #09",
+    "displayNo": "18",
+    "sourceOrdinal": 18,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "두 실수 $x$, $y$에 대하여 $24^x = 16$, $3^y = 8$일 때, $\\dfrac{4}{x} - \\dfrac{3}{y}$의 값은?",
+    "choices": [
+      "$1$",
+      "$\\dfrac{3}{2}$",
+      "$2$",
+      "$\\dfrac{5}{2}$",
+      "$3$"
+    ],
+    "answer": "⑤",
+    "solution": "$24^x = 16$, $3^y = 8$에서 로그의 정의와 밑의 변환 공식에 의하여 $$\\begin{aligned} x &= \\log_{24} 16 \\implies \\dfrac{1}{x} = \\log_{16} 24 = \\log_{2^4} 24 = \\dfrac{1}{4}\\log_2 24 \\[4pt] y &= \\log_3 8 \\implies \\dfrac{1}{y} = \\log_8 3 = \\log_{2^3} 3 = \\dfrac{1}{3}\\log_2 3 \\end{aligned}$$ 이므로 $$\\dfrac{4}{x} = \\log_2 24, \\quad \\dfrac{3}{y} = \\log_2 3$$ 이다. 따라서 $$\\begin{aligned} \\dfrac{4}{x} - \\dfrac{3}{y} &= \\log_2 24 - \\log_2 3 \\[4pt] &= \\log_2 \\dfrac{24}{3} = \\log_2 8 = \\log_2 2^3 = 3 \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "두 지수 등식으로부터 지수의 역수 차를 구하는 대수 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "4/x=log_2 24, 3/y=log_2 3으로 변형해 로그의 차로 계산하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "두 지수 등식을 밑이 2인 로그로 변환하여 지수의 역수 일차결합의 값을 로그의 차로 구하는 3단계 문항이다.",
+    "primaryMethod": "24^x=2^4, 3^y=2^3에서 4/x=log_2 24, 3/y=log_2 3을 도출하여 4/x-3/y=log_2(24/3)=log_2 8=3을 구한다.",
+    "decisiveStep": "16=2^4과 8=2^3을 밑이 2인 거듭제곱으로 통일해 4/x=log_2 24와 3/y=log_2 3으로 바꾸는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_075",
+    "rpmPrimaryRecordId": "H2-M1-RPM-075"
+  },
+  {
+    "id": 19,
+    "sourceQid": "P031-Q10",
+    "sourceLocation": "P031 #10",
+    "displayNo": "19",
+    "sourceOrdinal": 19,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$1$이 아닌 네 양수 $a$, $b$, $c$, $x$에 대하여 다음이 성립할 때, $\\log_{abc} x$의 값은?\n\n\n$$\\log_a x = 2, \\quad \\log_b x = 4, \\quad \\log_c x = 8$$",
+    "choices": [
+      "$\\dfrac{8}{7}$",
+      "$\\dfrac{7}{6}$",
+      "$\\dfrac{6}{5}$",
+      "$\\dfrac{5}{4}$",
+      "$\\dfrac{4}{3}$"
+    ],
+    "answer": "①",
+    "solution": "밑의 변환 공식 $\\log_x a = \\dfrac{1}{\\log_a x}$에 의하여 $$\\log_x a = \\dfrac{1}{2}, \\quad \\log_x b = \\dfrac{1}{4}, \\quad \\log_x c = \\dfrac{1}{8}$$ 이다. 세 식을 변끼리 더하면 $$\\begin{aligned} \\log_x a + \\log_x b + \\log_x c &= \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{8} \\[4pt] \\log_x (abc) &= \\dfrac{7}{8} \\end{aligned}$$ 따라서 $$\\log_{abc} x = \\dfrac{1}{\\log_x (abc)} = \\dfrac{8}{7}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "진수가 x로 같은 세 로그 조건으로부터 밑이 abc인 로그의 값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑과 진수를 바꾸어 밑을 x로 통일한 뒤 더하고 다시 역수를 취하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "공통 진수 x를 밑으로 바꾸는 밑의 변환 공식을 적용해 세 로그의 합으로 log_x(abc)를 구하는 3단계 문항이다.",
+    "primaryMethod": "밑의 변환 공식으로 log_x a=1/2, log_x b=1/4, log_x c=1/8을 구해 더한 뒤 log_x(abc)=7/8의 역수 log_{abc} x=8/7을 구한다.",
+    "decisiveStep": "진수가 모두 x로 같으므로 각 로그의 역수를 취해 밑이 x인 로그로 통일하여 log_x(abc)를 만드는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 20,
+    "sourceQid": "P031-Q11",
+    "sourceLocation": "P031 #11",
+    "displayNo": "20",
+    "sourceOrdinal": 20,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "이차방정식 $x^2 - 8x + 4 = 0$의 두 근이 $\\log_3 a$, $\\log_3 b$일 때, $\\log_a b + \\log_b a$의 값은?",
+    "choices": [
+      "$10$",
+      "$12$",
+      "$14$",
+      "$16$",
+      "$18$"
+    ],
+    "answer": "③",
+    "solution": "이차방정식 $x^2 - 8x + 4 = 0$의 근과 계수의 관계에 의하여 $$\\log_3 a + \\log_3 b = 8, \\quad \\log_3 a \\times \\log_3 b = 4$$ 이다. 구하는 식을 밑이 $3$인 로그로 변환하면 $$\\begin{aligned} \\log_a b + \\log_b a &= \\dfrac{\\log_3 b}{\\log_3 a} + \\dfrac{\\log_3 a}{\\log_3 b} \\[4pt] &= \\dfrac{(\\log_3 a)^2 + (\\log_3 b)^2}{\\log_3 a \\times \\log_3 b} \\[4pt] &= \\dfrac{(\\log_3 a + \\log_3 b)^2 - 2\\log_3 a \\times \\log_3 b}{\\log_3 a \\times \\log_3 b} \\[4pt] &= \\dfrac{8^2 - 2 \\times 4}{4} = \\dfrac{56}{4} = 14 \\end{aligned}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "이차방정식의 근과 계수의 관계와 로그의 밑변환을 결합한 대수 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "밑을 3으로 변환하고 곱셈 공식의 변형에 두 근의 합과 곱을 대입하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "이차방정식의 근과 계수의 관계, 로그의 밑의 변환 공식, 곱셈 공식의 변형을 결합한 3단계 문항이다.",
+    "primaryMethod": "근과 계수의 관계로 log_3 a + log_3 b = 8, log_3 a * log_3 b = 4를 구하고 밑을 3으로 변환한 뒤 (8^2-2*4)/4=14를 계산한다.",
+    "decisiveStep": "log_a b + log_b a를 밑이 3인 로그로 밑변환하여 통분하고 분자를 (log_3 a + log_3 b)^2 - 2*log_3 a*log_3 b로 변형하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  },
+  {
+    "id": 21,
+    "sourceQid": "P031-Q12",
+    "sourceLocation": "P031 #12",
+    "displayNo": "21",
+    "sourceOrdinal": 21,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "대수",
+    "courseKey": "H22-A",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-A-01",
+    "subUnitKey": "H22-A-01-EXPONENT_LOG",
+    "conceptClusterKey": "H22-A-01-EXPONENT_LOG",
+    "category": "로그",
+    "tags": [
+      "H22-A-01",
+      "H22-A-01-EXPONENT_LOG",
+      "H22-A-01-EXPONENT_LOG"
+    ],
+    "content": "$2$ 이상의 자연수 $n$에 대하여 $2\\log_n 9$의 값이 자연수가 되도록 하는 모든 자연수 $n$의 값의 합은?",
+    "choices": [
+      "$90$",
+      "$93$",
+      "$96$",
+      "$99$",
+      "$102$"
+    ],
+    "answer": "②",
+    "solution": "밑의 변환 공식에 의하여 $$2\\log_n 9 = 2\\log_n 3^2 = 4\\log_n 3 = \\dfrac{4}{\\log_3 n}$$ 이다. 이 값이 자연수가 되려면 $\\log_3 n$이 $4$의 양의 약수이어야 하므로 $$\\log_3 n = 1, ; 2, ; 4$$ 이다. 따라서 $$n = 3^1, ; 3^2, ; 3^4 \\implies n = 3, ; 9, ; 81$$ 이므로 모든 자연수 $n$의 값의 합은 $$3 + 9 + 81 = 93$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "로그의 값이 자연수가 되도록 하는 밑 n의 조건을 구하는 대수 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "4/log_3 n이 자연수가 되도록 log_3 n을 4의 양의 약수로 놓는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "밑의 변환 공식으로 미지수 n을 진수로 옮기고 로그 값이 약수가 되는 자연수 거듭제곱을 구하는 3단계 문항이다.",
+    "primaryMethod": "2*log_n 9 = 4/log_3 n이 자연수가 되려면 log_3 n이 4의 양의 약수(1, 2, 4)이어야 하므로 n=3, 9, 81의 합 93을 구한다.",
+    "decisiveStep": "2*log_n 9를 밑이 3인 로그 4/log_3 n으로 밑변환하여 log_3 n이 4의 양의 약수라는 조건을 도출하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": "",
+    "problemTypeKey": "PT_H22A_01_LOG_PROPERTIES",
+    "templateKey": "TPL_H22A_01_LOG_PROPERTIES_076",
+    "rpmPrimaryRecordId": "H2-M1-RPM-076"
+  }
+];

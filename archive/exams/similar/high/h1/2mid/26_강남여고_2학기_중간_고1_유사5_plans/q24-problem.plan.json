@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "3"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 위의 점 A와 B 사이에 점 C가 있는 한 예이다.",
+  "newVisualInformation": [
+    "포물선 위의 점 A와 B 사이에 점 C가 있는 한 예이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선 위의 점 A와 B 사이에 점 C가 있는 한 예이다.",
+      "mappedTo": "graphPlan"
+    }
+  ]
+}

@@ -1,0 +1,920 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "20_제일고_2학기_중간_고1_유사2-candidate-v1",
+  "examUid": "20_제일고_2학기_중간_고1_유사2",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/2mid/20_제일고_2학기_중간_고1_유사2.js",
+  "expectedSourceBlobSha1": "e25aa63e2225591983476068d8b4685fb9cd9b5c",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_68c7d4713d1a333b8adde7394f00f2d3fb99abe359bb49c4a3462822c0b5e28d",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-080",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "자연수·공집합·유리수 해 모임 등 명확한 수학적 조건과 모호한 표현을 구별하여 집합을 판별하는 1단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "대상을 객관적으로 판별할 수 있는 모임(ㄱ, ㄷ, ㅁ)을 골라 공집합도 집합임을 확인한다.",
+      "decisiveStep": "ㄷ이 원소가 없더라도 기준이 명확한 공집합이므로 집합에 해당함을 판정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "자연수·공집합·유리수 해 모임 등 명확한 수학적 조건과 모호한 표현을 구별하여 집합을 판별하는 1단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_31a8721d2dd7df5f8935dc5ebe5a906c343e8c8f12d358ac1ec2246284878c1b",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-083",
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_POWERSET_BASIC",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$X\\cup B=B$로 우변을 $X\\cap A$로 축약한 뒤 좌변의 $(B-A)$와 서로소임을 이용해 필수 포함 원소 $\\{4,8\\}$을 도출하는 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_SUBSET_COUNT_DEDUCTION"
+        ],
+        "conditionKeys": [
+          "COND_DISJOINT_LEFT_SIDE"
+        ],
+        "integrationPattern": "INTERDEPENDENT",
+        "sourceQid": "2",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$X\\subset B$로 우변을 $X\\cap A$로 줄이고, $B-A=\\{4,8\\}$이 $X\\cap A$와 서로소이므로 $(B-A)\\cap X^c=\\varnothing$임을 보인다.",
+      "decisiveStep": "$B-A$의 원소가 $X\\cap A$에 들어갈 수 없으므로 $\\{4,8\\}\\cap X^c=\\varnothing$, 즉 $\\{4,8\\}\\subset X$임을 이끌어내는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$X\\cup B=B$로 우변을 $X\\cap A$로 축약한 뒤 좌변의 $(B-A)$와 서로소임을 이용해 필수 포함 원소 $\\{4,8\\}$을 도출하는 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c90f0e40ff527226828d454c5d50006639d9f78193db9d6852d1d31b4da9f5df",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_COUNT",
+        "conceptClusterKey": "H15-SB-01-SET_COUNT",
+        "rpmPrimaryRecordId": "H1-RPM-081",
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_SET_CARDINALITY_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "원소의 개수가 $15$가 되기 위한 무리수 부등식 $15\\leq\\sqrt{5k}<16$을 세워 자연수 $k$의 최댓값과 최솟값의 합을 구하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_RADICAL_INEQUALITY"
+        ],
+        "conditionKeys": [
+          "COND_FLOOR_BOUNDARY"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$n(A_k)=15$를 $15\\leq\\sqrt{5k}<16$으로 번역해 제곱한 뒤 자연수 $k$의 양 끝값을 구한다.",
+      "decisiveStep": "원소 개수가 정확히 $15$가 될 부등식의 오른쪽 경계가 $16$ 미만($<16$)임을 정확히 세우는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "원소의 개수가 $15$가 되기 위한 무리수 부등식 $15\\leq\\sqrt{5k}<16$을 세워 자연수 $k$의 최댓값과 최솟값의 합을 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d1f886e5c25ed80ee59a43131705352f9e954316b1e0ccff21d819789cb7bb28",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_OPERATION",
+        "conceptClusterKey": "H15-SB-01-SET_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-089",
+        "problemTypeKey": "PT_SET_OPERATION",
+        "templateKey": "TPL_DIRECT_MIXED_OPERATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "소수와 약수 집합을 원소나열법으로 구한 뒤 합집합과 차집합을 차례로 계산하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$A, C$를 원소나열법으로 나타낸 뒤 $A\\cup B$에서 $C$의 원소를 제외하여 합을 구한다.",
+      "decisiveStep": "$C=\\{1,2,3,4,6,12\\}$에서 $12\\notin A\\cup B$임을 확인하고 $\\{5,7,8\\}$만 남기는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "소수와 약수 집합을 원소나열법으로 구한 뒤 합집합과 차집합을 차례로 계산하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b308e8171130842ef81b164ee6b3b1297866c2a634819e2af42c71ddb9630277",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_COUNT",
+        "conceptClusterKey": "H15-SB-01-SET_COUNT",
+        "rpmPrimaryRecordId": "H1-RPM-087",
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_OPERATION_CARDINALITY_COMPOSITE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "교집합의 최소·최대 범위를 구한 뒤 한 과목만 좋아하는 학생 수 $42-2x$의 최댓값과 최솟값의 합을 구하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INCLUSION_EXCLUSION_BOUND"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$6\\leq n(A\\cap B)\\leq 18$을 먼저 구하고 대칭차집합 원소 개수 $n(A)+n(B)-2n(A\\cap B)$의 최대·최소를 구한다.",
+      "decisiveStep": "'한 과목만 좋아하는 학생 수'를 $42-2x$로 표현하여 $x$가 최소일 때 최대가 됨을 파악하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "교집합의 최소·최대 범위를 구한 뒤 한 과목만 좋아하는 학생 수 $42-2x$의 최댓값과 최솟값의 합을 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_071f4f194f914b0832bde15495cb74b7e4220ea19575cc042c28a1a6d0f8b740",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_OPERATION",
+        "conceptClusterKey": "H15-SB-01-SET_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-090",
+        "problemTypeKey": "PT_SET_OPERATION_LAW",
+        "templateKey": "TPL_OPERATION_LAW_COMPOSITE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "여집합의 합집합이 전체집합인 조건을 서로소 $A\\cap B=\\varnothing$으로 해석해 5개 보기의 항진 여부를 판별하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_DISJOINT_EQUIVALENCE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "드모르간의 법칙으로 $A\\cap B=\\varnothing$을 이끌어낸 뒤 각 보기의 동치 여부를 판정한다.",
+      "decisiveStep": "$A^c\\cup B^c=U$가 $A\\cap B=\\varnothing$(서로소)과 동치임을 파악하고 ㄹ을 $B^c-A^c=A-B=A$로 정리하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "여집합의 합집합이 전체집합인 조건을 서로소 $A\\cap B=\\varnothing$으로 해석해 5개 보기의 항진 여부를 판별하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_29d0f09690446bad6eaa515c73376a83b1dcb4cdaa7b2b45f2e06b4dd897e50a",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_OPERATION",
+        "conceptClusterKey": "H15-SB-01-SET_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-091",
+        "problemTypeKey": "PT_SET_OPERATION_LAW",
+        "templateKey": "TPL_OPERATION_LAW_JUDGMENT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "개구간 교집합 $\\{x\\mid 3k<x<24\\}$을 구한 뒤 공집합이 아님을 넘어 '정수 원소 존재' 경계 $3k+1\\leq 23$을 정확히 판별해야 하는 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_OPEN_INTERVAL_INTEGER"
+        ],
+        "conditionKeys": [
+          "COND_STRICT_INEQUALITY_INTEGER"
+        ],
+        "integrationPattern": "INTERDEPENDENT",
+        "sourceQid": "7",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "교집합 구간을 $\\{x\\mid 3k<x<24\\}$로 구한 뒤 개구간 내부에 정수가 존재할 조건 $3k+1\\leq 23$을 푼다.",
+      "decisiveStep": "양 끝이 열린 개구간 $(3k, 24)$에 정수가 존재할 조건이 $3k<24$가 아니라 $3k+1\\leq 23$($k\\leq 7$)임을 판별하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "개구간 교집합 $\\{x\\mid 3k<x<24\\}$을 구한 뒤 공집합이 아님을 넘어 '정수 원소 존재' 경계 $3k+1\\leq 23$을 정확히 판별해야 하는 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_52306a1ab9f728b7e162e5f3367b9560d87db4e5125cfa7350039050b49abe88",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-093",
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "거짓인 명제(ㄹ)도 명제에 포함됨과 미지수가 있는 부등식(ㄷ)은 조건임을 구별하여 명제 개수를 세는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "참·거짓 판별 가능 여부로 명제(ㄱ, ㄴ, ㄹ)와 조건(ㄷ), 주관적 문장(ㅁ)을 구분한다.",
+      "decisiveStep": "거짓인 등식 $3+5=9$도 거짓임이 명확하므로 명제에 포함됨을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "거짓인 명제(ㄹ)도 명제에 포함됨과 미지수가 있는 부등식(ㄷ)은 조건임을 구별하여 명제 개수를 세는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d033d90c37b916e94cd3325e08fa55471484e64a6b15ba270a5c624bc74765c9",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-093",
+        "problemTypeKey": "PT_PROPOSITION_JUDGMENT",
+        "templateKey": "TPL_PROPOSITION_TRUTH_JUDGMENT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "'적어도 하나는 무리수' 명제를 대우로 판정하고 실수 제곱합·평행사변형·곱 영 조건의 반례를 함께 점검하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_CONTRAPOSITIVE_CHECK"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "ㄱ은 대우 명제로, ㄷ·ㅁ은 실수·부등식 성질로 참을 보이고, ㄴ·ㄹ은 반례로 거짓을 가린다.",
+      "decisiveStep": "ㄱ의 대우 '$a, b$가 모두 유리수이면 $a+b$는 유리수이다.'가 참임을 이용해 원명제의 참을 판단하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "'적어도 하나는 무리수' 명제를 대우로 판정하고 실수 제곱합·평행사변형·곱 영 조건의 반례를 함께 점검하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c3d54e5620d3fa58442ca364ecf87c41739c8a33531ca1de3b3586f300cb1df5",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-095",
+        "problemTypeKey": "PT_PROPOSITION_TRANSFORM",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_CONSTRUCTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "부등호의 부정($\\geq\\leftrightarrow <$)과 논리연결사('또는'$\\leftrightarrow$'이고')를 동시에 적용해 대우 명제를 구하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "결론 '$x\\geq 2$ 또는 $y\\geq 4$'를 부정해 '$x<2$이고 $y<4$'로 바꾸고 가정의 부정 '$x+y<6$'과 연결한다.",
+      "decisiveStep": "'또는'의 부정이 '이고'가 됨과 $\\geq$의 부정이 $<$가 됨을 정확히 적용하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "부등호의 부정($\\geq\\leftrightarrow <$)과 논리연결사('또는'$\\leftrightarrow$'이고')를 동시에 적용해 대우 명제를 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d2a83f1838cf2cd2a2a59605ae9663b3f4d812a5ad44e010ed6113301ccf1c5b",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-095",
+        "problemTypeKey": "PT_PROPOSITION_TRANSFORM",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_CONSTRUCTION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "다섯 선지의 원명제와 역을 모두 검증해 양방향 모두 거짓인 명제를 반례로 찾아내는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_BOTH_FALSE_COUNTEREXAMPLE"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "각 선지의 $p\\to q$와 $q\\to p$에 대해 성립 여부와 반례를 확인하여 둘 다 거짓인 ③을 고른다.",
+      "decisiveStep": "$x+y>0\\implies xy>0$과 $xy>0\\implies x+y>0$ 각각에 부호 반대 반례 $(2,-1)$과 $(-1,-2)$를 드는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "다섯 선지의 원명제와 역을 모두 검증해 양방향 모두 거짓인 명제를 반례로 찾아내는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9cd6e1a0693fd54e6b92c8415df61310ffc98653166da2806f5aa90d3d88e88d",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-096",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "교집합 포함관계와 합집합 포함관계의 동치 및 일방 함의 여부를 반례로 판별하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_SET_INCLUSION_LOGIC"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$A\\subset B$이고 $A\\subset C\\iff A\\subset(B\\cap C)$와 $(A\\cup B)\\subset C\\implies A\\subset C$의 역 반례를 확인한다.",
+      "decisiveStep": "$s\\implies r$이 거짓임을 $A=C=\\{1\\}, B=\\{2\\}$ 반례로 확인하여 (나)를 충분조건으로 확정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "교집합 포함관계와 합집합 포함관계의 동치 및 일방 함의 여부를 반례로 판별하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9182278be187cba65e3237b4b32b7b2592a4331b48a940f00673fdd609c23ce9",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-096",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "절댓값 등식 $|x+y|=|x-y|$의 양변 제곱 동치 변형과 여러 오답의 필요·충분 방향 혼동을 함께 점검하는 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_ABS_SQUARING"
+        ],
+        "conditionKeys": [
+          "COND_EQUIVALENCE_VERIFICATION"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "13",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "각 선지의 $p\\implies q$와 $q\\implies p$를 대수 변형과 반례로 판별해 동치인 ③을 선택한다.",
+      "decisiveStep": "$|x+y|=|x-y|$가 양이 아닌 실수에서도 양변 제곱과 동치이므로 $4xy=0\\iff xy=0$임을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "절댓값 등식 $|x+y|=|x-y|$의 양변 제곱 동치 변형과 여러 오답의 필요·충분 방향 혼동을 함께 점검하는 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_28583368756e1569d89d8a74b1293e06edc0d6ddd745c8cb744a880cbf41c069",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-098",
+        "problemTypeKey": "PT_CONTRADICTION_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "소수가 아닌 합성수 $\\sqrt{6}$이 무리수임을 귀류법으로 증명하는 과정의 핵심 조건과 식을 추론하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_COPRIME_CONTRADICTION"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "14",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "기약분수 가정('서로소')과 $n^2=6m^2$에서 $n$이 $6$의 배수임을 이용해 $m^2=6k^2$을 도출한다.",
+      "decisiveStep": "$n=6k$를 대입한 식 $36k^2=6m^2$을 약분하여 (다) $6k^2$을 얻는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "소수가 아닌 합성수 $\\sqrt{6}$이 무리수임을 귀류법으로 증명하는 과정의 핵심 조건과 식을 추론하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c6be012665e0d41da0da9e477bc4a4a1dc54c707ca3be4bc24efca8c46437847",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-099",
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "세 변수의 절대부등식을 완전제곱식의 합으로 변형하고 등호 성립 조건 $a=b=c$를 정확히 구분하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_CYCLIC_SQUARE_IDENTITY"
+        ],
+        "conditionKeys": [
+          "COND_EQUALITY_CONDITION"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "식을 $\\frac{1}{2}\\{(a-b)^2+(b-c)^2+(c-a)^2\\}$로 변형하고 세 제곱이 동시에 $0$이 되는 조건을 찾는다.",
+      "decisiveStep": "등호 조건이 $a=b=c=0$이 아니라 $a=b=c$임을 구분하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "세 변수의 절대부등식을 완전제곱식의 합으로 변형하고 등호 성립 조건 $a=b=c$를 정확히 구분하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_bce80bdec8658534c5cc39142f47af791ecba34fdd14c46a14582e0e14cb86ba",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-099",
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "코시-슈바르츠 부등식으로 최솟값 $m$을 구할 뿐 아니라 등호 성립 조건 $\\frac{x}{3}=\\frac{y}{4}$까지 풀어 $a, b$를 구하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_EQUALITY_CONDITION"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "16",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(3^2+4^2)(x^2+y^2)\\geq(3x+4y)^2$으로 최솟값 $25$를 구하고 등호 조건 $\\frac{x}{3}=\\frac{y}{4}$로 $a, b$를 구한다.",
+      "decisiveStep": "등호 조건 $\\frac{x}{3}=\\frac{y}{4}=k$를 조건식 $3x+4y=25$에 대입해 $a=3, b=4$를 확정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "코시-슈바르츠 부등식으로 최솟값 $m$을 구할 뿐 아니라 등호 성립 조건 $\\frac{x}{3}=\\frac{y}{4}$까지 풀어 $a, b$를 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_bd9a6e627fe3968235154340348b33b179b4c863c6bf9d0bd4084b19e5ef1443",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-100",
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "절댓값 식을 포함한 5개 대응 규칙에 정의역 원소를 대입해 공역 $Y$에 모두 속하는 함수를 찾는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "sourceQid": "17",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "정의역 $X=\\{-2,0,2\\}$의 모든 원소에 대한 함숫값이 공역 $Y$의 원소인지 하나씩 확인한다.",
+      "decisiveStep": "$f(x)=|x-1|+1$에서 $f(-2)=4, f(0)=2, f(2)=2$가 모두 $Y$에 속함을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "절댓값 식을 포함한 5개 대응 규칙에 정의역 원소를 대입해 공역 $Y$에 모두 속하는 함수를 찾는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_0441022a1d6714a802fe6ceb18926e753a0157fcf100029a2b09ef03318954b2",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-106",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "경계 $x=1$에서 양쪽 함숫값이 같음을 먼저 확인한 뒤 두 기울기의 곱이 양수라는 이차부등식을 풀어 $\\alpha\\beta$를 구하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_PIECEWISE_BIJECTION"
+        ],
+        "conditionKeys": [
+          "COND_SAME_SIGN_SLOPE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "18",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$x=1$에서 함숫값이 $3$으로 연결됨을 확인한 뒤 두 기울기 $(a+2)(5-a)>0$을 푼다.",
+      "decisiveStep": "경계 $x=1$에서의 연속성을 확인한 뒤 기울기의 곱 $(a+2)(5-a)>0$에서 $-2<a<5$를 얻는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "경계 $x=1$에서 양쪽 함숫값이 같음을 먼저 확인한 뒤 두 기울기의 곱이 양수라는 이차부등식을 풀어 $\\alpha\\beta$를 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_1fa9caf2e86d5c9610d5dde8552cc4837b7cc372281ec63bad718ba16338f4a0",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-085",
+        "problemTypeKey": "PT_SET_INCLUSION",
+        "templateKey": "TPL_INCLUSION_PARAMETER",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "이차식이 포함된 집합 $A$에서 $5\\in A$와 $2\\in A$를 동시에 만족하는 경우를 가려 $a, b$를 확정하는 서술형 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_CASE_ELIMINATION"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "19",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "19",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$5\\in A$에서 $a=5$ 또는 $a^2+1=5$로 경우를 나누어 $2\\in A$를 만족하는 $a=2$를 찾고, 자연수 조건으로 $b=3$을 구한다.",
+      "decisiveStep": "$a=5$일 때 $2\\notin A$가 되어 탈락함을 보이고 $a^2+1=5$에서 자연수 $a=2$를 확정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "이차식이 포함된 집합 $A$에서 $5\\in A$와 $2\\in A$를 동시에 만족하는 경우를 가려 $a, b$를 확정하는 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5895ebd60a0cfb7dbf95c30f78ff852f41c956780173a31563ebc56d030e92bf",
+      "sourceOrdinal": 20,
+      "sourceQid": "20",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_OPERATION",
+        "conceptClusterKey": "H15-SB-01-SET_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-091",
+        "problemTypeKey": "PT_SET_OPERATION_LAW",
+        "templateKey": "TPL_OPERATION_LAW_JUDGMENT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$(A^c\\cup B)$와 $(A\\cap B)^c$의 차집합 및 교집합을 통해 $A\\cap B$와 $A^c$의 필수 원소를 각각 도출하는 서술형 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_MUST_BELONG_ELEMENT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "20",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "20",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "(1) $(A^c\\cup B)-(A\\cap B)^c=A\\cap B$를 계산하고, (2) $(A^c\\cup B)\\cap(A\\cap B)^c\\subset A^c$임을 보인다.",
+      "decisiveStep": "(2)에서 $x\\in(A^c\\cup B)\\cap(A\\cap B)^c$이면 $x\\in A$일 수 없으므로 반드시 $x\\in A^c$임을 논증하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$(A^c\\cup B)$와 $(A\\cap B)^c$의 차집합 및 교집합을 통해 $A\\cap B$와 $A^c$의 필수 원소를 각각 도출하는 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b1db7bb4dd57a0dc565583a75e83f633faff666d626f292b21a15e5a9fa25523",
+      "sourceOrdinal": 21,
+      "sourceQid": "21",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-097",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "열린 끝점 $x<7$과 $x<b+2$ 사이의 비포함 조건($b+2<7$)에서 등호 포함 여부를 정확히 가려야 하는 서술형 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_BOUNDARY_EQUALITY"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "21",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "21",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "참인 명제는 $P\\subset Q$로, 거짓인 명제는 $P\\not\\subset R$로 바꾼 뒤 경계점 등호 포함 여부를 판정한다.",
+      "decisiveStep": "(2)에서 $P=[-2,7)$과 $R=(-\\infty, b+2)$가 모두 열린 끝점을 가지므로 $b+2=7$이면 $P\\subset R$이 되어 거짓 조건은 $b+2<7$임을 가리는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "열린 끝점 $x<7$과 $x<b+2$ 사이의 비포함 조건($b+2<7$)에서 등호 포함 여부를 정확히 가려야 하는 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_41acb0c87adec7e6ea1b4cb55961fd0e72bc7c64a2d3c2018a5f7ec1eada40cd",
+      "sourceOrdinal": 22,
+      "sourceQid": "22",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-100",
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$3x-1=8$과 $3x-1=-4$를 만족시키는 $x$를 각각 구해 두 함숫값의 합을 계산하는 1단계 서술형 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "sourceQid": "22",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
+          "sourceQid": "22",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$3x-1$이 각각 $8$과 $-4$가 되는 $x=3$과 $x=-1$을 구해 우변에 대입한다.",
+      "decisiveStep": "괄호 안의 식 $3x-1$이 목표 입력값이 되도록 $x=3, -1$을 각각 구해 대입하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$3x-1=8$과 $3x-1=-4$를 만족시키는 $x$를 각각 구해 두 함숫값의 합을 계산하는 1단계 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}

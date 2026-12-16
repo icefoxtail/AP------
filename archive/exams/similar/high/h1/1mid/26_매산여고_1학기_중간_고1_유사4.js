@@ -1,0 +1,1288 @@
+window.examTitle = "26_매산여고_1학기_중간_고1_유사4";
+window.examDisplayTitle = "2026 매산여고 1학기 중간고사 고1 수학 유사4";
+window.examMeta = {
+  "stem": "26_매산여고_1학기_중간_고1_유사4",
+  "sourceArchiveFile": "original/high/h1/1mid/26_매산여고_1학기_중간_고1_기출_c.js",
+  "examFolder": "1mid",
+  "grade": "고1",
+  "curriculum": "2022",
+  "generationMode": "EXAM_FOLLOWUP",
+  "difficultyProfile": "SOURCE_BALANCED",
+  "round": 4,
+  "questionCount": 23,
+  "totalScore": 100.0,
+  "ans_seq": [
+    5,
+    2,
+    5,
+    5,
+    1,
+    2,
+    1,
+    2,
+    4,
+    5,
+    3,
+    4,
+    1,
+    1,
+    2,
+    3,
+    3,
+    4,
+    4,
+    3
+  ]
+};
+window.questionBank = [
+  {
+    "id": 1,
+    "sourceQid": "1",
+    "sourceQuestionNo": "1",
+    "displayNo": "1",
+    "sourceOrdinal": 1,
+    "points": 3.4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-01",
+    "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "conceptClusterKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "category": "다항식의 연산",
+    "tags": [
+      "다항식의 덧셈과 뺄셈",
+      "세 다항식 계수"
+    ],
+    "content": "세 다항식 $A=x^3-2x^2+x+3$, $B=2x^3+x^2-3x-1$, $C=-x^3+4x^2-x+2$에 대하여 $2A-B+C$의 $x^2$항의 계수와 $x$항의 계수의 합은? [3.4점]",
+    "choices": [
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+    ],
+    "answer": "⑤",
+    "solution": "$2A-B+C$를 계산하면\n$$2A-B+C=2(x^3-2x^2+x+3)-(2x^3+x^2-3x-1)+(-x^3+4x^2-x+2)$$\n$$=(2-2-1)x^3+(-4-1+4)x^2+(2+3-1)x+(6+1+2)$$\n$$=-x^3-x^2+4x+9$$\n따라서 $x^2$항의 계수는 $-1$, $x$항의 계수는 $4$이므로 두 계수의 합은 $-1+4=3$이다.",
+    "questionPlan": {
+      "reason": "세 다항식의 덧셈과 뺄셈 혼합식에서 두 항의 계수 합을 구하는 순수 연산 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "동류항끼리 계수를 모은 뒤 $x^2$과 $x$의 계수를 더하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "세 다항식 $A, B, C$에 대한 $2A-B+C$ 연산에서 $x^2$과 $x$ 계수의 합을 구하게 했다.",
+    "primaryMethod": "$2A-B+C=-x^3-x^2+4x+9$를 정리한다.",
+    "decisiveStep": "$x^2$의 계수 $-1$과 $x$의 계수 $4$를 더해 $3$을 구한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-135",
+    "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+    "templateKey": "TPL_H1_POLY_OPERATION_DIRECT"
+  },
+  {
+    "id": 2,
+    "sourceQid": "2",
+    "sourceQuestionNo": "2",
+    "displayNo": "2",
+    "sourceOrdinal": 2,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-01",
+    "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "conceptClusterKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "category": "다항식의 곱셈",
+    "tags": [
+      "다항식의 전개",
+      "계수 일치"
+    ],
+    "content": "$(2x^2+ax-1)(x^2-3x+4)$를 전개한 식에서 $x^3$의 계수와 $x$의 계수가 서로 같을 때, 상수 $a$의 값은? [3.8점]",
+    "choices": [
+      "$-4$",
+      "$-3$",
+      "$-2$",
+      "$-1$",
+      "$0$"
+    ],
+    "answer": "②",
+    "solution": "$(2x^2+ax-1)(x^2-3x+4)$의 전개식에서\n$x^3$의 계수는 $2\\cdot(-3)+a\\cdot 1=-6+a$이고,\n$x$의 계수는 $a\\cdot 4+(-1)\\cdot(-3)=4a+3$이다.\n두 계수가 서로 같으므로\n$$-6+a=4a+3 \\implies 3a=-9 \\implies a=-3$$",
+    "questionPlan": {
+      "reason": "두 이차식의 곱 전개식에서 삼차항과 일차항의 계수가 같을 조건으로 미정계수를 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "필요한 항만 선택 전개하여 $x^3$ 계수와 $x$ 계수를 등치시키는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 계수 구하기 대신 $x^3$ 계수와 $x$ 계수가 같다는 조건으로 $a=-3$을 구하게 했다.",
+    "primaryMethod": "$x^3$의 계수 $-6+a$와 $x$의 계수 $4a+3$을 선택 전개한다.",
+    "decisiveStep": "$-6+a=4a+3$에서 $a=-3$을 구한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-137",
+    "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+    "templateKey": "TPL_H1_POLY_OPERATION_DIRECT"
+  },
+  {
+    "id": 3,
+    "sourceQid": "3",
+    "sourceQuestionNo": "3",
+    "displayNo": "3",
+    "sourceOrdinal": 3,
+    "points": 3.4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-02",
+    "subUnitKey": "H22-C-02-CORE",
+    "conceptClusterKey": "H22-C-02-CORE",
+    "category": "나머지정리",
+    "tags": [
+      "나머지정리",
+      "미정계수"
+    ],
+    "content": "다항식 $P(x)=x^3-2x^2+ax+5$를 $x-2$로 나누었을 때의 나머지가 $9$일 때, $P(x)$를 $x+1$로 나누었을 때의 나머지는? [3.4점]",
+    "choices": [
+      "$-4$",
+      "$-3$",
+      "$-2$",
+      "$-1$",
+      "$0$"
+    ],
+    "answer": "⑤",
+    "solution": "나머지정리에 의하여 $P(2)=9$이므로\n$$2^3-2\\cdot 2^2+2a+5=9 \\implies 2a+5=9 \\implies a=2$$\n따라서 $P(x)=x^3-2x^2+2x+5$이다.\n$P(x)$를 $x+1$로 나누었을 때의 나머지는 $P(-1)$이므로\n$$P(-1)=(-1)^3-2(-1)^2+2(-1)+5=-1-2-2+5=0$$",
+    "questionPlan": {
+      "reason": "나머지정리로 미정계수 a를 구한 뒤 다른 일차식으로 나눈 나머지를 계산하는 순수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$P(2)=9$로 $a=2$를 구하고 $P(-1)$을 계산하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$x-2$로 나눈 나머지 $9$에서 $a=2$를 구한 뒤 $x+1$로 나눈 나머지 $0$을 계산하게 했다.",
+    "primaryMethod": "나머지정리 $P(2)=9$에서 $a=2$를 구한다.",
+    "decisiveStep": "$P(-1)=-1-2-2+5=0$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-142",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 4,
+    "sourceQid": "4",
+    "sourceQuestionNo": "4",
+    "displayNo": "4",
+    "sourceOrdinal": 4,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-04",
+    "subUnitKey": "H22-C-04-COMPLEX_BASIC",
+    "conceptClusterKey": "H22-C-04-COMPLEX_BASIC",
+    "category": "복소수",
+    "tags": [
+      "복소수가 서로 같을 조건",
+      "켤레복소수"
+    ],
+    "content": "등식 $(2+i)x+(1-3i)y=\\overline{8+3i}$를 만족시키는 두 실수 $x, y$에 대하여 $x-y$의 값은? (단, $i=\\sqrt{-1}$) [3.8점]",
+    "choices": [
+      "$-3$",
+      "$-2$",
+      "$-1$",
+      "$0$",
+      "$1$"
+    ],
+    "answer": "⑤",
+    "solution": "우변은 $\\overline{8+3i}=8-3i$이고, 좌변을 정리하면 $(2x+y)+(x-3y)i$이다.\n$x, y$가 실수이므로 복소수가 서로 같을 조건에 의하여\n$$2x+y=8, \\quad x-3y=-3$$\n둘째 식에서 $x=3y-3$을 첫째 식에 대입하면\n$$2(3y-3)+y=8 \\implies 7y=14 \\implies y=2$$\n따라서 $x=3\\cdot 2-3=3$이므로 $x-y=3-2=1$이다.",
+    "questionPlan": {
+      "reason": "복소수 상등 조건과 켤레복소수를 결합해 연립일차방정식을 푸는 순수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "켤레복소수 $8-3i$와 실수부·허수부 비교로 $x, y$를 구하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "켤레복소수 우변 $\\overline{8+3i}$와 실수·허수부 연립으로 $x-y=1$을 구하게 했다.",
+    "primaryMethod": "$\\overline{8+3i}=8-3i$와 실수부·허수부 비교로 $2x+y=8, x-3y=-3$을 세운다.",
+    "decisiveStep": "연립방정식을 풀어 $x=3, y=2$를 구하고 $x-y=1$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_REAL_NUMBER"
+    ],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-155",
+    "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+    "templateKey": "TPL_H1_COMPLEX_COMPONENT_OPERATION"
+  },
+  {
+    "id": 5,
+    "sourceQid": "5",
+    "sourceQuestionNo": "5",
+    "displayNo": "5",
+    "sourceOrdinal": 5,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-04",
+    "subUnitKey": "H22-C-04-COMPLEX_OPERATION",
+    "conceptClusterKey": "H22-C-04-COMPLEX_OPERATION",
+    "category": "복소수",
+    "tags": [
+      "복소수의 나눗셈",
+      "켤레복소수의 곱"
+    ],
+    "content": "복소수 $z=\\dfrac{5-i}{1+i}-1+5i$에 대하여 $z\\overline{z}$의 값은? (단, $\\overline{z}$는 $z$의 켤레복소수이고, $i=\\sqrt{-1}$) [3.8점]",
+    "choices": [
+      "$5$",
+      "$8$",
+      "$10$",
+      "$13$",
+      "$17$"
+    ],
+    "answer": "①",
+    "solution": "분모를 실수화하면\n$$\\dfrac{5-i}{1+i}=\\dfrac{(5-i)(1-i)}{(1+i)(1-i)}=\\dfrac{5-6i+i^2}{2}=\\dfrac{4-6i}{2}=2-3i$$\n따라서\n$$z=(2-3i)-1+5i=1+2i$$\n이므로 $\\overline{z}=1-2i$이고 $z\\overline{z}=1^2+2^2=5$이다.",
+    "questionPlan": {
+      "reason": "복소수 분수식을 실수화하여 정리한 뒤 켤레복소수와의 곱을 구하는 순수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "분모 실수화로 $z=1+2i$를 구한 뒤 $z\\overline{z}=5$를 계산하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "복소수 $z$를 정리한 뒤 $z\\overline{z}=5$를 구하도록 변형했다.",
+    "primaryMethod": "$\\dfrac{5-i}{1+i}=2-3i$로 실수화해 $z=1+2i$를 얻는다.",
+    "decisiveStep": "$z\\overline{z}=1^2+2^2=5$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-157",
+    "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+    "templateKey": "TPL_H1_COMPLEX_CONJUGATE_NORM"
+  },
+  {
+    "id": 6,
+    "sourceQid": "6",
+    "sourceQuestionNo": "6",
+    "displayNo": "6",
+    "sourceOrdinal": 6,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_EQUATION",
+    "category": "이차함수와 x축",
+    "tags": [
+      "이차함수와 x축의 접점",
+      "판별식"
+    ],
+    "content": "$x$에 대한 이차함수 $y=x^2-2(k+1)x+k^2+4k-3$의 그래프가 $x$축에 접할 때, 실수 $k$의 값은? [3.8점]",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "②",
+    "solution": "이차함수 $y=x^2-2(k+1)x+k^2+4k-3$의 그래프가 $x$축에 접하므로 이차방정식 $x^2-2(k+1)x+k^2+4k-3=0$의 판별식 $D=0$이어야 한다.\n$$\\dfrac{D}{4}=(k+1)^2-(k^2+4k-3)=0$$\n$$k^2+2k+1-k^2-4k+3=0 \\implies -2k+4=0 \\implies k=2$$",
+    "questionPlan": {
+      "reason": "이차함수의 그래프가 x축에 접할 조건을 판별식 D=0으로 푸는 순수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "판별식 $D/4=0$에서 $k^2$이 소거되는 일차방정식을 푸는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "일차방정식으로 귀결되는 판별식 $D/4=0$에서 $k=2$를 구하도록 구성했다.",
+    "primaryMethod": "판별식 $D/4=(k+1)^2-(k^2+4k-3)=0$을 세운다.",
+    "decisiveStep": "$-2k+4=0$에서 $k=2$를 구한다.",
+    "crossConceptKeys": [
+      "CC_DISCRIMINANT"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-161",
+    "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+    "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE"
+  },
+  {
+    "id": 7,
+    "sourceQid": "7",
+    "sourceQuestionNo": "7",
+    "displayNo": "7",
+    "sourceOrdinal": 7,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "category": "이차함수의 최대·최소",
+    "tags": [
+      "제한된 범위의 최대·최소",
+      "아래로 볼록"
+    ],
+    "content": "$-2\\le x\\le 2$에서 이차함수 $y=2x^2+4x-3$의 최댓값과 최솟값의 차는? [3.8점]",
+    "choices": [
+      "$18$",
+      "$20$",
+      "$22$",
+      "$24$",
+      "$26$"
+    ],
+    "answer": "①",
+    "solution": "$y=2x^2+4x-3=2(x+1)^2-5$이므로 그래프는 아래로 볼록하고 꼭짓점의 $x$좌표는 $-1$이다.\n구간 $-2\\le x\\le 2$에 $x=-1$이 포함되므로\n$x=-1$일 때 최솟값은 $-5$이고,\n$x=2$일 때 최댓값은 $2(2+1)^2-5=18-5=13$이다.\n따라서 최댓값과 최솟값의 차는 $13-(-5)=18$이다.",
+    "questionPlan": {
+      "reason": "제한된 구간에서 아래로 볼록한 이차함수의 최댓값과 최솟값의 차를 구하는 순수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "완전제곱식 변형으로 꼭짓점 최솟값 -5와 경계 최댓값 13을 구하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "비대칭 구간 $[-2, 2]$에서 꼭짓점 $x=-1$과 끝점 $x=2$의 함숫값 차 $18$을 구하게 했다.",
+    "primaryMethod": "$y=2(x+1)^2-5$에서 꼭짓점 $x=-1$의 최솟값 $-5$를 구한다.",
+    "decisiveStep": "끝점 $x=2$의 최댓값 $13$과의 차 $18$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-170",
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL"
+  },
+  {
+    "id": 8,
+    "sourceQid": "8",
+    "sourceQuestionNo": "8",
+    "displayNo": "8",
+    "sourceOrdinal": 8,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-01",
+    "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "conceptClusterKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "category": "곱셈 공식의 변형",
+    "tags": [
+      "분모의 유리화",
+      "인수분해와 식의 값"
+    ],
+    "content": "$x=\\dfrac{1}{2-\\sqrt{3}}$, $y=\\dfrac{1}{2+\\sqrt{3}}$일 때, $x^3+y^3-x^2y-xy^2$의 값은? [3.8점]",
+    "choices": [
+      "$36$",
+      "$48$",
+      "$52$",
+      "$60$",
+      "$64$"
+    ],
+    "answer": "②",
+    "solution": "분모를 유리화하면\n$$x=\\dfrac{2+\\sqrt{3}}{(2-\\sqrt{3})(2+\\sqrt{3})}=2+\\sqrt{3}, \\quad y=2-\\sqrt{3}$$\n따라서 $x+y=4$, $x-y=2\\sqrt{3}$이다.\n주어진 식을 인수분해하면\n$$x^3+y^3-x^2y-xy^2=x^2(x-y)-y^2(x-y)=(x-y)(x^2-y^2)=(x-y)^2(x+y)$$\n여기에 $x-y=2\\sqrt{3}$, $x+y=4$를 대입하면\n$$(2\\sqrt{3})^2\\cdot 4=12\\cdot 4=48$$",
+    "questionPlan": {
+      "reason": "유리화한 두 무리수 x, y에 대해 사차 동차다항식 값을 인수분해로 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "분모 유리화 후 $(x-y)^2(x+y)$로 인수분해해 대입하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 $x^3\\pm y^3$ 대신 인수분해 $(x-y)^2(x+y)$를 거쳐 $48$을 구하게 했다.",
+    "primaryMethod": "유리화로 $x+y=4, x-y=2\\sqrt{3}$을 얻고 식을 $(x-y)^2(x+y)$로 인수분해한다.",
+    "decisiveStep": "$(2\\sqrt{3})^2\\cdot 4=48$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-136",
+    "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+    "templateKey": "TPL_H1_FORMULA_SYMMETRIC"
+  },
+  {
+    "id": 9,
+    "sourceQid": "9",
+    "sourceQuestionNo": "9",
+    "displayNo": "9",
+    "sourceOrdinal": 9,
+    "points": 3.9,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-02",
+    "subUnitKey": "H22-C-02-CORE",
+    "conceptClusterKey": "H22-C-02-CORE",
+    "category": "나머지정리",
+    "tags": [
+      "이차식으로 나눈 나머지",
+      "연립방정식"
+    ],
+    "content": "다항식 $P(x)=x^3+ax^2+bx-6$을 $x^2-x-2$로 나누었을 때의 나머지가 $4x-2$일 때, 두 실수 $a, b$에 대하여 $a-b$의 값은? [3.9점]",
+    "choices": [
+      "$-2$",
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$"
+    ],
+    "answer": "④",
+    "solution": "$x^2-x-2=(x-2)(x+1)$이므로 몫을 $Q(x)$라 하면\n$$P(x)=(x-2)(x+1)Q(x)+4x-2$$\n양변에 $x=2$와 $x=-1$을 각각 대입하면\n$$P(2)=8+4a+2b-6=4\\cdot 2-2=6 \\implies 4a+2b=4 \\implies 2a+b=2$$\n$$P(-1)=-1+a-b-6=4(-1)-2=-6 \\implies a-b=1$$\n따라서 구하는 값은 $a-b=1$이다.",
+    "questionPlan": {
+      "reason": "삼차다항식을 인수분해되는 이차식으로 나눈 나머지 조건에서 계수를 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "인수 $x-2, x+1$의 영점 대입으로 $a-b=1$을 바로 도출하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$x=-1$ 대입만으로 $a-b=1$이 곧장 도출되도록 구조를 정돈했다.",
+    "primaryMethod": "$x^2-x-2=(x-2)(x+1)$을 이용해 $P(2)=6, P(-1)=-6$을 세운다.",
+    "decisiveStep": "$P(-1)=-1+a-b-6=-6$에서 $a-b=1$을 구한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_REAL_NUMBER"
+    ],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-143",
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": null
+  },
+  {
+    "id": 10,
+    "sourceQid": "10",
+    "sourceQuestionNo": "10",
+    "displayNo": "10",
+    "sourceOrdinal": 10,
+    "points": 4.0,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-02",
+    "subUnitKey": "H22-C-02-CORE",
+    "conceptClusterKey": "H22-C-02-CORE",
+    "category": "인수정리",
+    "tags": [
+      "완전제곱식 인수",
+      "계수비교"
+    ],
+    "content": "다항식 $x^3+ax^2+bx+8$이 $(x+2)^2$으로 나누어떨어질 때, 두 상수 $a, b$에 대하여 $ab$의 값은? [4점]",
+    "choices": [
+      "$36$",
+      "$48$",
+      "$54$",
+      "$64$",
+      "$72$"
+    ],
+    "answer": "⑤",
+    "solution": "삼차식 $x^3+ax^2+bx+8$이 $(x+2)^2$으로 나누어떨어지므로 몫을 $x+k$ ($k$는 상수)라 하면\n$$x^3+ax^2+bx+8=(x+2)^2(x+k)=(x^2+4x+4)(x+k)$$\n$$=x^3+(k+4)x^2+(4k+4)x+4k$$\n상수항을 비교하면 $4k=8$이므로 $k=2$이다.\n따라서 $a=k+4=6$, $b=4k+4=12$이므로 $ab=6\\cdot 12=72$이다.",
+    "questionPlan": {
+      "reason": "삼차식이 완전제곱식 (x+2)^2으로 나누어떨어질 때 몫을 일차식으로 두고 계수비교하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "상수항 비교로 $k=2$를 구한 뒤 $a, b$를 결정하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$(x+2)^2$으로 나누어떨어질 조건과 상수항 $8$로부터 $ab=72$를 구하게 했다.",
+    "primaryMethod": "$(x+2)^2(x+k)$로 두고 상수항 $4k=8$에서 $k=2$를 구한다.",
+    "decisiveStep": "$a=6, b=12$를 구해 $ab=72$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-145",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 11,
+    "sourceQid": "11",
+    "sourceQuestionNo": "11",
+    "displayNo": "11",
+    "sourceOrdinal": 11,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_EQUATION",
+    "category": "이차방정식",
+    "tags": [
+      "판별식",
+      "서로 다른 두 허근"
+    ],
+    "content": "$x$에 대한 이차방정식 $x^2-5x+10-k=0$이 서로 다른 두 허근을 갖도록 하는 자연수 $k$의 개수는? [3.8점]",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "③",
+    "solution": "이차방정식 $x^2-5x+10-k=0$이 서로 다른 두 허근을 가지려면 판별식 $D<0$이어야 한다.\n$$D=(-5)^2-4(10-k)<0 \\implies 25-40+4k<0 \\implies 4k<15 \\implies k<\\dfrac{15}{4}$$\n따라서 자연수 $k$는 $1, 2, 3$의 $3$개이다.",
+    "questionPlan": {
+      "reason": "이차방정식이 서로 다른 두 허근을 가질 조건을 판별식으로 구하는 순수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "판별식 $D<0$에서 $k<15/4$를 풀어 자연수 개수를 세는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "자연수 $k$의 개수가 $3$이 되도록 상수항을 $10-k$로 구성했다.",
+    "primaryMethod": "판별식 $D=25-4(10-k)<0$을 세운다.",
+    "decisiveStep": "$k<\\frac{15}{4}$에서 자연수 $k=1, 2, 3$ ($3$개)을 구한다.",
+    "crossConceptKeys": [
+      "CC_DISCRIMINANT"
+    ],
+    "conditionKeys": [
+      "COND_NATURAL_NUMBER"
+    ],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-161",
+    "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+    "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE"
+  },
+  {
+    "id": 12,
+    "sourceQid": "12",
+    "sourceQuestionNo": "12",
+    "displayNo": "12",
+    "sourceOrdinal": 12,
+    "points": 4.0,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-02",
+    "subUnitKey": "H22-C-02-CORE",
+    "conceptClusterKey": "H22-C-02-CORE",
+    "category": "항등식과 이차방정식",
+    "tags": [
+      "항등식",
+      "이차방정식의 근"
+    ],
+    "content": "$x$에 대한 이차방정식 $x^2+k(a-2)x-(a^2-3)k+b-7=0$이 실수 $k$의 값에 관계없이 항상 $2$를 근으로 가질 때, 두 상수 $a, b$에 대하여 $a+b$의 값은? [4점]",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "④",
+    "solution": "$x=2$가 이차방정식의 근이므로 $x=2$를 대입하면\n$$4+2k(a-2)-(a^2-3)k+b-7=0$$\n이를 $k$에 대하여 내림차순으로 정리하면\n$$(-a^2+2a-1)k+(b-3)=0 \\implies -(a-1)^2k+(b-3)=0$$\n이 등식이 실수 $k$의 값에 관계없이 항상 성립하므로 $k$에 대한 항등식의 성질에 의하여\n$$-(a-1)^2=0, \\quad b-3=0$$\n따라서 $a=1$, $b=3$이므로 $a+b=1+3=4$이다.",
+    "questionPlan": {
+      "reason": "근 x=2를 대입한 식이 k에 대한 항등식이 되도록 미정계수 a, b를 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$x=2$ 대입 후 $k$에 대해 정리해 계수비교를 적용하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "근 $2$ 대입 시 $k$의 계수가 완전제곱식 $-(a-1)^2$이 되어 $a=1, b=3$을 얻게 했다.",
+    "primaryMethod": "$x=2$를 대입해 $-(a-1)^2k+(b-3)=0$으로 정리한다.",
+    "decisiveStep": "항등식 성질로 $a=1, b=3$을 구해 $a+b=4$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-140",
+    "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+    "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE"
+  },
+  {
+    "id": 13,
+    "sourceQid": "13",
+    "sourceQuestionNo": "13",
+    "displayNo": "13",
+    "sourceOrdinal": 13,
+    "points": 3.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
+    "category": "이차함수와 직선",
+    "tags": [
+      "이차함수와 직선의 위치 관계",
+      "판별식"
+    ],
+    "content": "이차함수 $y=x^2-5x+k$의 그래프와 직선 $y=-x+1$이 만나지 않도록 하는 자연수 $k$의 최솟값은? [3.8점]",
+    "choices": [
+      "$6$",
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$"
+    ],
+    "answer": "①",
+    "solution": "이차함수 $y=x^2-5x+k$의 그래프와 직선 $y=-x+1$이 만나지 않으려면 이차방정식\n$$x^2-5x+k=-x+1 \\implies x^2-4x+k-1=0$$\n의 판별식 $D<0$이어야 한다.\n$$\\dfrac{D}{4}=(-2)^2-(k-1)<0 \\implies 5-k<0 \\implies k>5$$\n따라서 자연수 $k$의 최솟값은 $6$이다.",
+    "questionPlan": {
+      "reason": "이차함수와 직선이 만나지 않을 조건 D<0을 만족하는 자연수 최솟값을 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "연립방정식의 판별식 $D/4<0$을 풀어 $k>5$에서 최솟값 $6$을 구하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$x^2-5x+k=-x+1$이 만나지 않을 조건에서 자연수 최솟값 $6$을 구하게 했다.",
+    "primaryMethod": "$x^2-4x+k-1=0$의 판별식 $D/4<0$을 세운다.",
+    "decisiveStep": "$k>5$에서 자연수 최솟값 $6$을 구한다.",
+    "crossConceptKeys": [
+      "CC_DISCRIMINANT"
+    ],
+    "conditionKeys": [
+      "COND_NATURAL_NUMBER"
+    ],
+    "integrationPattern": "DIRECT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-167",
+    "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+    "templateKey": "TPL_H1_QUADRATIC_GRAPH_RELATION_GEOMETRY"
+  },
+  {
+    "id": 14,
+    "sourceQid": "14",
+    "sourceQuestionNo": "14",
+    "displayNo": "14",
+    "sourceOrdinal": 14,
+    "points": 4.0,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "category": "이차함수의 최대·최소",
+    "tags": [
+      "이동 구간의 최솟값",
+      "구간 나누기"
+    ],
+    "content": "실수 $t$에 대하여 $t\\le x\\le t+2$에서 이차함수 $f(x)=x^2-6x+12$의 최솟값을 $g(t)$라 할 때, 방정식 $g(t)=7$을 만족시키는 모든 실수 $t$의 값의 합은? [4점]",
+    "choices": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "answer": "①",
+    "solution": "$f(x)=(x-3)^2+3$의 축은 $x=3$이므로 구간 $[t, t+2]$와 $x=3$의 위치 관계에 따라 $g(t)$는 다음과 같다.\n(i) $t+2<3$, 즉 $t<1$일 때: $g(t)=f(t+2)=(t-1)^2+3$\n$(t-1)^2+3=7 \\implies (t-1)^2=4 \\implies t=-1$ 또는 $t=3$. $t<1$이므로 $t=-1$이다.\n(ii) $1\\le t\\le 3$일 때: $g(t)=f(3)=3\\neq 7$이므로 해가 없다.\n(iii) $t>3$일 때: $g(t)=f(t)=(t-3)^2+3$\n$(t-3)^2+3=7 \\implies (t-3)^2=4 \\implies t=5$ 또는 $t=1$. $t>3$이므로 $t=5$이다.\n따라서 모든 실수 $t$의 값의 합은 $-1+5=4$이다.",
+    "questionPlan": {
+      "reason": "구간 [t, t+2]에서 이차함수의 최솟값 함수 g(t)를 구해 g(t)=7의 모든 실근의 합을 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "축 $x=3$ 기준으로 세 구간으로 나누어 $g(t)=7$을 푸는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "축 $x=3$을 기준으로 구간을 분류하여 $g(t)=7$의 두 해 $-1, 5$의 합 $4$를 구하게 했다.",
+    "primaryMethod": "축 $x=3$을 기준으로 $t<1$, $1\\le t\\le 3$, $t>3$으로 $g(t)$를 나눈다.",
+    "decisiveStep": "$g(t)=7$의 해 $t=-1, 5$를 구해 합 $4$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "CASEWORK",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-170",
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL"
+  },
+  {
+    "id": 15,
+    "sourceQid": "15",
+    "sourceQuestionNo": "15",
+    "displayNo": "15",
+    "sourceOrdinal": 15,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-01",
+    "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "conceptClusterKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "category": "다항식의 나눗셈",
+    "tags": [
+      "나눗셈 항등식",
+      "인수정리"
+    ],
+    "content": "최고차항의 계수가 $1$인 삼차다항식 $P(x)$를 $x^2-1$로 나누었을 때의 나머지는 몫의 $3$배이다. $(x+1)P(x)$가 $x^2-1$로 나누어떨어질 때, $P(4)$의 값은? [4.5점]",
+    "choices": [
+      "$48$",
+      "$54$",
+      "$60$",
+      "$66$",
+      "$72$"
+    ],
+    "answer": "②",
+    "solution": "$P(x)$는 최고차항의 계수가 $1$인 삼차다항식이므로 $x^2-1$로 나누었을 때의 몫을 $x+a$ ($a$는 상수)라 하면 나머지는 $3(x+a)$이다.\n$$P(x)=(x^2-1)(x+a)+3(x+a)=(x+a)(x^2+2)$$\n한편 $(x+1)P(x)$가 $x^2-1=(x-1)(x+1)$로 나누어떨어지므로 $x=1$을 대입하면 $2P(1)=0$, 즉 $P(1)=0$이다.\n$$P(1)=(1+a)(1^2+2)=3(1+a)=0 \\implies a=-1$$\n따라서 $P(x)=(x-1)(x^2+2)$이므로 $P(4)=(4-1)(4^2+2)=3\\cdot 18=54$이다.",
+    "questionPlan": {
+      "reason": "나머지가 몫의 3배인 삼차다항식의 인수분해와 (x+1)P(x)의 가분성 조건을 결합한 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$P(x)=(x+a)(x^2+2)$로 묶은 뒤 $P(1)=0$으로 $a=-1$을 구하는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "나머지가 몫의 $3$배라는 조건으로 $P(x)=(x+a)(x^2+2)$를 세우고 $P(1)=0$으로 $P(4)=54$를 구하게 했다.",
+    "primaryMethod": "몫 $x+a$, 나머지 $3(x+a)$로 $P(x)=(x+a)(x^2+2)$를 세운다.",
+    "decisiveStep": "$P(1)=0$에서 $a=-1$을 구해 $P(4)=54$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-139",
+    "problemTypeKey": "PT_H1_POLY_DIVISION",
+    "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION"
+  },
+  {
+    "id": 16,
+    "sourceQid": "16",
+    "sourceQuestionNo": "16",
+    "displayNo": "16",
+    "sourceOrdinal": 16,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-02",
+    "subUnitKey": "H22-C-02-CORE",
+    "conceptClusterKey": "H22-C-02-CORE",
+    "category": "나머지정리",
+    "tags": [
+      "삼차식으로 나눈 나머지",
+      "나머지의 변환"
+    ],
+    "content": "다항식 $f(x)$를 $(x-1)^3$으로 나누었을 때의 나머지는 $x^2+3x+2$이고, $(x+1)^2$으로 나누었을 때의 나머지는 $x+5$이다. $f(x)$를 $(x-1)^2(x+1)$로 나누었을 때의 나머지를 $g(x)$라 할 때, $g(3)$의 값은? [4.5점]",
+    "choices": [
+      "$20$",
+      "$22$",
+      "$24$",
+      "$26$",
+      "$28$"
+    ],
+    "answer": "③",
+    "solution": "$f(x)=(x-1)^3Q_1(x)+x^2+3x+2$에서\n$$x^2+3x+2=(x-1)^2+5(x-1)+6$$\n이므로 $f(x)$를 $(x-1)^2$으로 나누었을 때의 나머지는 $5x+1$이다.\n한편 $f(x)$를 $(x-1)^2(x+1)$로 나누었을 때의 몫을 $Q(x)$, 나머지를 $g(x)$라 하면 $g(x)$는 이차 이하의 다항식이고 $(x-1)^2$으로 나눈 나머지가 $5x+1$이어야 하므로\n$$g(x)=a(x-1)^2+5x+1 \\quad (a\\text{는 상수})$$\n또 $f(x)$를 $(x+1)^2$으로 나누었을 때의 나머지가 $x+5$이므로 $f(-1)=(-1)+5=4$이다.\n따라서 $g(-1)=4a-5+1=4a-4=4 \\implies 4a=8 \\implies a=2$이다.\n그러므로 $g(x)=2(x-1)^2+5x+1$이고, $g(3)=2(3-1)^2+5\\cdot 3+1=8+15+1=24$이다.",
+    "questionPlan": {
+      "reason": "(x-1)^3으로 나눈 나머지에서 (x-1)^2으로 나눈 나머지를 추출해 삼차식 나머지를 구하는 고난도 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$x^2+3x+2$를 $(x-1)^2$으로 나눈 나머지 $5x+1$을 얻어 $g(x)=a(x-1)^2+5x+1$로 두는 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$(x-1)^3$ 나머지를 $(x-1)^2$ 나머지로 변환한 뒤 $f(-1)=4$로 $g(3)=24$를 구하도록 심화했다.",
+    "primaryMethod": "$x^2+3x+2=(x-1)^2+5(x-1)+6$에서 $(x-1)^2$으로 나눈 나머지 $5x+1$을 구한다.",
+    "decisiveStep": "$g(x)=a(x-1)^2+5x+1$에 $g(-1)=4$를 대입해 $a=2$를 구하고 $g(3)=24$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-143",
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": null
+  },
+  {
+    "id": 17,
+    "sourceQid": "17",
+    "sourceQuestionNo": "17",
+    "displayNo": "17",
+    "sourceOrdinal": 17,
+    "points": 4.4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-04",
+    "subUnitKey": "H22-C-04-COMPLEX_OPERATION",
+    "conceptClusterKey": "H22-C-04-COMPLEX_OPERATION",
+    "category": "복소수",
+    "tags": [
+      "허수단위 i의 거듭제곱",
+      "복소수의 합"
+    ],
+    "content": "자연수 $n$에 대하여 $z_n=\\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{2n}+\\dfrac{n}{\\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{2n}}$이라 할 때, $z_1+z_2+\\cdots+z_{40}=a+bi$를 만족시키는 두 실수 $a, b$에 대하여 $a+b$의 값은? (단, $i=\\sqrt{-1}$) [4.4점]",
+    "choices": [
+      "$20$",
+      "$30$",
+      "$40$",
+      "$50$",
+      "$60$"
+    ],
+    "answer": "③",
+    "solution": "$\\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^2=\\dfrac{2i}{2}=i$이므로 $z_n=i^n+\\dfrac{n}{i^n}=i^n+n(-i)^n$이다.\n음이 아닌 정수 $k$에 대하여 연속한 $4$개 항을 구하면\n$z_{4k+1}=i-(4k+1)i=-4ki$\n$z_{4k+2}=-1-(4k+2)=-4k-3$\n$z_{4k+3}=-i+(4k+3)i=(4k+2)i$\n$z_{4k+4}=1+(4k+4)=4k+5$\n따라서 연속한 $4$개 항의 합은\n$$z_{4k+1}+z_{4k+2}+z_{4k+3}+z_{4k+4}=\\{(-4k-3)+(4k+5)\\}+\\{-4k+(4k+2)\\}i=2+2i$$\n$1$부터 $40$까지는 $4$개씩 $10$묶음이므로\n$$z_1+z_2+\\cdots+z_{40}=10(2+2i)=20+20i$$\n따라서 $a=20, b=20$이므로 $a+b=40$이다.",
+    "questionPlan": {
+      "reason": "복소수 제곱이 i가 됨을 이용해 4개씩 묶었을 때 k가 소거되는 40항 합을 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$4k+1$부터 $4k+4$까지 4항의 합이 $k$에 무관하게 $2+2i$임을 보이는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "부호와 항수를 $40$항으로 바꾸어 $4$항 묶음의 합이 $2+2i$로 일정함을 이용하게 했다.",
+    "primaryMethod": "$\\left(\\frac{1+i}{\\sqrt{2}}\\right)^2=i$로 바꾸어 $z_n=i^n+n(-i)^n$을 얻는다.",
+    "decisiveStep": "연속 $4$항의 합이 $2+2i$로 일정하므로 $10$묶음의 합 $20+20i$에서 $a+b=40$을 구한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_NATURAL_NUMBER",
+      "COND_REAL_NUMBER"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-158",
+    "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+    "templateKey": "TPL_H1_COMPLEX_I_PERIOD"
+  },
+  {
+    "id": 18,
+    "sourceQid": "18",
+    "sourceQuestionNo": "18",
+    "displayNo": "18",
+    "sourceOrdinal": 18,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_EQUATION",
+    "category": "이차방정식과 다항식",
+    "tags": [
+      "근과 계수의 관계",
+      "인수정리"
+    ],
+    "content": "이차방정식 $x^2-3x-2=0$의 두 근 $\\alpha, \\beta$에 대하여 이차식 $f(x)$가 $\\beta f(\\alpha)=\\alpha f(\\beta)=-4$, $f(1)=6$을 만족시킬 때, $f(4)$의 값은? [4.5점]",
+    "choices": [
+      "$0$",
+      "$2$",
+      "$4$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "④",
+    "solution": "이차방정식 $x^2-3x-2=0$에서 근과 계수의 관계에 의하여 $\\alpha\\beta=-2$이다.\n따라서 $-4=2\\alpha\\beta$이므로 주어진 조건 $\\beta f(\\alpha)=\\alpha f(\\beta)=-4$는\n$$\\beta f(\\alpha)=2\\alpha\\beta \\implies f(\\alpha)=2\\alpha, \\quad \\alpha f(\\beta)=2\\alpha\\beta \\implies f(\\beta)=2\\beta$$\n즉, 이차방정식 $f(x)-2x=0$의 두 근이 $\\alpha, \\beta$이므로 최고차항의 계수 $k$에 대하여\n$$f(x)-2x=k(x^2-3x-2)$$\n여기에 $x=1$을 대입하면 $f(1)-2=k(1-3-2) \\implies 6-2=-4k \\implies k=-1$이다.\n따라서 $f(x)=-(x^2-3x-2)+2x=-x^2+5x+2$이므로\n$$f(4)=-4^2+5\\cdot 4+2=6$$",
+    "questionPlan": {
+      "reason": "beta*f(alpha)=alpha*f(beta)=-4 조건을 근과 계수의 관계로 f(alpha)=2alpha로 변환하는 고난도 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$-4=2\\alpha\\beta$ 대입으로 $f(x)-2x=k(x^2-3x-2)$를 세워 $f(4)$를 구하는 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$\\beta f(\\alpha)=\\alpha f(\\beta)=-4$를 $f(\\alpha)=2\\alpha$로 바꾸어 이차식 $f(x)$를 결정하게 했다.",
+    "primaryMethod": "$\\alpha\\beta=-2$를 이용해 $\\beta f(\\alpha)=-4=2\\alpha\\beta \\implies f(\\alpha)=2\\alpha$로 변환한다.",
+    "decisiveStep": "$f(x)-2x=k(x^2-3x-2)$에 $f(1)=6$을 대입해 $k=-1$을 구하고 $f(4)=6$을 계산한다.",
+    "crossConceptKeys": [
+      "CC_ROOT_COEFFICIENT"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-165",
+    "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+    "templateKey": null
+  },
+  {
+    "id": 19,
+    "sourceQid": "19",
+    "sourceQuestionNo": "19",
+    "displayNo": "19",
+    "sourceOrdinal": 19,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
+    "category": "이차함수의 그래프",
+    "tags": [
+      "수평선과의 교점 개수",
+      "두 포물선의 교점"
+    ],
+    "content": "좌표평면에서 직선 $y=t$가 두 이차함수 $y=x^2-2x+3$, $y=-x^2+6x-1$의 그래프와 만날 때, 서로 다른 교점의 개수가 $3$이 되도록 하는 모든 실수 $t$의 값의 합은? [4.5점]",
+    "choices": [
+      "$14$",
+      "$16$",
+      "$18$",
+      "$20$",
+      "$22$"
+    ],
+    "answer": "④",
+    "solution": "$y_1=(x-1)^2+2$의 꼭짓점은 $(1, 2)$이고 아래로 볼록하며,\n$y_2=-(x-3)^2+8$의 꼭짓점은 $(3, 8)$이고 위로 볼록하다.\n직선 $y=t$가 두 포물선과 만나는 서로 다른 교점의 개수가 $3$이 되는 경우는 다음과 같다.\n(i) 한 포물선의 꼭짓점을 지날 때: $t=2$일 때 $y_1$과 $1$점, $y_2$와 $2$점(접점 $(1,2)$는 $y_2$ 위가 아님)에서 만나므로 $3$점이다. $t=8$일 때도 마찬가지로 $3$점이다.\n(ii) $2<t<8$에서 두 포물선의 교점을 지날 때: $x^2-2x+3=-x^2+6x-1 \\implies x^2-4x+2=0$의 두 근 $x=2\\pm\\sqrt{2}$에 대하여 두 교점의 $y$좌표는\n$$y=(1\\pm\\sqrt{2})^2+2=5\\pm 2\\sqrt{2}$$\n모두 $2<5\\pm 2\\sqrt{2}<8$을 만족하므로 각각 서로 다른 $3$점에서 만난다.\n따라서 구하는 모든 실수 $t$의 값의 합은 $2+8+(5-2\\sqrt{2})+(5+2\\sqrt{2})=20$이다.",
+    "questionPlan": {
+      "reason": "수평선 y=t와 두 포물선의 교점이 3개가 되는 꼭짓점 y좌표와 두 포물선 교점 y좌표의 합을 구하는 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "꼭짓점 $t=2, 8$과 두 포물선 교점 $t=5\\pm 2\\sqrt{2}$가 모두 3교점 조건을 만족함을 보이는 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "두 포물선의 꼭짓점과 교점이 모두 $3$교점 조건을 만족하도록 $y=x^2-2x+3, y=-x^2+6x-1$을 설계했다.",
+    "primaryMethod": "두 포물선의 꼭짓점 $y=2, 8$에서 각각 $3$개의 교점이 생김을 확인한다.",
+    "decisiveStep": "두 포물선의 교점 $y=5\\pm 2\\sqrt{2}$를 더해 총합 $20$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "CASEWORK",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-168",
+    "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+    "templateKey": "TPL_H1_QUADRATIC_INTERSECTION_TANGENCY"
+  },
+  {
+    "id": 20,
+    "sourceQid": "20",
+    "sourceQuestionNo": "20",
+    "displayNo": "20",
+    "sourceOrdinal": 20,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "category": "이차함수의 최대·최소",
+    "tags": [
+      "구간별 최대·최소 조건",
+      "미정계수 범위"
+    ],
+    "content": "실수 $a$에 대하여 이차함수 $f(x)=(x-a)^2$이 다음 조건 (가), (나)를 만족시킨다.<br>(가) $2\\le x\\le 10$에서 함수 $f(x)$의 최솟값은 $0$이다.<br>(나) $2\\le x\\le 6$에서 함수 $f(x)$의 최댓값과 $6\\le x\\le 10$에서 함수 $f(x)$의 최솟값은 같다.<br>$f(0)$의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $M+m$의 값은? [4.5점]",
+    "choices": [
+      "$16$",
+      "$18$",
+      "$20$",
+      "$22$",
+      "$24$"
+    ],
+    "answer": "③",
+    "solution": "조건 (가)에 의하여 $[2, 10]$에서 $f(x)=(x-a)^2$의 최솟값이 $0$이므로 $2\\le a\\le 10$이다.\n(i) $6<a\\le 10$일 때: $[6, 10]$에서 최솟값은 $f(a)=0$이지만 $[2, 6]$에서 최댓값은 $f(2)=(2-a)^2>0$이므로 조건 (나)를 만족하지 않는다.\n(ii) $2\\le a\\le 6$일 때: $[6, 10]$에서 최솟값은 $f(6)=(6-a)^2$이고, $[2, 6]$에서 최댓값은 $f(2)=(a-2)^2$과 $f(6)=(6-a)^2$ 중 크거나 같은 값이다.\n조건 (나)가 성립하려면 $(6-a)^2\\ge (a-2)^2$이어야 하므로\n$$6-a\\ge a-2 \\implies 2a\\le 8 \\implies a\\le 4$$\n따라서 $2\\le a\\le 4$이다.\n$f(0)=a^2$이므로 최댓값은 $M=4^2=16$, 최솟값은 $m=2^2=4$이고 $M+m=20$이다.",
+    "questionPlan": {
+      "reason": "이차함수의 축 a의 범위를 두 구간의 최대·최소 일치 조건으로 좁혀 f(0)의 최대·최소 합을 구하는 고난도 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$a>6$이 불가능함을 보이고 $2\\le a\\le 6$에서 $6-a\\ge a-2$를 풀어 $a$ 범위를 구하는 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "구간을 $[2, 10]$으로 옮겨 $a$의 범위 $2\\le a\\le 4$에서 $f(0)$의 최대·최소 합 $20$을 구하게 했다.",
+    "primaryMethod": "조건 (가)에서 $2\\le a\\le 10$을 얻고 $a>6$이 조건 (나)에 모순임을 보인다.",
+    "decisiveStep": "$2\\le a\\le 6$에서 $6-a\\ge a-2 \\implies 2\\le a\\le 4$를 구해 $M+m=16+4=20$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "CASEWORK",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-170",
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL"
+  },
+  {
+    "id": 21,
+    "sourceQid": "21",
+    "sourceQuestionNo": "주관식 1",
+    "displayNo": "주관식 1",
+    "sourceOrdinal": 21,
+    "points": 6.0,
+    "questionType": "서술형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_EQUATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_EQUATION",
+    "category": "이차방정식",
+    "tags": [
+      "서술형",
+      "근과 계수의 관계",
+      "이차방정식 작성"
+    ],
+    "content": "[주관식1 (서술형)] 이차방정식 $x^2-7x+5=0$의 두 근을 $\\alpha, \\beta$라 할 때, 다음을 구하는 풀이 과정과 답을 자세히 서술하시오. [6점]<br>(1) 두 근의 합 $\\alpha+\\beta$와 두 근의 곱 $\\alpha\\beta$를 각각 구하시오. (2점)<br>(2) 두 수 $\\dfrac{1}{\\alpha^2-5\\alpha+1}$, $\\dfrac{1}{\\beta^2-5\\beta+1}$을 두 근으로 하고 $x^2$의 계수가 $20$인 이차방정식을 구하시오. (4점)",
+    "choices": [],
+    "answer": "(1) $\\alpha+\\beta=7$, $\\alpha\\beta=5$ (2) $20x^2+6x-1=0$",
+    "solution": "(1) 이차방정식 $x^2-7x+5=0$에서 근과 계수의 관계에 의하여\n$$\\alpha+\\beta=7, \\quad \\alpha\\beta=5$$\n(2) $\\alpha, \\beta$는 $x^2-7x+5=0$의 두 근이므로 $\\alpha^2=7\\alpha-5$, $\\beta^2=7\\beta-5$이다.\n따라서\n$$\\alpha^2-5\\alpha+1=(7\\alpha-5)-5\\alpha+1=2\\alpha-4$$\n$$\\beta^2-5\\beta+1=2\\beta-4$$\n두 근 $\\dfrac{1}{2\\alpha-4}, \\dfrac{1}{2\\beta-4}$의 합과 곱을 구하면\n$$\\dfrac{1}{2\\alpha-4}+\\dfrac{1}{2\\beta-4}=\\dfrac{2(\\alpha+\\beta)-8}{4\\alpha\\beta-8(\\alpha+\\beta)+16}=\\dfrac{14-8}{20-56+16}=-\\dfrac{6}{20}=-\\dfrac{3}{10}$$\n$$\\dfrac{1}{2\\alpha-4}\\cdot\\dfrac{1}{2\\beta-4}=\\dfrac{1}{4\\alpha\\beta-8(\\alpha+\\beta)+16}=-\\dfrac{1}{20}$$\n그러므로 $x^2$의 계수가 $20$인 이차방정식은\n$$20\\left(x^2+\\dfrac{3}{10}x-\\dfrac{1}{20}\\right)=0 \\implies 20x^2+6x-1=0$$",
+    "questionPlan": {
+      "reason": "근의 성질로 이차식을 일차식으로 차수를 낮춘 뒤 역수를 두 근으로 하는 이차방정식을 작성하는 서술형 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$\\alpha^2=7\\alpha-5$ 대입으로 분모를 일차식으로 줄인 뒤 합과 곱을 계산하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "차수 낮추기로 분모를 $2\\alpha-4, 2\\beta-4$로 단순화해 $20x^2+6x-1=0$을 구하게 했다.",
+    "primaryMethod": "$\\alpha^2=7\\alpha-5$를 대입해 $\\alpha^2-5\\alpha+1=2\\alpha-4$로 차수를 낮춘다.",
+    "decisiveStep": "두 역수 근의 합 $-\\frac{3}{10}$과 곱 $-\\frac{1}{20}$으로 $20x^2+6x-1=0$을 구한다.",
+    "crossConceptKeys": [
+      "CC_ROOT_COEFFICIENT"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-163",
+    "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+    "templateKey": "TPL_H1_VIETA_TRANSFORMED_ROOT"
+  },
+  {
+    "id": 22,
+    "sourceQid": "22",
+    "sourceQuestionNo": "주관식 2",
+    "displayNo": "주관식 2",
+    "sourceOrdinal": 22,
+    "points": 7.0,
+    "questionType": "서술형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-05",
+    "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "conceptClusterKey": "H22-C-05-QUADRATIC_FUNCTION_APPLICATION",
+    "category": "이차함수의 활용",
+    "tags": [
+      "서술형",
+      "도형 넓이의 최댓값",
+      "직각이등변삼각형"
+    ],
+    "content": "[주관식2 (서술형)] 아래 그림과 같이 $\\angle A=90^\\circ$이고 $\\overline{AB}=\\overline{AC}=8$인 직각이등변삼각형 $ABC$가 있다. 변 $AB$ 위의 점 $P$에서 변 $BC$에 내린 수선의 발을 $Q$라 하고, 점 $P$를 지나고 변 $BC$와 평행한 직선이 변 $AC$와 만나는 점을 $R$이라 할 때, 사각형 $PQCR$의 넓이의 최댓값을 구하는 풀이 과정과 답을 자세히 서술하시오. [7점]<div class=\"q-figure\" style=\"margin:12px 0;text-align:center;\"><svg viewBox=\"0 0 260 210\" width=\"260\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"130,30 40,175 220,175\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M 122,42 L 130,50 L 138,42\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.2\"/><line x1=\"80\" y1=\"110\" x2=\"180\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><line x1=\"80\" y1=\"110\" x2=\"80\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><polyline points=\"80,165 90,165 90,175\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"125\" y=\"22\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">A</text><text x=\"26\" y=\"183\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">B</text><text x=\"224\" y=\"183\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">C</text><text x=\"64\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">P</text><text x=\"186\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">R</text><text x=\"75\" y=\"191\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Q</text></svg></div>",
+    "choices": [],
+    "answer": "$\\dfrac{64}{3}$",
+    "solution": "$\\overline{BP}=x$ ($0<x<8$)라 하면 $\\triangle ABC$는 $\\angle B=\\angle C=45^\\circ$인 직각이등변삼각형이므로 $\\overline{BC}=8\\sqrt{2}$이다.\n직각삼각형 $BPQ$에서 $\\angle B=45^\\circ$이므로 $\\overline{PQ}=\\overline{BQ}=\\dfrac{x}{\\sqrt{2}}$이다.\n따라서 $\\overline{QC}=8\\sqrt{2}-\\dfrac{x}{\\sqrt{2}}$이다.\n또 $\\overline{PR}\\parallel\\overline{BC}$이므로 $\\triangle APR$는 $\\overline{AP}=\\overline{AR}=8-x$인 직각이등변삼각형이고, $\\overline{PR}=(8-x)\\sqrt{2}$이다.\n사각형 $PQCR$은 윗변이 $\\overline{PR}$, 아랫변이 $\\overline{QC}$, 높이가 $\\overline{PQ}$인 사다리꼴이므로 넓이 $S(x)$는\n$$S(x)=\\dfrac{1}{2}\\left\\{(8-x)\\sqrt{2}+8\\sqrt{2}-\\dfrac{x}{\\sqrt{2}}\\right\\}\\cdot\\dfrac{x}{\\sqrt{2}}$$\n$$=\\dfrac{1}{2}\\left(16-\\dfrac{3}{2}x\\right)x=-\\dfrac{3}{4}x^2+8x=-\\dfrac{3}{4}\\left(x-\\dfrac{16}{3}\\right)^2+\\dfrac{64}{3}$$\n$0<\\dfrac{16}{3}<8$이므로 $x=\\dfrac{16}{3}$일 때 사각형 $PQCR$의 넓이의 최댓값은 $\\dfrac{64}{3}$이다.",
+    "questionPlan": {
+      "reason": "직각이등변삼각형 ABC 내부에 작도한 사다리꼴 PQCR의 SVG 도형과 넓이 최댓값을 구하는 서술형 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "$\\overline{BP}=x$로 사다리꼴의 윗변·아랫변·높이를 표현해 이차함수 최댓값을 구하는 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "변의 길이를 $8$로 바꾸고 정돈된 SVG 도형을 제시해 사다리꼴 넓이의 최댓값 $\\frac{64}{3}$을 구하게 했다.",
+    "primaryMethod": "$\\overline{BP}=x$로 두어 $\\overline{PQ}=\\frac{x}{\\sqrt{2}}, \\overline{PR}=(8-x)\\sqrt{2}, \\overline{QC}=8\\sqrt{2}-\\frac{x}{\\sqrt{2}}$를 구한다.",
+    "decisiveStep": "사다리꼴 넓이 $S(x)=-\\frac{3}{4}(x-\\frac{16}{3})^2+\\frac{64}{3}$에서 최댓값 $\\frac{64}{3}$을 구한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-170",
+    "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+    "templateKey": "TPL_H1_QUADRATIC_EXTREMA_VERTEX_INTERVAL"
+  },
+  {
+    "id": 23,
+    "sourceQid": "23",
+    "sourceQuestionNo": "주관식 3",
+    "displayNo": "주관식 3",
+    "sourceOrdinal": 23,
+    "points": 7.0,
+    "questionType": "서술형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "공통수학1",
+    "courseKey": "공통수학1",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C-01",
+    "subUnitKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "conceptClusterKey": "H22-C-01-POLYNOMIAL_BASIC",
+    "category": "다항식의 나눗셈",
+    "tags": [
+      "서술형",
+      "나눗셈의 차수 조건",
+      "삼차다항식 결정"
+    ],
+    "content": "[주관식3 (서술형)] 최고차항의 계수가 $1$인 삼차다항식 $f(x)$와 모든 항의 계수가 실수인 두 다항식 $P(x), Q(x)$가 다음 조건을 만족시킨다.<br>(가) $f(x)$를 $P(x)$로 나누었을 때의 몫은 $Q(x)$이고 나머지는 $P(x)+\\{Q(x)\\}^2$이다.<br>(나) $f(x)$를 $Q(x)$로 나누었을 때의 몫은 $P(x)$이고 나머지는 $P(x)+\\{Q(x)\\}^2$이다.<br>$P(0)=-2$, $Q(0)=3$일 때, $f(1)$의 값을 구하는 풀이 과정과 답을 자세히 서술하시오. [7점]",
+    "choices": [],
+    "answer": "$13$",
+    "solution": "조건 (가), (나)에 의하여\n$$f(x)=P(x)Q(x)+P(x)+\\{Q(x)\\}^2$$\n이고 $f(x)$가 삼차다항식이므로 $P(x)$와 $Q(x)$의 차수의 합은 $3$이다.\n나눗셈의 나머지의 차수는 나누는 식의 차수보다 작아야 하므로\n- (가)에서 $P(x)+\\{Q(x)\\}^2$의 차수 $<$ $P(x)$의 차수\n- (나)에서 $P(x)+\\{Q(x)\\}^2$의 차수 $<$ $Q(x)$의 차수\n만약 $Q(x)$가 이차식이고 $P(x)$가 일차식이면 $\\{Q(x)\\}^2$이 사차식이 되어 $P(x)+\\{Q(x)\\}^2$의 차수가 $4$가 되므로 모순이다.\n따라서 $P(x)$는 이차식, $Q(x)$는 일차식이고, $P(x)+\\{Q(x)\\}^2$의 차수는 $1$보다 작으므로 상수 $c$이다.\n즉, $P(x)=-\\{Q(x)\\}^2+c$이다.\n$Q(x)=ax+3$ ($Q(0)=3, a\\neq 0$)이라 하면 $P(x)=-(ax+3)^2+c$이므로 $P(x)Q(x)$의 최고차항은 $-a^3x^3$이다.\n$f(x)$의 최고차항의 계수가 $1$이므로 $-a^3=1 \\implies a=-1$이다.\n따라서 $Q(x)=-x+3$이고 $P(x)=-(x-3)^2+c$이다.\n$P(0)=-2$이므로 $-9+c=-2 \\implies c=7$이다.\n그러므로 $f(x)=\\{-(x-3)^2+7\\}(-x+3)+7$이고\n$$f(1)=\\{-(1-3)^2+7\\}(-1+3)+7=3\\cdot 2+7=13$$",
+    "questionPlan": {
+      "reason": "두 다항식 P(x), Q(x)로 나눈 나머지의 차수 부등식으로부터 P, Q의 차수와 식을 결정하는 최고난도 서술형 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "차수 비교로 $P(x)+\\{Q(x)\\}^2=c$(상수)임을 밝히고 최고차항 계수로 $Q(x)$를 결정하는 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 5,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "차수 판정을 거쳐 $P(0)=-2, Q(0)=3$에서 상수 $c=7$ 및 $f(1)=13$을 구하게 했다.",
+    "primaryMethod": "나머지 차수 조건으로 $P(x)$가 이차식, $Q(x)$가 일차식, $P(x)+\\{Q(x)\\}^2=c$(상수)임을 밝힌다.",
+    "decisiveStep": "최고차항 계수 $-a^3=1$과 $P(0)=-2, Q(0)=3$으로 $f(x)$를 구해 $f(1)=13$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_REAL_NUMBER"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-139",
+    "problemTypeKey": "PT_H1_POLY_DIVISION",
+    "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION"
+  }
+];

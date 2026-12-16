@@ -1,0 +1,825 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "26_광양제철고_1학기_기말_고1_유사5-candidate-v1",
+  "examUid": "26_광양제철고_1학기_기말_고1_유사5",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사5.js",
+  "expectedSourceBlobSha1": "b753328a1de69b6fc714d3f80d71fa54ac2ffd2c",
+  "expectedQuestionCount": 19,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_29fca5b968e756f7ee02c3e9a490013d7718cd247e38045f9937dd79b4cb81de",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-SYSTEM",
+        "conceptClusterKey": "H22-C-06-SYSTEM",
+        "rpmPrimaryRecordId": "H1-RPM-179",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "연립일차부등식의 해 범위에서 음의 정수 개수 확인 후 양의 정수 개수 조건으로 미지수 범위를 역산하는 2단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INTEGER_COUNT",
+          "COND_BOUNDARY_EQUALITY"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "두 일차부등식을 풀어 공통 범위 $-4<x\\le \\frac{a+3}{2}$를 구한 뒤 양의 정수 2개 조건 $2\\le \\frac{a+3}{2}<3$으로 정수 $a$를 결정한다.",
+      "decisiveStep": "양의 정수가 $1, 2$뿐이도록 상한 $\\frac{a+3}{2}$의 경계 부등식 $2\\le \\frac{a+3}{2}<3$을 세우는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "연립일차부등식의 해 범위에서 음의 정수 개수 확인 후 양의 정수 개수 조건으로 미지수 범위를 역산하는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_bc42b96bc50ce8a6a395ff9bdd769dcfbc734b19ed3845065b897620755848d8",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "subUnitKey": "H22-C-09-MATRIX_OPERATION",
+        "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-200",
+        "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
+        "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "실생활 표를 행렬의 실수배와 덧셈으로 변환한 뒤 성분 비교로 연립일차방정식을 푸는 2단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_MATRIX_LINEAR_SYSTEM"
+        ],
+        "conditionKeys": [
+          "COND_TABLE_MAPPING"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "행렬 $pX+qY$의 $(1,1), (1,2)$ 성분을 연립해 영업일 $p, q$를 구하고 $(2,2)$ 성분 $3p+q$를 계산한다.",
+      "decisiveStep": "매장·포장 아메리카노 조건을 $(1,1)$과 $(1,2)$ 성분의 연립방정식으로 번역하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "실생활 표를 행렬의 실수배와 덧셈으로 변환한 뒤 성분 비교로 연립일차방정식을 푸는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_7bce313fcd662595e7f4a3a87a37112c8e16ee2f7f7988bf67b7b141add2408c",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "subUnitKey": "H22-C-09-MATRIX_OPERATION",
+        "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-201",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "행렬의 일차연립방정식으로 $A, B$를 구한 뒤 곱셈 순서에 유의해 $BA$의 성분 합을 구하는 2단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NONCOMMUTATIVE_ORDER"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$2A-B$와 $A+B$를 연립해 $A, B$를 각각 구한 다음 행렬의 곱 $BA$를 계산한다.",
+      "decisiveStep": "$AB$가 아닌 $BA$ 순서로 행렬 곱셈을 수행하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "행렬의 일차연립방정식으로 $A, B$를 구한 뒤 곱셈 순서에 유의해 $BA$의 성분 합을 구하는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9f3b76a22825b4041e29570e422355934674531bab33e6d7f76dccf105c112ea",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "conceptClusterKey": "H22-C-08-PERMUTATION",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "두 수의 합이 나머지 한 수와 같아지는 3수 조합을 $c$ 기준으로 분류해 세고 순열 $3!$을 곱하는 2단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_COUNTING_COMBINATION_TO_PERM"
+        ],
+        "conditionKeys": [
+          "COND_DISTINCT_DIGITS"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$a<b<c$로 두고 $a+b=c$를 만족하는 순서쌍을 $c=3$부터 $7$까지 센 뒤 $3!$을 곱한다.",
+      "decisiveStep": "최댓값과 최솟값의 차 조건을 $a+b=c$로 환원해 누락 없이 분류하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "두 수의 합이 나머지 한 수와 같아지는 3수 조합을 $c$ 기준으로 분류해 세고 순열 $3!$을 곱하는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_96843a26f46cfc4475c1e36704c106ac7ea92a62d0a0ac30a1683a471d4aed65",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "conceptClusterKey": "H22-C-08-PERMUTATION",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "백의 자리 제한($3\\sim 7$)과 일의 자리 짝수 조건이 겹치는 숫자($4, 6$) 유무로 경우를 나누어 세는 2단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_RANGE_BOUND",
+          "COND_EVEN",
+          "COND_DISTINCT_DIGITS"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "일의 자리 짝수가 백의 자리 후보 $\\{3,4,5,6,7\\}$과 겹치는지 여부에 따라 $\\{0,2,8\\}$과 $\\{4,6\\}$으로 분류한다.",
+      "decisiveStep": "일의 자리가 $4$ 또는 $6$일 때 백의 자리 선택지가 $5$개에서 $4$개로 줄어듦을 구분하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "백의 자리 제한($3\\sim 7$)과 일의 자리 짝수 조건이 겹치는 숫자($4, 6$) 유무로 경우를 나누어 세는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_8cc198b25dc4327699204ae6ecc03aa2afd074f791643afeb99ae77df196ced2",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
+        "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-202",
+        "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
+        "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "하삼각행렬의 거듭제곱 규칙 $A^n$을 찾아 부정방정식 $na=36$을 세운 뒤 $a+n$의 극값을 구하는 2단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_NUMBER_DIVISOR_PAIRS"
+        ],
+        "conditionKeys": [
+          "COND_LOWER_BOUND_2"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$A^2, A^3$을 계산해 $A^n$의 $(2,1)$ 성분이 $na$임을 파악하고 $na=36$의 약수 쌍에서 $a+n$의 최소·최대를 구한다.",
+      "decisiveStep": "$na=36$과 $a\\ge 2, n\\ge 2$ 조건에서 $(a, n)$의 최솟값 $(6,6)$과 최댓값 $(2,18)$을 찾는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "하삼각행렬의 거듭제곱 규칙 $A^n$을 찾아 부정방정식 $na=36$을 세운 뒤 $a+n$의 극값을 구하는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_a17e5e30963b7f28645f651780c7e8cf0a3910465904f9c38909c2225a4dcd9b",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-SYSTEM",
+        "conceptClusterKey": "H22-C-06-SYSTEM",
+        "rpmPrimaryRecordId": "H1-RPM-178",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "빈 방 2개 조건을 마지막 사용 방의 인원 범위($1\\sim 7$명) 부등식으로 세워 최대·최소 학생 수 차를 구하는 3단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_LAST_ROOM_RANGE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "방 수를 $x$로 놓고 $7(x-3)+1\\le 5x+8\\le 7(x-2)$를 풀어 $x$의 범위를 구한다.",
+      "decisiveStep": "빈 방 $2$개일 때 $(x-2)$개째 방이 $1$명 이상 $7$명 이하임을 부등식으로 번역하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "빈 방 2개 조건을 마지막 사용 방의 인원 범위($1\\sim 7$명) 부등식으로 세워 최대·최소 학생 수 차를 구하는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_a025d7be2eb6a4ce804ae88a08690de9e5084511ab1fb114462d374f79e976e6",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+        "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
+        "rpmPrimaryRecordId": "H1-RPM-181",
+        "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+        "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "최고차항 계수가 $0$인 경우($k=-2$)를 별도 판별하고 판별식 $D<0$ 조건과 합치는 3단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_LEADING_COEFF_MAY_BE_ZERO",
+          "COND_ALL_REAL_X"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$k=-2$일 때 성립 여부를 먼저 확인한 뒤 $k>-2$일 때 판별식 조건 $(k+2)(k-1)<0$을 푼다.",
+      "decisiveStep": "이차항 계수 $k+2=0$인 경우를 빠뜨리지 않고 $k=-2$를 해에 포함시키는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "최고차항 계수가 $0$인 경우($k=-2$)를 별도 판별하고 판별식 $D<0$ 조건과 합치는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3eb408548bd35baf058e3340522e875220742ea0cf46364d196f53f652d33559",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-SYSTEM_OF_EQUATIONS",
+        "conceptClusterKey": "H22-C-06-SYSTEM_OF_EQUATIONS",
+        "rpmPrimaryRecordId": "H1-RPM-174",
+        "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+        "templateKey": "TPL_H1_SYSTEM_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "상수항이 0인 이차식을 일차식의 곱으로 인수분해해 두 경우로 대입 풀이하는 3단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_REAL_SOLUTION"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$2x^2-xy-y^2=0$을 인수분해해 얻은 $y=-2x, y=x$를 각각 둘째 식에 대입해 $\\alpha-\\beta$를 비교한다.",
+      "decisiveStep": "$(2x+y)(x-y)=0$에서 두 직선 관계식을 분리해 각각 대입하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "상수항이 0인 이차식을 일차식의 곱으로 인수분해해 두 경우로 대입 풀이하는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_6fb3e8f81d5627457f53e04f1643bc13ea1b2005ed67629d4befed18bf92e880",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "subUnitKey": "H22-C-08-COMBINATION",
+        "conceptClusterKey": "H22-C-08-COMBINATION",
+        "rpmPrimaryRecordId": "H1-RPM-192",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "조합의 성질 ${}_{n+1}\\mathrm{C}_3-{}_n\\mathrm{C}_3={}_n\\mathrm{C}_2$로 $n$을 구한 뒤 ${}_n\\mathrm{P}_2$를 계산하는 2단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_COMB_TO_PERM"
+        ],
+        "conditionKeys": [
+          "COND_N_GE_3"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "조합 차 항등식 또는 정의식으로 $n(n-1)=42$를 풀어 $n=7$을 구하고 ${}_7\\mathrm{P}_2$를 계산한다.",
+      "decisiveStep": "${}_{n+1}\\mathrm{C}_3-{}_n\\mathrm{C}_3={}_n\\mathrm{C}_2=21$에서 $n=7$을 구하고 ${}_n\\mathrm{P}_2$로 전환하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "조합의 성질 ${}_{n+1}\\mathrm{C}_3-{}_n\\mathrm{C}_3={}_n\\mathrm{C}_2$로 $n$을 구한 뒤 ${}_n\\mathrm{P}_2$를 계산하는 2단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9a942e91c49b180f65c2256cb2a0d9cca93dfe90f35c0b520f419a1c95a977ec",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-04",
+        "subUnitKey": "H22-C-04-COMPLEX_OPERATION",
+        "conceptClusterKey": "H22-C-04-COMPLEX_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-158",
+        "problemTypeKey": "PT_H1_COMPLEX_POWER_ROOT",
+        "templateKey": "TPL_H1_COMPLEX_I_PERIOD",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$\\omega^2-\\omega+1=0$으로 분수식 $\frac{\\omega}{\\omega-1}$을 $-\\omega^2$로 간단히 한 뒤 6주기 소거를 적용하는 3단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_IMAGINARY_ROOT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\omega-1=\\omega^2$과 $\\omega^3=-1$을 이용해 밑을 $-\\omega^2$로 단순화하고 6항 단위 합이 $0$임을 이용한다.",
+      "decisiveStep": "$\\left(-\\omega^2\\right)^3=-1$에서 $6$개 항의 합이 $0$이 되어 $19$제곱만 남음을 파악하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$\\omega^2-\\omega+1=0$으로 분수식 $\frac{\\omega}{\\omega-1}$을 $-\\omega^2$로 간단히 한 뒤 6주기 소거를 적용하는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d67b7528db0edcbe66e9fc8f7ee99e679fc32b3fdfa068a1a8c3e4247e52f9bd",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-07",
+        "subUnitKey": "H22-C-07-CORE",
+        "conceptClusterKey": "H22-C-07-CORE",
+        "rpmPrimaryRecordId": "H1-RPM-186",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "원점 통과 조건($c=0$)과 제4사분면 미통과 조건을 이차함수의 볼록성($a>0$) 및 $x$절편 부호($-b/a<0$)로 전환해 세는 4단계 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_QUADRATIC_GRAPH_SIGN",
+          "CC_COUNTING_PERMUTATION"
+        ],
+        "conditionKeys": [
+          "COND_PASS_ORIGIN",
+          "COND_AVOID_Q4",
+          "COND_DISTINCT_ABC"
+        ],
+        "integrationPattern": "INTERDEPENDENT",
+        "sourceQid": "12",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$c=0$을 확정한 뒤 $a<0$은 불가함을 보이고 $a>0$일 때 두 번째 $x$절편 $-b/a<0$에서 $a>0, b>0$ 조건을 끌어낸다.",
+      "decisiveStep": "제4사분면을 지나지 않기 위한 필요충분조건이 $a>0$이고 $-b/a\\le 0$임을 판별하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "원점 통과 조건($c=0$)과 제4사분면 미통과 조건을 이차함수의 볼록성($a>0$) 및 $x$절편 부호($-b/a<0$)로 전환해 세는 4단계 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b970a59289f60137d5d5d5e5aa53cd98c4e9fc897890d1cb4a77daf13e95feab",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "subUnitKey": "H22-C-08-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H22-C-08-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-195",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "계단형 격자 도형에서 높이별 직사각형 총수를 조합으로 구하고 크기별 정사각형 수를 빼는 3단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_EXCLUDE_SQUARE"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "13",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "높이 $1, 2, 3$별로 가능한 가로폭에서 ${}_m\\mathrm{C}_2$로 직사각형 수를 합산한 뒤 정사각형 $18$개를 제외한다.",
+      "decisiveStep": "높이 $2, 3$인 직사각형이 걸쳐 있는 행 중 최소 가로 칸 수($4$칸, $3$칸)를 기준으로 조합을 적용하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "계단형 격자 도형에서 높이별 직사각형 총수를 조합으로 구하고 크기별 정사각형 수를 빼는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_dce20cc11ab5a5d26140f995a674615878258ad96bd54182e4e2fe5cc4a19cb5",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-SYSTEM_OF_EQUATIONS",
+        "conceptClusterKey": "H22-C-06-SYSTEM_OF_EQUATIONS",
+        "rpmPrimaryRecordId": "H1-RPM-174",
+        "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+        "templateKey": "TPL_H1_SYSTEM_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "둘레와 변형 후 대각선 조건으로 연립이차방정식을 세우고 $x>y$ 조건으로 해를 특정해 넓이를 구하는 3단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_PYTHAGORAS_DIAGONAL"
+        ],
+        "conditionKeys": [
+          "COND_WIDTH_GT_HEIGHT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "14",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x+y=17$과 $(x+2)^2+(y-3)^2=146$을 연립해 $x=9, y=8$을 구하고 넓이 $xy$를 계산한다.",
+      "decisiveStep": "이차방정식 $(x-3)(x-9)=0$의 두 근 중 가로가 세로보다 길다는 조건으로 $x=9$를 선택하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "둘레와 변형 후 대각선 조건으로 연립이차방정식을 세우고 $x>y$ 조건으로 해를 특정해 넓이를 구하는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4f8dcd5f54d6d03643b9b2ea1d39e1d6092921462199806872a936d6dff92277",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "subUnitKey": "H22-C-08-PERMUTATION",
+        "conceptClusterKey": "H22-C-08-PERMUTATION",
+        "rpmPrimaryRecordId": "H1-RPM-189",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "남학생 5명을 크기가 다른 2·3명 묶음으로 분할한 뒤 여학생 묶음을 사이에 배치해 남학생 전체 이웃을 막는 3단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_PARTITION_TO_PERM"
+        ],
+        "conditionKeys": [
+          "COND_ALL_BOYS_NOT_ADJACENT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "${}_5\\mathrm{C}_2$로 남학생 조를 나눈 뒤 세 묶음 중 여학생 조가 가운데 오도록 $2$가지로 배치하고 각 조 내부 순열을 곱한다.",
+      "decisiveStep": "남학생 2명 조와 3명 조가 서로 이웃하지 않으려면 여학생 조가 반드시 중앙에 배치되어야 함을 파악하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "남학생 5명을 크기가 다른 2·3명 묶음으로 분할한 뒤 여학생 묶음을 사이에 배치해 남학생 전체 이웃을 막는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d6ff9e2f208ae06a44973313f6d49402f67f9034e53512d6faae08cd6704ba54",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-08",
+        "subUnitKey": "H22-C-08-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H22-C-08-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-194",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "두 조건에 공통으로 관여하는 변수 $a_1$을 기준으로 경우를 나누고 각 경우마다 부정방정식 해와 대소 조합을 곱하는 4단계 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_COUNTING_SUM_AND_ORDER"
+        ],
+        "conditionKeys": [
+          "COND_SHARED_PIVOT_VAR",
+          "COND_STRICT_INEQ"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "16",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "공통 변수 $a_1=1, 2, 3$별로 $(a_2, a_3)$ 순서쌍 수와 $(a_4, a_5)$ 조합 수 ${}_{5-a_1}\\mathrm{C}_2$를 곱해 더한다.",
+      "decisiveStep": "$a_1$이 조건 (가)와 (나)를 동시에 연결하는 매개 변수임을 파악해 $a_1$ 기준으로 분류하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "두 조건에 공통으로 관여하는 변수 $a_1$을 기준으로 경우를 나누고 각 경우마다 부정방정식 해와 대소 조합을 곱하는 4단계 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_ec12611e2a39a026800cad1ac1b15d39ea7000015c37b53d47b70beb7720ba17",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-09",
+        "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
+        "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-203",
+        "problemTypeKey": "PT_H1_MATRIX_EQUATION",
+        "templateKey": "TPL_H1_MATRIX_EQUATION_STRUCTURAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "상삼각행렬의 대각성분으로 후보 $a, b$를 좁힌 뒤 $(1,2)$ 성분이 $1$일 때 $a=b$ 경우가 제외됨을 직접 곱으로 판별하는 3단계 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ZERO_MATRIX"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "17",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "대각성분 조건으로 $a, b\\in\\{1,2,4\\}$를 구하고 $a=b$와 $a\\ne b$일 때 $(1,2)$ 성분이 $0$인지 검증한다.",
+      "decisiveStep": "$(1,2)$ 성분이 $1$이므로 $a=b$일 때 $O$가 되지 않고 $a\\ne b$인 $6$개만 성립함을 증명하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "상삼각행렬의 대각성분으로 후보 $a, b$를 좁힌 뒤 $(1,2)$ 성분이 $1$일 때 $a=b$ 경우가 제외됨을 직접 곱으로 판별하는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_45188f02c99001973aba8f05589de78325afc065330f0fd3983f68a76eb5f7eb",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-SYSTEM",
+        "conceptClusterKey": "H22-C-06-SYSTEM",
+        "rpmPrimaryRecordId": "H1-RPM-178",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "제곱근 완전제곱식을 절댓값 $|2x-1|$로 바꾼 뒤 경계값 $-2, 1/2$로 3개 구간을 나누어 푸는 3단계 문항이다.",
+        "crossConceptKeys": [
+          "CC_RADICAL_TO_ABS"
+        ],
+        "conditionKeys": [
+          "COND_INTERVAL_INTERSECTION"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "18",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\sqrt{(2x-1)^2}=|2x-1|$로 정리하고 $x=-2, \\frac{1}{2}$를 기준으로 세 구간을 나누어 부등식을 푼다.",
+      "decisiveStep": "각 구간에서 구한 부등식 해와 해당 구간의 전제 범위 사이의 교집합을 정확히 취한 뒤 합치는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "제곱근 완전제곱식을 절댓값 $|2x-1|$로 바꾼 뒤 경계값 $-2, 1/2$로 3개 구간을 나누어 푸는 3단계 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_30cf99daebe6a366ef0108c369835caf24af1462f461f0e46b1471707d77d17c",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "공통수학1",
+        "curriculum": "2022",
+        "courseKey": "공통수학1",
+        "standardUnitKey": "H22-C-06",
+        "subUnitKey": "H22-C-06-HIGHER_EQUATION",
+        "conceptClusterKey": "H22-C-06-HIGHER_EQUATION",
+        "rpmPrimaryRecordId": "H1-RPM-172",
+        "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+        "templateKey": "TPL_H1_HIGHER_FACTOR_ROOT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "세 근의 합으로 분수 인자를 $5-\\frac{15}{\\alpha}$로 일변수화한 뒤 치환 방정식과 인수정리를 결합해 $f(2)$로 $p+q+r$을 구하는 4단계 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_FACTOR_THEOREM_POLY"
+        ],
+        "conditionKeys": [
+          "COND_LEADING_COEFF_1"
+        ],
+        "integrationPattern": "DEEP_COMPOSITE",
+        "sourceQid": "19",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1final/26_광양제철고_1학기_기말_고1_기출.js",
+          "sourceQid": "19",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$\\beta+\\gamma=5-\\alpha$로 대입 인자를 $5-\\frac{15}{\\alpha}$로 바꾸고 $x=\\frac{15}{5-t}$ 치환으로 $f(t)-7$을 결정한다.",
+      "decisiveStep": "$f(2)=1+p+q+r$임을 이용해 계수 $p, q, r$을 일일이 전개하지 않고 $p+q+r$을 바로 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "세 근의 합으로 분수 인자를 $5-\\frac{15}{\\alpha}$로 일변수화한 뒤 치환 방정식과 인수정리를 결합해 $f(2)$로 $p+q+r$을 구하는 4단계 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}
