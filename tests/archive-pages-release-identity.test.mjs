@@ -402,7 +402,7 @@ test("the built inventory seals without a live comparison and carries only this 
   await assert.rejects(sealReleaseReceipt(options), /staged package bytes changed/);
 });
 
-for (const mode of ["full", "promisor", "sparse"]) test(`student source projection accepts stale leaves from an isolated ${mode} checkout`, async t => {
+for (const mode of ["full", "promisor", "sparse", "verified-copy", "copy-fallback"]) test(`student source projection accepts stale leaves from an isolated ${mode} checkout`, async t => {
   const f = fixture(t);
   f.git("config", "core.autocrlf", "false");
   const catalog = "archive/data/archive2-catalog.json";
@@ -449,6 +449,14 @@ for (const mode of ["full", "promisor", "sparse"]) test(`student source projecti
   ].sort();
   if (mode === "promisor") f.git("config", "remote.origin.promisor", "true");
   if (mode === "sparse") f.git("sparse-checkout", "set", "--no-cone", "/*");
+  env.ARCHIVE_PAGES_CHECKOUT = mode.startsWith("copy-") ? "verified-copy" : mode;
+  if (mode === "copy-fallback") {
+    const original = fs.copyFileSync;
+    t.mock.method(fs, "copyFileSync", (input, output, flags) => {
+      if (input === path.join(f.root, catalog)) throw new Error("simulated copy failure");
+      return original(input, output, flags);
+    });
+  }
   const result = prepareStudentWorkflowWorktree({ sourceRoot: f.root, runnerTemp: dir, registeredMainSHA, evidenceProofPath: proofPath, env,
     runProjection(root, projectionEnv) {
       assert.equal(projectionEnv.ARCHIVE_REGISTRATION_ACTIVE_LEAVES, "");
@@ -463,8 +471,9 @@ for (const mode of ["full", "promisor", "sparse"]) test(`student source projecti
   });
   assert.equal(result.proof.schemaVersion, "ARCHIVE_PAGES_STUDENT_SOURCE_PROJECTION_V1");
   assert.equal(result.proof.registeredMainSHA, registeredMainSHA);
-  assert.equal(result.checkoutMode, mode === "full" ? "git-worktree" : "registered-files");
+  assert.equal(result.checkoutMode, ["full", "copy-fallback"].includes(mode) ? "git-worktree" : "registered-files");
   const projectionRoot = fs.readFileSync(output, "utf8").trim().slice("root=".length);
+  assert.equal(fs.readFileSync(path.join(f.root, catalog), "utf8"), '{"version":"registered-base"}\n');
   const inputs = { sourceRoot: f.root, projectionRoot, proofPath, registeredMainSHA };
   const proof = JSON.parse(fs.readFileSync(proofPath, "utf8"));
   assert.deepEqual(proof.files.map(row => row.file), generated);
@@ -814,4 +823,11 @@ test("Git preflight falls back on Worker, R2, runtime or package-manifest inputs
     assert.equal(result.unchanged, false, file);
     assert.equal(sameDispatchedInputs({ previous: receipt.registeredMainSHA, candidate: registeredMainSHA, sourceRoot: f.root }), false, file);
   }
+});
+
+test("production full checkouts stay on Git while copy equivalence is unproven",()=>{
+  const wf=fs.readFileSync(new URL('../.github/workflows/archive-pages-release.yml',import.meta.url),'utf8');
+  assert.match(wf,/ARCHIVE_PAGES_CHECKOUT: git\s+run: \|/);
+  assert.doesNotMatch(wf,/verified-copy|ARCHIVE_PAGES_COPY_RUNNER/);
+  assert.match(wf,/PAGES_PACKAGE_SECONDS=/);
 });
