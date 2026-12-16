@@ -27,6 +27,7 @@ import { handleExams } from './routes/exams.js';
 import { handleExamGrading } from './routes/exam-grading.js';
 import { autoCompleteExpiredOperationMemos, handleOperations } from './routes/operations.js';
 import { getClassProgressInitialData, handleClassDaily } from './routes/class-daily.js';
+import { qualityConfigured } from './helpers/question-quality.js';
 import { handleStudentPortal } from './routes/student-portal.js';
 import { handleReportsAi } from './routes/reports-ai.js';
 import { handleCheckOmr } from './routes/check-omr.js';
@@ -1299,6 +1300,7 @@ async function handleApiRequest(request, env) {
                 timetable_class_daily_records: ttAllDailyRecords.results,
                 timetable_class_daily_progress: ttAllDailyProgress.results,
                 report_exam_cohort_stats: [],
+                ...(qualityConfigured(env) ? { question_reports_enabled: true } : {}),
                 exam_question_reviews: [],
                 exam_analysis_meta: [],
                 ...classProgressInitialData,
@@ -1417,6 +1419,7 @@ async function handleApiRequest(request, env) {
             timetable_class_daily_records: ttAllDailyRecords.results,
             timetable_class_daily_progress: ttAllDailyProgress.results,
             report_exam_cohort_stats: reportExamCohortStats,
+            ...(qualityConfigured(env) ? { question_reports_enabled: true } : {}),
             exam_question_reviews: questionReviewRows,
             exam_analysis_meta: analysisMetaRows,
             ...classProgressInitialData,

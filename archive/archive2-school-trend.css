@@ -1,0 +1,159 @@
+/* Archive 2.0 Finder: leave the existing single-exam analysis link in place. */
+.school-trend-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+}
+.school-trend-links > a,
+.school-trend-links > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.school-trend-links > button:hover {
+  color: var(--brand-hover);
+  background: transparent;
+}
+#modal:has([data-school-trend]) {
+  max-width: 770px;
+  max-height: 90dvh;
+  padding: 0;
+}
+#modal:has([data-school-trend]) #modal-body {
+  max-height: calc(90dvh - 6px);
+  padding: 0 24px 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#modal:has([data-school-trend]) #modal-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px 82px 16px 0;
+  margin: 0;
+  font-size: 22px;
+  line-height: 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+#modal:has([data-school-trend]) > .dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 24px;
+  z-index: 2;
+  margin: 0;
+  min-height: 44px;
+}
+[data-school-trend] {
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+[data-school-trend] :is(button, select, input:not([type="checkbox"]), summary) {
+  min-height: 44px;
+}
+[data-school-trend] summary { cursor: pointer; }
+[data-school-trend] :is(button, select, input, summary):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+[data-school-trend] h3 { margin: 20px 0 8px; font-size: 17px; }
+[data-school-trend] p { margin: 6px 0; color: var(--ink-2); font-size: 14px; }
+[data-school-trend] ul { padding: 0; margin: 0; list-style: none; }
+[data-school-trend] .trend-warning {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: var(--radius-field);
+  padding: 10px 12px;
+}
+.trend-condition, .trend-summary, .trend-frequent li, .trend-years li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.trend-condition { padding: 12px 0; }
+.trend-condition strong { font-size: 17px; }
+.trend-condition select { width: auto; }
+.trend-condition label { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.trend-summary {
+  padding: 12px 14px;
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+  border-radius: var(--radius-card);
+}
+.trend-frequent li { padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
+.trend-frequent b { font-size: 14px; }
+.trend-years, .trend-fields, .trend-actions, .trend-buckets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.trend-years > li, .trend-practice {
+  border-radius: var(--radius-card);
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.trend-years > li > span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.trend-buckets {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.trend-buckets > div {
+  padding: 8px 0;
+  text-align: center;
+  background: var(--chip);
+  border-radius: var(--radius-field);
+  font-size: 14px;
+}
+.trend-buckets b { display: block; font-size: 18px; }
+.trend-row, .trend-more { border-top: 1px solid var(--line); }
+.trend-row summary, .trend-more summary { padding: 10px 0; }
+.trend-row summary b { margin-left: 8px; color: var(--brand-ink); font-size: 14px; }
+.trend-row > div { padding: 2px 12px; background: var(--chip); font-size: 14px; }
+.trend-more > summary { font-weight: 700; }
+.trend-practice { margin-top: 16px; border: 2px solid var(--ink); }
+.trend-practice h3 { margin-top: 0; }
+.trend-practice .trend-similar { display: flex; align-items: center; min-height: 44px; gap: 8px; }
+.trend-similar input { accent-color: var(--ink); width: 18px; height: 18px; margin: 0; }
+.trend-fields { margin: 6px 0 12px; }
+.trend-fields label { display: grid; gap: 4px; font-size: 14px; }
+.trend-fields input[type="number"] { max-width: none; width: 100%; min-width: 0; font-size: 16px; }
+.trend-actions button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  white-space: normal;
+  gap: 2px 8px;
+  padding: 8px 12px;
+}
+.trend-actions button span { font-size: 14px; font-weight: 400; }
+.trend-practice [data-trend-notice] { color: var(--brand-ink); font-weight: 700; }
+@media (max-width: 620px) {
+  #modal:has([data-school-trend]) { width: calc(100% - 16px); }
+  #modal:has([data-school-trend]) #modal-body { padding: 0 12px 12px; }
+  #modal:has([data-school-trend]) > .dialog-close { right: 14px; }
+  .trend-years { grid-template-columns: 1fr; }
+  .trend-practice { padding: 10px; }
+  .trend-actions button { flex-direction: column; padding: 8px 4px; font-size: 14px; }
+  .trend-condition select { font-size: 16px; }
+}

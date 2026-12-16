@@ -2358,6 +2358,32 @@
       const pool = candidates.filter(
         (record) => !used.has(record.questionUid) && rowMatches(record, row, request),
       );
+      // Worksheet profiles only reorder this already eligible row. Keep the core's UID,
+      // family and pin bookkeeping; resolve ties with the same seeded mixer as ordinary work.
+      if (typeof options.seriesRank === "function") {
+        const candidates = pool.map(record => ({
+          record, type: selectionTypeKey(record), family: familyOf(record),
+        }));
+        while (result.selected < row.count) {
+          const score = options.seriesRank(row, selected);
+          const best = [];
+          let floor = Infinity;
+          for (const { record, type, family } of candidates) {
+            if (used.has(record.questionUid)) continue;
+            const rank = score(record, type ? typeCounts.get(type) || 0 : 1, Boolean(family) && usedFamilies.has(family));
+            if (rank < floor) { best.length = 0; floor = rank; }
+            if (rank === floor) best.push(record);
+          }
+          if (!best.length) break;
+          const record = selector.selectCandidates(best, { count: 1 }, { selectionSeed: request.seed || VERSION }).selected[0];
+          if (!record || used.has(record.questionUid)) break;
+          selected.push({ ...record, rowId: row.id });
+          used.add(record.questionUid);
+          noteType(record);
+          result.selected++;
+        }
+        continue;
+      }
       if (typeof options.representativeGroupFor === "function") {
         const groups = new Map();
         const conceptCounts = new Map();

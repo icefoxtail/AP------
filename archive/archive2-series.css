@@ -1,0 +1,22 @@
+/* Same responsive composition panes and tokens as the existing teacher controls. */
+.cz .series-fields .inline, .cz .series-results .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cz .series-fields label { min-width: 0; max-width: 100%; }
+.cz .series-fields select { width: auto; max-width: 100%; min-height: 44px; }
+.cz .series-fields summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.cz .series-fields details { margin-top: 6px; }
+.cz .series-results { display: grid; gap: 12px; overflow-wrap: anywhere; }
+.cz .series-results :is(h2,p) { margin: 0; }
+.cz .series-results button { min-height: 44px; }
+.cz .series-results button[aria-pressed=true] { color: var(--surface); background: var(--ink); }
+.cz .series-results details { padding: 10px; border-radius: var(--radius-card); background: var(--chip); }
+.cz .series-results details p { padding-top: 8px; }
+.cz .series-results summary { cursor: pointer; }
+.cz .paper-row:has([data-action="series-move"]) { grid-template-columns: auto minmax(0,1fr); }
+.cz .paper-row:has([data-action="series-move"]) .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.cz .paper-row:has([data-action="series-move"]) .actions button { min-height: 44px; }
+
+/* Size the print and save actions to the current round labels. */
+.cz:has([data-series-results]) .cz-actions > button {
+  flex-basis: auto;
+  white-space: nowrap;
+}

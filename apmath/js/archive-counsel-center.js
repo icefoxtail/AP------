@@ -3,6 +3,7 @@
 
     const Model = root.ArchiveCounselModel;
     const View = root.ArchiveCounselView;
+    const Growth = root.ArchiveCounselGrowth;
     const { esc } = View;
     const tabs = { analysis: '시험지 분석', student: '학생별', class: '반별', grade: '학년별' };
     const tabKeys = Object.keys(tabs);
@@ -95,6 +96,9 @@
         let studentLinkStatus = initialStudent ? '학생 상담지를 불러오는 중입니다.' : '';
         const linked = Boolean(initialFile || initialStudent);
         const appendices = new Map();
+        const study = new WeakMap(); // never included in a publication or printout
+        const comparisons = new Map();
+        let growthOpen = false;
         const ratesBySession = new Map();
         const raw = new Map((db.class_exam_assignments || []).map(row => [String(row.id), row]));
         const packs = new Map();
@@ -199,6 +203,7 @@
             updateAssignmentOptions();
             render();
             loadDraft();
+            if (growthOpen) void loadGrowth();
             void loadAppendixRates(selectedContext());
         }
 
@@ -267,6 +272,45 @@
         function loadDraft() {
             const context = selectedContext();
             if (context) void documents.load(context).catch(() => {});
+        }
+
+        function rememberStudy(pack, payload) {
+            const { self_study, self_study_available, review, review_available } = payload;
+            study.set(pack, { self_study, self_study_available, review, review_available });
+        }
+
+        function growthPanel(entry, row) {
+            const key = documents.keyOf(selectedContext());
+            return Growth.panel(entry, study.get(entry.pack), comparisons.get(key), esc,
+                row.loaded && !documents.busy(row) && !row.remote && !row.pendingPublication);
+        }
+
+        async function loadGrowth(retry = false) {
+            const context = selectedContext();
+            if (!Growth || !context || results()?.session.archived || publicationOpen) return;
+            const key = documents.keyOf(context);
+            if (comparisons.get(key)?.status === 'loading' || (!retry && comparisons.has(key))) return;
+            const pendingGrowth = { status: 'loading' };
+            comparisons.set(key, pendingGrowth);
+            const refresh = () => {
+                if (disposed || !host.isConnected || !growthOpen || tab !== 'student' || publicationOpen ||
+                    key !== documents.keyOf(selectedContext() || {})) return;
+                const target = find('[data-ac-growth]');
+                if (target) target.innerHTML = growthPanel(results(), documentState());
+            };
+            refresh();
+            try {
+                const reply = await request('counsel-reports/growth?' + new URLSearchParams(context));
+                if (comparisons.get(key) !== pendingGrowth) return;
+                if (['forbidden','not_found','unauthorized','growth_unavailable'].includes(reply?.code || reply?.error)) {
+                    comparisons.set(key, { status: 'restricted' });
+                } else if (Growth.matches(reply, context)) comparisons.set(key, reply.growth);
+                else comparisons.set(key, { status: 'error' });
+            } catch {
+                if (comparisons.get(key) !== pendingGrowth) return;
+                comparisons.set(key, { status: 'error' });
+            }
+            refresh();
         }
 
         async function loadAppendixRates(context, retry = false) {
@@ -360,7 +404,14 @@
             const query = new URLSearchParams({ class: row.classId, assignment: row.id });
             const work = Promise.resolve().then(() => request('exam-sessions/by-class?' + query)).then(data => {
                 const pack = Model.buildPack(data, row, db.students);
+                rememberStudy(pack, data);
                 packs.set(row.id, pack);
+                if (refresh) {
+                    for (const session of pack.submitted) comparisons.delete(documents.keyOf({
+                        session_id: session.id, assignment_id: row.id, student_id: session.studentId
+                    }));
+                    if (growthOpen && tab === 'student' && selectedPack() === pack) void loadGrowth();
+                }
                 return pack;
             }).catch(() => {
                 failures.add(row.id);
@@ -550,6 +601,9 @@
             const rateStatus = appendixRateState().status;
             return '<div class="ac-student-view">' + studentList(pack, true) + '<div class="ac-result">' +
                 (entry ? '<div data-ac-counsel-tools>' + saveControls() + '</div>' +
+                    (Growth && !entry.session.archived ? '<div class="ac-growth"><button type="button" class="ac-button" data-ac-action="growth" aria-expanded="' +
+                        growthOpen + '" aria-controls="ac-growth-body">학생 성장 · 28일 비교와 오답 복습 ' + (growthOpen ? '접기' : '보기') +
+                        '</button><section id="ac-growth-body" data-ac-growth' + (growthOpen ? '>' + growthPanel(entry, row) : ' hidden>') + '</section></div>' : '') +
                     (hasSource(group.file) ? '<div class="ac-actions ac-output-options">' +
                         action('시험지 분석표 보기', 'tab', 'analysis') +
                         '<label><input type="checkbox" data-ac-appendix' + (selectedAppendix() ? ' checked' : '') +
@@ -568,7 +622,7 @@
                         ? '<p class="ac-state" role="status">시험지 분석을 불러오는 중입니다.</p>'
                         : View.examPage(group, entry, selectedBank, previousBank, true)) +
                     '<div data-ac-appendix-preview>' + appendixPreview() + '</div>'
-                    : '<p class="ac-empty">' + (rosterStudentId ? '이 학생의 선택한 회차에 저장된 결과가 없습니다.' :
+                    : '<p class="ac-empty">' + (rosterStudentId ? '이 학생의 이번 회차는 제출 미확인입니다. 미응시를 오답으로 계산하지 않습니다.' :
                         '학생을 선택하면 상담지가 표시됩니다.') + '</p>') + '</div></div>';
         }
 
@@ -787,6 +841,27 @@
                 }
             }
             const context = selectedContext();
+            if (acAction === 'growth' && context && !publicationOpen) {
+                growthOpen = !growthOpen;
+                render();
+                if (growthOpen) void loadGrowth();
+                find('[data-ac-action="growth"]')?.focus({ preventScroll: true });
+            }
+            if (acAction === 'growth-retry') void loadGrowth(true);
+            if (acAction === 'growth-add' && context && growthOpen && !publicationOpen) {
+                const entry = results();
+                const row = documentState();
+                if (!entry || entry.session.archived || !row.loaded || documents.busy(row) || row.remote || row.pendingPublication) return;
+                const text = Growth.memo(entry, Growth.analyze(entry, study.get(entry.pack)), comparisons.get(documents.keyOf(context)));
+                const combined = [row.memo, text].filter(Boolean).join('\n');
+                if (!text || row.memo.includes(text)) live.textContent = '이미 의견에 있는 문구입니다.';
+                else if (combined.length > 180) live.textContent = '의견이 180자를 넘습니다. 기존 의견을 유지했습니다. 필요한 문장만 선택해 주세요.';
+                else {
+                    documents.edit(context, combined);
+                    find('[data-ac-memo]')?.focus();
+                    live.textContent = '선생님 의견에 추가했습니다. 확인 후 상담 저장을 눌러 주세요.';
+                }
+            }
             if (acAction === 'reload-rates') void loadAppendixRates(context, true);
             if (acAction === 'save' && context) void documents.save(context).catch(() => {});
             if (acAction === 'publish' && context) {
@@ -889,6 +964,7 @@
                 if (!pack.submitted.some(row => row.id === target.sessionId && row.studentId === target.studentId)) {
                     throw new Error('학생 응시 미확인');
                 }
+                rememberStudy(pack, reply);
                 packs.set(targetAssignment.id, pack);
                 studentLinkStatus = '';
                 chooseExam(targetGroup.file, targetAssignment.id);

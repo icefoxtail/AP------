@@ -183,7 +183,7 @@
       .map((r, i) =>
         Parts.partIndex(i) !== state.previewIndex
           ? ""
-          : `<div data-question-uid="${r.questionUid}" class="paper-row ${state.pins.includes(r.questionUid) ? "pinned" : ""}"><strong>${(i % 50) + 1}</strong><div class="description">${esc(composeUnitLabel(r))} · 난이도 ${r.difficultyBucket}<br><span class="muted">${esc(r.year)} ${esc(r.school)} · 원본 ${esc(r.sourceQuestionNo)}번 · ${esc(displayTemplate(r))}</span></div><div class="actions">${button("pin", state.pins.includes(r.questionUid) ? "고정됨" : "고정", `data-index="${i}" aria-pressed="${state.pins.includes(r.questionUid)}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`)}${button("replace", "교체", `data-index="${i}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`)}</div></div>`,
+          : `<div data-question-uid="${r.questionUid}" class="paper-row ${state.pins.includes(r.questionUid) ? "pinned" : ""}"><strong>${(i % 50) + 1}</strong><div class="description">${esc(composeUnitLabel(r))} · 난이도 ${r.difficultyBucket}<br><span class="muted">${esc(r.year)} ${esc(r.school)} · 원본 ${esc(r.sourceQuestionNo)}번 · ${esc(displayTemplate(r))}</span></div><div class="actions">${state.worksheetSeries ? window.Archive2SeriesEditor.moveMarkup(i) : ""}${button("pin", state.pins.includes(r.questionUid) ? "고정됨" : "고정", `data-index="${i}" aria-pressed="${state.pins.includes(r.questionUid)}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`)}${button("replace", "교체", `data-index="${i}" class="small" ${(state.worksheetSeries ? !window.Archive2SeriesEditor.canEditAt(i) : state.sealed || lockedIndex(i)) ? "disabled" : ""}`)}</div></div>`,
       )
       .join("");
     // 권 고르기: 여러 권일 때만 보인다(한 권이면 고를 것이 없다). 선택값은 미리보기·출력·교체 목록이 따른다.
@@ -195,7 +195,7 @@
       state.previewIndex,
       null,
     )}</select></label>`;
-    return `<section class="paper-panel cz-paper">${partSelect}<details id="question-list" class="question-manager" ${state.questionListOpen ? "open" : ""}><summary>문항별 고정·교체 (${state.selected.length}문항)</summary><div class="actions batch-tools">${tools}</div><div class="paper-list">${rows}</div></details>
+    return `<section class="paper-panel cz-paper">${partSelect}<details id="question-list" class="question-manager" ${state.questionListOpen ? "open" : ""}><summary>문항별 고정·교체 (${state.selected.length}문항)</summary><div class="actions batch-tools">${tools}</div>${state.worksheetSeries ? '<p class="muted">고정한 문항은 고정을 해제한 뒤 이동하거나 교체할 수 있습니다.</p>' : ""}<div class="paper-list">${rows}</div></details>
       <div class="paper-toolbar cz-preview-bar"><div class="actions mode-switch" role="group" aria-label="미리보기 종류">${modes}</div><span class="muted paper-count">${state.selected.length}문항</span>${button("preview-toggle", state.previewOpen ? "미리보기 접기" : "미리보기 펼치기", `class="small cz-preview-toggle" aria-expanded="${state.previewOpen}" aria-controls="preview-host"`)}</div>
       ${state.previewOpen ? '<div id="preview-host"><div class="loading">실제 출력 엔진으로 미리보기를 준비합니다.</div></div>' : ""}</section>`;
   }
@@ -205,7 +205,7 @@
     if (state.saveResultState === "RESULT_UNKNOWN")
       return '<div class="cz-bar" role="region" aria-label="문제지 작업"><div class="cz-bar-text"><strong class="cz-bar-count">저장 결과 확인 필요</strong></div>' +
         button("save-paper", "저장 결과 확인", 'class="primary cz-bar-main"') +
-        (state.selected.length ? button("print", "출력", 'class="cz-bar-sub"') : "") + "</div>";
+        (state.selected.length ? button("print", state.worksheetSeries ? window.Archive2SeriesEditor.printLabel() : "출력", 'class="cz-bar-sub"') : "") + "</div>";
     if (!r) {
       if (state.derivationSource) return "";
       const info = V.composeLiveInfo;
@@ -222,7 +222,10 @@
     const buttons = composeFinishButtons(r);
     const parts = Math.max(1, Math.ceil(state.selected.length / 50));
     const saved = currentSavedPaperIds().length > 0;
-    return `<div class="cz-bar" role="region" aria-label="문제지 작업"><div class="cz-bar-text"><strong class="cz-bar-count">${state.selected.length}문항 · ${parts}권</strong>${saved ? '<span class="cz-bar-note">저장했습니다</span>' : ""}</div>${button("print", "출력", `class="cz-bar-sub" ${buttons.printDisabled ? "disabled" : ""}`)}<details class="cz-more cz-bar-more"><summary>더보기</summary><div class="cz-more-menu">${buttons.save}${buttons.assign}${button("backup", "작업 백업 다운로드", 'class="small"')}</div></details></div>`;
+    const countLabel = state.worksheetSeries
+      ? `${window.Archive2SeriesEditor.progressLabel()} · ${state.selected.length}문항`
+      : `${state.selected.length}문항 · ${parts}권`;
+    return `<div class="cz-bar" role="region" aria-label="문제지 작업"><div class="cz-bar-text"><strong class="cz-bar-count">${countLabel}</strong>${saved ? '<span class="cz-bar-note">저장했습니다</span>' : ""}</div>${button("print", state.worksheetSeries ? window.Archive2SeriesEditor.printLabel() : "출력", `class="cz-bar-sub" ${buttons.printDisabled ? "disabled" : ""}`)}<details class="cz-more cz-bar-more"><summary>더보기</summary><div class="cz-more-menu">${buttons.save}${buttons.assign}${button("backup", "작업 백업 다운로드", 'class="small"')}</div></details></div>`;
   }
   async function outputUrl(paper, mode = state.outputMode, preview = true) {
     const questionUids = paper.meta.questionUids || paper.questions.map((question) =>

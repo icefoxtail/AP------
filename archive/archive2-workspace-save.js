@@ -165,6 +165,7 @@
       (pooled ? row.id === "pool" : row.id !== "pool" && state.scopes.includes(row.id)));
   }
   function draftRows() {
+    if (state.worksheetSeries) return []; // The plan stores its exact scopes only once.
     if (!rowsRebuildableFromScopes()) return state.rows;
     return state.rows.map(({ scopeQuestionUids, ...rest }) => ({ ...rest, scopeUidsOmitted: true }));
   }
@@ -241,6 +242,7 @@
       updatedAt: new Date().toISOString(),
       ...Object.fromEntries(keys.map((k) => [k, state[k]])),
       rows: draftRows(),
+      ...(state.worksheetSeries ? { worksheetSeries: window.Archive2SeriesEditor.current() } : {}),
       scopeSourcePaths: selectedScopePaths(),
       selected: state.selected.map((r) => ({
         questionUid: r.questionUid,
@@ -311,6 +313,7 @@
     const isBuckets = (v) => Array.isArray(v) && v.length <= 5 && v.every((x) => isInt(x, 1, 5));
     const isScalar = (v) => v === null || typeof v === "boolean" || isStr(v) || (typeof v === "number" && Number.isFinite(v));
     const rules = {
+      worksheetSeries: (v) => Boolean(window.Archive2Series?.valid(v)),
       draftId: (v) => typeof v === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(v),
       indexVersion: (v) => isStr(v, 200),
       filters: (v) => isObj(v) && Object.values(v).every((x) =>
@@ -454,6 +457,13 @@
       )
     )
       throw new Error("시리즈 이력 정보가 잘못되었습니다.");
+    if (data.worksheetSeries) {
+      const plan = data.worksheetSeries;
+      if (data.receipts?.length || data.sealed || data.derivationSource || data.filters.grade !== plan.grade ||
+          data.round !== plan.active + 1 || plan.rounds.some(round => round.uids.some(u => !state.byUid.has(u))) ||
+          JSON.stringify(data.selected.map(r => r.questionUid)) !== JSON.stringify(plan.rounds[plan.active].uids))
+        throw new Error("회차와 문항 목록이 일치하지 않아 기존 작업을 유지했습니다.");
+    }
     const unifiedDraft = Boolean(unifiedIndex());
     const restoredFilters = unifiedDraft
       ? reconcileUnifiedFilters({ ...data.filters })
@@ -484,10 +494,12 @@
       rounds: state.rounds,
       includeExtended: state.includeExtended,
       uidRoute: state.uidRoute,
+      worksheetSeries: state.worksheetSeries,
     };
     try {
       // The restored draft's own scopes are listed, not the UID route's fixed scope.
       state.uidRoute = null;
+      state.worksheetSeries = null;
       state.filters = restoredFilters;
       state.scopes = [];
       state.sources = data.sources;
@@ -527,6 +539,7 @@
           k,
         ),
     );
+    window.Archive2SeriesEditor?.reset();
     for (const key of allowed)
       if (data[key] !== undefined) state[key] = data[key];
     state.derivationSource = data.derivationSource || null;
@@ -587,6 +600,7 @@
       ...state.byUid.get(r.questionUid),
       rowId: r.rowId,
     }));
+    if (data.worksheetSeries) window.Archive2SeriesEditor.restoreDraft(data.worksheetSeries);
     rebuildOmittedRowScopeUids();
     state.receipts = state.receipts.map((r) => {
       const partIndex = Number.isInteger(r.partIndex)
@@ -702,6 +716,7 @@
   }
   function applySavedPaperRevision(paper) {
     const validated = validateSavedPaperRevision(paper);
+    window.Archive2SeriesEditor?.reset();
     const snapshot = validated.snapshot;
     state.uidRoute = null;
     state.urlUids = [];
@@ -765,6 +780,9 @@
   async function openSavedPaperRevision(id) {
     const data = await api("/archive-saved-papers/" + encodeURIComponent(id));
     // 조각 경로: 저장본의 문항이 속한 시험지의 조각을 더 받는다(다른 학년이 섞여 있어도). 전체 목록이면 아무것도 하지 않는다.
+    if (data.paper?.snapshot?.meta?.worksheetVersion === "worksheet-series-v1" &&
+        data.paper.part_count > 0 && (data.paper.part_count > 1 || data.paper.snapshot.worksheetPlan?.rounds?.length === 1))
+      return window.Archive2SeriesEditor.openBundle(data.paper);
     await ensureShardFiles(data.paper?.snapshot?.questions);
     applySavedPaperRevision(data.paper);
     state.editSavedPaperId = "";
@@ -957,8 +975,8 @@
     const assignDisabled = state.assignBusy || state.saveBusy || (!alreadySaved && saveBlocked);
     return {
       printDisabled,
-      print: button("print", "출력", `class="cz-secondary" ${printDisabled ? "disabled" : ""}`),
-      save: button("save-paper", state.saveBusy ? "저장 중…" : "보관함에 저장", `class="cz-secondary" ${state.saveBusy || saveBlocked ? "disabled" : ""}`),
+      print: button("print", state.worksheetSeries ? window.Archive2SeriesEditor.printLabel() : "출력", `class="cz-secondary" ${printDisabled ? "disabled" : ""}`),
+      save: button("save-paper", state.saveBusy ? "저장 중…" : state.worksheetSeries ? `${state.worksheetSeries.rounds.length}회분 전체 저장` : "보관함에 저장", `class="cz-secondary" ${state.saveBusy || saveBlocked ? "disabled" : ""}`),
       assign: button("save-and-assign", state.assignBusy ? "여는 중…" : alreadySaved ? "저장한 문제지 출제" : "저장하고 출제", `class="primary cz-primary"${state.assignBusy ? "" : ` aria-label="${alreadySaved ? "저장한 문제지 반에 출제" : "저장하고 반에 출제"}"`} ${assignDisabled ? "disabled" : ""}`),
     };
   }
@@ -980,7 +998,7 @@
   function recoveryOutputMarkup() {
     if (!state.selected.length) return button("backup", "작업 백업 다운로드", 'class="small"');
     const r = review();
-    return `${button("print", "출력", `class="small" ${r.status === "HARD_BLOCK" ? "disabled" : ""}`)}${button("backup", "작업 백업 다운로드", 'class="small"')}${
+    return `${button("print", state.worksheetSeries ? window.Archive2SeriesEditor.printLabel() : "출력", `class="small" ${r.status === "HARD_BLOCK" ? "disabled" : ""}`)}${button("backup", "작업 백업 다운로드", 'class="small"')}${
       r.warnings.length && r.status !== "HARD_BLOCK"
         ? `<label class="check"><input type="checkbox" id="ack-warnings-recovery" ${state.ackWarnings ? "checked" : ""}>출력 전 안내를 확인했습니다.</label>`
         : ""}`;
@@ -1008,11 +1026,11 @@
     return `<section class="panel compose-saved-continuity" aria-labelledby="compose-saved-continuity-title">
       <div class="compose-saved-continuity-head"><h2 id="compose-saved-continuity-title">마지막 저장본</h2><p class="muted">${esc(statusCopy)}</p></div>
       <div class="compose-saved-continuity-list">${ids.map((id, index) => {
-        const part = ids.length > 1 ? `${index + 1}권` : "저장본";
+        const part = ids.length > 1 ? `${index + 1}${state.worksheetSeries ? "회" : "권"}` : "저장본";
         return `<article class="compose-saved-continuity-paper" data-saved-paper-id="${esc(id)}">
           <strong>${part}</strong>
           <div class="actions" role="group" aria-label="${part} 출제·출력">
-            ${button("saved-paper-issue", ids.length > 1 ? `${index + 1}권 출제` : "이 저장본 출제", `data-paper-id="${esc(id)}" class="primary" aria-label="${ids.length > 1 ? `${index + 1}권 반에 출제` : "이 저장본 반에 출제"}"`)}
+            ${button("saved-paper-issue", ids.length > 1 ? `${part} 출제` : "이 저장본 출제", `data-paper-id="${esc(id)}" class="primary" aria-label="${ids.length > 1 ? `${part} 반에 출제` : "이 저장본 반에 출제"}"`)}
             ${button("saved-output", "시험지", `data-paper-id="${esc(id)}" data-mode="exam" class="small"`)}
             ${button("saved-output", "해설", `data-paper-id="${esc(id)}" data-mode="sol" class="small"`)}
             ${button("saved-output", "정답", `data-paper-id="${esc(id)}" data-mode="ans" class="small"`)}
@@ -1046,16 +1064,22 @@
     const pendingBatchId = state.saveBatchId;
     if (!state.selected.length && !recoveringUnknown)
       throw new Error("저장할 문항을 먼저 선택해 주세요.");
+    const series = state.worksheetSeries;
     const setConfirmed = (data, expectedCount, workSignature) => {
+      if (series) expectedCount = series.rounds.length;
       const rows = Array.isArray(data?.papers) ? data.papers : [];
       if (data?.saved !== true || !rows.length || (expectedCount && rows.length !== expectedCount))
         throw new Error("저장 결과의 시험지 수를 확인하지 못했습니다.");
+      if (series && (new Set(rows.map(p => p.id)).size !== expectedCount ||
+          rows.some((p, i) => p.save_batch_id !== state.saveBatchId || p.part_index !== i ||
+            p.part_count !== expectedCount || p.question_count !== series.rounds[i].uids.length)))
+        throw new Error("모든 회차의 저장을 확인하지 못했습니다. 기존 결과를 유지했습니다.");
       state.savedPaperIds = rows.map((paper) => paper.id);
       if (state.savedPaperIds.some((id) => !SAVED_PAPER_UUID.test(String(id || ""))))
         throw new Error("저장된 시험지를 확인하지 못했습니다. 저장한 시험지 목록을 새로고침해 확인해 주세요.");
       state.lastSavedPaperIds = state.savedPaperIds.slice();
       state.saveMessage = state.savedPaperIds.length > 1
-        ? "시험지 " + state.savedPaperIds.length + "권을 저장했습니다."
+        ? "시험지 " + state.savedPaperIds.length + (series ? "회분을 묶어 저장했습니다." : "권을 저장했습니다.")
         : "시험지 1개를 저장했습니다.";
       // 서버가 저장 때 읽지 못한 그림은 저장을 막지 않는다. 그 그림만 "확인 못 함"으로 저장되고 응답이 위치를 알려 준다(옛 서버는 이 필드가 없다).
       const missing = data?.missing_images;
@@ -1105,8 +1129,9 @@
         render();
         throw new Error("저장 전에 안내를 확인해 주세요.");
       }
-      const papers = Array.isArray(options.papers) && options.papers.length ? options.papers : await prepare();
-      const filters = saveRequestFilters(request(true).filters);
+      const papers = Array.isArray(options.papers) && options.papers.length ? options.papers :
+        series ? await window.Archive2SeriesEditor.buildPapers() : await prepare();
+      const filters = series ? window.Archive2SeriesEditor.filtersForSave() : saveRequestFilters(request(true).filters);
       // 보내는 값은 "이 화면이 문항을 대조한 목록의 버전"이다: prepare()가 문항마다 지금 카탈로그(state.catalog)와 지문(fingerprint)을
       // 대조해 만들므로 그 카탈로그의 버전이 맞고, 초안을 만든 때의 값(state.indexVersion)은 옛 값일 수 있어 보내지 않는다.
       // 서버가 이미 더 새 버전으로 앞서간 것을 한 번 확인했다면(아래 자동 재전송) 이 화면에서는 그 값을 계속 쓴다.
@@ -1116,9 +1141,11 @@
         indexVersion: version,
         filters,
         includeExtended: state.includeExtended === true,
-        papers: papers.map((paper) => ({ part_index: paper.index, questions: paper.questions, meta: paper.meta })),
+        papers: papers.map((paper) => ({ part_index: paper.index, questions: paper.questions, meta: paper.meta,
+          ...(series ? { worksheet_plan: paper.worksheet_plan, lineage: paper.lineage } : {}) })),
       });
-      const signature = signatureFor(saveIndexVersion);
+      const digestFor = version => series ? window.Archive2Source.digest(signatureFor(version)) : signatureFor(version);
+      const signature = await digestFor(saveIndexVersion);
       if (recoveringUnknown && state.saveSignature !== signature)
         throw new Error("저장 결과를 확인하는 중에 작업 내용이 바뀌었습니다. 원래 내용으로 되돌린 뒤 '저장 결과 확인'을 다시 눌러 주세요.");
       if (!recoveringUnknown && (state.saveSignature !== signature || !state.saveBatchId)) {
@@ -1143,6 +1170,8 @@
         include_extended: state.includeExtended === true,
         papers: papers.map((paper, paperIndex) => ({
           part_index: paper.index,
+          ...(series && paper.worksheet_plan ? { worksheet_plan: paper.worksheet_plan } : {}),
+          ...(series && paper.lineage ? { lineage: paper.lineage } : {}),
           questions: papers[paperIndex].questions.map(saveWireQuestion),
           meta: { ...paper.meta, indexVersion: version },
           ...(state.derivationSource ? {
@@ -1173,7 +1202,7 @@
         saveIndexVersion = fresh;
         savedIndexVersionCache = { catalog: state.catalog?.indexVersion || "", version: fresh };
         // 값이 바뀌면 요청 내용이 달라지므로(서버의 요청 해시에 index_version이 들어간다) 새 batch id로 보낸다. 첫 요청은 저장 전에 거절됐다.
-        state.saveSignature = signatureFor(saveIndexVersion);
+        state.saveSignature = await digestFor(saveIndexVersion);
         state.saveBatchId = crypto.randomUUID();
         save();
         data = await api("/archive-saved-papers", payloadFor(saveIndexVersion));
@@ -1495,6 +1524,7 @@
   }
   // 작업 중인 문제지를 빈 새 작업으로 되돌린다(화면 이동·저장은 부르는 쪽이 한다).
   function resetWorkingDraft() {
+    window.Archive2SeriesEditor?.reset();
     const hadUidRoute = Boolean(state.uidRoute || state.urlUids.length);
     clearUidRoute({ url: false });
     delete state.filters.L3;
@@ -1606,7 +1636,7 @@
       const byId = new Map((Array.isArray(data?.papers) ? data.papers : []).map((paper) => [paper.id, paper]));
       const parts = ids.map((id) => byId.get(id)).filter((paper) => paper && (paper.library_status || "ACTIVE") !== "TRASHED");
       if (parts.length !== ids.length)
-        throw new Error("저장한 문제지 " + ids.length + "권을 모두 확인하지 못했습니다. 위의 권별 출제 버튼이나 보관함에서 출제해 주세요.");
+        throw new Error("저장한 문제지 " + ids.length + (state.worksheetSeries ? "회분을 모두 확인하지 못했습니다. 위의 회차별 출제 버튼이나 보관함에서 출제해 주세요." : "권을 모두 확인하지 못했습니다. 위의 권별 출제 버튼이나 보관함에서 출제해 주세요."));
       await openSavedPaperAssign(parts[0].id, { papers: parts });
     } finally {
       state.assignBusy = false;

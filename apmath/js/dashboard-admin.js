@@ -300,6 +300,24 @@ async function openAdminStudentList(type) {
     showModal(`${title} (${list.length}명)`, `<div style="max-height:65vh; overflow-y:auto; padding-right:4px; margin:-12px; background:var(--bg);">${hiddenSwitch}${gradeSummary}${rows || `<div style="text-align:center; padding:40px; color:var(--secondary); font-size:13px; font-weight:400;">조회 대상이 없습니다.</div>`}</div>`);
 }
 
+function openQuestionQualityInbox() {
+    if (state.auth?.accountRole !== 'admin' || !state.db?.question_reports_enabled || !globalThis.QuestionQuality) return;
+    const auth = captureWriteSession();
+    const requireCurrent = () => {
+        if (!isCurrentWriteSession(auth) || state.auth?.accountRole !== 'admin')
+            throw new Error('관리자 계정으로 다시 열어 주세요.');
+    };
+    QuestionQuality.moderate(async path => {
+        requireCurrent();
+        const result = await api.get(path);
+        requireCurrent();
+        return result;
+    }, async (path, payload) => {
+        requireCurrent();
+        return api.post(path, payload, { onlineOnly: true });
+    });
+}
+
 function openAdminOperationMenu() {
     const todayStr = new Date().toLocaleDateString('sv-SE');
     const isAdmin = String(state?.auth?.role || '') === 'admin';
@@ -322,6 +340,12 @@ function openAdminOperationMenu() {
                 <div style="${titleStyle}">퇴원생 관리</div>
                 <div style="${descStyle}">퇴원/숨김 학생 조회, 재등원, 중복 생성 정리</div>
             </button>
+            ${isAdmin && state.auth?.accountRole === 'admin' && state.db?.question_reports_enabled && globalThis.QuestionQuality ? `
+            <button class="btn" style="${cardStyle}" onclick="openQuestionQualityInbox()">
+                <div style="${titleStyle}">문항 신고 관리</div>
+                <div style="${descStyle}">중복 신고 확인 · 교정 의뢰 · 검수 기록</div>
+            </button>
+            ` : ''}
             ${isAdmin && showBillingAccountingFoundationEntry ? `
             <button class="btn" style="${cardStyle}" onclick="if(typeof openBillingAccountingFoundationModal==='function') openBillingAccountingFoundationModal(); else toast('수납·출납 foundation 화면을 불러오지 못했습니다.', 'warn');">
                 <div style="${titleStyle}">수납·출납 foundation</div>

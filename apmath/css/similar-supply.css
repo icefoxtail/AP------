@@ -1,0 +1,79 @@
+/* Keep the existing exam workspace mounted: closing the analysis restores
+   the exact selected exam, scroll and any unsaved grading inputs. */
+.wsx.is-supply > :not(.supply-pane) { display: none; }
+.wsx .supply-pane {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    line-height: 1.55;
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.supply-pane [role="status"]:empty { display: none; }
+.supply-pane [role="status"] { color: var(--warning); }
+.supply-toolbar, .supply-summary, .supply-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+}
+.supply-toolbar { padding: 6px 0; }
+.supply-toolbar strong, .supply-toolbar [data-page] { margin-right: auto; }
+.supply-toolbar select.wsx-btn { width: auto; max-width: 100%; }
+.supply-summary { margin-top: 12px; }
+.supply-summary b { font-size: 18px; }
+.supply-pane p, .supply-pane small, .supply-summary span { color: var(--text-soft); }
+.supply-pane small { font-size: 12px; }
+.supply-pane p { margin: 6px 0; }
+.supply-pane summary { cursor: pointer; min-height: 44px; line-height: 44px; }
+.supply-item {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 34%) 134px;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
+}
+.supply-tag {
+    display: inline-block;
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-right: 8px;
+    font-size: 12px;
+}
+.supply-tag[data-kind="create"] { background: var(--warning-soft); color: var(--warning); }
+.supply-reason { margin: 4px 0; }
+.supply-counts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-variant-numeric: tabular-nums;
+}
+.supply-counts b { display: block; font-size: 17px; }
+.supply-counts small { grid-column: 1/-1; }
+.supply-links { justify-content: center; }
+.supply-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--text);
+    text-decoration: underline;
+}
+.supply-links textarea { max-width: 100%; min-width: 0; }
+@media (max-width: 900px) {
+    .supply-item { grid-template-columns: minmax(0, 1fr); }
+    .supply-links { justify-content: space-between; }
+}
+@media (max-width: 600px) {
+    .supply-toolbar strong { order: -1; width: 100%; }
+    .supply-pane .supply-toolbar .wsx-btn { padding: 8px; }
+}

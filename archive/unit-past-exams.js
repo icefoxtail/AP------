@@ -1337,7 +1337,7 @@
     src: gridDefaultSrc(), sourceFilter: null, schoolQuery: '', schoolEdit: false, schoolRows: [], schoolLabels: new Map(), condOpen: false,
     view: 'grid', counts: {}, showNone: false, result: null, catalogs: new Map(), saved: new Map(), papersPushed: false, editing: '', editPushed: false,
     // 대상(반·학생)과 "이미 준 문항 빼기": 대상을 안 고르면 전부 비어 있고 뽑기는 이전과 같다.
-    target: null, exclude: true, given: { status: 'idle', key: '', uids: new Set(), assignments: 0, unresolved: 0, truncated: false, reason: '' }, givenToken: 0,
+    target: null, exclude: false, given: { status: 'idle', key: '', uids: new Set(), assignments: 0, unresolved: 0, truncated: false, reason: '' }, givenToken: 0,
     givenVersion: 0, resultVersion: 0, givenStale: false, picking: false, sessionGiven: null, classes: { state: 'idle', rows: [] }, roster: { classId: '', state: 'idle', rows: [] }
   };
 
@@ -2038,10 +2038,11 @@
     return G.sessionGiven;
   }
   function gridTargetKey() { return GQ() ? GQ().targetKey(G.target) : ''; }
-  // 지금 뽑기에서 뺄 문항 UID(서버 기록 + 이번 접속에서 이미 뽑은 것). 대상이 없거나 체크가 꺼져 있거나 비어 있으면 null.
+  // 정량 연습은 기존 코어가 안 준 문항부터 뽑고 부족하면 다시 쓴다. 전부 뽑기는
+  // 교사가 빼기를 켠 경우에만 범위를 줄인다. 미제출까지 포함한 출제 이력이지 풀이 수가 아니다.
   function gridGivenSet() {
     const key = gridTargetKey();
-    if (!key || !G.exclude || !GQ()) return null;
+    if (!key || !GQ() || (!G.exclude && G.amount !== 'each')) return null;
     const set = GQ().union(G.given.key === key && G.given.status === 'ready' ? G.given.uids : null, gridSession().get(key));
     return set.size ? set : null;
   }
@@ -2052,7 +2053,7 @@
   }
   function gridTargetSave() {
     // id만 저장한다(반·학생 이름은 저장하지 않고, 복원 때 반 목록·명단에서 채운다).
-    const saved = G.target ? { kind: G.target.kind, classId: G.target.classId, studentId: G.target.studentId, exclude: G.exclude } : null;
+    const saved = G.target ? { kind: G.target.kind, classId: G.target.classId, studentId: G.target.studentId, advisory: 1, exclude: G.exclude } : null;
     try { window.sessionStorage.setItem(TARGET_STORAGE_KEY, JSON.stringify(saved)); } catch (error) { /* 저장소가 막혀 있어도 화면은 동작한다 */ }
   }
   // 복원된 대상의 이름을 반 목록·명단이 도착한 뒤 채운다.
@@ -2070,7 +2071,7 @@
       const saved = JSON.parse(window.sessionStorage.getItem(TARGET_STORAGE_KEY) || 'null');
       if (!saved || !GQ().targetKey(saved)) return;
       G.target = { kind: saved.kind, classId: String(saved.classId || ''), className: '', studentId: String(saved.studentId || ''), studentName: '' };
-      G.exclude = saved.exclude !== false;
+      G.exclude = saved.advisory === 1 && saved.exclude === true;
       G.givenVersion += 1;
     } catch (error) { /* 깨진 값은 무시한다 */ }
   }
@@ -2120,6 +2121,7 @@
     }).then(() => { if (G.roster.classId === classId) gridTargetPatch(); });
   }
   function gridTargetSet(target) {
+    if (!target || gridTargetKey() !== GQ().targetKey(target)) G.exclude = false;
     G.target = target;
     G.givenVersion += 1;
     gridTargetSave();
@@ -2196,14 +2198,14 @@
   }
   function gridTargetNowText() { return G.target ? gridTargetName() : '대상 없음'; }
   function gridTargetStatHtml() {
-    if (!G.target) return '<p class="ug-types-help">반이나 학생을 고르면 그 대상에게 이미 준 문항을 빼고 뽑습니다. 고르지 않아도 지금처럼 뽑을 수 있습니다.</p>';
+    if (!G.target) return '<p class="ug-types-help">반이나 학생을 고르면 칸마다 정한 수를 뽑을 때 그 대상에게 아직 내지 않은 문항을 우선합니다. 고르지 않아도 지금처럼 뽑을 수 있습니다.</p>';
     const lines = [];
     const key = gridTargetKey();
     // 이번 접속에서 이미 뽑은 문항 중 서버 기록에 아직 없는 것(인쇄만 했거나 방금 뽑은 것)만 따로 센다.
     const mineAll = key ? gridSession().get(key) : new Set();
     const mine = [...mineAll].filter(uid => !(G.given.key === key && G.given.uids.has(uid))).length;
-    if (!G.exclude) lines.push('빼기를 끄고 뽑는 중입니다.');
-    else if (G.given.status === 'loading') lines.push('출제 기록에서 이미 준 문항을 확인하는 중…');
+    if (!G.exclude) lines.push(G.amount === 'each' ? '반복 허용 · 아직 내지 않은 문항부터 고릅니다.' : '반복 허용 · 이전에 낸 문항도 포함합니다.');
+    if (G.given.status === 'loading') lines.push('출제 기록에서 이미 준 문항을 확인하는 중…');
     else if (G.given.status === 'failed') lines.push(GQ().failureMessage(G.given.reason));
     else if (G.given.status === 'ready') {
       const found = G.given.uids.size;
@@ -2219,7 +2221,7 @@
   }
   function gridTargetBodyHtml() {
     if (!GQ()) return '';
-    const help = '<p class="ug-types-help">출제로 등록한 문제지만 제외됩니다. 등록 없이 인쇄만 한 문제지는 이 화면에서 인쇄하거나 ‘다시 뽑기’를 누른 것만 이번 접속 동안 제외됩니다.</p>';
+    const help = '<p class="ug-types-help">이력은 실제 풀이가 아닌 출제 기록입니다. 인쇄만 한 문제지는 이번 접속에서만 확인합니다. 빼기를 켜도 문항이 부족하면 겹친 수를 알려 주고 다시 씁니다.</p>';
     if (G.classes.state === 'idle' || G.classes.state === 'loading') return `${help}<p class="ug-types-help">반 목록을 불러오는 중…</p>`;
     if (G.classes.state === 'login') return `${help}<p class="ug-types-help">선생님 로그인이 필요합니다. 로그인하지 않아도 지금처럼 뽑을 수 있습니다.</p>`;
     if (G.classes.state === 'error') return `${help}<p class="ug-types-help">반 목록을 불러오지 못했습니다. 대상 없이 뽑을 수 있습니다.</p><button type="button" class="ug-link-btn" data-focus="g:retry" onclick="UnitPastExams.gridTargetRetry()">다시 시도</button>`;
@@ -2237,7 +2239,7 @@
       } else students = `<p class="ug-types-help">${G.roster.state === 'error' ? '명단을 불러오지 못했습니다. 반 전체로 뽑습니다.' : '명단을 불러오는 중…'}</p>`;
     }
     const check = G.target ? `<label class="ug-target-check"><input type="checkbox" data-focus="g:exclude"${G.exclude ? ' checked' : ''} onchange="UnitPastExams.gridTargetExclude(this.checked)"><span>${gridTargetIsClass() ? '이 반에 이미 준 문항 빼기' : '이 학생에게 이미 준 문항 빼기'}</span></label>` : '';
-    return `<label class="ug-target-field"><span>반</span><select id="ug-target-class" data-focus="g:class" onchange="UnitPastExams.gridTargetClass(this.value)">${classOptions}</select></label>${students}${check}${gridTargetIsClass() ? '<p class="ug-types-help">이 반의 어느 출제에든 실린 문항을 뺍니다(일부 학생에게만 준 것 포함).</p>' : ''}<div id="ug-target-stat">${gridTargetStatHtml()}</div>${help}`;
+    return `<label class="ug-target-field"><span>반</span><select id="ug-target-class" data-focus="g:class" onchange="UnitPastExams.gridTargetClass(this.value)">${classOptions}</select></label>${students}${check}${gridTargetIsClass() ? '<p class="ug-types-help">반 이력에는 이 반의 일부 학생에게만 낸 문항도 포함됩니다.</p>' : ''}<div id="ug-target-stat">${gridTargetStatHtml()}</div>${help}`;
   }
   function gridTargetHtml(open) {
     if (!GQ()) return '';

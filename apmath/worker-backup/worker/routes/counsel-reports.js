@@ -1,5 +1,6 @@
 import { examReadTables } from '../helpers/exam-grading-schema.js';
-import { canAccessClass, isStaffUser } from '../helpers/foundation-db.js';
+import { readCounselGrowth } from '../helpers/counsel-growth.js';
+import { canAccessClass, canAccessStudent, isStaffUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
 export const COUNSEL_DRAFT = 'archive_counsel_draft_v1';
@@ -251,7 +252,7 @@ export async function handleCounselReports(request, env, teacher, path, url) {
   if (get && action === 'grade-analysis' && !path[3]) {
     return readGradeAnalysis(env.DB, url.searchParams.get('assignment_id'), teacher, env);
   }
-  if (!(get && (((!action || action === 'academy-rates') && !path[3]) || (action === 'published' && path[3] && !path[4]))) &&
+  if (!(get && (((!action || action === 'academy-rates' || action === 'growth') && !path[3]) || (action === 'published' && path[3] && !path[4]))) &&
       !(request.method === 'POST' && ['draft', 'publish'].includes(action) && !path[3])) {
     return error(405, 'method', '지원하지 않는 요청입니다.');
   }
@@ -262,7 +263,7 @@ export async function handleCounselReports(request, env, teacher, path, url) {
   const db = env.DB;
   const tables = await examReadTables(db);
   const source = await db.prepare(`
-    SELECT s.id AS session_id, s.student_id, a.id AS assignment_id, s.class_id, a.archive_file, a.question_count, a.cancelled_at,
+    SELECT ${action === 'growth' ? 'a.exam_date,' : ''} s.id AS session_id, s.student_id, a.id AS assignment_id, s.class_id, a.archive_file, a.question_count, a.cancelled_at,
       ${tables.ready ? 'live.id AS live_id, live.scoring_status, live.score, live.earned_x100, live.missing_count, live.result_hash,' : 's.id AS live_id,'}
       EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
       OR EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id
@@ -273,6 +274,17 @@ export async function handleCounselReports(request, env, teacher, path, url) {
   `).bind(body.session_id, body.assignment_id, body.student_id).first();
   if (!source) return error(404, 'not_found', '응시를 찾을 수 없습니다.');
   if (!await canAccessClass(teacher, source.class_id, env)) return error(403, 'forbidden', '이 반의 상담 기록을 열 수 없습니다.');
+  if (get && action === 'growth') {
+    if (!source.live_id || source.cancelled_at || source.review_only ||
+        !await canAccessStudent(teacher, source.student_id, env)) {
+      return error(403, 'forbidden', '현재 담당 학생의 유효한 응시만 비교할 수 있습니다.');
+    }
+    const growth = await readCounselGrowth(db, source, tables);
+    if (!growth) return error(409, 'growth_unavailable', '출제일 또는 현재 응시를 확인하지 못했습니다.');
+    const response = success({ growth });
+    response.headers.set('Cache-Control', 'private, no-store');
+    return response;
+  }
   if (get && action === 'academy-rates') {
     if (!source.live_id) return error(404, 'not_found', '현재 응시를 찾을 수 없습니다.');
     return success({ rates: await readAcademyRates(db, source, tables) });

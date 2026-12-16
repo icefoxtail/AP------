@@ -3,7 +3,7 @@
 // student-version.json version과 반드시 같은 값으로 올린다.
 // 함께 확인할 값: index.html 정적 리소스 ?v= query.
 // 한 번에: node tools/bump-student-portal-version.mjs --write (기본 dry-run)
-const STUDENT_SW_VERSION = '2026.12.16.1';
+const STUDENT_SW_VERSION = '2026.12.16.2';
 const CACHE_NAME = `apmath-student-portal-${STUDENT_SW_VERSION}`;
 const CACHE_PREFIX = CACHE_NAME.slice(0, -STUDENT_SW_VERSION.length);
 
@@ -15,6 +15,8 @@ const APP_SHELL = [
   `../../archive/exam-grading.js?v=${STUDENT_SW_VERSION}`,
   `../css/student-navigation.css?v=${STUDENT_SW_VERSION}`,
   `../js/student-navigation.js?v=${STUDENT_SW_VERSION}`,
+  `./question-quality.js?v=${STUDENT_SW_VERSION}`,
+  `../css/question-quality.css?v=${STUDENT_SW_VERSION}`,
   `./icons/icon-192.png?v=${STUDENT_SW_VERSION}`,
   `./icons/icon-512.png?v=${STUDENT_SW_VERSION}`,
   `./icons/apple-touch-icon.png?v=${STUDENT_SW_VERSION}`

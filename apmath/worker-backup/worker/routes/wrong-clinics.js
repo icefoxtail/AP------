@@ -1,3 +1,4 @@
+import { similarDemand } from '../helpers/similar-demand.js';
 import { canAccessClass, canAccessStudent, canAccessStudentsBatch, isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
@@ -1242,6 +1243,7 @@ export async function handleWrongClinics(request, env, teacher, path, url) {
   const id = path[2];
   const key = path[3];
   if (resource !== ROUTE) return null;
+  if (id === 'similar-demand' && !key && method === 'GET') return similarDemand(env, teacher, url);
 
   if (method === 'POST' && !id) return createWrongClinic(request, env, teacher);
   if (method === 'GET' && id === 'packets') return listPacketsForTeacher(env, teacher, url);

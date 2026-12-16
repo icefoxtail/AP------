@@ -7,6 +7,8 @@
 // 학생 기준은 출제 때 받는 사람으로 적힌 줄에서 출제 제외 학생을 뺀 것이고, 반 기준은 그 반의 출제 전부다.
 // 취소된 출제는 준 것으로 세지 않는다. 문항을 알 수 없는 출제(UID도 payload도 없음)는 unresolved로 센다.
 
+import { examReadTables } from './exam-grading-schema.js';
+
 const UID = /^qid_v1_[a-f0-9]{64}$/;
 const CHUNK = 80; // D1 바인딩 변수 한도(100)보다 작게
 const PAYLOAD_CHUNK = 20; // 본문 JSON은 크므로 더 작은 묶음으로 읽는다
@@ -23,7 +25,7 @@ async function hasColumn(env, table, column) {
   }
 }
 
-async function collectAssignments(env, { studentIds, classId, from }) {
+async function collectAssignments(env, { studentIds, classId, from, teacherId }) {
   const cancelled = (await hasColumn(env, 'class_exam_assignments', 'cancelled_at'))
     ? 'AND a.cancelled_at IS NULL'
     : '';
@@ -44,8 +46,10 @@ async function collectAssignments(env, { studentIds, classId, from }) {
        FROM class_exam_assignment_recipients r
        JOIN class_exam_assignments a ON a.id = r.assignment_id
        LEFT JOIN class_exam_assignment_exclusions x ON x.assignment_id = a.id AND x.student_id = r.student_id
-       WHERE r.student_id IN (${marks(part)}) AND x.student_id IS NULL ${cancelled} ${dateCut}`,
-    ).bind(...part, ...(from ? [from] : [])).all();
+       WHERE r.student_id IN (${marks(part)}) AND x.student_id IS NULL ${cancelled} ${dateCut}
+       ${teacherId == null ? '' : `AND EXISTS (SELECT 1 FROM class_students cs JOIN teacher_classes tc ON tc.class_id=cs.class_id
+         WHERE cs.student_id=r.student_id AND cs.class_id=a.class_id AND tc.teacher_id=?)`}`,
+    ).bind(...part, ...(from ? [from] : []), ...(teacherId == null ? [] : [teacherId])).all();
     for (const row of res.results || []) found.set(row.id, String(row.exam_date || ''));
   }
   return found;
@@ -96,13 +100,60 @@ async function payloadRows(env, part) {
   }
 }
 
-export async function loadGivenQuestionUids(env, { studentIds = [], classId = '', from = '' } = {}) {
-  const found = await collectAssignments(env, { studentIds, classId, from });
+// Optional aggregate projection, after the caller's original class/student permission check.
+// Do not count mere assignment, an unchecked row or a blank answer as a verified attempt.
+// Scope is the same set of effective assignments and recipients, not a schoolwide scan.
+async function confirmedAttempts(env, ids, studentIds, byAssignment, teacherId) {
+  const found = new Set();
+  const tables = await examReadTables(env.DB);
+  if (!tables.ready && await hasColumn(env, 'exam_sessions', 'grade_active')) return null;
+  for (let i = 0; i < ids.length; i += CHUNK) {
+    const part = ids.slice(i, i + CHUNK);
+    const response = await env.DB.prepare(
+      `SELECT DISTINCT i.assignment_id AS aid, i.source_question_uid AS uid
+       FROM ${tables.items} i
+       JOIN ${tables.sessions} s ON s.id=i.session_id AND s.${tables.assignment}=i.assignment_id
+       JOIN class_exam_assignments a ON a.id=i.assignment_id AND a.class_id=s.class_id
+       JOIN class_exam_assignment_recipients r ON r.assignment_id=i.assignment_id AND r.student_id=s.student_id
+       LEFT JOIN class_exam_assignment_exclusions x ON x.assignment_id=r.assignment_id AND x.student_id=r.student_id
+       WHERE i.assignment_id IN (${marks(part)}) AND x.student_id IS NULL AND i.student_id=s.student_id
+         ${studentIds.length ? 'AND s.student_id IN (SELECT value FROM json_each(?))' : ''}
+         ${teacherId == null ? '' : `AND EXISTS (SELECT 1 FROM class_students cs JOIN teacher_classes tc ON tc.class_id=cs.class_id
+           WHERE cs.student_id=s.student_id AND cs.class_id=a.class_id AND tc.teacher_id=?)`}
+         AND i.result_status IN ('correct','wrong','partial')
+         AND length(trim(coalesce(i.student_answer,''))) > 0 AND i.source_question_uid IS NOT NULL`
+    ).bind(...part, ...(studentIds.length ? [JSON.stringify(studentIds)] : []), ...(teacherId == null ? [] : [teacherId])).all();
+    for (const item of response.results || []) if (byAssignment.get(item.aid)?.has(item.uid)) found.add(item.uid);
+  }
+  return [...found].sort();
+}
+
+export async function loadGivenQuestionUids(env, { studentIds = [], classId = '', from = '', withAttempts = false, teacherId = null } = {}) {
+  // A teacher seeing a student in one class is not entitled to the other classes'
+  // attempt history. The legacy assignment-only response keeps its original contract.
+  const found = await collectAssignments(env, { studentIds, classId, from, teacherId: withAttempts ? teacherId : null });
   // 최신 출제일부터 상한까지만 본다(오래된 것은 학생에게 이미 잊힌 문항이라 놓쳐도 해가 작다).
   const ordered = [...found.entries()].sort((a, b) => (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0));
   const truncated = ordered.length > GIVEN_ASSIGNMENT_LIMIT;
   const ids = ordered.slice(0, GIVEN_ASSIGNMENT_LIMIT).map(([id]) => id);
   const byAssignment = ids.length ? await collectUids(env, ids) : new Map();
+  let extra = {};
+  if (withAttempts) {
+    const checked = await hasColumn(env, 'class_exam_assignments', 'question_count');
+    let incomplete = 0;
+    if (checked) {
+      for (let i = 0; i < ids.length; i += CHUNK) {
+        const part = ids.slice(i, i + CHUNK);
+        const data = await env.DB.prepare(
+          `SELECT id, question_count FROM class_exam_assignments WHERE id IN (${marks(part)})`
+        ).bind(...part).all();
+        const count = new Map((data.results || []).map(row => [row.id, Number(row.question_count)]));
+        for (const id of part) if (!count.get(id) || count.get(id) !== byAssignment.get(id)?.size) incomplete++;
+      }
+    }
+    const attempts = await confirmedAttempts(env, ids, studentIds, byAssignment, teacherId).catch(() => null);
+    extra = { coverage_checked: checked, incomplete_assignment_count: incomplete, attempted_question_uids: attempts };
+  }
   const all = new Set();
   let unresolved = 0;
   for (const uids of byAssignment.values()) {
@@ -110,6 +161,7 @@ export async function loadGivenQuestionUids(env, { studentIds = [], classId = ''
     for (const uid of uids) all.add(uid);
   }
   return {
+    ...extra,
     scope: classId ? 'class' : 'students',
     question_uids: [...all].sort(),
     assignment_count: ids.length,

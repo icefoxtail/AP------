@@ -56,10 +56,16 @@
     if (!query) return { ok: false, reason: 'no-target', uids: new Set(), assignments: 0, unresolved: 0, truncated: false };
     const from = /^\d{4}-\d{2}-\d{2}$/.test(text(options.from)) ? `&from=${text(options.from)}` : '';
     try {
-      const data = await request(`${ROUTE}?${query}${from}`, { method: 'GET', timeoutMs: options.timeoutMs || 20000 });
+      const data = await request(`${ROUTE}?${query}${from}${options.attempts ? '&attempts=1' : ''}`, { method: 'GET', timeoutMs: options.timeoutMs || 20000 });
       const uids = new Set((Array.isArray(data && data.question_uids) ? data.question_uids : []).map(text).filter(uid => UID.test(uid)));
       return {
         ok: true, reason: '', uids,
+        ...(options.attempts ? {
+          attempted: Array.isArray(data?.attempted_question_uids)
+            ? new Set(data.attempted_question_uids.filter(u => uids.has(u))) : null,
+          coverageChecked: data?.coverage_checked === true && Array.isArray(data.question_uids) &&
+            uids.size === data.question_uids.length && data.incomplete_assignment_count === 0,
+        } : {}),
         assignments: Number(data && data.assignment_count) || 0,
         unresolved: Number(data && data.unresolved_assignment_count) || 0,
         truncated: Boolean(data && data.truncated)
