@@ -1,0 +1,893 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "23_금당고_2학기_기말_고1_유사3-candidate-v1",
+  "examUid": "23_금당고_2학기_기말_고1_유사3",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사3.js",
+  "expectedSourceBlobSha1": "94d11411d11c3da88929f5647d0ab1c5b97c254d",
+  "expectedQuestionCount": 21,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_9150568db39118dc3019b56e46d5b689783f32a5e5b61540429f137c06d79b24",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-07",
+        "subUnitKey": "H15-SB-07-PERMUTATION_BASIC",
+        "conceptClusterKey": "H15-SB-07-PERMUTATION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-124",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 순열 값 계산에서 ${}_nP_2=42$ 방정식을 먼저 풀어 $n$을 구한 뒤 ${}_nP_3$을 계산하도록 변형하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NATURAL_NUMBER"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "${}_nP_2 = n(n-1) = 42$에서 $n=7$을 구한 뒤 ${}_7P_3$을 계산한다.",
+      "decisiveStep": "$n(n-1)=42$를 만족시키는 자연수 $n=7$을 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 순열 값 계산에서 ${}_nP_2=42$ 방정식을 먼저 풀어 $n$을 구한 뒤 ${}_nP_3$을 계산하도록 변형하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_cf5039ea43b4f49339d2d9e52cbab9708db5684c72bbc6df915cac994f4e805e",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-08",
+        "subUnitKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "conceptClusterKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-132",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 두 모둠 분할에서 인원을 $7$명으로 바꾸고 서로 다른 과제 배정($2!$) 단계를 추가하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_DISTINCT_GROUPS"
+        ],
+        "integrationPattern": "TWO_STEP_CHAIN",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "서로 다른 인원수 $3$명, $4$명으로 분할하는 수 ${}_7C_3$에 과제 배정 $2!$을 곱한다.",
+      "decisiveStep": "분할된 두 모둠에 서로 다른 과제를 대응시키는 $2!$을 곱하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 두 모둠 분할에서 인원을 $7$명으로 바꾸고 서로 다른 과제 배정($2!$) 단계를 추가하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_985f72956533cb3dd7fd02d69a02d03ced181a537cdb6feec22ccc98fd0de410",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-102",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 $f(g(a))$ 계산에서 이차함수를 도입하고 $(f\\circ g)(2)+(g\\circ f)(0)$ 두 방향을 모두 계산하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "합성함수의 정의 $(f\\circ g)(x)=f(g(x))$를 두 순서로 각각 적용해 값을 더한다.",
+      "decisiveStep": "$(f\\circ g)(2)=f(1)=3$과 $(g\\circ f)(0)=g(4)=7$을 정확히 구분해 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 $f(g(a))$ 계산에서 이차함수를 도입하고 $(f\\circ g)(2)+(g\\circ f)(0)$ 두 방향을 모두 계산하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_96489bd0855900ecc733d5ffbbbf1179ae0f81ba1768d8051b9a1b16c6b6f6b0",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-100",
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "문장형 그래프 설명 대신 실제 SVG 5개 그래프를 보고 세로선 판별법으로 함수가 아닌 그래프를 고르게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_VERTICAL_LINE"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$y$축에 평행한 직선 $x=a$를 그어 교점이 $2$개 이상인 그래프를 찾는다.",
+      "decisiveStep": "(4)의 그래프가 하나의 $x$값에 두 개의 $y$값이 대응함을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "문장형 그래프 설명 대신 실제 SVG 5개 그래프를 보고 세로선 판별법으로 함수가 아닌 그래프를 고르게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3d03d533376ad2f039ff37e2d2c22d86b616882de9117cab21a7ed581ee49e41",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-117",
+        "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+        "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단일 무리식의 반직선 정의역에서 두 무리식의 교집합으로 닫힌구간 정의역을 구하도록 확장하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_RADICAL_NONNEG"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "두 근호 안의 식 $12-3x\\ge 0$과 $x+2\\ge 0$의 공통 범위를 구한다.",
+      "decisiveStep": "$-2\\le x\\le 4$를 얻어 $b-a=6$을 계산하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단일 무리식의 반직선 정의역에서 두 무리식의 교집합으로 닫힌구간 정의역을 구하도록 확장하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_82b7e2a7e09c6bad99bf77ac29e199bf4f434d861847f89b5a78ff17242ea32a",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-108",
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "차가 $1$인 부분분수 합에서 분모 두 수의 차가 $2$인 홀수 곱의 합으로 변형해 $\\frac{1}{2}$ 보정을 빠뜨리지 않게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "부분분수 공식으로 $\\frac{1}{2}$을 묶어내어 앞뒤 항을 소거한다.",
+      "decisiveStep": "$B-A=2$이므로 전체 합에 $\\frac{1}{2}$을 곱해 $\\frac{7}{15}$를 얻는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "차가 $1$인 부분분수 합에서 분모 두 수의 차가 $2$인 홀수 곱의 합으로 변형해 $\\frac{1}{2}$ 보정을 빠뜨리지 않게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_28061e098383af1fae4c20972473f0dc5e1b6efecdff3eca936532854aacd9e2",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-110",
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "유리식의 표준형 변환 시 분자의 부호($+3$ vs $-3$)를 정확히 구해야 하며, 대칭직선도 기울기 $-1$ 형태로 바꾸어 확인하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ASYMPTOTE"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "분자를 분모로 나누어 표준형 $y=\\frac{k}{x-p}+q$를 구해 각 성질을 판별한다.",
+      "decisiveStep": "표준형에서 상수 $k=3>0$임을 구해 평행이동 원형 $y=-\\frac{3}{x}$가 거짓임을 판별하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "유리식의 표준형 변환 시 분자의 부호($+3$ vs $-3$)를 정확히 구해야 하며, 대칭직선도 기울기 $-1$ 형태로 바꾸어 확인하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_dd13c9f4fcb6bcd499f8cf92bae15dcf7e3d5e7291d443fd653d0b74eaf9574e",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-105",
+        "problemTypeKey": "PT_INVERSE_GRAPH",
+        "templateKey": "TPL_INVERSE_GRAPH_GEOMETRY",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 선분 $\\overline{\\mathrm{PQ}}$ 길이 계산에서 한 단계 나아가 외부 정점 $\\mathrm{A}(0,4)$와의 삼각형 넓이까지 구하도록 진화시켰다.",
+        "crossConceptKeys": [
+          "CC_POINT_LINE_DIST"
+        ],
+        "conditionKeys": [
+          "COND_INCREASING_INV"
+        ],
+        "integrationPattern": "TWO_STEP_CHAIN",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "증가함수의 역함수 교점을 $f(x)=x$로 구한 뒤 점과 직선 사이의 거리 공식으로 삼각형 넓이를 구한다.",
+      "decisiveStep": "점 $\\mathrm{A}(0,4)$에서 직선 $x-y=0$까지의 거리 $2\\sqrt{2}$를 구해 넓이를 계산하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 선분 $\\overline{\\mathrm{PQ}}$ 길이 계산에서 한 단계 나아가 외부 정점 $\\mathrm{A}(0,4)$와의 삼각형 넓이까지 구하도록 진화시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3e09a3d24f9c22c2817f9fc452ac13c4dde09a2aa8f86736d7be2809702c2d90",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-08",
+        "subUnitKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "conceptClusterKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-131",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "정오각형과 5개 교점 대신 정팔각형과 중심 $\\mathrm{O}$의 9개 점으로 도형을 전환해 일직선 위의 세 점 제외를 직접 판별하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NON_COLLINEAR"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "전체 ${}_9C_3$에서 한 직선 위에 있는 세 점의 조합 $4$가지를 뺀다.",
+      "decisiveStep": "중심 $\\mathrm{O}$를 지나는 네 대각선 위의 세 점만 일직선 위에 있음을 파악하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "정오각형과 5개 교점 대신 정팔각형과 중심 $\\mathrm{O}$의 9개 점으로 도형을 전환해 일직선 위의 세 점 제외를 직접 판별하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_fcded091b431cea75191bc367ccb82e0ba6c5b57f402a4ced8bd7ae2b24a9e54",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-106",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 $b>0$ 조건 대신 $f(0)<f(2)$ 조건을 주어 기울기 $a>0$을 직접 추론하고 $a+b$를 구하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_BIJECTION"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$f(0)<f(2)$에서 $a>0$임을 확인하고 구간 양 끝점이 치역의 양 끝점에 대응하도록 연립한다.",
+      "decisiveStep": "$f(0)<f(2)$로부터 $a>0$을 이끌어내어 $f(-1)=1, f(3)=9$를 세우는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 $b>0$ 조건 대신 $f(0)<f(2)$ 조건을 주어 기울기 $a>0$을 직접 추론하고 $a+b$를 구하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_2229544890d25cd76c51674f083e6fe6d90291d130f0763d00b4ad84e79c324e",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-113",
+        "problemTypeKey": "PT_FUNCTION_EXTREMUM",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "최댓값 대신 최솟값 조건을 주고 $k>0, k<0$ 부호 분류를 모두 검증한 뒤 점근선 왼쪽의 $f(-3)$을 구하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ASYMPTOTE"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "표준형 $f(x)=\\frac{k}{x+1}+2$에서 $k>0, k<0$ 두 경우의 최솟값 위치를 확인한다.",
+      "decisiveStep": "$k<0$일 때 $k=3$이 나와 모순됨을 배제하고 $k=6$을 확정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "최댓값 대신 최솟값 조건을 주고 $k>0, k<0$ 부호 분류를 모두 검증한 뒤 점근선 왼쪽의 $f(-3)$을 구하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9aa9c3cdf8a03013dff7e24d07948dace007bfa2fe343d84a33463d6e3374c09",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-07",
+        "subUnitKey": "H15-SB-07-PERMUTATION_BASIC",
+        "conceptClusterKey": "H15-SB-07-PERMUTATION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-124",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "순번을 주고 문자열을 찾던 기존 문항과 반대로 문자열 $\\text{platen}$을 주고 순번을 구하도록 질문을 역전시켰다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_LEXICOGRAPHIC"
+        ],
+        "integrationPattern": "SINGLE_CONCEPT",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "앞선 자리의 문자들이 고정된 경우의 수를 $5!, 4!$ 단위로 누적하여 순번을 구한다.",
+      "decisiveStep": "$\\text{pla}$ 이후 남은 세 문자 $\\text{e, n, t}$의 사전식 순서를 정확히 $5$번째로 세는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "순번을 주고 문자열을 찾던 기존 문항과 반대로 문자열 $\\text{platen}$을 주고 순번을 구하도록 질문을 역전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_a04535ce4e4da919c8fa083c2922590efe6fd4196e890655b2addc28f95c7aa8",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "안쪽 식을 $3x-1$로 바꾸어 치환 시 상수항 계수 계산 실수를 방지하게 하고 역함수의 축 절편 넓이를 구하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INV_EQUIV"
+        ],
+        "integrationPattern": "TWO_STEP_CHAIN",
+        "sourceQid": "13",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$f^{-1}(5)=1 \\iff f(1)=5$를 이용해 $a$를 구한 뒤 $f(x)$와 $f^{-1}(x)$의 식을 구한다.",
+      "decisiveStep": "$f^{-1}(x)=\\frac{1}{2}(x-3)$의 $x$절편 $3$과 $y$절편 $-\\frac{3}{2}$로 넓이 $\\frac{9}{4}$를 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "안쪽 식을 $3x-1$로 바꾸어 치환 시 상수항 계수 계산 실수를 방지하게 하고 역함수의 축 절편 넓이를 구하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_a83f13d888b0a4799e1841d787ea560831213d547cf8757831ad75f2c0c44adc",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-108",
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "유리식의 합 대신 순환곱 $(1+\\frac{b}{a})(1+\\frac{c}{b})(1+\\frac{a}{c})$을 묻고 $a+b+c=0$ 분기를 스스로 찾아내도록 심화하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NONZERO_VARS",
+          "COND_ZERO_SUM_CASE"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "14",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "비례상수 $k$를 도입한 뒤 $(k-2)(a+b+c)=0$을 인수분해하여 $a+b+c=0$인 경우까지 분류한다.",
+      "decisiveStep": "$a+b+c=0$일 때 식의 값이 $-1$이 됨을 놓치지 않고 $8+(-1)=7$을 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "유리식의 합 대신 순환곱 $(1+\\frac{b}{a})(1+\\frac{c}{b})(1+\\frac{a}{c})$을 묻고 $a+b+c=0$ 분기를 스스로 찾아내도록 심화하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_88e341253f02aea99d04435e11babff9209ad0a59fcd0a9721a8a7e2d30de374",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-08",
+        "subUnitKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "conceptClusterKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-132",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 $4!$ 배열에서 '마지막 일정은 과학 실험'이라는 위치 제한 조건을 추가해 $(1,1,2)$ 경우의 배치가 달라지도록 진화시켰다.",
+        "crossConceptKeys": [
+          "CC_PERM_COMB_MIX"
+        ],
+        "conditionKeys": [
+          "COND_AT_LEAST_ONE",
+          "COND_FIXED_POSITION"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "세 테마에서 고르는 개수 쌍을 분류한 뒤 마지막 과학 실험 고정 후 나머지 $3$개를 배열한다.",
+      "decisiveStep": "$(1,1,2)$인 경우 마지막 자리에 올 과학 실험을 $2$가지 중 고른 뒤 $3!$을 곱하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 $4!$ 배열에서 '마지막 일정은 과학 실험'이라는 위치 제한 조건을 추가해 $(1,1,2)$ 경우의 배치가 달라지도록 진화시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_23739907a1d11f58dff0cb3e9024fa980a43923cb093db07b398797f08aa89fc",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-100",
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "치역 교점 경계를 $t\\le 5$로 확장하고 $q=0$과 $q<0$ 두 해를 그래프 개형 분석으로 엄밀히 도출해야 하는 최고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_PIECEWISE_GRAPH"
+        ],
+        "conditionKeys": [
+          "COND_EXACT_COUNT",
+          "COND_ABS_GRAPH"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "16",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$x\\ge p$ 구간에서 교점이 $1$개이므로 $x<p$ 구간에서 $0<t\\le 5$일 때 교점이 $1$개, $t>5$일 때 $2$개 이상이 되도록 $q$의 부호를 나눈다.",
+      "decisiveStep": "$q=0$일 때 $(1/5, 0)$과 $q<0$일 때 $(1/5, -5)$ 두 쌍이 모두 조건을 만족함을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "치역 교점 경계를 $t\\le 5$로 확장하고 $q=0$과 $q<0$ 두 해를 그래프 개형 분석으로 엄밀히 도출해야 하는 최고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5482cd1e920c47259173fe071ee0c8a67548cbeabbd6fdfc8a46f8961ca272d0",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-122",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "SVG에서 중심 $\\mathrm{G}$가 바깥 $6$개 영역 모두와 인접한 구조로 변경하여 $3$색 $6$원순환 색칠($66$가지)을 대칭 분류로 구하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ADJACENT_DIFF"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "17",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "모든 영역과 인접한 $\\mathrm{G}$의 색($4$가지)을 먼저 정하고 나머지 $6$원순환 영역을 $\\mathrm{A, C, E}$의 같고 다름으로 분류한다.",
+      "decisiveStep": "바깥쪽 $6$개 영역을 $3$가지 색으로 칠하는 경우가 $24+36+6=66$가지임을 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "SVG에서 중심 $\\mathrm{G}$가 바깥 $6$개 영역 모두와 인접한 구조로 변경하여 $3$색 $6$원순환 색칠($66$가지)을 대칭 분류로 구하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_f9f460a61d659d3915a948e72527aff46df5862636eebada0d4dfc05c678f401",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-102",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "꺾인 3구간 그래프 $f(x)$와 2구간 그래프 $g(x)$를 SVG로 제시하고 우변 값을 $1$로 바꾸어 $4$개의 실근을 모두 찾게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_PIECEWISE_LINEAR"
+        ],
+        "integrationPattern": "TWO_STEP_CHAIN",
+        "sourceQid": "18",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$g(u)=1$의 해 $u=\\frac{3}{2}, 3$을 먼저 구한 뒤 $f(x)=u$를 각 구간별로 푼다.",
+      "decisiveStep": "$f(x)=3$에서 세 구간 모두 교점이 생겨 $x=\\frac{3}{4}, 2, \\frac{7}{2}$을 빠짐없이 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "꺾인 3구간 그래프 $f(x)$와 2구간 그래프 $g(x)$를 SVG로 제시하고 우변 값을 $1$로 바꾸어 $4$개의 실근을 모두 찾게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_636375e446ee78d5bf51a34ce220601800637cb05cb0698de899310070fa1c19",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-122",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "남녀 인원을 남학생 3명·여학생 2명으로 역전시켜 4가지 층별 인원 분배 케이스를 모두 세도록 심화하였다.",
+        "crossConceptKeys": [
+          "CC_PERM_COMB_MIX"
+        ],
+        "conditionKeys": [
+          "COND_ADJACENT_SAME",
+          "COND_NON_ADJACENT_DIFF"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "19",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "19",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "위층에 배정되는 남학생 수($3, 0, 2, 1$명)에 따라 $4$가지 경우로 분류해 여학생의 비이웃 가능 칸 수를 센다.",
+      "decisiveStep": "(3), (4)에서 여학생 $2$명이 들어갈 비이웃 빈칸이 $2$개 이상 확보되는 양 끝 배치만 가능함을 가려내는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "남녀 인원을 남학생 3명·여학생 2명으로 역전시켜 4가지 층별 인원 분배 케이스를 모두 세도록 심화하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_7b206abe021b3b5fad43d8d4f1dd8abef5b724ed2a9aa97ebe228b6c48ca2e04",
+      "sourceOrdinal": 20,
+      "sourceQid": "20",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-121",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "근호 안 $x$ 계수를 $2$로 바꾸어 접선 $k=\\frac{5}{2}$를 직접 계산하게 하고, 접점 경계값 $f(\\frac{5}{2})$를 포함해 합산하도록 변형하였다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT_TANGENT"
+        ],
+        "conditionKeys": [
+          "COND_START_POINT",
+          "COND_TANGENT"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "20",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "20",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "시작점 $(-2,0)$을 지나는 $k=2$와 판별식 $D=0$인 $k=\\frac{5}{2}$를 경계로 교점 개수를 나눈다.",
+      "decisiveStep": "접선에서의 $x$좌표 $-\\frac{3}{2}\\ge -2$를 확인해 $f(\\frac{5}{2})=1$임을 서술하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "근호 안 $x$ 계수를 $2$로 바꾸어 접선 $k=\\frac{5}{2}$를 직접 계산하게 하고, 접점 경계값 $f(\\frac{5}{2})$를 포함해 합산하도록 변형하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_8cdbd2d61e81d677134251e444b5ba43dc0446aaa7755bf9d031d66fd60ede62",
+      "sourceOrdinal": 21,
+      "sourceQid": "21",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-106",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "소수 집합 대신 $2$의 거듭제곱 집합 $X=\\{1,2,4,8\\}$로 재설계하여 $2$의 거듭제곱 약수 성질로 $h(1)=4$를 이끌어내고 모순 배제를 통해 $h(2)=8$을 확정하게 하였다.",
+        "crossConceptKeys": [
+          "CC_BIJECTION_CHAIN"
+        ],
+        "conditionKeys": [
+          "COND_BIJECTION",
+          "COND_POW2_DIVISOR"
+        ],
+        "integrationPattern": "DEDUCTIVE_ELIMINATION",
+        "sourceQid": "21",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_금당고_2학기_기말_고1_기출.js",
+          "sourceQid": "21",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "집합 $X$의 원소가 모두 $2$의 거듭제곱임을 이용해 $h(1)+4=8$을 확정하고 일대일대응 모순을 제거한다.",
+      "decisiveStep": "$(g(2), f(4))=(2, 4)$가 $h(2)=h(1)=4$ 모순을 일으킴을 밝혀 $(1, 2)$와 $h(2)=8$을 확정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "소수 집합 대신 $2$의 거듭제곱 집합 $X=\\{1,2,4,8\\}$로 재설계하여 $2$의 거듭제곱 약수 성질로 $h(1)=4$를 이끌어내고 모순 배제를 통해 $h(2)=8$을 확정하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}
