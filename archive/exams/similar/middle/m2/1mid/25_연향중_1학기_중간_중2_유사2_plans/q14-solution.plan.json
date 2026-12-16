@@ -3,8 +3,8 @@
   "panels": [
     {
       "caption": {
-        "text": "원기둥 A",
-        "math": "r^2h"
+        "math": "V",
+        "text": "인 원기둥 A"
       },
       "plan": {
         "capability": "solid-figure-v1",
@@ -29,8 +29,8 @@
     },
     {
       "caption": {
-        "text": "원기둥 B",
-        "math": "(2r/3)^2(3h)"
+        "math": "\\frac{4}{3}V",
+        "text": "인 원기둥 B"
       },
       "plan": {
         "capability": "solid-figure-v1",
@@ -54,13 +54,12 @@
       }
     }
   ],
-  "sourceQuote": "길이는 $\\dfrac{2}{3}r$,",
-  "caption": "원기둥 B의 반지름은 A의 2/3배, 높이는 3배이다. 반지름 비를 제곱한 뒤 높이 비를 곱하면 B의 부피가 A의 4/3배다.",
-  "accessibilityDescription": "왼쪽 원기둥 A에 반지름 r과 높이 h, 오른쪽 B에 반지름 2r/3과 높이 3h를 표시했다. 그림 아래 두 식은 부피를 원주율로 나눈 값이다.",
+  "caption": "원기둥 B의 반지름은 A의 2/3배, 높이는 3배이므로 B의 부피는 A의 4/3배다. 따라서 원기둥 A의 부피는 B의 3/4배다.",
+  "accessibilityDescription": "왼쪽 원기둥 A에 반지름 r과 높이 h, 오른쪽 원기둥 B에 반지름 2r/3과 높이 3h를 표시하고 두 부피를 비교했다.",
   "sourceConditions": [
     {
       "id": "a",
-      "condition": "A의 반지름 r과 높이 h, 부피/π가 r²h",
+      "condition": "원기둥 A의 반지름 r과 높이 h",
       "mappedTo": [
         "panels[0].plan.dims[0]",
         "panels[0].plan.dims[1]",
@@ -69,7 +68,7 @@
     },
     {
       "id": "b",
-      "condition": "B의 반지름 2r/3과 높이 3h, 부피/π를 비교",
+      "condition": "원기둥 B의 반지름 2r/3과 높이 3h",
       "mappedTo": [
         "panels[1].plan.dims[0]",
         "panels[1].plan.dims[1]",
@@ -78,6 +77,13 @@
     }
   ],
   "newVisualInformation": [
-    "두 원기둥을 나란히 보면서 반지름 비는 제곱되고 높이 비는 그대로 곱해짐을 구별한다."
-  ]
+    "두 원기둥을 나란히 비교하여 반지름 비는 제곱되고 높이 비는 그대로 곱해짐을 보인다."
+  ],
+  "sourceQuote": "길이는 $\\dfrac{2}{3}r$,",
+  "assetPath": "assets/images/25_연향중_1학기_중간_중2_유사2/q14-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q14-solution-result.json",
+    "statePath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q14-solution-state.json",
+    "svgPath": "archive/assets/images/25_연향중_1학기_중간_중2_유사2/q14-solution-solution.svg"
+  }
 }
