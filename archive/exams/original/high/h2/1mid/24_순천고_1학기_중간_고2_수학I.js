@@ -607,7 +607,7 @@ window.questionBank = [
       "$3\\pi$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 색칠된 부분은 반원 전체가 아니다. 접점을 $T$, 반원의 중심을 $M$이라 하면, 색칠된 부분은 삼각형 $OMT$와 부채꼴 $MTA$를 합한 영역이다.\n큰 부채꼴의 넓이는 $T_1=\\frac12\\cdot6^2\\cdot\\frac\\pi6=3\\pi$이다.\n반원의 반지름을 $r$라 하면 $OM=6-r$이다. 접점에서 반지름과 접선은 수직이므로 $MT\\perp OT$이다.\n직각삼각형 $OMT$에서\n$r=MT=OM\\sin\\frac\\pi6=\\frac{6-r}{2}$이다.\n따라서 $r=2$, $OM=4$, $OT=\\sqrt{4^2-2^2}=2\\sqrt3$이다.\n$\\angle OMT=\\frac\\pi3$이고 $O,M,A$가 한 직선 위에 있으므로 $\\angle TMA=\\frac{2\\pi}{3}$이다.\n색칠된 부분의 넓이는\n$T_2=\\frac12\\cdot OT\\cdot MT+\\frac12\\cdot2^2\\cdot\\frac{2\\pi}{3}$\n$=2\\sqrt3+\\frac{4\\pi}{3}$이다.\n따라서\n$T_1-T_2=3\\pi-(2\\sqrt3+\\frac{4\\pi}{3})=\\boxed{\\frac{5\\pi}{3}-2\\sqrt3}$이다.\n정답은 ①이다.",
+    "solution": "색칠된 부분은 반원 전체가 아니다. 접점을 $T$, 반원의 중심을 $M$이라 하면, 색칠된 부분은 삼각형 $OMT$와 부채꼴 $MTA$를 합한 영역이다.\n큰 부채꼴의 넓이는 $T_1=\\frac12\\cdot6^2\\cdot\\frac\\pi6=3\\pi$이다.\n반원의 반지름을 $r$라 하면 $OM=6-r$이다. 접점에서 반지름과 접선은 수직이므로 $MT\\perp OT$이다.\n직각삼각형 $OMT$에서\n$r=MT=OM\\sin\\frac\\pi6=\\frac{6-r}{2}$이다.\n따라서 $r=2$, $OM=4$, $OT=\\sqrt{4^2-2^2}=2\\sqrt3$이다.\n$\\angle OMT=\\frac\\pi3$이고 $O,M,A$가 한 직선 위에 있으므로 $\\angle TMA=\\frac{2\\pi}{3}$이다.\n색칠된 부분의 넓이는\n$T_2=\\frac12\\cdot OT\\cdot MT+\\frac12\\cdot2^2\\cdot\\frac{2\\pi}{3}$\n$=2\\sqrt3+\\frac{4\\pi}{3}$이다.\n따라서\n$T_1-T_2=3\\pi-(2\\sqrt3+\\frac{4\\pi}{3})=\\boxed{\\frac{5\\pi}{3}-2\\sqrt3}$이다.\n정답은 ①이다.",
     "page": 3,
     "tags": [
       "수학I",

@@ -2372,7 +2372,7 @@ window.questionBank = [
   },
   {
     "id": 98,
-    "displayNo": 131,
+    "displayNo": "131-1",
     "questionType": "서술형",
     "layoutTag": "grid",
     "tags": [
@@ -2400,7 +2400,7 @@ window.questionBank = [
   },
   {
     "id": 99,
-    "displayNo": 131,
+    "displayNo": "131-2",
     "questionType": "객관식",
     "layoutTag": "grid",
     "tags": [

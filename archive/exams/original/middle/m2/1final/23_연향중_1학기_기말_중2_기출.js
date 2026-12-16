@@ -771,7 +771,7 @@ window.questionBank = [
     "content": "일차방정식 $ax+by+c=0$의 그래프가 오른쪽 그림과 같을 때, 다음 중 일차방정식 $abx+bcy-ca=0$의 그래프로 옳은 것은? [5점]",
     "choices": [],
     "answer": "⑤",
-    "solution": "$abx+bcy-ca=0$을 y에 대하여 정리하면 $y=-\\dfrac acx+\\dfrac ab$이다.\n원본 그래프에서 a와 b는 같은 부호이고 c는 그 반대 부호이므로 $-\\dfrac ac>0$, $\\dfrac ab>0$이다.\n즉 새 직선은 기울기가 양수이고 y절편도 양수이다.\n정답은 ⑤이다.",
+    "solution": "$abx+bcy-ca=0$을 y에 대하여 정리하면 $y=-\\dfrac acx+\\dfrac ab$이다.\n그래프에서 a와 b는 같은 부호이고 c는 그 반대 부호이므로 $-\\dfrac ac>0$, $\\dfrac ab>0$이다.\n즉 새 직선은 기울기가 양수이고 y절편도 양수이다.\n정답은 ⑤이다.",
     "image": "assets/images/23_연향중_1학기_기말_중2_기출/q11.png",
     "imageSize": "tall",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",

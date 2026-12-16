@@ -216,13 +216,7 @@ window.examData = {
       "id": 16,
       "score": 4.0,
       "question": "<p>16. $3x\\left(\\frac{1}{3}x - 2\\right) - \\left(\\frac{1}{2}x - \\frac{1}{3}\\right) \\div \\frac{1}{6x}$을 계산하면?(4점)</p>",
-      "choices": [
-        "$-2x^2 - 4x$",
-        "$-3x^2 - x$",
-        "$-x^2 - 5x$",
-        "$-3x^2 - x$",
-        "$-4x^2 - 3x$"
-      ],
+      "choices": ["$-2x^2 - 4x$","$-3x^2 - x$","$-x^2 - 5x$","$-3x^2+4x$","$-4x^2 - 3x$"],
       "answer": "①",
       "solution": "<p>$3x\\left(\\frac{1}{3}x-2\\right)=x^2-6x$<br>$\\left(\\frac{1}{2}x-\\frac{1}{3}\\right)\\div\\frac{1}{6x}=\\left(\\frac{1}{2}x-\\frac{1}{3}\\right)\\times6x=3x^2-2x$<br>$(x^2-6x)-(3x^2-2x)=x^2-6x-3x^2+2x=-2x^2-4x$</p>"
     },
@@ -571,12 +565,12 @@ window.questionBank = [
     "score": 4,
     "question": "<p>16. $3x\\left(\\frac{1}{3}x - 2\\right) - \\left(\\frac{1}{2}x - \\frac{1}{3}\\right) \\div \\frac{1}{6x}$을 계산하면?(4점)</p>",
     "choices": [
-      "$-2x^2 - 4x$",
-      "$-3x^2 - x$",
-      "$-x^2 - 5x$",
-      "$-3x^2 - x$",
-      "$-4x^2 - 3x$"
-    ],
+        "$-2x^2 - 4x$",
+        "$-3x^2 - x$",
+        "$-x^2 - 5x$",
+        "$-3x^2+4x$",
+        "$-4x^2 - 3x$"
+      ],
     "answer": "①",
     "solution": "<p>$3x\\left(\\frac{1}{3}x-2\\right)=x^2-6x$<br>$\\left(\\frac{1}{2}x-\\frac{1}{3}\\right)\\div\\frac{1}{6x}=\\left(\\frac{1}{2}x-\\frac{1}{3}\\right)\\times6x=3x^2-2x$<br>$(x^2-6x)-(3x^2-2x)=x^2-6x-3x^2+2x=-2x^2-4x$</p>",
     "content": "<div>16. $3x\\left(\\frac{1}{3}x - 2\\right) - \\left(\\frac{1}{2}x - \\frac{1}{3}\\right) \\div \\frac{1}{6x}$을 계산하면?(4점)</div>"

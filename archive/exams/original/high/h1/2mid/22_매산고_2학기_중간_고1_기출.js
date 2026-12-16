@@ -87,12 +87,12 @@ window.questionBank = [
     "wide": false,
     "content": "$a\\gt0,b\\gt0$일 때, $(2a+b)(\\frac1a+\\frac2b)$의 최솟값을 구하면? [3.7점]",
     "choices": [
-      "$4$",
-      "$6$",
-      "$8$",
-      "$10$",
-      "$10$"
-    ],
+        "$4$",
+        "$6$",
+        "$8$",
+        "$10$",
+        "$12$"
+      ],
     "answer": "③",
     "solution": "식을 전개한 뒤 서로 곱이 일정한 두 양수에 산술평균과 기하평균의 관계를 적용한다.\n$a,b$가 양수이므로 $\\frac{4a}{b}$와 $\\frac{b}{a}$도 양수이다.\n$(2a+b)(\\frac1a+\\frac2b)=4+\\frac{4a}{b}+\\frac{b}{a}$이다.\n산술평균과 기하평균의 관계에 따라 $\\frac{4a}{b}+\\frac{b}{a}\\ge2\\sqrt{4}=4$이므로 전체 식은 $8$ 이상이다.\n$\\frac{4a}{b}=\\frac{b}{a}$, 즉 $b=2a$일 때 등호가 성립한다.\n따라서 최솟값은 $8$이고, 정답은 ③이다.",
     "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",

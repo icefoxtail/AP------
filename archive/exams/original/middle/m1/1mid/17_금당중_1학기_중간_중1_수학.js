@@ -12,8 +12,8 @@ window.examData = {
         "모든 소수가 홀수인 것은 아니다.",
         "$64$의 소인수는 $2$ 뿐이다."
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "$60=4\\cdot15=2^2\\cdot3\\cdot5$이다. ③의 식은 $90$이다.",
       "score": 3.0
     },
     {
@@ -26,8 +26,8 @@ window.examData = {
         "$84 = 2^2 \\times 3 \\times 7$",
         "$220 = 2^2 \\times 5 \\times 11$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "$72=8\\cdot9=2^3\\cdot3^2$이므로 ①에서 두 지수가 뒤바뀌었다.",
       "score": 3.0
     },
     {
@@ -40,8 +40,8 @@ window.examData = {
         "ㄱ, ㄴ, ㄹ",
         "ㄱ, ㄴ, ㅁ"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "②",
+      "solution": "ㄷ은 $2$, ㄹ은 $11$, ㅁ은 $17$이 공약수이다. 최대공약수가 $1$인 쌍은 ㄱ, ㄴ, ㅂ이다.",
       "score": 3.0
     },
     {
@@ -54,8 +54,8 @@ window.examData = {
         "$\\left(-\\dfrac{4}{7}\\right) \\div \\left(+\\dfrac{2}{5}\\right) = -\\dfrac{10}{7}$",
         "$2.5 \\times (-2)^3 = -20$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "②",
+      "solution": "곱셈을 먼저 하면 $(-2)-(-3)\\times(-4)=-2-12=-14$이다.",
       "score": 4.0
     },
     {
@@ -68,8 +68,8 @@ window.examData = {
         "$5$",
         "$6$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "④",
+      "solution": "두 경계 사이의 정수는 $-3,-2,-1,0,1$로 모두 $5$개이다.",
       "score": 4.0,
       "solutionImage": "assets/images/17_금당중_1학기_중간_중1_수학/q5-solution.svg",
       "solutionImageAlt": "해설 그림: 수직선 위에 −10/3과 5/4 사이의 구간이 있고 −10/3은 속이 빈 점, 5/4는 찬 점이다.",
@@ -86,8 +86,8 @@ window.examData = {
         "$6$",
         "$12$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "절댓값이 같고 부호가 반대이므로 $b=-a$이다. 따라서 $a+b=0$이다.",
       "score": 4.0
     },
     {
@@ -100,8 +100,8 @@ window.examData = {
         "$6$",
         "$8$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "⑤",
+      "solution": "약수의 개수는 $(3+1)(a+1)=36$이다. $a+1=9$이므로 $a=8$이다.",
       "score": 4.0
     },
     {
@@ -114,8 +114,8 @@ window.examData = {
         "$a < 0, b < 0, c > 0$",
         "$a > 0, b > 0, c > 0$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "$ab<0$이고 $a<b$이므로 $a<0<b$이다. $b/c>0$에서 $c$도 양수이다.",
       "score": 4.0
     },
     {
@@ -128,8 +128,8 @@ window.examData = {
         "$-\\dfrac{9}{10}$",
         "$-\\dfrac{3}{10}$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "$x=-\\frac13,\\ y=\\frac{10}3$이므로 $x\\div y=-\\frac13\\cdot\\frac3{10}=-\\frac1{10}$이다.",
       "score": 3.0
     },
     {
@@ -142,8 +142,8 @@ window.examData = {
         "유리수란 분자가 정수이고 분모는 $0$이 아닌 정수인 분수로 나타낼 수 있는 수이다.",
         "서로 다른 유리수 사이에는 무수히 많은 유리수가 존재한다"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "$0=\\frac01$도 유리수이다. 유리수는 양의 유리수, $0$, 음의 유리수로 나뉜다.",
       "score": 4.0
     },
     {
@@ -156,8 +156,8 @@ window.examData = {
         "$-\\dfrac{2}{5}$",
         "$\\dfrac{3}{10}$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "⑤",
+      "solution": "두 절댓값은 각각 $\\frac52,\\frac{11}5$이다. 차는 $\\frac{25-22}{10}=\\frac3{10}$이다.",
       "score": 4.0
     },
     {
@@ -170,8 +170,8 @@ window.examData = {
         "$C \\rightarrow D \\rightarrow A \\rightarrow B$",
         "$A \\rightarrow B \\rightarrow D \\rightarrow C$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "소괄호 안의 뺄셈 $C$, 중괄호 안의 곱셈 $D$, 나눗셈 $B$, 뺄셈 $A$ 순이다.",
       "score": 3.0
     },
     {
@@ -184,8 +184,8 @@ window.examData = {
         "$a+b > 0, a-b < 0$",
         "$a+b > 0, ab < 0$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "수직선에서 $b<-a<0<a$이다. 따라서 $a+b<0$이고 $a-b>0$이다.",
       "score": 4.0,
       "solutionImage": "assets/images/17_금당중_1학기_중간_중1_수학/q13-solution.svg",
       "solutionImageAlt": "해설 그림: 수직선 위에 왼쪽부터 b, −a, 0, a가 차례로 눈금으로 표시되어 있다.",
@@ -202,8 +202,8 @@ window.examData = {
         "$+5$",
         "$0$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "절댓값이 각각 $1,\\frac53,7,5,0$이므로 원점에서 가장 먼 수는 $-7$이다.",
       "score": 3.0,
       "solutionImage": "assets/images/17_금당중_1학기_중간_중1_수학/q14-solution.svg",
       "solutionImageAlt": "해설 그림: 수직선 위에 -7, -1, 0, 5/3, 5가 차례로 표시되어 있고, 0에서 -7까지의 거리 7과 0에서 5까지의 거리 5가 치수선으로 나타나 있다.",
@@ -219,10 +219,10 @@ window.examData = {
         "$a=2, b=1, c=7$",
         "$a=3, b=2, c=7$",
         "$a=3, b=1, c=0$",
-        "$a=3, b=2, c=7$"
+        "$a=2, b=2, c=7$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "①",
+      "solution": "$3$의 큰 지수가 $3$이므로 $a=3$, $2$의 작은 지수가 $1$이므로 $b=1$이다. 나머지 소인수는 $c=7$이다.",
       "score": 4.0
     },
     {
@@ -235,8 +235,8 @@ window.examData = {
         "$27$",
         "$48$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "②",
+      "solution": "$432$를 차례로 나눈 몫은 $144,72,36,16,9$이다. 이 중 $72$만 자연수의 제곱이 아니다.",
       "score": 4.0
     },
     {
@@ -249,8 +249,8 @@ window.examData = {
         "$0$",
         "$1$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "②",
+      "solution": "곱셈과 나눗셈을 먼저 하면 $-5-(-2)=-3$이다.",
       "score": 4.0
     },
     {
@@ -263,8 +263,8 @@ window.examData = {
         "$4$, $120$",
         "$12$, $360$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "④",
+      "solution": "$12=2^2\\cdot3,\\ 20=2^2\\cdot5,\\ 24=2^3\\cdot3$이다. 최대공약수는 $2^2=4$, 최소공배수는 $2^3\\cdot3\\cdot5=120$이다.",
       "score": 3.0
     },
     {
@@ -277,8 +277,8 @@ window.examData = {
         "$a \\times 0.1 \\times x \\times b = 0.1abx$",
         "$x \\times x \\times (-1) \\div y = -\\dfrac{x^2}{y}$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "②",
+      "solution": "나눗셈을 먼저 하므로 $3\\div x+y=\\frac3x+y$이다. $y$는 분모에 들어가지 않는다.",
       "score": 4.0
     },
     {
@@ -291,8 +291,8 @@ window.examData = {
         "$12$",
         "$14$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "⑤",
+      "solution": "주어진 값을 대입하면 $6\\cdot3-(-2)^2=18-4=14$이다.",
       "score": 3.0
     },
     {
@@ -305,8 +305,8 @@ window.examData = {
         "$x$는 $-5$ 초과 $2$ 미만이다. $\\rightarrow -5 < x \\le 2$",
         "$x$는 $-2$보다 크고 $\\dfrac{1}{3}$보다 크지 않다. $\\rightarrow -2 < x \\le \\dfrac{1}{3}$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "④",
+      "solution": "$2$ 미만은 $2$를 포함하지 않는다. 따라서 $-5<x<2$이다.",
       "score": 4.0
     },
     {
@@ -319,32 +319,32 @@ window.examData = {
         "$320$ 쪽인 책을 하루에 $20$ 쪽씩 $a$ 일 동안 읽었을 때 남은 쪽수 $\\rightarrow 320-20a$",
         "한 변의 길이가 $x\\text{ cm}$ 인 정삼각형의 둘레의 길이 $\\rightarrow 3+x$"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "④",
+      "solution": "하루에 $20$쪽씩 $a$일 동안 읽은 쪽수는 $20a$이므로 남은 쪽수는 $320-20a$이다.",
       "score": 4.0
     },
     {
       "id": 23,
       "question": "※ 다음문제는 서술형 문제입니다.<br>풀이과정을 자세히 쓰고 답을 구하세요<br>서술형은 3문항입니다<br><br>(서술형1)---6점<br><br>$a = -\\dfrac{1}{3}$, $b = -\\dfrac{1}{5}$, $c = -\\dfrac{1}{6}$ 일 때 $\\dfrac{9}{a} - \\dfrac{15}{b} + \\dfrac{18}{c}$ 의 값을 풀이과정을 쓰고 답을 구하시오.",
       "choices": [],
-      "answer": "",
-      "solution": "",
+      "answer": "$-60$",
+      "solution": "각 분모의 역수를 곱하면 $9(-3)-15(-5)+18(-6)=-27+75-108=-60$이다.",
       "score": 6.0
     },
     {
       "id": 24,
       "question": "(서술형2)---7점<br><br>어느 중학교에서 운동회에 참가한 1학년 전체 학생을 8명, 10명, 12명씩 조를 짜면 각각 5명이 남는다고 한다. 운동회에 참가한 1 학년 전체 학생수가 350 명보다 많고 400 명보다 적을 때, 14 명씩 조를 짜면 몇 명이 남게 되는지 풀이과정을 쓰고 답을 구하시오.",
       "choices": [],
-      "answer": "",
-      "solution": "",
+      "answer": "$1$명",
+      "solution": "전체 학생 수에서 $5$를 빼면 $8,10,12$의 공배수이다. 최소공배수는 $120$이므로 주어진 범위의 학생 수는 $120\\cdot3+5=365$명이다. $365=14\\cdot26+1$이므로 한 명이 남는다.",
       "score": 7.0
     },
     {
       "id": 25,
       "question": "(서술형3)---7점<br><br>$(-2)^2 - 6 \\div \\left\\{4 + \\left(3 - 12 \\times \\dfrac{1}{3}\\right)\\right\\} \\times \\left(-\\dfrac{1}{2}\\right)$ 을 풀이과정을 쓰고 답을 구하시오.",
       "choices": [],
-      "answer": "",
-      "solution": "",
+      "answer": "$5$",
+      "solution": "소괄호 안은 $3-12\\cdot\\frac13=-1$이므로 중괄호 안은 $3$이다. 따라서 $4-6\\div3\\times(-\\frac12)=4-(-1)=5$이다.",
       "score": 7.0
     }
   ]

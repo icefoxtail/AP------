@@ -23,7 +23,7 @@ window.questionBank = [
       "$x^3+2x-3=0$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 정리했을 때 이차식=0 꼴인지 확인한다.\n①은 등호가 없고 ②는 분모에 미지수가 있으며 ④는 이차항이 소거되어 일차방정식, ⑤는 삼차방정식이다.\n③만 이차방정식이므로 정답은 ③이다.",
+    "solution": "정리했을 때 이차식=0 꼴인지 확인한다.\n①은 등호가 없고 ②는 분모에 미지수가 있으며 ④는 이차항이 소거되어 일차방정식, ⑤는 삼차방정식이다.\n③만 이차방정식이므로 정답은 ③이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -58,7 +58,7 @@ window.questionBank = [
       "$x=2$ 또는 $x=3$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 방정식을 푼 뒤 제시된 값만 남긴다.\n$x^2-5x+6=0$, 즉 $(x-2)(x-3)=0$이므로 해는 2,3.\n주어진 값 중에는 2만 있으므로 정답은 ④이다.",
+    "solution": "방정식을 푼 뒤 제시된 값만 남긴다.\n$x^2-5x+6=0$, 즉 $(x-2)(x-3)=0$이므로 해는 2,3.\n주어진 값 중에는 2만 있으므로 정답은 ④이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -93,7 +93,7 @@ window.questionBank = [
       "$x=-3$ 또는 $x=4$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 인수분해한다.\n$(x-3)(x-4)=0$이므로 $x=3$ 또는 $x=4$.\n정답은 ④이다.",
+    "solution": "인수분해한다.\n$(x-3)(x-4)=0$이므로 $x=3$ 또는 $x=4$.\n정답은 ④이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -121,7 +121,7 @@ window.questionBank = [
       "$a=24, x=4$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 중근이면 완전제곱식이 된다.\n$x^2+12x+a-4=(x+6)^2+a-40$.\n따라서 $a=40$, 중근 $x=-6$. 정답은 ①이다.",
+    "solution": "중근이면 완전제곱식이 된다.\n$x^2+12x+a-4=(x+6)^2+a-40$.\n따라서 $a=40$, 중근 $x=-6$. 정답은 ①이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -159,7 +159,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 두 해의 꼴을 비교한다.\n$x=-a\\pm\\sqrt5=\\frac25\\pm\\sqrt b$이므로 $a=-\\frac25$, $b=5$.\n$ab=-2$, 정답은 ②이다.",
+    "solution": "두 해의 꼴을 비교한다.\n$x=-a\\pm\\sqrt5=\\frac25\\pm\\sqrt b$이므로 $a=-\\frac25$, $b=5$.\n$ab=-2$, 정답은 ②이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -187,7 +187,7 @@ window.questionBank = [
       "$x=\\dfrac{6\\pm2\\sqrt{13}}{3}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 분모를 없애 표준형으로 만든다.\n정리하면 $x^2-14x-7=0$이고 근의 공식으로 $x=7\\pm2\\sqrt{14}$.\n정답은 ③이다.",
+    "solution": "분모를 없애 표준형으로 만든다.\n정리하면 $x^2-14x-7=0$이고 근의 공식으로 $x=7\\pm2\\sqrt{14}$.\n정답은 ③이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -221,7 +221,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 공통근 3을 각각 대입한다.\n$m=-3$, $n=-\\frac13$이므로 $mn=1$.\n정답은 ①이다.",
+    "solution": "공통근 3을 각각 대입한다.\n$m=-3$, $n=-\\frac13$이므로 $mn=1$.\n정답은 ①이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "rule_inferred",
@@ -286,7 +286,7 @@ window.questionBank = [
       "$9:17$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 근으로 인수형을 만든다.\n$(2x+1)(x+3)=2x^2+7x+3$이므로 $a:b:c=2:7:3$.\n따라서 $a+b:b+c=9:10$, 정답은 ④이다.",
+    "solution": "두 근으로 인수형을 만든다.\n$(2x+1)(x+3)=2x^2+7x+3$이므로 $a:b:c=2:7:3$.\n따라서 $a+b:b+c=9:10$, 정답은 ④이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -314,7 +314,7 @@ window.questionBank = [
       "$30$자"
     ],
     "answer": "③",
-    "solution": "[키포인트] 큰 정사각형의 한 변을 $x$로 둔다.\n$x^2+(x-16)^2=466$에서 $(x-21)(x+5)=0$.\n길이이므로 $x=21$, 정답은 ③이다.",
+    "solution": "큰 정사각형의 한 변을 $x$로 둔다.\n$x^2+(x-16)^2=466$에서 $(x-21)(x+5)=0$.\n길이이므로 $x=21$, 정답은 ③이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -350,7 +350,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $x^2$의 계수가 0이면 이차함수가 아니다.\n전개하면 $y=(2a-4)x^2+(4a-11)x+3$.\n따라서 $a\\ne2$, 정답은 ⑤이다.",
+    "solution": "$x^2$의 계수가 0이면 이차함수가 아니다.\n전개하면 $y=(2a-4)x^2+(4a-11)x+3$.\n따라서 $a\\ne2$, 정답은 ⑤이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",
@@ -386,7 +386,7 @@ window.questionBank = [
       "$70$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 거리=속력×시간.\n$f(x)=(3x+1)(x+3)=3x^2+10x+3$.\n$f(3)=60$, 정답은 ④이다.",
+    "solution": "거리=속력×시간.\n$f(x)=(3x+1)(x+3)=3x^2+10x+3$.\n$f(3)=60$, 정답은 ④이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_APPLICATION",
     "subUnit": "이차함수의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -422,7 +422,7 @@ window.questionBank = [
       "ㄷ-ㄱ-ㄴ-ㄹ"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $|a|$가 클수록 $y=ax^2$의 폭이 좁다.\n절댓값은 ㄷ 4, ㄱ 3, ㄴ $3/2$, ㄹ $1/3$ 순.\n따라서 ㄷ-ㄱ-ㄴ-ㄹ, 정답은 ⑤이다.",
+    "solution": "$|a|$가 클수록 $y=ax^2$의 폭이 좁다.\n절댓값은 ㄷ 4, ㄱ 3, ㄴ $3/2$, ㄹ $1/3$ 순.\n따라서 ㄷ-ㄱ-ㄴ-ㄹ, 정답은 ⑤이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -454,7 +454,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 위로 1만큼 옮기면 $y=-3x^2+1$.\n$-8=-3k^2+1$에서 $k^2=3$.\n두 $k$의 곱은 -3, 정답은 ②이다.",
+    "solution": "위로 1만큼 옮기면 $y=-3x^2+1$.\n$-8=-3k^2+1$에서 $k^2=3$.\n두 $k$의 곱은 -3, 정답은 ②이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",
@@ -493,7 +493,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 오른쪽 2만큼 평행이동하면 $y=a(x-2)^2+3$.\n$5(x+b)^2+3$과 비교하여 $a=5$, $b=-2$.\n$a+b=3$, 정답은 ①이다.",
+    "solution": "오른쪽 2만큼 평행이동하면 $y=a(x-2)^2+3$.\n$5(x+b)^2+3$과 비교하여 $a=5$, $b=-2$.\n$a+b=3$, 정답은 ①이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -521,7 +521,7 @@ window.questionBank = [
     "content": "이차함수 $y=a(x-3)^2+b$의 그래프가 아래와 같을 때, 다음 중에서 일차함수 $y=ax+b$의 그래프로 알맞은 것을 고르면? (단, $a$, $b$는 상수)",
     "choices": [],
     "answer": "④",
-    "solution": "[키포인트] 포물선에서 $a,b$의 부호를 읽는다.\n아래로 열리므로 $a<0$, 꼭짓점이 x축 위라서 $b>0$.\n따라서 $y=ax+b$는 기울기 음수, y절편 양수인 ④이다.",
+    "solution": "포물선에서 $a,b$의 부호를 읽는다.\n아래로 열리므로 $a<0$, 꼭짓점이 x축 위라서 $b>0$.\n따라서 $y=ax+b$는 기울기 음수, y절편 양수인 ④이다.",
     "image": "assets/images/25_왕운중_1학기_기말_중3_기출/q16.png",
     "imageSize": "tall",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
@@ -557,7 +557,7 @@ window.questionBank = [
       "$y=x^2-4x+3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 꼭짓점형에 한 점을 대입한다.\n꼭짓점은 $(2,-3)$, y절편은 -1이므로 $y=a(x-2)^2-3$에 $(0,-1)$을 넣어 $a=1/2$.\n따라서 $y=\\frac12x^2-2x-1$, 정답은 ①이다.",
+    "solution": "꼭짓점형에 한 점을 대입한다.\n꼭짓점은 $(2,-3)$, y절편은 -1이므로 $y=a(x-2)^2-3$에 $(0,-1)$을 넣어 $a=1/2$.\n따라서 $y=\\frac12x^2-2x-1$, 정답은 ①이다.",
     "image": "assets/images/25_왕운중_1학기_기말_중3_기출/q17.png",
     "imageSize": "large",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
@@ -587,7 +587,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 두 식을 꼭짓점형으로 바꾼다.\n꼭짓점은 각각 $(4a,-28a^2)$, $(b,-3b^2+4a)$.\n$b=4a$와 y좌표 일치식을 풀면 $a=1/5$, $b=4/5$.\n따라서 $a/b=1/4$, 정답은 ③이다.",
+    "solution": "두 식을 꼭짓점형으로 바꾼다.\n꼭짓점은 각각 $(4a,-28a^2)$, $(b,-3b^2+4a)$.\n$b=4a$와 y좌표 일치식을 풀면 $a=1/5$, $b=4/5$.\n따라서 $a/b=1/4$, 정답은 ③이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -619,7 +619,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 평행이동해도 $x^2$의 계수는 같다.\n$a=-2$, 꼭짓점 $(p,7)=(3,r)$에서 $p=3$, $r=7$.\n$a+p-r=-6$, 정답은 ②이다.",
+    "solution": "평행이동해도 $x^2$의 계수는 같다.\n$a=-2$, 꼭짓점 $(p,7)=(3,r)$에서 $p=3$, $r=7$.\n$a+p-r=-6$, 정답은 ②이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -653,7 +653,7 @@ window.questionBank = [
       "$9:8$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 삼각형은 밑변 $AB$가 같으므로 높이만 비교한다.\n$x$절편은 -4,2이고 꼭짓점은 $C(-1,-9)$. $D=(0,-8)$이므로 다른 점은 $E=(0,8)$.\n높이가 9와 8이라 넓이의 비는 $9:8$, 정답은 ⑤이다.",
+    "solution": "두 삼각형은 밑변 $AB$가 같으므로 높이만 비교한다.\n$x$절편은 -4,2이고 꼭짓점은 $C(-1,-9)$. $D=(0,-8)$이므로 다른 점은 $E=(0,8)$.\n높이가 9와 8이라 넓이의 비는 $9:8$, 정답은 ⑤이다.",
     "image": "assets/images/25_왕운중_1학기_기말_중3_기출/q20.png",
     "imageSize": "large",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
@@ -683,7 +683,7 @@ window.questionBank = [
     "content": "이차방정식 $x^2+5x+p=0$의 한 근이 $x=-3$이고 다른 한 근은 이차방정식 $3x^2+qx+2-5q=0$의 근일 때, 상수 $p$, $q$를 구하시오.",
     "choices": [],
     "answer": "$p=6, q=2$",
-    "solution": "[키포인트] 첫 식의 다른 근을 구해 둘째 식에 넣는다.\n$x=-3$을 대입해 $p=6$, 그러면 다른 근은 -2.\n둘째 식에 -2를 대입하면 $14-7q=0$, 따라서 $q=2$.\n정답은 $p=6,q=2$이다.",
+    "solution": "첫 식의 다른 근을 구해 둘째 식에 넣는다.\n$x=-3$을 대입해 $p=6$, 그러면 다른 근은 -2.\n둘째 식에 -2를 대입하면 $14-7q=0$, 따라서 $q=2$.\n정답은 $p=6,q=2$이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -708,7 +708,7 @@ window.questionBank = [
     "content": "다음 그림의 선분을 두 부분으로 나눌 때, 다음과 같은 비율을 황금비라고 한다.\\n\\n(짧은 부분의 길이):(긴 부분의 길이) = (긴 부분의 길이):(전체의 길이)\\n짧은 부분의 길이를 1이라 할 때, 황금비를 이용하여 긴 부분의 길이를 구하시오. (단, 이차방정식을 활용하여 구할 것)",
     "choices": [],
     "answer": "$\\dfrac{1+\\sqrt{5}}{2}$",
-    "solution": "[키포인트] 긴 부분을 $x$로 두고 비례식을 세운다.\n$1:x=x:(x+1)$에서 $x^2-x-1=0$.\n길이는 양수이므로 $x=(1+\\sqrt5)/2$이다.",
+    "solution": "긴 부분을 $x$로 두고 비례식을 세운다.\n$1:x=x:(x+1)$에서 $x^2-x-1=0$.\n길이는 양수이므로 $x=(1+\\sqrt5)/2$이다.",
     "image": "assets/images/25_왕운중_1학기_기말_중3_기출/q22.png",
     "imageSize": "medium",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
@@ -734,7 +734,7 @@ window.questionBank = [
     "content": "이차함수 $y=ax^2+bx+c$의 그래프의 꼭짓점의 좌표가 $(3, -2)$이고, 점 $(1, 6)$을 지날 때, 이 이차함수의 식을 구하시오. (단, $a$, $b$, $c$는 상수)",
     "choices": [],
     "answer": "$y=2x^2-12x+16$",
-    "solution": "[키포인트] 꼭짓점형에서 시작한다.\n$y=a(x-3)^2-2$에 $(1,6)$을 대입하면 $a=2$.\n따라서 $y=2(x-3)^2-2=2x^2-12x+16$이다.",
+    "solution": "꼭짓점형에서 시작한다.\n$y=a(x-3)^2-2$에 $(1,6)$을 대입하면 $a=2$.\n따라서 $y=2(x-3)^2-2=2x^2-12x+16$이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -762,7 +762,7 @@ window.questionBank = [
     "content": "이차함수 $f(x)=ax^2+bx+c$가 다음 세 조건을 만족시킬 때, $f(x)$를 구하시오. (단, $a$, $b$, $c$는 상수)\\n\\n\n(가) 이차함수 $y=(x-3)^2+2$와 $y$축에서 만난다.\\n\n(나) $f(7)=f(1)$을 만족한다.\\n\n(다) $a$는 $1<a<\\dfrac{7}{3}$인 자연수이다.",
     "choices": [],
     "answer": "$f(x)=2x^2-16x+11$",
-    "solution": "[키포인트] 세 조건에서 $c$, 대칭축, $a$를 차례로 정한다.\n(가) y절편 11에서 $c=11$. (나) $f(7)=f(1)$에서 축은 $x=4$. (다) 범위 안 자연수로 $a=2$.\n$f(x)=2(x-4)^2+k$, $f(0)=11$에서 $k=-21$.\n따라서 $f(x)=2x^2-16x+11$이다.",
+    "solution": "세 조건에서 $c$, 대칭축, $a$를 차례로 정한다.\n(가) y절편 11에서 $c=11$. (나) $f(7)=f(1)$에서 축은 $x=4$. (다) 범위 안 자연수로 $a=2$.\n$f(x)=2(x-4)^2+k$, $f(0)=11$에서 $k=-21$.\n따라서 $f(x)=2x^2-16x+11$이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",

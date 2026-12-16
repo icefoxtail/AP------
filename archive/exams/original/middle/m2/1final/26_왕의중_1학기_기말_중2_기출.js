@@ -672,7 +672,7 @@ window.questionBank = [
       "$a<0,\\,b=0$"
     ],
     "answer": "③",
-    "solution": "일반형을 $y=-\\dfrac abx-\\dfrac1b$로 바꾸고 실제 그래프의 기울기와 $y$절편 부호를 읽는다.\n원본 그래프는 오른쪽 위로 올라가므로 기울기 $-\\dfrac ab>0$이다. 또 $y$축과 원점 아래에서 만나므로 $-\\dfrac1b<0$, 따라서 $b>0$이다.\n$b>0$이고 $-\\dfrac ab>0$이려면 $a<0$이다.\n$a<0,b>0$이므로 정답은 ③이다.",
+    "solution": "일반형을 $y=-\\dfrac abx-\\dfrac1b$로 바꾸고 실제 그래프의 기울기와 $y$절편 부호를 읽는다.\n그래프는 오른쪽 위로 올라가므로 기울기 $-\\dfrac ab>0$이다. 또 $y$축과 원점 아래에서 만나므로 $-\\dfrac1b<0$, 따라서 $b>0$이다.\n$b>0$이고 $-\\dfrac ab>0$이려면 $a<0$이다.\n$a<0,b>0$이므로 정답은 ③이다.",
     "image": "assets/images/26_왕의중_1학기_기말_중2_기출/q16.png",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
     "subUnit": "일차함수와 일차방정식의 관계",
@@ -718,7 +718,7 @@ window.questionBank = [
       "$\\begin{cases}x-y=-9\\\\x+y=3\\end{cases}$"
     ],
     "answer": "①",
-    "solution": "원본 그래프에서 두 직선의 절편을 읽어 각각의 식을 세운다.\n직선 $m$은 $(0,9)$와 $(9,0)$을 지나므로 $y=-x+9$, 즉 $x+y=9$이다.\n직선 $l$은 $(-3,0)$과 $(0,3)$을 지나므로 기울기 1, 식은 $y=x+3$, 즉 $x-y=-3$이다.\n두 직선의 교점은 이 두 식을 동시에 만족한다.\n$\\begin{cases}x+y=9\\\\x-y=-3\\end{cases}$이므로 정답은 ①이다.",
+    "solution": "그래프에서 두 직선의 절편을 읽어 각각의 식을 세운다.\n직선 $m$은 $(0,9)$와 $(9,0)$을 지나므로 $y=-x+9$, 즉 $x+y=9$이다.\n직선 $l$은 $(-3,0)$과 $(0,3)$을 지나므로 기울기 1, 식은 $y=x+3$, 즉 $x-y=-3$이다.\n두 직선의 교점은 이 두 식을 동시에 만족한다.\n$\\begin{cases}x+y=9\\\\x-y=-3\\end{cases}$이므로 정답은 ①이다.",
     "image": "assets/images/26_왕의중_1학기_기말_중2_기출/q17.png",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_EQUATION",
     "subUnit": "일차함수와 일차방정식의 관계",

@@ -97,7 +97,7 @@ export async function waitForWorkerDeploy({ lastTouch, listRuns, isAncestor, sle
   }
 }
 
-function makeApi(token, repo) {
+export function makeApi(token, repo) {
   const get = makeGet(token);
   const cache = new Map();
   return {

@@ -38,7 +38,7 @@ window.questionBank = [
       "어느 원소에 대응시켜도 일대일대응이 된다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 일대일대응은 정의역의 원소를 공역의 서로 다른 원소에 빠짐없이 대응시킨다.\n이미 사용한 공역의 원소는 $c,a,d$이다.\n아직 사용하지 않은 원소는 $b$ 하나이다.\n$4\\to b$를 추가하면 $c,a,d,b$가 각각 한 번씩 대응된다.\n따라서 치역은 공역 $Y$와 같고 일대일대응이 된다.\n$4\\to a,c,d$ 중 하나를 추가해도 함수는 되지만 함숫값이 중복되므로 일대일대응은 아니다.\n따라서 정답은 ④이다.",
+    "solution": "일대일대응은 정의역의 원소를 공역의 서로 다른 원소에 빠짐없이 대응시킨다.\n이미 사용한 공역의 원소는 $c,a,d$이다.\n아직 사용하지 않은 원소는 $b$ 하나이다.\n$4\\to b$를 추가하면 $c,a,d,b$가 각각 한 번씩 대응된다.\n따라서 치역은 공역 $Y$와 같고 일대일대응이 된다.\n$4\\to a,c,d$ 중 하나를 추가해도 함수는 되지만 함숫값이 중복되므로 일대일대응은 아니다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -76,7 +76,7 @@ window.questionBank = [
       "$-2$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 함수의 그래프 위의 점 $(a,b)$는 $f(a)=b$를 뜻한다.\n주어진 점에서 $f(-3)=7$이다.\n역함수는 입력과 출력을 서로 바꾼다.\n따라서 $f^{-1}(7)=-3$이다.\n따라서 정답은 ④이다.",
+    "solution": "함수의 그래프 위의 점 $(a,b)$는 $f(a)=b$를 뜻한다.\n주어진 점에서 $f(-3)=7$이다.\n역함수는 입력과 출력을 서로 바꾼다.\n따라서 $f^{-1}(7)=-3$이다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -115,7 +115,7 @@ window.questionBank = [
       "$1792$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 먼저 $x-4=(\\sqrt{x}-2)(\\sqrt{x}+2)$로 인수분해한다.\n$\\dfrac{\\sqrt{x}+2}{x-4}=\\dfrac1{\\sqrt{x}-2}$\n따라서 앞의 두 항의 차는\n$\\dfrac1{\\sqrt{x}-2}-\\dfrac1{\\sqrt{x}+2}=\\dfrac4{x-4}$이다.\n여기에서 세 번째 항을 빼면\n$\\dfrac4{x-4}-\\dfrac4{x+4}=\\dfrac{32}{x^2-16}$이다.\n그러므로\n$E=\\dfrac{32}{x^2-16}-\\dfrac{32}{x^2+16}$\n$=\\dfrac{32\\times32}{(x^2-16)(x^2+16)}=\\dfrac{1024}{x^4-256}$\n$x>4$이므로 분모는 $0$이 아니다.\n따라서 $(x^4-256)E=1024$이다.\n따라서 정답은 ②이다.",
+    "solution": "먼저 $x-4=(\\sqrt{x}-2)(\\sqrt{x}+2)$로 인수분해한다.\n$\\dfrac{\\sqrt{x}+2}{x-4}=\\dfrac1{\\sqrt{x}-2}$\n따라서 앞의 두 항의 차는\n$\\dfrac1{\\sqrt{x}-2}-\\dfrac1{\\sqrt{x}+2}=\\dfrac4{x-4}$이다.\n여기에서 세 번째 항을 빼면\n$\\dfrac4{x-4}-\\dfrac4{x+4}=\\dfrac{32}{x^2-16}$이다.\n그러므로\n$E=\\dfrac{32}{x^2-16}-\\dfrac{32}{x^2+16}$\n$=\\dfrac{32\\times32}{(x^2-16)(x^2+16)}=\\dfrac{1024}{x^4-256}$\n$x>4$이므로 분모는 $0$이 아니다.\n따라서 $(x^4-256)E=1024$이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -154,7 +154,7 @@ window.questionBank = [
       "$n$이 $3$의 배수이면 $n$은 $6$의 배수이다."
     ],
     "answer": "②",
-    "solution": "[키포인트] 모든 경우에 성립하는지 확인하고 거짓인 명제에는 반례를 든다.\n$n$이 짝수이면 $n=2k$로 쓸 수 있다.\n이때 $n^2=4k^2=2(2k^2)$도 짝수이다.\n따라서 그 대우인 \"$n^2$이 홀수이면 $n$은 홀수이다\"는 참이다.\n$x^2>4\\Rightarrow x>2$는 $x=-3$이 반례이다.\n$xy=0\\Rightarrow x=y=0$는 $x=0,y=1$이 반례이다.\n$x<y\\Rightarrow 1/x>1/y$는 $x=-1,y=1$이 반례이다.\n$n$이 $3$의 배수이면 $6$의 배수라는 주장은 $n=3$이 반례이다.\n따라서 정답은 ②이다.",
+    "solution": "모든 경우에 성립하는지 확인하고 거짓인 명제에는 반례를 든다.\n$n$이 짝수이면 $n=2k$로 쓸 수 있다.\n이때 $n^2=4k^2=2(2k^2)$도 짝수이다.\n따라서 그 대우인 \"$n^2$이 홀수이면 $n$은 홀수이다\"는 참이다.\n$x^2>4\\Rightarrow x>2$는 $x=-3$이 반례이다.\n$xy=0\\Rightarrow x=y=0$는 $x=0,y=1$이 반례이다.\n$x<y\\Rightarrow 1/x>1/y$는 $x=-1,y=1$이 반례이다.\n$n$이 $3$의 배수이면 $6$의 배수라는 주장은 $n=3$이 반례이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -194,7 +194,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 유한한 정의역에서는 그 원소들에서만 함숫값을 비교한다.\n$x=-2$를 대입하면 $4+a=-2b+4$이므로 $a=-2b$이다.\n$x=1$을 대입하면 $1+a=b+4$이므로 $a-b=3$이다.\n두 번째 식에 $a=-2b$를 대입한다.\n$-2b-b=3$이므로 $b=-1$이다.\n따라서 $a=2$이고 $ab=2\\times(-1)=-2$이다.\n따라서 정답은 ③이다.",
+    "solution": "유한한 정의역에서는 그 원소들에서만 함숫값을 비교한다.\n$x=-2$를 대입하면 $4+a=-2b+4$이므로 $a=-2b$이다.\n$x=1$을 대입하면 $1+a=b+4$이므로 $a-b=3$이다.\n두 번째 식에 $a=-2b$를 대입한다.\n$-2b-b=3$이므로 $b=-1$이다.\n따라서 $a=2$이고 $ab=2\\times(-1)=-2$이다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -237,7 +237,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $x$축 방향으로 $-3$만큼 이동하면 식의 $x$를 $x+3$으로 바꾼다.\n이동한 그래프의 식은\n$y=\\dfrac4{(x+3)-2}-1+2$\n$=\\dfrac4{x+1}+1$\n$=\\dfrac{4+x+1}{x+1}=\\dfrac{x+5}{x+1}$이다.\n계수를 비교하면 $a=1$, $b=5$, $c=1$이다.\n따라서 $a+b+c=1+5+1=7$이다.\n따라서 정답은 ②이다.",
+    "solution": "$x$축 방향으로 $-3$만큼 이동하면 식의 $x$를 $x+3$으로 바꾼다.\n이동한 그래프의 식은\n$y=\\dfrac4{(x+3)-2}-1+2$\n$=\\dfrac4{x+1}+1$\n$=\\dfrac{4+x+1}{x+1}=\\dfrac{x+5}{x+1}$이다.\n계수를 비교하면 $a=1$, $b=5$, $c=1$이다.\n따라서 $a+b+c=1+5+1=7$이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -283,7 +283,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 분모가 $0$이 되지 않도록 분모 근호 안에는 등호를 붙이지 않는다.\n$x+3\\ge0$에서 $x\\ge-3$이다.\n$10-2x>0$에서 $x<5$이다.\n따라서 $-3\\le x<5$이다.\n정수는 $-3,-2,-1,0,1,2,3,4$이다.\n그 개수는 $4-(-3)+1=8$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "분모가 $0$이 되지 않도록 분모 근호 안에는 등호를 붙이지 않는다.\n$x+3\\ge0$에서 $x\\ge-3$이다.\n$10-2x>0$에서 $x<5$이다.\n따라서 $-3\\le x<5$이다.\n정수는 $-3,-2,-1,0,1,2,3,4$이다.\n그 개수는 $4-(-3)+1=8$이다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -327,7 +327,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 존재 명제를 부정하면 모든 실수에서 성립해야 하는 부등식이 된다.\n부정은 모든 실수 $x$에 대하여 $x^2-4x+a\\ge0$이라는 뜻이다.\n$x^2-4x+a=(x-2)^2+a-4$이다.\n$(x-2)^2$의 최솟값은 $0$이므로 전체 식의 최솟값은 $a-4$이다.\n따라서 $a-4\\ge0$, 즉 $a\\ge4$이어야 한다.\n$a=4$이면 $(x-2)^2\\ge0$이 항상 성립한다.\n그러므로 정수 $a$의 최솟값은 $4$이다.\n따라서 정답은 ④이다.",
+    "solution": "존재 명제를 부정하면 모든 실수에서 성립해야 하는 부등식이 된다.\n부정은 모든 실수 $x$에 대하여 $x^2-4x+a\\ge0$이라는 뜻이다.\n$x^2-4x+a=(x-2)^2+a-4$이다.\n$(x-2)^2$의 최솟값은 $0$이므로 전체 식의 최솟값은 $a-4$이다.\n따라서 $a-4\\ge0$, 즉 $a\\ge4$이어야 한다.\n$a=4$이면 $(x-2)^2\\ge0$이 항상 성립한다.\n그러므로 정수 $a$의 최솟값은 $4$이다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -369,7 +369,7 @@ window.questionBank = [
       "$\\dfrac{13}{4}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $x+y$에 대한 완전제곱식과 비의 합의 등호 조건을 함께 사용한다.\n$(x+y)^2-6(x+y)=(x+y-3)^2-9\\ge-9$이다.\n산술평균과 기하평균의 관계에 의하여\n$\\dfrac{x}{y}+\\dfrac{y}{x}\\ge2\\sqrt{\\dfrac{x}{y}\\cdot\\dfrac{y}{x}}=2$이다.\n앞 식의 등호 조건은 $x+y=3$이다.\n뒤 식의 등호 조건은 $x/y=y/x$이고, 양수 조건에서 $x=y$이다.\n두 조건을 합하면 $x=y=\\dfrac32$이다.\n이때 전체 식이 $-9+2=-7$로 최소가 된다.\n따라서 $xy=\\dfrac32\\times\\dfrac32=\\dfrac94$이다.\n따라서 정답은 ③이다.",
+    "solution": "$x+y$에 대한 완전제곱식과 비의 합의 등호 조건을 함께 사용한다.\n$(x+y)^2-6(x+y)=(x+y-3)^2-9\\ge-9$이다.\n산술평균과 기하평균의 관계에 의하여\n$\\dfrac{x}{y}+\\dfrac{y}{x}\\ge2\\sqrt{\\dfrac{x}{y}\\cdot\\dfrac{y}{x}}=2$이다.\n앞 식의 등호 조건은 $x+y=3$이다.\n뒤 식의 등호 조건은 $x/y=y/x$이고, 양수 조건에서 $x=y$이다.\n두 조건을 합하면 $x=y=\\dfrac32$이다.\n이때 전체 식이 $-9+2=-7$로 최소가 된다.\n따라서 $xy=\\dfrac32\\times\\dfrac32=\\dfrac94$이다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -411,7 +411,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 첫 함숫값의 부호가 바뀌면 두 번째 대입에 쓰는 식도 달라진다.\n$2\\ge0$이므로 $f(2)=1-4=-3$이다.\n$-3<0$이므로 $f(f(2))=f(-3)=9+1=10$이다.\n$g(1)=-1+2=1$이다.\n$1\\ge0$이므로 $f(g(1))=f(1)=1-2=-1$이다.\n따라서 차는 $10-(-1)=11$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "첫 함숫값의 부호가 바뀌면 두 번째 대입에 쓰는 식도 달라진다.\n$2\\ge0$이므로 $f(2)=1-4=-3$이다.\n$-3<0$이므로 $f(f(2))=f(-3)=9+1=10$이다.\n$g(1)=-1+2=1$이다.\n$1\\ge0$이므로 $f(g(1))=f(1)=1-2=-1$이다.\n따라서 차는 $10-(-1)=11$이다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -454,7 +454,7 @@ window.questionBank = [
       "E, R"
     ],
     "answer": "①",
-    "solution": "[키포인트] 가정인 짝수와 결론인 모음의 부정인 자음을 확인한다.\n$8$은 짝수이므로 뒷면이 모음인지 확인해야 한다.\nR은 자음이므로 뒷면이 홀수인지 확인해야 한다.\n이는 대우 \"자음이면 홀수\"를 확인하는 것이다.\n$3$은 홀수이므로 원래 명제의 가정에 해당하지 않는다.\nE는 모음이므로 뒷면의 수가 홀수여도 명제를 위반하지 않는다.\n따라서 $8$과 R만 뒤집는다.\n따라서 정답은 ①이다.",
+    "solution": "가정인 짝수와 결론인 모음의 부정인 자음을 확인한다.\n$8$은 짝수이므로 뒷면이 모음인지 확인해야 한다.\nR은 자음이므로 뒷면이 홀수인지 확인해야 한다.\n이는 대우 \"자음이면 홀수\"를 확인하는 것이다.\n$3$은 홀수이므로 원래 명제의 가정에 해당하지 않는다.\nE는 모음이므로 뒷면의 수가 홀수여도 명제를 위반하지 않는다.\n따라서 $8$과 R만 뒤집는다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -499,7 +499,7 @@ window.questionBank = [
       "$-3$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 합집합과 교집합이 같으면 두 집합은 서로 같다.\n항상 $P\\cap Q\\subseteq P\\subseteq P\\cup Q$이므로 주어진 조건에서 $P=Q$이다.\n$P=\\{1\\}$이므로 $x^2+ax+b\\le0$의 해가 $1$ 하나뿐이다.\n따라서 이차식은 $(x-1)^2$이다.\n$x^2+ax+b=x^2-2x+1$에서 $a=-2$, $b=1$이다.\n그러므로 $a-b=-2-1=-3$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "합집합과 교집합이 같으면 두 집합은 서로 같다.\n항상 $P\\cap Q\\subseteq P\\subseteq P\\cup Q$이므로 주어진 조건에서 $P=Q$이다.\n$P=\\{1\\}$이므로 $x^2+ax+b\\le0$의 해가 $1$ 하나뿐이다.\n따라서 이차식은 $(x-1)^2$이다.\n$x^2+ax+b=x^2-2x+1$에서 $a=-2$, $b=1$이다.\n그러므로 $a-b=-2-1=-3$이다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -539,7 +539,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 역함수의 식이 주어졌을 때도 $x,y$를 교환하여 원래 함수를 구한다.\n$y=-2g(3x+1)+5$에서 $x,y$를 바꾼다.\n$x=-2g(3y+1)+5$\n$g(3y+1)=\\dfrac{5-x}{2}$\n$g$의 역함수는 $f$이므로 $3y+1=f\\left(\\dfrac{5-x}{2}\\right)$이다.\n따라서 $y=\\dfrac13f\\left(-\\dfrac12x+\\dfrac52\\right)-\\dfrac13$이다.\n$a=\\dfrac13$, $b=-\\dfrac12$, $c=\\dfrac52$, $d=-\\dfrac13$이다.\n따라서 $a+b+c+d=2$이다.\n따라서 정답은 ③이다.",
+    "solution": "역함수의 식이 주어졌을 때도 $x,y$를 교환하여 원래 함수를 구한다.\n$y=-2g(3x+1)+5$에서 $x,y$를 바꾼다.\n$x=-2g(3y+1)+5$\n$g(3y+1)=\\dfrac{5-x}{2}$\n$g$의 역함수는 $f$이므로 $3y+1=f\\left(\\dfrac{5-x}{2}\\right)$이다.\n따라서 $y=\\dfrac13f\\left(-\\dfrac12x+\\dfrac52\\right)-\\dfrac13$이다.\n$a=\\dfrac13$, $b=-\\dfrac12$, $c=\\dfrac52$, $d=-\\dfrac13$이다.\n따라서 $a+b+c+d=2$이다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -579,7 +579,7 @@ window.questionBank = [
       "$(n+1-q)(n+1+q)=1$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $n(n+2)=(n+1)^2-1$을 이용하여 제곱의 차를 인수분해한다.\n$q^2=n^2+2n$이므로 $(n+1)^2-q^2=1$이다.\n합차 공식에 의하여 $(n+1-q)(n+1+q)=1$이다.\n$q^2<(n+1)^2$이고 $q>0$이므로 $q<n+1$이다.\n따라서 두 인수는 양의 정수이다.\n그러나 $n+1+q\\ge3$이므로 두 양의 정수의 곱이 $1$일 수 없다.\n이 모순으로 처음 가정이 거짓임을 알 수 있다.\n따라서 정답은 ⑤이다.",
+    "solution": "$n(n+2)=(n+1)^2-1$을 이용하여 제곱의 차를 인수분해한다.\n$q^2=n^2+2n$이므로 $(n+1)^2-q^2=1$이다.\n합차 공식에 의하여 $(n+1-q)(n+1+q)=1$이다.\n$q^2<(n+1)^2$이고 $q>0$이므로 $q<n+1$이다.\n따라서 두 인수는 양의 정수이다.\n그러나 $n+1+q\\ge3$이므로 두 양의 정수의 곱이 $1$일 수 없다.\n이 모순으로 처음 가정이 거짓임을 알 수 있다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -620,7 +620,7 @@ window.questionBank = [
       "역함수를 세 번 취하면 항상 원래 함수 $f$와 같다."
     ],
     "answer": "①",
-    "solution": "[키포인트] $f=f^{-1}$은 자기 자신을 두 번 합성하면 항등함수가 된다는 뜻이다.\n$f=f^{-1}$이면 $f\\circ f=f^{-1}\\circ f$이다.\n역함수의 정의에 의하여 모든 실수 $x$에서 $f^{-1}(f(x))=x$이다.\n따라서 $f(f(x))=x$이다.\n반대로 $f=f^{-1}$이라고 해서 $f(x)=x$일 필요는 없다. $f(x)=2-x$가 반례이다.\n$f(x)=2x$이면 $f^{-1}(x)=x/2$이므로 일대일대응이어도 둘은 다를 수 있다.\n역함수를 두 번 취하면 $f$이고, 세 번 취하면 $f^{-1}$이다.\n따라서 정답은 ①이다.",
+    "solution": "$f=f^{-1}$은 자기 자신을 두 번 합성하면 항등함수가 된다는 뜻이다.\n$f=f^{-1}$이면 $f\\circ f=f^{-1}\\circ f$이다.\n역함수의 정의에 의하여 모든 실수 $x$에서 $f^{-1}(f(x))=x$이다.\n따라서 $f(f(x))=x$이다.\n반대로 $f=f^{-1}$이라고 해서 $f(x)=x$일 필요는 없다. $f(x)=2-x$가 반례이다.\n$f(x)=2x$이면 $f^{-1}(x)=x/2$이므로 일대일대응이어도 둘은 다를 수 있다.\n역함수를 두 번 취하면 $f$이고, 세 번 취하면 $f^{-1}$이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -667,7 +667,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 오른쪽 유리함수의 수직 점근선과 두 치역이 이어지는 경계를 확인한다.\n$\\dfrac{2x+1}{x-3}=2+\\dfrac7{x-3}$이다.\n$x=3$이 $x>a$인 구간에 들어가면 안 되므로 $a\\ge3$이다.\n$a>3$이면 유리함수의 함숫값은 $2+7/(a-3)$보다 작다.\n왼쪽 무리함수도 $b$ 이하이므로 전체 치역이 위로 유계가 된다.\n그러므로 $a=3$이어야 한다.\n왼쪽 치역은 $(-\\infty,b]$, 오른쪽 치역은 $(2,\\infty)$이다.\n실수 전체를 덮으려면 $b\\ge2$이어야 한다.\n따라서 $a+b=3+b\\ge5$이고 $a=3,b=2$일 때 성립한다.\n최솟값은 $5$이다.\n따라서 정답은 ①이다.",
+    "solution": "오른쪽 유리함수의 수직 점근선과 두 치역이 이어지는 경계를 확인한다.\n$\\dfrac{2x+1}{x-3}=2+\\dfrac7{x-3}$이다.\n$x=3$이 $x>a$인 구간에 들어가면 안 되므로 $a\\ge3$이다.\n$a>3$이면 유리함수의 함숫값은 $2+7/(a-3)$보다 작다.\n왼쪽 무리함수도 $b$ 이하이므로 전체 치역이 위로 유계가 된다.\n그러므로 $a=3$이어야 한다.\n왼쪽 치역은 $(-\\infty,b]$, 오른쪽 치역은 $(2,\\infty)$이다.\n실수 전체를 덮으려면 $b\\ge2$이어야 한다.\n따라서 $a+b=3+b\\ge5$이고 $a=3,b=2$일 때 성립한다.\n최솟값은 $5$이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -714,7 +714,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 합성하는 순서가 바뀌면 포함 관계의 방향도 달라진다.\n$f:X\\to A$가 일대일대응이므로 $n(A)=4$이다.\n$f^{-1}$의 정의역은 $A$이다.\n$g$는 $Y$ 위의 항등함수이므로 그 치역은 $Y=\\{1,2\\}$이다.\n따라서 $f^{-1}\\circ g$가 존재하려면 $\\{1,2\\}\\subseteq A$이어야 한다.\n$A$의 나머지 두 원소는 $U-\\{1,2\\}=\\{3,4,5,6\\}$에서 고른다.\n그러므로 집합 $A$의 개수는 ${}_4C_2=6$이다.\n따라서 정답은 ④이다.",
+    "solution": "합성하는 순서가 바뀌면 포함 관계의 방향도 달라진다.\n$f:X\\to A$가 일대일대응이므로 $n(A)=4$이다.\n$f^{-1}$의 정의역은 $A$이다.\n$g$는 $Y$ 위의 항등함수이므로 그 치역은 $Y=\\{1,2\\}$이다.\n따라서 $f^{-1}\\circ g$가 존재하려면 $\\{1,2\\}\\subseteq A$이어야 한다.\n$A$의 나머지 두 원소는 $U-\\{1,2\\}=\\{3,4,5,6\\}$에서 고른다.\n그러므로 집합 $A$의 개수는 ${}_4C_2=6$이다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -761,7 +761,7 @@ window.questionBank = [
       "$59$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $A\\subseteq B$의 부정은 $A$의 원소 중 적어도 하나가 $B$에 없다는 뜻이다.\n명제 1의 부정에서 모든 $x\\in A$는 $(x-3)(x-4)\\le0$을 만족한다.\n따라서 $A$는 $\\{3\\},\\{4\\},\\{3,4\\}$ 중 하나이다.\n$A=\\{3\\}$이면 $B$는 $3$을 포함하지 않는 공집합 아닌 부분집합이다.\n따라서 $2^4-1=15$개이다.\n$A=\\{4\\}$일 때도 $15$개이다.\n$A=\\{3,4\\}$일 때, 공집합 아닌 $B$는 전체 $31$개이다.\n이 중 $3,4$를 모두 포함하는 것은 나머지 세 원소를 자유롭게 고르므로 $2^3=8$개이다.\n따라서 조건을 만족하는 것은 $31-8=23$개이다.\n합계는 $15+15+23=53$개이다.\n따라서 정답은 ②이다.",
+    "solution": "$A\\subseteq B$의 부정은 $A$의 원소 중 적어도 하나가 $B$에 없다는 뜻이다.\n명제 1의 부정에서 모든 $x\\in A$는 $(x-3)(x-4)\\le0$을 만족한다.\n따라서 $A$는 $\\{3\\},\\{4\\},\\{3,4\\}$ 중 하나이다.\n$A=\\{3\\}$이면 $B$는 $3$을 포함하지 않는 공집합 아닌 부분집합이다.\n따라서 $2^4-1=15$개이다.\n$A=\\{4\\}$일 때도 $15$개이다.\n$A=\\{3,4\\}$일 때, 공집합 아닌 $B$는 전체 $31$개이다.\n이 중 $3,4$를 모두 포함하는 것은 나머지 세 원소를 자유롭게 고르므로 $2^3=8$개이다.\n따라서 조건을 만족하는 것은 $31-8=23$개이다.\n합계는 $15+15+23=53$개이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -806,7 +806,7 @@ window.questionBank = [
       "$-8$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 모든 점에서 성립하는 하한은 좌표식 $a-4b$의 최솟값이다.\n$t=\\sqrt{a-1}$이라 놓으면 $t\\ge0$, $a=t^2+1$, $b=t+2$이다.\n$a-4b=t^2+1-4(t+2)$\n$=t^2-4t-7=(t-2)^2-11$이다.\n$t=2$에서 최솟값 $-11$이 실제로 성립한다.\n따라서 모든 점에서 $a-4b\\ge k$이려면 $k\\le-11$이어야 한다.\n$k=-11$이면 조건을 만족하므로 최댓값은 $-11$이다.\n따라서 정답은 ②이다.",
+    "solution": "모든 점에서 성립하는 하한은 좌표식 $a-4b$의 최솟값이다.\n$t=\\sqrt{a-1}$이라 놓으면 $t\\ge0$, $a=t^2+1$, $b=t+2$이다.\n$a-4b=t^2+1-4(t+2)$\n$=t^2-4t-7=(t-2)^2-11$이다.\n$t=2$에서 최솟값 $-11$이 실제로 성립한다.\n따라서 모든 점에서 $a-4b\\ge k$이려면 $k\\le-11$이어야 한다.\n$k=-11$이면 조건을 만족하므로 최댓값은 $-11$이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -849,7 +849,7 @@ window.questionBank = [
     "content": "[서·논술형 1] 무리함수 $y=\\sqrt{x+1}$의 그래프와 직선 $y=kx+1$이 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]",
     "choices": [],
     "answer": "$0<k<\\dfrac12\\text{ 또는 }\\dfrac12<k\\le1$",
-    "solution": "[키포인트] 두 그래프의 공통점 하나가 고정되어 있으므로 치환 후 다른 근의 범위를 확인한다.\n$t=\\sqrt{x+1}$라 놓으면 $t\\ge0$이고 $x=t^2-1$이다.\n교점에서 $t=k(t^2-1)+1$이다.\n$kt^2-t+1-k=0$\n인수분해하면 $(t-1)(kt+k-1)=0$이다.\n$k=0$이면 $t=1$ 하나뿐이므로 제외한다.\n$k\\ne0$일 때 다른 근은 $t=\\dfrac{1-k}{k}$이다.\n이 근이 $0$ 이상이려면 $0<k\\le1$이어야 한다.\n또 $\\dfrac{1-k}{k}=1$이면 두 근이 같으므로 $k=\\dfrac12$는 제외한다.\n$k=1$에서는 $t=1,0$으로 서로 다른 두 교점이 있다.\n따라서 범위는 $0<k<\\dfrac12$ 또는 $\\dfrac12<k\\le1$이다.",
+    "solution": "두 그래프의 공통점 하나가 고정되어 있으므로 치환 후 다른 근의 범위를 확인한다.\n$t=\\sqrt{x+1}$라 놓으면 $t\\ge0$이고 $x=t^2-1$이다.\n교점에서 $t=k(t^2-1)+1$이다.\n$kt^2-t+1-k=0$\n인수분해하면 $(t-1)(kt+k-1)=0$이다.\n$k=0$이면 $t=1$ 하나뿐이므로 제외한다.\n$k\\ne0$일 때 다른 근은 $t=\\dfrac{1-k}{k}$이다.\n이 근이 $0$ 이상이려면 $0<k\\le1$이어야 한다.\n또 $\\dfrac{1-k}{k}=1$이면 두 근이 같으므로 $k=\\dfrac12$는 제외한다.\n$k=1$에서는 $t=1,0$으로 서로 다른 두 교점이 있다.\n따라서 범위는 $0<k<\\dfrac12$ 또는 $\\dfrac12<k\\le1$이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -887,7 +887,7 @@ window.questionBank = [
     "content": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x-a)(x+2a)\\le0$, $q:|x-1|\\le3$이 있다. $p$가 $q$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오. [7점]",
     "choices": [],
     "answer": "$-2\\le a\\le1$",
-    "solution": "[키포인트] 충분조건 $p\\Rightarrow q$는 진리집합의 포함 관계 $P\\subseteq Q$를 뜻한다.\n$|x-1|\\le3$에서 $-3\\le x-1\\le3$이다.\n따라서 $Q=[-2,4]$이다.\n(1) $a>0$이면 $P=[-2a,a]$이다.\n$P\\subseteq[-2,4]$의 조건은 $-2\\le-2a$, $a\\le4$이다.\n즉 $a\\le1$, $a\\le4$이므로 $0<a\\le1$이다.\n(2) $a=0$이면 $P=\\{0\\}$이므로 성립한다.\n(3) $a<0$이면 $P=[a,-2a]$이다.\n포함 조건은 $-2\\le a$, $-2a\\le4$이고 두 식 모두 $a\\ge-2$이다.\n따라서 $-2\\le a<0$이다.\n합하면 구하는 범위는 $-2\\le a\\le1$이다.",
+    "solution": "충분조건 $p\\Rightarrow q$는 진리집합의 포함 관계 $P\\subseteq Q$를 뜻한다.\n$|x-1|\\le3$에서 $-3\\le x-1\\le3$이다.\n따라서 $Q=[-2,4]$이다.\n(1) $a>0$이면 $P=[-2a,a]$이다.\n$P\\subseteq[-2,4]$의 조건은 $-2\\le-2a$, $a\\le4$이다.\n즉 $a\\le1$, $a\\le4$이므로 $0<a\\le1$이다.\n(2) $a=0$이면 $P=\\{0\\}$이므로 성립한다.\n(3) $a<0$이면 $P=[a,-2a]$이다.\n포함 조건은 $-2\\le a$, $-2a\\le4$이고 두 식 모두 $a\\ge-2$이다.\n따라서 $-2\\le a<0$이다.\n합하면 구하는 범위는 $-2\\le a\\le1$이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -932,7 +932,7 @@ window.questionBank = [
     "content": "[서·논술형 3] $x>0$에서 함수 $h$를\n$h(x)=\\begin{cases}\\dfrac12(x-5)^2+2&(0<x<5)\\\\4-\\dfrac{12}{x+1}&(x\\ge5)\\end{cases}$\n로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))=n-2h(x)$의 서로 다른 실근의 개수를 $A(n)$이라 할 때, $A(n+1)-A(n)<0$을 만족하는 $n$의 최솟값을 구하는 과정을 서술하시오. [8점]",
     "choices": [],
     "answer": "$10$",
-    "solution": "[키포인트] 치환 후 방정식의 근 개수와 원래 변수로 돌아갈 때의 원상 개수를 구별한다.\n(1) $t=h(x)$의 범위와 원상 개수\n$0<x<5$인 가지의 치역은 $(2,29/2)$이고 각 값의 원상은 하나이다.\n$x\\ge5$인 가지의 치역은 $[2,4)$이고 각 값의 원상은 하나이다.\n따라서 $2\\le t<29/2$이다.\n$t=2$의 원상은 한 개, $2<t<4$의 원상은 두 개, $4\\le t<29/2$의 원상은 한 개이다.\n(2) 방정식의 변환\n주어진 식은 $h(t)+2t=n$이 된다.\n$2\\le t<5$이면\n$h(t)+2t=\\dfrac12(t-5)^2+2+2t=\\dfrac12(t-3)^2+10\\ge10$이다.\n$5\\le t<29/2$이면 $h(t)\\ge2$이므로 $h(t)+2t\\ge12$이다.\n따라서 $n=1,\\ldots,9$에서는 실근이 없다.\n(3) $n=10$일 때\n첫 구간에서 $t=3$이고 둘째 구간에는 해가 없다.\n$2<3<4$이므로 $A(10)=2$이다.\n(4) $n=11$일 때\n$\\dfrac12(t-3)^2+10=11$에서 $t=3\\pm\\sqrt2$이다.\n$3-\\sqrt2<2$이므로 이 값은 허용되지 않는다.\n$4<3+\\sqrt2<5$이므로 이 값만 가능하며 그 원상은 한 개이다.\n둘째 구간에는 해가 없으므로 $A(11)=1$이다.\n(5) 최솟값\n$n\\le8$에서는 연속한 두 개수가 모두 $0$이다.\n$n=9$에서는 $A(10)-A(9)=2>0$이다.\n$n=10$에서는 $A(11)-A(10)=-1<0$이다.\n따라서 구하는 최솟값은 $10$이다.",
+    "solution": "치환 후 방정식의 근 개수와 원래 변수로 돌아갈 때의 원상 개수를 구별한다.\n(1) $t=h(x)$의 범위와 원상 개수\n$0<x<5$인 가지의 치역은 $(2,29/2)$이고 각 값의 원상은 하나이다.\n$x\\ge5$인 가지의 치역은 $[2,4)$이고 각 값의 원상은 하나이다.\n따라서 $2\\le t<29/2$이다.\n$t=2$의 원상은 한 개, $2<t<4$의 원상은 두 개, $4\\le t<29/2$의 원상은 한 개이다.\n(2) 방정식의 변환\n주어진 식은 $h(t)+2t=n$이 된다.\n$2\\le t<5$이면\n$h(t)+2t=\\dfrac12(t-5)^2+2+2t=\\dfrac12(t-3)^2+10\\ge10$이다.\n$5\\le t<29/2$이면 $h(t)\\ge2$이므로 $h(t)+2t\\ge12$이다.\n따라서 $n=1,\\ldots,9$에서는 실근이 없다.\n(3) $n=10$일 때\n첫 구간에서 $t=3$이고 둘째 구간에는 해가 없다.\n$2<3<4$이므로 $A(10)=2$이다.\n(4) $n=11$일 때\n$\\dfrac12(t-3)^2+10=11$에서 $t=3\\pm\\sqrt2$이다.\n$3-\\sqrt2<2$이므로 이 값은 허용되지 않는다.\n$4<3+\\sqrt2<5$이므로 이 값만 가능하며 그 원상은 한 개이다.\n둘째 구간에는 해가 없으므로 $A(11)=1$이다.\n(5) 최솟값\n$n\\le8$에서는 연속한 두 개수가 모두 $0$이다.\n$n=9$에서는 $A(10)-A(9)=2>0$이다.\n$n=10$에서는 $A(11)-A(10)=-1<0$이다.\n따라서 구하는 최솟값은 $10$이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",

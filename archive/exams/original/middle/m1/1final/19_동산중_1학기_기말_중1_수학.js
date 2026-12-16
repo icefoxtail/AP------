@@ -33,8 +33,8 @@ window.examData = {
         "상수항은 $1$이다.",
         "위 다항식의 항은 $\\frac{1}{2}x^2$, $-3x$, $1$이다."
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "일차항은 $-3x$이므로 그 계수는 부호를 포함한 $-3$이다."
     },
     {
       "id": "Q02",
@@ -49,8 +49,8 @@ window.examData = {
         "4",
         "5"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "$a=3$, $b=-2$, $c=1$이므로 $a+b+c=3-2+1=2$이다."
     },
     {
       "id": "Q03",
@@ -65,8 +65,8 @@ window.examData = {
         "$3x+2y+100$",
         "$4x+2y+100$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "형광펜은 $3x$원, 수첩은 $2y$원, 색지는 $200$원이다. 합하면 $(3x+2y+200)$원이다."
     },
     {
       "id": "Q04",
@@ -81,8 +81,8 @@ window.examData = {
         "$\\frac{2}{3}x-1$",
         "$\\frac{4}{3}x+3$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "각 항을 나누면 $2x+4-(\\dfrac23x+3)=\\dfrac43x+1$이다."
     },
     {
       "id": "Q05",
@@ -97,8 +97,8 @@ window.examData = {
         "$3(x-1)-3=3(x-2)$",
         "$x+5=3x+4$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①, ④",
+      "solution": "①은 양변이 $2x+2$이고, ④는 양변이 $3x-6$이다. 둘 다 모든 $x$에서 성립하고 나머지는 특정한 값에서만 성립한다."
     },
     {
       "id": "Q06",
@@ -113,15 +113,15 @@ window.examData = {
         "$x-1=3x$",
         "$4x+1=3x$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "⑤에 $x=-1$을 대입하면 좌변은 $4(-1)+1=-3$, 우변도 $3(-1)=-3$이다."
     },
     {
       "id": "Q07",
       "number": 7,
       "type": "CHOICE",
       "score": 3,
-      "question": "등식의 성질을 이용하여 다음 방정식을 풀 때, ( )에 맞는 내용을 차례대로 쓴 것은? (3점)\n<div class=\"boxed-content\">\n$$\\frac{1}{3}x+1=4$$\n$$\\frac{1}{3}x+1+( \\quad )=4+( \\quad )$$\n$$\\frac{1}{3}x=3$$\n$$\\frac{1}{3}x \\times ( \\quad )=3 \\times ( \\quad )$$\n$$x=9$$\n</div>",
+      "question": "등식의 성질을 이용하여 다음 방정식을 풀 때, 각 줄의 두 괄호에 공통으로 들어갈 수를 차례대로 쓴 것은? (3점)\n<div class=\"boxed-content\">\n$$\\frac{1}{3}x+1=4$$\n$$\\frac{1}{3}x+1+( \\quad )=4+( \\quad )$$\n$$\\frac{1}{3}x=3$$\n$$\\frac{1}{3}x \\times ( \\quad )=3 \\times ( \\quad )$$\n$$x=9$$\n</div>",
       "choices": [
         "$-1$, $3$",
         "$-1$, $-3$",
@@ -129,8 +129,8 @@ window.examData = {
         "$2$, $-3$",
         "$2$, $3$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "양변에 $-1$을 더하면 $\\dfrac13x=3$이다. 이어서 양변에 $3$을 곱하면 $x=9$이다."
     },
     {
       "id": "Q08",
@@ -145,8 +145,8 @@ window.examData = {
         "$x=4$",
         "$x=5$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "$3x-9=-x+3$에서 $4x=12$이므로 $x=3$이다."
     },
     {
       "id": "Q09",
@@ -161,8 +161,8 @@ window.examData = {
         "$x=-2$",
         "$x=-3$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "양변에 $15$를 곱하면 $6x+18=-5x+40$이다. $11x=22$에서 $x=2$이다."
     },
     {
       "id": "Q10",
@@ -177,8 +177,8 @@ window.examData = {
         "8마리",
         "12마리"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "물고기 수를 두 가지로 나타내면 $3x+1=4x-5$이다. 따라서 펭귄은 $x=6$마리이다."
     },
     {
       "id": "Q11",
@@ -193,8 +193,8 @@ window.examData = {
         "$4\\text{ km}$",
         "$5\\text{ km}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "편도 거리를 $x\\,\\mathrm{km}$라 하면 $\\dfrac x2+x=\\dfrac32$이다. 양변에 $2$를 곱하면 $3x=3$이므로 편도 거리는 $1\\,\\mathrm{km}$이다."
     },
     {
       "id": "Q12",
@@ -209,8 +209,8 @@ window.examData = {
         "15세",
         "17세"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "가운데 형제의 나이를 $x$세라 하면 $(x-2)+x+(x+2)=39$이다. $x=13$이므로 형은 $15$세이다."
     },
     {
       "id": "Q13",
@@ -225,8 +225,8 @@ window.examData = {
         "$\\frac{x}{3}-\\frac{1}{6}=\\frac{5}{12}x$",
         "$0.6-\\frac{1}{2}(x-1)=0$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "차례대로 풀면 $5,-\\dfrac{10}3,1,-2,\\dfrac{11}5$이다. 이 중 $-\\dfrac{10}3<-2$이므로 가장 작은 해는 ②이다."
     },
     {
       "id": "Q14",
@@ -241,8 +241,8 @@ window.examData = {
         "$80\\text{ g}$",
         "$90\\text{ g}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "양쪽 접시에서 공을 두 개씩 빼면 왼쪽에 공 두 개와 $15\\,\\mathrm g$짜리 추 두 개가 남는다. 따라서 공 두 개는 $100-15\\times2=70\\,\\mathrm g$이다."
     },
     {
       "id": "Q15",
@@ -257,8 +257,8 @@ window.examData = {
         "$D(-3, 2)$",
         "원점$(1, 1)$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "$B$는 $y$축 위에서 원점보다 한 칸 위에 있으므로 $(0,1)$이다. 다른 점은 $A(-3,2)$, $C(4,3)$, $D(3,-2)$이다."
     },
     {
       "id": "Q16",
@@ -273,15 +273,15 @@ window.examData = {
         "$y=x+1$이다.",
         "압정의 개수는 공고문의 개수와 같다."
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "처음 한 장은 압정 두 개가 필요하고, 한 장을 이을 때마다 한 개씩 늘어난다. 따라서 $y=x+1$로 압정이 한 개 더 많다."
     },
     {
       "id": "Q17",
       "number": 17,
       "type": "CHOICE",
       "score": 3,
-      "question": "오른쪽은 일정한 속력으로 달리던 오토바이가 브레이크를 밟아 서서히 정지하는 것을 나타낸 그래프이다. $x$초일 때의 오토바이의 속력을 $y\\text{ m/s}$라 할 때 속력이 감소하기 시작할 때는 몇 초 부터인가? (3점)<br><img src=\"assets/images/19_동산중_1학기_기말_중1_수학/q17.png\" alt=\"q17\">",
+      "question": "오른쪽은 일정한 속력으로 달리던 오토바이가 브레이크를 밟아 서서히 정지하는 것을 나타낸 그래프이다. $x$초일 때의 오토바이의 속력을 $y\\text{ m/s}$라 할 때 속력이 감소하기 시작할 때는 몇 초 부터인가? (3점)<br><img style=\"clip-path:inset(0 0 43% 0)\" src=\"assets/images/19_동산중_1학기_기말_중1_수학/q17.png\" alt=\"q17\">",
       "choices": [
         "5초",
         "10초",
@@ -289,8 +289,8 @@ window.examData = {
         "20초",
         "25초"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "속력이 $20\\,\\mathrm{m/s}$로 일정하다가 그래프가 오른쪽 아래로 꺾이는 지점은 $x=5$이다. 따라서 5초부터 감소한다."
     },
     {
       "id": "Q18",
@@ -305,8 +305,8 @@ window.examData = {
         "ㄱ, ㄷ, ㅁ",
         "ㄴ, ㅁ"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "제1사분면에서는 $x>0$, $y>0$이다. $x$가 양수일 때 $y$도 양수인 식은 ㄱ, ㄷ, ㄹ이다."
     },
     {
       "id": "Q19",
@@ -321,8 +321,8 @@ window.examData = {
         "50초",
         "100초"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "$y=0.5x$에 $y=10$을 대입하면 $0.5x=10$이다. 따라서 $x=20$초이다."
     },
     {
       "id": "Q20",
@@ -337,15 +337,15 @@ window.examData = {
         "6시부터 15시",
         "15시부터 24시"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "시간이 지날수록 그래프가 올라가는 구간은 기온이 가장 낮은 6시부터 가장 높은 15시까지이다."
     },
     {
       "id": "Q21",
       "number": 21,
       "type": "CHOICE",
       "score": 4,
-      "question": "$y=ax (a \\neq 0)$의 그래프가 다음과 같을 때, $a$는? (4점)<br><img src=\"assets/images/19_동산중_1학기_기말_중1_수학/q21.png\" alt=\"q21\">",
+      "question": "$y=ax (a \\neq 0)$의 그래프가 다음과 같을 때, $a$는? (4점)<br><img style=\"clip-path:inset(0 0 18% 0)\" src=\"assets/images/19_동산중_1학기_기말_중1_수학/q21.png\" alt=\"q21\">",
       "choices": [
         "$a=-3$",
         "$a=-2$",
@@ -353,8 +353,8 @@ window.examData = {
         "$a=1$",
         "$a=3$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "직선이 $(1,-1)$을 지나므로 $-1=a\\times1$에서 $a=-1$이다."
     },
     {
       "id": "Q22",
@@ -363,8 +363,8 @@ window.examData = {
       "score": 4,
       "question": "22. (서술형 1) (4점)<br>일차방정식 $2(5x-2)=6x-12$를 푸시오.",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "$x=-2$",
+      "solution": "괄호를 풀면 $10x-4=6x-12$이다. $4x=-8$에서 $x=-2$이다."
     },
     {
       "id": "Q23",
@@ -373,8 +373,8 @@ window.examData = {
       "score": 5,
       "question": "23. (서술형 2) (5점)<br>김홍도의 &lt;씨름&gt;은 가로의 길이가 세로의 길이보다 $4\\text{ cm}$ 더 짧은 직사각형 모양의 그림이다. 이 그림의 둘레의 길이가 $100\\text{ cm}$일 때, 가로의 길이를 구하시오.<br><img src=\"assets/images/19_동산중_1학기_기말_중1_수학/q23.png\" alt=\"q23\"><br>(1) 둘레의 길이를 구하는 식을 구하면? (2점)<br>(2) 가로의 길이를 구하면? (3점)",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) $2\\{x+(x+4)\\}=100$ (2) $23\\,\\mathrm{cm}$",
+      "solution": "가로를 $x\\,\\mathrm{cm}$라 하면 세로는 $(x+4)\\,\\mathrm{cm}$이다. 둘레가 $100\\,\\mathrm{cm}$이므로 $2\\{x+(x+4)\\}=100$이다. $4x+8=100$을 풀면 $x=23$이다."
     },
     {
       "id": "Q24",
@@ -383,18 +383,18 @@ window.examData = {
       "score": 5,
       "question": "24. (서술형 3) (5점)<br>다음 두 일차방정식의 해가 같을 때, $a$의 값은?<br>\n<div class=\"boxed-content\">\n$$x+1=3x-5, \\quad ax+1=2-2x$$\n</div><br>\n(1) $x$를 구하면? (2점)<br>\n(2) $a$의 값은? (3점)",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) $x=3$ (2) $a=-\\dfrac53$",
+      "solution": "첫째 식에서 $2x=6$이므로 $x=3$이다. 둘째 식에 대입하면 $3a+1=2-6$이므로 $3a=-5$에서 $a=-\\dfrac53$이다."
     },
     {
       "id": "Q25",
       "number": 25,
       "type": "SUBJECTIVE",
       "score": 6,
-      "question": "25. (서술형 4) (6점)<br>오른쪽은 주파수와 파장 사이의 관계를 나타낸 그래프이다. 물음에 답하시오.<br><img src=\"assets/images/19_동산중_1학기_기말_중1_수학/q25.png\" alt=\"q25\"><br>(1) 파장이 $10\\text{ m}$일 때의 주파수를 구하시오. (2점)<br>(2) 주파수가 $60\\text{ MHz}$일 때의 파장을 구하시오. (2점)<br>(3) 주파수가 $x\\text{ MHz}$일 때의 파장이 $y\\text{ m}$라 할 때, $x$와 $y$ 사이의 관계를 나타내는 식을 구하시오. (2점)",
+      "question": "25. (서술형 4) (6점)<br>오른쪽은 주파수와 파장 사이의 관계를 나타낸 그래프이다. 물음에 답하시오.<br><img style=\"clip-path:inset(0 0 9% 0)\" src=\"assets/images/19_동산중_1학기_기말_중1_수학/q25.png\" alt=\"q25\"><br>(1) 파장이 $10\\text{ m}$일 때의 주파수를 구하시오. (2점)<br>(2) 주파수가 $60\\text{ MHz}$일 때의 파장을 구하시오. (2점)<br>(3) 주파수가 $x\\text{ MHz}$일 때의 파장이 $y\\text{ m}$라 할 때, $x$와 $y$ 사이의 관계를 나타내는 식을 구하시오. (2점)",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) $30\\,\\mathrm{MHz}$ (2) $5\\,\\mathrm{m}$ (3) $y=\\dfrac{300}x$",
+      "solution": "그래프에서 $y=10$일 때 $x=30$, $x=60$일 때 $y=5$이다. 주파수와 파장은 반비례하고 $30\\times10=60\\times5=300$이므로 $y=\\dfrac{300}x$이다."
     }
   ]
 };

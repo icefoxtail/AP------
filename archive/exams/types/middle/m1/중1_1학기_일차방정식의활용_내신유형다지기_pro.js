@@ -238,7 +238,7 @@ window.questionBank = [
   },
   {
     "id": 7,
-    "displayNo": 650,
+    "displayNo": "650-1",
     "questionType": "서술형",
     "layoutTag": "grid",
     "tags": [
@@ -284,7 +284,7 @@ window.questionBank = [
   },
   {
     "id": 8,
-    "displayNo": 650,
+    "displayNo": "650-2",
     "questionType": "서술형",
     "layoutTag": "grid",
     "tags": [
@@ -664,7 +664,7 @@ window.questionBank = [
   },
   {
     "id": 17,
-    "displayNo": 659,
+    "displayNo": "659-1",
     "questionType": "서술형",
     "layoutTag": "grid",
     "tags": [
@@ -709,7 +709,7 @@ window.questionBank = [
   },
   {
     "id": 18,
-    "displayNo": 659,
+    "displayNo": "659-2",
     "questionType": "서술형",
     "layoutTag": "grid",
     "tags": [
@@ -954,7 +954,7 @@ window.questionBank = [
   },
   {
     "id": 24,
-    "displayNo": 665,
+    "displayNo": "665-1",
     "questionType": "서술형",
     "layoutTag": "grid",
     "tags": [
@@ -1000,7 +1000,7 @@ window.questionBank = [
   },
   {
     "id": 25,
-    "displayNo": 665,
+    "displayNo": "665-2",
     "questionType": "객관식",
     "layoutTag": "grid",
     "tags": [

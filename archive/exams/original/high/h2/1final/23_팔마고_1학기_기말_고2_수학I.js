@@ -22,7 +22,7 @@ window.questionBank = [
       "$\\dfrac{4\\pi}{3}\\le x\\le \\dfrac{5\\pi}{3}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $\\cos x=-\\dfrac12$가 되는 두 각을 먼저 찾고, 코사인값이 그 이하가 되는 구간을 잡는다.\n조건 정리: $0\\le x<2\\pi$에서 $\\cos x=-\\dfrac12$가 되는 값은 $x=\\dfrac{2\\pi}{3},\\dfrac{4\\pi}{3}$이다.\n풀이 방향: 단위원에서 코사인값은 $x$좌표이므로 $-\\dfrac12$ 이하인 부분은 왼쪽 반평면의 해당 호이다.\n정석 풀이: $\\cos x\\le -\\dfrac12$이므로 해는 두 기준각 사이의 구간이다. 따라서 $\\dfrac{2\\pi}{3}\\le x\\le \\dfrac{4\\pi}{3}$이다.\n따라서 정답은 ④이다.",
+    "solution": "$\\cos x=-\\dfrac12$가 되는 두 각을 먼저 찾고, 코사인값이 그 이하가 되는 구간을 잡는다.\n$0\\le x<2\\pi$에서 $\\cos x=-\\dfrac12$가 되는 값은 $x=\\dfrac{2\\pi}{3},\\dfrac{4\\pi}{3}$이다.\n단위원에서 코사인값은 $x$좌표이므로 $-\\dfrac12$ 이하인 부분은 왼쪽 반평면의 해당 호이다.\n$\\cos x\\le -\\dfrac12$이므로 해는 두 기준각 사이의 구간이다. 따라서 $\\dfrac{2\\pi}{3}\\le x\\le \\dfrac{4\\pi}{3}$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_INEQUALITY",
     "subUnit": "삼각부등식",
     "subUnitConfidence": "rule_inferred",
@@ -54,7 +54,7 @@ window.questionBank = [
       "8"
     ],
     "answer": "②",
-    "solution": "[키포인트] 등비수열에서는 떨어진 두 항의 비로 공비의 거듭제곱을 구한다.\n조건 정리: $a_5=a_2r^3$이고 $a_2=6$, $a_5=48$이다.\n풀이 방향: $a_5/a_2$를 이용해 $r^3$을 먼저 구한다.\n정석 풀이: $48=6r^3$이므로 $r^3=8$이다. 따라서 $r=2$이다.\n따라서 정답은 ②이다.",
+    "solution": "등비수열에서는 떨어진 두 항의 비로 공비의 거듭제곱을 구한다.\n$a_5=a_2r^3$이고 $a_2=6$, $a_5=48$이다.\n$a_5/a_2$를 이용해 $r^3$을 먼저 구한다.\n$48=6r^3$이므로 $r^3=8$이다. 따라서 $r=2$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "subUnit": "등비수열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -82,7 +82,7 @@ window.questionBank = [
       "35"
     ],
     "answer": "①",
-    "solution": "[키포인트] 합 기호의 선형성을 이용해 주어진 합으로 나눈다.\n조건 정리: $\\sum a_k=5$, $\\sum b_k=10$, 항의 개수는 10개이다.\n풀이 방향: $\\sum(3a_k+2b_k-1)=3\\sum a_k+2\\sum b_k-\\sum1$로 계산한다.\n정석 풀이: $3\\sum_{k=1}^{10}a_k+2\\sum_{k=1}^{10}b_k-\\sum_{k=1}^{10}1=3\\cdot5+2\\cdot10-10=25$이다.\n따라서 정답은 ①이다.",
+    "solution": "합 기호의 선형성을 이용해 주어진 합으로 나눈다.\n$\\sum a_k=5$, $\\sum b_k=10$, 항의 개수는 10개이다.\n$\\sum(3a_k+2b_k-1)=3\\sum a_k+2\\sum b_k-\\sum1$로 계산한다.\n$3\\sum_{k=1}^{10}a_k+2\\sum_{k=1}^{10}b_k-\\sum_{k=1}^{10}1=3\\cdot5+2\\cdot10-10=25$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
     "subUnitConfidence": "rule_inferred",
@@ -110,7 +110,7 @@ window.questionBank = [
       "$12\\sqrt{3}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 외접원의 반지름과 변의 길이는 사인법칙 $a=2R\\sin A$로 연결된다.\n조건 정리: 외접원의 반지름은 $R=6$이고, 가장 큰 각은 $A=120^\\circ$이다.\n풀이 방향: 가장 긴 변은 가장 큰 각 $A$의 대변이다.\n정석 풀이: $a=2R\\sin A=2\\cdot6\\cdot\\sin120^\\circ=12\\cdot\\dfrac{\\sqrt3}{2}=6\\sqrt3$이다.\n따라서 정답은 ③이다.",
+    "solution": "외접원의 반지름과 변의 길이는 사인법칙 $a=2R\\sin A$로 연결된다.\n외접원의 반지름은 $R=6$이고, 가장 큰 각은 $A=120^\\circ$이다.\n가장 긴 변은 가장 큰 각 $A$의 대변이다.\n$a=2R\\sin A=2\\cdot6\\cdot\\sin120^\\circ=12\\cdot\\dfrac{\\sqrt3}{2}=6\\sqrt3$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
     "subUnitConfidence": "rule_inferred",
@@ -142,7 +142,7 @@ window.questionBank = [
       "32"
     ],
     "answer": "④",
-    "solution": "[키포인트] 세 수가 등차수열이면 가운데 항은 양끝 항의 평균이다.\n조건 정리: $\\alpha+\\beta=6$, $\\alpha\\beta=2$이다.\n풀이 방향: $k=\\dfrac{\\alpha^2+\\beta^2}{2}$를 구한다.\n정석 풀이: $\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=6^2-2\\cdot2=32$이다. 따라서 $k=\\dfrac{32}{2}=16$이다.\n따라서 정답은 ④이다.",
+    "solution": "세 수가 등차수열이면 가운데 항은 양끝 항의 평균이다.\n$\\alpha+\\beta=6$, $\\alpha\\beta=2$이다.\n$k=\\dfrac{\\alpha^2+\\beta^2}{2}$를 구한다.\n$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=6^2-2\\cdot2=32$이다. 따라서 $k=\\dfrac{32}{2}=16$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -170,7 +170,7 @@ window.questionBank = [
       "2"
     ],
     "answer": "①",
-    "solution": "[키포인트] 코사인법칙으로 한 변을 구한 뒤 넓이 공식을 적용한다.\n조건 정리: $b=\\sqrt5$, $c=\\sqrt2$, $B=135^\\circ$이다.\n풀이 방향: $b^2=a^2+c^2-2ac\\cos B$에서 $a$를 먼저 구한다.\n정석 풀이: $5=a^2+2-2a\\sqrt2\\cos135^\\circ=a^2+2+2a$이므로 $a^2+2a-3=0$이다. 양수인 해는 $a=1$이다. 넓이는 $\\dfrac12ac\\sin B=\\dfrac12\\cdot1\\cdot\\sqrt2\\cdot\\dfrac{\\sqrt2}{2}=\\dfrac12$이다.\n따라서 정답은 ①이다.",
+    "solution": "코사인법칙으로 한 변을 구한 뒤 넓이 공식을 적용한다.\n$b=\\sqrt5$, $c=\\sqrt2$, $B=135^\\circ$이다.\n$b^2=a^2+c^2-2ac\\cos B$에서 $a$를 먼저 구한다.\n$5=a^2+2-2a\\sqrt2\\cos135^\\circ=a^2+2+2a$이므로 $a^2+2a-3=0$이다. 양수인 해는 $a=1$이다. 넓이는 $\\dfrac12ac\\sin B=\\dfrac12\\cdot1\\cdot\\sqrt2\\cdot\\dfrac{\\sqrt2}{2}=\\dfrac12$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_DEFINITION",
     "subUnit": "삼각함수의 뜻과 값",
     "subUnitConfidence": "rule_inferred",
@@ -230,7 +230,7 @@ window.questionBank = [
       "120"
     ],
     "answer": "③",
-    "solution": "[키포인트] 등차수열의 공차를 구한 뒤 각 항의 부호를 확인한다.\n조건 정리: $a_8-a_3=5d=-20$이므로 공차는 $d=-4$이다.\n풀이 방향: $a_1$부터 $a_{10}$까지 구하고 절댓값을 합한다.\n정석 풀이: $a_3=a_1+2d=7$이므로 $a_1=15$이다. 따라서 항은 $15,11,7,3,-1,-5,-9,-13,-17,-21$이다. 절댓값의 합은 $15+11+7+3+1+5+9+13+17+21=102$이다.\n따라서 정답은 ③이다.",
+    "solution": "등차수열의 공차를 구한 뒤 각 항의 부호를 확인한다.\n$a_8-a_3=5d=-20$이므로 공차는 $d=-4$이다.\n$a_1$부터 $a_{10}$까지 구하고 절댓값을 합한다.\n$a_3=a_1+2d=7$이므로 $a_1=15$이다. 따라서 항은 $15,11,7,3,-1,-5,-9,-13,-17,-21$이다. 절댓값의 합은 $15+11+7+3+1+5+9+13+17+21=102$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -258,7 +258,7 @@ window.questionBank = [
       "$\\pi$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 이차방정식이 실근을 갖지 않으려면 판별식이 음수여야 한다.\n조건 정리: 판별식은 $(4\\cos\\theta)^2-4\\cdot6\\sin\\theta$이다.\n풀이 방향: 판별식 부등식을 $\\sin\\theta$에 대한 부등식으로 바꾼다.\n정석 풀이: $16\\cos^2\\theta-24\\sin\\theta<0$이므로 $2\\cos^2\\theta<3\\sin\\theta$이다. $\\cos^2\\theta=1-\\sin^2\\theta$를 대입하면 $2(1-\\sin^2\\theta)<3\\sin\\theta$, 즉 $2\\sin^2\\theta+3\\sin\\theta-2>0$이다. 따라서 $(2\\sin\\theta-1)(\\sin\\theta+2)>0$이고, $\\sin\\theta>\\dfrac12$이다. 그러므로 $\\dfrac{\\pi}{6}<\\theta<\\dfrac{5\\pi}{6}$이다. 따라서 $\\alpha+\\beta=\\pi$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "이차방정식이 실근을 갖지 않으려면 판별식이 음수여야 한다.\n판별식은 $(4\\cos\\theta)^2-4\\cdot6\\sin\\theta$이다.\n판별식 부등식을 $\\sin\\theta$에 대한 부등식으로 바꾼다.\n$16\\cos^2\\theta-24\\sin\\theta<0$이므로 $2\\cos^2\\theta<3\\sin\\theta$이다. $\\cos^2\\theta=1-\\sin^2\\theta$를 대입하면 $2(1-\\sin^2\\theta)<3\\sin\\theta$, 즉 $2\\sin^2\\theta+3\\sin\\theta-2>0$이다. 따라서 $(2\\sin\\theta-1)(\\sin\\theta+2)>0$이고, $\\sin\\theta>\\dfrac12$이다. 그러므로 $\\dfrac{\\pi}{6}<\\theta<\\dfrac{5\\pi}{6}$이다. 따라서 $\\alpha+\\beta=\\pi$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_INEQUALITY",
     "subUnit": "삼각부등식",
     "subUnitConfidence": "rule_inferred",
@@ -286,7 +286,7 @@ window.questionBank = [
       "7"
     ],
     "answer": "③",
-    "solution": "[키포인트] 짝수 번째 항의 합과 홀수 번째 항의 합의 비가 공비 $r$이 된다.\n조건 정리: $a_n=3r^{n-1}$이고, (나)의 각 항은 (가)의 대응 항에 $r$을 곱한 값이다.\n풀이 방향: 두 조건의 합의 비로 $r$을 구하고, 다시 (가)에 대입하여 $k$를 구한다.\n정석 풀이: $\\dfrac{a_2+a_4+\\cdots+a_{2k}}{a_1+a_3+\\cdots+a_{2k-1}}=r$이므로 $r=\\dfrac{126}{63}=2$이다. (가)에 대입하면 $3(1+4+\\cdots+4^{k-1})=63$이다. 따라서 $1+4+\\cdots+4^{k-1}=21$이고, $\\dfrac{4^k-1}{3}=21$이므로 $4^k=64$이다. 따라서 $k=3$이고 $r+k=5$이다.\n따라서 정답은 ③이다.",
+    "solution": "짝수 번째 항의 합과 홀수 번째 항의 합의 비가 공비 $r$이 된다.\n$a_n=3r^{n-1}$이고, (나)의 각 항은 (가)의 대응 항에 $r$을 곱한 값이다.\n두 조건의 합의 비로 $r$을 구하고, 다시 (가)에 대입하여 $k$를 구한다.\n$\\dfrac{a_2+a_4+\\cdots+a_{2k}}{a_1+a_3+\\cdots+a_{2k-1}}=r$이므로 $r=\\dfrac{126}{63}=2$이다. (가)에 대입하면 $3(1+4+\\cdots+4^{k-1})=63$이다. 따라서 $1+4+\\cdots+4^{k-1}=21$이고, $\\dfrac{4^k-1}{3}=21$이므로 $4^k=64$이다. 따라서 $k=3$이고 $r+k=5$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "subUnit": "등비수열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -314,7 +314,7 @@ window.questionBank = [
       "4356"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 같은 $k^2$ 항이 전체 합에서 몇 번 등장하는지 세면 된다.\n조건 정리: $k^2$은 시작 인덱스가 $1,2,\\ldots,k$인 합에 각각 포함되므로 총 $k$번 등장한다.\n풀이 방향: 전체 합을 $\\sum_{k=1}^{11}k\\cdot k^2=\\sum_{k=1}^{11}k^3$으로 바꾼다.\n정석 풀이: 주어진 합은 $1^3+2^3+\\cdots+11^3$이다. 따라서 $\\sum_{k=1}^{11}k^3=\\left(\\dfrac{11\\cdot12}{2}\\right)^2=66^2=4356$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "같은 $k^2$ 항이 전체 합에서 몇 번 등장하는지 세면 된다.\n$k^2$은 시작 인덱스가 $1,2,\\ldots,k$인 합에 각각 포함되므로 총 $k$번 등장한다.\n전체 합을 $\\sum_{k=1}^{11}k\\cdot k^2=\\sum_{k=1}^{11}k^3$으로 바꾼다.\n주어진 합은 $1^3+2^3+\\cdots+11^3$이다. 따라서 $\\sum_{k=1}^{11}k^3=\\left(\\dfrac{11\\cdot12}{2}\\right)^2=66^2=4356$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
     "subUnitConfidence": "rule_inferred",
@@ -342,7 +342,7 @@ window.questionBank = [
       "2586만원"
     ],
     "answer": "④",
-    "solution": "[키포인트] 매월 저금액도 $1.005$배씩 늘고, 남은 기간의 이자도 $1.005$의 거듭제곱으로 붙는다.\n조건 정리: 첫 달 저금액은 200만원이고, 매월 초에 12번 저금한다.\n풀이 방향: 각 달 저금액의 12개월 말 원리합계가 모두 같은 꼴이 되는지 확인한다.\n정석 풀이: 첫 달 저금액의 원리합계는 $200\\cdot1.005^{12}$이다. 둘째 달 저금액은 $200\\cdot1.005$이고 11개월 동안 이자가 붙으므로 원리합계는 $200\\cdot1.005^{12}$이다. 같은 방식으로 12번 모두 $200\\cdot1.005^{12}$이 된다. 따라서 전체 원리합계는 $12\\cdot200\\cdot1.005^{12}=2400\\cdot1.06=2544$만원이다.\n따라서 정답은 ④이다.",
+    "solution": "매월 저금액도 $1.005$배씩 늘고, 남은 기간의 이자도 $1.005$의 거듭제곱으로 붙는다.\n첫 달 저금액은 200만원이고, 매월 초에 12번 저금한다.\n각 달 저금액의 12개월 말 원리합계가 모두 같은 꼴이 되는지 확인한다.\n첫 달 저금액의 원리합계는 $200\\cdot1.005^{12}$이다. 둘째 달 저금액은 $200\\cdot1.005$이고 11개월 동안 이자가 붙으므로 원리합계는 $200\\cdot1.005^{12}$이다. 같은 방식으로 12번 모두 $200\\cdot1.005^{12}$이 된다. 따라서 전체 원리합계는 $12\\cdot200\\cdot1.005^{12}=2400\\cdot1.06=2544$만원이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "subUnit": "등비수열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -370,7 +370,7 @@ window.questionBank = [
       "19"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $3x$를 하나의 각으로 두고 삼각방정식을 푼다.\n조건 정리: $0\\le x<2\\pi$이므로 $0\\le 3x<6\\pi$이다.\n풀이 방향: $t=3x$로 두고 $2\\cos t+3\\tan t=0$을 $\\sin t$에 대한 식으로 바꾼다.\n정석 풀이: $\\cos t\\ne0$에서 $2\\cos t+3\\dfrac{\\sin t}{\\cos t}=0$이므로 $2\\cos^2t+3\\sin t=0$이다. $\\cos^2t=1-\\sin^2t$를 대입하면 $2(1-\\sin^2t)+3\\sin t=0$, 즉 $2\\sin^2t-3\\sin t-2=0$이다. 따라서 $\\sin t=-\\dfrac12$이다. $0\\le t<6\\pi$에서 해는 6개이므로 $p=6$이다. 첫 주기 두 해의 합은 $\\dfrac{7\\pi}{6}+\\dfrac{11\\pi}{6}=3\\pi$이다. 각 해에 $2\\pi$, $4\\pi$를 더한 다음 두 주기에서는 두 해의 합이 각각 $7\\pi$, $11\\pi$이다. 따라서 세 주기의 $t$값의 합은 $21\\pi$이므로 $x$값의 합은 $7\\pi$이다. 따라서 $k=7$이고 $2p+k=12+7=19$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "$3x$를 하나의 각으로 두고 삼각방정식을 푼다.\n$0\\le x<2\\pi$이므로 $0\\le 3x<6\\pi$이다.\n$t=3x$로 두고 $2\\cos t+3\\tan t=0$을 $\\sin t$에 대한 식으로 바꾼다.\n$\\cos t\\ne0$에서 $2\\cos t+3\\dfrac{\\sin t}{\\cos t}=0$이므로 $2\\cos^2t+3\\sin t=0$이다. $\\cos^2t=1-\\sin^2t$를 대입하면 $2(1-\\sin^2t)+3\\sin t=0$, 즉 $2\\sin^2t-3\\sin t-2=0$이다. 따라서 $\\sin t=-\\dfrac12$이다. $0\\le t<6\\pi$에서 해는 6개이므로 $p=6$이다. 첫 주기 두 해의 합은 $\\dfrac{7\\pi}{6}+\\dfrac{11\\pi}{6}=3\\pi$이다. 각 해에 $2\\pi$, $4\\pi$를 더한 다음 두 주기에서는 두 해의 합이 각각 $7\\pi$, $11\\pi$이다. 따라서 세 주기의 $t$값의 합은 $21\\pi$이므로 $x$값의 합은 $7\\pi$이다. 따라서 $k=7$이고 $2p+k=12+7=19$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_INEQUALITY",
     "subUnit": "삼각부등식",
     "subUnitConfidence": "rule_inferred",
@@ -398,7 +398,7 @@ window.questionBank = [
       "12"
     ],
     "answer": "②",
-    "solution": "[키포인트] $a_k=2k+1$로 두고 부분분수로 합을 망원합 형태로 만든다.\n조건 정리: 첫째항이 3, 공차가 2이므로 $a_k=2k+1$이다.\n풀이 방향: $\\dfrac{1}{(2k+1)(2k+3)}$을 부분분수로 분해한다.\n정석 풀이: $\\dfrac{1}{a_ka_{k+1}}=\\dfrac{1}{(2k+1)(2k+3)}=\\dfrac12\\left(\\dfrac{1}{2k+1}-\\dfrac{1}{2k+3}\\right)$이다. 따라서 $\\sum_{k=1}^{m}\\dfrac{1}{a_ka_{k+1}}=\\dfrac12\\left(\\dfrac13-\\dfrac{1}{2m+3}\\right)$이다. 이것이 $\\dfrac17$ 이상이어야 하므로 $\\dfrac16-\\dfrac{1}{4m+6}\\ge \\dfrac17$이다. 따라서 $\\dfrac{1}{42}\\ge \\dfrac{1}{4m+6}$이고 $4m+6\\ge42$이다. 그러므로 $m\\ge9$이다.\n따라서 정답은 ②이다.",
+    "solution": "$a_k=2k+1$로 두고 부분분수로 합을 망원합 형태로 만든다.\n첫째항이 3, 공차가 2이므로 $a_k=2k+1$이다.\n$\\dfrac{1}{(2k+1)(2k+3)}$을 부분분수로 분해한다.\n$\\dfrac{1}{a_ka_{k+1}}=\\dfrac{1}{(2k+1)(2k+3)}=\\dfrac12\\left(\\dfrac{1}{2k+1}-\\dfrac{1}{2k+3}\\right)$이다. 따라서 $\\sum_{k=1}^{m}\\dfrac{1}{a_ka_{k+1}}=\\dfrac12\\left(\\dfrac13-\\dfrac{1}{2m+3}\\right)$이다. 이것이 $\\dfrac17$ 이상이어야 하므로 $\\dfrac16-\\dfrac{1}{4m+6}\\ge \\dfrac17$이다. 따라서 $\\dfrac{1}{42}\\ge \\dfrac{1}{4m+6}$이고 $4m+6\\ge42$이다. 그러므로 $m\\ge9$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
     "subUnitConfidence": "rule_inferred",
@@ -426,7 +426,7 @@ window.questionBank = [
       "248"
     ],
     "answer": "④",
-    "solution": "[키포인트] 부분합 식을 $n$과 $n+1$에 대해 각각 쓰고 빼면 점화식이 나온다.\n조건 정리: $S_n=a_1+a_2+\\cdots+a_n$이라 하면 $2S_n=(n+1)a_n$이다.\n풀이 방향: $2S_{n+1}=(n+2)a_{n+1}$와 비교한다.\n정석 풀이: $2S_{n+1}=2(S_n+a_{n+1})=(n+1)a_n+2a_{n+1}$이고, 이것은 $(n+2)a_{n+1}$와 같다. 따라서 $(n+1)a_n=na_{n+1}$이고 $a_{n+1}=\\dfrac{n+1}{n}a_n$이다. $a_1=2$이므로 $a_n=2n$이다. 따라서 $a_{100}=200$이다.\n따라서 정답은 ④이다.",
+    "solution": "부분합 식을 $n$과 $n+1$에 대해 각각 쓰고 빼면 점화식이 나온다.\n$S_n=a_1+a_2+\\cdots+a_n$이라 하면 $2S_n=(n+1)a_n$이다.\n$2S_{n+1}=(n+2)a_{n+1}$와 비교한다.\n$2S_{n+1}=2(S_n+a_{n+1})=(n+1)a_n+2a_{n+1}$이고, 이것은 $(n+2)a_{n+1}$와 같다. 따라서 $(n+1)a_n=na_{n+1}$이고 $a_{n+1}=\\dfrac{n+1}{n}a_n$이다. $a_1=2$이므로 $a_n=2n$이다. 따라서 $a_{100}=200$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
     "subUnitConfidence": "rule_inferred",
@@ -454,7 +454,7 @@ window.questionBank = [
       "$2\\pi$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 두 각을 하나의 변수로 통일하면 삼각부등식이 단순한 이차부등식이 된다.\n조건 정리: $t=\\dfrac{x-\\pi}{3}$라 두면 $\\dfrac{2x+\\pi}{6}=t+\\dfrac{\\pi}{2}$이다.\n풀이 방향: $\\cos(t+\\dfrac{\\pi}{2})=-\\sin t$를 이용한다.\n정석 풀이: 부등식은 $2\\sin^2t+\\sin t<0$이 된다. 따라서 $\\sin t(2\\sin t+1)<0$이므로 $-\\dfrac12<\\sin t<0$이다. $0\\le x<2\\pi$에서 $-\\dfrac{\\pi}{3}\\le t<\\dfrac{\\pi}{3}$이므로 해는 $-\\dfrac{\\pi}{6}<t<0$이다. 즉 $-\\dfrac{\\pi}{6}<\\dfrac{x-\\pi}{3}<0$이므로 $\\dfrac{\\pi}{2}<x<\\pi$이다. 따라서 $\\alpha=\\dfrac{\\pi}{2}$, $\\beta=\\pi$이고 $4\\alpha+2\\beta=4\\pi$이다.\n따라서 정답은 ①이다.",
+    "solution": "두 각을 하나의 변수로 통일하면 삼각부등식이 단순한 이차부등식이 된다.\n$t=\\dfrac{x-\\pi}{3}$라 두면 $\\dfrac{2x+\\pi}{6}=t+\\dfrac{\\pi}{2}$이다.\n$\\cos(t+\\dfrac{\\pi}{2})=-\\sin t$를 이용한다.\n부등식은 $2\\sin^2t+\\sin t<0$이 된다. 따라서 $\\sin t(2\\sin t+1)<0$이므로 $-\\dfrac12<\\sin t<0$이다. $0\\le x<2\\pi$에서 $-\\dfrac{\\pi}{3}\\le t<\\dfrac{\\pi}{3}$이므로 해는 $-\\dfrac{\\pi}{6}<t<0$이다. 즉 $-\\dfrac{\\pi}{6}<\\dfrac{x-\\pi}{3}<0$이므로 $\\dfrac{\\pi}{2}<x<\\pi$이다. 따라서 $\\alpha=\\dfrac{\\pi}{2}$, $\\beta=\\pi$이고 $4\\alpha+2\\beta=4\\pi$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_INEQUALITY",
     "subUnit": "삼각부등식",
     "subUnitConfidence": "rule_inferred",
@@ -537,7 +537,7 @@ window.questionBank = [
     "content": "[서답형2(단답형2)] 모든 항이 자연수인 등차수열 $\\{a_n\\}$의 첫째항을 $a$, 공차를 $d$($d\\ne0$)이라 하자. $a_1+a_3+a_5+a_7=120$일 때, $a\\times d$의 최댓값을 구하시오.",
     "choices": [],
     "answer": "75",
-    "solution": "[키포인트] 등차수열의 홀수 번째 항 네 개의 합을 $a$와 $d$로 나타낸다.\n조건 정리: $a_1=a$, $a_3=a+2d$, $a_5=a+4d$, $a_7=a+6d$이다.\n풀이 방향: 합 조건으로 $a+3d=30$을 얻고, 자연수 조건에서 $ad$의 최댓값을 찾는다.\n정석 풀이: $a_1+a_3+a_5+a_7=4a+12d=120$이므로 $a+3d=30$이다. 모든 항이 자연수이고 $d\\ne0$이므로 $d$는 양의 정수이다. 따라서 $a=30-3d$이고 $ad=d(30-3d)=-3d^2+30d$이다. 이 값은 $d=5$에서 최대가 되고, 이때 $a=15$이다.\n따라서 구하는 최댓값은 $75$이다.",
+    "solution": "등차수열의 홀수 번째 항 네 개의 합을 $a$와 $d$로 나타낸다.\n$a_1=a$, $a_3=a+2d$, $a_5=a+4d$, $a_7=a+6d$이다.\n합 조건으로 $a+3d=30$을 얻고, 자연수 조건에서 $ad$의 최댓값을 찾는다.\n$a_1+a_3+a_5+a_7=4a+12d=120$이므로 $a+3d=30$이다. 모든 항이 자연수이고 $d\\ne0$이므로 $d$는 양의 정수이다. 따라서 $a=30-3d$이고 $ad=d(30-3d)=-3d^2+30d$이다. 이 값은 $d=5$에서 최대가 되고, 이때 $a=15$이다.\n따라서 구하는 최댓값은 $75$이다.",
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -591,7 +591,7 @@ window.questionBank = [
     "content": "[서답형4(서술형2)] 이차함수 $f(x)=-x^2+x\\sin\\theta+\\cos\\theta+1$의 그래프와 $x$축의 교점의 $x$좌표가 모두 $-1$보다 크고 $1$보다 작을 때, $\\theta$의 값의 범위는 $\\alpha<\\theta<\\beta$이다. $2\\beta-\\alpha$를 구하시오. (단, $0\\le\\theta<2\\pi$)",
     "choices": [],
     "answer": "$\\dfrac{7\\pi}{4}$",
-    "solution": "[키포인트] 아래로 열린 이차함수에서 $x$축과 만나는 점들의 $x$좌표가 모두 $(-1,1)$ 안에 있으려면 양 끝점 $x=-1$, $x=1$에서 함수값이 음수여야 한다.\n조건 정리: $f(x)=-x^2+x\\sin\\theta+\\cos\\theta+1$이고, 최고차항의 계수가 음수이므로 그래프는 아래로 열린 포물선이다. 또한 $f(0)=1+\\cos\\theta\\ge0$이다.\n풀이 방향: $f(-1)<0$, $f(1)<0$을 각각 삼각부등식으로 바꾸어 두 조건의 공통 범위를 구한다.\n정석 풀이: 아래로 열린 포물선에서 $f(0)\\ge0$이고 양 끝점 $-1$, $1$에서 함수값이 모두 음수이면, $x$축과 만나는 점들의 $x$좌표는 모두 $-1$과 $1$ 사이에 있다. 먼저 $f(-1)=\\cos\\theta-\\sin\\theta$이므로 $f(-1)<0$에서 $\\sin\\theta>\\cos\\theta$이다. 따라서 $\\dfrac{\\pi}{4}<\\theta<\\dfrac{5\\pi}{4}$이다. 또 $f(1)=\\sin\\theta+\\cos\\theta$이므로 $f(1)<0$에서 $\\sin\\theta+\\cos\\theta<0$이다. 따라서 $\\dfrac{3\\pi}{4}<\\theta<\\dfrac{7\\pi}{4}$이다. 두 범위의 공통부분은 $\\dfrac{3\\pi}{4}<\\theta<\\dfrac{5\\pi}{4}$이므로 $\\alpha=\\dfrac{3\\pi}{4}$, $\\beta=\\dfrac{5\\pi}{4}$이다.\n따라서 구하는 값은 $2\\beta-\\alpha=2\\cdot\\dfrac{5\\pi}{4}-\\dfrac{3\\pi}{4}=\\dfrac{7\\pi}{4}$이다.",
+    "solution": "아래로 열린 이차함수에서 $x$축과 만나는 점들의 $x$좌표가 모두 $(-1,1)$ 안에 있으려면 양 끝점 $x=-1$, $x=1$에서 함수값이 음수여야 한다.\n$f(x)=-x^2+x\\sin\\theta+\\cos\\theta+1$이고, 최고차항의 계수가 음수이므로 그래프는 아래로 열린 포물선이다. 또한 $f(0)=1+\\cos\\theta\\ge0$이다.\n$f(-1)<0$, $f(1)<0$을 각각 삼각부등식으로 바꾸어 두 조건의 공통 범위를 구한다.\n아래로 열린 포물선에서 $f(0)\\ge0$이고 양 끝점 $-1$, $1$에서 함수값이 모두 음수이면, $x$축과 만나는 점들의 $x$좌표는 모두 $-1$과 $1$ 사이에 있다. 먼저 $f(-1)=\\cos\\theta-\\sin\\theta$이므로 $f(-1)<0$에서 $\\sin\\theta>\\cos\\theta$이다. 따라서 $\\dfrac{\\pi}{4}<\\theta<\\dfrac{5\\pi}{4}$이다. 또 $f(1)=\\sin\\theta+\\cos\\theta$이므로 $f(1)<0$에서 $\\sin\\theta+\\cos\\theta<0$이다. 따라서 $\\dfrac{3\\pi}{4}<\\theta<\\dfrac{7\\pi}{4}$이다. 두 범위의 공통부분은 $\\dfrac{3\\pi}{4}<\\theta<\\dfrac{5\\pi}{4}$이므로 $\\alpha=\\dfrac{3\\pi}{4}$, $\\beta=\\dfrac{5\\pi}{4}$이다.\n따라서 구하는 값은 $2\\beta-\\alpha=2\\cdot\\dfrac{5\\pi}{4}-\\dfrac{3\\pi}{4}=\\dfrac{7\\pi}{4}$이다.",
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_INEQUALITY",
     "subUnit": "삼각부등식",
     "subUnitConfidence": "rule_inferred",
@@ -619,7 +619,7 @@ window.questionBank = [
     "content": "[서답형5(서술형3)] 수열 $\\{a_n\\}$이 모든 자연수 $n$에 대하여 $\\sum_{k=1}^{n}a_k=n^2+2n+1$을 만족시킨다. $\\sum_{k=1}^{10}ka_k$의 값을 구하시오.",
     "choices": [],
     "answer": "826",
-    "solution": "[키포인트] 부분합 $S_n$이 주어졌으므로 $a_n=S_n-S_{n-1}$로 일반항을 구한다.\n조건 정리: $S_n=\\sum_{k=1}^{n}a_k=n^2+2n+1=(n+1)^2$이다.\n풀이 방향: $a_1$은 $S_1$로 따로 구하고, $n\\ge2$에서는 $S_n-S_{n-1}$을 이용한다.\n정석 풀이: $a_1=S_1=1^2+2\\cdot1+1=4$이다. $n\\ge2$일 때 $a_n=S_n-S_{n-1}=(n+1)^2-n^2=2n+1$이다. 따라서 $\\sum_{k=1}^{10}ka_k=1\\cdot4+\\sum_{k=2}^{10}k(2k+1)$이다. $\\sum_{k=2}^{10}k^2=384$, $\\sum_{k=2}^{10}k=54$이므로 전체 값은 $4+2\\cdot384+54=826$이다.\n따라서 구하는 값은 $826$이다.",
+    "solution": "부분합 $S_n$이 주어졌으므로 $a_n=S_n-S_{n-1}$로 일반항을 구한다.\n$S_n=\\sum_{k=1}^{n}a_k=n^2+2n+1=(n+1)^2$이다.\n$a_1$은 $S_1$로 따로 구하고, $n\\ge2$에서는 $S_n-S_{n-1}$을 이용한다.\n$a_1=S_1=1^2+2\\cdot1+1=4$이다. $n\\ge2$일 때 $a_n=S_n-S_{n-1}=(n+1)^2-n^2=2n+1$이다. 따라서 $\\sum_{k=1}^{10}ka_k=1\\cdot4+\\sum_{k=2}^{10}k(2k+1)$이다. $\\sum_{k=2}^{10}k^2=384$, $\\sum_{k=2}^{10}k=54$이므로 전체 값은 $4+2\\cdot384+54=826$이다.\n따라서 구하는 값은 $826$이다.",
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
     "subUnitConfidence": "rule_inferred",

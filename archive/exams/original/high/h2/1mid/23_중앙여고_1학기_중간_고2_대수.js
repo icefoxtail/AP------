@@ -1,6 +1,7 @@
 window.examTitle = "23_중앙여고_1학기_중간_고2_대수";
 window.questionBank = [
   {
+    "questionUid": "qid_v1_ef8e292c3527d0cf2ce26109d244a6cff120c92413c01a4f7fa92f8a34a5820e",
     "id": 1,
     "level": "중",
     "content": "$a>0, a\\ne 1$이고 $\\sqrt[3]{a^2} = \\sqrt{a\\sqrt[3]{a^m}}$일 때, 상수 $m$의 값은? [3.5점]",
@@ -38,6 +39,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate"
   },
   {
+    "questionUid": "qid_v1_a18968cffe2044100b94c5ea7114ff2dbc9bfd153e9f8d4ba4c1ba03d253d821",
     "id": 2,
     "level": "중",
     "content": "$100 \\le a \\le 130, 5 \\le b \\le 10$일 때, $\\sqrt[3]{a} + \\sqrt{b}$의 값이 자연수가 되도록 하는 두 자연수 $a, b$에 대하여 $a-b$의 값은? [4.3점]",
@@ -75,6 +77,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate"
   },
   {
+    "questionUid": "qid_v1_c8878a6fa28d183938218a28f797577f9b7d14b26c36f3f402d2796853a05fe3",
     "id": 3,
     "level": "상",
     "content": "1이 아닌 두 양수 $m, n$와 두 실수 $x, y$에 대하여 다음 두 조건이 성립할 때, $\\log_m(x^2y+xy^2)$의 값을 구하시오. <div class='box'>(가) $xy$의 $n$제곱근 중 실수인 것은 $m^3$이다.<br>(나) $n^{x+y}$의 제곱근 중 양수인 것은 $n^{\\frac{m}{2}}$이다.</div> [4.2점]",
@@ -112,6 +115,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate"
   },
   {
+    "questionUid": "qid_v1_279c15abd169f69633fdf4b555370408474230c3e4207ee3f8a6c154564174e6",
     "id": 4,
     "level": "상",
     "solutionImage": "assets/images/23_중앙여고_1학기_중간_고2_대수/q4-solution-v2.svg",
@@ -154,6 +158,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate"
   },
   {
+    "questionUid": "qid_v1_367af95ddff5f5511a2ed5c6fc3259584fe235c17cb6088fd8a8461f0c165ebb",
     "id": 5,
     "level": "상",
     "content": "[서술형3] $(\\log_3 x)^2 - 2\\log_3 x + k = 0$의 한 근이 $3x^2-4x+1=0$의 두 근 사이에 있을 때, 로그방정식 $(\\log_3 x)^2-2\\log_3 x+k=0$의 두 근의 곱과 상수 $k$의 범위를 구하시오. [5점]",

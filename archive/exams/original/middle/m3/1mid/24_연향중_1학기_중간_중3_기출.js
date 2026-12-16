@@ -361,7 +361,7 @@ window.questionBank = [
       "$2-\\sqrt{2}$"
     ],
     "answer": "①",
-    "solution": "원본 그림에서 수직선의 점 $C$는 $1$, 점 $B$는 $2$에 대응한다.<br>정사각형의 한 변이 $1$이므로 피타고라스 정리에 따라<br>$AC=\\sqrt{1^2+1^2}=\\sqrt2$.<br>$CP=AC=\\sqrt2$이고 $P$는 $C$의 오른쪽에 있다.<br>따라서 $P$에 대응하는 수는 $1+\\sqrt2$이며 정답은 ①이다.",
+    "solution": "그림에서 수직선의 점 $C$는 $1$, 점 $B$는 $2$에 대응한다.<br>정사각형의 한 변이 $1$이므로 피타고라스 정리에 따라<br>$AC=\\sqrt{1^2+1^2}=\\sqrt2$.<br>$CP=AC=\\sqrt2$이고 $P$는 $C$의 오른쪽에 있다.<br>따라서 $P$에 대응하는 수는 $1+\\sqrt2$이며 정답은 ①이다.",
     "sourceQid": 7,
     "sourceMode": "ORIGINAL",
     "primaryRpmRef": "M3-RPM-005",

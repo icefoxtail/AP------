@@ -167,7 +167,38 @@ function readCatalog({ root = path.resolve(__dirname, "../.."), decode = true } 
   return mergeEvidence(decoded, (relativePath) => fs.readFileSync(path.join(archiveDir, relativePath), "utf8"));
 }
 
+const packRecords = (catalogHeader, packRows) => {
+  const columns = [...new Set(packRows.flatMap((record) => Object.keys(record)))];
+  // Every string occurrence costs the decimal width of its dictionary ID.
+  // Give short IDs to frequent values. Stable ties keep first-use order.
+  // Only IDs change: preserve column and row order, nulls and nested data.
+  const ids = new Map();
+  for (const row of packRows) {
+    for (const column of columns) {
+      const value = row[column];
+      if (Array.isArray(value) && value.length === 1 && Number.isInteger(value[0])) {
+        throw new Error("Ambiguous catalog string reference in " + column);
+      }
+      if (typeof value === "string") ids.set(value, (ids.get(value) || 0) + 1);
+    }
+  }
+  const strings = Array.from(ids.keys());
+  strings.sort((a, b) => ids.get(b) - ids.get(a));
+  strings.forEach((value, id) => ids.set(value, id));
+  const encode = (value) => typeof value === "string" ? [ids.get(value)] : value ?? null;
+  return {
+    ...catalogHeader,
+    encoding: "column-dictionary-v1",
+    columns,
+    strings,
+    records: packRows.map((record) =>
+      columns.map((column) => encode(record[column])),
+    ),
+  };
+};
+
 module.exports = {
+  packRecords,
   SCHEMA, EVIDENCE_PATH, CATALOG_PATH, EVIDENCE_COLUMNS, WHOLE_COLUMNS, TRIMMED_COLUMNS, PROJECTION_SOURCE_BINDING_KEEP,
   trimMetadataEvidence, trimMetaProjection, slimRecords, trimResolvedRecord, evidenceTextOf, markerOf, mergeEvidence, completeCatalogResource, readCatalog,
 };

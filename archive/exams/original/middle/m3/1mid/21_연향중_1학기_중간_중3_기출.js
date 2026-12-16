@@ -29,7 +29,7 @@ window.questionBank = [
       "⑤ ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "[키포인트] 제곱근의 정의와 성질을 이해한다.\n\nㄱ. $\\sqrt{16}$은 $16$의 양의 제곱근이므로 $4$이다. (거짓)\nㄴ. $\\sqrt{(-2)^2} = \\sqrt{4} = 2$이다. (참)\nㄷ. 제곱하여 $9$가 되는 수는 $3$과 $-3$이므로 $9$의 제곱근은 $\\pm 3$이다. (참)\nㄹ. $\\sqrt{16}=4$이므로, $\\sqrt{16}$의 제곱근은 $4$의 제곱근인 $\\pm 2$이다. (거짓)\n따라서 옳은 것은 ㄴ, ㄷ이다.\n\n따라서 정답은 ③이다.",
+    "solution": "제곱근의 정의와 성질을 이해한다.\nㄱ. $\\sqrt{16}$은 $16$의 양의 제곱근이므로 $4$이다. (거짓)\nㄴ. $\\sqrt{(-2)^2} = \\sqrt{4} = 2$이다. (참)\nㄷ. 제곱하여 $9$가 되는 수는 $3$과 $-3$이므로 $9$의 제곱근은 $\\pm 3$이다. (참)\nㄹ. $\\sqrt{16}=4$이므로, $\\sqrt{16}$의 제곱근은 $4$의 제곱근인 $\\pm 2$이다. (거짓)\n따라서 옳은 것은 ㄴ, ㄷ이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -65,7 +65,7 @@ window.questionBank = [
       "⑤ $178.9$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\sqrt{100a} = 10\\sqrt{a}$ 성질을 이용한다.\n\n$\\sqrt{320} = \\sqrt{3.2 \\times 100}$ 임을 알 수 있다.\n$= \\sqrt{3.2} \\times \\sqrt{100} = 10\\sqrt{3.2}$ 이다.\n주어진 $\\sqrt{3.2} = 1.789$를 대입하면,\n$10 \\times 1.789 = 17.89$ 이다.\n\n따라서 정답은 ③이다.",
+    "solution": "$\\sqrt{100a} = 10\\sqrt{a}$ 성질을 이용한다.\n$\\sqrt{320} = \\sqrt{3.2 \\times 100}$ 임을 알 수 있다.\n$= \\sqrt{3.2} \\times \\sqrt{100} = 10\\sqrt{3.2}$ 이다.\n주어진 $\\sqrt{3.2} = 1.789$를 대입하면,\n$10 \\times 1.789 = 17.89$ 이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -101,7 +101,7 @@ window.questionBank = [
       "⑤ $5$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 근호 안의 수를 소인수분해하여 $a\\sqrt{b}$ 꼴로 고친 후 동류항끼리 계산한다.\n\n각 항을 정리하면 다음과 같다.\n$\\sqrt{75} = \\sqrt{25 \\times 3} = 5\\sqrt{3}$\n$\\sqrt{32} = \\sqrt{16 \\times 2} = 4\\sqrt{2}$\n\n주어진 식은\n$5\\sqrt{3} + 9\\sqrt{2} - 4\\sqrt{2} - 4\\sqrt{3}$\n$= (9-4)\\sqrt{2} + (5-4)\\sqrt{3}$\n$= 5\\sqrt{2} + \\sqrt{3}$\n\n따라서 $a=5, b=1$이므로\n$a-b = 5-1 = 4$ 이다.\n\n따라서 정답은 ④이다.",
+    "solution": "근호 안의 수를 소인수분해하여 $a\\sqrt{b}$ 꼴로 고친 후 동류항끼리 계산한다.\n각 항을 정리하면 다음과 같다.\n$\\sqrt{75} = \\sqrt{25 \\times 3} = 5\\sqrt{3}$\n$\\sqrt{32} = \\sqrt{16 \\times 2} = 4\\sqrt{2}$\n주어진 식은\n$5\\sqrt{3} + 9\\sqrt{2} - 4\\sqrt{2} - 4\\sqrt{3}$\n$= (9-4)\\sqrt{2} + (5-4)\\sqrt{3}$\n$= 5\\sqrt{2} + \\sqrt{3}$\n따라서 $a=5, b=1$이므로\n$a-b = 5-1 = 4$ 이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -136,7 +136,7 @@ window.questionBank = [
       "⑤ $2\\sqrt{3}-1 > 3\\sqrt{2}-1$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 수의 차를 구하거나 양변을 비교하여 대소를 판별한다.\n\n① $\\sqrt{15} < \\sqrt{16} = 4$ 이므로 $\\sqrt{15} < 4$이다. (거짓)\n② $3\\sqrt{3} = \\sqrt{27}$ 이고 $\\sqrt{27} > \\sqrt{26}$ 이므로 $3\\sqrt{3} > \\sqrt{26}$이다. (거짓)\n③ $\\sqrt{12} > \\sqrt{9} = 3$ 이므로 $-\\sqrt{12} < -3$이다. (거짓)\n④ 양변에서 $2$를 빼면 $-\\sqrt{3} < -\\sqrt{2}$ 이고 이는 $\\sqrt{3} > \\sqrt{2}$이므로 참이다.\n⑤ 양변에 $1$을 더하면 $2\\sqrt{3} > 3\\sqrt{2}$ 인지 확인한다. $\\sqrt{12} > \\sqrt{18}$은 거짓이다. (거짓)\n\n따라서 정답은 ④이다.",
+    "solution": "두 수의 차를 구하거나 양변을 비교하여 대소를 판별한다.\n① $\\sqrt{15} < \\sqrt{16} = 4$ 이므로 $\\sqrt{15} < 4$이다. (거짓)\n② $3\\sqrt{3} = \\sqrt{27}$ 이고 $\\sqrt{27} > \\sqrt{26}$ 이므로 $3\\sqrt{3} > \\sqrt{26}$이다. (거짓)\n③ $\\sqrt{12} > \\sqrt{9} = 3$ 이므로 $-\\sqrt{12} < -3$이다. (거짓)\n④ 양변에서 $2$를 빼면 $-\\sqrt{3} < -\\sqrt{2}$ 이고 이는 $\\sqrt{3} > \\sqrt{2}$이므로 참이다.\n⑤ 양변에 $1$을 더하면 $2\\sqrt{3} > 3\\sqrt{2}$ 인지 확인한다. $\\sqrt{12} > \\sqrt{18}$은 거짓이다. (거짓)\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -202,7 +202,7 @@ window.questionBank = [
       "⑤ $8a$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $\\sqrt{A^2} = |A|$ 임을 이용하고 $A$의 부호에 따라 근호를 벗긴다.\n\n$a < 0$이므로 각 항의 내부 부호를 판별한다.\n1. $-4a$: $a$가 음수이므로 $-4a$는 양수이다. $\\therefore \\sqrt{(-4a)^2} = -4a$\n2. $3a$ ($\\sqrt{9a^2}=\\sqrt{(3a)^2}$): $a$가 음수이므로 $3a$는 음수이다. $\\therefore \\sqrt{(3a)^2} = -(3a) = -3a$\n3. $-a$: $a$가 음수이므로 $-a$는 양수이다. $\\therefore \\sqrt{(-a)^2} = -a$\n\n식을 정리하면:\n$(-4a) - (-3a) + (-a) = -4a + 3a - a = -2a$\n\n따라서 정답은 ②이다.",
+    "solution": "$\\sqrt{A^2} = |A|$ 임을 이용하고 $A$의 부호에 따라 근호를 벗긴다.\n$a < 0$이므로 각 항의 내부 부호를 판별한다.\n1. $-4a$: $a$가 음수이므로 $-4a$는 양수이다. $\\therefore \\sqrt{(-4a)^2} = -4a$\n2. $3a$ ($\\sqrt{9a^2}=\\sqrt{(3a)^2}$): $a$가 음수이므로 $3a$는 음수이다. $\\therefore \\sqrt{(3a)^2} = -(3a) = -3a$\n3. $-a$: $a$가 음수이므로 $-a$는 양수이다. $\\therefore \\sqrt{(-a)^2} = -a$\n식을 정리하면:\n$(-4a) - (-3a) + (-a) = -4a + 3a - a = -2a$\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -238,7 +238,7 @@ window.questionBank = [
       "⑤ $3$m"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 정사각형의 넓이는 $(\\text{한 변의 길이})^2$이다.\n\n- 첫 번째 화단의 넓이: $(\\sqrt{5})^2 = 5 \\text{m}^2$\n- 두 번째 화단의 넓이: $2^2 = 4 \\text{m}^2$\n두 넓이의 합은 $5 + 4 = 9 \\text{m}^2$ 이다.\n\n새로 만든 정사각형 화단의 넓이가 $9 \\text{m}^2$이므로 한 변의 길이를 $x$라 하면\n$x^2 = 9$\n길이는 양수이므로 $x = 3$m 이다.\n\n따라서 정답은 ⑤이다.",
+    "solution": "정사각형의 넓이는 $(\\text{한 변의 길이})^2$이다.\n- 첫 번째 화단의 넓이: $(\\sqrt{5})^2 = 5 \\text{m}^2$\n- 두 번째 화단의 넓이: $2^2 = 4 \\text{m}^2$\n두 넓이의 합은 $5 + 4 = 9 \\text{m}^2$ 이다.\n새로 만든 정사각형 화단의 넓이가 $9 \\text{m}^2$이므로 한 변의 길이를 $x$라 하면\n$x^2 = 9$\n길이는 양수이므로 $x = 3$m 이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -275,7 +275,7 @@ window.questionBank = [
       "⑤ 서로 다른 두 유리수 사이에는 무수히 많은 무리수가 있다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 수직선은 유리수와 무리수를 합친 실수 전체의 집합으로 완전히 메워진다.\n\n① $\\sqrt{5}$와 $\\sqrt{6}$ 사이에는 무수히 많은 무리수가 존재한다. (참)\n② 임의의 두 유리수 사이에는 항상 유리수가 존재한다. (참)\n③ 유리수와 무리수는 조밀성이 있어 두 수 사이에는 무수히 많은 유리수가 있다. (참)\n④ 수직선은 실수(유리수+무리수)에 대응하므로 무리수만으로는 수직선을 완전히 메울 수 없다. (거짓)\n⑤ 두 유리수 사이에는 무수히 많은 무리수가 존재한다. (참)\n\n따라서 정답은 ④이다.",
+    "solution": "수직선은 유리수와 무리수를 합친 실수 전체의 집합으로 완전히 메워진다.\n① $\\sqrt{5}$와 $\\sqrt{6}$ 사이에는 무수히 많은 무리수가 존재한다. (참)\n② 임의의 두 유리수 사이에는 항상 유리수가 존재한다. (참)\n③ 유리수와 무리수는 조밀성이 있어 두 수 사이에는 무수히 많은 유리수가 있다. (참)\n④ 수직선은 실수(유리수+무리수)에 대응하므로 무리수만으로는 수직선을 완전히 메울 수 없다. (거짓)\n⑤ 두 유리수 사이에는 무수히 많은 무리수가 존재한다. (참)\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -311,7 +311,7 @@ window.questionBank = [
       "⑤ $3$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 근호 내부를 간단히 정리하여 동류항 계산을 한다.\n\n$\\sqrt{75} = 5\\sqrt{3}$\n$\\sqrt{45} = 3\\sqrt{5}$\n\n주어진 식을 대입하면:\n$6\\sqrt{3} - 5\\sqrt{3} + 3\\sqrt{5} - 4\\sqrt{5}$\n$= (6-5)\\sqrt{3} + (3-4)\\sqrt{5}$\n$= 1\\sqrt{3} - 1\\sqrt{5}$\n\n따라서 $a=1, b=-1$ 이므로\n$a+b = 1 + (-1) = 0$\n\n따라서 정답은 ③이다.",
+    "solution": "근호 내부를 간단히 정리하여 동류항 계산을 한다.\n$\\sqrt{75} = 5\\sqrt{3}$\n$\\sqrt{45} = 3\\sqrt{5}$\n주어진 식을 대입하면:\n$6\\sqrt{3} - 5\\sqrt{3} + 3\\sqrt{5} - 4\\sqrt{5}$\n$= (6-5)\\sqrt{3} + (3-4)\\sqrt{5}$\n$= 1\\sqrt{3} - 1\\sqrt{5}$\n따라서 $a=1, b=-1$ 이므로\n$a+b = 1 + (-1) = 0$\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -346,7 +346,7 @@ window.questionBank = [
       "⑤ $4$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 각 수를 유리화하고 간단히 한 후 곱한다.\n\n$a = 4\\sqrt{2} - \\frac{4\\sqrt{2}}{2} = 4\\sqrt{2} - 2\\sqrt{2} = 2\\sqrt{2}$\n$b = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{2}}{4} = \\frac{2\\sqrt{2}}{4} = \\frac{\\sqrt{2}}{2}$\n\n$ab = 2\\sqrt{2} \\times \\frac{\\sqrt{2}}{2} = \\frac{2 \\times 2}{2} = 2$\n\n따라서 정답은 ③이다.",
+    "solution": "각 수를 유리화하고 간단히 한 후 곱한다.\n$a = 4\\sqrt{2} - \\frac{4\\sqrt{2}}{2} = 4\\sqrt{2} - 2\\sqrt{2} = 2\\sqrt{2}$\n$b = \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{2}}{4} = \\frac{2\\sqrt{2}}{4} = \\frac{\\sqrt{2}}{2}$\n$ab = 2\\sqrt{2} \\times \\frac{\\sqrt{2}}{2} = \\frac{2 \\times 2}{2} = 2$\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -388,7 +388,7 @@ window.questionBank = [
       "⑤ $(26\\sqrt{2}+28) \\text{cm}$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 세 정사각형의 한 변의 길이를 구한 뒤, 계단 모양 둘레의 가로 길이와 세로 길이를 따로 더한다.\n\n세 정사각형의 한 변의 길이는\n$\\sqrt{18}=3\\sqrt2$, $\\sqrt{32}=4\\sqrt2$, $\\sqrt{49}=7$이다.\n\n가로 방향 둘레의 합은 아래쪽과 위쪽을 합하여\n$2(3\\sqrt2+4\\sqrt2+7)=14\\sqrt2+14$이다.\n세로 방향 둘레의 합은 계단의 높이 변화까지 모두 합하면 가장 큰 높이의 두 배이므로\n$2\\times7=14$이다.\n\n따라서 전체 둘레는\n$14\\sqrt2+14+14=14\\sqrt2+28$이다.\n따라서 정답은 ②이다.",
+    "solution": "세 정사각형의 한 변의 길이를 구한 뒤, 계단 모양 둘레의 가로 길이와 세로 길이를 따로 더한다.\n세 정사각형의 한 변의 길이는\n$\\sqrt{18}=3\\sqrt2$, $\\sqrt{32}=4\\sqrt2$, $\\sqrt{49}=7$이다.\n가로 방향 둘레의 합은 아래쪽과 위쪽을 합하여\n$2(3\\sqrt2+4\\sqrt2+7)=14\\sqrt2+14$이다.\n세로 방향 둘레의 합은 계단의 높이 변화까지 모두 합하면 가장 큰 높이의 두 배이므로\n$2\\times7=14$이다.\n따라서 전체 둘레는\n$14\\sqrt2+14+14=14\\sqrt2+28$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -425,7 +425,7 @@ window.questionBank = [
       "⑤ $4$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 분배법칙을 사용하여 $x$항의 계수를 구하고 $a$를 찾는다.\n\n$(3x-5)(ax+3) = 3ax^2 + 9x - 5ax - 15 = 3ax^2 + (9-5a)x - 15$\n\n$x$의 계수가 $19$이므로:\n$9 - 5a = 19 \\implies -5a = 10 \\implies a = -2$\n\n구하는 $x^2$의 계수는 $3a$이므로:\n$3 \\times (-2) = -6$\n\n따라서 정답은 ①이다.",
+    "solution": "분배법칙을 사용하여 $x$항의 계수를 구하고 $a$를 찾는다.\n$(3x-5)(ax+3) = 3ax^2 + 9x - 5ax - 15 = 3ax^2 + (9-5a)x - 15$\n$x$의 계수가 $19$이므로:\n$9 - 5a = 19 \\implies -5a = 10 \\implies a = -2$\n구하는 $x^2$의 계수는 $3a$이므로:\n$3 \\times (-2) = -6$\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -460,7 +460,7 @@ window.questionBank = [
       "⑤ $1$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 완전제곱식 $(x+a)^2 = x^2 + 2ax + a^2$을 이용한다.\n\n상수항 비교: $a^2 = \\frac{1}{16}$\n$a > 0$ 이므로 $a = \\frac{1}{4}$ 이다.\n\n$x$의 계수 비교: $b = 2a$\n$b = 2 \\times \\frac{1}{4} = \\frac{1}{2}$ 이다.\n\n따라서 $b-a = \\frac{1}{2} - \\frac{1}{4} = \\frac{1}{4}$ 이다.\n\n따라서 정답은 ③이다.",
+    "solution": "완전제곱식 $(x+a)^2 = x^2 + 2ax + a^2$을 이용한다.\n상수항 비교: $a^2 = \\frac{1}{16}$\n$a > 0$ 이므로 $a = \\frac{1}{4}$ 이다.\n$x$의 계수 비교: $b = 2a$\n$b = 2 \\times \\frac{1}{4} = \\frac{1}{2}$ 이다.\n따라서 $b-a = \\frac{1}{2} - \\frac{1}{4} = \\frac{1}{4}$ 이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -501,7 +501,7 @@ window.questionBank = [
       "⑤ $42x^{2}+12x-32$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 직육면체의 겉넓이는 $2(ab+bc+ca)$이다.\n\n겉넓이 $S = 2\\{(3x+2)(2x+1) + (2x+1)(3x-2) + (3x-2)(3x+2)\\}$\n1. $(3x+2)(2x+1) = 6x^2 + 3x + 4x + 2 = 6x^2 + 7x + 2$\n2. $(2x+1)(3x-2) = 6x^2 - 4x + 3x - 2 = 6x^2 - x - 2$\n3. $(3x-2)(3x+2) = 9x^2 - 4$\n\n세 식의 합: $(6x^2+7x+2) + (6x^2-x-2) + (9x^2-4) = 21x^2 + 6x - 4$\n\n전체 겉넓이: $2 \\times (21x^2 + 6x - 4) = 42x^2 + 12x - 8$\n\n따라서 정답은 ③이다.",
+    "solution": "직육면체의 겉넓이는 $2(ab+bc+ca)$이다.\n겉넓이 $S = 2\\{(3x+2)(2x+1) + (2x+1)(3x-2) + (3x-2)(3x+2)\\}$\n1. $(3x+2)(2x+1) = 6x^2 + 3x + 4x + 2 = 6x^2 + 7x + 2$\n2. $(2x+1)(3x-2) = 6x^2 - 4x + 3x - 2 = 6x^2 - x - 2$\n3. $(3x-2)(3x+2) = 9x^2 - 4$\n세 식의 합: $(6x^2+7x+2) + (6x^2-x-2) + (9x^2-4) = 21x^2 + 6x - 4$\n전체 겉넓이: $2 \\times (21x^2 + 6x - 4) = 42x^2 + 12x - 8$\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -535,7 +535,7 @@ window.questionBank = [
       "⑤ $x^{2}+2xy+y^{2}-x-y-2$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 공통부분 $x+y$를 치환하여 전개한다.\n\n$x+y = t$로 치환하면:\n$(t+2)(t-1) = t^2 + t - 2$\n\n다시 $t = x+y$를 대입하여 전개하면:\n$(x+y)^2 + (x+y) - 2$\n$= x^2 + 2xy + y^2 + x + y - 2$\n\n따라서 정답은 ②이다.",
+    "solution": "공통부분 $x+y$를 치환하여 전개한다.\n$x+y = t$로 치환하면:\n$(t+2)(t-1) = t^2 + t - 2$\n다시 $t = x+y$를 대입하여 전개하면:\n$(x+y)^2 + (x+y) - 2$\n$= x^2 + 2xy + y^2 + x + y - 2$\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -569,7 +569,7 @@ window.questionBank = [
       "⑤ $a-b$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 각 다항식을 인수분해하여 공통으로 들어있는 인수를 찾는다.\n\n1. $4x^2 - 4y^2 = 4(x^2 - y^2) = 4(x+y)(x-y)$\n2. $a(x+y) - b(x+y) = (a-b)(x+y)$\n\n두 식에서 공통으로 들어있는 일차식 인수는 $x+y$이다.\n\n따라서 정답은 ①이다.",
+    "solution": "각 다항식을 인수분해하여 공통으로 들어있는 인수를 찾는다.\n1. $4x^2 - 4y^2 = 4(x^2 - y^2) = 4(x+y)(x-y)$\n2. $a(x+y) - b(x+y) = (a-b)(x+y)$\n두 식에서 공통으로 들어있는 일차식 인수는 $x+y$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -603,7 +603,7 @@ window.questionBank = [
       "⑤ $9(x+2)(x-2)$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 공통인수로 먼저 묶어낸 후 합차 공식을 적용한다.\n\n$9x^2 - 36 = 9(x^2 - 4)$\n$= 9(x^2 - 2^2)$\n$= 9(x+2)(x-2)$\n\n따라서 정답은 ⑤이다.",
+    "solution": "공통인수로 먼저 묶어낸 후 합차 공식을 적용한다.\n$9x^2 - 36 = 9(x^2 - 4)$\n$= 9(x^2 - 2^2)$\n$= 9(x+2)(x-2)$\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -639,7 +639,7 @@ window.questionBank = [
       "⑤ $8y$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 넓이 식을 인수분해하여 세로의 길이를 구한다.\n\n직사각형의 넓이 $=$ 가로 $\\times$ 세로\n$3x^2 + axy - 4y^2 = (x-2y)(\\text{세로})$\n좌변의 $3x^2$과 $-4y^2$을 맞추기 위해 세로 길이를 $(3x + 2y)$라고 추론할 수 있다.\n실제로 $(x-2y)(3x+2y) = 3x^2 + 2xy - 6xy - 4y^2 = 3x^2 - 4xy - 4y^2$ 이므로 $a=-4$일 때 성립한다.\n세로의 길이는 $3x+2y$이다.\n\n둘레의 길이 $= 2 \\times (\\text{가로} + \\text{세로})$\n$= 2 \\times \\{(x-2y) + (3x+2y)\\}$\n$= 2 \\times (4x)$\n$= 8x$\n\n따라서 정답은 ②이다.",
+    "solution": "넓이 식을 인수분해하여 세로의 길이를 구한다.\n직사각형의 넓이 $=$ 가로 $\\times$ 세로\n$3x^2 + axy - 4y^2 = (x-2y)(\\text{세로})$\n좌변의 $3x^2$과 $-4y^2$을 맞추기 위해 세로 길이를 $(3x + 2y)$라고 추론할 수 있다.\n실제로 $(x-2y)(3x+2y) = 3x^2 + 2xy - 6xy - 4y^2 = 3x^2 - 4xy - 4y^2$ 이므로 $a=-4$일 때 성립한다.\n세로의 길이는 $3x+2y$이다.\n둘레의 길이 $= 2 \\times (\\text{가로} + \\text{세로})$\n$= 2 \\times \\{(x-2y) + (3x+2y)\\}$\n$= 2 \\times (4x)$\n$= 8x$\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -675,7 +675,7 @@ window.questionBank = [
       "⑤ $-4a-3b-ab$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 변수의 부호를 판별하여 절댓값 또는 근호를 벗긴다.\n\n$ab < 0$이므로 $a, b$의 부호는 서로 다르다.\n$a > b$이므로 $a$는 양수($a > 0$), $b$는 음수($b < 0$)이다.\n1. $b-a$: (음수) - (양수) = 음수 $\\implies \\sqrt{(b-a)^2} = -(b-a) = a-b$\n2. $-3a$: (음수) $\\times$ (양수) = 음수 $\\implies \\sqrt{(-3a)^2} = -(-3a) = 3a$\n3. $-2b$: (음수) $\\times$ (음수) = 양수 $\\implies \\sqrt{(-2b)^2} = -2b$\n4. $|ab|$: $ab$가 음수이므로 $|ab| = -ab$\n\n총합: $(a-b) + 3a + (-2b) + (-ab) = 4a - 3b - ab$\n\n따라서 정답은 ④이다.",
+    "solution": "변수의 부호를 판별하여 절댓값 또는 근호를 벗긴다.\n$ab < 0$이므로 $a, b$의 부호는 서로 다르다.\n$a > b$이므로 $a$는 양수($a > 0$), $b$는 음수($b < 0$)이다.\n1. $b-a$: (음수) - (양수) = 음수 $\\implies \\sqrt{(b-a)^2} = -(b-a) = a-b$\n2. $-3a$: (음수) $\\times$ (양수) = 음수 $\\implies \\sqrt{(-3a)^2} = -(-3a) = 3a$\n3. $-2b$: (음수) $\\times$ (음수) = 양수 $\\implies \\sqrt{(-2b)^2} = -2b$\n4. $|ab|$: $ab$가 음수이므로 $|ab| = -ab$\n총합: $(a-b) + 3a + (-2b) + (-ab) = 4a - 3b - ab$\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -710,7 +710,7 @@ window.questionBank = [
       "⑤ $a$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 공통인수 $a$로 묶어낸 후 다항식을 정리하여 인수분해한다.\n\n식을 $a$로 묶으면:\n$a(ax^2 - ax - 2x^2 - 6a + 2x + 12)$\n괄호 안을 $a$에 대해 정리한다:\n$a \\{ a(x^2-x-6) - 2x^2+2x+12 \\}$\n$= a \\{ a(x-3)(x+2) - 2(x^2-x-6) \\}$\n$= a \\{ a(x-3)(x+2) - 2(x-3)(x+2) \\}$\n$= a(x-3)(x+2)(a-2)$\n\n인수는 $a, x-3, x+2, a-2$ 등이다.\n따라서 $x+3$은 인수가 아니다.\n\n따라서 정답은 ①이다.",
+    "solution": "공통인수 $a$로 묶어낸 후 다항식을 정리하여 인수분해한다.\n식을 $a$로 묶으면:\n$a(ax^2 - ax - 2x^2 - 6a + 2x + 12)$\n괄호 안을 $a$에 대해 정리한다:\n$a \\{ a(x^2-x-6) - 2x^2+2x+12 \\}$\n$= a \\{ a(x-3)(x+2) - 2(x^2-x-6) \\}$\n$= a \\{ a(x-3)(x+2) - 2(x-3)(x+2) \\}$\n$= a(x-3)(x+2)(a-2)$\n인수는 $a, x-3, x+2, a-2$ 등이다.\n따라서 $x+3$은 인수가 아니다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -741,7 +741,7 @@ window.questionBank = [
     "content": "서술형 1. $A, B$ 두 개의 주사위를 던져 나오는 눈의 수를 각각 $a, b$라 할 때, $\\sqrt{48ab}$가 자연수가 될 확률을 구하시오.(5점)",
     "choices": [],
     "answer": "$\\frac{1}{6}$",
-    "solution": "[키포인트] $\\sqrt{n}$이 자연수가 되려면 $n$이 제곱수여야 한다.\n\n$\\sqrt{48ab} = \\sqrt{2^4 \\times 3 \\times ab} = 4\\sqrt{3ab}$\n이 값이 자연수가 되려면 $3ab$가 제곱수여야 하므로, $ab$는 $3 \\times k^2$ 꼴이어야 한다.\n주사위 눈의 곱 $ab$는 $1$부터 $36$까지 가능하다.\n1. $k=1 \\implies ab=3$: $(1,3), (3,1)$ (2가지)\n2. $k=2 \\implies ab=12$: $(2,6), (6,2), (3,4), (4,3)$ (4가지)\n3. $k=3 \\implies ab=27$: $(a,b)$ 중 곱이 27인 주사위 눈 조합 없음 (최대 $6 \\times 6 = 36$이지만 27은 $3 \\times 9$이므로 주사위에서 불가능)\n총 경우의 수는 $2 + 4 = 6$가지이다.\n전체 경우의 수는 $6 \\times 6 = 36$이므로\n확률은 $\\frac{6}{36} = \\frac{1}{6}$이다.\n\n따라서 정답은 $\\frac{1}{6}$이다.",
+    "solution": "$\\sqrt{n}$이 자연수가 되려면 $n$이 제곱수여야 한다.\n$\\sqrt{48ab} = \\sqrt{2^4 \\times 3 \\times ab} = 4\\sqrt{3ab}$\n이 값이 자연수가 되려면 $3ab$가 제곱수여야 하므로, $ab$는 $3 \\times k^2$ 꼴이어야 한다.\n주사위 눈의 곱 $ab$는 $1$부터 $36$까지 가능하다.\n1. $k=1 \\implies ab=3$: $(1,3), (3,1)$ (2가지)\n2. $k=2 \\implies ab=12$: $(2,6), (6,2), (3,4), (4,3)$ (4가지)\n3. $k=3 \\implies ab=27$: $(a,b)$ 중 곱이 27인 주사위 눈 조합 없음 (최대 $6 \\times 6 = 36$이지만 27은 $3 \\times 9$이므로 주사위에서 불가능)\n총 경우의 수는 $2 + 4 = 6$가지이다.\n전체 경우의 수는 $6 \\times 6 = 36$이므로\n확률은 $\\frac{6}{36} = \\frac{1}{6}$이다.\n따라서 정답은 $\\frac{1}{6}$이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -772,7 +772,7 @@ window.questionBank = [
     "content": "서술형 2. $\\frac{a}{\\sqrt{3}}(\\sqrt{6}-5\\sqrt{3})-3\\sqrt{2}$를 계산한 결과가 유리수가 되도록 하는 유리수 $a$의 값을 구하시오.(5점)",
     "choices": [],
     "answer": "3",
-    "solution": "[키포인트] 무리수를 정리하여 (유리수) $+$ (무리수) $\\times \\sqrt{k}$ 꼴로 나타낸 후 무리수 부분의 계수가 $0$이 되게 한다.\n\n주어진 식을 전개하면:\n$\\frac{a\\sqrt{6}}{\\sqrt{3}} - \\frac{5a\\sqrt{3}}{\\sqrt{3}} - 3\\sqrt{2}$\n$= a\\sqrt{2} - 5a - 3\\sqrt{2}$\n$= (a-3)\\sqrt{2} - 5a$\n\n이 결과가 유리수가 되려면 무리수 $\\sqrt{2}$의 계수가 $0$이어야 한다.\n$a - 3 = 0 \\implies a = 3$\n\n따라서 구하는 유리수 $a$의 값은 $3$이다.",
+    "solution": "무리수를 정리하여 (유리수) $+$ (무리수) $\\times \\sqrt{k}$ 꼴로 나타낸 후 무리수 부분의 계수가 $0$이 되게 한다.\n주어진 식을 전개하면:\n$\\frac{a\\sqrt{6}}{\\sqrt{3}} - \\frac{5a\\sqrt{3}}{\\sqrt{3}} - 3\\sqrt{2}$\n$= a\\sqrt{2} - 5a - 3\\sqrt{2}$\n$= (a-3)\\sqrt{2} - 5a$\n이 결과가 유리수가 되려면 무리수 $\\sqrt{2}$의 계수가 $0$이어야 한다.\n$a - 3 = 0 \\implies a = 3$\n따라서 구하는 유리수 $a$의 값은 $3$이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -801,7 +801,7 @@ window.questionBank = [
     "content": "서술형 3. $(x+4y)(2x-5y+1)$를 모두 전개하여 정리한 후 $xy$의 계수를 구하시오.(5점)",
     "choices": [],
     "answer": "3",
-    "solution": "[키포인트] 다항식의 곱셈에서 특정 항의 계수는 해당 문자가 나오는 항들만 골라 계산할 수 있다.\n\n$xy$ 항이 나오는 경우를 찾으면:\n1. $(x) \\times (-5y) = -5xy$\n2. $(4y) \\times (2x) = 8xy$\n두 항의 합은 $-5xy + 8xy = 3xy$ 이다.\n\n따라서 $xy$의 계수는 $3$이다.",
+    "solution": "다항식의 곱셈에서 특정 항의 계수는 해당 문자가 나오는 항들만 골라 계산할 수 있다.\n$xy$ 항이 나오는 경우를 찾으면:\n1. $(x) \\times (-5y) = -5xy$\n2. $(4y) \\times (2x) = 8xy$\n두 항의 합은 $-5xy + 8xy = 3xy$ 이다.\n따라서 $xy$의 계수는 $3$이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -829,7 +829,7 @@ window.questionBank = [
     "content": "서술형 4. 이차식 $4x^{2}-7x-15$를 교과서에 나온 방식으로 인수분해하여 일차식인 두 인수의 합을 구하시오.(5점)",
     "choices": [],
     "answer": "$5x+2$",
-    "solution": "[키포인트] 대각선 인수분해법(크로스 계산)을 이용한다.\n\n$4x^2 - 7x - 15$에서\n곱해서 $4$가 되는 두 수: $4, 1$\n곱해서 $-15$가 되는 두 수: $5, -3$\n대각선 곱의 합: $(4 \\times -3) + (1 \\times 5) = -12 + 5 = -7$ (일차항 계수와 일치)\n인수분해 결과: $(4x + 5)(x - 3)$\n두 인수의 합은 $(4x+5) + (x-3) = 5x + 2$\n\n따라서 정답은 $5x+2$이다.",
+    "solution": "대각선 인수분해법(크로스 계산)을 이용한다.\n$4x^2 - 7x - 15$에서\n곱해서 $4$가 되는 두 수: $4, 1$\n곱해서 $-15$가 되는 두 수: $5, -3$\n대각선 곱의 합: $(4 \\times -3) + (1 \\times 5) = -12 + 5 = -7$ (일차항 계수와 일치)\n인수분해 결과: $(4x + 5)(x - 3)$\n두 인수의 합은 $(4x+5) + (x-3) = 5x + 2$\n따라서 정답은 $5x+2$이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",

@@ -170,7 +170,7 @@ function addArray(obj, key, value) {
 function sortObject(obj) {
   return Object.fromEntries(Object.entries(obj).sort(([a], [b]) => a.localeCompare(b, 'en')));
 }
-function buildLookups(records) {
+export function buildLookups(records) {
   const byQuestionUid = {}, byLegacyQKey = {}, bySourceFileAndOrdinal = {}, bySourceFileAndQuestionNo = {};
   for (const r of records) {
     byQuestionUid[r.questionUid] = {

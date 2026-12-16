@@ -1071,7 +1071,7 @@ window.questionBank = [
       "$2\\sqrt{5}$"
     ],
     "answer": "②",
-    "solution": "원본 그림에서 바깥 직사각형의 가로는 $\\sqrt3+\\sqrt{15}$, 세로는 $\\sqrt{15}$다.<br>바깥 직사각형의 넓이는 $(\\sqrt3+\\sqrt{15})\\sqrt{15}=15+3\\sqrt5$다.<br>원본 치수에 따라 빠진 계단 부분은 가로 $3$, 세로 $\\sqrt5$인 직사각형에서 한 변이 $\\sqrt2$인 정사각형을 뺀 모양이다.<br>따라서 빠진 부분의 넓이는 $3\\sqrt5-(\\sqrt2)^2=3\\sqrt5-2$다.<br>실제 도형의 넓이는 $(15+3\\sqrt5)-(3\\sqrt5-2)=17$이다.<br>같은 넓이인 정사각형의 한 변을 $s>0$이라 하면 $s^2=17$이므로 $s=\\sqrt{17}$이다.<br>정답은 <b>②</b>다.",
+    "solution": "그림에서 바깥 직사각형의 가로는 $\\sqrt3+\\sqrt{15}$, 세로는 $\\sqrt{15}$다.<br>바깥 직사각형의 넓이는 $(\\sqrt3+\\sqrt{15})\\sqrt{15}=15+3\\sqrt5$다.<br>치수에 따라 빠진 계단 부분은 가로 $3$, 세로 $\\sqrt5$인 직사각형에서 한 변이 $\\sqrt2$인 정사각형을 뺀 모양이다.<br>따라서 빠진 부분의 넓이는 $3\\sqrt5-(\\sqrt2)^2=3\\sqrt5-2$다.<br>실제 도형의 넓이는 $(15+3\\sqrt5)-(3\\sqrt5-2)=17$이다.<br>같은 넓이인 정사각형의 한 변을 $s>0$이라 하면 $s^2=17$이므로 $s=\\sqrt{17}$이다.<br>정답은 <b>②</b>다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",

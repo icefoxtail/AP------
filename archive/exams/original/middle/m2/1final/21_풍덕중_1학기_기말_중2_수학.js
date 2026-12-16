@@ -13,8 +13,8 @@ window.examData = {
         "$x+4y-2$",
         "$x-4y-2$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "빈칸의 식은 $2(x-y+1)-(x+2y+4)=2x-2y+2-x-2y-4=x-4y-2$이다."
     },
     {
       "id": 2,
@@ -27,8 +27,8 @@ window.examData = {
         "$\\frac{1}{2}x^2+3x-\\frac{1}{2}x^2+1$",
         "$2x+y-5$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "③은 동류항을 정리하면 $x^2-3$이다. ①은 다항식이 아니고 ②와 ④는 이차항이 없어지며 ⑤는 $x$에 대한 일차식이다."
     },
     {
       "id": 3,
@@ -41,8 +41,8 @@ window.examData = {
         "$-2$",
         "$-3$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "$x=1$을 대입하면 $A+B+C=(-1+1+1)+2(1-3+2)=1$이다."
     },
     {
       "id": 4,
@@ -55,8 +55,8 @@ window.examData = {
         "$2x-4y$",
         "$2x+4y$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "부피를 밑넓이로 나누면 높이는 $(6x^2-12xy)/(3x)=2x-4y$이다."
     },
     {
       "id": 5,
@@ -69,8 +69,8 @@ window.examData = {
         "$x$의 $3$배에 $5$를 더하면 $23$ 미만이다. $\\quad 3x+5 \\le 23$",
         "$4000$원이 들어 있는 저금통에 $300$원씩 $b$일을 저금하면 $10000$원 보다 크지 않다. $\\quad 300b+40000 < 10000$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②,③",
+      "solution": "초과는 $>$, 넘지 않음은 $\\le$이므로 ②와 ③이 옳다. ①은 $3x\\ge12$, ④는 $3x+5<23$, ⑤는 $300b+4000\\le10000$이다."
     },
     {
       "id": 6,
@@ -83,8 +83,8 @@ window.examData = {
         "$3a+2 < 3b+2$이면 $a < b$",
         "$-\\frac{a}{2}-1 > -\\frac{b}{2}-1$이면 $a > b$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "⑤에서 양변에 $1$을 더하고 $-2$를 곱하면 부등호가 바뀌어 $a<b$이다. 따라서 ⑤의 결론이 옳지 않다."
     },
     {
       "id": 7,
@@ -113,8 +113,8 @@ window.examData = {
         "$5$",
         "$6$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "첫 부등식은 $-2x\\ge2$이므로 $x\\le-1$이다. 둘째 부등식은 $3x\\le a+2$이므로 $(a+2)/3=-1$에서 $a=-5$이다."
     },
     {
       "id": 10,
@@ -127,8 +127,8 @@ window.examData = {
         "$5$",
         "$2$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "양변에 $10$을 곱해 정리하면 $7x\\le36-2a$이다. 가장 큰 정수 해가 $4$이므로 $28\\le36-2a<35$이다. $1/2<a\\le4$를 만족하는 보기는 $2$이다."
     },
     {
       "id": 11,
@@ -142,8 +142,8 @@ window.examData = {
         "$80$",
         "$85$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "마주 보는 두 변의 길이와 두 각의 크기가 각각 같으므로 $x=5,y=65$이다. 따라서 합은 $70$이다."
     },
     {
       "id": 12,
@@ -157,8 +157,8 @@ window.examData = {
         "4개",
         "5개"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "첫 줄은 이웃한 두 각의 합이 $180^\\circ$가 아니거나 마주 보는 변의 길이가 다르다. 가운데 줄의 두 도형은 두 쌍의 대변의 길이가 각각 같고, 마지막 줄 오른쪽은 두 대각선이 서로 이등분한다. 따라서 세 개이다."
     },
     {
       "id": 13,
@@ -172,8 +172,8 @@ window.examData = {
         "$3$",
         "$3.5$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "$AB\\parallel CE$이므로 $\\angle BEC=\\angle ABE=\\angle EBC$이다. 따라서 $CE=BC=10$이고 $CD=AB=7$이므로 $DE=3$이다."
     },
     {
       "id": 14,
@@ -187,8 +187,8 @@ window.examData = {
         "$6$",
         "$7$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "$AB\\parallel CF$이고 $AB=CF$이므로 사각형 $ABFC$는 평행사변형이다. 따라서 $AC=BF=4$이고 $BD=FE=6$이다. 두 대각선이 서로 이등분하므로 $AO+BO=2+3=5$이다."
     },
     {
       "id": 15,
@@ -202,8 +202,8 @@ window.examData = {
         "정사각형",
         "등변사다리꼴"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "평행사변형에서 이웃한 두 각의 합은 $180^\\circ$이다. 그 절반의 합이 $90^\\circ$이므로 이웃한 각의 이등분선끼리 수직이다. 네 각이 모두 직각인 $EFGH$는 직사각형이다."
     },
     {
       "id": 16,
@@ -217,8 +217,8 @@ window.examData = {
         "$120^\\circ$",
         "$130^\\circ$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "마름모의 대각선은 서로 수직이므로 $x=90^\\circ$이다. $AB=AD$이므로 $\\angle ADB=\\angle ABD=30^\\circ$이다. 따라서 $x+y=120^\\circ$이다."
     },
     {
       "id": 17,
@@ -245,8 +245,8 @@ window.examData = {
         "정사각형",
         "등변사다리꼴"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "①부터 ④까지는 모두 평행사변형이므로 두 대각선이 서로 이등분한다. 등변사다리꼴의 두 대각선은 길이가 같지만 서로 이등분하지 않는다."
     },
     {
       "id": 19,
@@ -260,8 +260,8 @@ window.examData = {
         "$\\overline{\\text{AC}}=\\overline{\\text{BD}}$",
         "$\\overline{\\text{AC}} \\perp \\overline{\\text{BD}}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①,⑤",
+      "solution": "평행사변형에서 이웃한 두 변의 길이가 같거나 두 대각선이 수직이면 마름모이다. 이 조건을 직사각형에 더하면 정사각형이 된다. 따라서 두 경우에 모두 맞는 조건은 ①, ⑤이다."
     },
     {
       "id": 20,
@@ -275,8 +275,8 @@ window.examData = {
         "$\\overline{\\text{AC}} \\perp \\overline{\\text{BD}}$",
         "$\\overline{\\text{AC}}=\\overline{\\text{BD}}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "$AD\\parallel BC$이므로 $\\angle ADB=\\angle CBD=\\angle ABD$에서 $AB=AD$이다. 따라서 마름모이고 두 대각선이 각을 이등분한다. $\\angle DAC=\\angle ABD$이므로 $\\angle A=\\angle B=90^\\circ$이다. 정사각형이므로 ①만 옳지 않다."
     },
     {
       "id": 21,
@@ -290,8 +290,8 @@ window.examData = {
         "$42\\text{ cm}^2$",
         "$45\\text{ cm}^2$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "$AD\\parallel EC$, $AE\\parallel DC$이므로 $ADCE$는 평행사변형이다. $AD=EC=4$이므로 사다리꼴 $ABED$의 넓이는 $(4+10)\\cdot6/2=42\\,\\mathrm{cm}^2$이다."
     },
     {
       "id": 22,
@@ -305,24 +305,24 @@ window.examData = {
         "$18\\text{ cm}^2$",
         "$21\\text{ cm}^2$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "$OD:OB=1:2$이므로 $\\triangle OBC$의 넓이는 $27\\cdot2/3=18$이다. $AD\\parallel BC$에서 $\\triangle ABC$와 $\\triangle DBC$의 넓이가 같으므로 $\\triangle ABO$의 넓이는 $27-18=9\\,\\mathrm{cm}^2$이다."
     },
     {
       "id": 23,
       "score": 4.0,
       "question": "<p>&lt;서술형 1&gt; $x \\ge 3$ 이고, $A=2x-4$일 때, $A$의 값의 범위를 구하시오. (풀이과정은 자세히) [4점]</p>",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "$A\\ge2$",
+      "solution": "$x\\ge3$의 양변에 양수 $2$를 곱하면 $2x\\ge6$이다. 양변에서 $4$를 빼면 $A=2x-4\\ge2$이다."
     },
     {
       "id": 24,
       "score": 5.0,
       "question": "<p>&lt;서술형 2&gt; 정우는 기차를 타고 할머니 댁에 가려고 하는데 기차의 출발 시각까지 1시간의 여유가 있어서 이 시간 동안 서점에 가서 책을 사오려고 한다. 책을 고르는 시간은 10분이 걸리고, 갈 때는 시속 $3\\text{ km}$이고, 돌아올 때는 시속 $4\\text{ km}$로 걷는다면 기차역에서 최대 몇 $\\text{km}$ 떨어져 있는 서점을 이용할 수 있는지 구하고자한다. 다음 물음에 답하시오.</p><p>(1) 무엇을 구하는지 쓰시오(단답형) [1점]</p><p>(2) 구하고자 하는 것을 $x$로 놓고 일차부등식을 세우고 풀이하시오(풀이과정 자세히, 단위 쓰기) [4점]</p>",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) 기차역에서 서점까지의 최대 거리 (2) $\\frac{10}{7}\\,\\mathrm{km}$",
+      "solution": "편도 거리를 $x$ km라 하면 가는 시간은 $x/3$시간, 오는 시간은 $x/4$시간이고 책을 고르는 시간은 $1/6$시간이다.\n따라서 $x/3+x/4+1/6\\le1$이다. 양변에 $12$를 곱하면 $7x+2\\le12$이므로 최대 거리는 $10/7$ km이다."
     },
     {
       "id": 25,
@@ -330,8 +330,8 @@ window.examData = {
       "score": 5.0,
       "question": "<p>&lt;서술형 3&gt; 다음 그림의 $\\square\\text{ABCD}$가 다음 주어진 조건을 만족시키면 평행사변형이 된다. 평행사변형이 되는 조건 중 어떤 조건을 만족하는지 쓰시오. (평행사변형의 조건에 해당되지 않는 것은 평행사변형이 아님이라고 쓰시오)</p><p><img src=\"assets/images/21_풍덕중_1학기_기말_중2_수학/q25-problem-visual-v2.svg\" alt=\"사각형의 대각선 AC와 BD가 점 O에서 만난다. 주어진 조건을 비교할 수 있도록 대각선만 각각 다른 색으로 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>(1) $\\angle\\text{A}=80^\\circ, \\angle\\text{B}=100^\\circ, \\angle\\text{C}=80^\\circ, \\angle\\text{D}=100^\\circ$ [1점]</p><p>(2) $\\overline{\\text{AO}}=5\\text{ cm}, \\overline{\\text{BO}}=3\\text{ cm}, \\overline{\\text{CO}}=5\\text{ cm}, \\overline{\\text{DO}}=3\\text{ cm}$ [1점]</p><p>(3) $\\overline{\\text{AB}}=7\\text{ cm}, \\overline{\\text{BC}}=9\\text{ cm}, \\overline{\\text{CD}}=7\\text{ cm}, \\overline{\\text{AD}}=9\\text{ cm}$ [1점]</p><p>(4) $\\angle\\text{ABD}=\\angle\\text{BDC}=40^\\circ, \\overline{\\text{AD}}=7\\text{ cm}, \\overline{\\text{BC}}=7\\text{ cm}$ [1점]</p><p>(5) $\\overline{\\text{AB}} // \\overline{\\text{DC}}, \\angle\\text{A}=110^\\circ, \\angle\\text{B}=70^\\circ$ [1점]</p>",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) 두 쌍의 대각이 각각 같다. (2) 두 대각선이 서로 이등분한다. (3) 두 쌍의 대변의 길이가 각각 같다. (4) 평행사변형이라고 할 수 없다. (5) 두 쌍의 대변이 각각 평행하다.",
+      "solution": "(1)은 $\\angle A=\\angle C$, $\\angle B=\\angle D$이다. (2)는 $AO=CO$, $BO=DO$이고 (3)은 $AB=CD$, $BC=AD$이다.\n(4)는 엇각이 같아 $AB\\parallel DC$이지만 길이가 같은 변은 $AD,BC$이므로 등변사다리꼴도 가능하다. (5)는 $\\angle A+\\angle B=180^\\circ$에서 $AD\\parallel BC$도 성립한다."
     },
     {
       "id": 26,
@@ -339,8 +339,8 @@ window.examData = {
       "score": 3.0,
       "question": "<p>&lt;서술형 4&gt; 다음 그림과 같은 평행사변형 $\\text{ABCD}$가 주어진 조건을 만족시키면 어떤 사각형이 되는지 쓰시오.</p><p><img src=\"assets/images/21_풍덕중_1학기_기말_중2_수학/q26-problem-visual-v2.svg\" alt=\"오른쪽으로 비스듬한 평행사변형의 네 꼭짓점은 A, B, C, D이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>(1) $\\overline{\\text{AB}}=\\overline{\\text{BC}}$ [1점]</p><p>(2) $\\overline{\\text{AC}}=\\overline{\\text{BD}}$ [1점]</p><p>(3) $\\angle\\text{A}=90^\\circ, \\overline{\\text{AB}}=\\overline{\\text{BC}}$ [1점]</p>",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) 마름모 (2) 직사각형 (3) 정사각형",
+      "solution": "평행사변형에서 이웃한 두 변의 길이가 같으면 네 변이 모두 같고, 두 대각선의 길이가 같으면 네 각이 모두 직각이다. 한 각이 직각이면서 이웃한 두 변이 같으면 정사각형이다."
     },
     {
       "id": 27,
@@ -348,8 +348,8 @@ window.examData = {
       "score": 3.0,
       "question": "<p>&lt;서술형 5&gt; 다음 그림에서 평행사변형 $\\text{ABCD}$의 변 $\\text{AD}$의 중점은 $\\text{M}$이다. $\\overline{\\text{MB}}=\\overline{\\text{MC}}$ 일 때 사각형 $\\text{ABCD}$에 대한 성질을 설명하고자 한다. 다음물음에 답하시오.</p><p><img src=\"assets/images/21_풍덕중_1학기_기말_중2_수학/q27-problem-visual-v2.svg\" alt=\"AM과 MD, MB와 MC가 각각 같은 길이라는 조건을 서로 다른 색과 같은 개수의 눈금으로 표시했다. 사각형의 기울기는 원본과 같은 개략도이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>(1) 사각형 $\\text{ABCD}$는 어떤 사각형인가? [1점]</p><p>(2) 위 사각형 $\\text{ABCD}$의 성질 두 가지를 쓰시오 [2점]</p>",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "(1) 직사각형 (2) 네 각이 모두 직각이고 두 대각선의 길이가 같다.",
+      "solution": "$AM=MD$, $MB=MC$, $AB=DC$이므로 $\\triangle AMB$와 $\\triangle DMC$는 세 변의 길이가 각각 같아 합동이다. 따라서 $\\angle A=\\angle D$이다. 두 각의 합이 $180^\\circ$이므로 각각 직각이다. 따라서 직사각형이며 두 대각선의 길이가 같다."
     }
   ]
 };
