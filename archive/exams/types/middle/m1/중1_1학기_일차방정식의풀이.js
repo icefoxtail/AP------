@@ -31,7 +31,7 @@ window.questionBank = [
       "$-70$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $a=-10$, $b=5$ → $ab=-50$\n따라서 정답은 ③이다.",
+    "solution": "$a=-10$, $b=5$ → $ab=-50$\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -65,7 +65,7 @@ window.questionBank = [
       "$x=18$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 양변에 18을 곱하면 $3x-9=2x$ → $x=9$\n따라서 정답은 ②이다.",
+    "solution": "양변에 18을 곱하면 $3x-9=2x$ → $x=9$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -93,7 +93,7 @@ window.questionBank = [
     "content": "다음 일차방정식을 풀어라.\n\n⑴ $2x-4=-12$\n⑵ $-2-x=-4x+22$",
     "choices": [],
     "answer": "⑴ $x=-4$\n⑵ $x=8$",
-    "solution": "[키포인트] ⑴ $x=-4$\n⑵ $x=8$\n따라서 구하는 값은 ⑴ $x=-4$\n⑵ $x=8$이다.",
+    "solution": "⑴ $x=-4$\n⑵ $x=8$\n따라서 구하는 값은 ⑴ $x=-4$\n⑵ $x=8$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -127,7 +127,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 양변에 10: $8x+40=12-6x$ → $14x=-28$ → $x=-2$\n따라서 정답은 ①이다.",
+    "solution": "양변에 10: $8x+40=12-6x$ → $14x=-28$ → $x=-2$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -162,7 +162,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $a=6b$, $6b-b=5$ → $b=1$, $a=6$\n따라서 정답은 ①이다.",
+    "solution": "$a=6b$, $6b-b=5$ → $b=1$, $a=6$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -196,7 +196,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $3(x-1)=4x-5$ → $x=2$\n$x=2$를 $3x=a+x$에 대입: $6=a+2$ → $a=4$\n따라서 정답은 ⑤이다.",
+    "solution": "$3(x-1)=4x-5$ → $x=2$\n$x=2$를 $3x=a+x$에 대입: $6=a+2$ → $a=4$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -230,7 +230,7 @@ window.questionBank = [
       "$2(x-1)=-2+2x$"
     ],
     "answer": "①, ④",
-    "solution": "[키포인트] 정답은 ①, ④이다.",
+    "solution": "정답은 ①, ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -263,7 +263,7 @@ window.questionBank = [
       "$x=2$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 양변에 6: $8x-3=5x-6$ → $3x=-3$ → $x=-1$\n따라서 정답은 ②이다.",
+    "solution": "양변에 6: $8x-3=5x-6$ → $3x=-3$ → $x=-1$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -296,7 +296,7 @@ window.questionBank = [
       "$x=\\dfrac{22}{9}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 양변에 12: $2(3x-2)=12-3(x-2)$ → $9x=22$ → $x=\\dfrac{22}{9}$\n따라서 정답은 ⑤이다.",
+    "solution": "양변에 12: $2(3x-2)=12-3(x-2)$ → $9x=22$ → $x=\\dfrac{22}{9}$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -325,7 +325,7 @@ window.questionBank = [
     "content": "두 일차방정식 $\\dfrac{2}{3}x-\\dfrac{1}{2}a-5=1$, $0.2x-0.5=bx+1$의 해가 모두 $x=6$일 때, $a$, $b$의 값을 구하시오.\n\n⑴ $a$의 값\n⑵ $b$의 값",
     "choices": [],
     "answer": "⑴ $\\dfrac{2}{3}(6)-\\dfrac{1}{2}a-5=1$ → $a=-4$\n⑵ $0.2(6)-0.5=b(6)+1$ → $b=-0.05$",
-    "solution": "[키포인트] ⑴ $\\dfrac{2}{3}(6)-\\dfrac{1}{2}a-5=1$ → $a=-4$\n⑵ $0.2(6)-0.5=b(6)+1$ → $b=-0.05$\n따라서 구하는 값은 ⑴ $\\dfrac{2}{3}(6)-\\dfrac{1}{2}a-5=1$ → $a=-4$\n⑵ $0.2(6)-0.5=b(6)+1$ → $b=-0.05$이다.",
+    "solution": "⑴ $\\dfrac{2}{3}(6)-\\dfrac{1}{2}a-5=1$ → $a=-4$\n⑵ $0.2(6)-0.5=b(6)+1$ → $b=-0.05$\n따라서 구하는 값은 ⑴ $\\dfrac{2}{3}(6)-\\dfrac{1}{2}a-5=1$ → $a=-4$\n⑵ $0.2(6)-0.5=b(6)+1$ → $b=-0.05$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -359,7 +359,7 @@ window.questionBank = [
       "$a \\neq -3$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $(3-a)x=3$에서 $3-a \\neq 0$ → $a \\neq 3$\n따라서 정답은 ②이다.",
+    "solution": "$(3-a)x=3$에서 $3-a \\neq 0$ → $a \\neq 3$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -394,7 +394,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $4(-6)+7=13-a(-6)$ → $6a=-30$ → $a=-5$\n따라서 정답은 ①이다.",
+    "solution": "$4(-6)+7=13-a(-6)$ → $6a=-30$ → $a=-5$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -427,7 +427,7 @@ window.questionBank = [
       "$4-x=2-x$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\dfrac{x}{3}+1=0$ → 일차방정식\n따라서 정답은 ③이다.",
+    "solution": "$\\dfrac{x}{3}+1=0$ → 일차방정식\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -461,7 +461,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $-3x+5=x-3$ → $x=2$\n$3(2)-2a=2-4$ → $a=4$\n따라서 정답은 ⑤이다.",
+    "solution": "$-3x+5=x-3$ → $x=2$\n$3(2)-2a=2-4$ → $a=4$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -495,7 +495,7 @@ window.questionBank = [
       "$x=3$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 양변에 10: $4x+2-x+7=30$ → $3x=21$ → $x=7$\n따라서 정답은 ③이다.",
+    "solution": "양변에 10: $4x+2-x+7=30$ → $3x=21$ → $x=7$\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -530,7 +530,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $-2+a=6+2(-2)=2$ → $a=4$\n따라서 정답은 ③이다.",
+    "solution": "$-2+a=6+2(-2)=2$ → $a=4$\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -563,7 +563,7 @@ window.questionBank = [
       "$x=3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 양변에 15: $5x-3(x-7)=15$ → $2x=-6$ → $x=-3$\n따라서 정답은 ①이다.",
+    "solution": "양변에 15: $5x-3(x-7)=15$ → $2x=-6$ → $x=-3$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -598,7 +598,7 @@ window.questionBank = [
       "$\\dfrac{25}{6}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 정리: $(5-3a)x=15$\n$x=-2$ 대입: $(5-3a)(-2)=15$ → $a=\\dfrac{25}{6}$\n따라서 정답은 ⑤이다.",
+    "solution": "정리: $(5-3a)x=15$\n$x=-2$ 대입: $(5-3a)(-2)=15$ → $a=\\dfrac{25}{6}$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -631,7 +631,7 @@ window.questionBank = [
       "$2x+5=-x+2$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $3x+3=0$ → 일차방정식\n따라서 정답은 ⑤이다.",
+    "solution": "$3x+3=0$ → 일차방정식\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -659,7 +659,7 @@ window.questionBank = [
     "content": "일차방정식 $(8-x):3=(2x+3):2$의 해를 $a$라고 할 때, $8a-4$의 값을 구하여라.",
     "choices": [],
     "answer": "3",
-    "solution": "[키포인트] $3(2x+3)=2(8-x)$ → $8x=7$ → $x=\\dfrac{7}{8}$\n$8 \\times \\dfrac{7}{8}-4=3$\n따라서 구하는 값은 3이다.",
+    "solution": "$3(2x+3)=2(8-x)$ → $8x=7$ → $x=\\dfrac{7}{8}$\n$8 \\times \\dfrac{7}{8}-4=3$\n따라서 구하는 값은 3이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -692,7 +692,7 @@ window.questionBank = [
       "$x=5$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 양변에 10: $-2(2x+1)-5(1-x)=-x+3$ → $2x=10$ → $x=5$\n따라서 정답은 ⑤이다.",
+    "solution": "양변에 10: $-2(2x+1)-5(1-x)=-x+3$ → $2x=10$ → $x=5$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -725,7 +725,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 우측 방정식: 양변에 6 → $x=-3$\n$x=-3$을 $x+1=a$에 대입: $a=-2$\n따라서 정답은 ②이다.",
+    "solution": "우측 방정식: 양변에 6 → $x=-3$\n$x=-3$을 $x+1=a$에 대입: $a=-2$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -758,7 +758,7 @@ window.questionBank = [
       "$x(x-2)=x^2+3$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $x^2-2x=x^2+3$ → $-2x-3=0$ → 일차방정식\n따라서 정답은 ⑤이다.",
+    "solution": "$x^2-2x=x^2+3$ → $-2x-3=0$ → 일차방정식\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -789,7 +789,7 @@ window.questionBank = [
     "content": "수직선 위의 점 P, Q에 대응하는 수는 각각 $x$, $2x+3$이고, 점 A에 대응하는 수는 2이다.\n선분 PA와 선분 AQ의 길이의 비가 3:4일 때, 선분 PQ의 길이를 구하여라.",
     "choices": [],
     "answer": "$\\dfrac{7}{2}$",
-    "solution": "[키포인트] $PA=2-x$, $AQ=2x+1$, 비 $3:4$\n$4(2-x)=3(2x+1)$ → $x=\\dfrac{1}{2}$\n$PQ=x+3=\\dfrac{7}{2}$\n따라서 구하는 값은 $\\dfrac{7}{2}$이다.",
+    "solution": "$PA=2-x$, $AQ=2x+1$, 비 $3:4$\n$4(2-x)=3(2x+1)$ → $x=\\dfrac{1}{2}$\n$PQ=x+3=\\dfrac{7}{2}$\n따라서 구하는 값은 $\\dfrac{7}{2}$이다.",
     "image": "assets/images/중1_1학기_일차방정식의풀이/q24.jpg",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
@@ -819,7 +819,7 @@ window.questionBank = [
     "content": "$\\dfrac{5}{3}x+5p=\\dfrac{5}{2}x-\\dfrac{5(x-12)}{6}$의 해가 모든 수일 때, 상수 $p$의 값을 구하여라.",
     "choices": [],
     "answer": "$p=2$",
-    "solution": "[키포인트] 양변에 6: $10x+30p=15x-5(x-12)=10x+60$\n→ $30p=60$ → $p=2$\n따라서 구하는 값은 $p=2$이다.",
+    "solution": "양변에 6: $10x+30p=15x-5(x-12)=10x+60$\n→ $30p=60$ → $p=2$\n따라서 구하는 값은 $p=2$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -852,7 +852,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 첫 방정식: $-5x=-120$ → $x=24$\n$24a=5-a$ → $25a=5$ → $a=\\dfrac{1}{5}$\n따라서 정답은 ②이다.",
+    "solution": "첫 방정식: $-5x=-120$ → $x=24$\n$24a=5-a$ → $25a=5$ → $a=\\dfrac{1}{5}$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -880,7 +880,7 @@ window.questionBank = [
     "content": "다음 방정식을 풀어라.\n\n$$x-[5-2\\{3x-2+(3-4x)\\}]=2$$",
     "choices": [],
     "answer": "$x=-5$",
-    "solution": "[키포인트] $x-(5+2x-2)=2$ → $x-3-2x=2$ → $x=-5$\n따라서 구하는 값은 $x=-5$이다.",
+    "solution": "$x-(5+2x-2)=2$ → $x-3-2x=2$ → $x=-5$\n따라서 구하는 값은 $x=-5$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -910,7 +910,7 @@ window.questionBank = [
     "content": "$x$에 관한 방정식 $ax-1=b-2x$에 대하여 해집합이 공집합일 때의 $a$, $b$의 조건을 구하여라. (단, $a$, $b$는 상수)",
     "choices": [],
     "answer": "$a=-2$, $b \\neq -1$",
-    "solution": "[키포인트] $(a+2)x=b+1$에서 해가 없으려면: $a+2=0$, $b+1 \\neq 0$\n따라서 구하는 값은 $a=-2$, $b \\neq -1$이다.",
+    "solution": "$(a+2)x=b+1$에서 해가 없으려면: $a+2=0$, $b+1 \\neq 0$\n따라서 구하는 값은 $a=-2$, $b \\neq -1$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -944,7 +944,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $2x-3=5$ → $x=4$\n$y=4$ 대입: $\\dfrac{4a-2}{4}=\\dfrac{1}{2}$ → $4a-2=2$ → $a=1$\n따라서 정답은 ④이다.",
+    "solution": "$2x-3=5$ → $x=4$\n$y=4$ 대입: $\\dfrac{4a-2}{4}=\\dfrac{1}{2}$ → $4a-2=2$ → $a=1$\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -978,7 +978,7 @@ window.questionBank = [
       "7자루, 3자루"
     ],
     "answer": "③",
-    "solution": "[키포인트] 연필 $x$자루: $1000+150x+200(10-x)=2800$ → $x=4$\n연필 4자루, 볼펜 6자루\n따라서 정답은 ③이다.",
+    "solution": "연필 $x$자루: $1000+150x+200(10-x)=2800$ → $x=4$\n연필 4자루, 볼펜 6자루\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1007,7 +1007,7 @@ window.questionBank = [
     "content": "둘레의 길이가 18cm이고, 가로의 길이가 세로의 길이보다 3cm 더 긴 직사각형의 가로의 길이를 구하여라.",
     "choices": [],
     "answer": "6cm",
-    "solution": "[키포인트] $2x+2(x-3)=18$ → $4x=24$ → $x=6$\n따라서 구하는 값은 6cm이다.",
+    "solution": "$2x+2(x-3)=18$ → $4x=24$ → $x=6$\n따라서 구하는 값은 6cm이다.",
     "image": "assets/images/중1_1학기_일차방정식의풀이/q31.jpg",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
@@ -1044,7 +1044,7 @@ window.questionBank = [
       "문제에 맞는 방정식은 $\\dfrac{x}{45}=\\dfrac{x}{30}-40$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 올 때가 갈 때보다 40분(=$\\dfrac{40}{60}=\\dfrac{2}{3}$시간) 더 걸렸으므로\n$\\dfrac{x}{45}=\\dfrac{x}{30}-\\dfrac{2}{3}$ (단위 통일 필요)\n따라서 정답은 ⑤이다.",
+    "solution": "올 때가 갈 때보다 40분(=$\\dfrac{40}{60}=\\dfrac{2}{3}$시간) 더 걸렸으므로\n$\\dfrac{x}{45}=\\dfrac{x}{30}-\\dfrac{2}{3}$ (단위 통일 필요)\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1079,7 +1079,7 @@ window.questionBank = [
       "125권"
     ],
     "answer": "②",
-    "solution": "[키포인트] 학생 수 $x$: $7x-9=6x+7$ → $x=16$\n공책 수: $6(16)+7=103$권\n따라서 정답은 ②이다.",
+    "solution": "학생 수 $x$: $7x-9=6x+7$ → $x=16$\n공책 수: $6(16)+7=103$권\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1112,7 +1112,7 @@ window.questionBank = [
       "5일"
     ],
     "answer": "③",
-    "solution": "[키포인트] $50 \\times 2+20(x-2)=200$ → $20x=140$ → $x=7$일\n따라서 정답은 ③이다.",
+    "solution": "$50 \\times 2+20(x-2)=200$ → $20x=140$ → $x=7$일\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1148,7 +1148,7 @@ window.questionBank = [
       "60g"
     ],
     "answer": "④",
-    "solution": "[키포인트] $\\dfrac{10}{100} \\times 300 = \\dfrac{8}{100}(300+x)$ → $x=75$g\n따라서 정답은 ④이다.",
+    "solution": "$\\dfrac{10}{100} \\times 300 = \\dfrac{8}{100}(300+x)$ → $x=75$g\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1183,7 +1183,7 @@ window.questionBank = [
       "200g"
     ],
     "answer": "④",
-    "solution": "[키포인트] $\\dfrac{5}{100} \\times 100 = \\dfrac{2}{100}(100+x)$ → $x=150$g\n따라서 정답은 ④이다.",
+    "solution": "$\\dfrac{5}{100} \\times 100 = \\dfrac{2}{100}(100+x)$ → $x=150$g\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1219,7 +1219,7 @@ window.questionBank = [
       "500g"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\dfrac{10}{100} \\times 300 = \\dfrac{5}{100}(300+x)$ → $x=300$g\n따라서 정답은 ③이다.",
+    "solution": "$\\dfrac{10}{100} \\times 300 = \\dfrac{5}{100}(300+x)$ → $x=300$g\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1255,7 +1255,7 @@ window.questionBank = [
       "7.2km"
     ],
     "answer": "①",
-    "solution": "[키포인트] $\\dfrac{x}{3}+\\dfrac{x}{4}=\\dfrac{7}{2}$ → $7x=42$ → $x=6$km\n따라서 정답은 ①이다.",
+    "solution": "$\\dfrac{x}{3}+\\dfrac{x}{4}=\\dfrac{7}{2}$ → $7x=42$ → $x=6$km\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1285,7 +1285,7 @@ window.questionBank = [
     "content": "엄마가 5%의 소금물 400g을 만들었다. 소금 50g을 넣었더니 짜서 물을 더 넣어서 8%의 소금물을 만들었다. 더 넣은 물은 몇 g인가?",
     "choices": [],
     "answer": "425g",
-    "solution": "[키포인트] $\\dfrac{5}{100}(400)+50=\\dfrac{8}{100}(450+x)$\n→ $8x=3400$ → $x=425$g\n따라서 구하는 값은 425g이다.",
+    "solution": "$\\dfrac{5}{100}(400)+50=\\dfrac{8}{100}(450+x)$\n→ $8x=3400$ → $x=425$g\n따라서 구하는 값은 425g이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1315,7 +1315,7 @@ window.questionBank = [
     "content": "공책을 학생들에게 나누어 주는데 한 학생에게 2권씩 나누어 주면 30권이 남고, 3권씩 나누어 주면 18권이 부족하다.\n\n⑴ 학생 수\n⑵ 상품으로 받은 공책 수",
     "choices": [],
     "answer": "⑴ $2x+30=3x-18$ → $x=48$명\n⑵ $2(48)+30=126$권",
-    "solution": "[키포인트] ⑴ $2x+30=3x-18$ → $x=48$명\n⑵ $2(48)+30=126$권\n따라서 구하는 값은 ⑴ $2x+30=3x-18$ → $x=48$명\n⑵ $2(48)+30=126$권이다.",
+    "solution": "⑴ $2x+30=3x-18$ → $x=48$명\n⑵ $2(48)+30=126$권\n따라서 구하는 값은 ⑴ $2x+30=3x-18$ → $x=48$명\n⑵ $2(48)+30=126$권이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1350,7 +1350,7 @@ window.questionBank = [
       "15g"
     ],
     "answer": "①",
-    "solution": "[키포인트] $\\dfrac{32+x}{400+x}=\\dfrac{20}{100}$ → $4x=240$ → $x=60$g\n따라서 정답은 ①이다.",
+    "solution": "$\\dfrac{32+x}{400+x}=\\dfrac{20}{100}$ → $4x=240$ → $x=60$g\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1385,7 +1385,7 @@ window.questionBank = [
       "6km"
     ],
     "answer": "②",
-    "solution": "[키포인트] $\\dfrac{x}{4}-\\dfrac{5}{60}=\\dfrac{x}{15}+\\dfrac{17}{60}$\n→ $11x=22$ → $x=2$km\n따라서 정답은 ②이다.",
+    "solution": "$\\dfrac{x}{4}-\\dfrac{5}{60}=\\dfrac{x}{15}+\\dfrac{17}{60}$\n→ $11x=22$ → $x=2$km\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1415,7 +1415,7 @@ window.questionBank = [
     "content": "5%의 소금물 200g과 9%의 소금물을 섞어 8%의 소금물을 만들려고 한다. 이때 섞어야 할 9%의 소금물의 양을 구하여라.",
     "choices": [],
     "answer": "600g",
-    "solution": "[키포인트] $\\dfrac{5}{100}(200)+\\dfrac{9}{100}x=\\dfrac{8}{100}(200+x)$\n→ $x=600$g\n따라서 구하는 값은 600g이다.",
+    "solution": "$\\dfrac{5}{100}(200)+\\dfrac{9}{100}x=\\dfrac{8}{100}(200+x)$\n→ $x=600$g\n따라서 구하는 값은 600g이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1450,7 +1450,7 @@ window.questionBank = [
       "11개월 후"
     ],
     "answer": "②",
-    "solution": "[키포인트] $9600+1200x=2(3200+800x)$ → $400x=3200$ → $x=8$\n따라서 정답은 ②이다.",
+    "solution": "$9600+1200x=2(3200+800x)$ → $400x=3200$ → $x=8$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1480,7 +1480,7 @@ window.questionBank = [
     "content": "학생들에게 공책을 나누어 주는데 한 학생에게 4권씩 주면 3권이 남고, 5권씩 주면 11권이 모자란다. 학생 수를 $x$명이라 할 때:\n\n⑴ 공책수를 구하는 방정식을 $x$를 사용하여 나타내시오.\n⑵ 학생의 수를 구하시오.\n⑶ 공책의 수를 구하시오.",
     "choices": [],
     "answer": "⑴ $4x+3=5x-11$\n⑵ $x=14$명\n⑶ $4(14)+3=59$권",
-    "solution": "[키포인트] ⑴ $4x+3=5x-11$\n⑵ $x=14$명\n⑶ $4(14)+3=59$권\n따라서 구하는 값은 ⑴ $4x+3=5x-11$\n⑵ $x=14$명\n⑶ $4(14)+3=59$권이다.",
+    "solution": "⑴ $4x+3=5x-11$\n⑵ $x=14$명\n⑶ $4(14)+3=59$권\n따라서 구하는 값은 ⑴ $4x+3=5x-11$\n⑵ $x=14$명\n⑶ $4(14)+3=59$권이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1510,7 +1510,7 @@ window.questionBank = [
     "content": "$x$%의 소금물 400g과 19%의 소금물을 섞어 15%의 소금물 700g을 만들 때, $x$의 값을 구하여라.",
     "choices": [],
     "answer": "12",
-    "solution": "[키포인트] $\\dfrac{x}{100}(400)+\\dfrac{19}{100}(300)=\\dfrac{15}{100}(700)$\n→ $400x=4800$ → $x=12$\n따라서 구하는 값은 12이다.",
+    "solution": "$\\dfrac{x}{100}(400)+\\dfrac{19}{100}(300)=\\dfrac{15}{100}(700)$\n→ $400x=4800$ → $x=12$\n따라서 구하는 값은 12이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1539,7 +1539,7 @@ window.questionBank = [
     "content": "직사각형 ABCD의 넓이는 48cm², 삼각형 ABE의 넓이는 12cm², 삼각형 ADF의 넓이는 8cm²이다. 삼각형 AEF의 넓이를 구하시오.",
     "choices": [],
     "answer": "20cm²",
-    "solution": "[키포인트] $EC=a$, $FC=b$로 놓으면\n$ay=24$, $bx=32$, $ab=16$\n$\\triangle FEC = \\dfrac{1}{2}ab=8$cm²\n$\\triangle AEF = 48-12-8-8=20$cm²\n따라서 구하는 값은 20cm²이다.",
+    "solution": "$EC=a$, $FC=b$로 놓으면\n$ay=24$, $bx=32$, $ab=16$\n$\\triangle FEC = \\dfrac{1}{2}ab=8$cm²\n$\\triangle AEF = 48-12-8-8=20$cm²\n따라서 구하는 값은 20cm²이다.",
     "image": "assets/images/중1_1학기_일차방정식의풀이/q47.jpg",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
@@ -1570,7 +1570,7 @@ window.questionBank = [
     "content": "몇 명의 학생에게 공책을 나누어 주는데 한 학생에게 6권씩 주면 3권이 남고 7권씩 주면 8권이 부족하다. 공책은 모두 몇 권이 있는지 구하여라.",
     "choices": [],
     "answer": "69권",
-    "solution": "[키포인트] $6x+3=7x-8$ → $x=11$명\n공책: $6(11)+3=69$권\n따라서 구하는 값은 69권이다.",
+    "solution": "$6x+3=7x-8$ → $x=11$명\n공책: $6(11)+3=69$권\n따라서 구하는 값은 69권이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1600,7 +1600,7 @@ window.questionBank = [
     "content": "10%의 소금물 200g에 몇 g의 소금을 더 넣으면 농도가 20%인 소금물이 되겠는가?",
     "choices": [],
     "answer": "25g",
-    "solution": "[키포인트] $\\dfrac{20+x}{200+x}=\\dfrac{20}{100}$ → $80x=2000$ → $x=25$g\n따라서 구하는 값은 25g이다.",
+    "solution": "$\\dfrac{20+x}{200+x}=\\dfrac{20}{100}$ → $80x=2000$ → $x=25$g\n따라서 구하는 값은 25g이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1631,7 +1631,7 @@ window.questionBank = [
     "content": "10%의 소금물 300g에 20%의 소금물을 섞어서 15%의 소금물을 만들었다. 이때 20%의 소금물은 몇 g 넣어야 하는지 구하여라.",
     "choices": [],
     "answer": "300g",
-    "solution": "[키포인트] $\\dfrac{10}{100}(300)+\\dfrac{20}{100}x=\\dfrac{15}{100}(300+x)$\n→ $5x=1500$ → $x=300$g\n따라서 구하는 값은 300g이다.",
+    "solution": "$\\dfrac{10}{100}(300)+\\dfrac{20}{100}x=\\dfrac{15}{100}(300+x)$\n→ $5x=1500$ → $x=300$g\n따라서 구하는 값은 300g이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1666,7 +1666,7 @@ window.questionBank = [
       "500m"
     ],
     "answer": "①",
-    "solution": "[키포인트] $\\dfrac{650+x}{5}=\\dfrac{1400+x}{10}$ → $1300+2x=1400+x$ → $x=100$m\n따라서 정답은 ①이다.",
+    "solution": "$\\dfrac{650+x}{5}=\\dfrac{1400+x}{10}$ → $1300+2x=1400+x$ → $x=100$m\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1703,7 +1703,7 @@ window.questionBank = [
       "50분"
     ],
     "answer": "④",
-    "solution": "[키포인트] $\\dfrac{x}{4}-\\dfrac{x}{12}=1$ → $x=6$km\n$\\dfrac{6}{9}$시간 $=\\dfrac{2}{3}$시간 $=40$분\n따라서 정답은 ④이다.",
+    "solution": "$\\dfrac{x}{4}-\\dfrac{x}{12}=1$ → $x=6$km\n$\\dfrac{6}{9}$시간 $=\\dfrac{2}{3}$시간 $=40$분\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1734,7 +1734,7 @@ window.questionBank = [
     "content": "영희네 학교의 작년 전체 학생 수는 남녀 합하여 600명이었다. 올해 남학생은 작년보다 10%가 늘고, 여학생은 2명 줄어서 전체적으로 5%가 늘었다. 올해의 남녀 학생 수를 각각 구하여라.",
     "choices": [],
     "answer": "남: 352명, 여: 278명",
-    "solution": "[키포인트] 작년 남학생 $x$: $10x-200=3000$ → $x=320$\n올해 남: $320 \\times 1.1=352$명\n올해 여: $(600-320)-2=278$명\n따라서 구하는 값은 남: 352명, 여: 278명이다.",
+    "solution": "작년 남학생 $x$: $10x-200=3000$ → $x=320$\n올해 남: $320 \\times 1.1=352$명\n올해 여: $(600-320)-2=278$명\n따라서 구하는 값은 남: 352명, 여: 278명이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1762,7 +1762,7 @@ window.questionBank = [
     "content": "90명 중에서 불합격자가 30명인 시험의 최저 합격 점수는 90명의 평균보다 10점이 낮고, 합격자의 평균보다는 30점이 낮았다. 또, 불합격자의 평균의 2배보다는 10점이 낮다고 할 때, 최저 합격 점수를 구하여라.",
     "choices": [],
     "answer": "70점",
-    "solution": "[키포인트] 최저합격점수 $x$: 90명 평균 $(x+10)$, 합격자 평균 $(x+30)$, 불합격자 평균 $\\dfrac{x+10}{2}$\n$90(x+10)=60(x+30)+30 \\cdot \\dfrac{x+10}{2}$\n→ $15x=1050$ → $x=70$점\n따라서 구하는 값은 70점이다.",
+    "solution": "최저합격점수 $x$: 90명 평균 $(x+10)$, 합격자 평균 $(x+30)$, 불합격자 평균 $\\dfrac{x+10}{2}$\n$90(x+10)=60(x+30)+30 \\cdot \\dfrac{x+10}{2}$\n→ $15x=1050$ → $x=70$점\n따라서 구하는 값은 70점이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1790,7 +1790,7 @@ window.questionBank = [
     "content": "어떤 일을 완성하는 데 형이 혼자서 하면 10일이 걸리고, 동생이 혼자서 하면 20일이 걸린다. 이 일을 형이 혼자서 4일간 한 후에 형제가 같이 하여 일을 끝냈다고 할 때, 형제가 함께 일한 기간은 며칠인지 구하여라.",
     "choices": [],
     "answer": "4일",
-    "solution": "[키포인트] 형제 함께 $x$일: $\\dfrac{4}{10}+\\left(\\dfrac{1}{10}+\\dfrac{1}{20}\\right)x=1$\n→ $\\dfrac{3}{20}x=\\dfrac{3}{5}$ → $x=4$일\n따라서 구하는 값은 4일이다.",
+    "solution": "형제 함께 $x$일: $\\dfrac{4}{10}+\\left(\\dfrac{1}{10}+\\dfrac{1}{20}\\right)x=1$\n→ $\\dfrac{3}{20}x=\\dfrac{3}{5}$ → $x=4$일\n따라서 구하는 값은 4일이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1825,7 +1825,7 @@ window.questionBank = [
       "23"
     ],
     "answer": "②",
-    "solution": "[키포인트] 3학년 남학생 $x$: \n1학년 남 $=x$, 1학년 여 $=40-x$\n$0.45x=9$ → $x=20$명\n따라서 정답은 ②이다.",
+    "solution": "3학년 남학생 $x$: \n1학년 남 $=x$, 1학년 여 $=40-x$\n$0.45x=9$ → $x=20$명\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1856,7 +1856,7 @@ window.questionBank = [
     "content": "어느 학교 입학 시험에서 지원자 남녀의 비는 3:2, 합격자의 남녀의 비는 5:2, 불합격자의 남녀의 비는 1:1이었다. 합격자의 수가 140명일 때:\n\n⑴ 남녀 합격자의 수를 각각 구하여라.\n⑵ 남자 지원자의 수를 3x명, 여자 지원자의 수를 2x명이라 할 때, 방정식을 세우고 $x$의 값을 구하여라.\n⑶ 입학 지원자의 수를 구하여라.",
     "choices": [],
     "answer": "⑴ 남: 100명, 여: 40명\n⑵ $3x-100=2x-40$ → $x=60$\n⑶ $5x=300$명",
-    "solution": "[키포인트] ⑴ 남: 100명, 여: 40명\n⑵ $3x-100=2x-40$ → $x=60$\n⑶ $5x=300$명\n따라서 구하는 값은 ⑴ 남: 100명, 여: 40명\n⑵ $3x-100=2x-40$ → $x=60$\n⑶ $5x=300$명이다.",
+    "solution": "⑴ 남: 100명, 여: 40명\n⑵ $3x-100=2x-40$ → $x=60$\n⑶ $5x=300$명\n따라서 구하는 값은 ⑴ 남: 100명, 여: 40명\n⑵ $3x-100=2x-40$ → $x=60$\n⑶ $5x=300$명이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1891,7 +1891,7 @@ window.questionBank = [
       "100m"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\dfrac{400+x}{15}=\\dfrac{700+x}{25}$ → $2x=100$ → $x=50$m\n따라서 정답은 ③이다.",
+    "solution": "$\\dfrac{400+x}{15}=\\dfrac{700+x}{25}$ → $2x=100$ → $x=50$m\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1927,7 +1927,7 @@ window.questionBank = [
       "6"
     ],
     "answer": "④",
-    "solution": "[키포인트] $(8-2)(6+x)=66$ → $6(6+x)=66$ → $x=5$\n따라서 정답은 ④이다.",
+    "solution": "$(8-2)(6+x)=66$ → $6(6+x)=66$ → $x=5$\n따라서 정답은 ④이다.",
     "image": "assets/images/중1_1학기_일차방정식의풀이/q59.jpg",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"

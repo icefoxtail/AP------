@@ -337,7 +337,7 @@ window.examData = {
       "assets/images/20_금당중_2학기_중간_중2_수학/q07.png"
     ],
     "answer": "②",
-    "solution": "원본 그림에서 $x$는 $\\angle BAO$이고, $29^\\circ$는 $\\angle ABO$이다.\n점 $O$는 외심이므로 $OA=OB$이다.\n따라서 $\\triangle AOB$는 이등변삼각형이고 두 밑각의 크기는 같다.\n$\\angle BAO=\\angle ABO$\n$x=29^\\circ$\n그러므로 정답은 ②이다.",
+    "solution": "그림에서 $x$는 $\\angle BAO$이고, $29^\\circ$는 $\\angle ABO$이다.\n점 $O$는 외심이므로 $OA=OB$이다.\n따라서 $\\triangle AOB$는 이등변삼각형이고 두 밑각의 크기는 같다.\n$\\angle BAO=\\angle ABO$\n$x=29^\\circ$\n그러므로 정답은 ②이다.",
     "templateKey": "TPL_TRIANGLE_CIRCUMCENTER",
     "problemTypeKey": "PT_TRIANGLE_CENTERS",
     "crossConceptKeys": [],

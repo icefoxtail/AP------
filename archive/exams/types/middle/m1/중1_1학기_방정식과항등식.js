@@ -35,7 +35,7 @@ window.questionBank = [
       "4개"
     ],
     "answer": "④",
-    "solution": "[키포인트] - (가) 양변에 5를 곱함 → ㉢\n- (나) 양변에 2를 더함 → ㉠\n- (다) 양변을 3으로 나눔 → ㉣\n\n총 3개 (㉠, ㉢, ㉣)\n따라서 정답은 ④이다.",
+    "solution": "- (가) 양변에 5를 곱함 → ㉢\n- (나) 양변에 2를 더함 → ㉠\n- (다) 양변을 3으로 나눔 → ㉣\n총 3개 (㉠, ㉢, ㉣)\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -69,7 +69,7 @@ window.questionBank = [
       "$2x - 5x + 15 = 1$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 양변에 10을 곱하면: $2x - 5(x-3) = 1$\n→ $2x - 5x + 15 = 1$\n따라서 정답은 ⑤이다.",
+    "solution": "양변에 10을 곱하면: $2x - 5(x-3) = 1$\n→ $2x - 5x + 15 = 1$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -104,7 +104,7 @@ window.questionBank = [
       "$a-2=-(2+b)$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 주어진 식 정리: $\\dfrac{a}{2}-1=-1-\\dfrac{b}{2}$ → $a-2=-2-b$ → $a=-b$\n\n따라서 $\\dfrac{a}{b}=-1$ (b≠0), ②는 옳지 않다.",
+    "solution": "주어진 식 정리: $\\dfrac{a}{2}-1=-1-\\dfrac{b}{2}$ → $a-2=-2-b$ → $a=-b$\n따라서 $\\dfrac{a}{b}=-1$ (b≠0), ②는 옳지 않다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -139,7 +139,7 @@ window.questionBank = [
       "$\\dfrac{a}{c}=\\dfrac{b}{c}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $\\dfrac{a}{c}=\\dfrac{b}{c}$는 $c \\neq 0$일 때만 성립한다.\n따라서 정답은 ⑤이다.",
+    "solution": "$\\dfrac{a}{c}=\\dfrac{b}{c}$는 $c \\neq 0$일 때만 성립한다.\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -174,7 +174,7 @@ window.questionBank = [
       "$3x-2$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $\\square = 3(x-1)-x = 3x-3-x = 2x-3$\n따라서 정답은 ①이다.",
+    "solution": "$\\square = 3(x-1)-x = 3x-3-x = 2x-3$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -202,7 +202,7 @@ window.questionBank = [
     "content": "다음은 일차방정식 $\\dfrac{1}{2}x+1=4$를 푸는 과정이다. ㉡에 알맞은 수는?\n$$\\dfrac{1}{2}x+1=4$$\n$$\\dfrac{1}{2}x+1+(㉠)=4+(㉠)$$\n$$\\dfrac{1}{2}x=(㉡)$$\n$$\\dfrac{1}{2}x\\times(㉢)=(㉡)\\times(㉢)$$\n$$\\therefore x=6$$",
     "choices": ["$-1$","$-4$","$3$","$2$","$6$"],
     "answer": "③",
-    "solution": "[키포인트] 양변에서 $1$을 빼면(㉠$=-1$) $\\dfrac{1}{2}x=3$이므로 ㉡$=3$이다. 양변에 $2$를 곱하면(㉢$=2$) $x=6$이다.\n따라서 정답은 ③이다.",
+    "solution": "양변에서 $1$을 빼면(㉠$=-1$) $\\dfrac{1}{2}x=3$이므로 ㉡$=3$이다. 양변에 $2$를 곱하면(㉢$=2$) $x=6$이다.\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -236,7 +236,7 @@ window.questionBank = [
       "$a=b$이면 $a-c=b-c$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $a=1, b=2, c=0$이면 $ac=bc$이지만 $a \\neq b$\n따라서 정답은 ②이다.",
+    "solution": "$a=1, b=2, c=0$이면 $ac=bc$이지만 $a \\neq b$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -270,7 +270,7 @@ window.questionBank = [
       "$2(3-5x)=6-10x$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 양변에서 같은 수를 빼어도 등식은 성립한다.\n따라서 정답은 ②이다.",
+    "solution": "양변에서 같은 수를 빼어도 등식은 성립한다.\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -299,7 +299,7 @@ window.questionBank = [
     "content": "다음은 일차방정식 $-4x-7=5$를 푸는 과정이다. $-4x=12$에서 $x=-3$을 구할 때 이용된 등식의 성질은?\n$$-4x-7=5$$\n$$-4x-7+7=5+7$$\n$$-4x=12$$\n$$\\left(-\\dfrac{1}{4}\\right)\\times(-4x)=\\left(-\\dfrac{1}{4}\\right)\\times 12$$\n$$x=-3$$",
     "choices": ["등식의 양변에 같은 수를 더하여도 등식은 성립한다.","덧셈의 결합법칙","등식의 양변에 같은 수를 곱하여도 등식은 성립한다.","곱셈의 결합법칙","등식의 양변에서 같은 수를 빼어도 등식은 성립한다."],
     "answer": "③",
-    "solution": "[키포인트] $-4x=12$의 양변에 $-\\dfrac{1}{4}$을 곱하여 $x=-3$을 얻었으므로 이용된 성질은 '등식의 양변에 같은 수를 곱하여도 등식은 성립한다'이다.\n따라서 정답은 ③이다.",
+    "solution": "$-4x=12$의 양변에 $-\\dfrac{1}{4}$을 곱하여 $x=-3$을 얻었으므로 이용된 성질은 '등식의 양변에 같은 수를 곱하여도 등식은 성립한다'이다.\n따라서 정답은 ③이다.",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate"
   },
@@ -333,7 +333,7 @@ window.questionBank = [
       "$x+12=3x-2$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 어떤 수를 $x$라 하면 $x+12=3x+2$\n따라서 정답은 ①이다.",
+    "solution": "어떤 수를 $x$라 하면 $x+12=3x+2$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -367,7 +367,7 @@ window.questionBank = [
       "$-5x+6=6-5x$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 좌변과 우변의 모양이 같다.\n따라서 정답은 ⑤이다.",
+    "solution": "좌변과 우변의 모양이 같다.\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -404,7 +404,7 @@ window.questionBank = [
       "$3x=5(x+1)-3$ (1)"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $x=1$ 대입: (좌변) $3$, (우변) $5(2)-3=7$, $3 \\neq 7$\n따라서 정답은 ⑤이다.",
+    "solution": "$x=1$ 대입: (좌변) $3$, (우변) $5(2)-3=7$, $3 \\neq 7$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -438,7 +438,7 @@ window.questionBank = [
       "$-8x-2$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 양변에 10 곱: $20-6x=4x$\n→ ㉠$=4x$, ㉡$=-4x$, ㉢$=2$\n$㉠+㉡+㉢ = 4x+(-4x)+2=2$\n따라서 정답은 ②이다.",
+    "solution": "양변에 10 곱: $20-6x=4x$\n→ ㉠$=4x$, ㉡$=-4x$, ㉢$=2$\n$㉠+㉡+㉢ = 4x+(-4x)+2=2$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -472,7 +472,7 @@ window.questionBank = [
       "5개"
     ],
     "answer": "②",
-    "solution": "[키포인트] 항등식: ㉡, ㉤ (총 2개)\n따라서 정답은 ②이다.",
+    "solution": "항등식: ㉡, ㉤ (총 2개)\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -506,7 +506,7 @@ window.questionBank = [
       "(다), (라)"
     ],
     "answer": "②",
-    "solution": "[키포인트] ㉠: 양변에 3을 더함 → (가)\n㉡: 양변을 2로 나눔 → (라)\n따라서 정답은 ②이다.",
+    "solution": "㉠: 양변에 3을 더함 → (가)\n㉡: 양변을 2로 나눔 → (라)\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -540,7 +540,7 @@ window.questionBank = [
       "$150x \\div 30=2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $150 - 30x = 2$\n따라서 정답은 ③이다.",
+    "solution": "$150 - 30x = 2$\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -574,7 +574,7 @@ window.questionBank = [
       "(마)"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] (마): $6x=6$에서 $6x \\times \\dfrac{1}{6} = 6 \\times \\dfrac{1}{6}$ → $x=1$\n따라서 정답은 ⑤이다.",
+    "solution": "(마): $6x=6$에서 $6x \\times \\dfrac{1}{6} = 6 \\times \\dfrac{1}{6}$ → $x=1$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -609,7 +609,7 @@ window.questionBank = [
       "$x+4=4x-2$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $3x-3=3x+4$ → $0 \\cdot x=7$ → 해가 없다.\n따라서 정답은 ④이다.",
+    "solution": "$3x-3=3x+4$ → $0 \\cdot x=7$ → 해가 없다.\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -644,7 +644,7 @@ window.questionBank = [
       "$3(1-x)=-3x+3$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $3-3x=-3x+3$ → $0 \\cdot x=0$ → 해가 무수히 많다.\n따라서 정답은 ⑤이다.",
+    "solution": "$3-3x=-3x+3$ → $0 \\cdot x=0$ → 해가 무수히 많다.\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -680,7 +680,7 @@ window.questionBank = [
       "$\\dfrac{x}{70}-\\dfrac{x}{60}=\\dfrac{1}{2}$"
     ],
     "answer": "①",
-    "solution": "[키포인트] (시간) = (거리)/(속력), 두 차의 시간 차가 30분 = $\\dfrac{1}{2}$시간\n$\\dfrac{x}{80}-\\dfrac{x}{90}=\\dfrac{1}{2}$\n따라서 정답은 ①이다.",
+    "solution": "(시간) = (거리)/(속력), 두 차의 시간 차가 30분 = $\\dfrac{1}{2}$시간\n$\\dfrac{x}{80}-\\dfrac{x}{90}=\\dfrac{1}{2}$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -714,7 +714,7 @@ window.questionBank = [
       "㉡, ㉤"
     ],
     "answer": "④",
-    "solution": "[키포인트] ㉠: $a=b$의 양변에 $-b$를 더하면 $a-b=0$ ✓\n㉣: 양변에 12를 곱하면 $4x=3y$ ✓\n따라서 정답은 ④이다.",
+    "solution": "㉠: $a=b$의 양변에 $-b$를 더하면 $a-b=0$ ✓\n㉣: 양변에 12를 곱하면 $4x=3y$ ✓\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -751,7 +751,7 @@ window.questionBank = [
       "$\\dfrac{5}{100} \\times 300 + x = \\dfrac{7}{100} \\times (300+x)$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 기존 소금량 + 추가 소금 = 새 소금물의 소금량\n따라서 정답은 ⑤이다.",
+    "solution": "기존 소금량 + 추가 소금 = 새 소금물의 소금량\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -785,7 +785,7 @@ window.questionBank = [
       "$2x=3y$이면 $\\dfrac{x}{2}=\\dfrac{y}{3}$이다."
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $2x=3y$이면 $\\dfrac{x}{3}=\\dfrac{y}{2}$\n따라서 정답은 ⑤이다.",
+    "solution": "$2x=3y$이면 $\\dfrac{x}{3}=\\dfrac{y}{2}$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -820,7 +820,7 @@ window.questionBank = [
       "$b \\neq -3$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $(a+4)x=b-3$에서 해가 없으려면 $a+4=0$이고 $b-3 \\neq 0$\n→ $a=-4, b \\neq 3$\n따라서 정답은 ③이다.",
+    "solution": "$(a+4)x=b-3$에서 해가 없으려면 $a+4=0$이고 $b-3 \\neq 0$\n→ $a=-4, b \\neq 3$\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -854,7 +854,7 @@ window.questionBank = [
       "$8x-3=3x-8$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] “$x$의 8배에서 3을 뺀 값”은 $8x-3$이고, “$x$의 3배보다 8만큼 작은 값”은 $3x-8$입니다. 따라서 등식은 $8x-3=3x-8$이므로 정답은 ⑤입니다.",
+    "solution": "“$x$의 8배에서 3을 뺀 값”은 $8x-3$이고, “$x$의 3배보다 8만큼 작은 값”은 $3x-8$입니다. 따라서 등식은 $8x-3=3x-8$이므로 정답은 ⑤입니다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -893,7 +893,7 @@ window.questionBank = [
       "$a=b$이면 $\\dfrac{a}{c}=\\dfrac{b}{c}$ (단, $c$는 0이 아닌 정수)"
     ],
     "answer": "ⓐ=4, ⓑ=44, ㉠ ③, ㉡ ②, ㉢ ④, $x=-10$",
-    "solution": "[키포인트] ⓐ=4, ⓑ=44\n- ㉠: 양변에 4를 곱함 → **③**\n- ㉡: 양변에서 $2x$와 44를 뺌 → **②**\n- ㉢: 양변을 3으로 나눔 → **④**\n\n$x=-10$\n따라서 정답은 ⓐ=4, ⓑ=44, ㉠ ③, ㉡ ②, ㉢ ④, $x=-10$이다.",
+    "solution": "ⓐ=4, ⓑ=44\n- ㉠: 양변에 4를 곱함 → **③**\n- ㉡: 양변에서 $2x$와 44를 뺌 → **②**\n- ㉢: 양변을 3으로 나눔 → **④**\n$x=-10$\n따라서 정답은 ⓐ=4, ⓑ=44, ㉠ ③, ㉡ ②, ㉢ ④, $x=-10$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -923,7 +923,7 @@ window.questionBank = [
     "content": "다음 □ 안에 알맞은 수를 써넣어라.\n\n$$4a=6b \\text{이면 } a=\\square b$$",
     "choices": [],
     "answer": "$\\dfrac{3}{2}$",
-    "solution": "[키포인트] $4a=6b$의 양변을 4로 나누면 $a=\\dfrac{3}{2}b$\n따라서 구하는 값은 $\\dfrac{3}{2}$이다.",
+    "solution": "$4a=6b$의 양변을 4로 나누면 $a=\\dfrac{3}{2}b$\n따라서 구하는 값은 $\\dfrac{3}{2}$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -959,7 +959,7 @@ window.questionBank = [
       "$ac=bc$이면 $a=b$이다."
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $c=0$이면 $ac=bc$이지만 $a \\neq b$일 수 있다.\n따라서 정답은 ⑤이다.",
+    "solution": "$c=0$이면 $ac=bc$이지만 $a \\neq b$일 수 있다.\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -993,7 +993,7 @@ window.questionBank = [
       "5개"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] ㈎~㈒ 모두 정리하면 좌변=우변 → 5개 모두 항등식\n따라서 정답은 ⑤이다.",
+    "solution": "㈎~㈒ 모두 정리하면 좌변=우변 → 5개 모두 항등식\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1027,7 +1027,7 @@ window.questionBank = [
       "$x+a=y+b$이면 $a=b$이다."
     ],
     "answer": "④",
-    "solution": "[키포인트] $a=-b$이므로 양변에 2를 곱하면 $2a=-2b$ ✓\n따라서 정답은 ④이다.",
+    "solution": "$a=-b$이므로 양변에 2를 곱하면 $2a=-2b$ ✓\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1057,7 +1057,7 @@ window.questionBank = [
     "content": "두 방정식 $2x+1=a$, $x-5=bx+3$의 해가 모두 $x=1$일 때, $a+b$의 값은?",
     "choices": [],
     "answer": "$-4$",
-    "solution": "[키포인트] $x=1$을 $2x+1=a$에 대입: $a=3$\n$x=1$을 $x-5=bx+3$에 대입: $1-5=b+3$ → $b=-7$\n$a+b=3+(-7)=-4$\n따라서 구하는 값은 $-4$이다.",
+    "solution": "$x=1$을 $2x+1=a$에 대입: $a=3$\n$x=1$을 $x-5=bx+3$에 대입: $1-5=b+3$ → $b=-7$\n$a+b=3+(-7)=-4$\n따라서 구하는 값은 $-4$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1091,7 +1091,7 @@ window.questionBank = [
       "$\\dfrac{a}{c}=\\dfrac{b}{c}$이면 $a=b$ ($c \\neq 0$)이다."
     ],
     "answer": "①",
-    "solution": "[키포인트] 반례: $a=3, b=2, c=0$이면 $ac=bc$이지만 $a \\neq b$\n따라서 정답은 ①이다.",
+    "solution": "반례: $a=3, b=2, c=0$이면 $ac=bc$이지만 $a \\neq b$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1123,7 +1123,7 @@ window.questionBank = [
     "content": "다음 등식이 $a$에 대한 항등식일 때, $m$과 $n$의 값을 구하여라.\n\n$$\\frac{3}{2}(3a-n)=18(ma+1)-6$$",
     "choices": [],
     "answer": "$m=\\dfrac{1}{4}$, $n=-8$",
-    "solution": "[키포인트] 정리: $\\dfrac{9}{2}a - \\dfrac{3}{2}n = 18ma+12$\n계수 비교: $\\dfrac{9}{2}=18m$ → $m=\\dfrac{1}{4}$\n상수 비교: $-\\dfrac{3}{2}n=12$ → $n=-8$\n따라서 구하는 값은 $m=\\dfrac{1}{4}$, $n=-8$이다.",
+    "solution": "정리: $\\dfrac{9}{2}a - \\dfrac{3}{2}n = 18ma+12$\n계수 비교: $\\dfrac{9}{2}=18m$ → $m=\\dfrac{1}{4}$\n상수 비교: $-\\dfrac{3}{2}n=12$ → $n=-8$\n따라서 구하는 값은 $m=\\dfrac{1}{4}$, $n=-8$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1159,7 +1159,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $4ax-2a-3=-8x+b$\n→ $4a=-8$ 이므로 $a=-2$\n→ $-2a-3=b$ 이므로 $b=1$\n$a-b=-2-1=-3$\n따라서 정답은 ①이다.",
+    "solution": "$4ax-2a-3=-8x+b$\n→ $4a=-8$ 이므로 $a=-2$\n→ $-2a-3=b$ 이므로 $b=1$\n$a-b=-2-1=-3$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1195,7 +1195,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $a=5$, $-2b=10$ → $b=-5$\n$a+b=5+(-5)=0$\n따라서 정답은 ⑤이다.",
+    "solution": "$a=5$, $-2b=10$ → $b=-5$\n$a+b=5+(-5)=0$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1225,7 +1225,7 @@ window.questionBank = [
     "content": "다음 **보기** 중 등식인 것을 모두 찾고, 등식인 것은 좌변과 우변을 각각 말하여라.\n\nㄱ. $5-x > 0$　 ㄴ. $5x-4=8$　 ㄷ. $3a-b$\nㄹ. $9-3=6$　 ㅁ. $a+3 \\geq 7$",
     "choices": [],
     "answer": "등식: **ㄴ**, **ㄹ**",
-    "solution": "[키포인트] - ㄴ: 좌변 $5x-4$, 우변 $8$\n- ㄹ: 좌변 $9-3$, 우변 $6$\n따라서 구하는 값은 등식: **ㄴ**, **ㄹ**이다.",
+    "solution": "- ㄴ: 좌변 $5x-4$, 우변 $8$\n- ㄹ: 좌변 $9-3$, 우변 $6$\n따라서 구하는 값은 등식: **ㄴ**, **ㄹ**이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1259,7 +1259,7 @@ window.questionBank = [
       "$x-4=-5$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 정답은 ⑤이다.",
+    "solution": "등호로 두 식이 같음을 나타내는 것은 $x-4=-5$뿐이므로 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1289,7 +1289,7 @@ window.questionBank = [
     "content": "$x$가 1, 2, 3 중 하나일 때, $2x-1=3$의 해를 구하여라.",
     "choices": [],
     "answer": "$x=2$",
-    "solution": "[키포인트] $x=2$: $2(2)-1=3$ (참)\n따라서 구하는 값은 $x=2$이다.",
+    "solution": "$x=2$: $2(2)-1=3$ (참)\n따라서 구하는 값은 $x=2$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1323,7 +1323,7 @@ window.questionBank = [
       "$7-5x=2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $3-2=2-1=1$ (참)\n따라서 정답은 ③이다.",
+    "solution": "$3-2=2-1=1$ (참)\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1353,7 +1353,7 @@ window.questionBank = [
     "content": "다음 수량 관계를 등식으로 나타내어라.\n\n$x$의 5배는 $x$에 8을 더한 것과 같다.",
     "choices": [],
     "answer": "$5x=x+8$",
-    "solution": "[키포인트] $5x=x+8$\n따라서 구하는 값은 $5x=x+8$이다.",
+    "solution": "$5x=x+8$\n따라서 구하는 값은 $5x=x+8$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1388,7 +1388,7 @@ window.questionBank = [
       "$3(x-1)=(3x+1)-4$"
     ],
     "answer": "②, ⑤",
-    "solution": "[키포인트] 정답은 ②, ⑤이다.",
+    "solution": "정답은 ②, ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1423,7 +1423,7 @@ window.questionBank = [
       "200원짜리 연필 $x$자루 사고 1000원 냈을 때의 거스름돈"
     ],
     "answer": "①",
-    "solution": "[키포인트] $2x=y$\n따라서 정답은 ①이다.",
+    "solution": "$2x=y$\n따라서 정답은 ①이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1459,7 +1459,7 @@ window.questionBank = [
       "$x-1=y+2$이면 $x+2=y+4$이다."
     ],
     "answer": "②",
-    "solution": "[키포인트] $\\dfrac{x}{2}=\\dfrac{x}{3}$의 양변에서 1을 빼면 $\\dfrac{x}{2}-1=\\dfrac{x}{3}-1$, 즉 $\\dfrac{x-2}{2}=\\dfrac{x-3}{3}$\n따라서 정답은 ②이다.",
+    "solution": "$\\dfrac{x}{2}=\\dfrac{x}{3}$의 양변에서 1을 빼면 $\\dfrac{x}{2}-1=\\dfrac{x}{3}-1$, 즉 $\\dfrac{x-2}{2}=\\dfrac{x-3}{3}$\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1491,7 +1491,7 @@ window.questionBank = [
     "content": "$x$가 1, 2, 3 중 하나일 때, 다음 방정식의 해를 구하여라.\n\n⑴ $x+3=4$\n⑵ $x-1=4$",
     "choices": [],
     "answer": "⑴ $x=1$\n⑵ 해가 없다 (집합 {1,2,3}에 $x=5$ 없음)",
-    "solution": "[키포인트] ⑴ $x=1$\n⑵ 해가 없다 (집합 {1,2,3}에 $x=5$ 없음)\n따라서 구하는 값은 ⑴ $x=1$\n⑵ 해가 없다 (집합 {1,2,3}에 $x=5$ 없음)이다.",
+    "solution": "⑴ $x=1$\n⑵ 해가 없다 (집합 {1,2,3}에 $x=5$ 없음)\n따라서 구하는 값은 ⑴ $x=1$\n⑵ 해가 없다 (집합 {1,2,3}에 $x=5$ 없음)이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1525,7 +1525,7 @@ window.questionBank = [
       "$4-3x=1$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 좌변과 우변이 같다.\n따라서 정답은 ③이다.",
+    "solution": "좌변과 우변이 같다.\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1562,7 +1562,7 @@ window.questionBank = [
       "해가 없다."
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $2x+4=10$ → $x=3$이나 집합에 없으므로 해가 없다.\n따라서 정답은 ⑤이다.",
+    "solution": "$2x+4=10$ → $x=3$이나 집합에 없으므로 해가 없다.\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1596,7 +1596,7 @@ window.questionBank = [
       "$x-2=x$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 정답은 ③이다.",
+    "solution": "항등식은 모든 $x$에서 성립한다. $x+x=2x$는 모든 $x$에 대해 성립하므로 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1628,7 +1628,7 @@ window.questionBank = [
     "content": "다음 문장을 등식으로 나타내어라.\n\n한 개에 500원 하는 지우개 $x$개와 한 개에 400원 하는 자 $y$개의 값은 2000원이다.",
     "choices": [],
     "answer": "$500x+400y=2000$",
-    "solution": "[키포인트] $500x+400y=2000$\n따라서 구하는 값은 $500x+400y=2000$이다.",
+    "solution": "$500x+400y=2000$\n따라서 구하는 값은 $500x+400y=2000$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1662,7 +1662,7 @@ window.questionBank = [
       "$4-2x=x+7$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $2(-2-1)=-2-4=-6$ → $-6=-6$ (참)\n따라서 정답은 ③이다.",
+    "solution": "$2(-2-1)=-2-4=-6$ → $-6=-6$ (참)\n따라서 정답은 ③이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1692,7 +1692,7 @@ window.questionBank = [
     "content": "등식의 성질을 이용하여 $4x=x-9$를 풀어라.",
     "choices": [],
     "answer": "$x=-3$",
-    "solution": "[키포인트] 구하는 값은 $x=-3$이다.",
+    "solution": "구하는 값은 $x=-3$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1726,7 +1726,7 @@ window.questionBank = [
       "$x-5=-5$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $2x-6=-6+2x$ → 좌=우\n따라서 정답은 ②이다.",
+    "solution": "$2x-6=-6+2x$ → 좌=우\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1760,7 +1760,7 @@ window.questionBank = [
       "$2x+3=4$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $3-(-(-3))=3-3=0$ (참)\n따라서 정답은 ②이다.",
+    "solution": "$3-(-(-3))=3-3=0$ (참)\n따라서 정답은 ②이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1792,7 +1792,7 @@ window.questionBank = [
     "content": "$a=b$일 때, 다음 등식이 성립하도록 □ 안에 알맞은 수를 써넣어라.\n\n$$\\frac{2}{3}a-3=\\square b - \\square$$",
     "choices": [],
     "answer": "$\\dfrac{2}{3}$, $3$",
-    "solution": "[키포인트] ($a=b$이므로 계수와 상수 그대로)\n따라서 구하는 값은 $\\dfrac{2}{3}$, $3$이다.",
+    "solution": "($a=b$이므로 계수와 상수 그대로)\n따라서 구하는 값은 $\\dfrac{2}{3}$, $3$이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1827,7 +1827,7 @@ window.questionBank = [
       "$-5+5x=5(x-1)$"
     ],
     "answer": "③, ⑤",
-    "solution": "[키포인트] 정답은 ③, ⑤이다.",
+    "solution": "정답은 ③, ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1863,7 +1863,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $5+3x=-2x+5$에서 양변에 $2x$를 더하고 $5$를 빼면 $5x=0$입니다. 따라서 $x=0$이므로 주어진 수 중 조건을 만족하는 값은 ③입니다.",
+    "solution": "$5+3x=-2x+5$에서 양변에 $2x$를 더하고 $5$를 빼면 $5x=0$입니다. 따라서 $x=0$이므로 주어진 수 중 조건을 만족하는 값은 ③입니다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1894,7 +1894,7 @@ window.questionBank = [
     "content": "다음 방정식의 풀이 과정에서 ㈎, ㈏에 이용한 등식의 성질을 **보기**에서 골라 써넣어라.\n\n$$5x-3=7$$\n$$\\xrightarrow{㈎} 5x=10$$\n$$\\xrightarrow{㈏} x=2$$\n\n㉠ $a=b$이면 $a+c=b+c$이다.\n㉡ $a=b$이면 $a-c=b-c$이다.\n㉢ $a=b$이면 $ac=bc$이다.\n㉣ $a=b$이면 $\\dfrac{a}{c}=\\dfrac{b}{c}$ ($c \\neq 0$)이다.",
     "choices": [],
     "answer": "㈎: **㉠** (양변에 3을 더함), ㈏: **㉣** (양변을 5로 나눔)",
-    "solution": "[키포인트] ㈎: **㉠** (양변에 3을 더함), ㈏: **㉣** (양변을 5로 나눔)\n따라서 구하는 값은 ㈎: **㉠** (양변에 3을 더함), ㈏: **㉣** (양변을 5로 나눔)이다.",
+    "solution": "㈎: **㉠** (양변에 3을 더함), ㈏: **㉣** (양변을 5로 나눔)\n따라서 구하는 값은 ㈎: **㉠** (양변에 3을 더함), ㈏: **㉣** (양변을 5로 나눔)이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1929,7 +1929,7 @@ window.questionBank = [
       "$2x-3$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 우변 정리: $3\\{2-(2-x)\\}=3x$\n$\\square = 5x-3-3x=2x-3$\n따라서 정답은 ⑤이다.",
+    "solution": "우변 정리: $3\\{2-(2-x)\\}=3x$\n$\\square = 5x-3-3x=2x-3$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -1964,7 +1964,7 @@ window.questionBank = [
       "$a+b=0$이면 $a=b$"
     ],
     "answer": "④, ⑤",
-    "solution": "[키포인트] ④ $b=2a$이면 $a=\\dfrac{1}{2}b$\n⑤ $a+b=0$이면 $a=-b$\n따라서 정답은 ④, ⑤이다.",
+    "solution": "④ $b=2a$이면 $a=\\dfrac{1}{2}b$\n⑤ $a+b=0$이면 $a=-b$\n따라서 정답은 ④, ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -2000,7 +2000,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $a=3, b=-2$\n$2(3)+3(-2)=6-6=0$\n따라서 정답은 ④이다.",
+    "solution": "$a=3, b=-2$\n$2(3)+3(-2)=6-6=0$\n따라서 정답은 ④이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   },
@@ -2034,7 +2034,7 @@ window.questionBank = [
       "$2x-6$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 좌변 $=3x-6=x+\\square$ → $\\square=2x-6$\n따라서 정답은 ⑤이다.",
+    "solution": "좌변 $=3x-6=x+\\square$ → $\\square=2x-6$\n따라서 정답은 ⑤이다.",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule"
   }

@@ -27,7 +27,7 @@ window.questionBank = [
       "$140^\\circ$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 원주각은 자신이 바라보는 호의 중심각의 절반이다.\n중심각 $\\angle AOB=100^\\circ$가 나타내는 작은 호 $AB$의 크기는 $100^\\circ$이다.\n점 $C$는 작은 호 $AB$ 위에 있으므로 $\\angle ACB$가 바라보는 호는 $C$를 포함하지 않는 큰 호 $AB$이다.\n큰 호 $AB$의 크기는 $360^\\circ-100^\\circ=260^\\circ$이다.\n따라서 $x=\\angle ACB=\\dfrac{260^\\circ}{2}=130^\\circ$이다.\n따라서 정답은 ④이다.",
+    "solution": "원주각은 자신이 바라보는 호의 중심각의 절반이다.\n중심각 $\\angle AOB=100^\\circ$가 나타내는 작은 호 $AB$의 크기는 $100^\\circ$이다.\n점 $C$는 작은 호 $AB$ 위에 있으므로 $\\angle ACB$가 바라보는 호는 $C$를 포함하지 않는 큰 호 $AB$이다.\n큰 호 $AB$의 크기는 $360^\\circ-100^\\circ=260^\\circ$이다.\n따라서 $x=\\angle ACB=\\dfrac{260^\\circ}{2}=130^\\circ$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -77,7 +77,7 @@ window.questionBank = [
       "$65^\\circ$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 반원에 대한 원주각, 접선과 현이 이루는 각, 각의 이등분선을 차례로 이용한다.\n$\\angle CAB=\\alpha$라 하자. $AB$가 지름이므로 $\\angle ACB=90^\\circ$이고, 따라서 $\\angle ABC=90^\\circ-\\alpha$이다.\n점 $B$에서의 접선 $BP$와 현 $BC$가 이루는 각은 현 $BC$에 대한 원주각 $\\angle BAC$와 같으므로 $\\angle CBP=\\alpha$이다.\n또 $A,C,P$가 한 직선 위에 있으므로 직각삼각형 $ABP$에서 $\\angle APB=90^\\circ-\\alpha$이다.\n$PD$가 $\\angle APB$의 이등분선이므로 $\\angle EPB=\\dfrac{90^\\circ-\\alpha}{2}$이다.\n$C,E,B$와 $P,E,D$가 각각 한 직선 위에 있으므로 $\\angle CED$와 $\\angle BEP$는 맞꼭지각이다. 따라서\n$110^\\circ=\\angle BEP=180^\\circ-\\alpha-\\dfrac{90^\\circ-\\alpha}{2}=135^\\circ-\\dfrac{\\alpha}{2}$이다.\n그러므로 $\\alpha=50^\\circ$이고, $\\angle CAB=50^\\circ$이다.\n따라서 정답은 ②이다.",
+    "solution": "반원에 대한 원주각, 접선과 현이 이루는 각, 각의 이등분선을 차례로 이용한다.\n$\\angle CAB=\\alpha$라 하자. $AB$가 지름이므로 $\\angle ACB=90^\\circ$이고, 따라서 $\\angle ABC=90^\\circ-\\alpha$이다.\n점 $B$에서의 접선 $BP$와 현 $BC$가 이루는 각은 현 $BC$에 대한 원주각 $\\angle BAC$와 같으므로 $\\angle CBP=\\alpha$이다.\n또 $A,C,P$가 한 직선 위에 있으므로 직각삼각형 $ABP$에서 $\\angle APB=90^\\circ-\\alpha$이다.\n$PD$가 $\\angle APB$의 이등분선이므로 $\\angle EPB=\\dfrac{90^\\circ-\\alpha}{2}$이다.\n$C,E,B$와 $P,E,D$가 각각 한 직선 위에 있으므로 $\\angle CED$와 $\\angle BEP$는 맞꼭지각이다. 따라서\n$110^\\circ=\\angle BEP=180^\\circ-\\alpha-\\dfrac{90^\\circ-\\alpha}{2}=135^\\circ-\\dfrac{\\alpha}{2}$이다.\n그러므로 $\\alpha=50^\\circ$이고, $\\angle CAB=50^\\circ$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -130,7 +130,7 @@ window.questionBank = [
       "$70^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 접선이 이루는 각과 두 접점 사이의 작은 호를 먼저 연결한다.\n점 $P$에서 원에 그은 두 접선의 접점을 $A,B$라 하면\n$\\angle APB=180^\\circ-\\angle AOB$이다.\n$\\angle APB=40^\\circ$이므로 $\\angle AOB=140^\\circ$이고, 작은 호 $AB$의 크기도 $140^\\circ$이다.\n$\\angle ACB$는 이 작은 호 $AB$를 바라보는 원주각이므로\n$x=\\angle ACB=\\dfrac{140^\\circ}{2}=70^\\circ$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "두 접선이 이루는 각과 두 접점 사이의 작은 호를 먼저 연결한다.\n점 $P$에서 원에 그은 두 접선의 접점을 $A,B$라 하면\n$\\angle APB=180^\\circ-\\angle AOB$이다.\n$\\angle APB=40^\\circ$이므로 $\\angle AOB=140^\\circ$이고, 작은 호 $AB$의 크기도 $140^\\circ$이다.\n$\\angle ACB$는 이 작은 호 $AB$를 바라보는 원주각이므로\n$x=\\angle ACB=\\dfrac{140^\\circ}{2}=70^\\circ$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -180,7 +180,7 @@ window.questionBank = [
       "$35^\\circ$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 내접사각형의 마주 보는 두 각의 합이 $180^\\circ$임을 이용한다.\n사각형 $ABCD$가 원에 내접하므로\n$\\angle BAD+\\angle BCD=180^\\circ$이다.\n$\\angle BCD=105^\\circ$이므로 $\\angle BAD=75^\\circ$이다.\n$A,D,P$가 한 직선 위에 있으므로 $\\angle BAP=75^\\circ$이고, $B,C,P$가 한 직선 위에 있으므로 $\\angle ABP=80^\\circ$이다.\n따라서 삼각형 $ABP$에서\n$x=\\angle APB=180^\\circ-75^\\circ-80^\\circ=25^\\circ$이다.\n따라서 정답은 ①이다.",
+    "solution": "내접사각형의 마주 보는 두 각의 합이 $180^\\circ$임을 이용한다.\n사각형 $ABCD$가 원에 내접하므로\n$\\angle BAD+\\angle BCD=180^\\circ$이다.\n$\\angle BCD=105^\\circ$이므로 $\\angle BAD=75^\\circ$이다.\n$A,D,P$가 한 직선 위에 있으므로 $\\angle BAP=75^\\circ$이고, $B,C,P$가 한 직선 위에 있으므로 $\\angle ABP=80^\\circ$이다.\n따라서 삼각형 $ABP$에서\n$x=\\angle APB=180^\\circ-75^\\circ-80^\\circ=25^\\circ$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -228,7 +228,7 @@ window.questionBank = [
       "$38^\\circ$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 원주각과 접선-현 정리를 이용해 삼각형 $PCT$의 각을 구한다.\n$\\angle ABT=112^\\circ$는 호 $AT$를 보는 원주각이므로 이 각이 바라보는 큰 호 $AT$는 $224^\\circ$, 작은 호 $AT$는 $136^\\circ$이다.\n따라서 작은 호 $AT$를 보는 원주각 $\\angle ACT=68^\\circ$이다.\n$A,C,P$가 한 직선 위이므로 $\\angle PCT=180^\\circ-68^\\circ=112^\\circ$이다.\n점 $T$에서 접선 $TP$와 현 $TC$가 이루는 각은 현 $TC$를 보는 원주각 $\\angle CAT$와 같으므로 $\\angle PTC=36^\\circ$이다.\n따라서 삼각형 $PCT$에서\n$\\angle CPT=180^\\circ-112^\\circ-36^\\circ=32^\\circ$이다.\n$P,C,A$가 한 직선 위이므로 $\\angle APT=\\angle CPT=32^\\circ$이다.\n따라서 정답은 ②이다.",
+    "solution": "원주각과 접선-현 정리를 이용해 삼각형 $PCT$의 각을 구한다.\n$\\angle ABT=112^\\circ$는 호 $AT$를 보는 원주각이므로 이 각이 바라보는 큰 호 $AT$는 $224^\\circ$, 작은 호 $AT$는 $136^\\circ$이다.\n따라서 작은 호 $AT$를 보는 원주각 $\\angle ACT=68^\\circ$이다.\n$A,C,P$가 한 직선 위이므로 $\\angle PCT=180^\\circ-68^\\circ=112^\\circ$이다.\n점 $T$에서 접선 $TP$와 현 $TC$가 이루는 각은 현 $TC$를 보는 원주각 $\\angle CAT$와 같으므로 $\\angle PTC=36^\\circ$이다.\n따라서 삼각형 $PCT$에서\n$\\angle CPT=180^\\circ-112^\\circ-36^\\circ=32^\\circ$이다.\n$P,C,A$가 한 직선 위이므로 $\\angle APT=\\angle CPT=32^\\circ$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -278,7 +278,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 지름에 대한 원주각과 접선-현 정리를 함께 이용한다.\n$AB$가 지름이므로 $\\angle ACB=90^\\circ$이다.\n$\\angle BAC=30^\\circ$이고 $AB=10$이므로 직각삼각형 $ABC$에서 $BC=5$이다.\n점 $C$에서의 접선 $CP$와 현 $CB$가 이루는 각은 현 $CB$를 바라보는 원주각 $\\angle BAC$와 같으므로 $\\angle BCP=30^\\circ$이다.\n또 $A,B,P$가 한 직선 위에 있고 $\\angle ABC=60^\\circ$이므로 $\\angle CBP=120^\\circ$이다.\n따라서 삼각형 $BCP$에서 $\\angle BPC=30^\\circ$이다.\n$\\angle BCP=\\angle BPC$이므로 마주 보는 변의 길이가 같아 $BP=BC=5$이다.\n따라서 정답은 ③이다.",
+    "solution": "지름에 대한 원주각과 접선-현 정리를 함께 이용한다.\n$AB$가 지름이므로 $\\angle ACB=90^\\circ$이다.\n$\\angle BAC=30^\\circ$이고 $AB=10$이므로 직각삼각형 $ABC$에서 $BC=5$이다.\n점 $C$에서의 접선 $CP$와 현 $CB$가 이루는 각은 현 $CB$를 바라보는 원주각 $\\angle BAC$와 같으므로 $\\angle BCP=30^\\circ$이다.\n또 $A,B,P$가 한 직선 위에 있고 $\\angle ABC=60^\\circ$이므로 $\\angle CBP=120^\\circ$이다.\n따라서 삼각형 $BCP$에서 $\\angle BPC=30^\\circ$이다.\n$\\angle BCP=\\angle BPC$이므로 마주 보는 변의 길이가 같아 $BP=BC=5$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",
@@ -527,7 +527,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 모든 자료를 $2$배한 뒤 $1$을 더하면 평균도 같은 방식으로 바뀌고, 표준편차는 $2$배된다.\n원래 자료의 평균이 $3$이므로 새 자료의 평균은\n$x=2\\times3+1=7$이다.\n원래 자료의 표준편차가 $2$이므로 새 자료의 표준편차는\n$y=2\\times2=4$이다.\n따라서 $x+y=7+4=11$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "모든 자료를 $2$배한 뒤 $1$을 더하면 평균도 같은 방식으로 바뀌고, 표준편차는 $2$배된다.\n원래 자료의 평균이 $3$이므로 새 자료의 평균은\n$x=2\\times3+1=7$이다.\n원래 자료의 표준편차가 $2$이므로 새 자료의 표준편차는\n$y=2\\times2=4$이다.\n따라서 $x+y=7+4=11$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
     "subUnitConfidence": "rule_inferred",
@@ -846,7 +846,7 @@ window.questionBank = [
     "content": "다음 그림에서 직선 $TT'$은 점 $A$에서 두 원과 접하고 현 $BC$는 점 $D$에서 작은 원에 접한다. $\\angle CBA=30^\\circ$, $\\angle BAT'=70^\\circ$일 때, $\\angle y-\\angle x$의 크기를 구하여라.[7점]",
     "choices": [],
     "answer": "$30^\\circ$",
-    "solution": "[키포인트] 큰 원에서는 접선과 현이 이루는 각을, 작은 원에서는 한 점에서 그은 두 접선의 길이가 같다는 성질을 이용한다.\n직선 $BC$와 공통접선 $TT'$의 교점을 $E$라 하자.\n큰 원에서 접선 $AT'$과 현 $AB$가 이루는 각은 현 $AB$를 바라보는 원주각과 같으므로\n$\\angle BCA=\\angle BAT'=70^\\circ$이다. 따라서 $y=70^\\circ$이다.\n또 접선 $AE$와 현 $AC$가 이루는 각은 현 $AC$를 바라보는 원주각 $\\angle ABC$와 같으므로 $\\angle EAC=30^\\circ$이다.\n$E,C,D,B$가 한 직선 위에 있으므로\n$\\angle ACE=180^\\circ-\\angle ACB=110^\\circ$이다.\n따라서 삼각형 $AEC$에서\n$\\angle AEC=180^\\circ-30^\\circ-110^\\circ=40^\\circ$이다.\n$D$가 직선 $EC$ 위에 있으므로 $\\angle AED=40^\\circ$이다.\n한편 $EA,ED$는 점 $E$에서 작은 원에 그은 두 접선이므로 $EA=ED$이다.\n따라서 이등변삼각형 $AED$에서\n$\\angle EAD=\\dfrac{180^\\circ-40^\\circ}{2}=70^\\circ$이다.\n그러므로 $x=\\angle CAD=70^\\circ-30^\\circ=40^\\circ$이고\n$y-x=70^\\circ-40^\\circ=30^\\circ$이다.\n따라서 구하는 값은 $30^\\circ$이다.",
+    "solution": "큰 원에서는 접선과 현이 이루는 각을, 작은 원에서는 한 점에서 그은 두 접선의 길이가 같다는 성질을 이용한다.\n직선 $BC$와 공통접선 $TT'$의 교점을 $E$라 하자.\n큰 원에서 접선 $AT'$과 현 $AB$가 이루는 각은 현 $AB$를 바라보는 원주각과 같으므로\n$\\angle BCA=\\angle BAT'=70^\\circ$이다. 따라서 $y=70^\\circ$이다.\n또 접선 $AE$와 현 $AC$가 이루는 각은 현 $AC$를 바라보는 원주각 $\\angle ABC$와 같으므로 $\\angle EAC=30^\\circ$이다.\n$E,C,D,B$가 한 직선 위에 있으므로\n$\\angle ACE=180^\\circ-\\angle ACB=110^\\circ$이다.\n따라서 삼각형 $AEC$에서\n$\\angle AEC=180^\\circ-30^\\circ-110^\\circ=40^\\circ$이다.\n$D$가 직선 $EC$ 위에 있으므로 $\\angle AED=40^\\circ$이다.\n한편 $EA,ED$는 점 $E$에서 작은 원에 그은 두 접선이므로 $EA=ED$이다.\n따라서 이등변삼각형 $AED$에서\n$\\angle EAD=\\dfrac{180^\\circ-40^\\circ}{2}=70^\\circ$이다.\n그러므로 $x=\\angle CAD=70^\\circ-30^\\circ=40^\\circ$이고\n$y-x=70^\\circ-40^\\circ=30^\\circ$이다.\n따라서 구하는 값은 $30^\\circ$이다.",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
     "subUnitConfidence": "rule_inferred",

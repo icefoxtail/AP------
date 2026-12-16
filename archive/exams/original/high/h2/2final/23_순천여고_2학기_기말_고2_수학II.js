@@ -23,7 +23,7 @@ window.questionBank = [
       "$-8$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 다항함수는 항별로 적분하고, 정적분은 위끝값에서 아래끝값을 뺀다.\n$\\displaystyle\\int_0^2(3x^2-2x)dx=[x^3-x^2]_0^2$이다.\n$=(2^3-2^2)-(0^3-0^2)$\n$=8-4$\n$=4$.\n따라서 정답은 ②이다.",
+    "solution": "다항함수는 항별로 적분하고, 정적분은 위끝값에서 아래끝값을 뺀다.\n$\\displaystyle\\int_0^2(3x^2-2x)dx=[x^3-x^2]_0^2$이다.\n$=(2^3-2^2)-(0^3-0^2)$\n$=8-4$\n$=4$.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -55,7 +55,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 도함수의 부호와 극댓값·극솟값의 부호를 함께 확인해 $x$축과 만나는 횟수를 센다.\n$F(x)=x^3-12x+1$이라 두면 $F'(x)=3x^2-12=3(x+2)(x-2)$이다.\n$F'(x)>0$인 구간은 $x<-2$, $x>2$이고, $F'(x)<0$인 구간은 $-2<x<2$이다.\n따라서 $x=-2$에서 극대, $x=2$에서 극소이다.\n$F(-2)=(-2)^3-12(-2)+1=-8+24+1=17>0$이다.\n$F(2)=2^3-12(2)+1=8-24+1=-15<0$이다.\n또한 $F(x)\\to-\\infty$ $(x\\to-\\infty)$이고 $F(x)\\to\\infty$ $(x\\to\\infty)$이다.\n연속인 $F$는 세 증가·감소 구간에서 각각 한 번씩 $x$축을 만나므로 서로 다른 실근은 $3$개이다.\n따라서 정답은 ④이다.",
+    "solution": "도함수의 부호와 극댓값·극솟값의 부호를 함께 확인해 $x$축과 만나는 횟수를 센다.\n$F(x)=x^3-12x+1$이라 두면 $F'(x)=3x^2-12=3(x+2)(x-2)$이다.\n$F'(x)>0$인 구간은 $x<-2$, $x>2$이고, $F'(x)<0$인 구간은 $-2<x<2$이다.\n따라서 $x=-2$에서 극대, $x=2$에서 극소이다.\n$F(-2)=(-2)^3-12(-2)+1=-8+24+1=17>0$이다.\n$F(2)=2^3-12(2)+1=8-24+1=-15<0$이다.\n또한 $F(x)\\to-\\infty$ $(x\\to-\\infty)$이고 $F(x)\\to\\infty$ $(x\\to\\infty)$이다.\n연속인 $F$는 세 증가·감소 구간에서 각각 한 번씩 $x$축을 만나므로 서로 다른 실근은 $3$개이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -87,7 +87,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 왼쪽은 적분한 식을 다시 미분하므로 피적분함수이고, 오른쪽은 $f'(x)$의 부정적분이다.\n따라서 $x^2-3x+5=f(x)+C$로 둘 수 있다. $x=0$과 $f(0)=2$를 대입하면 $5=2+C$이므로 $C=3$이다.\n따라서 $f(x)=x^2-3x+2$이고 $f(-1)=1+3+2=6$이다.\n따라서 정답은 ②이다.",
+    "solution": "왼쪽은 적분한 식을 다시 미분하므로 피적분함수이고, 오른쪽은 $f'(x)$의 부정적분이다.\n따라서 $x^2-3x+5=f(x)+C$로 둘 수 있다. $x=0$과 $f(0)=2$를 대입하면 $5=2+C$이므로 $C=3$이다.\n따라서 $f(x)=x^2-3x+2$이고 $f(-1)=1+3+2=6$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-M2-07-INDEFINITE_INTEGRAL",
     "subUnit": "부정적분",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -119,7 +119,7 @@ window.questionBank = [
       "$-80$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 지면에 다시 도달하는 시각을 높이식에서 구한 뒤 위치를 미분하여 속도를 계산한다.\n$x=40t-5t^2=5t(8-t)$이므로 출발 후 다시 지면에 도달하는 시각은 $t=8$이다.\n속도는 $v(t)=x'(t)=40-10t$이므로 $v(8)=40-80=-40$이다.\n따라서 정답은 ①이다.",
+    "solution": "지면에 다시 도달하는 시각을 높이식에서 구한 뒤 위치를 미분하여 속도를 계산한다.\n$x=40t-5t^2=5t(8-t)$이므로 출발 후 다시 지면에 도달하는 시각은 $t=8$이다.\n속도는 $v(t)=x'(t)=40-10t$이므로 $v(8)=40-80=-40$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -151,7 +151,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "[키포인트] 적분구간을 뒤집을 때의 부호, 구간 분할, 짝함수의 대칭 성질을 각각 확인한다.\nㄱ: $\\displaystyle\\int_2^1 f(x)dx=-\\int_1^2 f(x)dx$이므로 두 적분의 합은 $0$이다. 참이다.\nㄴ: 구간을 나누면 $\\displaystyle\\int_{-3}^2 f(x)dx=\\int_{-3}^0 f(x)dx+\\int_0^2 f(x)dx$이다.\n제시된 식은 두 번째 적분 앞의 부호가 반대이므로 항상 성립하지 않는다. 거짓이다.\nㄷ: $f(-x)=f(x)$는 짝함수 조건이므로 $\\displaystyle\\int_{-2}^0 f(x)dx=\\int_0^2 f(x)dx$이다.\n따라서 $\\displaystyle\\int_{-2}^2 f(x)dx=2\\int_0^2 f(x)dx$여서 참이다.\n옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
+    "solution": "적분구간을 뒤집을 때의 부호, 구간 분할, 짝함수의 대칭 성질을 각각 확인한다.\nㄱ: $\\displaystyle\\int_2^1 f(x)dx=-\\int_1^2 f(x)dx$이므로 두 적분의 합은 $0$이다. 참이다.\nㄴ: 구간을 나누면 $\\displaystyle\\int_{-3}^2 f(x)dx=\\int_{-3}^0 f(x)dx+\\int_0^2 f(x)dx$이다.\n제시된 식은 두 번째 적분 앞의 부호가 반대이므로 항상 성립하지 않는다. 거짓이다.\nㄷ: $f(-x)=f(x)$는 짝함수 조건이므로 $\\displaystyle\\int_{-2}^0 f(x)dx=\\int_0^2 f(x)dx$이다.\n따라서 $\\displaystyle\\int_{-2}^2 f(x)dx=2\\int_0^2 f(x)dx$여서 참이다.\n옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -183,7 +183,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 먼저 $x=2$를 대입하여 상수 $a$를 정하고, 양변을 미분하여 $f(x)$를 구한다.\n$x=2$를 대입하면 왼쪽은 $0$이므로 $8-4-2a=0$, 따라서 $a=2$이다.\n$f$가 연속이므로 정적분으로 정의된 함수의 미분법을 적용할 수 있다. 양변을 $x$로 미분하면 $f(x)=3x^2-2x-a$이므로 $f(2)=12-4-2=6$이다.\n따라서 정답은 ④이다.",
+    "solution": "먼저 $x=2$를 대입하여 상수 $a$를 정하고, 양변을 미분하여 $f(x)$를 구한다.\n$x=2$를 대입하면 왼쪽은 $0$이므로 $8-4-2a=0$, 따라서 $a=2$이다.\n$f$가 연속이므로 정적분으로 정의된 함수의 미분법을 적용할 수 있다. 양변을 $x$로 미분하면 $f(x)=3x^2-2x-a$이므로 $f(2)=12-4-2=6$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -215,7 +215,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 극솟값이 생기는 $x$를 도함수의 부호 변화로 찾는다.\n$f'(x)=-6(x-3)(x+1)$이므로 $x=-1$에서 $f'$의 부호가 음수에서 양수로 바뀌어 극소가 된다.\n$f(-1)=2+6-18+a=a-10$이므로 $a-10=-2$, 따라서 $a=8$이다.\n따라서 정답은 ③이다.",
+    "solution": "극솟값이 생기는 $x$를 도함수의 부호 변화로 찾는다.\n$f'(x)=-6(x-3)(x+1)$이므로 $x=-1$에서 $f'$의 부호가 음수에서 양수로 바뀌어 극소가 된다.\n$f(-1)=2+6-18+a=a-10$이므로 $a-10=-2$, 따라서 $a=8$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -247,7 +247,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 접선의 기울기는 도함수이고, 도함수의 정적분은 두 함수값의 차이다.\n$f'(x)=3x^2-10x+7$이므로\n$f(1)-f(-1)=\\displaystyle\\int_{-1}^1(3x^2-10x+7)dx$이다.\n$-10x$는 홀함수이므로 $\\displaystyle\\int_{-1}^1(-10x)dx=0$이다.\n따라서 $f(1)-f(-1)=\\displaystyle\\int_{-1}^1(3x^2+7)dx=[x^3+7x]_{-1}^1$이다.\n$=(1+7)-((-1)^3+7(-1))$\n$=8-(-8)$\n$=16$이다.\n점 $(-1,-5)$를 지나므로 $f(-1)=-5$이다.\n$f(1)=f(-1)+16=-5+16=11$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "접선의 기울기는 도함수이고, 도함수의 정적분은 두 함수값의 차이다.\n$f'(x)=3x^2-10x+7$이므로\n$f(1)-f(-1)=\\displaystyle\\int_{-1}^1(3x^2-10x+7)dx$이다.\n$-10x$는 홀함수이므로 $\\displaystyle\\int_{-1}^1(-10x)dx=0$이다.\n따라서 $f(1)-f(-1)=\\displaystyle\\int_{-1}^1(3x^2+7)dx=[x^3+7x]_{-1}^1$이다.\n$=(1+7)-((-1)^3+7(-1))$\n$=8-(-8)$\n$=16$이다.\n점 $(-1,-5)$를 지나므로 $f(-1)=-5$이다.\n$f(1)=f(-1)+16=-5+16=11$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M2-04-DERIVATIVE",
     "subUnit": "도함수",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -279,7 +279,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 함수의 차로 교점을 찾고, 어느 곡선이 위에 있는지 확인한 뒤 넓이를 적분한다.\n두 함수의 차는 $(x^3+x^2-3x-6)-(x^2+x-6)=x^3-4x$이다.\n$x^3-4x=x(x-2)(x+2)$이므로 교점의 $x$좌표는 $-2,0,2$이다.\n$0<x<2$에서 $x^3-4x<0$이므로 $y=x^2+x-6$이 위쪽 곡선이다.\n차함수 $x^3-4x$는 홀함수이므로 두 구간의 넓이는 같다.\n전체 넓이 $=2\\displaystyle\\int_0^2(4x-x^3)dx$이다.\n$=2[2x^2-\\dfrac{x^4}{4}]_0^2$\n$=2((8-4)-0)$\n$=8$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "두 함수의 차로 교점을 찾고, 어느 곡선이 위에 있는지 확인한 뒤 넓이를 적분한다.\n두 함수의 차는 $(x^3+x^2-3x-6)-(x^2+x-6)=x^3-4x$이다.\n$x^3-4x=x(x-2)(x+2)$이므로 교점의 $x$좌표는 $-2,0,2$이다.\n$0<x<2$에서 $x^3-4x<0$이므로 $y=x^2+x-6$이 위쪽 곡선이다.\n차함수 $x^3-4x$는 홀함수이므로 두 구간의 넓이는 같다.\n전체 넓이 $=2\\displaystyle\\int_0^2(4x-x^3)dx$이다.\n$=2[2x^2-\\dfrac{x^4}{4}]_0^2$\n$=2((8-4)-0)$\n$=8$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M2-09-INTEGRAL_APPLICATION",
     "subUnit": "적분의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -311,7 +311,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 움직인 거리는 속도의 절댓값을 적분하고, 속도가 $0$이 되는 시각에서 구간을 나눈다.\n$v(t)=-2t+4=0$에서 $t=2$이다.\n$0\\le t\\le2$에서는 $v(t)\\ge0$, $2\\le t\\le3$에서는 $v(t)\\le0$이다.\n따라서 움직인 거리는 $\\displaystyle\\int_0^2(-2t+4)dt+\\int_2^3(2t-4)dt$이다.\n$=[-t^2+4t]_0^2+[t^2-4t]_2^3$\n$=(4-0)+((9-12)-(4-8))$\n$=4+1$\n$=5$이다.\n따라서 정답은 ②이다.",
+    "solution": "움직인 거리는 속도의 절댓값을 적분하고, 속도가 $0$이 되는 시각에서 구간을 나눈다.\n$v(t)=-2t+4=0$에서 $t=2$이다.\n$0\\le t\\le2$에서는 $v(t)\\ge0$, $2\\le t\\le3$에서는 $v(t)\\le0$이다.\n따라서 움직인 거리는 $\\displaystyle\\int_0^2(-2t+4)dt+\\int_2^3(2t-4)dt$이다.\n$=[-t^2+4t]_0^2+[t^2-4t]_2^3$\n$=(4-0)+((9-12)-(4-8))$\n$=4+1$\n$=5$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-M2-09-INTEGRAL_APPLICATION",
     "subUnit": "적분의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -345,7 +345,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $t=-x$로 두어 길이를 양수로 바꾸고, 넓이를 한 변수의 함수로 나타낸다.\n$-2<x<0$이므로 $t=-x$라 두면 $0<t<2$이다.\n점 $A$의 $y$좌표는 $-(-t)(-t+2)=t(2-t)$이다.\n따라서 $OH=t$, $AH=t(2-t)$이고\n$S(t)=\\dfrac12\\cdot OH\\cdot AH=\\dfrac12t^2(2-t)=t^2-\\dfrac12t^3$이다.\n$S'(t)=2t-\\dfrac32t^2=t(2-\\dfrac32t)$이다.\n$0<t<\\dfrac43$에서 $S'(t)>0$이고, $\\dfrac43<t<2$에서 $S'(t)<0$이므로 $t=\\dfrac43$에서 넓이가 최대이다.\n$S(\\dfrac43)=\\dfrac12\\cdot\\dfrac{16}{9}\\cdot\\dfrac23=\\dfrac{16}{27}$이다.\n따라서 $q=16$, $p=27$이고 $p-q=27-16=11$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "$t=-x$로 두어 길이를 양수로 바꾸고, 넓이를 한 변수의 함수로 나타낸다.\n$-2<x<0$이므로 $t=-x$라 두면 $0<t<2$이다.\n점 $A$의 $y$좌표는 $-(-t)(-t+2)=t(2-t)$이다.\n따라서 $OH=t$, $AH=t(2-t)$이고\n$S(t)=\\dfrac12\\cdot OH\\cdot AH=\\dfrac12t^2(2-t)=t^2-\\dfrac12t^3$이다.\n$S'(t)=2t-\\dfrac32t^2=t(2-\\dfrac32t)$이다.\n$0<t<\\dfrac43$에서 $S'(t)>0$이고, $\\dfrac43<t<2$에서 $S'(t)<0$이므로 $t=\\dfrac43$에서 넓이가 최대이다.\n$S(\\dfrac43)=\\dfrac12\\cdot\\dfrac{16}{9}\\cdot\\dfrac23=\\dfrac{16}{27}$이다.\n따라서 $q=16$, $p=27$이고 $p-q=27-16=11$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -379,7 +379,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "[키포인트] $f'$의 부호는 $f$의 증감을, 부호가 바뀌는 영점은 $f$의 극값을 알려준다.\n그래프에서 $f'(x)>0$은 $x<-3$, $1<x<4$이고, $f'(x)<0$은 $-3<x<1$, $x>4$이다.\n따라서 $f$는 $x=-3,4$에서 극댓값을 가지므로 ㄱ은 참이다.\n$1<x<4$에서는 $f'(x)>0$이므로 $f$는 계속 증가한다. 따라서 [1,4]에서 증가했다가 감소한다는 ㄴ은 거짓이다.\n$f(1)$은 극솟값이고, 조건에서 $f(1)>0$이다. 그래프에서 $f'$는 삼차함수이며 좌우 끝의 부호가 각각 양수, 음수이므로 최고차항 계수는 음수이다. 따라서 사차함수 $f$의 최고차항 계수도 음수이고, $x\\to\\pm\\infty$에서 $f(x)\\to-\\infty$이다.\n그러므로 $y=f(1)$과 그래프는 왼쪽 가지에서 한 번, $x=1$에서 한 번, 오른쪽 가지에서 한 번 만나 총 3번 만난다.\n또 $y=-f(1)<f(1)$이므로 극솟값보다 낮은 수평선과는 양쪽 끝 가지에서 각각 한 번씩 만나 총 2번 만난다.\n따라서 $|f(x)|=f(1)$의 서로 다른 실근은 $3+2=5$개여서 ㄷ은 참이다.\n옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
+    "solution": "$f'$의 부호는 $f$의 증감을, 부호가 바뀌는 영점은 $f$의 극값을 알려준다.\n그래프에서 $f'(x)>0$은 $x<-3$, $1<x<4$이고, $f'(x)<0$은 $-3<x<1$, $x>4$이다.\n따라서 $f$는 $x=-3,4$에서 극댓값을 가지므로 ㄱ은 참이다.\n$1<x<4$에서는 $f'(x)>0$이므로 $f$는 계속 증가한다. 따라서 [1,4]에서 증가했다가 감소한다는 ㄴ은 거짓이다.\n$f(1)$은 극솟값이고, 조건에서 $f(1)>0$이다. 그래프에서 $f'$는 삼차함수이며 좌우 끝의 부호가 각각 양수, 음수이므로 최고차항 계수는 음수이다. 따라서 사차함수 $f$의 최고차항 계수도 음수이고, $x\\to\\pm\\infty$에서 $f(x)\\to-\\infty$이다.\n그러므로 $y=f(1)$과 그래프는 왼쪽 가지에서 한 번, $x=1$에서 한 번, 오른쪽 가지에서 한 번 만나 총 3번 만난다.\n또 $y=-f(1)<f(1)$이므로 극솟값보다 낮은 수평선과는 양쪽 끝 가지에서 각각 한 번씩 만나 총 2번 만난다.\n따라서 $|f(x)|=f(1)$의 서로 다른 실근은 $3+2=5$개여서 ㄷ은 참이다.\n옳은 것은 ㄱ, ㄷ이므로 정답은 ③이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -413,7 +413,7 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 정적분 값을 $I$로 두고 식에 다시 대입해 $I$부터 결정한다.\n$I=\\displaystyle\\int_0^2 f(t)dt$라 두면 $f(x)=x^3+xI+2$이다.\n양변을 $0$부터 $2$까지 적분하면\n$I=\\displaystyle\\int_0^2(t^3+tI+2)dt$\n$=[\\dfrac{t^4}{4}+\\dfrac{It^2}{2}+2t]_0^2$\n$=4+2I+4$\n$=8+2I$이다.\n$-I=8$이므로 $I=-8$이다.\n$f(3)=3^3+3(-8)+2$\n$=27-24+2$\n$=5$이다.\n따라서 정답은 ④이다.",
+    "solution": "정적분 값을 $I$로 두고 식에 다시 대입해 $I$부터 결정한다.\n$I=\\displaystyle\\int_0^2 f(t)dt$라 두면 $f(x)=x^3+xI+2$이다.\n양변을 $0$부터 $2$까지 적분하면\n$I=\\displaystyle\\int_0^2(t^3+tI+2)dt$\n$=[\\dfrac{t^4}{4}+\\dfrac{It^2}{2}+2t]_0^2$\n$=4+2I+4$\n$=8+2I$이다.\n$-I=8$이므로 $I=-8$이다.\n$f(3)=3^3+3(-8)+2$\n$=27-24+2$\n$=5$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -445,7 +445,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $F'(x)=f(x)$이므로 $F$가 세 극값을 가지려면 $f(x)=0$이 서로 다른 세 실근을 가져야 한다.\n$f'(x)=3(x-1)(x+1)$이므로 $f(-1)=a+2$는 극댓값, $f(1)=a-2$는 극솟값이다. 서로 다른 세 실근을 가지려면 $a+2>0$이고 $a-2<0$, 즉 $-2<a<2$이어야 한다.\n정수 $a$는 $-1,0,1$의 $3$개이므로 정답은 ③이다.",
+    "solution": "$F'(x)=f(x)$이므로 $F$가 세 극값을 가지려면 $f(x)=0$이 서로 다른 세 실근을 가져야 한다.\n$f'(x)=3(x-1)(x+1)$이므로 $f(-1)=a+2$는 극댓값, $f(1)=a-2$는 극솟값이다. 서로 다른 세 실근을 가지려면 $a+2>0$이고 $a-2<0$, 즉 $-2<a<2$이어야 한다.\n정수 $a$는 $-1,0,1$의 $3$개이므로 정답은 ③이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -477,7 +477,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 모든 $x_1,x_2$에 대해 부등식이 성립하려면 $f$의 최솟값이 $g$의 최댓값보다 크거나 같아야 한다.\n$f'(x)=4x^3+2x-6=2(x-1)(2x^2+2x+3)$이고 이차식은 항상 양수이므로 $f$는 $x=1$에서 유일한 최솟값 $f(1)=-3$을 갖는다.\n$g(x)=-(x-3)^2+9-k$이므로 최댓값은 $9-k$이다. 따라서 $-3\\ge9-k$, 즉 $k\\ge12$이다.\n최솟값은 $12$이므로 정답은 ③이다.",
+    "solution": "모든 $x_1,x_2$에 대해 부등식이 성립하려면 $f$의 최솟값이 $g$의 최댓값보다 크거나 같아야 한다.\n$f'(x)=4x^3+2x-6=2(x-1)(2x^2+2x+3)$이고 이차식은 항상 양수이므로 $f$는 $x=1$에서 유일한 최솟값 $f(1)=-3$을 갖는다.\n$g(x)=-(x-3)^2+9-k$이므로 최댓값은 $9-k$이다. 따라서 $-3\\ge9-k$, 즉 $k\\ge12$이다.\n최솟값은 $12$이므로 정답은 ③이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -509,7 +509,7 @@ window.questionBank = [
       "$-\\dfrac{11}{2}$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 곱의 영점과 중복도, $x=2$에서의 극댓값 조건으로 $g$의 인수를 정한다.\n$f(x)g(x)=(x-1)^2(x-2)^2(x-3)^2$이고 $g$는 삼차함수이다. 곱의 식에서 $g$의 근은 $1,2,3$뿐이고 각 근의 중복도는 2 이하이다.\n$g$가 $x=2$에서 극값을 가지려면 $g'(2)=0$이어야 한다. $g(2)\\ne0$이면 $g(x)=-2(x-1)^2(x-3)$ 또는 $g(x)=-2(x-1)(x-3)^2$인데, 두 경우 모두 $g'(2)=2$이므로 조건에 맞지 않는다.\n$g(2)=0$이어도 $2$가 단근이면 $g'(2)\\ne0$이므로 불가능하다. 따라서 $2$는 $g$의 중근이다.\n나머지 근은 $1$ 또는 $3$이므로 $g(x)=-2(x-2)^2(x-r)$, $r\\in\\{1,3\\}$이다.\n$r=1$이면 $x=2$ 근처에서 $g(x)\\le0$이어서 $0$이 극댓값이고, $r=3$이면 $g(x)\\ge0$이어서 $0$은 극솟값이다.\n따라서 $r=1$이고 $g(x)=-2(x-1)(x-2)^2$이다.\n$f(x)=\\dfrac{(x-1)^2(x-2)^2(x-3)^2}{-2(x-1)(x-2)^2}=-\\dfrac12(x-1)(x-3)^2$이다.\n$f'(x)=-\\dfrac12\\{(x-3)^2+2(x-1)(x-3)\\}$이다.\n$f'(0)=-\\dfrac12(9+6)$이다.\n$f'(0)=-\\dfrac{15}{2}$이다.\n따라서 정답은 ①이다.",
+    "solution": "곱의 영점과 중복도, $x=2$에서의 극댓값 조건으로 $g$의 인수를 정한다.\n$f(x)g(x)=(x-1)^2(x-2)^2(x-3)^2$이고 $g$는 삼차함수이다. 곱의 식에서 $g$의 근은 $1,2,3$뿐이고 각 근의 중복도는 2 이하이다.\n$g$가 $x=2$에서 극값을 가지려면 $g'(2)=0$이어야 한다. $g(2)\\ne0$이면 $g(x)=-2(x-1)^2(x-3)$ 또는 $g(x)=-2(x-1)(x-3)^2$인데, 두 경우 모두 $g'(2)=2$이므로 조건에 맞지 않는다.\n$g(2)=0$이어도 $2$가 단근이면 $g'(2)\\ne0$이므로 불가능하다. 따라서 $2$는 $g$의 중근이다.\n나머지 근은 $1$ 또는 $3$이므로 $g(x)=-2(x-2)^2(x-r)$, $r\\in\\{1,3\\}$이다.\n$r=1$이면 $x=2$ 근처에서 $g(x)\\le0$이어서 $0$이 극댓값이고, $r=3$이면 $g(x)\\ge0$이어서 $0$은 극솟값이다.\n따라서 $r=1$이고 $g(x)=-2(x-1)(x-2)^2$이다.\n$f(x)=\\dfrac{(x-1)^2(x-2)^2(x-3)^2}{-2(x-1)(x-2)^2}=-\\dfrac12(x-1)(x-3)^2$이다.\n$f'(x)=-\\dfrac12\\{(x-3)^2+2(x-1)(x-3)\\}$이다.\n$f'(0)=-\\dfrac12(9+6)$이다.\n$f'(0)=-\\dfrac{15}{2}$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -543,7 +543,7 @@ window.questionBank = [
       "$-36$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 선분 $AB$의 식과 곡선의 식을 같게 두어 $a$를 $x$의 함수로 바꾼다.\n선분 $AB$는 $0\\le x\\le4$에서 $y=2-x$이다. 교점 조건은 $x^3-2x^2-5x+a=2-x$이므로 $a=h(x)=2-x^3+2x^2+4x$이다.\n$h'(x)=-3x^2+4x+4=-(3x+2)(x-2)$이므로 $[0,4]$에서 $x=2$까지 증가하고 이후 감소한다. $h(0)=2$, $h(2)=10$, $h(4)=-14$이므로 가능한 정수 $a$의 범위는 $-14\\le a\\le10$이다.\n따라서 $M=10$, $m=-14$이고 $M+m=-4$이다. 정답은 ④이다.",
+    "solution": "선분 $AB$의 식과 곡선의 식을 같게 두어 $a$를 $x$의 함수로 바꾼다.\n선분 $AB$는 $0\\le x\\le4$에서 $y=2-x$이다. 교점 조건은 $x^3-2x^2-5x+a=2-x$이므로 $a=h(x)=2-x^3+2x^2+4x$이다.\n$h'(x)=-3x^2+4x+4=-(3x+2)(x-2)$이므로 $[0,4]$에서 $x=2$까지 증가하고 이후 감소한다. $h(0)=2$, $h(2)=10$, $h(4)=-14$이므로 가능한 정수 $a$의 범위는 $-14\\le a\\le10$이다.\n따라서 $M=10$, $m=-14$이고 $M+m=-4$이다. 정답은 ④이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -575,7 +575,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $a>0$을 이용해 각 조각의 부호를 정하고, 주기 $3$을 한 주기와 나머지 구간으로 나눈다.\n$0\\le x<1$에서 $f(x)=ax\\ge0$이므로 $\\displaystyle\\int_0^1|f(x)|dx=[\\dfrac{ax^2}{2}]_0^1=\\dfrac a2$이다.\n$1\\le x<2$에서는 $f(x)=a(4-3x)$이고, $4-3x=0$인 $x=\\dfrac43$에서 부호가 바뀐다.\n$\\displaystyle\\int_1^{\\frac{4}{3}}|f(x)|dx=a[4x-\\dfrac32x^2]_1^{\\frac{4}{3}}=\\dfrac a6$이다.\n$\\displaystyle\\int_{\\frac{4}{3}}^2|f(x)|dx=a[\\dfrac32x^2-4x]_{\\frac{4}{3}}^2=\\dfrac{2a}{3}$이다.\n따라서 $\\displaystyle\\int_1^2|f(x)|dx=\\dfrac a6+\\dfrac{2a}{3}=\\dfrac{5a}{6}$이다.\n$2\\le x<3$에서는 $x^2-3x=x(x-3)<0$이므로\n$\\displaystyle\\int_2^3|f(x)|dx=a[\\dfrac32x^2-\\dfrac{x^3}{3}]_2^3=\\dfrac{7a}{6}$이다.\n한 주기의 적분은 $\\displaystyle\\int_0^3|f(x)|dx=\\dfrac a2+\\dfrac{5a}{6}+\\dfrac{7a}{6}=\\dfrac{5a}{2}$이다.\n또 $\\displaystyle\\int_0^2|f(x)|dx=\\dfrac a2+\\dfrac{5a}{6}=\\dfrac{4a}{3}$이다.\n주기성이 있으므로 $\\displaystyle\\int_0^5|f(x)|dx=\\int_0^3|f(x)|dx+\\int_0^2|f(x)|dx$이다.\n$=\\dfrac{5a}{2}+\\dfrac{4a}{3}=\\dfrac{23a}{6}=23$이다.\n$a=6$이므로 정답은 ②이다.",
+    "solution": "$a>0$을 이용해 각 조각의 부호를 정하고, 주기 $3$을 한 주기와 나머지 구간으로 나눈다.\n$0\\le x<1$에서 $f(x)=ax\\ge0$이므로 $\\displaystyle\\int_0^1|f(x)|dx=[\\dfrac{ax^2}{2}]_0^1=\\dfrac a2$이다.\n$1\\le x<2$에서는 $f(x)=a(4-3x)$이고, $4-3x=0$인 $x=\\dfrac43$에서 부호가 바뀐다.\n$\\displaystyle\\int_1^{\\frac{4}{3}}|f(x)|dx=a[4x-\\dfrac32x^2]_1^{\\frac{4}{3}}=\\dfrac a6$이다.\n$\\displaystyle\\int_{\\frac{4}{3}}^2|f(x)|dx=a[\\dfrac32x^2-4x]_{\\frac{4}{3}}^2=\\dfrac{2a}{3}$이다.\n따라서 $\\displaystyle\\int_1^2|f(x)|dx=\\dfrac a6+\\dfrac{2a}{3}=\\dfrac{5a}{6}$이다.\n$2\\le x<3$에서는 $x^2-3x=x(x-3)<0$이므로\n$\\displaystyle\\int_2^3|f(x)|dx=a[\\dfrac32x^2-\\dfrac{x^3}{3}]_2^3=\\dfrac{7a}{6}$이다.\n한 주기의 적분은 $\\displaystyle\\int_0^3|f(x)|dx=\\dfrac a2+\\dfrac{5a}{6}+\\dfrac{7a}{6}=\\dfrac{5a}{2}$이다.\n또 $\\displaystyle\\int_0^2|f(x)|dx=\\dfrac a2+\\dfrac{5a}{6}=\\dfrac{4a}{3}$이다.\n주기성이 있으므로 $\\displaystyle\\int_0^5|f(x)|dx=\\int_0^3|f(x)|dx+\\int_0^2|f(x)|dx$이다.\n$=\\dfrac{5a}{2}+\\dfrac{4a}{3}=\\dfrac{23a}{6}=23$이다.\n$a=6$이므로 정답은 ②이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -609,7 +609,7 @@ window.questionBank = [
       "$-3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 극댓값이 생기는 $a$의 부호를 정하고, 접합점 $x=0$에서도 극값이 생기는지 확인한다.\n$x<0$에서 $f'(x)=a(3x^2-4)$이다. $a>0$이면 $x=-\\dfrac{2}{\\sqrt3}$에서 $f'$의 부호가 양수에서 음수로 바뀌어 극댓값이 생긴다.\n$a<0$이면 왼쪽 조각은 $x=-\\dfrac{2}{\\sqrt3}$에서 극솟값을 갖고, $x=0$ 가까이에서 증가한다. 오른쪽 조각도 $x>0$에서 $f'(x)=3x^2-2a>0$이므로 증가하여 극댓값이 없다.\n$a=0$이면 $f(x)=0$ ($x<0$), $f(x)=x^3$ ($x\\ge0$)이므로 접합점의 극솟값은 $0$이다. 이는 조건의 $-4\\sqrt2$와 다르다. 따라서 $a>0$이다.\n$a>0$일 때 접합점 $x=0$의 좌미분계수는 $-4a$, 우미분계수는 $-2a$로 서로 달라 미분할 수 없다. 양쪽 조각은 $x=0$을 지나며 모두 감소하므로 이 점은 극값이 아니다.\n$x>0$에서 $f'(x)=3x^2-2a$이다. 양의 해는 $x=\\sqrt{\\dfrac{2a}{3}}$이고, 이 점에서 $f'$는 음수에서 양수로 바뀌므로 극솟값을 갖는다.\n$x_0=\\sqrt{\\dfrac{2a}{3}}$라 두면 $f(x_0)=x_0^3-2ax_0$이다.\n$x_0^2=\\dfrac{2a}{3}$이므로 $f(x_0)=x_0\\left(\\dfrac{2a}{3}-2a\\right)$이다.\n$f(x_0)=-\\dfrac{4a}{3}\\sqrt{\\dfrac{2a}{3}}$이다.\n이 값이 $-4\\sqrt2$이므로 $\\dfrac a3\\sqrt{\\dfrac{2a}{3}}=\\sqrt2$이다.\n$a>0$이므로 양변을 제곱하면 $\\dfrac{2a^3}{27}=2$이다.\n$a^3=27$이고 $a>0$이므로 $a=3$이다.\n따라서 정답은 ①이다.",
+    "solution": "극댓값이 생기는 $a$의 부호를 정하고, 접합점 $x=0$에서도 극값이 생기는지 확인한다.\n$x<0$에서 $f'(x)=a(3x^2-4)$이다. $a>0$이면 $x=-\\dfrac{2}{\\sqrt3}$에서 $f'$의 부호가 양수에서 음수로 바뀌어 극댓값이 생긴다.\n$a<0$이면 왼쪽 조각은 $x=-\\dfrac{2}{\\sqrt3}$에서 극솟값을 갖고, $x=0$ 가까이에서 증가한다. 오른쪽 조각도 $x>0$에서 $f'(x)=3x^2-2a>0$이므로 증가하여 극댓값이 없다.\n$a=0$이면 $f(x)=0$ ($x<0$), $f(x)=x^3$ ($x\\ge0$)이므로 접합점의 극솟값은 $0$이다. 이는 조건의 $-4\\sqrt2$와 다르다. 따라서 $a>0$이다.\n$a>0$일 때 접합점 $x=0$의 좌미분계수는 $-4a$, 우미분계수는 $-2a$로 서로 달라 미분할 수 없다. 양쪽 조각은 $x=0$을 지나며 모두 감소하므로 이 점은 극값이 아니다.\n$x>0$에서 $f'(x)=3x^2-2a$이다. 양의 해는 $x=\\sqrt{\\dfrac{2a}{3}}$이고, 이 점에서 $f'$는 음수에서 양수로 바뀌므로 극솟값을 갖는다.\n$x_0=\\sqrt{\\dfrac{2a}{3}}$라 두면 $f(x_0)=x_0^3-2ax_0$이다.\n$x_0^2=\\dfrac{2a}{3}$이므로 $f(x_0)=x_0\\left(\\dfrac{2a}{3}-2a\\right)$이다.\n$f(x_0)=-\\dfrac{4a}{3}\\sqrt{\\dfrac{2a}{3}}$이다.\n이 값이 $-4\\sqrt2$이므로 $\\dfrac a3\\sqrt{\\dfrac{2a}{3}}=\\sqrt2$이다.\n$a>0$이므로 양변을 제곱하면 $\\dfrac{2a^3}{27}=2$이다.\n$a^3=27$이고 $a>0$이므로 $a=3$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -641,7 +641,7 @@ window.questionBank = [
       "$31$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 먼저 $h(x)=x^2(x-6)$의 높이별 실근 수를 세고, 항상 있는 근 $x=1$과 겹치는 경우를 따진다.\n$h(x)=x^3-6x^2$라 두면 $h'(x)=3x(x-4)$이다.\n$h(0)=0$은 극댓값이고 $h(4)=64-96=-32$는 극솟값이다.\n따라서 $h(x)=t$의 서로 다른 실근 수는\n$t<-32$이면 $1$개, $t=-32$이면 $2$개,\n$-32<t<0$이면 $3$개, $t=0$이면 $2$개, $t>0$이면 $1$개이다.\n원래 방정식에는 $x=1$이 항상 근이고, $h(1)=1-6=-5$일 때만 $h(x)=t$의 근과 겹친다.\n그러므로 서로 다른 근의 개수 $f(t)$는 $t=-32,-5,0$에서 불연속이다.\n$f(t)g(t)$가 연속이려면 이 세 점에서 $g(-32)=g(-5)=g(0)=0$이어야 한다.\n$\\displaystyle\\lim_{x\\to\\infty}\\dfrac{g(x)}{x^4}=0$이므로 $g$의 차수는 $3$ 이하이다.\n세 근과 $g(-4)=28$을 이용해 $g(x)=c\\,x(x+5)(x+32)$로 둔다.\n$28=g(-4)=c(-4)(1)(28)=-112c$이므로 $c=-\\dfrac14$이다.\n$g(-1)=-\\dfrac14(-1)(4)(31)=31$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "먼저 $h(x)=x^2(x-6)$의 높이별 실근 수를 세고, 항상 있는 근 $x=1$과 겹치는 경우를 따진다.\n$h(x)=x^3-6x^2$라 두면 $h'(x)=3x(x-4)$이다.\n$h(0)=0$은 극댓값이고 $h(4)=64-96=-32$는 극솟값이다.\n따라서 $h(x)=t$의 서로 다른 실근 수는\n$t<-32$이면 $1$개, $t=-32$이면 $2$개,\n$-32<t<0$이면 $3$개, $t=0$이면 $2$개, $t>0$이면 $1$개이다.\n원래 방정식에는 $x=1$이 항상 근이고, $h(1)=1-6=-5$일 때만 $h(x)=t$의 근과 겹친다.\n그러므로 서로 다른 근의 개수 $f(t)$는 $t=-32,-5,0$에서 불연속이다.\n$f(t)g(t)$가 연속이려면 이 세 점에서 $g(-32)=g(-5)=g(0)=0$이어야 한다.\n$\\displaystyle\\lim_{x\\to\\infty}\\dfrac{g(x)}{x^4}=0$이므로 $g$의 차수는 $3$ 이하이다.\n세 근과 $g(-4)=28$을 이용해 $g(x)=c\\,x(x+5)(x+32)$로 둔다.\n$28=g(-4)=c(-4)(1)(28)=-112c$이므로 $c=-\\dfrac14$이다.\n$g(-1)=-\\dfrac14(-1)(4)(31)=31$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-M2-02-CONTINUITY",
     "subUnit": "함수의 연속",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -667,7 +667,7 @@ window.questionBank = [
     "content": "함수 $f(x)=ax^3-3x^2+(a+2)x+10$이 $x_1<x_2$인 임의의 실수 $x_1,x_2$에 대하여 항상 $f(x_1)<f(x_2)$일 때, 실수 $a$의 값의 범위를 구하시오. [6점]",
     "choices": [],
     "answer": "$a\\ge1$",
-    "solution": "[키포인트] 모든 실수에서 항상 증가하려면 도함수가 모든 실수에서 음수가 되지 않아야 한다.\n$f'(x)=3ax^2-6x+(a+2)$이다. 이 이차식이 모든 실수에서 $0$ 이상이려면 먼저 $a>0$이어야 하고, 판별식이 $0$ 이하이어야 한다.\n$D=36-12a(a+2)\\le0$에서 $a^2+2a-3\\ge0$, 즉 $(a+3)(a-1)\\ge0$이다. $a>0$과 함께 보면 $a\\ge1$이다.\n$a=1$일 때에도 $f'(x)=3(x-1)^2\\ge0$이고 한 점을 제외한 모든 곳에서 양수이므로 $f$는 엄밀히 증가한다.\n따라서 $a$의 범위는 $a\\ge1$이다.",
+    "solution": "모든 실수에서 항상 증가하려면 도함수가 모든 실수에서 음수가 되지 않아야 한다.\n$f'(x)=3ax^2-6x+(a+2)$이다. 이 이차식이 모든 실수에서 $0$ 이상이려면 먼저 $a>0$이어야 하고, 판별식이 $0$ 이하이어야 한다.\n$D=36-12a(a+2)\\le0$에서 $a^2+2a-3\\ge0$, 즉 $(a+3)(a-1)\\ge0$이다. $a>0$과 함께 보면 $a\\ge1$이다.\n$a=1$일 때에도 $f'(x)=3(x-1)^2\\ge0$이고 한 점을 제외한 모든 곳에서 양수이므로 $f$는 엄밀히 증가한다.\n따라서 $a$의 범위는 $a\\ge1$이다.",
     "subUnitKey": "H15-M2-06-DERIVATIVE_APPLICATION",
     "subUnit": "도함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -693,7 +693,7 @@ window.questionBank = [
     "content": "다항함수 $f(x)$와 그 도함수 $f'(x)$에 대하여 $\\displaystyle\\lim_{x\\to\\infty}\\dfrac{f'(x)-3x^2}{x}=-12$, $\\displaystyle\\lim_{x\\to-1}\\dfrac{f(x)+12}{x^2+6x+5}=6$이 성립할 때, $f(x)$를 구하시오. [7점]",
     "choices": [],
     "answer": "$f(x)=x^3-6x^2+9x+4$",
-    "solution": "[키포인트] 첫 극한으로 삼차항과 이차항 계수를 정하고, 둘째 극한으로 $f(-1)$과 $f'(-1)$을 구한다.\n첫 극한이 유한한 값이므로 $f(x)=x^3+bx^2+cx+d$로 둘 수 있다.\n$f'(x)=3x^2+2bx+c$이므로\n$\\dfrac{f'(x)-3x^2}{x}=2b+\\dfrac cx$이다.\n$x\\to\\infty$에서 $2b=-12$이므로 $b=-6$이다.\n$x^2+6x+5=(x+1)(x+5)$이고 분모는 $x\\to-1$에서 $0$이므로 유한한 둘째 극한을 위해 $f(-1)+12=0$이어야 한다.\n따라서 $f(-1)=-12$이다.\n$\\displaystyle\\lim_{x\\to-1}\\dfrac{f(x)+12}{(x+1)(x+5)}\n=\\lim_{x\\to-1}\\dfrac{f(x)-f(-1)}{x+1}\\cdot\\dfrac1{x+5}\n=\\dfrac{f'(-1)}4=6$이다.\n따라서 $f'(-1)=24$이다.\n$b=-6$을 대입하면 $f'(x)=3x^2-12x+c$이다.\n$24=f'(-1)=3+12+c$이므로 $c=9$이다.\n$-12=f(-1)=-1-6-9+d=d-16$이므로 $d=4$이다.\n따라서 $f(x)=x^3-6x^2+9x+4$이다.",
+    "solution": "첫 극한으로 삼차항과 이차항 계수를 정하고, 둘째 극한으로 $f(-1)$과 $f'(-1)$을 구한다.\n첫 극한이 유한한 값이므로 $f(x)=x^3+bx^2+cx+d$로 둘 수 있다.\n$f'(x)=3x^2+2bx+c$이므로\n$\\dfrac{f'(x)-3x^2}{x}=2b+\\dfrac cx$이다.\n$x\\to\\infty$에서 $2b=-12$이므로 $b=-6$이다.\n$x^2+6x+5=(x+1)(x+5)$이고 분모는 $x\\to-1$에서 $0$이므로 유한한 둘째 극한을 위해 $f(-1)+12=0$이어야 한다.\n따라서 $f(-1)=-12$이다.\n$\\displaystyle\\lim_{x\\to-1}\\dfrac{f(x)+12}{(x+1)(x+5)}\n=\\lim_{x\\to-1}\\dfrac{f(x)-f(-1)}{x+1}\\cdot\\dfrac1{x+5}\n=\\dfrac{f'(-1)}4=6$이다.\n따라서 $f'(-1)=24$이다.\n$b=-6$을 대입하면 $f'(x)=3x^2-12x+c$이다.\n$24=f'(-1)=3+12+c$이므로 $c=9$이다.\n$-12=f(-1)=-1-6-9+d=d-16$이므로 $d=4$이다.\n따라서 $f(x)=x^3-6x^2+9x+4$이다.",
     "subUnitKey": "H15-M2-04-DERIVATIVE",
     "subUnit": "도함수",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -719,7 +719,7 @@ window.questionBank = [
     "content": "정의역이 $\\{x\\mid0<x<2\\}$인 함수 $f(x)=\\displaystyle\\int_0^2 t|x-t|dt$에 대하여 $f'(1)$의 값을 구하시오. [7점]",
     "choices": [],
     "answer": "$-1$",
-    "solution": "[키포인트] $0<x<2$에서 절댓값의 부호가 바뀌는 $t=x$에서 적분을 둘로 나눈다.\n$f(x)=\\displaystyle\\int_0^x t(x-t)dt+\\int_x^2 t(t-x)dt$이다.\n첫째 적분은 다음과 같다.\n$\\displaystyle\\int_0^x t(x-t)dt=\\int_0^x(xt-t^2)dt$\n$=\\left[\\dfrac{xt^2}{2}-\\dfrac{t^3}{3}\\right]_0^x$\n$=\\left(\\dfrac{x\\cdot x^2}{2}-\\dfrac{x^3}{3}\\right)-0$\n$=\\dfrac{x^3}{2}-\\dfrac{x^3}{3}$\n$=\\dfrac{x^3}{6}$.\n둘째 적분은 다음과 같다.\n$\\displaystyle\\int_x^2t(t-x)dt=\\int_x^2(t^2-xt)dt$\n$=\\left[\\dfrac{t^3}{3}-\\dfrac{xt^2}{2}\\right]_x^2$\n$=\\left(\\dfrac83-2x\\right)-\\left(\\dfrac{x^3}{3}-\\dfrac{x\\cdot x^2}{2}\\right)$\n$=\\dfrac83-2x-\\dfrac{x^3}{3}+\\dfrac{x^3}{2}$\n$=\\dfrac83-2x+\\dfrac{x^3}{6}$.\n따라서\n$f(x)=\\dfrac{x^3}{6}+\\left(\\dfrac83-2x+\\dfrac{x^3}{6}\\right)$\n$=\\dfrac{x^3}{6}+\\dfrac83-2x+\\dfrac{x^3}{6}$\n$=\\dfrac{x^3}{3}-2x+\\dfrac83$.\n$f'(x)=x^2-2$이다.\n$f'(1)=1^2-2$이다.\n$f'(1)=-1$이다.\n따라서 구하는 값은 $-1$이다.",
+    "solution": "$0<x<2$에서 절댓값의 부호가 바뀌는 $t=x$에서 적분을 둘로 나눈다.\n$f(x)=\\displaystyle\\int_0^x t(x-t)dt+\\int_x^2 t(t-x)dt$이다.\n첫째 적분은 다음과 같다.\n$\\displaystyle\\int_0^x t(x-t)dt=\\int_0^x(xt-t^2)dt$\n$=\\left[\\dfrac{xt^2}{2}-\\dfrac{t^3}{3}\\right]_0^x$\n$=\\left(\\dfrac{x\\cdot x^2}{2}-\\dfrac{x^3}{3}\\right)-0$\n$=\\dfrac{x^3}{2}-\\dfrac{x^3}{3}$\n$=\\dfrac{x^3}{6}$.\n둘째 적분은 다음과 같다.\n$\\displaystyle\\int_x^2t(t-x)dt=\\int_x^2(t^2-xt)dt$\n$=\\left[\\dfrac{t^3}{3}-\\dfrac{xt^2}{2}\\right]_x^2$\n$=\\left(\\dfrac83-2x\\right)-\\left(\\dfrac{x^3}{3}-\\dfrac{x\\cdot x^2}{2}\\right)$\n$=\\dfrac83-2x-\\dfrac{x^3}{3}+\\dfrac{x^3}{2}$\n$=\\dfrac83-2x+\\dfrac{x^3}{6}$.\n따라서\n$f(x)=\\dfrac{x^3}{6}+\\left(\\dfrac83-2x+\\dfrac{x^3}{6}\\right)$\n$=\\dfrac{x^3}{6}+\\dfrac83-2x+\\dfrac{x^3}{6}$\n$=\\dfrac{x^3}{3}-2x+\\dfrac83$.\n$f'(x)=x^2-2$이다.\n$f'(1)=1^2-2$이다.\n$f'(1)=-1$이다.\n따라서 구하는 값은 $-1$이다.",
     "subUnitKey": "H15-M2-08-DEFINITE_INTEGRAL",
     "subUnit": "정적분",
     "subUnitConfidence": "category_or_cue_inferred",

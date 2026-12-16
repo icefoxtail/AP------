@@ -830,12 +830,12 @@ window.questionBank = [
     "wide": false,
     "content": "다음 그림과 같이 세 모서리의 길이가 각각 $\\overline{\\text{AB}}=6\\text{ cm}$, $\\overline{\\text{BC}}=8\\text{ cm}$, $\\overline{\\text{CG}}=2\\text{ cm}$인 직육면체 $\\text{ABCD}-\\text{EFGH}$에서 $\\triangle\\text{ABG}$의 둘레의 길이를 구하면?",
     "choices": [
-      "$6 + 2\\sqrt{17} + 2\\sqrt{26}\\text{ cm}$",
-      "$6 + 2\\sqrt{17} + 2\\sqrt{26}\\text{ cm}$",
-      "$6 + 2\\sqrt{15} + 2\\sqrt{26}\\text{ cm}$",
-      "$8 + 2\\sqrt{17} + 2\\sqrt{26}\\text{ cm}$",
-      "$6 + 4\\sqrt{17}\\text{ cm}$"
-    ],
+        "$6+2\\sqrt{17}+10\\text{ cm}$",
+        "$6 + 2\\sqrt{17} + 2\\sqrt{26}\\text{ cm}$",
+        "$6 + 2\\sqrt{15} + 2\\sqrt{26}\\text{ cm}$",
+        "$8 + 2\\sqrt{17} + 2\\sqrt{26}\\text{ cm}$",
+        "$6 + 4\\sqrt{17}\\text{ cm}$"
+      ],
     "answer": "②",
     "solution": "$\\overline{\\text{AB}}=6\\text{ cm}$이고, $\\overline{\\text{BG}}$는 $\\overline{\\text{BC}}=8\\text{ cm}$, $\\overline{\\text{CG}}=2\\text{ cm}$인 직사각형 면의 대각선이므로 $$\\overline{\\text{BG}} = \\sqrt{8^2 + 2^2} = \\sqrt{68} = 2\\sqrt{17}\\text{ (cm)}$$ $\\overline{\\text{AG}}$는 직육면체의 공간대각선이므로 $$\\overline{\\text{AG}} = \\sqrt{6^2 + 8^2 + 2^2} = \\sqrt{36 + 64 + 4} = \\sqrt{104} = 2\\sqrt{26}\\text{ (cm)}$$ 따라서 $\\triangle\\text{ABG}$의 둘레의 길이는 $(6 + 2\\sqrt{17} + 2\\sqrt{26})\\text{ cm}$이다. 정답은 ②이다.",
     "score": 5,

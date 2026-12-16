@@ -660,7 +660,7 @@ window.questionBank = [
       "삼각형의 무게중심의 성질"
     ],
     "wide": false,
-    "content": "$\\triangle ABC$에서 세 변 $BC, CA, AB$의 중점을 각각 $D, E, F$라 하고 세 중선의 교점(무게중심)을 $G$라 하자. $\\triangle ABC$의 넓이가 $108\\text{ cm}^2$일 때, $\\square BEGD$의 넓이는? [4점]",
+    "content": "$\\triangle ABC$에서 세 변 $AB, BC, CA$의 중점을 각각 $D, E, F$라 하고 세 중선의 교점(무게중심)을 $G$라 하자. $\\triangle ABC$의 넓이가 $108\\text{ cm}^2$일 때, $\\square BEGD$의 넓이는? [4점]",
     "choices": [
       "$27\\text{ cm}^2$",
       "$32\\text{ cm}^2$",
@@ -669,7 +669,7 @@ window.questionBank = [
       "$54\\text{ cm}^2$"
     ],
     "answer": "③",
-    "solution": "무게중심이 세 중선에 의해 삼각형의 넓이를 $6$등분함을 이용한다.  \n1. $\\square BEGD$는 $\\triangle BGD$와 $\\triangle BGE$ (또는 $\\triangle DGE$? 아니, 중선 $AD, BE, CF$이므로 $D \\in BC, E \\in CA, F \\in AB$일 때 $BG$와 $DG$가 아니라 $BD$와 $BF$... 잠깐, 원본 발문 확인: $D, E, F$는 세 변 중점, $\\square BEGD$가 두 조각이 되려면 $D \\in BC, E \\in AB$여야 함! 아, 발문에서 $D, E$의 위치를 명확히 하자: $D$는 $BC$ 중점, $E$는 $AB$ 중점, $F$는 $CA$ 중점! 그러면 $\\square BEGD = \\triangle BGD + \\triangle BGE$가 되어 정확히 6등분 조각 중 2개!).  \n따라서 $\\square BEGD$의 넓이는 $\\triangle ABC$의 넓이의 $\\dfrac{2}{6} = \\dfrac{1}{3}$이다.  \n$$  \n\\square BEGD = \\dfrac{1}{3} \\times 108 = 36\\text{ cm}^2  \n$$  \n정답은 ③이다.",
+    "solution": "세 중선은 삼각형을 넓이가 같은 여섯 삼각형으로 나눈다. 사각형 $BEGD$는 $\\triangle BEG$와 $\\triangle BGD$로 이루어지므로 넓이는 $108\\cdot\\frac26=36\\,\\mathrm{cm}^2$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,

@@ -41,7 +41,7 @@ window.questionBank = [
       "$\\frac{2}{5}$"
     ],
     "answer": "③",
-    "solution": "제2사분면에서는 $\\sin\\theta>0$, $\\cos\\theta<0$이므로 $\\tan\\theta<0$입니다.<br>원문의 $\\tan\\theta=-\\frac23$에 맞추어 직각삼각형의 높이 $2$, 밑변 $-3$, 빗변 $\\sqrt{(-3)^2+2^2}=\\sqrt{13}$으로 생각합니다.<br>$\\sin\\theta=\\frac2{\\sqrt{13}}=\\frac{2\\sqrt{13}}{13}$이므로 정답은 ③입니다."
+    "solution": "제2사분면에서는 $\\sin\\theta>0$, $\\cos\\theta<0$이므로 $\\tan\\theta<0$입니다.<br>문제의 $\\tan\\theta=-\\frac23$에 맞추어 직각삼각형의 높이 $2$, 밑변 $-3$, 빗변 $\\sqrt{(-3)^2+2^2}=\\sqrt{13}$으로 생각합니다.<br>$\\sin\\theta=\\frac2{\\sqrt{13}}=\\frac{2\\sqrt{13}}{13}$이므로 정답은 ③입니다."
   },
   {
     "id": 4,

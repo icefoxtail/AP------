@@ -790,7 +790,7 @@ window.questionBank = [
       "⑤ $20x^2+31x-12$"
     ],
     "answer": "④",
-    "solution": "원본 q15 그림에서 전체 가로는 5x+4이고 전체 세로는 4x이다.\n색칠되지 않은 아래쪽 띠의 높이는 3이므로 색칠한 세로 길이는 4x-3이다.\n색칠한 넓이=(5x+4)(4x-3)\n=20x²-15x+16x-12\n=20x²+x-12이다. ④.",
+    "solution": "그림에서 전체 가로는 5x+4이고 전체 세로는 4x이다.\n색칠되지 않은 아래쪽 띠의 높이는 3이므로 색칠한 세로 길이는 4x-3이다.\n색칠한 넓이=(5x+4)(4x-3)\n=20x²-15x+16x-12\n=20x²+x-12이다. ④.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "candidate_evidence",

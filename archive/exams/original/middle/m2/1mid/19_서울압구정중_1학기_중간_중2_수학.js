@@ -11,8 +11,8 @@ window.examData = {
         "$1000x-10x$",
         "$1000x-100x$"
       ],
-      answer: "",
-      solution: ""
+      answer: "④",
+      solution: "순환하지 않는 부분이 한 자리이고 순환마디가 두 자리이다. $10x=532.7070\\cdots$, $1000x=53270.7070\\cdots$이므로 $1000x-10x$를 이용한다."
     },
     {
       id: 2,
@@ -24,8 +24,8 @@ window.examData = {
         "96",
         "101"
       ],
-      answer: "",
-      solution: ""
+      answer: "⑤",
+      solution: "$130=2\\cdot5\\cdot13$이다. 기약분모 $y$는 $10$의 약수이고 $y>7$이므로 $y=10$이다. $\\dfrac{x}{130}=\\dfrac7{10}$에서 $x=91$이므로 합은 $101$이다."
     },
     {
       id: 3,
@@ -37,8 +37,8 @@ window.examData = {
         "정수가 아닌 유리수는 모두 유한소수로 나타낼 수 있다.",
         "정수가 아닌 유리수 중 유한소수로 나타낼 수 없는 분수는 모두 순환소수로 나타낼 수 있다."
       ],
-      answer: "",
-      solution: ""
+      answer: "②, ⑤",
+      solution: "순환소수는 모두 분수로 나타낼 수 있다. 또 분수를 나눗셈으로 계산할 때 나머지가 $0$이 되지 않으면 이전 나머지가 반복되어 순환소수가 된다. 따라서 ②, ⑤이다."
     },
     {
       id: 4,
@@ -50,8 +50,8 @@ window.examData = {
         "4",
         "5"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "한 변의 길이는 $\\dfrac1n\\,\\mathrm m$이다. $3\\le n<10$에서 소인수가 $2,5$뿐인 수는 $4,5,8$의 세 개이다."
     },
     {
       id: 5,
@@ -63,12 +63,12 @@ window.examData = {
         "5",
         "6"
       ],
-      answer: "",
-      solution: ""
+      answer: "①",
+      solution: "$2.\\dot a=2+\\dfrac a9$이다. 기약분모가 $3$이려면 $a$와 $9$의 최대공약수가 $3$이어야 하므로 $a=3,6$의 두 개이다."
     },
     {
       id: 6,
-      question: "고대 이집트인들이 남긴 “아메스파피루스‘에 있는 내용을 착색한 글이다.<br><div class=\"passage-box\" style=\"border: 1px solid #333; padding: 10px; margin: 8px 0;\">일곱 채의 집마다 각각 일곱 마리의 고양이가 살고 있네, 각 고양이는 일곱 마리의 생쥐를 잡고 있네, 각 생쥐는 일곱 개의 보리 이삭을 들고 있네</div>보리 이삭의 수는 생쥐 수의 몇 배인가?",
+      question: "고대 이집트인들이 남긴 『아메스 파피루스』의 내용을 각색한 글이다.<br><div class=\"passage-box\" style=\"border: 1px solid #333; padding: 10px; margin: 8px 0;\">일곱 채의 집마다 각각 일곱 마리의 고양이가 살고 있네, 각 고양이는 일곱 마리의 생쥐를 잡고 있네, 각 생쥐는 일곱 개의 보리 이삭을 들고 있네</div>보리 이삭의 수는 생쥐 수의 몇 배인가?",
       choices: [
         "1",
         "7",
@@ -76,8 +76,8 @@ window.examData = {
         "$7^3$",
         "$7^4$"
       ],
-      answer: "",
-      solution: ""
+      answer: "②",
+      solution: "생쥐 한 마리마다 보리 이삭이 일곱 개씩이므로 보리 이삭 수는 생쥐 수의 $7$배이다."
     },
     {
       id: 7,
@@ -89,8 +89,8 @@ window.examData = {
         "$a^4 \\div a^{(\\;)} = \\frac{1}{a}$",
         "$({a^2 b^4})^{(\\;)} = a^6 b^{12}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "④",
+      solution: "거듭제곱에서는 지수를 곱하고 나눗셈에서는 지수를 뺀다. ①부터 빈칸은 각각 $2,3,2,5,3$이다. 특히 ④는 $a^4\\div a^5=1/a$이므로 가장 큰 수는 $5$이다."
     },
     {
       id: 8,
@@ -103,7 +103,7 @@ window.examData = {
         "5"
       ],
       answer: "①",
-      solution: "첫 번째 분수를 소인수분해하여 계산하면\n$\\dfrac{18^6}{54^4}$\n$=\\dfrac{(2\\times3^2)^6}{(2\\times3^3)^4}$\n$=\\dfrac{2^6\\times3^{12}}{2^4\\times3^{12}}$\n$=2^2=4$이다.\n두 번째 분수는\n$\\dfrac{9^3+9^3+9^3}{3^5+3^5+3^5}$\n$=\\dfrac{3\\times9^3}{3\\times3^5}$\n$=\\dfrac{3^6}{3^5}$\n$=3$이다.\n따라서 주어진 식의 값은\n$4-3=1$이다.\n정답은 ①이다."
+      solution: "$54=3\\cdot18$이므로 첫 분수는 $18^2/3^4=4$이다. 둘째 분수는 $9^3/3^5=3$이다. 따라서 차는 $1$이다."
     },
     {
       id: 9,
@@ -115,8 +115,8 @@ window.examData = {
         "$3a^2b+2ab^2+3ab$",
         "$3a^2b+2ab^2-3ab$"
       ],
-      answer: "",
-      solution: ""
+      answer: "⑤",
+      solution: "몫에 나눈 식을 곱하면 $ab(3a+2b-3)=3a^2b+2ab^2-3ab$이다."
     },
     {
       id: 10,
@@ -128,8 +128,8 @@ window.examData = {
         "10",
         "15"
       ],
-      answer: "",
-      solution: "",
+      answer: "④",
+      solution: "$7-3x\\ge2x-13$에서 $-5x\\ge-20$이다. 음수로 나누면 $x\\le4$이므로 자연수의 합은 $1+2+3+4=10$이다.",
       "solutionImage": "assets/images/19_서울압구정중_1학기_중간_중2_수학/q10-solution.svg",
       "solutionImageAlt": "해설 그림: 수직선 위에 4 이하의 수 전체가 왼쪽으로 뻗은 구간이 있고 4에는 찬 점이 있다.",
       "solutionImageCaption": "7−3x≥2x−13에서 −5x≥−20이고 양변을 음수 −5로 나누면 부등호의 방향이 바뀌어 x≤4이다. 수직선에서 4는 찬 점으로 해에 포함된다. 해에 속하는 자연수는 1, 2, 3, 4이므로 합은 1+2+3+4=10이고 답은 ④이다.",
@@ -145,8 +145,8 @@ window.examData = {
         "4개",
         "5개"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "같은 수를 더하거나 빼면 부등호가 유지되므로 ㄱ, ㄷ은 참이다. $b<c$에 $-5$를 곱하면 방향이 바뀌므로 ㄹ도 참이다. ㄴ은 $c>0$일 때 거짓이고 ㅁ은 부등호 방향이 반대이다. 따라서 세 개이다."
     },
     {
       id: 12,
@@ -158,8 +158,8 @@ window.examData = {
         "$x\\le -\\frac{13}{5}$",
         "$x\\ge -\\frac{13}{5}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "①",
+      solution: "양변에 $6$을 곱하면 $3(x+1)-2(x-2)\\ge6x+12$이다. $x+7\\ge6x+12$에서 $-5x\\ge5$이므로 $x\\le-1$이다."
     },
     {
       id: 13,
@@ -171,8 +171,8 @@ window.examData = {
         "$x>6$",
         "$x<6$"
       ],
-      answer: "",
-      solution: ""
+      answer: "①",
+      solution: "부등호가 바뀌었으므로 $a+b<0$이고 $\\dfrac{-4a+b}{a+b}=-\\dfrac73$이다. 정리하면 $a=2b$이고 $3b<0$이다. 둘째 부등식은 $bx<2b$이므로 $x>2$이다."
     },
     {
       id: 14,
@@ -184,8 +184,8 @@ window.examData = {
         "400",
         "500"
       ],
-      answer: "",
-      solution: "",
+      answer: "⑤",
+      solution: "걸은 거리가 $x\\,\\mathrm m$이면 뛴 거리는 $(2500-x)\\,\\mathrm m$이다. $\\dfrac x{50}+\\dfrac{2500-x}{200}\\le20$에서 $3x\\le1500$이므로 최대 $500\\,\\mathrm m$이다.",
       "solutionImage": "assets/images/19_서울압구정중_1학기_중간_중2_수학/q14-solution.svg",
       "solutionImageAlt": "해설 그림: 수직선 위에 500 이하의 수 전체가 왼쪽으로 뻗은 구간이 있고 500에는 찬 점이 있다.",
       "solutionImageCaption": "8시 10분에 출발해 8시 30분까지 20분 안에 도착해야 한다. 걸은 거리를 x m라 하면 뛴 거리는 (2500−x) m이다. 걸린 시간은 x/50+(2500−x)/200이고 20분 이하이므로 x/50+(2500−x)/200≤20이다. 양변에 200을 곱하면 4x+2500−x≤4000에서 3x≤1500이므로 x≤500이다. 수직선에서 500은 찬 점이다. 따라서 걸은 거리는 최대 500m이고 답은 ⑤이다.",
@@ -201,8 +201,8 @@ window.examData = {
         "7",
         "8"
       ],
-      answer: "",
-      solution: ""
+      answer: "②",
+      solution: "$x=28-6y$가 자연수이면 $y=1,2,3,4$이므로 $a=4$이다. $2x=18-5y$가 양의 짝수이려면 $y=2$뿐이므로 $b=1$이다. 합은 $5$이다."
     },
     {
       id: 16,
@@ -214,8 +214,8 @@ window.examData = {
         "32",
         "34"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "첫 식은 $(a+2)x+by=-7$이다. 둘째 식의 양변에 $-7$을 곱한 식과 같아야 하므로 $a+2=-14,b=14$이다. 따라서 $b-a=14+16=30$이다."
     },
     {
       id: 17,
@@ -227,8 +227,8 @@ window.examData = {
         "$x=-\\frac{2}{5}, y=-\\frac{6}{5}$",
         "$x=-1, y=-1$"
       ],
-      answer: "",
-      solution: ""
+      answer: "②",
+      solution: "첫 식에 $10$, 둘째 식에 $4$를 곱하면 $4x-3y=-10$, $x-2y=2$이다. $x=2+2y$를 대입하면 $5y=-18$이다. 따라서 $y=-18/5,x=-26/5$이다."
     },
     {
       id: 18,
@@ -240,43 +240,43 @@ window.examData = {
         "12",
         "15"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "두 식을 빼면 $2x=6k$이므로 $x=3k,y=-k$이다. 따라서 $\\dfrac{2x-3y}{x+2y}=\\dfrac{9k}{k}=9$이다."
     },
     {
       id: 19,
       question: "[서술형 1]<br>어떤 자연수에 순환소수 $0.080808\\cdots$을 곱해야 할 것을 잘못하여 순환소수 $0.0888\\cdots$을 곱하였더니 정답과 오답의 차가 $8$이 되었다고 한다. 어떤 자연수를 구하시오.",
       choices: [],
-      answer: "",
-      solution: ""
+      answer: "$990$",
+      solution: "$0.080808\\cdots=\\dfrac8{99}$이고 $0.0888\\cdots=\\dfrac8{90}$이다. 두 수의 차는 $\\dfrac8{990}$이다. 자연수를 $N$이라 하면 $\\dfrac8{990}N=8$이므로 $N=990$이다."
     },
     {
       id: 20,
       question: "[서술형 2]<br>$(2^3\\times 2^3\\times 2^3)(5^7+5^7+5^7)$이 몇 자리 자연수인지 구하려고 한다. 물음에 답하시오.<br>(1) $a\\times 10^n$ (단, $1\\le a<10$, $n$은 자연수) 꼴로 나타낼 때, 두 수 $a$와 $n$의 값을 각각 구하시오.<br>(2) $(2^3\\times 2^3\\times 2^3)(5^7+5^7+5^7)$이 몇 자리 자연수인지 구하시오.",
       choices: [],
-      answer: "",
-      solution: ""
+      answer: "(1) $a=1.2,\\ n=8$ (2) $9$자리",
+      solution: "$2^9\\cdot3\\cdot5^7=3\\cdot2^2\\cdot10^7=12\\cdot10^7=1.2\\cdot10^8$이다. 따라서 $a=1.2,n=8$이고 $12$ 뒤에 $0$이 일곱 개 붙으므로 아홉 자리이다."
     },
     {
       id: 21,
       question: "[서술형 3]<br>세 식 $A, B, C$가<br>$A=x^2-4x+2$, $B=(6x^3y+9x^2y-12xy)\\div 3xy$, $C=(2x^3y^2)^3\\div (-2x^4y^3)^2$일 때, 물음에 답하시오.<br>(1) $B$와 $C$를 계산하시오.<br>(2) $2A-[B-\\{A-(B+C)\\}]$를 $x$에 관한 식으로 나타내시오.",
       choices: [],
-      answer: "",
-      solution: ""
+      answer: "(1) $B=2x^2+3x-4,\\ C=2x$ (2) $-x^2-20x+14$",
+      solution: "$B$는 각 항을 $3xy$로 나누면 $2x^2+3x-4$이다. $C=\\dfrac{8x^9y^6}{4x^8y^6}=2x$이다.<br>괄호를 풀면 $3A-2B-C$이므로 $3(x^2-4x+2)-2(2x^2+3x-4)-2x=-x^2-20x+14$이다."
     },
     {
       id: 22,
-      question: "[서술형 4]<br>구정이는 중간고사가 끝나고 연휴를 맞아 ##나라로 3일간 해외여행을 떠나려고 한다. 구정이는 여행 계획을 세우면서 여행지 교통편으로 1회 탑승요금이 1000원이 지하철만 이용하기로 결정하였다. ##나라에서 지하철을 이용하기 위한 방법은 표와 같다.<br><table border=\"1\" style=\"border-collapse: collapse; text-align: center; margin: 8px 0; width: 100%;\"><tr><th style=\"padding: 6px;\"></th><th style=\"padding: 6px;\">교통카드</th><th style=\"padding: 6px;\">교통패스</th></tr><tr><td style=\"padding: 6px;\">구입비</td><td style=\"padding: 6px;\">2000원</td><td style=\"padding: 6px;\">7700원</td></tr><tr><td style=\"padding: 6px;\">사용 방법</td><td style=\"padding: 6px; text-align: left;\">▶필요한 금액만큼 충전 후 사용하며 요금의 5%를 할인받을 수 있다.<br>▶잔액은 환불 가능하며 구입비는 돌려받지 못한다.</td><td style=\"padding: 6px; text-align: left;\">▶하루 동안 무제한으로 지하철을 이용할 수 있다. (지정일 1일 한정)</td></tr></table>지하철은 총 $x$회 탑승한다. (단, $x\\ge 1$)<br>물음에 답하시오.<br>(1) 교통카드만 이용할 때 총 지하철 요금을 $x$를 사용하여 나타내시오.<br>(2) 여행기간 3일 동안 한 가지 방법만 선택해야 할 때, 지하철을 몇 회 이상 이용해야 교통패스가 더 경제적인지 구하시오.",
+      question: "[서술형 4]<br>구정이는 중간고사가 끝나고 연휴를 맞아 외국으로 3일간 해외여행을 떠나려고 한다. 구정이는 여행 계획을 세우면서 여행지 교통편으로 1회 탑승요금이 1000원인 지하철만 이용하기로 결정하였다. 여행지에서 지하철을 이용하기 위한 방법은 표와 같다.<br><table border=\"1\" style=\"border-collapse: collapse; text-align: center; margin: 8px 0; width: 100%;\"><tr><th style=\"padding: 6px;\"></th><th style=\"padding: 6px;\">교통카드</th><th style=\"padding: 6px;\">교통패스</th></tr><tr><td style=\"padding: 6px;\">구입비</td><td style=\"padding: 6px;\">2000원</td><td style=\"padding: 6px;\">7700원</td></tr><tr><td style=\"padding: 6px;\">사용 방법</td><td style=\"padding: 6px; text-align: left;\">▶필요한 금액만큼 충전 후 사용하며 요금의 5%를 할인받을 수 있다.<br>▶잔액은 환불 가능하며 구입비는 돌려받지 못한다.</td><td style=\"padding: 6px; text-align: left;\">▶하루 동안 무제한으로 지하철을 이용할 수 있다. (지정일 1일 한정)</td></tr></table>여행 기간 3일 동안 매일 지하철을 이용하고 총 $x$회 탑승한다. (단, $x\\ge 3$)<br>물음에 답하시오.<br>(1) 교통카드만 이용할 때 총 지하철 요금을 $x$를 사용하여 나타내시오.<br>(2) 여행기간 3일 동안 한 가지 방법만 선택해야 할 때, 지하철을 몇 회 이상 이용해야 교통패스가 더 경제적인지 구하시오.",
       choices: [],
-      answer: "",
-      solution: ""
+      answer: "(1) $(2000+950x)$원 (2) $23$회 이상",
+      solution: "교통카드는 한 번에 $1000(1-0.05)=950$원이고 구입비가 $2000$원이므로 총비용은 $(2000+950x)$원이다.<br>교통패스의 사흘 비용은 $7700\\cdot3=23100$원이다. $23100<2000+950x$에서 $x>21100/950$이므로 최소 $23$회이다."
     },
     {
       id: 23,
       question: "[서술형 5]<br>①과 ②의 두 연립방정식을 푸는데 두 식 모두 $a$와 $b$를 바꾸어 풀어서 두 연립방정식의 해가 $x=2, y=1$로 같아졌다. 물음에 답하시오.<br><div class=\"passage-box\" style=\"border: 1px solid #333; padding: 10px; margin: 8px 0; display: flex; justify-content: space-around;\"><div>① $\\begin{cases} x-3y=-1 \\\\ ax+by=8 \\end{cases}$</div><div>② $\\begin{cases} bx+ay=1 \\\\ -2x+y=-3 \\end{cases}$</div></div><br>(1) $a, b$의 값을 구하시오.<br>(2) 연립방정식 ①의 해를 바르게 구하시오.<br>(3) 연립방정식 ②의 해를 바르게 구하시오.",
       choices: [],
-      answer: "",
-      solution: ""
+      answer: "(1) $a=-2,\\ b=5$ (2) $(x,y)=(-19,-6)$ (3) $(x,y)=(-5,-13)$",
+      solution: "$a,b$를 바꾼 두 식에 $(2,1)$을 대입하면 $2b+a=8,2a+b=1$이다. 이를 풀면 $a=-2,b=5$이다.<br>①은 $x=3y-1$을 $-2x+5y=8$에 대입하면 $-y+2=8$이므로 $y=-6,x=-19$이다.<br>②는 $y=2x-3$을 $5x-2y=1$에 대입하면 $x+6=1$이므로 $x=-5,y=-13$이다."
     }
   ]
 };

@@ -27,7 +27,7 @@ window.questionBank = [
       "55"
     ],
     "answer": "②",
-    "solution": "[키포인트] 매 시행이 독립이고 성공확률이 일정하므로 $X$는 이항분포를 따른다.\n조건 정리: 두 눈의 수의 차가 $3$인 경우는 $(1,4),(2,5),(3,6)$과 그 순서를 바꾼 것까지 $6$가지이고, 전체 경우는 $36$가지이다.\n풀이 방향: 한 번의 성공확률 $p$를 구해 $X\\sim\\mathrm B(180,p)$로 두고 평균과 표준편차를 계산한다.\n정석 풀이: $p=\\dfrac6{36}=\\dfrac16$이므로 $X\\sim\\mathrm B\\left(180,\\dfrac16\\right)$이다. $E(X)=180\\times\\dfrac16=30$이고 $V(X)=180\\times\\dfrac16\\times\\dfrac56=25$이므로 $\\sigma(X)=\\sqrt{25}=5$이다. 따라서 평균과 표준편차의 합은 $30+5=35$이다.\n따라서 정답은 ②이다.",
+    "solution": "매 시행이 독립이고 성공확률이 일정하므로 $X$는 이항분포를 따른다.\n두 눈의 수의 차가 $3$인 경우는 $(1,4),(2,5),(3,6)$과 그 순서를 바꾼 것까지 $6$가지이고, 전체 경우는 $36$가지이다.\n한 번의 성공확률 $p$를 구해 $X\\sim\\mathrm B(180,p)$로 두고 평균과 표준편차를 계산한다.\n$p=\\dfrac6{36}=\\dfrac16$이므로 $X\\sim\\mathrm B\\left(180,\\dfrac16\\right)$이다. $E(X)=180\\times\\dfrac16=30$이고 $V(X)=180\\times\\dfrac16\\times\\dfrac56=25$이므로 $\\sigma(X)=\\sqrt{25}=5$이다. 따라서 평균과 표준편차의 합은 $30+5=35$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -63,7 +63,7 @@ window.questionBank = [
       "235"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 이차모멘트는 $E(X^2)=V(X)+\\{E(X)\\}^2$로 분해된다.\n조건 정리: $X\\sim\\mathrm B\\left(45,\\dfrac13\\right)$이므로 $n=45$, $p=\\dfrac13$, $q=\\dfrac23$이다.\n풀이 방향: 이항분포의 평균과 분산을 구해 위 식에 대입한다.\n정석 풀이: $E(X)=np=45\\times\\dfrac13=15$이고 $V(X)=npq=45\\times\\dfrac13\\times\\dfrac23=10$이다. 따라서 $E(X^2)=V(X)+\\{E(X)\\}^2=10+15^2=10+225=235$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "이차모멘트는 $E(X^2)=V(X)+\\{E(X)\\}^2$로 분해된다.\n$X\\sim\\mathrm B\\left(45,\\dfrac13\\right)$이므로 $n=45$, $p=\\dfrac13$, $q=\\dfrac23$이다.\n이항분포의 평균과 분산을 구해 위 식에 대입한다.\n$E(X)=np=45\\times\\dfrac13=15$이고 $V(X)=npq=45\\times\\dfrac13\\times\\dfrac23=10$이다. 따라서 $E(X^2)=V(X)+\\{E(X)\\}^2=10+15^2=10+225=235$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -95,7 +95,7 @@ window.questionBank = [
       "$\\dfrac59$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $4$발 중 명중한 횟수 $X$는 이항분포 $\\mathrm B\\left(4,\\dfrac13\\right)$을 따른다.\n조건 정리: $3$발 이상 명중하는 경우는 $X=3$ 또는 $X=4$이다.\n풀이 방향: 두 확률을 각각 구해 더한다.\n정석 풀이: $P(X=3)=\\binom43\\left(\\dfrac13\\right)^3\\left(\\dfrac23\\right)=4\\times\\dfrac1{27}\\times\\dfrac23=\\dfrac8{81}$이고 $P(X=4)=\\left(\\dfrac13\\right)^4=\\dfrac1{81}$이다. 따라서 구하는 확률은 $\\dfrac8{81}+\\dfrac1{81}=\\dfrac9{81}=\\dfrac19$이다.\n따라서 정답은 ①이다.",
+    "solution": "$4$발 중 명중한 횟수 $X$는 이항분포 $\\mathrm B\\left(4,\\dfrac13\\right)$을 따른다.\n$3$발 이상 명중하는 경우는 $X=3$ 또는 $X=4$이다.\n두 확률을 각각 구해 더한다.\n$P(X=3)=\\binom43\\left(\\dfrac13\\right)^3\\left(\\dfrac23\\right)=4\\times\\dfrac1{27}\\times\\dfrac23=\\dfrac8{81}$이고 $P(X=4)=\\left(\\dfrac13\\right)^4=\\dfrac1{81}$이다. 따라서 구하는 확률은 $\\dfrac8{81}+\\dfrac1{81}=\\dfrac9{81}=\\dfrac19$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -127,7 +127,7 @@ window.questionBank = [
       "$10\\sqrt6$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 꺼낸 공을 다시 넣으므로 매 시행의 성공확률이 일정한 독립시행이다.\n조건 정리: 흰 공 $4$개, 검은 공 $3$개에서 $2$개를 꺼낼 때 두 공의 색이 같은 것을 성공으로 본다.\n풀이 방향: 성공확률 $p$를 구해 $V(X)$를 계산하고, $V(aX+b)=a^2V(X)$를 이용한다.\n정석 풀이: 색이 같은 경우의 수는 $\\binom42+\\binom32=6+3=9$이고 전체는 $\\binom72=21$이므로 $p=\\dfrac9{21}=\\dfrac37$이다. 따라서 $X\\sim\\mathrm B\\left(98,\\dfrac37\\right)$이고 $V(X)=98\\times\\dfrac37\\times\\dfrac47=24$이다. 그러므로 $V(5X+2)=5^2\\times24=600$이고 $\\sigma(5X+2)=\\sqrt{600}=10\\sqrt6$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "꺼낸 공을 다시 넣으므로 매 시행의 성공확률이 일정한 독립시행이다.\n흰 공 $4$개, 검은 공 $3$개에서 $2$개를 꺼낼 때 두 공의 색이 같은 것을 성공으로 본다.\n성공확률 $p$를 구해 $V(X)$를 계산하고, $V(aX+b)=a^2V(X)$를 이용한다.\n색이 같은 경우의 수는 $\\binom42+\\binom32=6+3=9$이고 전체는 $\\binom72=21$이므로 $p=\\dfrac9{21}=\\dfrac37$이다. 따라서 $X\\sim\\mathrm B\\left(98,\\dfrac37\\right)$이고 $V(X)=98\\times\\dfrac37\\times\\dfrac47=24$이다. 그러므로 $V(5X+2)=5^2\\times24=600$이고 $\\sigma(5X+2)=\\sqrt{600}=10\\sqrt6$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -161,7 +161,7 @@ window.questionBank = [
       "83"
     ],
     "answer": "④",
-    "solution": "[키포인트] 정규분포의 확률밀도함수는 $x=m$에 대하여 대칭이므로, 왼쪽 꼬리와 오른쪽 꼬리의 확률이 같으면 두 경계점이 $m$에 대하여 대칭이다.\n조건 정리: $E(2X+5)=2m+5=95$, $V(2X+5)=2^2\\sigma^2=36$이다.\n풀이 방향: 먼저 $m$과 $\\sigma$를 구한 뒤 대칭 조건에서 $a-b$를 구한다.\n정석 풀이: $2m+5=95$에서 $m=45$이고, $4\\sigma^2=36$에서 $\\sigma^2=9$, $\\sigma\\gt0$이므로 $\\sigma=3$이다. $P(X\\lt3+a)=P(X\\gt5-b)$이므로 두 점 $3+a$와 $5-b$는 $m=45$에 대하여 대칭이다. 즉 $(3+a)+(5-b)=2\\times45=90$이므로 $a-b=90-8=82$이다. 따라서 $a-b+\\sigma=82+3=85$이다.\n따라서 정답은 ④이다.",
+    "solution": "정규분포의 확률밀도함수는 $x=m$에 대하여 대칭이므로, 왼쪽 꼬리와 오른쪽 꼬리의 확률이 같으면 두 경계점이 $m$에 대하여 대칭이다.\n$E(2X+5)=2m+5=95$, $V(2X+5)=2^2\\sigma^2=36$이다.\n먼저 $m$과 $\\sigma$를 구한 뒤 대칭 조건에서 $a-b$를 구한다.\n$2m+5=95$에서 $m=45$이고, $4\\sigma^2=36$에서 $\\sigma^2=9$, $\\sigma\\gt0$이므로 $\\sigma=3$이다. $P(X\\lt3+a)=P(X\\gt5-b)$이므로 두 점 $3+a$와 $5-b$는 $m=45$에 대하여 대칭이다. 즉 $(3+a)+(5-b)=2\\times45=90$이므로 $a-b=90-8=82$이다. 따라서 $a-b+\\sigma=82+3=85$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -200,7 +200,7 @@ window.questionBank = [
       "24"
     ],
     "answer": "②",
-    "solution": "[키포인트] 정규분포 곡선은 대칭축의 위치가 평균을, 곡선이 뾰족한 정도가 표준편차를 나타낸다.\n조건 정리: $X\\sim\\mathrm N(m,7^2)$, $Y\\sim\\mathrm N(4,\\sigma^2)$이고 $m$, $\\sigma$는 자연수이다.\n풀이 방향: 그림에서 두 대칭축의 좌우 관계와 두 곡선의 폭을 읽어 $m$과 $\\sigma$의 범위를 정한 뒤 곱의 법칙을 쓴다.\n정석 풀이: 그림에서 $X$의 그래프의 대칭축이 $Y$의 그래프의 대칭축 $x=4$보다 왼쪽에 있으므로 $m\\lt4$이고, $m$이 자연수이므로 $m=1,2,3$의 $3$가지이다. 또 $Y$의 그래프가 더 뾰족하므로 표준편차가 더 작아 $\\sigma\\lt7$이고, $\\sigma$가 자연수이므로 $\\sigma=1,2,\\ldots,6$의 $6$가지이다. 따라서 순서쌍 $(m,\\sigma)$의 개수는 $3\\times6=18$이다.\n따라서 정답은 ②이다.",
+    "solution": "정규분포 곡선은 대칭축의 위치가 평균을, 곡선이 뾰족한 정도가 표준편차를 나타낸다.\n$X\\sim\\mathrm N(m,7^2)$, $Y\\sim\\mathrm N(4,\\sigma^2)$이고 $m$, $\\sigma$는 자연수이다.\n그림에서 두 대칭축의 좌우 관계와 두 곡선의 폭을 읽어 $m$과 $\\sigma$의 범위를 정한 뒤 곱의 법칙을 쓴다.\n그림에서 $X$의 그래프의 대칭축이 $Y$의 그래프의 대칭축 $x=4$보다 왼쪽에 있으므로 $m\\lt4$이고, $m$이 자연수이므로 $m=1,2,3$의 $3$가지이다. 또 $Y$의 그래프가 더 뾰족하므로 표준편차가 더 작아 $\\sigma\\lt7$이고, $\\sigma$가 자연수이므로 $\\sigma=1,2,\\ldots,6$의 $6$가지이다. 따라서 순서쌍 $(m,\\sigma)$의 개수는 $3\\times6=18$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -236,7 +236,7 @@ window.questionBank = [
       "$b-a$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 정규분포는 평균에 대하여 대칭이므로 $m$에서 같은 거리만큼 떨어진 좌우 구간의 확률이 서로 같다.\n조건 정리: $a=P(m-3\\sigma\\le X\\le m+3\\sigma)$, $b=P(m-2\\sigma\\le X\\le m+3\\sigma)$이다.\n풀이 방향: $a-b$가 왼쪽 구간의 확률임을 확인하고, 대칭인 오른쪽 구간의 확률을 $b$에서 빼면 된다.\n정석 풀이: 구간 $[m-3\\sigma,\\,m+3\\sigma]$에서 구간 $[m-2\\sigma,\\,m+3\\sigma]$를 제외하면 $a-b=P(m-3\\sigma\\le X\\lt m-2\\sigma)$이다. 대칭성에 의해 $P(m+2\\sigma\\lt X\\le m+3\\sigma)=a-b$이므로\n$P(m-2\\sigma\\le X\\le m+2\\sigma)=b-P(m+2\\sigma\\lt X\\le m+3\\sigma)=b-(a-b)=2b-a$이다.\n따라서 정답은 ①이다.",
+    "solution": "정규분포는 평균에 대하여 대칭이므로 $m$에서 같은 거리만큼 떨어진 좌우 구간의 확률이 서로 같다.\n$a=P(m-3\\sigma\\le X\\le m+3\\sigma)$, $b=P(m-2\\sigma\\le X\\le m+3\\sigma)$이다.\n$a-b$가 왼쪽 구간의 확률임을 확인하고, 대칭인 오른쪽 구간의 확률을 $b$에서 빼면 된다.\n구간 $[m-3\\sigma,\\,m+3\\sigma]$에서 구간 $[m-2\\sigma,\\,m+3\\sigma]$를 제외하면 $a-b=P(m-3\\sigma\\le X\\lt m-2\\sigma)$이다. 대칭성에 의해 $P(m+2\\sigma\\lt X\\le m+3\\sigma)=a-b$이므로\n$P(m-2\\sigma\\le X\\le m+2\\sigma)=b-P(m+2\\sigma\\lt X\\le m+3\\sigma)=b-(a-b)=2b-a$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -272,7 +272,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "②",
-    "solution": "[키포인트] 값이 셀 수 있는 것은 이산확률변수, 어떤 구간에 속하는 모든 실숫값을 가질 수 있는 것은 연속확률변수이다.\n조건 정리: ㄱ은 주사위의 눈의 수, ㄴ은 몸무게, ㄷ은 지각한 학생 수이다.\n풀이 방향: 각 변수의 값의 집합이 셀 수 있는지 판단한다.\n정석 풀이: ㄱ의 눈의 수는 $1,2,\\ldots,6$의 유한개이므로 이산확률변수이다(참). ㄴ의 몸무게는 어떤 구간에 속하는 모든 실숫값을 가질 수 있으므로 연속확률변수이다(참). ㄷ의 지각한 학생 수는 $0,1,2,\\ldots$와 같이 셀 수 있으므로 연속확률변수가 아니라 이산확률변수이다(거짓). 따라서 옳은 것은 ㄱ, ㄴ이다.\n따라서 정답은 ②이다.",
+    "solution": "값이 셀 수 있는 것은 이산확률변수, 어떤 구간에 속하는 모든 실숫값을 가질 수 있는 것은 연속확률변수이다.\nㄱ은 주사위의 눈의 수, ㄴ은 몸무게, ㄷ은 지각한 학생 수이다.\n각 변수의 값의 집합이 셀 수 있는지 판단한다.\nㄱ의 눈의 수는 $1,2,\\ldots,6$의 유한개이므로 이산확률변수이다(참). ㄴ의 몸무게는 어떤 구간에 속하는 모든 실숫값을 가질 수 있으므로 연속확률변수이다(참). ㄷ의 지각한 학생 수는 $0,1,2,\\ldots$와 같이 셀 수 있으므로 연속확률변수가 아니라 이산확률변수이다(거짓). 따라서 옳은 것은 ㄱ, ㄴ이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -305,7 +305,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "④",
-    "solution": "[키포인트] 확률변수의 모든 확률의 합은 항상 $1$이다.\n조건 정리: $P(X=1)=\\dfrac14$, $P(X=2)=a$, $P(X=3)=\\dfrac14$이고 이 세 확률의 합이 $b$이다.\n풀이 방향: $b=1$임을 이용해 $a$를 구한 뒤 평균을 계산해 ㄱ, ㄴ, ㄷ을 판정한다.\n정석 풀이: 확률의 총합은 $1$이므로 $b=1$이다(ㄷ 참). 또 $\\dfrac14+a+\\dfrac14=1$에서 $a=\\dfrac12$이다(ㄴ 참). 이때 $E(X)=1\\times\\dfrac14+2\\times\\dfrac12+3\\times\\dfrac14=\\dfrac14+1+\\dfrac34=2$이므로 ㄱ은 거짓이다. 따라서 옳은 것은 ㄴ, ㄷ이다.\n따라서 정답은 ④이다.",
+    "solution": "확률변수의 모든 확률의 합은 항상 $1$이다.\n$P(X=1)=\\dfrac14$, $P(X=2)=a$, $P(X=3)=\\dfrac14$이고 이 세 확률의 합이 $b$이다.\n$b=1$임을 이용해 $a$를 구한 뒤 평균을 계산해 ㄱ, ㄴ, ㄷ을 판정한다.\n확률의 총합은 $1$이므로 $b=1$이다(ㄷ 참). 또 $\\dfrac14+a+\\dfrac14=1$에서 $a=\\dfrac12$이다(ㄴ 참). 이때 $E(X)=1\\times\\dfrac14+2\\times\\dfrac12+3\\times\\dfrac14=\\dfrac14+1+\\dfrac34=2$이므로 ㄱ은 거짓이다. 따라서 옳은 것은 ㄴ, ㄷ이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -337,7 +337,7 @@ window.questionBank = [
       "13"
     ],
     "answer": "③",
-    "solution": "[키포인트] $E(aX+b)=aE(X)+b$이므로 $E(X)$만 구하면 된다.\n조건 정리: 검정 공 $3$개와 흰 공 $2$개에서 $2$개를 동시에 꺼낼 때 흰 공의 개수가 $X$이므로 $X=0,1,2$이다.\n풀이 방향: 각 확률을 조합으로 구해 평균을 계산한다.\n정석 풀이: 전체 경우는 $\\binom52=10$가지이고\n$P(X=0)=\\dfrac{\\binom32}{10}=\\dfrac3{10}$, $P(X=1)=\\dfrac{\\binom31\\binom21}{10}=\\dfrac6{10}$, $P(X=2)=\\dfrac{\\binom22}{10}=\\dfrac1{10}$이다.\n따라서 $E(X)=0\\times\\dfrac3{10}+1\\times\\dfrac6{10}+2\\times\\dfrac1{10}=\\dfrac8{10}=\\dfrac45$이므로 $E(10X+1)=10\\times\\dfrac45+1=9$이다.\n따라서 정답은 ③이다.",
+    "solution": "$E(aX+b)=aE(X)+b$이므로 $E(X)$만 구하면 된다.\n검정 공 $3$개와 흰 공 $2$개에서 $2$개를 동시에 꺼낼 때 흰 공의 개수가 $X$이므로 $X=0,1,2$이다.\n각 확률을 조합으로 구해 평균을 계산한다.\n전체 경우는 $\\binom52=10$가지이고\n$P(X=0)=\\dfrac{\\binom32}{10}=\\dfrac3{10}$, $P(X=1)=\\dfrac{\\binom31\\binom21}{10}=\\dfrac6{10}$, $P(X=2)=\\dfrac{\\binom22}{10}=\\dfrac1{10}$이다.\n따라서 $E(X)=0\\times\\dfrac3{10}+1\\times\\dfrac6{10}+2\\times\\dfrac1{10}=\\dfrac8{10}=\\dfrac45$이므로 $E(10X+1)=10\\times\\dfrac45+1=9$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-PS-05-RANDOM_VARIABLE",
     "subUnit": "확률변수와 기댓값",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -370,7 +370,7 @@ window.questionBank = [
       "7"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $E(aX+b)=aE(X)+b$이고 $V(aX+b)=a^2V(X)$이다.\n조건 정리: $E(X)=6$, $V(X)=18$이고 $a$, $b$는 모두 양수이다.\n풀이 방향: 분산 조건에서 $b$를 먼저 구하고, 그 값을 평균 조건에 넣어 $a$를 구한다.\n정석 풀이: $V(bX+8)=b^2V(X)=18b^2=18$에서 $b^2=1$이고 $b\\gt0$이므로 $b=1$이다. 또 $E(aX+b)=aE(X)+b=6a+1=43$에서 $a=7$이다. 따라서 $ab=7\\times1=7$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "$E(aX+b)=aE(X)+b$이고 $V(aX+b)=a^2V(X)$이다.\n$E(X)=6$, $V(X)=18$이고 $a$, $b$는 모두 양수이다.\n분산 조건에서 $b$를 먼저 구하고, 그 값을 평균 조건에 넣어 $a$를 구한다.\n$V(bX+8)=b^2V(X)=18b^2=18$에서 $b^2=1$이고 $b\\gt0$이므로 $b=1$이다. 또 $E(aX+b)=aE(X)+b=6a+1=43$에서 $a=7$이다. 따라서 $ab=7\\times1=7$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -402,7 +402,7 @@ window.questionBank = [
       "2"
     ],
     "answer": "②",
-    "solution": "[키포인트] 분산의 정의식을 전개하면 $\\sum x_ip_i=E(X)$와 $\\sum p_i=1$이 나타난다.\n조건 정리: $E((X-m)^2)=\\sum_{i=1}^{n}(x_i-m)^2p_i$이다.\n풀이 방향: $(x_i-m)^2$을 전개해 항별로 정리한 뒤 주어진 꼴과 비교해 $A$, $B$를 읽는다.\n정석 풀이: $\\sum(x_i-m)^2p_i=\\sum x_i^2p_i-2m\\sum x_ip_i+m^2\\sum p_i$이므로, $-A(x_1p_1+\\cdots+x_np_n)+B$와 비교하면 $A=2m$이고 $\\sum p_i=1$에서 $B=m^2$이다. 따라서 $f(m)=A+B=m^2+2m$이므로 $f(-1)=(-1)^2+2\\times(-1)=-1$이다.\n따라서 정답은 ②이다.",
+    "solution": "분산의 정의식을 전개하면 $\\sum x_ip_i=E(X)$와 $\\sum p_i=1$이 나타난다.\n$E((X-m)^2)=\\sum_{i=1}^{n}(x_i-m)^2p_i$이다.\n$(x_i-m)^2$을 전개해 항별로 정리한 뒤 주어진 꼴과 비교해 $A$, $B$를 읽는다.\n$\\sum(x_i-m)^2p_i=\\sum x_i^2p_i-2m\\sum x_ip_i+m^2\\sum p_i$이므로, $-A(x_1p_1+\\cdots+x_np_n)+B$와 비교하면 $A=2m$이고 $\\sum p_i=1$에서 $B=m^2$이다. 따라서 $f(m)=A+B=m^2+2m$이므로 $f(-1)=(-1)^2+2\\times(-1)=-1$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -435,7 +435,7 @@ window.questionBank = [
       "25"
     ],
     "answer": "①",
-    "solution": "[키포인트] $E(X^2)=V(X)+\\{E(X)\\}^2$이다.\n조건 정리: $E(2X+1)=11$, $V(2X+1)=16$이다.\n풀이 방향: 선형변환 공식으로 $E(X)$와 $V(X)$를 먼저 구한다.\n정석 풀이: $E(2X+1)=2E(X)+1=11$에서 $E(X)=5$이고, $V(2X+1)=2^2V(X)=16$에서 $V(X)=4$이다. 따라서 $E(X^2)=V(X)+\\{E(X)\\}^2=4+5^2=29$이다.\n따라서 정답은 ①이다.",
+    "solution": "$E(X^2)=V(X)+\\{E(X)\\}^2$이다.\n$E(2X+1)=11$, $V(2X+1)=16$이다.\n선형변환 공식으로 $E(X)$와 $V(X)$를 먼저 구한다.\n$E(2X+1)=2E(X)+1=11$에서 $E(X)=5$이고, $V(2X+1)=2^2V(X)=16$에서 $V(X)=4$이다. 따라서 $E(X^2)=V(X)+\\{E(X)\\}^2=4+5^2=29$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -467,7 +467,7 @@ window.questionBank = [
       "$\\dfrac{19}6$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 누적확률이 주어졌으므로 $P(X=k)=P(X\\ge k)-P(X\\ge k+1)$로 확률질량함수를 복원한다.\n조건 정리: $X$의 값은 $0,1,2,3,4,5$이고 $P(X\\ge k)=1-\\dfrac{k^2}{30}$이다.\n풀이 방향: 각 $k$에 대한 확률을 구한 뒤 $E(X^2)=\\sum k^2P(X=k)$를 계산한다.\n정석 풀이: $k=0,1,2,3,4$에서\n$P(X=k)=\\left(1-\\dfrac{k^2}{30}\\right)-\\left(1-\\dfrac{(k+1)^2}{30}\\right)=\\dfrac{2k+1}{30}$이고,\n$X$의 최댓값이 $5$이므로 $P(X=5)=P(X\\ge5)=1-\\dfrac{25}{30}=\\dfrac5{30}$이다. 확률의 합이 $\\dfrac{1+3+5+7+9+5}{30}=1$임도 확인된다. 따라서\n$E(X^2)=\\dfrac{0^2\\cdot1+1^2\\cdot3+2^2\\cdot5+3^2\\cdot7+4^2\\cdot9+5^2\\cdot5}{30}=\\dfrac{0+3+20+63+144+125}{30}=\\dfrac{355}{30}=\\dfrac{71}6$이다.\n따라서 정답은 ①이다.",
+    "solution": "누적확률이 주어졌으므로 $P(X=k)=P(X\\ge k)-P(X\\ge k+1)$로 확률질량함수를 복원한다.\n$X$의 값은 $0,1,2,3,4,5$이고 $P(X\\ge k)=1-\\dfrac{k^2}{30}$이다.\n각 $k$에 대한 확률을 구한 뒤 $E(X^2)=\\sum k^2P(X=k)$를 계산한다.\n$k=0,1,2,3,4$에서\n$P(X=k)=\\left(1-\\dfrac{k^2}{30}\\right)-\\left(1-\\dfrac{(k+1)^2}{30}\\right)=\\dfrac{2k+1}{30}$이고,\n$X$의 최댓값이 $5$이므로 $P(X=5)=P(X\\ge5)=1-\\dfrac{25}{30}=\\dfrac5{30}$이다. 확률의 합이 $\\dfrac{1+3+5+7+9+5}{30}=1$임도 확인된다. 따라서\n$E(X^2)=\\dfrac{0^2\\cdot1+1^2\\cdot3+2^2\\cdot5+3^2\\cdot7+4^2\\cdot9+5^2\\cdot5}{30}=\\dfrac{0+3+20+63+144+125}{30}=\\dfrac{355}{30}=\\dfrac{71}6$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -500,7 +500,7 @@ window.questionBank = [
       "$\\dfrac1{10}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 직선과 곡선이 만나지 않을 조건은 연립하여 얻은 이차방정식의 판별식이 음수인 것이다.\n조건 정리: $1,2,3$이 적힌 공이 각각 $2$개씩 모두 $6$개 있고, $3$개를 꺼낸 수의 합이 $X$이므로 $X$의 값의 범위는 $4\\le X\\le8$이다.\n풀이 방향: 판별식 조건으로 $X$의 값을 정한 뒤 그 사건의 확률을 조합으로 센다.\n정석 풀이: $10x-\\dfrac X2=-Xx^2-X$에서 $Xx^2+10x+\\dfrac X2=0$이고, $X\\gt0$이므로 이는 이차방정식이다. 그 판별식은 $D=10^2-4X\\cdot\\dfrac X2=100-2X^2$이다. 만나지 않으려면 $D\\lt0$, 즉 $X^2\\gt50$이어야 하므로 $X\\gt\\sqrt{50}=5\\sqrt2$이고, $X\\le8$이므로 $X=8$뿐이다. $X=8$이 되는 것은 $3,3,2$를 꺼내는 경우이므로 그 경우의 수는 $\\binom22\\binom21=2$이고 전체는 $\\binom63=20$이다. 따라서 구하는 확률은 $\\dfrac2{20}=\\dfrac1{10}$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "직선과 곡선이 만나지 않을 조건은 연립하여 얻은 이차방정식의 판별식이 음수인 것이다.\n$1,2,3$이 적힌 공이 각각 $2$개씩 모두 $6$개 있고, $3$개를 꺼낸 수의 합이 $X$이므로 $X$의 값의 범위는 $4\\le X\\le8$이다.\n판별식 조건으로 $X$의 값을 정한 뒤 그 사건의 확률을 조합으로 센다.\n$10x-\\dfrac X2=-Xx^2-X$에서 $Xx^2+10x+\\dfrac X2=0$이고, $X\\gt0$이므로 이는 이차방정식이다. 그 판별식은 $D=10^2-4X\\cdot\\dfrac X2=100-2X^2$이다. 만나지 않으려면 $D\\lt0$, 즉 $X^2\\gt50$이어야 하므로 $X\\gt\\sqrt{50}=5\\sqrt2$이고, $X\\le8$이므로 $X=8$뿐이다. $X=8$이 되는 것은 $3,3,2$를 꺼내는 경우이므로 그 경우의 수는 $\\binom22\\binom21=2$이고 전체는 $\\binom63=20$이다. 따라서 구하는 확률은 $\\dfrac2{20}=\\dfrac1{10}$이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -537,7 +537,7 @@ window.questionBank = [
       "12"
     ],
     "answer": "③",
-    "solution": "[키포인트] $P(X=k)$가 $k$에 비례하므로 $\\sum k^2$, $\\sum k^3$의 공식을 이용한다.\n조건 정리: 카드는 모두 $1+2+\\cdots+n=\\dfrac{n(n+1)}2$장이므로 $P(X=k)=\\dfrac{k}{n(n+1)/2}=\\dfrac{2k}{n(n+1)}$이다.\n풀이 방향: $E(X)=9$에서 $n$을 정한 뒤 $E(X^2)$을 구해 $V(X)=E(X^2)-\\{E(X)\\}^2$에 대입한다.\n정석 풀이: $E(X)=\\sum_{k=1}^{n}k\\cdot\\dfrac{2k}{n(n+1)}=\\dfrac2{n(n+1)}\\cdot\\dfrac{n(n+1)(2n+1)}6=\\dfrac{2n+1}3$이다. 이것이 $9$이므로 $2n+1=27$, 즉 $n=13$이다. 또\n$E(X^2)=\\sum_{k=1}^{n}k^2\\cdot\\dfrac{2k}{n(n+1)}=\\dfrac2{n(n+1)}\\left\\{\\dfrac{n(n+1)}2\\right\\}^2=\\dfrac{n(n+1)}2=\\dfrac{13\\times14}2=91$이다.\n따라서 $V(X)=91-9^2=91-81=10$이다.\n따라서 정답은 ③이다.",
+    "solution": "$P(X=k)$가 $k$에 비례하므로 $\\sum k^2$, $\\sum k^3$의 공식을 이용한다.\n카드는 모두 $1+2+\\cdots+n=\\dfrac{n(n+1)}2$장이므로 $P(X=k)=\\dfrac{k}{n(n+1)/2}=\\dfrac{2k}{n(n+1)}$이다.\n$E(X)=9$에서 $n$을 정한 뒤 $E(X^2)$을 구해 $V(X)=E(X^2)-\\{E(X)\\}^2$에 대입한다.\n$E(X)=\\sum_{k=1}^{n}k\\cdot\\dfrac{2k}{n(n+1)}=\\dfrac2{n(n+1)}\\cdot\\dfrac{n(n+1)(2n+1)}6=\\dfrac{2n+1}3$이다. 이것이 $9$이므로 $2n+1=27$, 즉 $n=13$이다. 또\n$E(X^2)=\\sum_{k=1}^{n}k^2\\cdot\\dfrac{2k}{n(n+1)}=\\dfrac2{n(n+1)}\\left\\{\\dfrac{n(n+1)}2\\right\\}^2=\\dfrac{n(n+1)}2=\\dfrac{13\\times14}2=91$이다.\n따라서 $V(X)=91-9^2=91-81=10$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -570,7 +570,7 @@ window.questionBank = [
       "4"
     ],
     "answer": "③",
-    "solution": "[키포인트] 둘레가 고정되면 세로의 길이가 가로의 길이로 표현되므로, 넓이는 $X$의 이차식이 된다.\n조건 정리: 둘레가 $12$이므로 가로가 $X$일 때 세로는 $6-X$이고, $E(X)=4$, $V(X)=2$이다.\n풀이 방향: 넓이 $X(6-X)$의 평균을 $E(X^2)=V(X)+\\{E(X)\\}^2$을 이용해 구한다.\n정석 풀이: 넓이는 $X(6-X)=6X-X^2$이므로 그 평균은 $E(6X-X^2)=6E(X)-E(X^2)$이다. 이때 $E(X^2)=V(X)+\\{E(X)\\}^2=2+4^2=18$이므로 넓이의 평균은 $6\\times4-18=24-18=6$이다.\n따라서 정답은 ③이다.",
+    "solution": "둘레가 고정되면 세로의 길이가 가로의 길이로 표현되므로, 넓이는 $X$의 이차식이 된다.\n둘레가 $12$이므로 가로가 $X$일 때 세로는 $6-X$이고, $E(X)=4$, $V(X)=2$이다.\n넓이 $X(6-X)$의 평균을 $E(X^2)=V(X)+\\{E(X)\\}^2$을 이용해 구한다.\n넓이는 $X(6-X)=6X-X^2$이므로 그 평균은 $E(6X-X^2)=6E(X)-E(X^2)$이다. 이때 $E(X^2)=V(X)+\\{E(X)\\}^2=2+4^2=18$이므로 넓이의 평균은 $6\\times4-18=24-18=6$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -602,7 +602,7 @@ window.questionBank = [
       "$\\dfrac35$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $X\\ge5$는 처음 $4$개를 꺼냈을 때 흰 구슬이 $1$개 이하인 사건과 같다.\n조건 정리: 검은 구슬 $5$개, 흰 구슬 $3$개에서 비복원으로 꺼내며, 흰 구슬이 두 번째로 나오는 시행의 횟수가 $X$이다.\n풀이 방향: 여사건 대신 처음 $4$개에 포함된 흰 구슬의 개수로 나누어 조합으로 센다.\n정석 풀이: 처음 $4$개를 꺼내는 경우는 $\\binom84=70$가지이다. 이 중 흰 구슬이 $0$개인 경우는 $\\binom54=5$가지, $1$개인 경우는 $\\binom31\\binom53=3\\times10=30$가지이다. 따라서\n$P(X\\ge5)=\\dfrac{5+30}{70}=\\dfrac{35}{70}=\\dfrac12$이다.\n따라서 정답은 ②이다.",
+    "solution": "$X\\ge5$는 처음 $4$개를 꺼냈을 때 흰 구슬이 $1$개 이하인 사건과 같다.\n검은 구슬 $5$개, 흰 구슬 $3$개에서 비복원으로 꺼내며, 흰 구슬이 두 번째로 나오는 시행의 횟수가 $X$이다.\n여사건 대신 처음 $4$개에 포함된 흰 구슬의 개수로 나누어 조합으로 센다.\n처음 $4$개를 꺼내는 경우는 $\\binom84=70$가지이다. 이 중 흰 구슬이 $0$개인 경우는 $\\binom54=5$가지, $1$개인 경우는 $\\binom31\\binom53=3\\times10=30$가지이다. 따라서\n$P(X\\ge5)=\\dfrac{5+30}{70}=\\dfrac{35}{70}=\\dfrac12$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -628,7 +628,7 @@ window.questionBank = [
     "content": "[단답형 1] 연속확률변수 $X$의 확률밀도함수가 $f(x)=\\begin{cases}kx&(0\\le x\\le3)\\\\k(6-x)&(3\\le x\\le6)\\end{cases}$일 때, $k$의 값과 $P\\left(3\\le X\\le\\dfrac92\\right)$의 값을 각각 구하여라. (단, $k$는 상수이다.) [4점, 부분점수 없음.]",
     "choices": [],
     "answer": "$k=\\dfrac19,\\ P\\left(3\\le X\\le\\dfrac92\\right)=\\dfrac38$",
-    "solution": "[키포인트] 확률밀도함수의 전체 넓이는 $1$이고, 구간의 넓이가 그 구간에 속할 확률이다.\n조건 정리: 그래프는 세 점 $(0,0)$, $(3,3k)$, $(6,0)$을 잇는 삼각형이다.\n풀이 방향: 전체 삼각형의 넓이로 $k$를 구한 뒤, $x=3$부터 $x=\\dfrac92$까지의 사다리꼴 넓이를 구한다.\n정석 풀이: 전체 그래프의 밑변은 $6$, 높이는 $f(3)=3k$이므로 $\\dfrac12\\times6\\times3k=9k=1$이다. 따라서 $k=\\dfrac19$이다. 이때 $f(3)=\\dfrac13$, $f\\left(\\dfrac92\\right)=\\dfrac19\\left(6-\\dfrac92\\right)=\\dfrac16$이다. 구간의 폭은 $\\dfrac92-3=\\dfrac32$이므로 사다리꼴의 넓이는 $\\dfrac12\\left(\\dfrac13+\\dfrac16\\right)\\times\\dfrac32=\\dfrac38$이다.\n따라서 구하는 값은 $k=\\dfrac19$, $P\\left(3\\le X\\le\\dfrac92\\right)=\\dfrac38$이다.",
+    "solution": "확률밀도함수의 전체 넓이는 $1$이고, 구간의 넓이가 그 구간에 속할 확률이다.\n그래프는 세 점 $(0,0)$, $(3,3k)$, $(6,0)$을 잇는 삼각형이다.\n전체 삼각형의 넓이로 $k$를 구한 뒤, $x=3$부터 $x=\\dfrac92$까지의 사다리꼴 넓이를 구한다.\n전체 그래프의 밑변은 $6$, 높이는 $f(3)=3k$이므로 $\\dfrac12\\times6\\times3k=9k=1$이다. 따라서 $k=\\dfrac19$이다. 이때 $f(3)=\\dfrac13$, $f\\left(\\dfrac92\\right)=\\dfrac19\\left(6-\\dfrac92\\right)=\\dfrac16$이다. 구간의 폭은 $\\dfrac92-3=\\dfrac32$이므로 사다리꼴의 넓이는 $\\dfrac12\\left(\\dfrac13+\\dfrac16\\right)\\times\\dfrac32=\\dfrac38$이다.\n따라서 구하는 값은 $k=\\dfrac19$, $P\\left(3\\le X\\le\\dfrac92\\right)=\\dfrac38$이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -659,7 +659,7 @@ window.questionBank = [
     "content": "[단답형 2] 어느 게임에서는 한 개의 주사위를 던져서 $6$의 약수의 눈이 나오면 $3$점을 얻고, $6$의 약수가 아닌 눈이 나오면 $5$점을 얻는다. 한 개의 주사위를 $450$번 던져서 얻은 점수의 평균을 $a$, 분산을 $b$라고 할 때, $a+b$의 값을 구하시오. [4점, 부분점수 없음.]",
     "choices": [],
     "answer": "2050",
-    "solution": "[키포인트] 총점은 매 시행에서 얻는 점수의 합이므로, 한 번의 평균·분산에 시행 횟수를 곱하면 된다.\n조건 정리: $6$의 약수인 눈은 $1,2,3,6$의 $4$개이므로 $3$점을 얻을 확률은 $\\dfrac46=\\dfrac23$, $5$점을 얻을 확률은 $\\dfrac13$이다.\n풀이 방향: 한 번의 점수 $S$의 평균과 분산을 구한 뒤 $450$번의 합에 대한 평균과 분산을 구한다.\n정석 풀이: $E(S)=3\\times\\dfrac23+5\\times\\dfrac13=2+\\dfrac53=\\dfrac{11}3$이고 $E(S^2)=3^2\\times\\dfrac23+5^2\\times\\dfrac13=6+\\dfrac{25}3=\\dfrac{43}3$이므로 $V(S)=\\dfrac{43}3-\\left(\\dfrac{11}3\\right)^2=\\dfrac{129-121}9=\\dfrac89$이다. $450$번의 시행은 서로 독립이므로 총점의 평균은 $a=450\\times\\dfrac{11}3=1650$, 분산은 $b=450\\times\\dfrac89=400$이다. 따라서 $a+b=1650+400=2050$이다.\n따라서 구하는 값은 $2050$이다.",
+    "solution": "총점은 매 시행에서 얻는 점수의 합이므로, 한 번의 평균·분산에 시행 횟수를 곱하면 된다.\n$6$의 약수인 눈은 $1,2,3,6$의 $4$개이므로 $3$점을 얻을 확률은 $\\dfrac46=\\dfrac23$, $5$점을 얻을 확률은 $\\dfrac13$이다.\n한 번의 점수 $S$의 평균과 분산을 구한 뒤 $450$번의 합에 대한 평균과 분산을 구한다.\n$E(S)=3\\times\\dfrac23+5\\times\\dfrac13=2+\\dfrac53=\\dfrac{11}3$이고 $E(S^2)=3^2\\times\\dfrac23+5^2\\times\\dfrac13=6+\\dfrac{25}3=\\dfrac{43}3$이므로 $V(S)=\\dfrac{43}3-\\left(\\dfrac{11}3\\right)^2=\\dfrac{129-121}9=\\dfrac89$이다. $450$번의 시행은 서로 독립이므로 총점의 평균은 $a=450\\times\\dfrac{11}3=1650$, 분산은 $b=450\\times\\dfrac89=400$이다. 따라서 $a+b=1650+400=2050$이다.\n따라서 구하는 값은 $2050$이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -686,7 +686,7 @@ window.questionBank = [
     "content": "[서술형 1] 확률변수 $X$의 확률질량함수가 $P(X=x)=\\dfrac{2x-1}{a}$ $(x=1,2,3,4)$일 때, 다음 문항 (1), (2)를 지시에 따라 서술하시오.\n(1) 확률변수 $X$의 확률분포표를 다음 &lt;표&gt;를 이용하여 작성하시오. [3점, 부분점수 없음.]<div class=\"question-table-wrap\"><table class=\"question-table\"><tr><th>$X$</th><td></td><td>$\\cdots$</td><td></td><th>합계</th></tr><tr><th>$P(X=x)$</th><td></td><td>$\\cdots$</td><td></td><td></td></tr></table></div>\n(2) 위에서 작성한 표를 이용하여 $V(X)$를 구하시오. [7점, 부분점수 있음.]",
     "choices": [],
     "answer": "$a=16,\\ P(X=1)=\\dfrac1{16},\\ P(X=2)=\\dfrac3{16},\\ P(X=3)=\\dfrac5{16},\\ P(X=4)=\\dfrac7{16},\\ V(X)=\\dfrac{55}{64}$",
-    "solution": "[키포인트] 확률의 총합이 $1$임을 이용해 상수 $a$를 정하고 확률분포표를 완성한다.\n조건 정리: $P(X=x)=\\dfrac{2x-1}{a}$이고 $x=1,2,3,4$이다.\n풀이 방향: 먼저 $a$를 구해 확률분포표를 작성한 뒤 $E(X)$와 $E(X^2)$을 계산하여 $V(X)=E(X^2)-\\{E(X)\\}^2$을 구한다.\n정석 풀이: $\\dfrac1a+\\dfrac3a+\\dfrac5a+\\dfrac7a=\\dfrac{16}a=1$이므로 $a=16$이다. 완성된 확률분포표는 다음과 같다.\n<div class=\"question-table-wrap\"><table class=\"question-table\"><tr><th>$X$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><th>합계</th></tr><tr><th>$P(X=x)$</th><td>$\\dfrac1{16}$</td><td>$\\dfrac3{16}$</td><td>$\\dfrac5{16}$</td><td>$\\dfrac7{16}$</td><td>$1$</td></tr></table></div>\n$E(X)=\\dfrac{1\\cdot1+2\\cdot3+3\\cdot5+4\\cdot7}{16}=\\dfrac{25}8$이고, $E(X^2)=\\dfrac{1^2\\cdot1+2^2\\cdot3+3^2\\cdot5+4^2\\cdot7}{16}=\\dfrac{85}8$이다.\n따라서 $V(X)=\\dfrac{85}8-\\left(\\dfrac{25}8\\right)^2=\\dfrac{55}{64}$이다.\n따라서 확률분포표는 위와 같고, 구하는 분산은 $V(X)=\\dfrac{55}{64}$이다.",
+    "solution": "확률의 총합이 $1$임을 이용해 상수 $a$를 정하고 확률분포표를 완성한다.\n$P(X=x)=\\dfrac{2x-1}{a}$이고 $x=1,2,3,4$이다.\n먼저 $a$를 구해 확률분포표를 작성한 뒤 $E(X)$와 $E(X^2)$을 계산하여 $V(X)=E(X^2)-\\{E(X)\\}^2$을 구한다.\n$\\dfrac1a+\\dfrac3a+\\dfrac5a+\\dfrac7a=\\dfrac{16}a=1$이므로 $a=16$이다. 완성된 확률분포표는 다음과 같다.\n<div class=\"question-table-wrap\"><table class=\"question-table\"><tr><th>$X$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><th>합계</th></tr><tr><th>$P(X=x)$</th><td>$\\dfrac1{16}$</td><td>$\\dfrac3{16}$</td><td>$\\dfrac5{16}$</td><td>$\\dfrac7{16}$</td><td>$1$</td></tr></table></div>\n$E(X)=\\dfrac{1\\cdot1+2\\cdot3+3\\cdot5+4\\cdot7}{16}=\\dfrac{25}8$이고, $E(X^2)=\\dfrac{1^2\\cdot1+2^2\\cdot3+3^2\\cdot5+4^2\\cdot7}{16}=\\dfrac{85}8$이다.\n따라서 $V(X)=\\dfrac{85}8-\\left(\\dfrac{25}8\\right)^2=\\dfrac{55}{64}$이다.\n따라서 확률분포표는 위와 같고, 구하는 분산은 $V(X)=\\dfrac{55}{64}$이다.",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -712,7 +712,7 @@ window.questionBank = [
     "content": "[서술형 2] 수열 $\\{a_k\\}$에 대하여, $a_k=k^2\\binom{200}{k}\\left(\\dfrac14\\right)^k\\left(\\dfrac34\\right)^{200-k}$ $(k=0,1,2,\\ldots,200)$이라고 정의하자. $\\displaystyle\\sum_{k=0}^{200}a_k$의 값을 풀이 과정과 함께 구하시오. [10점, 부분점수 있음.]",
     "choices": [],
     "answer": "$\\dfrac{5075}{2}$",
-    "solution": "[키포인트] $\\sum k^2\\binom nk p^kq^{n-k}$ 꼴은 이항분포를 따르는 확률변수의 $E(X^2)$이다.\n조건 정리: $X\\sim\\mathrm B\\left(200,\\dfrac14\\right)$라 하면 $P(X=k)=\\binom{200}k\\left(\\dfrac14\\right)^k\\left(\\dfrac34\\right)^{200-k}$이므로 $\\sum_{k=0}^{200}a_k=\\sum_{k=0}^{200}k^2P(X=k)=E(X^2)$이다.\n풀이 방향: 이항분포의 평균과 분산을 구해 $E(X^2)=V(X)+\\{E(X)\\}^2$에 대입한다.\n정석 풀이: $E(X)=200\\times\\dfrac14=50$이고 $V(X)=200\\times\\dfrac14\\times\\dfrac34=\\dfrac{75}2$이다. 따라서\n$\\sum_{k=0}^{200}a_k=E(X^2)=V(X)+\\{E(X)\\}^2=\\dfrac{75}2+50^2=\\dfrac{75}2+2500=\\dfrac{5075}2$이다.\n따라서 구하는 값은 $\\dfrac{5075}2$이다.",
+    "solution": "$\\sum k^2\\binom nk p^kq^{n-k}$ 꼴은 이항분포를 따르는 확률변수의 $E(X^2)$이다.\n$X\\sim\\mathrm B\\left(200,\\dfrac14\\right)$라 하면 $P(X=k)=\\binom{200}k\\left(\\dfrac14\\right)^k\\left(\\dfrac34\\right)^{200-k}$이므로 $\\sum_{k=0}^{200}a_k=\\sum_{k=0}^{200}k^2P(X=k)=E(X^2)$이다.\n이항분포의 평균과 분산을 구해 $E(X^2)=V(X)+\\{E(X)\\}^2$에 대입한다.\n$E(X)=200\\times\\dfrac14=50$이고 $V(X)=200\\times\\dfrac14\\times\\dfrac34=\\dfrac{75}2$이다. 따라서\n$\\sum_{k=0}^{200}a_k=E(X^2)=V(X)+\\{E(X)\\}^2=\\dfrac{75}2+50^2=\\dfrac{75}2+2500=\\dfrac{5075}2$이다.\n따라서 구하는 값은 $\\dfrac{5075}2$이다.",
     "subUnitKey": "H15-PS-05-BINOMIAL_NORMAL",
     "subUnit": "이항분포와 정규분포",
     "subUnitConfidence": "category_or_cue_inferred",

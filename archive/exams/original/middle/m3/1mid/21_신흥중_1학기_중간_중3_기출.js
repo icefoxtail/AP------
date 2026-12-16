@@ -101,7 +101,7 @@ window.questionBank = [
       "17"
     ],
     "answer": "3",
-    "solution": "[키포인트] 제곱근 안의 수가 완전제곱수가 되도록 소인수의 지수를 맞춘다.\n$135=3^3\\times5$이므로 $135x$가 완전제곱수가 되려면 $x$에 $3\\times5$가 최소한 포함되어야 한다. 따라서 가장 작은 자연수는 $x=15$이고, $\\sqrt{135\\times15}=45$이다. 정답은 ③이다.",
+    "solution": "제곱근 안의 수가 완전제곱수가 되도록 소인수의 지수를 맞춘다.\n$135=3^3\\times5$이므로 $135x$가 완전제곱수가 되려면 $x$에 $3\\times5$가 최소한 포함되어야 한다. 따라서 가장 작은 자연수는 $x=15$이고, $\\sqrt{135\\times15}=45$이다. 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -135,7 +135,7 @@ window.questionBank = [
       "5개"
     ],
     "answer": "4",
-    "solution": "[키포인트] 각 수를 간단히 하여 유리수인지 판단한다.\n$\\sqrt2$, $\\sqrt{12}=2\\sqrt3$, $\\sqrt{\\frac73}=\\frac{\\sqrt{21}}3$, $\\sqrt6$은 무리수이다. 반면 $\\sqrt{25}=5$, $0.125=\\frac18$은 유리수이다. 따라서 무리수는 4개이고 정답은 ④이다.",
+    "solution": "각 수를 간단히 하여 유리수인지 판단한다.\n$\\sqrt2$, $\\sqrt{12}=2\\sqrt3$, $\\sqrt{\\frac73}=\\frac{\\sqrt{21}}3$, $\\sqrt6$은 무리수이다. 반면 $\\sqrt{25}=5$, $0.125=\\frac18$은 유리수이다. 따라서 무리수는 4개이고 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -175,7 +175,7 @@ window.questionBank = [
       "$\\sqrt2+2$"
     ],
     "answer": "2",
-    "solution": "[키포인트] 정사각형의 대각선 길이와 수직선의 좌표를 연결한다.\n한 변이 $1$이므로 $AC=BD=\\sqrt2$이다. $AP=AC=\\sqrt2$이고 $P$는 $A$의 오른쪽이므로 $A$의 대응수는 $(\\sqrt2-2)-\\sqrt2=-2$이다.\n따라서 $B$의 대응수는 $-1$이다. $BQ=BD=\\sqrt2$이고 $Q$는 $B$의 왼쪽이므로 $Q$에 대응하는 수는 $-1-\\sqrt2$이다. 정답은 ②이다.",
+    "solution": "정사각형의 대각선 길이와 수직선의 좌표를 연결한다.\n한 변이 $1$이므로 $AC=BD=\\sqrt2$이다. $AP=AC=\\sqrt2$이고 $P$는 $A$의 오른쪽이므로 $A$의 대응수는 $(\\sqrt2-2)-\\sqrt2=-2$이다.\n따라서 $B$의 대응수는 $-1$이다. $BQ=BD=\\sqrt2$이고 $Q$는 $B$의 왼쪽이므로 $Q$에 대응하는 수는 $-1-\\sqrt2$이다. 정답은 ②이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -313,7 +313,7 @@ window.questionBank = [
       "$2\\sqrt2+\\sqrt6$"
     ],
     "answer": "4",
-    "solution": "[키포인트] 근호를 간단히 한 뒤 동류근호를 계산한다.\n$\\frac{2\\sqrt{54}-\\sqrt6}{\\sqrt3}=\\frac{6\\sqrt6-\\sqrt6}{\\sqrt3}=5\\sqrt2$이고, $3\\sqrt2(\\sqrt2-1)=6-3\\sqrt2$이다. 따라서 두 결과의 합은 $5\\sqrt2+6-3\\sqrt2=6+2\\sqrt2$이므로 정답은 ④이다.",
+    "solution": "근호를 간단히 한 뒤 동류근호를 계산한다.\n$\\frac{2\\sqrt{54}-\\sqrt6}{\\sqrt3}=\\frac{6\\sqrt6-\\sqrt6}{\\sqrt3}=5\\sqrt2$이고, $3\\sqrt2(\\sqrt2-1)=6-3\\sqrt2$이다. 따라서 두 결과의 합은 $5\\sqrt2+6-3\\sqrt2=6+2\\sqrt2$이므로 정답은 ④이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",

@@ -27,7 +27,7 @@ window.questionBank = [
       "$x = a^2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 제곱근의 정의를 식으로 쓰면 제곱한 값이 a입니다.\n\"x는 a의 제곱근\"이라는 말은 x를 제곱하면 a라는 뜻이다. 즉 $x^2=a$이다. $x=\\sqrt a$만 쓰면 음의 제곱근이 빠지므로 틀리다.",
+    "solution": "제곱근의 정의를 식으로 쓰면 제곱한 값이 a입니다.\n\"x는 a의 제곱근\"이라는 말은 x를 제곱하면 a라는 뜻이다. 즉 $x^2=a$이다. $x=\\sqrt a$만 쓰면 음의 제곱근이 빠지므로 틀리다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -83,7 +83,7 @@ window.questionBank = [
       "$\\sqrt{4.9}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 순환하지 않는 무한소수는 무리수입니다.\n$\\sqrt{169}=13$, $-\\sqrt{(-5)^2}=-5$, $-\\sqrt{\\frac{25}{16}}=-\\frac{5}{4}$는 유리수이고, $0.3\\dot2$는 순환소수이므로 유리수이다.\n$4.9=\\frac{49}{10}$이므로 $\\sqrt{4.9}=\\sqrt{\\frac{49}{10}}=7/\\sqrt{10}=7\\sqrt{10}/10$이다. $10$은 완전제곱수가 아니므로 $\\sqrt{10}$은 무리수이고, 따라서 $\\sqrt{4.9}$는 순환하지 않는 무한소수다. 정답은 ⑤이다.",
+    "solution": "순환하지 않는 무한소수는 무리수입니다.\n$\\sqrt{169}=13$, $-\\sqrt{(-5)^2}=-5$, $-\\sqrt{\\frac{25}{16}}=-\\frac{5}{4}$는 유리수이고, $0.3\\dot2$는 순환소수이므로 유리수이다.\n$4.9=\\frac{49}{10}$이므로 $\\sqrt{4.9}=\\sqrt{\\frac{49}{10}}=7/\\sqrt{10}=7\\sqrt{10}/10$이다. $10$은 완전제곱수가 아니므로 $\\sqrt{10}$은 무리수이고, 따라서 $\\sqrt{4.9}$는 순환하지 않는 무한소수다. 정답은 ⑤이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -139,7 +139,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 양의 제곱근과 음의 제곱근을 구별합니다.\n$(-7)^2=49$의 양의 제곱근은 $a=7$이다. $\\sqrt{81}=9$의 음의 제곱근은 $b=-3$이다. 따라서 $a-b=7-(-3)=10$이다.",
+    "solution": "양의 제곱근과 음의 제곱근을 구별합니다.\n$(-7)^2=49$의 양의 제곱근은 $a=7$이다. $\\sqrt{81}=9$의 음의 제곱근은 $b=-3$이다. 따라서 $a-b=7-(-3)=10$이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -195,7 +195,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 제곱근이 자연수가 되려면 근호 안이 자연수의 제곱이어야 합니다.\n$135=3^3\\times5$이다. $\\sqrt{\\frac{135}{x}}=n$인 자연수 $n$을 두면 $x=135/n^2$이다. $x$를 가장 작게 하려면 $135$의 제곱수 약수 $n^2$를 가장 크게 해야 한다. 제곱수의 소인수 지수는 짝수여야 하므로 $3^3\\times5$의 가장 큰 제곱수 약수는 $3^2=9$이다. 따라서 $x=\\frac{135}{9}=15$이고 정답은 ⑤이다.",
+    "solution": "제곱근이 자연수가 되려면 근호 안이 자연수의 제곱이어야 합니다.\n$135=3^3\\times5$이다. $\\sqrt{\\frac{135}{x}}=n$인 자연수 $n$을 두면 $x=135/n^2$이다. $x$를 가장 작게 하려면 $135$의 제곱수 약수 $n^2$를 가장 크게 해야 한다. 제곱수의 소인수 지수는 짝수여야 하므로 $3^3\\times5$의 가장 큰 제곱수 약수는 $3^2=9$이다. 따라서 $x=\\frac{135}{9}=15$이고 정답은 ⑤이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -253,7 +253,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄹ"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $\\sqrt{u^2}=|u|$를 부호 조건과 함께 확인합니다.\nㄱ: $a<0$이면 $|a|=-a$이므로 $-\\sqrt{16a^2}=-4|a|=4a$로 참.\nㄴ: $a>0$이면 $|-a|=a$이므로 $-\\sqrt{(-a)^2}=-a$로 참.\nㄷ: 같은 조건에서 $\\sqrt{(-a)^2}=|-a|=a$이므로 $-a$가 아니어서 거짓.\nㄹ: $a<0$이면 $-a>0$이고 $(-\\sqrt{-a})^2=-a$이므로 참. 따라서 ㄱ, ㄴ, ㄹ인 ⑤이다.",
+    "solution": "$\\sqrt{u^2}=|u|$를 부호 조건과 함께 확인합니다.\nㄱ: $a<0$이면 $|a|=-a$이므로 $-\\sqrt{16a^2}=-4|a|=4a$로 참.\nㄴ: $a>0$이면 $|-a|=a$이므로 $-\\sqrt{(-a)^2}=-a$로 참.\nㄷ: 같은 조건에서 $\\sqrt{(-a)^2}=|-a|=a$이므로 $-a$가 아니어서 거짓.\nㄹ: $a<0$이면 $-a>0$이고 $(-\\sqrt{-a})^2=-a$이므로 참. 따라서 ㄱ, ㄴ, ㄹ인 ⑤이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -309,7 +309,7 @@ window.questionBank = [
       "$\\sqrt{0.3} < 0.3$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 양수의 크기는 제곱하여 비교할 수 있고, 음수의 순서는 부호를 함께 봅니다.\n① $\\sqrt1=1$이므로 거짓. ② 양수끼리 제곱하면 $18>12$이므로 $3\\sqrt2>2\\sqrt3$. ③ $2\\sqrt2<3$ ($8<9$)이므로 부호를 바꾸면 $-2\\sqrt2>-3$. ⑤ $0.3^2=0.09<0.3=(\\sqrt{0.3})^2$이고 두 수가 양수이므로 $0.3<\\sqrt{0.3}$. 따라서 ①, ②, ③, ⑤는 거짓이다.\n④는 $(\\frac{2}{3})^2=\\frac{4}{9}<\\frac{3}{5}$이고 두 수가 양수이므로 $\\frac{2}{3}<\\sqrt{\\frac{3}{5}}$이다. 정답 ④.",
+    "solution": "양수의 크기는 제곱하여 비교할 수 있고, 음수의 순서는 부호를 함께 봅니다.\n① $\\sqrt1=1$이므로 거짓. ② 양수끼리 제곱하면 $18>12$이므로 $3\\sqrt2>2\\sqrt3$. ③ $2\\sqrt2<3$ ($8<9$)이므로 부호를 바꾸면 $-2\\sqrt2>-3$. ⑤ $0.3^2=0.09<0.3=(\\sqrt{0.3})^2$이고 두 수가 양수이므로 $0.3<\\sqrt{0.3}$. 따라서 ①, ②, ③, ⑤는 거짓이다.\n④는 $(\\frac{2}{3})^2=\\frac{4}{9}<\\frac{3}{5}$이고 두 수가 양수이므로 $\\frac{2}{3}<\\sqrt{\\frac{3}{5}}$이다. 정답 ④.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -365,7 +365,7 @@ window.questionBank = [
       "$44.94$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 제곱근표에서 찾아 제곱근의 배수 성질을 이용합니다.\n제곱근표에서 $\\sqrt{2.02}\\approx1.421$이다. $202=100\\times2.02$이므로 $\\sqrt{202}=10\\sqrt{2.02}\\approx14.21$이다.",
+    "solution": "제곱근표에서 찾아 제곱근의 배수 성질을 이용합니다.\n제곱근표에서 $\\sqrt{2.02}\\approx1.421$이다. $202=100\\times2.02$이므로 $\\sqrt{202}=10\\sqrt{2.02}\\approx14.21$이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -422,7 +422,7 @@ window.questionBank = [
       "$\\frac{\\sqrt{6}}{12}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 분모에 근호가 남지 않게 분자와 분모에 같은 근호를 곱합니다.\n$\\frac{3}{2\\sqrt6}\\times\\frac{\\sqrt6}{\\sqrt6}=\\frac{3\\sqrt6}{12}=\\frac{\\sqrt6}{4}$이므로 ④이다.",
+    "solution": "분모에 근호가 남지 않게 분자와 분모에 같은 근호를 곱합니다.\n$\\frac{3}{2\\sqrt6}\\times\\frac{\\sqrt6}{\\sqrt6}=\\frac{3\\sqrt6}{12}=\\frac{\\sqrt6}{4}$이므로 ④이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",
@@ -478,7 +478,7 @@ window.questionBank = [
       "$6\\sqrt{2}$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 근호를 정리한 다음 같은 무리수 항을 모읍니다.\n$\\sqrt{18}=3\\sqrt2$, $3/\\sqrt2=3\\sqrt2/2$, $\\sqrt6\\div(2/\\sqrt3)=\\sqrt{18}/2=3\\sqrt2/2$이다. 따라서 전체 식은 $3\\sqrt2+3\\sqrt2/2-3\\sqrt2/2=3\\sqrt2$이다.",
+    "solution": "근호를 정리한 다음 같은 무리수 항을 모읍니다.\n$\\sqrt{18}=3\\sqrt2$, $3/\\sqrt2=3\\sqrt2/2$, $\\sqrt6\\div(2/\\sqrt3)=\\sqrt{18}/2=3\\sqrt2/2$이다. 따라서 전체 식은 $3\\sqrt2+3\\sqrt2/2-3\\sqrt2/2=3\\sqrt2$이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",
@@ -534,7 +534,7 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 도형의 넓이 공식을 먼저 쓰고 주어진 넓이비를 식으로 만듭니다.\n삼각형 넓이는 밑변×높이÷2이고, 직사각형 넓이는 가로×세로입니다.\n삼각형 넓이 = $\\frac12\\times4\\sqrt5\\times2\\sqrt2=4\\sqrt{10}\\text{ cm}^2$.\n직사각형 넓이 = $x\\sqrt5\\text{ cm}^2$.\n조건에서 $4\\sqrt{10}=\\sqrt2\\cdot x\\sqrt5=x\\sqrt{10}$이므로 $x=4$. 따라서 정답 ③입니다.",
+    "solution": "도형의 넓이 공식을 먼저 쓰고 주어진 넓이비를 식으로 만듭니다.\n삼각형 넓이는 밑변×높이÷2이고, 직사각형 넓이는 가로×세로입니다.\n삼각형 넓이 = $\\frac12\\times4\\sqrt5\\times2\\sqrt2=4\\sqrt{10}\\text{ cm}^2$.\n직사각형 넓이 = $x\\sqrt5\\text{ cm}^2$.\n조건에서 $4\\sqrt{10}=\\sqrt2\\cdot x\\sqrt5=x\\sqrt{10}$이므로 $x=4$. 따라서 정답 ③입니다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",
@@ -600,7 +600,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 전체 식을 유리수 부분과 $\\sqrt6$ 부분으로 모읍니다.\n$\\sqrt{12}=2\\sqrt3$이므로 첫 항은 $2\\sqrt3(\\sqrt3/5-\\sqrt2)=2\\sqrt3\\cdot\\sqrt3/5-2\\sqrt3\\cdot\\sqrt2=\\frac{6}{5}-2\\sqrt6$이다. 두 번째 괄호는 $\\sqrt{18}-7\\sqrt3=\\sqrt3(\\sqrt6-7)$이므로 $a/\\sqrt3$을 곱하면 $a(\\sqrt6-7)$이다. 식에서 이를 빼면 $-a\\sqrt6+7a$가 된다.\n따라서 전체는 $\\frac{6}{5}+7a-(a+2)\\sqrt6$이다. $a$가 유리수이고 전체가 유리수이려면 무리수항의 계수가 0이어야 하므로 $a+2=0$, 즉 $a=-2$이다. 정답 ①.",
+    "solution": "전체 식을 유리수 부분과 $\\sqrt6$ 부분으로 모읍니다.\n$\\sqrt{12}=2\\sqrt3$이므로 첫 항은 $2\\sqrt3(\\sqrt3/5-\\sqrt2)=2\\sqrt3\\cdot\\sqrt3/5-2\\sqrt3\\cdot\\sqrt2=\\frac{6}{5}-2\\sqrt6$이다. 두 번째 괄호는 $\\sqrt{18}-7\\sqrt3=\\sqrt3(\\sqrt6-7)$이므로 $a/\\sqrt3$을 곱하면 $a(\\sqrt6-7)$이다. 식에서 이를 빼면 $-a\\sqrt6+7a$가 된다.\n따라서 전체는 $\\frac{6}{5}+7a-(a+2)\\sqrt6$이다. $a$가 유리수이고 전체가 유리수이려면 무리수항의 계수가 0이어야 하므로 $a+2=0$, 즉 $a=-2$이다. 정답 ①.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",
@@ -656,7 +656,7 @@ window.questionBank = [
       "$\\sqrt{\\frac{2}{3}}$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 합과 곱으로 두 수가 같은지 확인합니다.\n양수 $a,b$에서 $a+b=6$, $ab=9$이므로 $(a-b)^2=(a+b)^2-4ab=0$, 곧 $a=b=3$. 따라서 $\\sqrt{\\frac{b}{a}}+\\sqrt{\\frac{a}{b}}=1+1=2$이다.",
+    "solution": "합과 곱으로 두 수가 같은지 확인합니다.\n양수 $a,b$에서 $a+b=6$, $ab=9$이므로 $(a-b)^2=(a+b)^2-4ab=0$, 곧 $a=b=3$. 따라서 $\\sqrt{\\frac{b}{a}}+\\sqrt{\\frac{a}{b}}=1+1=2$이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",
@@ -712,7 +712,7 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 분배법칙으로 상수항과 일차항 계수를 비교합니다.\n$(x-a)(x-7)=x^2-(a+7)x+7a$. $7a=28$이므로 $a=4$, $b=-(4+7)=-11$. 따라서 $a-b=4-(-11)=15$이다.",
+    "solution": "분배법칙으로 상수항과 일차항 계수를 비교합니다.\n$(x-a)(x-7)=x^2-(a+7)x+7a$. $7a=28$이므로 $a=4$, $b=-(4+7)=-11$. 따라서 $a-b=4-(-11)=15$이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "candidate_evidence",
@@ -768,7 +768,7 @@ window.questionBank = [
       "$(x+3)(x-1)$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 그림의 단위 넓이 수를 합하고 공통 인수로 묶습니다.\n그림은 넓이 $x^2$인 정사각형 1개, 넓이 $x$인 직사각형 3개, 넓이 1인 정사각형 2개를 나타낸다. 전체 넓이는 $x^2+3x+2=(x+1)(x+2)$이다.",
+    "solution": "그림의 단위 넓이 수를 합하고 공통 인수로 묶습니다.\n그림은 넓이 $x^2$인 정사각형 1개, 넓이 $x$인 직사각형 3개, 넓이 1인 정사각형 2개를 나타낸다. 전체 넓이는 $x^2+3x+2=(x+1)(x+2)$이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -829,7 +829,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "④",
-    "solution": "[키포인트] xy항과 상수항을 직접 확인합니다.\n$(2x+y-1)(x-y+3)$에서 $xy$항은 $2x(-y)+y(x)=-xy$이므로 $A=-1$. 상수항은 $(-1)(3)=-3$이므로 $B=-3$. 따라서 $A-B=2$이다.",
+    "solution": "xy항과 상수항을 직접 확인합니다.\n$(2x+y-1)(x-y+3)$에서 $xy$항은 $2x(-y)+y(x)=-xy$이므로 $A=-1$. 상수항은 $(-1)(3)=-3$이므로 $B=-3$. 따라서 $A-B=2$이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "candidate_evidence",
@@ -885,7 +885,7 @@ window.questionBank = [
       "$-16$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 전개한 뒤 각 차수의 계수를 비교합니다.\n$(2x+1)(Bx+C)=2Bx^2+(2C+B)x+C$이다. $2B=6$에서 $B=3$, $C=4$, $A=2C+B=11$. 따라서 $A+B+C=18$이다.",
+    "solution": "전개한 뒤 각 차수의 계수를 비교합니다.\n$(2x+1)(Bx+C)=2Bx^2+(2C+B)x+C$이다. $2B=6$에서 $B=3$, $C=4$, $A=2C+B=11$. 따라서 $A+B+C=18$이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "candidate_evidence",
@@ -941,7 +941,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "①, ⑤",
-    "solution": "[키포인트] 두 완전제곱식의 중간항은 부호가 다를 수 있습니다.\n완전제곱식은 $(2a+3b)^2=4a^2+12ab+9b^2$ 또는 $(2a-3b)^2=4a^2-12ab+9b^2$이다. 따라서 $k+1=12$ 또는 $k+1=-12$이므로 $k=11,-13$. 정답 2개를 묻는 원본 형식을 유지해 ①, ⑤이다.",
+    "solution": "두 완전제곱식의 중간항은 부호가 다를 수 있습니다.\n완전제곱식은 $(2a+3b)^2=4a^2+12ab+9b^2$ 또는 $(2a-3b)^2=4a^2-12ab+9b^2$이다. 따라서 $k+1=12$ 또는 $k+1=-12$이므로 $k=11,-13$. 정답 2개를 묻는 ①, ⑤이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -997,7 +997,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 인수가 되는 일차식의 영점을 원래 다항식에 대입합니다.\n$2x+3$이 인수이면 $x=-\\frac{3}{2}$를 대입했을 때 0이다. $2(\\frac{9}{4})-3a/2+6=0$에서 $\\frac{21}{2}-3a/2=0$이므로 $a=7$이다.",
+    "solution": "인수가 되는 일차식의 영점을 원래 다항식에 대입합니다.\n$2x+3$이 인수이면 $x=-\\frac{3}{2}$를 대입했을 때 0이다. $2(\\frac{9}{4})-3a/2+6=0$에서 $\\frac{21}{2}-3a/2=0$이므로 $a=7$이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -1047,7 +1047,7 @@ window.questionBank = [
     "content": "[서술형 1]<br>$-6 < -\\sqrt{10a+2} < -2$를 만족시키는 모든 자연수 $a$의 값의 합을 구하시오. (6점)",
     "choices": [],
     "answer": "6",
-    "solution": "[키포인트] 음수 부등식에 $-1$을 곱하면 부등호 방향이 바뀝니다.\n$-6<-\\sqrt{10a+2}<-2$에 $-1$을 곱하면 $6>\\sqrt{10a+2}>2$이다. 세 항이 양수이므로 제곱하여 $36>10a+2>4$이고, 정리하면 $34>10a>2$, 즉 $\\frac{17}{5}>a>\\frac{1}{5}$이다. 자연수 $a$는 $1,2,3$이고 그 합은 $6$이다.",
+    "solution": "음수 부등식에 $-1$을 곱하면 부등호 방향이 바뀝니다.\n$-6<-\\sqrt{10a+2}<-2$에 $-1$을 곱하면 $6>\\sqrt{10a+2}>2$이다. 세 항이 양수이므로 제곱하여 $36>10a+2>4$이고, 정리하면 $34>10a>2$, 즉 $\\frac{17}{5}>a>\\frac{1}{5}$이다. 자연수 $a$는 $1,2,3$이고 그 합은 $6$이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "candidate_evidence",
@@ -1099,7 +1099,7 @@ window.questionBank = [
     "content": "[서술형 2]<br>다음 그림과 같이 밑면의 한 변의 길이가 각각 $4\\text{ cm}$, $10\\text{ cm}$인 정사각형이고, 높이는 모두 $2\\text{ cm}$인 직육면체 모양의 두 상자가 있다. 작은 상자는 큰 상자의 가운데에 올려놓고 그림처럼 묶어 매듭을 매려고 한다. 매듭을 매는 데 필요한 끈의 길이가 $10\\text{ cm}$일 때, 필요한 끈의 전체 길이를 구하고 그 과정을 서술하시오. (7점)<br><img src=\"assets/images/22_연향중_1학기_중간_중3_수학/q20.png\">",
     "choices": [],
     "answer": "66 cm",
-    "solution": "[키포인트] 한 방향으로 감긴 끈의 경로를 둘레처럼 펼쳐 세고, 직각인 두 고리와 매듭 길이를 합합니다.\n작은 상자의 윗면 길이는 $4$ cm, 양쪽 옆면은 각각 $2$ cm이다. 작은 상자가 큰 상자의 가운데에 있으므로 큰 상자 윗면에 드러난 부분의 합은 $10-4=3+3=6$ cm이다. 큰 상자의 두 옆면은 각각 $2$ cm, 바닥은 $10$ cm이다.\n따라서 한 방향 고리의 길이는 $4+2+2+3+3+2+2+10=28$ cm이다. 서로 직각인 고리 두 개는 $28\\times2=56$ cm이고 매듭에 필요한 $10$ cm를 더하면 $56+10=66$ cm이다.",
+    "solution": "한 방향으로 감긴 끈의 경로를 둘레처럼 펼쳐 세고, 직각인 두 고리와 매듭 길이를 합합니다.\n작은 상자의 윗면 길이는 $4$ cm, 양쪽 옆면은 각각 $2$ cm이다. 작은 상자가 큰 상자의 가운데에 있으므로 큰 상자 윗면에 드러난 부분의 합은 $10-4=3+3=6$ cm이다. 큰 상자의 두 옆면은 각각 $2$ cm, 바닥은 $10$ cm이다.\n따라서 한 방향 고리의 길이는 $4+2+2+3+3+2+2+10=28$ cm이다. 서로 직각인 고리 두 개는 $28\\times2=56$ cm이고 매듭에 필요한 $10$ cm를 더하면 $56+10=66$ cm이다.",
     "subUnitKey": null,
     "subUnit": null,
     "subUnitConfidence": "UNKNOWN",
@@ -1157,7 +1157,7 @@ window.questionBank = [
     "content": "[서술형 3]<br>길이가 $60\\text{ cm}$인 끈을 모두 사용하여 한 변의 길이가 각각 $a\\text{ cm}$, $b\\text{ cm}$인 두 정사각형을 만들었다. $a > b > 0$이고, 두 정사각형의 넓이의 합이 $113\\text{ cm}^2$일 때, $a-b$의 값을 구하여라. (7점)",
     "choices": [],
     "answer": "1",
-    "solution": "[키포인트] 넓이의 합과 둘레의 합에서 $(a-b)^2$를 구합니다.\n두 정사각형 둘레의 합 $4a+4b=60$이므로 $a+b=15$이다. 넓이의 합은 $a^2+b^2=113$이다.\n$(a-b)^2=a^2-2ab+b^2=2(a^2+b^2)-(a+b)^2$이므로 $(a-b)^2=2\\cdot113-15^2=226-225=1$이다. $a>b$이므로 $a-b$는 양수여서 $a-b=1$ cm이다.",
+    "solution": "넓이의 합과 둘레의 합에서 $(a-b)^2$를 구합니다.\n두 정사각형 둘레의 합 $4a+4b=60$이므로 $a+b=15$이다. 넓이의 합은 $a^2+b^2=113$이다.\n$(a-b)^2=a^2-2ab+b^2=2(a^2+b^2)-(a+b)^2$이므로 $(a-b)^2=2\\cdot113-15^2=226-225=1$이다. $a>b$이므로 $a-b$는 양수여서 $a-b=1$ cm이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "candidate_evidence",

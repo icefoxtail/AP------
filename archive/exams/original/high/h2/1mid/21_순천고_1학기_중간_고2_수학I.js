@@ -365,7 +365,7 @@ window.questionBank = [
       "$\\frac{26}{3}$"
     ],
     "answer": "②",
-    "solution": "원본 그래프에서 최댓값은 $6$, 최솟값은 $2$입니다.\n$a>0$이므로 진폭 $a=\\tfrac{6-2}{2}=2$, 중심선 $c=\\tfrac{6+2}{2}=4$입니다.\n최대점 $x=0$에서 다음 최대점 $x=6\\pi$까지가 한 주기이므로 $T=6\\pi$입니다.\n$T=\\tfrac{2\\pi}{|b|}$에서 $|b|=\\tfrac13$이고 $b=\\pm\\tfrac13$입니다.\n$ac+b=2\\cdot4+b=8+b$이므로 작은 값을 주는 $b=-\\tfrac13$을 택합니다.\n최솟값은 $8-\\tfrac13=\\tfrac{23}{3}$이므로 ②입니다.",
+    "solution": "그래프에서 최댓값은 $6$, 최솟값은 $2$입니다.\n$a>0$이므로 진폭 $a=\\tfrac{6-2}{2}=2$, 중심선 $c=\\tfrac{6+2}{2}=4$입니다.\n최대점 $x=0$에서 다음 최대점 $x=6\\pi$까지가 한 주기이므로 $T=6\\pi$입니다.\n$T=\\tfrac{2\\pi}{|b|}$에서 $|b|=\\tfrac13$이고 $b=\\pm\\tfrac13$입니다.\n$ac+b=2\\cdot4+b=8+b$이므로 작은 값을 주는 $b=-\\tfrac13$을 택합니다.\n최솟값은 $8-\\tfrac13=\\tfrac{23}{3}$이므로 ②입니다.",
     "standardCourse": "수학I",
     "standardUnitKey": "H15-M1-06",
     "standardUnit": "삼각함수의 그래프",

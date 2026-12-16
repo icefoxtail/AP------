@@ -975,7 +975,7 @@ window.questionBank = [
       "assets/images/21_금당고_2학기_중간_고2_수학II/q15.png"
     ],
     "answer": "⑤",
-    "solution": "그림의 $P$는 포물선 $y=x^2$ 위에 있으므로 $P=(t,t^2)$이다($t>0$). $Q=(q,0)$, $R=(0,r)$로 두고, 이등변삼각형의 **같은 길이 조건을 제곱한 거리식**으로 바꾼다.\n\n① $PO=PQ$에서\n$PO^2=t^2+t^4$, $PQ^2=(q-t)^2+t^4$이므로 $t^2=(q-t)^2$이다.\n따라서 $q=0$ 또는 $q=2t$이다. $q=0$이면 $Q=O$가 되어 삼각형이 만들어지지 않으므로 $q=2t$이다.\n$x$축 위 밑변 $OQ=2t$, 높이 $t^2$를 이용하면\n$\\displaystyle S(t)=\\frac12\\cdot2t\\cdot t^2=t^3$이다.\n\n② $RO=RP$에서\n$r^2=t^2+(r-t^2)^2=t^2+r^2-2rt^2+t^4$이다.\n$t>0$이므로 $2r=1+t^2$, 즉 $r=\\dfrac{1+t^2}2$이다.\n$y$축 위 밑변 $OR=r$, 높이 $t$를 이용하면\n$\\displaystyle T(t)=\\frac12\\cdot r\\cdot t=\\frac{t(1+t^2)}4$이다.\n\n③ 두 넓이의 차를 정리하면\n$\\displaystyle5\\frac{T(t)-S(t)}t=5\\left(\\frac{1+t^2}{4}-t^2\\right)=\\frac54-\\frac{15t^2}4$이다.\n따라서 $t\\to0+$일 때 극한은 $\\dfrac54$이며 정답은 ⑤이다. 원본 그림의 $OQ$와 $OR$가 각각 두 삼각형의 밑변임을 구분하는 것이 핵심이다.",
+    "solution": "그림의 $P$는 포물선 $y=x^2$ 위에 있으므로 $P=(t,t^2)$이다($t>0$). $Q=(q,0)$, $R=(0,r)$로 두고, 이등변삼각형의 **같은 길이 조건을 제곱한 거리식**으로 바꾼다.\n① $PO=PQ$에서\n$PO^2=t^2+t^4$, $PQ^2=(q-t)^2+t^4$이므로 $t^2=(q-t)^2$이다.\n따라서 $q=0$ 또는 $q=2t$이다. $q=0$이면 $Q=O$가 되어 삼각형이 만들어지지 않으므로 $q=2t$이다.\n$x$축 위 밑변 $OQ=2t$, 높이 $t^2$를 이용하면\n$\\displaystyle S(t)=\\frac12\\cdot2t\\cdot t^2=t^3$이다.\n② $RO=RP$에서\n$r^2=t^2+(r-t^2)^2=t^2+r^2-2rt^2+t^4$이다.\n$t>0$이므로 $2r=1+t^2$, 즉 $r=\\dfrac{1+t^2}2$이다.\n$y$축 위 밑변 $OR=r$, 높이 $t$를 이용하면\n$\\displaystyle T(t)=\\frac12\\cdot r\\cdot t=\\frac{t(1+t^2)}4$이다.\n③ 두 넓이의 차를 정리하면\n$\\displaystyle5\\frac{T(t)-S(t)}t=5\\left(\\frac{1+t^2}{4}-t^2\\right)=\\frac54-\\frac{15t^2}4$이다.\n따라서 $t\\to0+$일 때 극한은 $\\dfrac54$이며 정답은 ⑤이다. 그림의 $OQ$와 $OR$가 각각 두 삼각형의 밑변임을 구분하는 것이 핵심이다.",
     "standardCourse": "수학II",
     "curriculum": "2015",
     "standardUnitKey": "H15-M2-01",

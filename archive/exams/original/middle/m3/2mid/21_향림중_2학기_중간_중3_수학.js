@@ -210,7 +210,7 @@ window.examData = {
         "$\\frac{2\\sqrt{3}}{3}$",
         "$1-\\sqrt{3}$",
         "$1-\\frac{\\sqrt{3}}{3}$",
-        "$\\frac{2\\sqrt{3}}{3}$"
+        "$\\sqrt3$"
       ],
       "answer": "①",
       "solution": "$\\sqrt3\\sin30^\\circ+\\sin60^\\circ\\cos0^\\circ-\\tan60^\\circ=\\frac{\\sqrt3}{2}+\\frac{\\sqrt3}{2}-\\sqrt3=0$이다. 따라서 ①이다."
@@ -724,14 +724,8 @@ window.examData = {
     {
       "id": 19,
       "score": 5.0,
-      "question": "일차함수 $y=ax+b$의 그래프가 다음 그림과 같을 때, 이차함수 $y=(x-a)^2+b$의 그래프로 알맞은 것은? [5점]<br><img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19.png\" />",
-      "choices": [
-        "<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_1.png\" alt=\"보기 1번 그래프\" />",
-        "<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_2.png\" alt=\"보기 2번 그래프\" />",
-        "<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_3.png\" alt=\"보기 3번 그래프\" />",
-        "<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_4.png\" alt=\"보기 4번 그래프\" />",
-        "<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_5.png\" alt=\"보기 5번 그래프\" />"
-      ],
+      "question": "일차함수 $y=ax+b$의 그래프가 다음 그림과 같을 때, 이차함수 $y=(x-a)^2+b$의 그래프로 알맞은 것은? [5점]<br><img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19-problem.svg\" style=\"height:135px;max-width:100%\" alt=\"기울기와 y절편이 모두 음수인 직선\"><br><div style=\"display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px\"><div style=\"width:30%\">①<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_1.png\" alt=\"그래프 1\" style=\"display:block;width:100%;height:auto;max-height:114px;object-fit:contain\"></div><div style=\"width:30%\">②<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_2.png\" alt=\"그래프 2\" style=\"display:block;width:100%;height:auto;max-height:114px;object-fit:contain\"></div><div style=\"width:30%\">③<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_3.png\" alt=\"그래프 3\" style=\"display:block;width:100%;height:auto;max-height:114px;object-fit:contain\"></div><div style=\"width:30%\">④<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_4.png\" alt=\"그래프 4\" style=\"display:block;width:100%;height:auto;max-height:114px;object-fit:contain\"></div><div style=\"width:30%\">⑤<img src=\"assets/images/21_향림중_2학기_중간_중3_수학/q19_5.png\" alt=\"그래프 5\" style=\"display:block;width:100%;height:auto;max-height:114px;object-fit:contain\"></div></div>",
+      "choices": [],
       "answer": "⑤",
       "solution": "직선의 기울기가 음수이고 $y$절편도 음수이므로 $a<0$, $b<0$이다. $y=(x-a)^2+b$는 위로 열리고 꼭짓점 $(a,b)$가 제3사분면에 있으므로 그림 ⑤이다."
     ,
@@ -754,10 +748,10 @@ window.examData = {
     "curriculum": "2015",
     "primaryMethod": "주어진 직선의 기울기·y절편 부호를 읽어 새로운 포물선 꼭짓점(a,b)의 제3사분면 위치에 전달한다.",
     "decisiveStep": "주어진 직선의 기울기·y절편 부호를 읽어 새로운 포물선 꼭짓점(a,b)의 제3사분면 위치에 전달한다.",
-    "image": "assets/images/21_향림중_2학기_중간_중3_수학/q19-problem.svg",
+    "image": "",
     "imageAlt": "a<0, b<0 부호만 읽히도록 좌표축과 오른쪽 아래로 내려가는 직선 y=ax+b를 복원한다(숫자값은 예시)",
     "imageCaption": "a<0, b<0 부호만 읽히도록 좌표축과 오른쪽 아래로 내려가는 직선 y=ax+b를 복원한다(숫자값은 예시)",
-    "imageSize": "full",
+    "imageSize": "small",
     "solutionImage": "assets/images/21_향림중_2학기_중간_중3_수학/q19-solution.svg",
     "solutionImageAlt": "a<0,b<0의 대표값 a=-2,b=-1일 때 위로 열린 포물선의 꼭짓점이 제3사분면에 있음을 보인다",
     "solutionImageCaption": "a<0,b<0의 대표값 a=-2,b=-1일 때 위로 열린 포물선의 꼭짓점이 제3사분면에 있음을 보인다",

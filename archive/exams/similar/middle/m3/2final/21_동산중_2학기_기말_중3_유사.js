@@ -175,16 +175,16 @@ window.questionBank = [
       "원주각"
     ],
     "wide": false,
-    "content": "선분 $\\overline{AB}$는 원 $O$의 지름이고 $\\overline{AB} \\parallel \\overline{CD}$이다. $\\angle ADC = 25^\\circ$, 호 $\\wideparen{DB}$의 길이가 $4\\pi\\rm,cm$일 때, 호 $\\wideparen{CD}$의 길이는?",
+    "content": "선분 $\\overline{AB}$는 원 $O$의 지름이고 $\\overline{AB} \\parallel \\overline{CD}$이다. $\\angle ADC = 25^\\circ$, 호 $\\wideparen{DB}$의 길이가 $4\\pi\\,\\mathrm{cm}$일 때, 호 $\\wideparen{CD}$의 길이는?",
     "choices": [
-      "$\\dfrac{31}{5}\\pi\\rm,cm$",
-      "$\\dfrac{32}{5}\\pi\\rm,cm$",
-      "$\\dfrac{32}{5}\\pi\\rm,cm$",
-      "$\\dfrac{34}{5}\\pi\\rm,cm$",
-      "$7\\pi\\rm,cm$"
-    ],
+        "$\\dfrac{30}5\\pi\\,\\mathrm{cm}$",
+        "$\\dfrac{31}5\\pi\\,\\mathrm{cm}$",
+        "$\\dfrac{32}5\\pi\\,\\mathrm{cm}$",
+        "$\\dfrac{34}5\\pi\\,\\mathrm{cm}$",
+        "$7\\pi\\,\\mathrm{cm}$"
+      ],
     "answer": "③",
-    "solution": "$\\angle ADC = 25^\\circ$가 바라보는 호 $\\wideparen{AC}$의 중심각의 크기는 원주각의 $2$배이므로 $$\\wideparen{AC} = 2 \\times 25^\\circ = 50^\\circ$$ 선분 $\\overline{AB} \\parallel \\overline{CD}$이므로 엇각의 크기가 같아 $$\\angle DAB = \\angle ADC = 25^\\circ$$ 따라서 $\\angle DAB$가 바라보는 호 $\\wideparen{DB}$의 중심각의 크기도 $$\\wideparen{DB} = 2 \\times 25^\\circ = 50^\\circ$$ 지름 $\\overline{AB}$에 대한 위쪽 반원의 중심각은 $180^\\circ$이므로 호 $\\wideparen{CD}$의 중심각의 크기는 $$\\wideparen{CD} = 180^\\circ - 50^\\circ - 50^\\circ = 80^\\circ$$ 같은 원에서 호의 길이는 중심각의 크기에 비례하므로 $$\\wideparen{CD} : \\wideparen{DB} = 80^\\circ : 50^\\circ = 8 : 5$$ $$\\wideparen{CD} : 4\\pi = 8 : 5$$ $$5\\wideparen{CD} = 32\\pi \\implies \\wideparen{CD} = \\dfrac{32}{5}\\pi\\rm,cm$$ 따라서 정답은 ③이다.",
+    "solution": "$\\angle ADC=25^\\circ$이므로 호 $AC$의 중심각은 $50^\\circ$이다. 두 현 $AB, CD$가 평행하므로 호 $DB$의 중심각도 $50^\\circ$이다.<br>반원에서 호 $CD$의 중심각은 $180^\\circ-2\\cdot50^\\circ=80^\\circ$이다. 따라서 호 $CD$의 길이는 $4\\pi\\cdot\\frac{80}{50}=\\frac{32}5\\pi\\,\\mathrm{cm}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

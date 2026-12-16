@@ -97,12 +97,12 @@ window.questionBank = [
     "id": 4,
     "content": "$a > b > 0$일 때, $\\sqrt{(-3a)^2} - (\\sqrt{b})^2 + \\sqrt{(a-b)^2}$을 간단히 하면? (5점)",
     "choices": [
-      "$3a-2b$",
-      "$3a-2b$",
-      "$2a-2b$",
-      "$4a-2b$",
-      "$4a+2b$"
-    ],
+        "$3a-2b$",
+        "$3a+2b$",
+        "$2a-2b$",
+        "$4a-2b$",
+        "$4a+2b$"
+      ],
     "answer": "④",
     "category": "제곱근과 실수",
     "originalCategory": "제곱근과 실수",

@@ -26,7 +26,7 @@ window.questionBank = [
       "6"
     ],
     "answer": "①",
-    "solution": "[키포인트] $(x+a)(x+b)$를 전개해 $x$의 계수를 비교한다.\n$(x+a)(x+b)=x^2+(a+b)x+ab$이므로, 주어진 식의 $x$의 계수 $2$가 $a+b$이다.\n따라서 $a+b=2$이고 정답은 ①.",
+    "solution": "$(x+a)(x+b)$를 전개해 $x$의 계수를 비교한다.\n$(x+a)(x+b)=x^2+(a+b)x+ab$이므로, 주어진 식의 $x$의 계수 $2$가 $a+b$이다.\n따라서 $a+b=2$이고 정답은 ①.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -62,7 +62,7 @@ window.questionBank = [
       "4"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 인수분해한 두 정수의 곱을 이용해 가능한 합을 전부 정리한다.\n$(x+a)(x+b)=x^2+(a+b)x+ab$\n$ab=-8,\\quad A=a+b$\n정수 인수쌍은 $(1,-8),(-1,8),(2,-4),(-2,4)$ 및 순서 교환뿐이다.\n가능한 $A$는 $-7,7,-2,2$이다.\n따라서 선택지 중 불가능한 $4$가 정답 ⑤이다.",
+    "solution": "인수분해한 두 정수의 곱을 이용해 가능한 합을 전부 정리한다.\n$(x+a)(x+b)=x^2+(a+b)x+ab$\n$ab=-8,\\quad A=a+b$\n정수 인수쌍은 $(1,-8),(-1,8),(2,-4),(-2,4)$ 및 순서 교환뿐이다.\n가능한 $A$는 $-7,7,-2,2$이다.\n따라서 선택지 중 불가능한 $4$가 정답 ⑤이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -98,7 +98,7 @@ window.questionBank = [
       "$2x-10$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 반복되는 괄호를 하나의 문자처럼 보고 인수분해한다.\n$t=x-3$이라 두면\n$t^2-2t-3=(t-3)(t+1)$\n$=(x-6)(x-2)$이다.\n두 일차식의 합은\n$(x-6)+(x-2)=2x-8$이다. 정답은 ②.",
+    "solution": "반복되는 괄호를 하나의 문자처럼 보고 인수분해한다.\n$t=x-3$이라 두면\n$t^2-2t-3=(t-3)(t+1)$\n$=(x-6)(x-2)$이다.\n두 일차식의 합은\n$(x-6)+(x-2)=2x-8$이다. 정답은 ②.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -134,7 +134,7 @@ window.questionBank = [
       "$2a-10$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 직사각형의 넓이=가로×세로임을 활용한다.\n$6a^2+11a-10=(3a-2)(2a+5)$\n실제로 $(3a-2)(2a+5)=6a^2+15a-4a-10=6a^2+11a-10$이다.\n가로 길이가 $3a-2$이므로 세로 길이는 $2a+5$이다. 정답은 ③.",
+    "solution": "직사각형의 넓이=가로×세로임을 활용한다.\n$6a^2+11a-10=(3a-2)(2a+5)$\n실제로 $(3a-2)(2a+5)=6a^2+15a-4a-10=6a^2+11a-10$이다.\n가로 길이가 $3a-2$이므로 세로 길이는 $2a+5$이다. 정답은 ③.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -170,7 +170,7 @@ window.questionBank = [
       "$x-y-1$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $x+2y$를 한 문자로 바꿔 인수분해한다.\n$t=x+2y$라고 두면\n$3(x+2y)^2-x-2y-2=3t^2-t-2$\n$=(t-1)(3t+2)$이다.\n$3t+2=3x+6y+2$이므로\n$A=t-1=x+2y-1$이다. 정답은 ④.",
+    "solution": "$x+2y$를 한 문자로 바꿔 인수분해한다.\n$t=x+2y$라고 두면\n$3(x+2y)^2-x-2y-2=3t^2-t-2$\n$=(t-1)(3t+2)$이다.\n$3t+2=3x+6y+2$이므로\n$A=t-1=x+2y-1$이다. 정답은 ④.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -206,7 +206,7 @@ window.questionBank = [
       "$a \\neq 4$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 이차방정식에서 $x^2$의 계수가 0이 되면 안 된다.\n$3ax^2-3x-4=12x^2-36x$\n$(3a-12)x^2+33x-4=0$\n이 식이 이차방정식이려면 $3a-12\\ne0$이다.\n$3a\\ne12$, 즉 $a\\ne4$이므로 정답은 ⑤.",
+    "solution": "이차방정식에서 $x^2$의 계수가 0이 되면 안 된다.\n$3ax^2-3x-4=12x^2-36x$\n$(3a-12)x^2+33x-4=0$\n이 식이 이차방정식이려면 $3a-12\\ne0$이다.\n$3a\\ne12$, 즉 $a\\ne4$이므로 정답은 ⑤.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -242,7 +242,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 근 $p,q$를 직접 구할 필요 없이 근이라는 사실을 식에 대입한다.\n$p^2+2p-3=0\\Rightarrow p^2+2p=3$\n$2p^2+4p=2(p^2+2p)=6$\n$2q^2-q-1=0\\Rightarrow 2q^2-q=1$\n$-2q^2+q=-1$\n따라서 $2p^2+4p-2q^2+q=6-1=5$이다. 정답은 ⑤.",
+    "solution": "근 $p,q$를 직접 구할 필요 없이 근이라는 사실을 식에 대입한다.\n$p^2+2p-3=0\\Rightarrow p^2+2p=3$\n$2p^2+4p=2(p^2+2p)=6$\n$2q^2-q-1=0\\Rightarrow 2q^2-q=1$\n$-2q^2+q=-1$\n따라서 $2p^2+4p-2q^2+q=6-1=5$이다. 정답은 ⑤.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -278,7 +278,7 @@ window.questionBank = [
       "8"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 이차방정식을 각각 인수분해한 뒤 공통된 근을 찾는다.\n$x^2-2x-8=(x-4)(x+2)=0$\n$x=4$ 또는 $x=-2$이다.\n$2x^2-7x-4=(2x+1)(x-4)=0$\n$x=-\\frac12$ 또는 $x=4$이다.\n양쪽에 공통되는 근은 $4$이므로 정답은 ④.",
+    "solution": "두 이차방정식을 각각 인수분해한 뒤 공통된 근을 찾는다.\n$x^2-2x-8=(x-4)(x+2)=0$\n$x=4$ 또는 $x=-2$이다.\n$2x^2-7x-4=(2x+1)(x-4)=0$\n$x=-\\frac12$ 또는 $x=4$이다.\n양쪽에 공통되는 근은 $4$이므로 정답은 ④.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -314,7 +314,7 @@ window.questionBank = [
       "$\\frac{5}{3}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 두 근의 대소를 구별해 값을 대입한다.\n$3x^2+5x-2=(3x-1)(x+2)=0$\n$x=\\frac13$ 또는 $x=-2$이다.\n큰 근 $a=\\frac13$, 작은 근 $b=-2$이므로\n$3a-b=3\\times\\frac13-(-2)=1+2=3$이다. 정답은 ③.",
+    "solution": "두 근의 대소를 구별해 값을 대입한다.\n$3x^2+5x-2=(3x-1)(x+2)=0$\n$x=\\frac13$ 또는 $x=-2$이다.\n큰 근 $a=\\frac13$, 작은 근 $b=-2$이므로\n$3a-b=3\\times\\frac13-(-2)=1+2=3$이다. 정답은 ③.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -350,7 +350,7 @@ window.questionBank = [
       "$k=-8, x=4$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 중근인 경우 완전제곱식으로 정리된다.\n$x^2+(k-2)x+16=(x-r)^2=x^2-2rx+r^2$\n$r^2=16\\Rightarrow r=4$ 또는 $r=-4$이다.\n$r=4$이면 $k-2=-8\\Rightarrow k=-6$, 중근 $x=4$이다.\n$r=-4$이면 $k-2=8\\Rightarrow k=10$, 중근 $x=-4$이다.\n이 중 선택지와 맞는 것은 $(k,x)=(10,-4)$이므로 정답은 ②.",
+    "solution": "중근인 경우 완전제곱식으로 정리된다.\n$x^2+(k-2)x+16=(x-r)^2=x^2-2rx+r^2$\n$r^2=16\\Rightarrow r=4$ 또는 $r=-4$이다.\n$r=4$이면 $k-2=-8\\Rightarrow k=-6$, 중근 $x=4$이다.\n$r=-4$이면 $k-2=8\\Rightarrow k=10$, 중근 $x=-4$이다.\n이 중 선택지와 맞는 것은 $(k,x)=(10,-4)$이므로 정답은 ②.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -422,7 +422,7 @@ window.questionBank = [
       "14"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 일차항 계수의 절반을 제곱하여 완전제곱식을 만든다.\n$x^2-6x-2=0\\Rightarrow x^2-6x=2$\n양변에 $9$를 더하면\n$x^2-6x+9=11$\n$(x-3)^2=11$이다.\n따라서 $p=3$, $q=11$, $p+q=14$로 정답은 ⑤.",
+    "solution": "일차항 계수의 절반을 제곱하여 완전제곱식을 만든다.\n$x^2-6x-2=0\\Rightarrow x^2-6x=2$\n양변에 $9$를 더하면\n$x^2-6x+9=11$\n$(x-3)^2=11$이다.\n따라서 $p=3$, $q=11$, $p+q=14$로 정답은 ⑤.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -494,7 +494,7 @@ window.questionBank = [
       "15"
     ],
     "answer": "③",
-    "solution": "[키포인트] 근의 공식에 대입해 근호를 간단히 한 뒤, 조건에 맞는 $a,b,c$를 읽는다.\n$\\frac12x^2-x+\\frac13=0$\n양변에 $6$을 곱하면 $3x^2-6x+2=0$이다.\n근의 공식으로\n$x=\\frac{6\\pm\\sqrt{(-6)^2-4\\times3\\times2}}{2\\times3}$\n$=\\frac{6\\pm\\sqrt{12}}{6}=\\frac{6\\pm2\\sqrt3}{6}=\\frac{3\\pm\\sqrt3}{3}$이다.\n$\\sqrt3$는 더 간단히 할 수 없으므로 문제의 꼴과 비교하면 $a=3$, $b=3$, $c=3$이다.\n따라서 $a+b+c=3+3+3=9$이고 정답은 ③이다.",
+    "solution": "근의 공식에 대입해 근호를 간단히 한 뒤, 조건에 맞는 $a,b,c$를 읽는다.\n$\\frac12x^2-x+\\frac13=0$\n양변에 $6$을 곱하면 $3x^2-6x+2=0$이다.\n근의 공식으로\n$x=\\frac{6\\pm\\sqrt{(-6)^2-4\\times3\\times2}}{2\\times3}$\n$=\\frac{6\\pm\\sqrt{12}}{6}=\\frac{6\\pm2\\sqrt3}{6}=\\frac{3\\pm\\sqrt3}{3}$이다.\n$\\sqrt3$는 더 간단히 할 수 없으므로 문제의 꼴과 비교하면 $a=3$, $b=3$, $c=3$이다.\n따라서 $a+b+c=3+3+3=9$이고 정답은 ③이다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -530,7 +530,7 @@ window.questionBank = [
       "$k > 11$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 서로 다른 두 실근은 제곱식 우변이 양수일 때 생긴다.\n$x^2-6x-k+2=0$\n$x^2-6x=k-2$\n$(x-3)^2=k-2+9=k+7$\n서로 다른 두 근을 가지려면 $k+7>0$이어야 한다.\n따라서 $k>-7$로 정답은 ①.",
+    "solution": "서로 다른 두 실근은 제곱식 우변이 양수일 때 생긴다.\n$x^2-6x-k+2=0$\n$x^2-6x=k-2$\n$(x-3)^2=k-2+9=k+7$\n서로 다른 두 근을 가지려면 $k+7>0$이어야 한다.\n따라서 $k>-7$로 정답은 ①.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -610,7 +610,7 @@ window.questionBank = [
       "6명"
     ],
     "answer": "①",
-    "solution": "[키포인트] 학생 수는 자연수이며, 배분된 자두 개수는 학생 수보다 2 작다.\n학생 수를 $n$이라 하면 한 명당 자두 수는 $\\frac{80}{n}$이다.\n$\\frac{80}{n}=n-2\\Rightarrow 80=n(n-2)$\n$n^2-2n-80=0$\n$(n-10)(n+8)=0$\n$n=10$ 또는 $n=-8$인데 학생 수는 양수이므로 $n=10$이다. 정답은 ①.",
+    "solution": "학생 수는 자연수이며, 배분된 자두 개수는 학생 수보다 2 작다.\n학생 수를 $n$이라 하면 한 명당 자두 수는 $\\frac{80}{n}$이다.\n$\\frac{80}{n}=n-2\\Rightarrow 80=n(n-2)$\n$n^2-2n-80=0$\n$(n-10)(n+8)=0$\n$n=10$ 또는 $n=-8$인데 학생 수는 양수이므로 $n=10$이다. 정답은 ①.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -695,7 +695,7 @@ window.questionBank = [
       "$y=(2x+3)(x-2)$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 이차함수는 정리했을 때 $y=ax^2+bx+c\\;(a\\ne0)$꼴이다.\n①, ②는 일차식이고 ③은 $x^3$항이 남는다.\n④에는 $x$가 분모에 있으므로 다항식이 아니다.\n⑤ $(2x+3)(x-2)=2x^2-x-6$이다.\n$x^2$의 계수 2가 0이 아니므로 이차함수는 ⑤이다.",
+    "solution": "이차함수는 정리했을 때 $y=ax^2+bx+c\\;(a\\ne0)$꼴이다.\n①, ②는 일차식이고 ③은 $x^3$항이 남는다.\n④에는 $x$가 분모에 있으므로 다항식이 아니다.\n⑤ $(2x+3)(x-2)=2x^2-x-6$이다.\n$x^2$의 계수 2가 0이 아니므로 이차함수는 ⑤이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -731,7 +731,7 @@ window.questionBank = [
       "8"
     ],
     "answer": "②",
-    "solution": "[키포인트] $f(0)$과 $f(2)$를 각각 대입해서 더한다.\n$f(x)=2x^2-3x+2$\n$f(0)=2\\cdot0^2-3\\cdot0+2=2$\n$f(2)=2\\cdot2^2-3\\cdot2+2=8-6+2=4$\n$f(0)+f(2)=2+4=6$이므로 정답은 ②.",
+    "solution": "$f(0)$과 $f(2)$를 각각 대입해서 더한다.\n$f(x)=2x^2-3x+2$\n$f(0)=2\\cdot0^2-3\\cdot0+2=2$\n$f(2)=2\\cdot2^2-3\\cdot2+2=8-6+2=4$\n$f(0)+f(2)=2+4=6$이므로 정답은 ②.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -768,7 +768,7 @@ window.questionBank = [
       "$x>0$일 때, $x$의 값이 증가하면 $y$값은 감소한다."
     ],
     "answer": "③",
-    "solution": "[키포인트] $y=ax^2$의 그래프 방향과 폭은 계수의 부호와 절댓값으로 구별한다.\n$y=-2x^2$: $a=-2<0$이므로 위로 볼록하고 꼭짓점은 $(0,0)$이다.\n$y=3x^2$: $|a|=3$이므로 $|a|=2$인 그래프보다 폭이 좁다.\n따라서 ③의 '더 좁다'는 설명이 거꾸로 되어 틀렸다.\n또한 $y=2x^2$와는 $x$축 대칭이고, $x>0$에서 $x$가 커질수록 $-2x^2$는 감소한다. 정답은 ③.",
+    "solution": "$y=ax^2$의 그래프 방향과 폭은 계수의 부호와 절댓값으로 구별한다.\n$y=-2x^2$: $a=-2<0$이므로 위로 볼록하고 꼭짓점은 $(0,0)$이다.\n$y=3x^2$: $|a|=3$이므로 $|a|=2$인 그래프보다 폭이 좁다.\n따라서 ③의 '더 좁다'는 설명이 거꾸로 되어 틀렸다.\n또한 $y=2x^2$와는 $x$축 대칭이고, $x>0$에서 $x$가 커질수록 $-2x^2$는 감소한다. 정답은 ③.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",

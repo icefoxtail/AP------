@@ -897,7 +897,7 @@ window.questionBank = [
       "$5\\sqrt{2}\\,\\text{cm}$"
     ],
     "answer": "④",
-    "solution": "접는 선분 AB에 대해 짧은 호 AB가 접혀 O를 지나므로 원래 중심 O와 반사된 원의 중심 O′ 사이 거리는 반지름 4cm입니다. 두 중심은 AB에 대칭이므로 O에서 AB까지 거리는 2cm입니다. 현의 반은 √(4²−2²)=2√3cm이므로 AB=4√3cm입니다. 정답은 ④입니다. (원본 문구의 두 번째 ‘선분 AB’를 도형에 맞게 ‘짧은 호 AB’로만 최소 교정했습니다.)",
+    "solution": "접는 선분 AB에 대해 짧은 호 AB가 접혀 O를 지나므로 원래 중심 O와 반사된 원의 중심 O′ 사이 거리는 반지름 4cm입니다. 두 중심은 AB에 대칭이므로 O에서 AB까지 거리는 2cm입니다. 현의 반은 √(4²−2²)=2√3cm이므로 AB=4√3cm입니다. 정답은 ④입니다.",
     "subUnitKey": "M3-06-CIRCLE_LINE",
     "subUnit": "원과 직선",
     "subUnitConfidence": "candidate_evidence",

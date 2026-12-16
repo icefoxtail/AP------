@@ -577,7 +577,7 @@ window.questionBank = [
       "$y=2(x+1)^2-3$"
     ],
     "answer": "⑤",
-    "solution": "원본 그래프에서 꼭짓점 (−1,−3)과 y절편 (0,−1)을 읽는다. y=a(x+1)²−3에 (0,−1)을 대입하면 a=2. y=2(x+1)²−3. ⑤.\n",
+    "solution": "그래프에서 꼭짓점 (−1,−3)과 y절편 (0,−1)을 읽는다. y=a(x+1)²−3에 (0,−1)을 대입하면 a=2. y=2(x+1)²−3. ⑤.",
     "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_기출/q13-solution-v2.svg",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
@@ -626,7 +626,7 @@ window.questionBank = [
       "$(-1, \\frac{9}{2})$"
     ],
     "answer": "①",
-    "solution": "원본 그래프 x절편은 −2와 1이고 y절편은 4이다. y=a(x+2)(x−1)에서 x=0 ⇒ −2a=4 ⇒ a=−2. 축 x=(−2+1)/2=−1/2, 꼭짓점 y=−2(3/2)(−3/2)=9/2. ①.\n",
+    "solution": "그래프 x절편은 −2와 1이고 y절편은 4이다. y=a(x+2)(x−1)에서 x=0 ⇒ −2a=4 ⇒ a=−2. 축 x=(−2+1)/2=−1/2, 꼭짓점 y=−2(3/2)(−3/2)=9/2. ①.",
     "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_기출/q14-solution-v2.svg",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
@@ -811,7 +811,7 @@ window.questionBank = [
       "$\\frac{-1+\\sqrt{5}}{2}$"
     ],
     "answer": "②",
-    "solution": "원본 정오각형에서 AP=1, CP=x. △ABC∼△APB이고 AB=BC=s, AC=1+x이므로 대응변 비로 s²=1+x. 또한 △PBC에서 각 B,P=72°, C=36°이므로 CP=BC=s, 즉 x=s>0. x²=x+1 ⇒ x=(1+√5)/2. ②.",
+    "solution": "정오각형에서 AP=1, CP=x. △ABC∼△APB이고 AB=BC=s, AC=1+x이므로 대응변 비로 s²=1+x. 또한 △PBC에서 각 B,P=72°, C=36°이므로 CP=BC=s, 즉 x=s>0. x²=x+1 ⇒ x=(1+√5)/2. ②.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -860,7 +860,7 @@ window.questionBank = [
       "<img src=\"assets/images/23_풍덕중_1학기_기말_중3_수학/q19_5.png\">"
     ],
     "answer": "①",
-    "solution": "원본 직선 y=b가 x축 위쪽이므로 b>0. 직선 y=ax+c는 우상향해 a>0, y절편이 x축 아래라 c<0. 따라서 y=ax²+bx+c는 위로 볼록, 꼭짓점 x=−b/(2a)<0, y절편 음수이며 x축과 두 번 만난다. 선택지 원본 PNG 전수 대조 결과 ①.\n",
+    "solution": "직선 y=b가 x축 위쪽이므로 b>0. 직선 y=ax+c는 우상향해 a>0, y절편이 x축 아래라 c<0. 따라서 y=ax²+bx+c는 위로 볼록, 꼭짓점 x=−b/(2a)<0, y절편 음수이며 x축과 두 번 만난다. 따라서 ①이다.",
     "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_기출/q19-solution-v2.svg",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",

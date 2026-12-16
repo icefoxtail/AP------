@@ -1393,7 +1393,7 @@ window.questionBank = [
       "$21$"
     ],
     "answer": "④",
-    "solution": "$x-\\sqrt a$로 나누어떨어지므로 $f(\\sqrt a)=0$이다.\n$(\\sqrt a)^3=9$에서 $a^{\\frac{3}{2}}=9$이다.\n원문에서 두 번째 나눗셈의 근은 $\\sqrt{\\sqrt[4]{a^6}}=a^{\\frac{6}{8}}=a^{\\frac{3}{4}}$이다.\n따라서 나머지는\n$f(a^{\\frac{3}{4}})=(a^{\\frac{3}{4}})^3-9=a^{\\frac{9}{4}}-9=(a^{\\frac{3}{2}})^{\\frac{3}{2}}-9=9^{\\frac{3}{2}}-9=27-9=18$이다.\n정답은 ④이다.",
+    "solution": "$x-\\sqrt a$로 나누어떨어지므로 $f(\\sqrt a)=0$이다.\n$(\\sqrt a)^3=9$에서 $a^{\\frac{3}{2}}=9$이다.\n문제에서 두 번째 나눗셈의 근은 $\\sqrt{\\sqrt[4]{a^6}}=a^{\\frac{6}{8}}=a^{\\frac{3}{4}}$이다.\n따라서 나머지는\n$f(a^{\\frac{3}{4}})=(a^{\\frac{3}{4}})^3-9=a^{\\frac{9}{4}}-9=(a^{\\frac{3}{2}})^{\\frac{3}{2}}-9=9^{\\frac{3}{2}}-9=27-9=18$이다.\n정답은 ④이다.",
     "questionUid": "qid_v1_7cd38d3dd86705f32690c143d713b8da8bf3e77a94396a9929ae8bf7e693a500",
     "sourceQid": 18,
     "sourceArchiveFile": "exams/original/high/h2/1mid/19_강남여고_1학기_중간_고2_수학I.js",

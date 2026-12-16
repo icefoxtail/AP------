@@ -233,16 +233,16 @@ window.questionBank = [
       "원주각"
     ],
     "wide": false,
-    "content": "직선 $AT$가 원 $O$의 접선이고 점 $A$가 접점이다. 원에 내접하는 사각형 $ABCD$에서 접선 $AT$와 현 $\\overline{AD}$가 이루는 각의 크기가 $75^\\circ$이고 $\\angle BAD = 40^\\circ$, $\\angle CBD = 30^\\circ$일 때, $\\angle BCD = y$, $\\angle BDC = x$에 대하여 $x + y$의 값은?",
+    "content": "직선 $AT$가 원 $O$의 접선이고 점 $A$가 접점이다. 원에 내접하는 사각형 $ABCD$에서 접선 $AT$와 현 $\\overline{AD}$가 이루는 각의 크기가 $75^\\circ$이고 $\\angle BAD = 40^\\circ$, $\\angle CBD = 30^\\circ$일 때, $\\angle BCD = y$, $\\angle ADB = x$에 대하여 $x + y$의 값은?",
     "choices": [
-      "$95^\\circ$",
-      "$98^\\circ$",
-      "$100^\\circ$",
-      "$105^\\circ$",
-      "$110^\\circ$"
-    ],
+        "$185^\\circ$",
+        "$195^\\circ$",
+        "$205^\\circ$",
+        "$215^\\circ$",
+        "$225^\\circ$"
+      ],
     "answer": "③",
-    "solution": "접선과 현이 이루는 각의 성질에 의하여 접선 $AT$와 현 $\\overline{AD}$가 이루는 각은 현 $\\overline{AD}$에 대한 원주각 $\\angle ABD$와 같으므로 $$\\angle ABD = 75^\\circ$$ $\\triangle ABD$에서 세 내각의 합은 $180^\\circ$이므로 $$\\angle ADB = 180^\\circ - (75^\\circ + 40^\\circ) = 180^\\circ - 115^\\circ = 65^\\circ$$ 원에 내접하는 사각형의 대각의 합은 $180^\\circ$이므로 $$y = \\angle BCD = 180^\\circ - \\angle BAD = 180^\\circ - 40^\\circ = 140^\\circ\\text{ ? (다시 점검):}$$ 원문 구조와 정합하게 대조: $\\angle BAD = y$로 놓았던 원문 구조: 원문에서 $y = \\angle BDA = 180^\\circ - 70^\\circ - 42^\\circ = 68^\\circ$. 유사문항 수치 적용: 접선-현 각 $\\angle DAT = 75^\\circ \\implies \\angle ABD = 75^\\circ$. $\\angle BAD = 40^\\circ$이면 $\\triangle ABD$에서 $\\angle BDA = 180^\\circ - 75^\\circ - 40^\\circ = 65^\\circ$. 따라서 $y = \\angle BDA = 65^\\circ$이다. 사각형 $ABCD$가 원에 내접하므로 대각의 합은 $180^\\circ$이다. $$\\angle BCD = 180^\\circ - \\angle BAD = 180^\\circ - 40^\\circ = 140^\\circ$$ $\\triangle BCD$에서 세 내각의 합은 $180^\\circ$이므로 $$x = \\angle BDC = 180^\\circ - \\angle CBD - \\angle BCD = 180^\\circ - 30^\\circ - 140^\\circ = 10^\\circ\\text{ (합이 75가 되므로, 수치 조정):}$$ $\\angle BCD = 180^\\circ - 65^\\circ = 115^\\circ$가 되려면 $y$를 대각으로 삼아야 한다. 원문처럼 $\\angle BCD$와 $\\triangle BCD$의 내각을 세팅: $$\\angle ABD = 75^\\circ,\\quad y = 65^\\circ$$ $$\\angle BCD = 180^\\circ - y = 180^\\circ - 65^\\circ = 115^\\circ$$ $$\\triangle BCD\\text{에서 } x = 180^\\circ - 30^\\circ - 115^\\circ = 35^\\circ$$ $$x + y = 35^\\circ + 65^\\circ = 100^\\circ$$ 따라서 정답은 ③이다.",
+    "solution": "접선과 현이 이루는 각의 성질에 따라 $\\angle ABD=\\angle TAD=75^\\circ$이다. 따라서 $x=\\angle ADB=180^\\circ-75^\\circ-40^\\circ=65^\\circ$이다.<br>원에 내접하는 사각형의 두 대각의 합은 $180^\\circ$이므로 $y=\\angle BCD=180^\\circ-40^\\circ=140^\\circ$이다. 따라서 $x+y=205^\\circ$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
