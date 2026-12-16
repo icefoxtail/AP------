@@ -4,12 +4,12 @@
  *  - screens.<화면 키>: title(패널 제목), cards(하고 싶은 일 카드), tour(처음 들어온 학생에게 단추를 짚어 주는 걸음)
  *  - card: { title, lines: [세 줄 안팎], action: { label, targets: [{ sel: CSS 선택자, hint: 짚을 때 한 줄 }] }, image: { src, alt } (그림은 나중에) }
  *  - tour 걸음: { sel: CSS 선택자, text } — 화면에 그 요소가 없으면 그 걸음은 건너뛴다. 글 속 **굵게** 는 굵은 글씨.
- * 화면 키: 학생 포털이 body 에 적어 두는 data-student-view 값(login 들어가기, home 홈, omr-list 시험지 목록, omr-input 틀린 번호 체크, omr-result 제출 결과, omr-self-study 유사·오답 풀기).
+ * 화면 키: 학생 포털이 body 에 적어 두는 data-student-view 값(login 들어가기, home 홈, wrong-notebook 내 오답노트, omr-list 시험지 목록, omr-input 틀린 번호 체크, omr-result 제출 결과, omr-self-study 유사·오답 풀기).
  * 여기 없는 화면에서는 "?" 단추가 나타나지 않는다. 학생에게 쓰는 말이므로 쉬운 말로 쓴다.
  */
 (function (root) {
   "use strict";
-  var KEYS = { "login": 1, "home": 1, "omr-list": 1, "omr-input": 1, "omr-result": 1, "omr-self-study": 1 };
+  var KEYS = { "login": 1, "home": 1, "wrong-notebook": 1, "omr-list": 1, "omr-input": 1, "omr-result": 1, "omr-self-study": 1 };
   var def = {
     host: "student",
     resolveKey: function () {
@@ -79,7 +79,7 @@
             lines: [
               "제출한 시험지에 틀린 문제가 있으면 **내 시험지**에 **오답 다시 풀기**·**유사 문항 풀어보기**가 나와요.",
               "스스로 다시 풀고 정답·해설을 확인하세요.",
-              "틀린 문제는 **내 오답노트**에 모여요."
+              "**내 오답노트**에서 **공부 시작하기**를 누르면 원래 틀린 문제부터 복습해요."
             ],
             action: { label: "단추 보기", targets: [{ sel: '[data-portal-feature="exams"]', hint: "시험지 목록에서 다시 풀 수 있어요." }, { sel: '[data-portal-feature="wrong-notebook"]', hint: "틀린 문제를 모아 볼 수 있어요." }] }
           },
@@ -106,6 +106,40 @@
           { sel: "#student-portal-omr-home-section", text: "**최근 시험지**를 여기서 바로 이어 할 수 있어요." },
           { sel: '[data-portal-feature="wrong-notebook"]', text: "**내 오답노트**에서 틀린 문제를 모아 보고 선생님이 낸 **오답 클리닉**을 열어요." },
           { sel: '[data-portal-feature="planner"]', text: "**학습 플래너**에서 오늘의 계획과 공부 시간을 확인해요." }
+        ]
+      },
+      "wrong-notebook": {
+        title: "내 오답노트 사용법",
+        autoTour: false,
+        cards: [
+          {
+            title: "한 문제씩, 또는 여러 오답 함께",
+            lines: [
+              "시험 범위를 고르고 **공부 시작하기**를 누르세요. 중간에 멈췄다면 **이어서 공부하기**가 보여요.",
+              "한 문제부터 살펴보려면 문제 아래 **이 문제 집중 복습**을 눌러요.",
+              "선생님이 내준 문제는 **오답 클리닉**에서 따로 열어요."
+            ]
+          },
+          {
+            title: "풀이가 막히면",
+            lines: [
+              "**모르겠어요**를 누르면 정답이나 해설을 볼 수 있어요. **다시 풀기**를 눌러 한 번 더 풀어 보세요.",
+              "원래 문제를 맞히면 **다음 문제**로 비슷한 문항을 연습해요. 복습해도 시험 점수는 바뀌지 않아요."
+            ]
+          },
+          {
+            title: "다른 기기에서 이어 풀기",
+            lines: [
+              "다른 기기에서도 이어서 풀 수 있다는 표시가 뜨면 같은 계정으로 로그인해 보세요.",
+              "저장이 안 됐다면 연결을 확인하고 **저장 상태 다시 확인**을 눌러요.",
+              "오늘 복습을 마친 뒤에는 쉬어도 돼요. 더 풀고 싶으면 **추가 연습**을 누르세요."
+            ]
+          }
+        ],
+        tour: [
+          { sel: "[data-notebook-scope]", text: "**시험 범위**를 골라요." },
+          { sel: "[data-review-mode]", text: "한 문제에 집중하거나 여러 오답을 이어서 풀 수 있어요." },
+          { sel: "[data-review-start]", text: "여기서 **복습**을 시작해요." }
         ]
       },
       "omr-list": {

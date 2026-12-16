@@ -105,7 +105,7 @@ function harness() {
     homeIndex: null, latestStudentHomeRefresh: null,
     initialStudentRouteConsumed: false, omrData: null,
     omrDraft: null, omrDrafts: new Map(), omrIndex: null, omrRefresh: null, omrResultAssignmentId: '',
-    selfStudyAggregate: new Map(), wrongClinicDraft: null,
+    selfStudyAggregate: new Map(), wrongReviewJournal: null, wrongClinicDraft: null,
     materialWrongData: null, materialWrongDraft: null, materialWrongTargetId: '',
     $: element,
     document: { body: { dataset: {} }, getElementById: id => elements.get(id) || null,
@@ -207,9 +207,34 @@ test('a successful submission refreshes the home card without an exam list fetch
   assert.equal(h.calls.gets.length, 0);
 });
 
+test('unsubmitted or unavailable exams cannot open a study card or write review history', async () => {
+  const h = harness();
+  h.context.StudentSelfStudyView = { show() { assert.fail('unexpected study card'); } };
+  h.context.isOmrReviewAvailable = () => true;
+  await h.context.openSelfStudy('wrong', 'exam-A');
+  h.exams.get('exam-A').is_submitted = 1;
+  h.context.isOmrReviewAvailable = () => false;
+  await h.context.openSelfStudy('wrong', 'exam-A');
+  assert.equal(h.calls.gets.length, 0);
+  assert.equal(h.calls.posts.length, 0);
+  assert.equal(h.calls.toasts.length, 2);
+});
+
+test('a review action held only in memory blocks automatic PWA reload until acknowledged', () => {
+  const h = harness();
+  let unsafe = true;
+  h.context.wrongReviewJournal = { status: () => ({ unsafe }) };
+  assert.equal(h.context.hasUnfinishedStudentWork(), true);
+  unsafe = false;
+  assert.equal(h.context.hasUnfinishedStudentWork(), false);
+});
+
 test('managed self-study opens with the current submission and its current wrong questions', async () => {
   const h = harness();
-  h.exams.get('exam-A').grading_mode = 'actual100';
+  // Use a card that the student can actually open. Its old wrong list must
+  // be refreshed before the current actual100 grading scope is used.
+  Object.assign(h.exams.get('exam-A'), { grading_mode: 'actual100', is_submitted: 1, archive_file: 'exams/snapshot.js' });
+  h.context.isOmrReviewAvailable = exam => Boolean(exam.archive_file);
   const grade = { mode: 'actual100', state: 'submitted', round_no: 2, sid: 'ex-new', input_hash: 'hash-new' };
   let draft;
   let wrongIds;

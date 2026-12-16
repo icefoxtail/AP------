@@ -69,7 +69,7 @@ function readMetadataSnapshotScope(value) {
   }
 }
 
-function normalizeSourceFileForUid(value) {
+export function normalizeSourceFileForUid(value) {
   return String(value || '')
     .normalize('NFC')
     .replace(/\\/g, '/')

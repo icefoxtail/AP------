@@ -50,6 +50,7 @@ export const CANONICAL_JS_PATH = 'archive/archive2-canonical.js';
 const STUDENT_TYPE_INPUTS = Object.freeze([
   'archive/data/archive2-catalog.json', 'archive/data/archive2-canonical-input-manifest.json', CANONICAL_JS_PATH,
   'archive/archive2-core.js', 'archive/archive2-unified-units.js', 'archive/archive2-derive.js', 'apmath/js/clinic-recommendations.js',
+  'archive/data/generated-lite-consumer/v1/index.json', 'archive/problem-bank-meta.js',
 ]);
 
 // A shard whose records serialize to more than this many bytes (before compression) is split. Measured: the catalog's records

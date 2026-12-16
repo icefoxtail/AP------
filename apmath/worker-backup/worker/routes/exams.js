@@ -1,3 +1,4 @@
+import { teacherReview } from '../helpers/student-wrong-review.js';
 import { sha256hex } from '../helpers/admin-db.js';
 import { gradeSourceFile } from '../helpers/exam-grading-rubric.js';
 import { archiveDataFetcher } from '../helpers/archive-data-fetch.js';
@@ -3079,7 +3080,10 @@ export async function handleExams(request, env, teacher, path, url) {
             : { results: [] };
         const identityData = await loadClinicQuestionIdentityData(env, sessions.results || [], [assignment.id]);
         const exclusions = await loadClassAssignmentExclusions(env, [assignment.id]);
-        const selfStudy = await loadSelfStudyForAssignment(env, assignment.id, classId);
+        const [selfStudy, review] = await Promise.all([
+          loadSelfStudyForAssignment(env, assignment.id, classId),
+          teacherReview(env, currentTeacher, { classId, assignmentId: assignment.id }),
+        ]);
         return jsonResponse({
           success: true,
           students: students.results || [],
@@ -3091,6 +3095,8 @@ export async function handleExams(request, env, teacher, path, url) {
           exclusions,
           self_study: selfStudy.rows,
           self_study_available: selfStudy.available,
+          review: review.rows,
+          review_available: review.available,
           coverage: {
             complete: canQueryAssignmentSessions && recipientCoverage,
             scope: 'assignment',
@@ -3145,10 +3151,16 @@ export async function handleExams(request, env, teacher, path, url) {
       const exclusions = await loadClassAssignmentExclusions(env, dedupedAssignments.map(a => a.id));
       const identityData = await loadClinicQuestionIdentityData(env, sessions.results || []);
       // 시험 목록의 "자습 N명" 표시용. 반 하나를 한 번에 센다(시험마다 조회하지 않는다). 테이블이 없으면 필드를 싣지 않는다.
-      const selfStudyCounts = await loadSelfStudyStudentCountsForClass(env, classId);
-      const listedAssignments = selfStudyCounts.available
-        ? dedupedAssignments.map(a => ({ ...a, self_study_students: selfStudyCounts.counts[String(a.id)] || 0 }))
-        : dedupedAssignments;
+      const [selfStudyCounts, review] = await Promise.all([
+        loadSelfStudyStudentCountsForClass(env, classId),
+        teacherReview(env, currentTeacher, { classId, counts: true }),
+      ]);
+      const reviewCounts = new Map(review.rows.map(row => [row.assignment_id, row.students]));
+      const listedAssignments = dedupedAssignments.map(a => ({
+        ...a,
+        ...(selfStudyCounts.available ? { self_study_students: selfStudyCounts.counts[String(a.id)] || 0 } : {}),
+        ...(review.available ? { review_students: reviewCounts.get(a.id) || 0 } : {}),
+      }));
 
       return jsonResponse({
         success: true,

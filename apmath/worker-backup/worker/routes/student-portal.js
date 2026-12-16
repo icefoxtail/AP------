@@ -20,6 +20,7 @@ import { handleFigureReportPost, handleFigureReportsGet } from '../helpers/figur
 import { gradeCurrent, gradeError, gradingGuard, gradingPaper, gradingResponse, loadGradingCurrent,
   loadGradingItems, writeGrades } from '../helpers/exam-grading-store.js';
 import { examReadTables } from '../helpers/exam-grading-schema.js';
+import { appendReview, listReviewEvents, reviewEvents, reviewProtection, reviewScope } from '../helpers/student-wrong-review.js';
 
 import {
   SELF_STUDY_KINDS,
@@ -514,6 +515,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
     exams: exams.filter(exam => (exam.is_submitted || (exam.is_review_only && exam.has_historical_session)) &&
       (exam.wrong_ids === null || exam.wrong_ids.length > 0))
       .map(toWrongNotebookExam),
+    ...reviewProtection(exams),
     notebook_next_offset: assignmentRows.length > safeLimit ? notebookOffset + safeLimit : null
   };
 }
@@ -539,7 +541,9 @@ function toWrongNotebookExam(exam) {
     } catch (_) { /* The notebook can still show the known wrong positions. */ }
   }
   return { assignment_id, exam_title, exam_date, archive_file, grade_label, grade_mode: exam.grade_mode,
-    is_submitted, is_review_only, has_historical_session, wrong_ids, wrong_sources, has_snapshot };
+    is_submitted, is_review_only, has_historical_session, wrong_ids, wrong_sources, has_snapshot,
+    is_replaced: exam.is_replaced, is_excluded: exam.is_excluded, is_cancelled: exam.is_cancelled,
+    student_hidden: exam.student_hidden, session_id: exam.session_id, question_count: exam.question_count };
 }
 
 async function hasAllLegacyOmrItems(env, sessionId, studentId) {
@@ -952,6 +956,38 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
   }
   if (method === 'GET' && id === 'figure-reports') {
     return handleFigureReportsGet(request, env, teacher, url);
+  }
+
+  // 오답노트: 본인 인증 후 이번 제출의 실제 오답만. 선생님은 기존 화면에서 집계만 확인한다.
+  if (id === 'wrong-review' && (method === 'GET' || method === 'POST')) {
+    if (teacher) return jsonResponse({ ok: false, code: 'STUDENT_ONLY' }, 403);
+    const write = method === 'POST';
+    let body;
+    if (write) {
+      const raw = await request.text();
+      if (new TextEncoder().encode(raw).length > SELF_STUDY_MAX_BODY_BYTES)
+        return jsonResponse({ ok: false, code: 'REVIEW_BODY_LIMIT' }, 400);
+      try { body = JSON.parse(raw); } catch { /* invalid request below */ }
+      if (!body || typeof body !== 'object' || Array.isArray(body))
+        return jsonResponse({ ok: false, code: 'INVALID_REVIEW_REQUEST' }, 400);
+    }
+    const studentId = String((write ? body.student_id : url.searchParams.get('student_id')) || '').trim();
+    const token = write ? body.student_token : request.headers.get('X-Student-Token');
+    const verified = await verifyStudentPortalSession(env, studentId, token);
+    if (verified.error) return verified.error;
+    const assignmentId = String((write ? body.assignment_id : url.searchParams.get('assignment_id')) || '').trim();
+    const cursor = Number(url.searchParams.get('cursor') || 0);
+    const events = write && reviewEvents(body.events);
+    if ((write && (!assignmentId || !events)) || !Number.isSafeInteger(cursor) || cursor < 0)
+      return jsonResponse({ ok: false, code: 'INVALID_REVIEW_REQUEST' }, 400);
+    const scope = await reviewScope(env.DB);
+    if (!scope) return jsonResponse(selfStudyUnavailableBody());
+    if (!write) return jsonResponse(await listReviewEvents(env.DB, scope, studentId, assignmentId, cursor));
+    const assignment = await findStudentOwnAssignment(env, studentId, assignmentId);
+    if (!assignment) return jsonResponse({ ok: false, code: 'ASSIGNMENT_NOT_FOUND' }, 404);
+    const result = await appendReview(env, scope, assignment, studentId, body, events,
+      async () => (await loadStudentClassExamAssignments(env, studentId, 1, assignmentId))[0]);
+    return jsonResponse(result, result.status || 200);
   }
 
   // 자습 기록: 학생이 스스로 푼 "오답 다시 풀기"/"유사 문항" 결과. 원 시험 기록은 건드리지 않는다.

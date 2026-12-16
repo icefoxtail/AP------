@@ -48,7 +48,7 @@
           const binary = atob(raw.uids);
           bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
         } catch { continue; }
-        if (!bytes.length || bytes.length % 32 !== 0 || raw.orders.length !== 3 || raw.files.length !== 3) continue;
+        if (!bytes.length || bytes.length % 32 !== 0 || raw.orders.length < 3 || raw.files.length !== raw.orders.length) continue;
         const uids = [];
         for (let offset = 0; offset < bytes.length; offset += 32) {
           let hex = '';
@@ -71,7 +71,7 @@
           });
           const files = roundFiles.map((file, fileIndex) => ({ file, count: counts[fileIndex] }))
             .filter((row) => row.file.startsWith('similar/') && row.file.endsWith('.js') && !row.file.includes('..'));
-          if (Object.keys(sourceQuestions).length !== uids.length) return null;
+          if (files.length !== roundFiles.length || Object.keys(sourceQuestions).length !== uids.length) return null;
           return { round: index + 1, files, count: uids.length, sourceQuestions };
         });
         if (rounds.some((round) => !round)) continue;
@@ -100,7 +100,7 @@
           }
         }
         return { round, files, count: Number(entry?.count) || 0, sourceQuestions };
-      }).filter(entry => entry.round >= 1 && entry.round <= 3 && entry.files.length);
+      }).filter(entry => Number.isSafeInteger(entry.round) && entry.round >= 1 && entry.files.length);
       if (rounds.length) out[key] = { rounds: rounds.sort((a, b) => a.round - b.round) };
     }
     return out;
@@ -155,7 +155,7 @@
   }
 
   /** Card markup, or '' when this exam has no linked similar set. Condition for 정답·해설 equals the card's own review buttons. */
-  function renderEntry(exam, map, { baseUrl, returnTarget = '', escapeHtml = (v) => String(v) } = {}) {
+  function renderEntry(exam, map, { baseUrl, returnTarget = '', guarded = false, escapeHtml = (v) => String(v) } = {}) {
     const sourceKey = originalFileOf(exam?.archive_file);
     const isMixed = String(exam?.archive_file || '').startsWith('MIXED:');
     const mixedRows = (() => {
@@ -179,7 +179,7 @@
       const files = [...new Set(mixedRows.map(row => row.file))];
       if (!files.length) return [];
       const perFile = files.map(file => ({ file, rounds: roundsForSource(map, file) }));
-      return [1, 2, 3].map(roundNo => {
+      return perFile[0].rounds.map(({ round: roundNo }) => {
         const selected = mixedRows.filter(row => perFile.some(source => source.file === row.file &&
           source.rounds.find(group => group.round === roundNo)?.sourceQuestions?.[row.uid]));
         const sourceGroups = perFile.map(source => source.rounds.find(group => group.round === roundNo)).filter(Boolean);
@@ -194,9 +194,9 @@
       const numbered = sourceKey.startsWith('textbooks/') || mixed;
       const name = numbered ? `유사 ${group.round || index + 1}` : (sets.length > 1 ? `유사 ${index + 1}` : '유사문제');
       const chip = (mode, label, spoken, extraClass = '') => {
-        if (file && !mixed) return `<a class="similar-chip${extraClass}" href="${escapeHtml(buildUrl(file, mode, baseUrl, returnTarget))}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${name} ${spoken}`)}">${label}</a>`;
-        const handler = mixed ? 'openMixedSimilarRound' : 'openTextbookSimilarRound';
-        const source = mixed ? encodeURIComponent(String(exam?.assignment_id || '')) : encodeURIComponent(sourceKey);
+        if (!guarded && file && !mixed) return `<a class="similar-chip${extraClass}" href="${escapeHtml(buildUrl(file, mode, baseUrl, returnTarget))}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${name} ${spoken}`)}">${label}</a>`;
+        const handler = guarded ? 'openGuardedSimilarRound' : mixed ? 'openMixedSimilarRound' : 'openTextbookSimilarRound';
+        const source = encodeURIComponent(guarded || mixed ? String(exam?.assignment_id || '') : sourceKey).replace(/'/g, '%27');
         return `<button type="button" class="similar-chip${extraClass}" onclick="${handler}('${source}', ${Number(group.round || index + 1)}, '${mode}')" aria-label="${escapeHtml(`${name} ${spoken}`)}">${label}</button>`;
       };
       return `<div class="similar-set">${numbered || sets.length > 1 ? `<span class="similar-set-name">${escapeHtml(name)}</span>` : ''}${chip('exam', '풀어보기', '풀어보기', ' similar-open')}${chip('ans', '정답', '정답 보기')}${chip('sol', '해설', '해설 보기')}</div>`;
@@ -215,24 +215,31 @@
     </section>`;
   }
 
+  // The menu still accepts an empty map on failure. Practice needs to distinguish a retry from exhaustion.
+  const failures = new WeakMap();
+  const loadFailure = (map) => failures.get(map) || '';
+  function failedMap(map, kind) { failures.set(map, kind); return map; }
+
   /** Never throws: a failed, slow (time limit in student-fetch.js) or malformed download means "no similar entries". */
   async function load(fetchImpl, baseUrl) {
     try {
       const data = await Net.request(fetchImpl, new URL(MAP_PATH, baseUrl).href, { read: 'json' });
-      if (data?.version === 1 && data.hasTextbooks === true) {
+      if (data?.version !== 1 || !data.map || typeof data.map !== 'object') return failedMap(Object.create(null), 'map');
+      if (data.hasTextbooks === true) {
         try {
           const url = new URL('../../archive/data/textbook-similar-links-v1.json', baseUrl);
           const books = await Net.request(fetchImpl, url.href, { read: 'json' });
-          if (books?.version === 1) return normalizeMap({ ...data, textbookMap: books.textbookMap });
+          if (books?.version === 1 && books.textbookMap && typeof books.textbookMap === 'object') return normalizeMap({ ...data, textbookMap: books.textbookMap });
         } catch {
           // A missing textbook file must leave existing past-exam links usable.
         }
+        return failedMap(normalizeMap(data), 'textbooks');
       }
       return normalizeMap(data);
     } catch {
-      return Object.create(null);
+      return failedMap(Object.create(null), 'map');
     }
   }
 
-  return { originalFileOf, normalizeTable, normalizeTextbookTable, normalizeMap, setsForSource, roundsForSource, setsFor, buildUrl, renderEntry, load, MAP_PATH };
+  return { originalFileOf, normalizeTable, normalizeTextbookTable, normalizeMap, setsForSource, roundsForSource, setsFor, buildUrl, renderEntry, load, loadFailure, MAP_PATH };
 });

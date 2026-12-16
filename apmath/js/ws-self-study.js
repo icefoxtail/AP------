@@ -9,7 +9,7 @@
  *   { student_id, assignment_id, kind, total, correct, wrong, updated_at, completed_at, items? }
  *   items 원소 = { k, u, src, r: 'c'|'w'|'u'|null, why: 'calc'|'misread'|'concept'|'method'|'guess'|null, n, t }
  *   반 단위 시험 조회(by-class의 assignment 분기)는 items가 있고, 학생 상세(detail-data)는 집계 숫자만 있다.
- * self_study_available이 true가 아니면(기능 꺼짐·옛 응답·필드 없음) 아무것도 그리지 않는다.
+ * self_study_available과 review_available은 별개다. 꺼진 기록이나 조회하지 못한 기록은 판정하지 않는다.
  */
 (function (root, factory) {
     const api = factory();
@@ -176,7 +176,7 @@
      * 시험 상세의 자습 칸. summary가 null(기능 꺼짐·필드 없음)이면 빈 문자열.
      * 기록 0건: 풀 거리가 있는 학생(오답 있음)이 있을 때만 옅은 한 줄, 없으면 아무것도 그리지 않는다.
      */
-    function renderClassHtml(summary, { esc = defaultEsc, open = false } = {}) {
+    function renderClassHtml(summary, { esc = defaultEsc, open = false, alongsideReview = false } = {}) {
         if (!summary) return '';
         if (!summary.hasRecords) {
             return summary.targetCount > 0 ? '<div class="wsx-ss wsx-ss--empty">자습 기록 없음</div>' : '';
@@ -184,7 +184,7 @@
         const sections = [];
         if (summary.notDone.length) {
             sections.push(`<div class="wsx-ss__sec">
-                <div class="wsx-ss__h">아직 안 푼 학생 <span class="wsx-ss__sub">${summary.notDone.length}명</span></div>
+                <div class="wsx-ss__h">${alongsideReview ? '기존 자습 기록이 없는 학생' : '아직 안 푼 학생'} <span class="wsx-ss__sub">${summary.notDone.length}명</span></div>
                 <div class="wsx-ss__names">${summary.notDone.map(name => `<span class="wsx-ss__name">${esc(name)}</span>`).join('')}</div>
             </div>`);
         }
@@ -203,7 +203,7 @@
             </div>`);
         }
         return `<details class="wsx-ss"${open ? ' open' : ''} ontoggle="wsxSelfStudyToggle(this)">
-            <summary class="wsx-ss__summary"><span class="wsx-ss__tag">자습</span><span class="wsx-ss__line">${esc(summaryLine(summary))}</span></summary>
+            <summary class="wsx-ss__summary"><span class="wsx-ss__tag">${alongsideReview ? '기존 자습' : '자습'}</span><span class="wsx-ss__line">${esc(summaryLine(summary))}</span></summary>
             <div class="wsx-ss__body">${sections.join('')}</div>
         </details>`;
     }
@@ -259,10 +259,10 @@
     }
 
     /** 목록 응답(assignments)이 알려 주는 그 시험의 자습 인원: 숫자면 그 값, 필드가 없으면 null(모름). */
-    function listCount(assignments, assignmentId) {
+    function listCount(assignments, assignmentId, field = 'self_study_students') {
         const id = text(assignmentId);
         const row = (Array.isArray(assignments) ? assignments : []).find(a => a && text(a.id) === id);
-        const n = row ? row.self_study_students : undefined;
+        const n = row ? row[field] : undefined;
         return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
     }
 
@@ -273,7 +273,11 @@
     function planLoad(ids, assignments) {
         const fetch = [];
         const empty = [];
-        (Array.isArray(ids) ? ids : []).forEach(id => { (listCount(assignments, id) === 0 ? empty : fetch).push(id); });
+        (Array.isArray(ids) ? ids : []).forEach(id => {
+            const noStudy = listCount(assignments, id) === 0;
+            const reviewCount = listCount(assignments, id, 'review_students');
+            (noStudy && !reviewCount ? empty : fetch).push(id);
+        });
         return { fetch, empty };
     }
 
@@ -282,5 +286,109 @@
         return line ? `<span class="ap-ss-line__text">${esc(line)}</span>` : '';
     }
 
-    return { WHY_LABELS, KIND_LABELS, setStats, sourceNo, summarizeClass, summaryLine, renderClassHtml, renderBadgeHtml, studentExamLine, renderStudentLineHtml, topWhy, examListBadgeText, listCount, planLoad };
+    // 자동 오답 학습은 기존 자습 세트·공식 시험 점수와 합산하지 않는다.
+    // 한 오답의 원본은 여러 번 맞혀도 한 번만 재해결, 연습 문항은 시도별로 표시한다.
+    const PRACTICE_KINDS = { direct: '유사문항', tpl: '같은 풀이', pt: '같은 유형', fresh: '새 문항 첫 시도' };
+    const REVIEW_NOTICE = '학생 자습 기록 · 시험 성적과 별개';
+    function needsReviewTypes(items) {
+        return Array.isArray(items) && items.some(row => row && (row.pt || row.tpl) && (num(row.wrong_count) || num(row.unknown_count)));
+    }
+    function reviewProgress({ sid, session, wrongs, available, review, concept, typeLabel } = {}) {
+        if (available !== true || !Array.isArray(review) || !session?.assignment_id || !session.id || !sid ||
+            session.scoring_status === 'provisional' || num(session.missing_count) ||
+            text(session.student_id) !== text(sid)) return null;
+        const nos = [...new Set((Array.isArray(wrongs) ? wrongs : []).map(Number)
+            .filter(n => Number.isSafeInteger(n) && n > 0))].sort((a, b) => a - b);
+        if (!nos.length) return null;
+        const byNo = new Map();
+        for (const item of review) {
+            if (!item || text(item.student_id) !== text(sid) || text(item.assignment_id) !== text(session.assignment_id) ||
+                (item.session_id && text(item.session_id) !== text(session.id))) continue;
+            const no = Number(item.original_no);
+            if (!nos.includes(no)) continue;
+            // 응시가 식별되지 않거나 같은 원본에 두 집계가 있으면 덧셈도 임의 선택도 하지 않는다.
+            byNo.set(no, !item.session_id || byNo.has(no) ? null : item);
+        }
+        const result = { total: nos.length, unstarted: [], recovered: [], repeated: [], guidance: [],
+            unknown: 0, unconfirmed: [], practice: {}, practiced: 0 };
+        for (const no of nos) {
+            const item = byNo.get(no);
+            if (item === null) { result.unconfirmed.push(no); continue; }
+            const attempts = num(item?.original_attempts) + num(item?.practice_attempts);
+            if (!attempts) { result.unstarted.push(no); continue; }
+            result.practiced++;
+            if (num(item.original_correct) && num(item.original_attempts)) result.recovered.push(no);
+            result.unknown += num(item.unknown_count);
+            const wrong = Math.min(num(item.wrong_count), attempts - num(item.unknown_count) -
+                num(item.original_correct) - num(item.practice_correct));
+            if (wrong >= 2) result.repeated.push(no);
+            // 학생이 직접 표시한 '모름'도 지도 참고는 가능하지만 오답은 아니다.
+            if ((wrong > 0 && item.last_outcome === 'wrong') || (wrong >= 2 && !item.last_outcome) ||
+                (num(item.unknown_count) && item.last_outcome === 'unknown')) {
+                const label = concept?.(session, no)?.label;
+                // PT/TPL은 연습 후보의 힌트다. 등록 사전으로 확인한 한글명만 참고로 보여 준다.
+                const hint = (item.pt || item.tpl) && typeLabel?.({ pt: item.pt, tpl: item.tpl });
+                const reason = WHY_ORDER.includes(item.last_reason) ? WHY_LABELS[item.last_reason] : '';
+                const type = hint && hint !== '유형 미분류' && hint !== label ? `연습 유형 참고: ${hint}` : '';
+                result.guidance.push([`${no}번`, label, reason, type, !label && !type && '유형 확인 필요'].filter(Boolean).join(' '));
+            }
+            const kinds = Object.keys(PRACTICE_KINDS);
+            // Older responses can supply the combined practice count without a breakdown.
+            if (!kinds.some(k => k !== 'fresh' && num(item[k + '_attempts']))) kinds.push('practice');
+            for (const kind of kinds) {
+                const tried = num(item[kind + '_attempts']);
+                if (!tried) continue;
+                const pair = result.practice[kind] ||= { attempts: 0, correct: 0 };
+                pair.attempts += tried;
+                pair.correct += Math.min(num(item[kind + '_correct']), tried);
+            }
+        }
+        return result;
+    }
+
+    function renderReviewLineHtml(progress, { esc = defaultEsc, student = false } = {}) {
+        if (!progress) return '';
+        const numbers = list => list.map(no => no + '번').join(', ');
+        const parts = [];
+        if (progress.unstarted.length) parts.push('미학습 ' + numbers(progress.unstarted));
+        if (progress.recovered.length) parts.push('원본 재해결 ' + numbers(progress.recovered));
+        else if (progress.practiced) parts.push('원본 재해결 없음');
+        for (const [kind, pair] of Object.entries(progress.practice)) {
+            parts.push(`${PRACTICE_KINDS[kind] || '연습 문항'} ${pair.attempts}회 중 ${pair.correct}회 정답`);
+        }
+        if (progress.repeated.length) parts.push('반복 오답 ' + numbers(progress.repeated));
+        if (progress.unknown) parts.push(`모름 ${progress.unknown}회(오답 제외)`);
+        if (progress.unconfirmed.length) parts.push('확인 필요 ' + numbers(progress.unconfirmed));
+        const help = progress.guidance.length ? `<div>추가 지도 · ${esc(progress.guidance.join(' · '))}</div>` : '';
+        return `<div class="ap-ss-line__text" ${student ? 'data-review-student' : 'data-review-row'}>
+            ${student ? `<div>${REVIEW_NOTICE}</div>` : ''}<div>${esc(parts.join(' · '))}</div>${help}</div>`;
+    }
+
+    function summarizeReviewClass(rows, loaded, concept, typeLabel) {
+        const byStudent = new Map();
+        for (const row of Array.isArray(rows) ? rows : []) {
+            if (row.pending || row.provisional || (row.current && (row.current.state !== 'submitted' || num(row.current.missing_count)))) continue;
+            const entry = loaded?.[row.session?.assignment_id];
+            const progress = reviewProgress({ sid: row.sid, session: row.session, wrongs: row.wrongs,
+                available: entry?.reviewAvailable, review: entry?.review, concept, typeLabel });
+            if (progress) byStudent.set(text(row.sid), progress);
+        }
+        return byStudent;
+    }
+
+    function renderReviewClassHtml(byStudent) {
+        if (!byStudent?.size) return '';
+        const rows = [...byStudent.values()];
+        const count = key => rows.filter(p => p[key].length > 0).length;
+        const direct = rows.reduce((sum, p) => sum + (p.practice.direct?.correct || 0), 0);
+        const attempts = rows.reduce((sum, p) => sum + (p.practice.direct?.attempts || 0), 0);
+        const line = [`미학습 문항 있음 ${count('unstarted')}명`, `원본 재해결 ${count('recovered')}명`,
+            attempts && `유사문항 ${attempts}회 중 ${direct}회 정답`, `반복 오답 ${count('repeated')}명`, `추가 지도 ${count('guidance')}명`];
+        return `<section class="wsx-ss" data-review-class><div class="wsx-ss__body">
+            <div class="wsx-ss__sec"><div class="wsx-ss__h">오답 학습 <span class="wsx-ss__sub">${REVIEW_NOTICE}</span></div>
+            <div class="wsx-ss__line">${line.filter(Boolean).join(' · ')}</div></div></div></section>`;
+    }
+
+    return { WHY_LABELS, KIND_LABELS, setStats, sourceNo, summarizeClass, summaryLine, renderClassHtml, renderBadgeHtml, studentExamLine, renderStudentLineHtml, topWhy, examListBadgeText, listCount, planLoad,
+        reviewProgress, summarizeReviewClass, renderReviewLineHtml, renderReviewClassHtml, needsReviewTypes };
 });

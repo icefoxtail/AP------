@@ -3,14 +3,14 @@
    shows the result through StudentSelfStudyView.show() - this file only decides WHICH questions.
 
    Rules (decided by the academy director):
-   - Source: the past exam's or textbook source's similar paper(s) from the small build-time map (similar-link.js). Only those 1-3 exam
+   - Source: the past exam's or textbook source's similar paper(s) from the small build-time map (similar-link.js). Only the selected exam
      JS files are downloaded, never a catalog.
    - A similar paper is used only when its question count equals the past exam's; otherwise it is not used at all.
    - Number N of the past exam <-> number N of the similar paper. A similar question that names its source
      (sourceQuestionNo = the past exam's number, sourceQid = the past exam's question id) is matched by that name instead,
      so a past exam whose ids skip a number (…20, 22, 23) still pairs correctly.
    - A similar question without an answer is never offered. Nothing is invented: a wrong question without a match
-     simply has no similar card. At most 2 similar questions per wrong question (유사1 first).
+     simply has no similar card. The legacy card page shows two; self-study-recommend.js can continue through all registered rounds.
    - A frozen MIXED paper is only eligible for question-level textbook matches whose frozen source file and UID
      are both present and whose generated question names that exact source UID. No full MIXED paper is exposed. */
 (function (root, factory) {
@@ -43,7 +43,7 @@
       const raw = String(question.sourceQid).trim();
       return { kind: 'qid', raw, n: digitsOf(raw) };
     }
-    if (question?.sourceQuestionNo !== undefined && question.sourceQuestionNo !== null) return { kind: 'no', n: digitsOf(question.sourceQuestionNo) };
+    if (question?.sourceQuestionNo !== undefined && question.sourceQuestionNo !== null) return { kind: 'no', raw: String(question.sourceQuestionNo).trim(), n: digitsOf(question.sourceQuestionNo) };
     return null;
   }
 
@@ -59,17 +59,39 @@
     });
     if (uidMatches.length === 1) return uidMatches[0];
     if (uidMatches.length > 1) return null;
-    const named = similarQuestions.find(question => {
+    // Legacy paper sets use *either* numeric source IDs or ordinal numbers,
+    // sometimes for two rounds of the same exam. Resolve the convention from
+    // the complete bijection, not by guessing when an original ID is skipped.
+    const numeric = similarQuestions.map(sourceMark);
+    const printed = q => String(q?.sourceQuestionNo ?? q?.id ?? '').trim();
+    const allNos = numeric.every(mark => mark?.kind === 'no');
+    if (allNos) {
+      // "서술형 1" is a label, not another alias for the multiple-choice 1.
+      const labels = new Set(numeric.map(mark => mark.raw));
+      if (labels.size !== originalQuestions.length) return null;
+      const actual = originalQuestions.map(printed);
+      if (new Set(actual).size === actual.length && actual.every(label => labels.has(label))) {
+        return similarQuestions[numeric.findIndex(mark => mark.raw === printed(original))] || null;
+      }
+    }
+    if (numeric.length && numeric.every(mark => mark?.kind === (allNos ? 'no' : 'qid') && /^\d+$/.test(mark.raw))) {
+      const ids = originalQuestions.map(q => digitsOf(q.id));
+      const values = new Set(numeric.map(mark => mark.n));
+      if (values.size !== originalQuestions.length) return null;
+      const byPosition = ids.every((_, i) => values.has(i + 1));
+      const byId = new Set(ids).size === ids.length && ids.every(id => values.has(id));
+      if ((!byPosition && !byId) || (byPosition && byId && originalId !== n)) return null;
+      const sought = byPosition ? n : originalId;
+      return similarQuestions[numeric.findIndex(mark => mark.n === sought)] || null;
+    }
+    const named = similarQuestions.filter(question => {
       const mark = sourceMark(question);
       if (!mark || mark.kind === 'uid') return false;
-      if (mark.kind === 'no') {
-        const originalNo = digitsOf(original.sourceQuestionNo);
-        return mark.n === (Number.isNaN(originalNo) ? originalId : originalNo);
-      }
-      if (/^\d+$/.test(mark.raw || '')) return mark.n === n; // builder-verified sourceQid is the source array ordinal
+      if (mark.kind === 'no') return mark.raw === printed(original);
+      if (/^\d+$/.test(mark.raw || '')) return mark.n === n && (Number.isNaN(originalId) || originalId === n);
       return mark.n === (Number.isNaN(originalId) ? n : originalId); // legacy q05-style source ids
     });
-    if (named) return named;
+    if (named.length) return named.length === 1 ? named[0] : null;
     const positional = similarQuestions[n - 1];
     return positional && !sourceMark(positional) ? positional : null;
   }
@@ -122,13 +144,16 @@
     return mixedSources(exam, map, link, wrongIds).length > 0;
   }
 
-  /** The similar papers to download: right count, 유사1 before 유사2, at most 2. */
-  function usableSets(exam, map, link) {
+  /** Every registered full paper, in source order. The page size is not an eligibility rule. */
+  function registeredSets(exam, map, link) {
     const count = Number(exam?.question_count) || 0;
     return (link?.setsFor?.(map, exam) || [])
       .filter(set => Number(set.count) === count)
-      .sort((a, b) => similarRound(a.file) - similarRound(b.file) || String(a.file).localeCompare(String(b.file), 'ko', { numeric: true }))
-      .slice(0, PAST_MAX_PER_QUESTION);
+      .sort((a, b) => similarRound(a.file) - similarRound(b.file) || String(a.file).localeCompare(String(b.file), 'ko', { numeric: true }));
+  }
+
+  function usableSets(exam, map, link) {
+    return registeredSets(exam, map, link).slice(0, PAST_MAX_PER_QUESTION);
   }
 
   function similarRound(file) {
@@ -353,6 +378,6 @@
   }
 
   return { digitsOf, sourceUidOf, sourceMark, matchQuestion, textbookSource, frozenQuestions, mixedSources,
-    canOffer, canOfferMixed, usableSets, similarRound, buildSimilarSet, loadSimilarSets,
+    canOffer, canOfferMixed, registeredSets, usableSets, similarRound, buildSimilarSet, loadSimilarSets,
     loadTextbookSimilarSets, loadMixedSimilarSets, buildMixedSimilarSet, MAX_PER_QUESTION };
 });

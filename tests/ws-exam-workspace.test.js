@@ -631,3 +631,33 @@ test('legacy session with one unambiguous assignment remains editable under that
   assert.equal(wsx(ctx).newForm,null);assert.equal(wsx(ctx).panel.sessionId,'OLD');
   await ctx.wsxSavePanel(false);assert.equal(log.patch.at(-1).payload.session_id,'OLD');
 });
+
+test('반별 시험 결과: 기존 자습과 독립적으로 오답 학습을 조회하고 수동 클리닉과 함께 표시한다', async () => {
+    const { ctx, log } = makeApp();
+    ctx.WsSelfStudy = require('../apmath/js/ws-self-study.js');
+    ctx.openClinicForStudentExam = () => { throw new Error('조회만으로 클리닉 실행 금지'); };
+    const get = ctx.api.get;
+    ctx.api.get = async url => {
+        const res = await get(url);
+        if (url.endsWith('&assignment=a1')) return { ...res, self_study_available: false, review_available: true,
+            review: [{ assignment_id: 'a1', student_id: 's1', session_id: 'sess-1', original_no: 3, original_attempts: 1,
+                original_correct: 1, practice_attempts: 2, direct_attempts: 2, direct_correct: 1, practice_correct: 1, wrong_count: 1 }] };
+        if (url === 'exam-sessions/by-class?class=c1') {
+            res.assignments[0].self_study_students = 0;
+            res.assignments[0].review_students = 1;
+        }
+        return res;
+    };
+    await ctx.openExamWorkspace('c1');
+    await new Promise(resolve => setImmediate(resolve));
+    const html = lastHtml(log);
+    assert.equal(log.get.filter(url => url.endsWith('&assignment=a1')).length, 1);
+    assert.match(html, /오답 학습 1명/);
+    assert.match(html, /data-review-class/);
+    assert.match(html, /data-review-row/);
+    assert.match(html, /미학습 9번 · 원본 재해결 3번 · 유사문항 2회 중 1회 정답/);
+    assert.match(html, /오답 클리닉/);
+    assert.doesNotMatch(html, /자습 기록 없음/);
+    assert.equal(log.patch.length + log.post.length + log.delete.length, 0);
+    assert.equal(ctx.state.db.exam_sessions[0].score, 90);
+});

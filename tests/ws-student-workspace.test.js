@@ -277,3 +277,44 @@ test('review fixes: no window.X assignment look-alikes, save for another student
     assert.match(ctx.wsHistoryHtml('s1'), /data-ws-history="status" open/);
     assert.doesNotMatch(ctx.wsHistoryHtml('s2'), / open /, 'another student opens collapsed');
 });
+
+test('학생 상세: 늦은 복습 응답은 해당 응시의 자습 줄만 채우고, 다른 학생과 수동 클리닉 선택은 건드리지 않는다', async () => {
+    const line = { innerHTML: '', getAttribute: key => key === 'data-ss-session' ? 'session-1' : 'a1' };
+    const calls = [];
+    const session = { id: 'session-1', assignment_id: 'a1', student_id: 's1', score: 80 };
+    const ctx = {
+        WsSelfStudy: require('../apmath/js/ws-self-study.js'),
+        document: { querySelectorAll: selector => {
+            assert.equal(selector, '[data-ss-assignment]', '수동 클리닉 체크박스는 다시 그리거나 변경하지 않는다');
+            return [line];
+        } },
+        state: { ui: { currentStudentDetailId: 's1' }, db: {
+            exam_sessions: [session], wrong_answers: [{ session_id: 'session-1', question_id: '9' }, { session_id: 'session-1', question_id: '3' }]
+        } },
+        api: { get: async url => {
+            calls.push(url);
+            return { success: true, self_study_available: true, self_study: [{ assignment_id: 'a1', kind: 'wrong', correct: 1, wrong: 0 }],
+                review_available: true, review: [{ assignment_id: 'a1', student_id: 's1', session_id: 'session-1',
+                    original_no: 3, original_attempts: 1, original_correct: 1 }] };
+        } },
+        apmsStudentDetailEsc: value => String(value)
+    };
+    vm.createContext(ctx);
+    vm.runInContext([
+        slice(student, 'function ensureStudentDetailLazyUiState()', 'function getStudentDetailLazyRows('),
+        slice(student, 'async function ensureStudentDetailLazyData(', 'function mergeStudentRows('),
+        slice(student, 'function studentSelfStudyLineHtml(', 'function openStudentReportOutputFromDetail('),
+        slice(student, 'function getStudentWrongRowsForSession(', 'function readStudentExamClinicPicks(')
+    ].join('\n'), ctx);
+    await ctx.ensureStudentDetailLazyData('s1', { refresh: false });
+    assert.deepEqual(calls, ['students/s1/detail-data']);
+    assert.match(line.innerHTML, /data-review-student/);
+    assert.match(line.innerHTML, /미학습 9번 · 원본 재해결 3번/);
+    assert.match(line.innerHTML, /오답 다시 풀기 1문항 중 1개 맞음/);
+    assert.equal(session.score, 80);
+    ctx.state.ui.currentStudentDetailId = 's2';
+    line.innerHTML = '다른 학생 화면';
+    ctx.paintStudentSelfStudyLines('s1');
+    assert.equal(line.innerHTML, '다른 학생 화면');
+    assert.equal(ctx.studentSelfStudyLineHtml('s1', 'other', session, [{ question_id: 3 }]), '');
+});
