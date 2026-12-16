@@ -1190,6 +1190,24 @@ def extract_qcount_from_js(filepath):
     return max(0, count - len(removed_ids))
 
 
+def has_explicit_question_count(filepath, count):
+    """Only a complete literal bank with distinct registered-format UIDs proves a count."""
+    text = read_text_file(filepath)
+    match = re.search(r"\bwindow\.questionBank\s*=\s*", text)
+    if not match or not count:
+        return False
+    try:
+        bank, end = json.JSONDecoder().raw_decode(text, match.end())
+    except ValueError:
+        return False
+    if not isinstance(bank, list) or len(bank) != count or text[end:].strip() not in ("", ";"):
+        return False
+    uids = [q.get("questionUid") for q in bank if isinstance(q, dict)]
+    return (len(uids) == count
+            and all(isinstance(uid, str) and re.fullmatch(r"qid_v1_[a-f0-9]{64}", uid) for uid in uids)
+            and len(set(uids)) == count)
+
+
 def has_runtime_question_filter(filepath):
     try:
         text = read_text_file(filepath)
@@ -1880,6 +1898,8 @@ def build_engine_db():
     qcount_failed = []
     range_failed = []
     runtime_qcount_files = set()
+    config = archive_dir.parent / ".archive-meta-register" / "auto" / "config.json"
+    enrolled = set(json.loads(read_text_file(config)).get("explicitQuestionUidEnrollments", [])) if config.is_file() else set()
 
     parsed_meta_map = {}
     textbook_manifest = load_textbook_manifest(archive_dir)
@@ -1932,7 +1952,10 @@ def build_engine_db():
         filepath = file_info["abs_path"]
         qcount = extract_qcount_from_js(filepath)
         meta["qCount"] = qcount
-        if has_runtime_question_filter(filepath):
+        # Enrolled exams can legitimately gain questions while keeping old student links.
+        if has_runtime_question_filter(filepath) or (
+            rel_path in enrolled and has_explicit_question_count(filepath, qcount)
+        ):
             runtime_qcount_files.add(rel_path)
 
         if qcount == 0:
