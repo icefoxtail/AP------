@@ -1,5 +1,5 @@
 window.examTitle = "23_여수여고_1학기_기말_고2_확률과통계";
-window.examDisplayTitle = "23 여수여고 1학기 기말 고2 확률과통계 (교정본)";
+window.examDisplayTitle = "23 여수여고 1학기 기말 고2 확률과통계";
 window.examMeta = {
   "stem": "23_여수여고_1학기_기말_고2_확률과통계",
   "sourceType": "ORIGINAL",

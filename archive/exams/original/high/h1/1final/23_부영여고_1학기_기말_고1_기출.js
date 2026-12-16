@@ -1,5 +1,5 @@
 window.examTitle = "23_부영여고_1학기_기말_고1_기출";
-window.examDisplayTitle = "23 부영여고 1학기 기말 고1 기출 (교정본)";
+window.examDisplayTitle = "23 부영여고 1학기 기말 고1 기출";
 window.examMeta = {
   "stem": "23_부영여고_1학기_기말_고1_기출",
   "sourceType": "ORIGINAL",

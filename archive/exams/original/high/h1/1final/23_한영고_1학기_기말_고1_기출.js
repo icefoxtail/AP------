@@ -1,5 +1,5 @@
 window.examTitle = "23_한영고_1학기_기말_고1_기출";
-window.examDisplayTitle = "23 한영고 1학기 기말 고1 기출 (교정본)";
+window.examDisplayTitle = "23 한영고 1학기 기말 고1 기출";
 window.examMeta = {
   "stem": "23_한영고_1학기_기말_고1_기출",
   "sourceType": "ORIGINAL",

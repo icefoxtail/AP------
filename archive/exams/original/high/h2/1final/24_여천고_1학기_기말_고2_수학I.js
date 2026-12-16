@@ -1,5 +1,5 @@
 window.examTitle = "24_여천고_1학기_기말_고2_수학I";
-window.examDisplayTitle = "24 여천고 1학기 기말 고2 수학I (교정본)";
+window.examDisplayTitle = "24 여천고 1학기 기말 고2 수학I";
 window.examMeta = {
   "stem": "24_여천고_1학기_기말_고2_수학I",
   "sourceType": "ORIGINAL",
@@ -452,7 +452,7 @@ window.questionBank = [
   {
     "id": 17,
     "questionType": "객관식",
-    "content": "[조건 보완 · 원본과 다름] 첫째항이 모두 2인 두 등차수열 $\\left\\{ a_n\\right\\},\\left\\{ b_n\\right\\}$의 공차는 각각 5,7 이다. 다음 조건을 만족시키는 자연수 $k$를 작은 순서대로 $k_1,k_2,\\cdots,k_m$이라 할 때, $b_{k_1}+b_{k_2}+\\cdots+b_{k_m}$의 값은? [4.8점]<br>조건　$1\\le k\\le50$이고 $b_k$가 수열 $\\{a_n\\}$의 항이다.",
+    "content": "첫째항이 모두 2인 두 등차수열 $\\left\\{ a_n\\right\\},\\left\\{ b_n\\right\\}$의 공차는 각각 5,7 이다. 다음 조건을 만족시키는 자연수 $k$를 작은 순서대로 $k_1,k_2,\\cdots,k_m$이라 할 때, $b_{k_1}+b_{k_2}+\\cdots+b_{k_m}$의 값은? [4.8점]<br>조건　$1\\le k\\le50$이고 $b_k$가 수열 $\\{a_n\\}$의 항이다.",
     "choices": [
       "1525",
       "1560",

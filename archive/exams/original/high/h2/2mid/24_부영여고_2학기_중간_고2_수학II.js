@@ -1,5 +1,5 @@
 window.examTitle = "24_부영여고_2학기_중간_고2_수학II";
-window.examDisplayTitle = "24 부영여고 2학기 중간 고2 수학II (교정본)";
+window.examDisplayTitle = "24 부영여고 2학기 중간 고2 수학II";
 window.examMeta = {
   "stem": "24_부영여고_2학기_중간_고2_수학II",
   "sourceType": "ORIGINAL",

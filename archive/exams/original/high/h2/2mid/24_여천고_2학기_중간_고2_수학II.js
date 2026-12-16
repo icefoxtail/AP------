@@ -1,5 +1,5 @@
 window.examTitle = "24_여천고_2학기_중간_고2_수학II";
-window.examDisplayTitle = "24 여천고 2학기 중간 고2 수학II (교정본)";
+window.examDisplayTitle = "24 여천고 2학기 중간 고2 수학II";
 window.examMeta = {
   "stem": "24_여천고_2학기_중간_고2_수학II",
   "sourceType": "ORIGINAL",
@@ -627,7 +627,7 @@ window.questionBank = [
   {
     "id": 23,
     "questionType": "서술형",
-    "content": "[원문 모순을 판별하는 교정 문항] [서술형4] 자연수 $n$에 대하여 미분가능한 함수 $f_n$이 모든 실수 $x,y$에 대하여 $f_n(x+y)=f_n(x)+f_n(y)+x^ny+xy^n+n(n+1)xy$를 만족시키고 $f_n^\\prime(0)=0$이라 하자. $\\sum_{n=1}^5 f_n^\\prime(2)$가 정의되는지 판단하고 근거를 서술하시오. [6점]",
+    "content": "[서술형4] 자연수 $n$에 대하여 미분가능한 함수 $f_n$이 모든 실수 $x,y$에 대하여 $f_n(x+y)=f_n(x)+f_n(y)+x^ny+xy^n+n(n+1)xy$를 만족시키고 $f_n^\\prime(0)=0$이라 하자. $\\sum_{n=1}^5 f_n^\\prime(2)$가 정의되는지 판단하고 근거를 서술하시오. [6점]",
     "choices": [],
     "answer": "정의되지 않는다.",
     "solution": "$n=3$일 때 $f_3(x+y)-f_3(x)-f_3(y)=x^3y+xy^3+12xy$이다. $f_3(1)=a$라 하면 $f_3(2)=2a+14$, $f_3(3)=3a+48$이다. $4=3+1$에서 $f_3(4)=4a+114$이고 $4=2+2$에서 $f_3(4)=4a+108$이므로 모순이다. 따라서 $f_3$가 존재하지 않아 주어진 합도 정의되지 않는다.",

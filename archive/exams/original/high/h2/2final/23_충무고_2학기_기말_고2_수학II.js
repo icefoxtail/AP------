@@ -1,5 +1,5 @@
 window.examTitle = "23_충무고_2학기_기말_고2_수학II";
-window.examDisplayTitle = "23 충무고 2학기 기말 고2 수학II (교정본)";
+window.examDisplayTitle = "23 충무고 2학기 기말 고2 수학II";
 window.examMeta = {
   "stem": "23_충무고_2학기_기말_고2_수학II",
   "sourceType": "ORIGINAL",

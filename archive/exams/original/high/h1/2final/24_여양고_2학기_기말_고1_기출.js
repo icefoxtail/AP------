@@ -1,5 +1,5 @@
 window.examTitle = "24_여양고_2학기_기말_고1_기출";
-window.examDisplayTitle = "24 여양고 2학기 기말 고1 기출 (교정본)";
+window.examDisplayTitle = "24 여양고 2학기 기말 고1 기출";
 window.examMeta = {
   "stem": "24_여양고_2학기_기말_고1_기출",
   "sourceType": "ORIGINAL",
@@ -352,7 +352,7 @@ window.questionBank = [
   {
     "id": 13,
     "questionType": "객관식",
-    "content": "[조건 보완 · 원본과 다름] 두 집합 $X=\\left\\{1,2,3,4,5,6\\right\\}$,<br>$Y=\\left\\{1,2,3,4,5,6,7,8\\right\\}$에 대하여 함수 $f:X\\to Y$ 중 다음 조건을 만족시키는 함수 $f$의 개수를 구하면? [4.6점]<br>(가) $f(1)=1,\\ f(2)=2,\\ f(6)=8$<br>(나) $x_1,x_2\\in X$에 대하여 $x_1<x_2$이면 $f(x_1)<f(x_2)$이다.",
+    "content": "두 집합 $X=\\left\\{1,2,3,4,5,6\\right\\}$,<br>$Y=\\left\\{1,2,3,4,5,6,7,8\\right\\}$에 대하여 함수 $f:X\\to Y$ 중 다음 조건을 만족시키는 함수 $f$의 개수를 구하면? [4.6점]<br>(가) $f(1)=1,\\ f(2)=2,\\ f(6)=8$<br>(나) $x_1,x_2\\in X$에 대하여 $x_1<x_2$이면 $f(x_1)<f(x_2)$이다.",
     "choices": [
       "6",
       "8",

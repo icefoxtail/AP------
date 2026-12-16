@@ -1,5 +1,5 @@
 window.examTitle = "23_여양고_1학기_중간_고2_확률과통계";
-window.examDisplayTitle = "23 여양고 1학기 중간 고2 확률과통계 (교정본)";
+window.examDisplayTitle = "23 여양고 1학기 중간 고2 확률과통계";
 window.examMeta = {
   "stem": "23_여양고_1학기_중간_고2_확률과통계",
   "sourceType": "ORIGINAL",

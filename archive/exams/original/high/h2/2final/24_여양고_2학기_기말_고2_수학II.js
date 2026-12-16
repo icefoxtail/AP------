@@ -1,5 +1,5 @@
 window.examTitle = "24_여양고_2학기_기말_고2_수학II";
-window.examDisplayTitle = "24 여양고 2학기 기말 고2 수학II (교정본)";
+window.examDisplayTitle = "24 여양고 2학기 기말 고2 수학II";
 window.examMeta = {
   "stem": "24_여양고_2학기_기말_고2_수학II",
   "sourceType": "ORIGINAL",
