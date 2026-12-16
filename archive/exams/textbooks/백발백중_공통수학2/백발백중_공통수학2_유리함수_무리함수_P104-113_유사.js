@@ -1,0 +1,1190 @@
+/* 백발백중_공통수학2_유리함수_무리함수_P104-113_유사 */
+window.examTitle = "백발백중_공통수학2_유리함수_무리함수_P104-113_유사";
+window.examDisplayTitle = "백발백중_공통수학2_유리함수_무리함수_P104-113_유사";
+window.examMeta = {
+  "stem": "백발백중_공통수학2_유리함수_무리함수_P104-113_유사",
+  "sourceType": "TEXTBOOK",
+  "bookName": "백발백중",
+  "sourcePdfTitle": "백발백중_공통수학2(하) (2022개정).pdf",
+  "sourcePdfFileId": "1A52XLv33QvN62fNrdegQHfZ_kZxEmGdr",
+  "pageRange": "P104-113",
+  "grade": "고1",
+  "subject": "공통수학2",
+  "curriculum": "2022",
+  "questionCount": 22,
+  "generatedAt": "2026-11-27",
+  "generationMode": "STRICT_VARIANT"
+};
+window.questionBank = [
+  {
+    "id": 1,
+    "sourceQid": "P104-Q17",
+    "sourceLocation": "P104 #17",
+    "displayNo": 1,
+    "sourceOrdinal": 1,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{4x+5}{x-4}$에 대하여 $f^1=f$, $f^{n+1}=f\\circ f^n$ ($n=1,2,3,\\cdots$)으로 정의할 때, $f^{99}(1)+f^{100}(80)$의 값은?",
+    "choices": [
+      "$71$",
+      "$73$",
+      "$75$",
+      "$77$",
+      "$79$"
+    ],
+    "answer": "④",
+    "solution": "$$f^1(x)=f(x)=\\frac{4x+5}{x-4}$$ $$f^2(x)=(f\\circ f)(x)=f\\left(\\frac{4x+5}{x-4}\\right)=\\frac{4\\times\\dfrac{4x+5}{x-4}+5}{\\dfrac{4x+5}{x-4}-4}$$ $$=\\frac{4(4x+5)+5(x-4)}{(4x+5)-4(x-4)}=\\frac{21x}{21}=x$$ 따라서 자연수 $n$에 대하여 $$f^n(x)=\\begin{cases} f(x) & (n\\text{이 홀수}) \\\\ x & (n\\text{이 짝수}) \\end{cases}$$ 이므로 $$f^{99}(1)=f(1)=\\frac{4\\times 1+5}{1-4}=\\frac{9}{-3}=-3$$ $$f^{100}(80)=80$$ $$\\therefore; f^{99}(1)+f^{100}(80)=-3+80=77$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "유리함수의 거듭 합성 규칙과 주기를 찾아 함숫값을 계산하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "f^2(x)=x가 항등함수임을 대수적으로 유도하여 홀수·짝수 지수로 계산하는 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리함수의 2회 합성이 항등함수가 됨을 확인해 큰 지수의 함숫값을 구하는 2단계 문항이다.",
+    "primaryMethod": "유리함수 f(x)=(4x+5)/(x-4)에서 f^2(x)=x임을 확인하고 홀수·짝수 합성 주기를 이용해 f^{99}(1)+f^{100}(80)=-3+80=77을 구한다.",
+    "decisiveStep": "f^2(x)=f(f(x))=x로 주기가 2인 반복합성임을 유도하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_COMPOSITION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 2,
+    "sourceQid": "P104-Q18",
+    "sourceLocation": "P104 #18",
+    "displayNo": 2,
+    "sourceOrdinal": 2,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{3x+b}{x+a}$의 역함수를 $g(x)$라 할 때, $g(1)=-2$, $(f\\circ f)(-2)=4$이다. $g(2)$의 값은? (단, $a$, $b$는 상수이고, 합성함수 $(f\\circ f)(x)$는 $x\\ne -a$이고 $f(x)\\ne -a$인 $x$에 대해서만 정의한다.)",
+    "choices": [
+      "$-3$",
+      "$-2$",
+      "$-1$",
+      "$0$",
+      "$1$"
+    ],
+    "answer": "①",
+    "solution": "$g(1)=-2$에서 $f(-2)=1$이므로 $$\\frac{-6+b}{-2+a}=1 \\implies -6+b=-2+a \\implies a-b=-4 \\quad \\cdots\\cdots,\\text{㉠}$$ 또, $(f\\circ f)(-2)=4$에서 $f(f(-2))=f(1)=4$이므로 $$\\frac{3+b}{1+a}=4 \\implies 3+b=4+4a \\implies 4a-b=-1 \\quad \\cdots\\cdots,\\text{㉡}$$ ㉠, ㉡을 연립하여 풀면 $a=1$, $b=5$이다. 따라서 $f(x)=\\dfrac{3x+5}{x+1}$이다. $g(2)=k$라 하면 $f(k)=2$이므로 $$\\frac{3k+5}{k+1}=2 \\implies 3k+5=2k+2 \\implies k=-3$$ $$\\therefore; g(2)=-3$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "역함수와 합성함수의 함숫값 조건으로 미정계수를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "g(1)=-2를 f(-2)=1로 바꾸어 연립방정식으로 a, b를 구하고 f(k)=2를 푸는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "역함수 함숫값과 합성함수 함숫값을 연립해 미정계수를 결정하고 다시 역함숫값을 구하는 2~3단계 문항이다.",
+    "primaryMethod": "g(1)=-2에서 f(-2)=1을 얻고 (f∘f)(-2)=f(1)=4와 연립해 a=1, b=5를 구한 뒤 f(k)=2를 풀어 g(2)=-3을 구한다.",
+    "decisiveStep": "g(1)=-2를 f(-2)=1로 바꾸어 (f∘f)(-2)=f(1)=4로 연결하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE",
+      "H22-C2-07-FUNCTION_COMPOSITION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 3,
+    "sourceQid": "P104-Q19",
+    "sourceLocation": "P104 #19",
+    "displayNo": 3,
+    "sourceOrdinal": 3,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "유리함수 $y=f(x)$의 그래프가 다음 조건을 만족시킨다.\n\n\n(가) 점근선은 두 직선 $x=2$, $y=3$이다. (나) 평행이동하였을 때 함수 $y=\\dfrac{4x+1}{x-2}$의 그래프와 겹쳐진다.\n\n\n함수 $f(x)$의 역함수를 $g(x)$라 할 때, $g(4)$의 값은?",
+    "choices": [
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$",
+      "$11$"
+    ],
+    "answer": "⑤",
+    "solution": "조건 (가)에서 함수 $y=f(x)$의 그래프의 점근선이 $x=2$, $y=3$이므로 $$f(x)=\\frac{k}{x-2}+3 \\quad (k\\ne 0)$$ 이라 하자. 조건 (나)에서 $$y=\\frac{4x+1}{x-2}=\\frac{4(x-2)+9}{x-2}=\\frac{9}{x-2}+4$$ 이고, 함수 $y=f(x)$의 그래프를 평행이동하였을 때 이 함수의 그래프와 겹쳐지므로 $k=9$이다. 따라서 $$f(x)=\\frac{9}{x-2}+3$$ 이다. $g(4)=a$라 하면 $f(a)=4$이므로 $$\\frac{9}{a-2}+3=4 \\implies \\frac{9}{a-2}=1 \\implies a-2=9$$ $$\\therefore; g(4)=a=11$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "점근선과 평행이동 겹침 조건으로 유리함수를 결정하고 역함숫값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "점근선과 평행이동 불변량(k=9)으로 유리함수를 복원하고 역함숫값을 구하는 2단계 문항이다.",
+    "primaryMethod": "점근선 x=2, y=3과 y=(4x+1)/(x-2)=9/(x-2)+4와의 평행이동 겹침 조건으로 f(x)=9/(x-2)+3을 결정하고 f(a)=4에서 g(4)=11을 구한다.",
+    "decisiveStep": "평행이동하여 겹쳐질 조건으로부터 표준형의 비례상수 k=9가 같음을 적용하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-260",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+    "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+  },
+  {
+    "id": 4,
+    "sourceQid": "P104-Q20",
+    "sourceLocation": "P104 #20",
+    "displayNo": 4,
+    "sourceOrdinal": 4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{cx+d}{ax+b}$에 대하여 그 역함수 $y=f^{-1}(x)$의 그래프가 점 $(4,7)$을 지나고 점근선의 방정식이 $x=0$, $y=1$일 때, 함수 $y=f(x)$의 그래프 위의 점 중 $x$좌표, $y$좌표가 모두 자연수인 점의 개수는? (단, $a$, $b$, $c$, $d$는 상수이다.)",
+    "choices": [
+      "$6$",
+      "$8$",
+      "$10$",
+      "$12$",
+      "$14$"
+    ],
+    "answer": "②",
+    "solution": "역함수 $y=f^{-1}(x)$의 그래프의 점근선의 방정식이 $x=0$, $y=1$이므로 원래 함수 $y=f(x)$의 그래프의 점근선의 방정식은 직선 $y=x$에 대하여 대칭인 $$x=1,\\quad y=0$$ 이다. 따라서 $$f(x)=\\frac{k}{x-1} \\quad (k\\ne 0)$$ 이라 하자. 역함수 $y=f^{-1}(x)$의 그래프가 점 $(4,7)$을 지나므로 함수 $y=f(x)$의 그래프는 점 $(7,4)$를 지난다. $$4=\\frac{k}{7-1} \\implies k=24$$ 따라서 $f(x)=\\dfrac{24}{x-1}$이다. 함수 $y=\\dfrac{24}{x-1}$의 그래프 위의 점 $(x,y)$의 $x$좌표, $y$좌표가 모두 자연수이려면 $x-1$이 $24$의 양의 약수이어야 하므로 $$x-1 \\in \\{1,2,3,4,6,8,12,24\\}$$ $$\\therefore; x \\in \\{2,3,4,5,7,9,13,25\\}$$ 따라서 $x$좌표, $y$좌표가 모두 자연수인 점은 $8$개이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "역함수의 점근선과 지나는 점으로부터 원래 유리함수 위의 자연수 격자점의 개수를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "역함수의 점근선·통과점을 원래 함수로 대칭 변환한 뒤 약수 조건으로 격자점 개수를 세는 3단계 문항이다.",
+    "primaryMethod": "역함수의 점근선 x=0, y=1과 지나는 점 (4,7)을 y=x 대칭시켜 f(x)=24/(x-1)을 구하고 x-1이 24의 양의 약수인 8개의 자연수 점을 찾는다.",
+    "decisiveStep": "f(x)=24/(x-1)과 x가 모두 자연수가 될 조건을 x-1이 24의 양의 약수인 조건으로 해석하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 5,
+    "sourceQid": "P105-Q21",
+    "sourceLocation": "P105 #21",
+    "displayNo": 5,
+    "sourceOrdinal": 5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $y=\\dfrac{4x+1}{x-2}$의 그래프는 점 $(a,b)$에 대하여 대칭이고, 두 직선 $y=x+c$, $y=-x+d$에 대하여 대칭일 때, $a+b+c+d$의 값은? (단, $c$, $d$는 상수이다.)",
+    "choices": [
+      "$10$",
+      "$12$",
+      "$14$",
+      "$16$",
+      "$18$"
+    ],
+    "answer": "③",
+    "solution": "$$y=\\frac{4x+1}{x-2}=\\frac{4(x-2)+9}{x-2}=\\frac{9}{x-2}+4$$ 이므로 주어진 함수의 그래프의 점근선의 방정식은 $x=2$, $y=4$이다. 따라서 이 그래프는 두 점근선의 교점 $(2,4)$에 대하여 대칭이므로 $$a=2,\\quad b=4$$ 또, 두 점근선의 교점 $(2,4)$를 지나고 기울기가 $1$ 또는 $-1$인 두 직선에 대하여 대칭이므로 두 직선 $y=x+c$, $y=-x+d$는 점 $(2,4)$를 지난다. $$4=2+c,\\quad 4=-2+d$$ 에서 $c=2$, $d=6$이다. $$\\therefore; a+b+c+d=2+4+2+6=14$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "유리함수의 대칭점과 두 대칭 직선의 방정식을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리함수의 점대칭 중심과 선대칭 직선이 모두 점근선의 교점으로 결정되는 기본 성질을 확인하는 1~2단계 문항이다.",
+    "primaryMethod": "유리함수 y=(4x+1)/(x-2)=9/(x-2)+4의 점근선의 교점 (2,4)에서 a=2, b=4를 구하고 대칭축 y=x+c, y=-x+d에 대입해 c=2, d=6을 구한다.",
+    "decisiveStep": "점근선의 교점 (2,4)가 대칭중심이자 기울기 ±1인 두 대칭 직선의 교점임을 적용하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-261",
+    "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+    "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT"
+  },
+  {
+    "id": 6,
+    "sourceQid": "P105-Q22",
+    "sourceLocation": "P105 #22",
+    "displayNo": 6,
+    "sourceOrdinal": 6,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "두 함수 $f(x)=\\dfrac{5x+6}{2x-4}$, $g(x)=\\dfrac{a}{2x+b}+c$에 대하여 $(f\\circ g)(x)=x$ $\\left(x\\ne -\\dfrac{b}{2}\\right)$일 때, $a+b+c$의 값은? (단, $a$, $b$, $c$는 상수이다.)",
+    "choices": [
+      "$13$",
+      "$14$",
+      "$15$",
+      "$16$",
+      "$17$"
+    ],
+    "answer": "①",
+    "solution": "$(f\\circ g)(x)=x$이므로 함수 $g(x)$는 함수 $f(x)$의 역함수이다. $y=\\dfrac{5x+6}{2x-4}$라 하면 $$y(2x-4)=5x+6 \\implies (2y-5)x=4y+6 \\implies x=\\frac{4y+6}{2y-5}$$ $x$와 $y$를 서로 바꾸면 $y=\\dfrac{4x+6}{2x-5}$이므로 $$g(x)=\\frac{4x+6}{2x-5}=\\frac{2(2x-5)+16}{2x-5}=\\frac{16}{2x-5}+2$$ 따라서 $a=16$, $b=-5$, $c=2$이므로 $$a+b+c=16+(-5)+2=13$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "합성함수가 항등함수가 되는 역함수 식을 표준형으로 변형해 계수를 비교하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "유리함수의 역함수를 구해 다항식 나눗셈으로 표준형 계수 a, b, c를 비교하는 순수 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "역함수 관계로부터 유리함수의 역함수를 구하고 부분분수(대분수) 꼴로 변형해 계수를 비교하는 2단계 문항이다.",
+    "primaryMethod": "(f∘g)(x)=x에서 g(x)=f^{-1}(x)=(4x+6)/(2x-5)=16/(2x-5)+2를 구하여 a=16, b=-5, c=2의 합 13을 계산한다.",
+    "decisiveStep": "역함수 (4x+6)/(2x-5)를 대분수 형태 16/(2x-5)+2로 변형하여 계수를 비교하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 7,
+    "sourceQid": "P105-Q23",
+    "sourceLocation": "P105 #23",
+    "displayNo": 7,
+    "sourceOrdinal": 7,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "이차식 $f(x)$와 $x\\ne 1$, $x\\ne 2$, $x\\ne 3$인 모든 실수 $x$에 대하여 등식 $$\\frac{f(x)}{(x-1)(x-2)(x-3)}=\\frac{a}{x-1}+\\frac{b}{x-2}+\\frac{c}{x-3}$$ 가 성립한다. $f(1)=6$, $f(2)=5$, $f(3)=8$일 때, $f(0)$의 값을 구하고, 그 풀이 과정을 서술하시오. (단, $a$, $b$, $c$는 상수이다.)",
+    "choices": [],
+    "answer": "$11$",
+    "solution": "주어진 등식의 양변에 $(x-1)(x-2)(x-3)$을 곱하여 정리하면 $x$에 대한 항등식 $$f(x)=a(x-2)(x-3)+b(x-1)(x-3)+c(x-1)(x-2) \\quad \\cdots\\cdots,\\text{㉠}$$ 을 얻는다. ㉠의 양변에 $x=1$을 대입하면 $$f(1)=a(-1)(-2)=2a=6 \\implies a=3$$ ㉠의 양변에 $x=2$를 대입하면 $$f(2)=b(1)(-1)=-b=5 \\implies b=-5$$ ㉠의 양변에 $x=3$을 대입하면 $$f(3)=c(2)(1)=2c=8 \\implies c=4$$ 따라서 $$f(x)=3(x-2)(x-3)-5(x-1)(x-3)+4(x-1)(x-2)$$ 이므로 양변에 $x=0$을 대입하면 $$f(0)=3(-2)(-3)-5(-1)(-3)+4(-1)(-2)=18-15+8=11$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "유리식의 항등식과 수치대입법을 이용해 이차식의 함숫값을 구하는 서답형 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "양변에 공통분모를 곱해 다항식의 항등식을 세우고 x=1, 2, 3, 0을 대입하는 순수 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리식 항등식의 양변에 분모를 곱해 다항식 항등식의 수치대입법으로 해결하는 2~3단계 서답형 문항이다.",
+    "primaryMethod": "양변에 (x-1)(x-2)(x-3)을 곱해 항등식 f(x)=a(x-2)(x-3)+b(x-1)(x-3)+c(x-1)(x-2)를 세우고 x=1,2,3을 대입해 a=3, b=-5, c=4 및 f(0)=11을 구한다.",
+    "decisiveStep": "분모를 곱해 다항식의 항등식으로 전환한 뒤 수치대입법으로 a, b, c를 구하는 단계",
+    "crossConceptKeys": [
+      "H22-C-01-POLYNOMIAL_BASIC"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 8,
+    "sourceQid": "P105-Q24",
+    "sourceLocation": "P105 #24",
+    "displayNo": 8,
+    "sourceOrdinal": 8,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $y=\\dfrac{k}{x+3}+2$ ($x<-3$)의 그래프 위의 점 $\\mathrm{P}$에서 두 점근선에 내린 수선의 발을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하자. $\\overline{\\mathrm{PA}}+\\overline{\\mathrm{PB}}$의 최솟값이 $8$일 때, 양수 $k$의 값을 구하고, 그 풀이 과정을 서술하시오.",
+    "choices": [],
+    "answer": "$16$",
+    "solution": "함수 $y=\\dfrac{k}{x+3}+2$ ($k>0$)의 그래프의 두 점근선의 방정식은 $x=-3$, $y=2$이다. 점 $\\mathrm{P}$의 좌표를 $\\left(a,\\dfrac{k}{a+3}+2\\right)$ ($a<-3$)이라 하면 두 수선의 발의 좌표는 $$\\mathrm{A}\\left(-3,\\frac{k}{a+3}+2\\right),\\quad \\mathrm{B}(a,2)$$ 이다. $a<-3$이고 $k>0$이므로 $$\\overline{\\mathrm{PA}}=-3-a,\\quad \\overline{\\mathrm{PB}}=2-\\left(\\frac{k}{a+3}+2\\right)=\\frac{k}{-3-a}$$ 이다. 이때 $-3-a>0$이므로 산술평균과 기하평균의 관계에 의하여 $$\\overline{\\mathrm{PA}}+\\overline{\\mathrm{PB}}=(-3-a)+\\frac{k}{-3-a} \\ge 2\\sqrt{(-3-a)\\times\\frac{k}{-3-a}}=2\\sqrt{k}$$ (단, 등호는 $-3-a=\\dfrac{k}{-3-a}$일 때 성립한다.) $\\overline{\\mathrm{PA}}+\\overline{\\mathrm{PB}}$의 최솟값이 $8$이므로 $$2\\sqrt{k}=8 \\implies \\sqrt{k}=4 \\implies k=16$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "a<-3인 영역에서 두 점근선까지의 거리를 양수 식으로 나타내고 산술기하평균의 최솟값으로 미정계수 k를 역산하는 3단계 서답형 문항이다.",
+    "primaryMethod": "점 P(a, k/(a+3)+2)(a<-3)에서 두 점근선 x=-3, y=2에 내린 수선의 길이의 합 PA+PB=(-3-a)+k/(-3-a)에 산술기하평균을 적용해 2√k=8에서 k=16을 구한다.",
+    "decisiveStep": "a<-3 조건에서 양수인 거리 PA=-3-a와 PB=k/(-3-a)를 세워 산술평균과 기하평균의 관계를 적용하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-06-CORE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-264",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 9,
+    "sourceQid": "P106-Q1",
+    "sourceLocation": "P106 #1",
+    "displayNo": 9,
+    "sourceOrdinal": 9,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $y=\\dfrac{b}{x-a}$의 그래프가 점 $(3,5)$를 지나고 한 점근선의 방정식이 $x=5$일 때, $a-b$의 값은? (단, $a$, $b$는 상수이다.)",
+    "choices": [
+      "$9$",
+      "$11$",
+      "$13$",
+      "$15$",
+      "$17$"
+    ],
+    "answer": "④",
+    "solution": "함수 $y=\\dfrac{b}{x-a}$의 그래프의 한 점근선의 방정식이 $x=5$이므로 $$a=5$$ 이다. 또, 함수 $y=\\dfrac{b}{x-5}$의 그래프가 점 $(3,5)$를 지나므로 $$5=\\frac{b}{3-5} \\implies b=-10$$ $$\\therefore; a-b=5-(-10)=15$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "수직 점근선과 지나는 점의 좌표를 대입하여 유리함수의 미정계수를 구하는 기본 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "점근선 x=5에서 a=5를 바로 얻고 점 (3, 5)를 대입해 b=-10을 구하는 1~2단계 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리함수의 점근선 공식과 지나는 점의 대입만으로 해결되는 1단계 기본 문항이다.",
+    "primaryMethod": "함수 y=b/(x-a)의 점근선 x=5로부터 a=5를 구하고 점 (3,5)를 대입하여 b=-10 및 a-b=15를 계산한다.",
+    "decisiveStep": "수직 점근선 x=a=5를 먼저 확정한 뒤 (3,5)를 대입하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 10,
+    "sourceQid": "P106-Q2",
+    "sourceLocation": "P106 #2",
+    "displayNo": 10,
+    "sourceOrdinal": 10,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $y=\\dfrac{ax+b}{x-2}$의 그래프가 점 $(3,7)$을 지나고 한 점근선의 방정식이 $y=2$일 때, $a+b$의 값은? (단, $a$, $b$는 상수이다.)",
+    "choices": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+    ],
+    "answer": "②",
+    "solution": "함수 $y=\\dfrac{ax+b}{x-2}$의 그래프의 수평 점근선의 방정식은 $y=a$이고, 조건에서 한 점근선이 $y=2$이므로 $$a=2$$ 이다. 또, 함수 $y=\\dfrac{2x+b}{x-2}$의 그래프가 점 $(3,7)$을 지나므로 $$7=\\frac{2\\times 3+b}{3-2} \\implies 6+b=7 \\implies b=1$$ $$\\therefore; a+b=2+1=3$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "수평 점근선과 지나는 점의 좌표로 일반형 유리함수의 미정계수를 구하는 기본 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "수평 점근선 y=a=2와 점 (3, 7)의 대입으로 b=1을 구하는 단순 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "일반형 유리함수의 수평 점근선과 점의 대입을 이용하는 1~2단계 기본 문항이다.",
+    "primaryMethod": "함수 y=(ax+b)/(x-2)의 수평 점근선 y=2에서 a=2를 구하고 점 (3,7)을 대입하여 b=1 및 a+b=3을 계산한다.",
+    "decisiveStep": "일반형 유리함수의 수평 점근선 y=a=2를 확정하고 지나는 점 (3,7)을 대입하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 11,
+    "sourceQid": "P107-Q3",
+    "sourceLocation": "P107 #3",
+    "displayNo": 11,
+    "sourceOrdinal": 11,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "두 양수 $a$, $k$에 대하여 함수 $f(x)=\\dfrac{k}{x}$의 그래프 위의 두 점 $\\mathrm{P}(a,f(a))$, $\\mathrm{Q}(a+2,f(a+2))$가 다음 조건을 만족시킬 때, $k$의 값은?\n\n\n(가) 직선 $\\mathrm{PQ}$의 기울기는 $-1$이다. (나) 두 점 $\\mathrm{P}$, $\\mathrm{Q}$를 원점에 대하여 대칭이동한 점을 각각 $\\mathrm{R}$, $\\mathrm{S}$라 할 때, 사각형 $\\mathrm{PQRS}$의 넓이는 $8\\sqrt{6}$이다.",
+    "choices": [
+      "$3$",
+      "$\\dfrac{7}{2}$",
+      "$4$",
+      "$\\dfrac{9}{2}$",
+      "$5$"
+    ],
+    "answer": "⑤",
+    "solution": "$\\mathrm{P}\\left(a,\\dfrac{k}{a}\\right)$, $\\mathrm{Q}\\left(a+2,\\dfrac{k}{a+2}\\right)$이므로 조건 (가)에서 직선 $\\mathrm{PQ}$의 기울기는 $$\\frac{\\dfrac{k}{a+2}-\\dfrac{k}{a}}{(a+2)-a}=-1 \\implies \\frac{-2k}{2a(a+2)}=-1 \\implies k=a(a+2)$$ 따라서 $f(a)=\\dfrac{k}{a}=a+2$, $f(a+2)=\\dfrac{k}{a+2}=a$이므로 $$\\mathrm{P}(a,a+2),\\quad \\mathrm{Q}(a+2,a)$$ 이고, 조건 (나)에서 원점에 대하여 대칭이동한 점은 $$\\mathrm{R}(-a,-a-2),\\quad \\mathrm{S}(-a-2,-a)$$ 이다. 직선 $\\mathrm{PS}$의 기울기는 $\\dfrac{(a+2)-(-a)}{a-(-a-2)}=1$이므로 $\\overline{\\mathrm{PQ}} \\perp \\overline{\\mathrm{PS}}$이고 사각형 $\\mathrm{PQRS}$는 직사각형이다. $$\\overline{\\mathrm{PQ}}=\\sqrt{2^2+(-2)^2}=2\\sqrt{2}$$ $$\\overline{\\mathrm{PS}}=\\sqrt{(2a+2)^2+(2a+2)^2}=2\\sqrt{2}(a+1)$$ 사각형 $\\mathrm{PQRS}$의 넓이가 $8\\sqrt{6}$이므로 $$\\overline{\\mathrm{PQ}}\\times\\overline{\\mathrm{PS}}=2\\sqrt{2}\\times 2\\sqrt{2}(a+1)=8(a+1)=8\\sqrt{6}$$ 따라서 $a+1=\\sqrt{6}$, 즉 $a=\\sqrt{6}-1$이므로 $$k=a(a+2)=(\\sqrt{6}-1)(\\sqrt{6}+1)=6-1=5$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "유리함수 위의 두 점과 원점 대칭점이 이루는 직사각형의 넓이 조건으로 비례상수 k를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "기울기 -1 조건에서 k=a(a+2)와 y=x 대칭성을 이끌어내고 원점 대칭점과 이루는 직사각형의 넓이 식을 연립해야 하는 4단계 고난도 문항이다.",
+    "primaryMethod": "직선 PQ의 기울기 -1 조건에서 k=a(a+2), P(a,a+2), Q(a+2,a)를 유도하고 직사각형 PQRS의 넓이 8(a+1)=8√6으로부터 a=√6-1, k=5를 구한다.",
+    "decisiveStep": "직선 PQ의 기울기 -1 조건으로 k=a(a+2)를 얻어 P(a,a+2)와 Q(a+2,a)가 y=x 대칭점임을 파악하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-01-COORDINATE_METRIC",
+      "H22-C2-04-CORE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 12,
+    "sourceQid": "P107-Q4",
+    "sourceLocation": "P107 #4",
+    "displayNo": 12,
+    "sourceOrdinal": 12,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $y=\\dfrac{8}{x}$의 그래프 위의 네 점 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$, $\\mathrm{D}$가 다음 조건을 만족시킨다. 점 $\\mathrm{A}$의 좌표를 $(\\alpha,\\beta)$라 할 때, $\\dfrac{64}{\\alpha^2}-\\dfrac{64}{\\beta^2}$의 값은? (단, $0<\\alpha<\\beta$)\n\n\n(가) 두 점 $\\mathrm{A}$, $\\mathrm{B}$와 두 점 $\\mathrm{C}$, $\\mathrm{D}$는 각각 직선 $y=x$에 대하여 대칭이다. (나) 사각형 $\\mathrm{ABCD}$는 직사각형이고, 그 넓이는 $14$이다.",
+    "choices": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$",
+      "$9$"
+    ],
+    "answer": "③",
+    "solution": "점 $\\mathrm{A}(\\alpha,\\beta)$는 함수 $y=\\dfrac{8}{x}$의 그래프 위의 점이므로 $$\\beta=\\frac{8}{\\alpha} \\implies \\alpha\\beta=8 \\quad \\cdots\\cdots,\\text{㉠}$$ 조건 (가)에서 점 $\\mathrm{B}$는 점 $\\mathrm{A}$와 직선 $y=x$에 대하여 대칭이므로 $\\mathrm{B}(\\beta,\\alpha)$이다. $$\\overline{\\mathrm{AB}}=\\sqrt{(\\beta-\\alpha)^2+(\\alpha-\\beta)^2}=\\sqrt{2}(\\beta-\\alpha) \\quad (\\because,\\alpha<\\beta)$$ 한편, 두 점 $\\mathrm{C}$, $\\mathrm{D}$도 직선 $y=x$에 대하여 대칭이고 사각형 $\\mathrm{ABCD}$가 직사각형이므로 점 $\\mathrm{C}$, $\\mathrm{D}$는 각각 점 $\\mathrm{A}$, $\\mathrm{B}$와 원점에 대하여 대칭이다. 즉, $$\\mathrm{C}(-\\alpha,-\\beta),\\quad \\mathrm{D}(-\\beta,-\\alpha)$$ 이므로 $$\\overline{\\mathrm{AD}}=\\sqrt{(\\alpha+\\beta)^2+(\\beta+\\alpha)^2}=\\sqrt{2}(\\alpha+\\beta)$$ 사각형 $\\mathrm{ABCD}$의 넓이가 $14$이므로 $$\\overline{\\mathrm{AB}}\\times\\overline{\\mathrm{AD}}=\\sqrt{2}(\\beta-\\alpha)\\times\\sqrt{2}(\\alpha+\\beta)=2(\\beta^2-\\alpha^2)=14$$ $$\\therefore; \\beta^2-\\alpha^2=7 \\quad \\cdots\\cdots,\\text{㉡}$$ ㉠, ㉡에서 $$\\frac{64}{\\alpha^2}-\\frac{64}{\\beta^2}=\\frac{64(\\beta^2-\\alpha^2)}{(\\alpha\\beta)^2}=\\frac{64\\times 7}{8^2}=7$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문 그림의 대칭성을 이용해 A(α, β), B(β, α), D(-β, -α)의 좌표로 직사각형 넓이 2(β^2-α^2)=14와 αβ=8을 대입하는 대수 풀이이므로 별도의 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리함수의 직선 y=x 대칭과 원점 대칭을 결합해 직사각형의 두 변의 길이와 넓이 식을 유도하는 3단계 문항이다.",
+    "primaryMethod": "점 A(α,β)에서 αβ=8과 B(β,α), D(-β,-α)를 이용해 직사각형 넓이 AB×AD=2(β^2-α^2)=14에서 β^2-α^2=7을 구하고 64/α^2-64/β^2=7을 계산한다.",
+    "decisiveStep": "직선 y=x 대칭과 원점 대칭으로 AB=√2(β-α), AD=√2(α+β)를 표현해 넓이 식 2(β^2-α^2)=14를 세우는 단계",
+    "crossConceptKeys": [
+      "H22-C2-01-COORDINATE_METRIC",
+      "H22-C2-04-CORE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "INTERDEPENDENT",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-264",
+    "problemTypeKey": null,
+    "templateKey": null
+  },
+  {
+    "id": 13,
+    "sourceQid": "P108-Q5",
+    "sourceLocation": "P108 #5",
+    "displayNo": 13,
+    "sourceOrdinal": 13,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{a}{x-4}+b$에 대하여 함수 $y=\\left|f(x+a)+\\dfrac{a}{2}\\right|$의 그래프가 $y$축에 대하여 대칭일 때, $f(b)$의 값은? (단, $a$, $b$는 상수이고, $a\\ne 0$이다.)",
+    "choices": [
+      "$-3$",
+      "$-\\dfrac{8}{3}$",
+      "$-\\dfrac{7}{3}$",
+      "$-2$",
+      "$-\\dfrac{5}{3}$"
+    ],
+    "answer": "②",
+    "solution": "$g(x)=f(x+a)+\\dfrac{a}{2}$라 하면 $$g(x)=\\frac{a}{(x+a)-4}+b+\\frac{a}{2}=\\frac{a}{x+a-4}+\\frac{a}{2}+b$$ 이므로 함수 $y=g(x)$의 그래프의 두 점근선의 방정식은 $$x=4-a,\\quad y=\\frac{a}{2}+b$$ 이다. 이때 함수 $y=|g(x)|$의 그래프가 $y$축에 대하여 대칭이려면 유리함수 $y=g(x)$의 두 점근선의 방정식이 $x=0$, $y=0$이어야 하므로 $$4-a=0,\\quad \\frac{a}{2}+b=0$$ 에서 $a=4$, $b=-2$이다. 따라서 $f(x)=\\dfrac{4}{x-4}-2$이므로 $$f(b)=f(-2)=\\frac{4}{-2-4}-2=-\\frac{2}{3}-2=-\\frac{8}{3}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "평행이동한 유리함수에 절댓값을 씌운 그래프가 y축 대칭일 조건으로 미정계수를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "절댓값 유리함수 y=|g(x)|가 y축 대칭이려면 g(x)의 두 점근선이 x=0, y=0이어야 함을 이용해 4-a=0, a/2+b=0을 푸는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "절댓값 기호를 포함한 유리함수의 y축 대칭성을 내부 유리함수의 점근선 조건(x=0, y=0)으로 재해석하는 3단계 문항이다.",
+    "primaryMethod": "g(x)=f(x+a)+a/2=a/(x+a-4)+a/2+b에서 y=|g(x)|가 y축 대칭일 조건으로 두 점근선이 x=4-a=0, y=a/2+b=0임을 이용해 a=4, b=-2, f(-2)=-8/3을 구한다.",
+    "decisiveStep": "유리함수에 절댓값을 씌운 y=|g(x)|가 y축 대칭이 되려면 g(x)의 점근선이 x=0, y=0이어야 함을 판정하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "REINTERPRETATION",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-260",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+    "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+  },
+  {
+    "id": 14,
+    "sourceQid": "P108-Q6",
+    "sourceLocation": "P108 #6",
+    "displayNo": 14,
+    "sourceOrdinal": 14,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{a}{x-4}+b$에 대하여 함수 $y=\\left|f\\left(x+\\dfrac{a}{4}\\right)+\\dfrac{3}{4}a\\right|$의 그래프가 $y$축에 대하여 대칭일 때, $f(b)$의 값을 구하시오. (단, $a$, $b$는 상수이고, $a\\ne 0$이다.)",
+    "choices": [],
+    "answer": "$-13$",
+    "solution": "$g(x)=f\\left(x+\\dfrac{a}{4}\\right)+\\dfrac{3}{4}a$라 하면 $$g(x)=\\frac{a}{\\left(x+\\dfrac{a}{4}\\right)-4}+b+\\frac{3}{4}a=\\frac{a}{x+\\dfrac{a}{4}-4}+\\frac{3}{4}a+b$$ 이므로 함수 $y=g(x)$의 그래프의 점근선의 방정식은 $$x=4-\\frac{a}{4},\\quad y=\\frac{3}{4}a+b$$ 이다. 함수 $y=|g(x)|$의 그래프가 $y$축에 대하여 대칭이려면 함수 $y=g(x)$의 그래프의 두 점근선의 방정식이 $x=0$, $y=0$이어야 하므로 $$4-\\frac{a}{4}=0,\\quad \\frac{3}{4}a+b=0$$ 에서 $a=16$, $b=-12$이다. 따라서 $f(x)=\\dfrac{16}{x-4}-12$이므로 $$f(b)=f(-12)=\\frac{16}{-12-4}-12=-1-12=-13$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "평행이동한 유리함수의 절댓값 그래프가 y축에 대하여 대칭일 조건으로 함숫값을 구하는 서답형 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "내부 유리함수 g(x)의 점근선이 x=4-a/4=0, y=3a/4+b=0이 되도록 a=16, b=-12를 결정하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "평행이동과 절댓값 변환을 거친 유리함수의 대칭성을 점근선 방정식 x=0, y=0으로 해석하는 3단계 서답형 문항이다.",
+    "primaryMethod": "g(x)=f(x+a/4)+3a/4의 점근선이 x=4-a/4=0, y=3a/4+b=0이어야 y=|g(x)|가 y축 대칭임을 이용해 a=16, b=-12 및 f(-12)=-13을 구한다.",
+    "decisiveStep": "y=|g(x)|의 y축 대칭 조건으로부터 g(x)의 두 점근선이 x=0, y=0임을 도출하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "REINTERPRETATION",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-260",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+    "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+  },
+  {
+    "id": 15,
+    "sourceQid": "P109-Q7",
+    "sourceLocation": "P109 #7",
+    "displayNo": 15,
+    "sourceOrdinal": 15,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "유리함수 $f(x)=\\dfrac{6}{x-a}-6$ ($a>1$)에 대하여 좌표평면에서 함수 $y=f(x)$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하고 함수 $y=f(x)$의 그래프의 두 점근선이 만나는 점을 $\\mathrm{C}$라 하자. 사각형 $\\mathrm{OBCA}$의 넓이가 $30$일 때, 상수 $a$의 값은? (단, $\\mathrm{O}$는 원점이다.)",
+    "choices": [
+      "$\\dfrac{5}{2}$",
+      "$3$",
+      "$\\dfrac{7}{2}$",
+      "$4$",
+      "$\\dfrac{9}{2}$"
+    ],
+    "answer": "④",
+    "solution": "유리함수 $f(x)=\\dfrac{6}{x-a}-6$ ($a>1$)의 그래프의 두 점근선의 방정식은 $x=a$, $y=-6$이므로 $$\\mathrm{C}(a,-6)$$ 이다. 또, $y=0$일 때 $\\dfrac{6}{x-a}-6=0$에서 $x=a+1$이므로 $x$축과의 교점은 $$\\mathrm{A}(a+1,0)$$ 이고, $x=0$일 때 $y=-\\dfrac{6}{a}-6$이므로 $y$축과의 교점은 $$\\mathrm{B}\\left(0,-\\frac{6}{a}-6\\right)$$ 이다. 사각형 $\\mathrm{OBCA}$의 넓이는 두 삼각형 $\\mathrm{OCA}$와 $\\mathrm{OBC}$의 넓이의 합과 같으므로 점 $\\mathrm{C}(a,-6)$에서 $x$축, $y$축까지의 거리가 각각 $6$, $a$임을 이용하면 $$\\square\\mathrm{OBCA}=\\triangle\\mathrm{OCA}+\\triangle\\mathrm{OBC}$$ $$=\\frac{1}{2}\\times\\overline{\\mathrm{OA}}\\times 6+\\frac{1}{2}\\times\\overline{\\mathrm{OB}}\\times a$$ $$=\\frac{1}{2}(a+1)\\times 6+\\frac{1}{2}\\left(\\frac{6}{a}+6\\right)a=(3a+3)+(3+3a)=6a+6$$ 사각형 $\\mathrm{OBCA}$의 넓이가 $30$이므로 $$6a+6=30 \\implies 6a=24 \\implies a=4$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "유리함수 그래프의 절편 A, B와 점근선의 교점 C가 이루는 사각형 OBCA의 넓이로 상수 a를 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "유리함수의 두 절편과 점근선 교점 좌표를 문자 a로 나타내고 사각형을 두 삼각형으로 분할해 넓이 방정식을 푸는 3단계 문항이다.",
+    "primaryMethod": "절편 A(a+1,0), B(0,-6/a-6)과 점근선의 교점 C(a,-6)을 구해 사각형 OBCA를 △OCA+△OBC=(3a+3)+(3+3a)=6a+6으로 분할하여 6a+6=30에서 a=4를 구한다.",
+    "decisiveStep": "사각형 OBCA를 대각선 OC로 나누어 △OCA와 △OBC의 넓이의 합 6a+6으로 계산하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 16,
+    "sourceQid": "P109-Q8",
+    "sourceLocation": "P109 #8",
+    "displayNo": 16,
+    "sourceOrdinal": 16,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $y=\\dfrac{k}{x}$ ($x>0$)의 그래프 위의 한 점 $\\mathrm{A}$에서 $x$축에 내린 수선의 발을 $\\mathrm{B}$, 선분 $\\mathrm{AB}$의 중점을 $\\mathrm{M}$이라 하자. 또, 직선 $\\mathrm{OM}$이 함수 $y=\\dfrac{k}{x}$의 그래프와 만나는 점을 $\\mathrm{C}$, 점 $\\mathrm{C}$에서 $x$축에 내린 수선의 발을 $\\mathrm{D}$라 하자. 사각형 $\\mathrm{BDCM}$의 넓이가 $8$일 때, 양수 $k$의 값은? (단, $\\mathrm{O}$는 원점이다.)",
+    "choices": [
+      "$32$",
+      "$36$",
+      "$40$",
+      "$44$",
+      "$48$"
+    ],
+    "answer": "①",
+    "solution": "함수 $y=\\dfrac{k}{x}$ ($x>0$, $k>0$)의 그래프 위의 임의의 점 $\\mathrm{P}\\left(p,\\dfrac{k}{p}\\right)$에서 $x$축에 내린 수선의 발을 $\\mathrm{Q}$라 하면 삼각형 $\\mathrm{OPQ}$의 넓이는 $$\\triangle\\mathrm{OPQ}=\\frac{1}{2}\\times p\\times\\frac{k}{p}=\\frac{k}{2}$$ 로 일정하다. 따라서 $$\\triangle\\mathrm{OAB}=\\triangle\\mathrm{OCD}=\\frac{k}{2}$$ 이다. 이때 $$\\triangle\\mathrm{OAB}=\\triangle\\mathrm{OMB}+\\triangle\\mathrm{OAM} \\quad \\cdots\\cdots,\\text{㉠}$$ $$\\triangle\\mathrm{OCD}=\\triangle\\mathrm{OMB}+\\square\\mathrm{BDCM} \\quad \\cdots\\cdots,\\text{㉡}$$ 이므로 ㉠, ㉡에서 $\\square\\mathrm{BDCM}=\\triangle\\mathrm{OAM}$이다. 점 $\\mathrm{M}$은 선분 $\\mathrm{AB}$의 중점이므로 $$\\square\\mathrm{BDCM}=\\triangle\\mathrm{OAM}=\\frac{1}{2}\\triangle\\mathrm{OAB}=\\frac{1}{2}\\times\\frac{k}{2}=\\frac{k}{4}$$ 이다. 사각형 $\\mathrm{BDCM}$의 넓이가 $8$이므로 $$\\frac{k}{4}=8 \\implies k=32$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "발문에 필요한 수치와 위치 관계를 명시하였다."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "반비례 그래프 위의 점에서 x축에 내린 수선의 발이 이루는 삼각형 넓이 불변성(△OAB=△OCD=k/2)과 중점 성질(□BDCM=△OAM=k/4)로 즉시 k=32를 구하는 풀이이므로 별도의 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "반비례 곡선 위 직각삼각형 넓이 일정 성질(k/2)과 넓이 차를 이용해 사다리꼴 넓이를 k/4로 변환하는 3단계 문항이다.",
+    "primaryMethod": "반비례 y=k/x 위의 점이 이루는 직각삼각형 넓이 불변성 △OAB=△OCD=k/2와 공통 부분 △OMB를 이용해 □BDCM=△OAM=(1/2)△OAB=k/4=8에서 k=32를 구한다.",
+    "decisiveStep": "△OAB=△OCD=k/2에서 공통 삼각형 △OMB를 빼어 사다리꼴 BDCM의 넓이가 △OAM=k/4와 같음을 도출하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "REINTERPRETATION",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 17,
+    "sourceQid": "P110-Q9",
+    "sourceLocation": "P110 #9",
+    "displayNo": 17,
+    "sourceOrdinal": 17,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{a}{x}+b$ ($a\\ne 0$)가 다음 조건을 만족시킨다.\n\n\n(가) 곡선 $y=|f(x)|$는 직선 $y=3$과 한 점에서만 만난다. (나) $f^{-1}(3)=f(3)-1$\n\n\n$f(12)$의 값은? (단, $a$, $b$는 상수이다.)",
+    "choices": [
+      "$-2$",
+      "$-\\dfrac{3}{2}$",
+      "$-1$",
+      "$-\\dfrac{1}{2}$",
+      "$0$"
+    ],
+    "answer": "③",
+    "solution": "조건 (가)에서 방정식 $|f(x)|=3$, 즉 $f(x)=3$ 또는 $f(x)=-3$의 실근의 개수의 합이 $1$이므로 곡선 $y=f(x)$의 수평 점근선은 $y=3$ 또는 $y=-3$이다. 따라서 $b=3$ 또는 $b=-3$이다. 한편, $y=\\dfrac{a}{x}+b$에서 $\\dfrac{a}{x}=y-b$, $x=\\dfrac{a}{y-b}$이므로 역함수는 $$f^{-1}(x)=\\frac{a}{x-b}$$ 이다. 조건 (나)에서 $f^{-1}(3)$이 존재하므로 분모 $3-b\\ne 0$, 즉 $b\\ne 3$이어야 한다. $$\\therefore; b=-3$$ $b=-3$을 조건 (나)의 $f^{-1}(3)=f(3)-1$에 대입하면 $$\\frac{a}{3-(-3)}=\\left(\\frac{a}{3}-3\\right)-1 \\implies \\frac{a}{6}=\\frac{a}{3}-4 \\implies \\frac{a}{6}=4 \\implies a=24$$ 따라서 $f(x)=\\dfrac{24}{x}-3$이므로 $$f(12)=\\frac{24}{12}-3=2-3=-1$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "절댓값 유리함수와 수평선의 교점 개수 조건 및 역함수 관계식으로 함숫값을 구하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "절댓값 그래프와 수평선의 교점 개수를 점근선 위치로 해석하고 역함수의 정의역 조건으로 경우를 걸러내는 3단계 문항이다.",
+    "primaryMethod": "곡선 y=|f(x)|가 y=3과 한 점에서만 만날 조건에서 수평점근선 b=±3을 찾고, f^{-1}(3)의 정의 조건(b!=3)으로 b=-3을 확정한 뒤 f^{-1}(3)=f(3)-1에서 a=24, f(12)=-1을 구한다.",
+    "decisiveStep": "|f(x)|=3의 해가 1개이려면 y=3 또는 y=-3이 f(x)의 점근선이어야 하고 f^{-1}(3) 존재 조건에서 b=-3임을 확정하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-265",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+    "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS"
+  },
+  {
+    "id": 18,
+    "sourceQid": "P110-Q10",
+    "sourceLocation": "P110 #10",
+    "displayNo": 18,
+    "sourceOrdinal": 18,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-08",
+    "subUnitKey": "H22-C2-08-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-08-RATIONAL",
+    "category": "유리함수",
+    "tags": [
+      "H22-C2-08",
+      "H22-C2-08-FUNCTION_BASIC",
+      "H22-C2-08-RATIONAL"
+    ],
+    "content": "함수 $f(x)=\\dfrac{k}{x-a}+b$가 다음 조건을 만족시킬 때, $f(0)$의 값은? (단, $a$, $b$, $k$는 상수이고, $k>0$이다.)\n\n\n(가) 함수 $y=f(x)$의 그래프는 점 $(3,b)$에 대하여 대칭이다. (나) 직선 $y=4$는 곡선 $y=|f(x)|$의 점근선이다. (다) $f^{-1}(-3)=2$",
+    "choices": [
+      "$-\\dfrac{5}{3}$",
+      "$-1$",
+      "$\\dfrac{1}{3}$",
+      "$1$",
+      "$\\dfrac{5}{3}$"
+    ],
+    "answer": "⑤",
+    "solution": "함수 $y=f(x)$의 그래프의 점근선의 방정식은 $x=a$, $y=b$이고, 그래프는 점 $(a,b)$에 대하여 대칭이므로 조건 (가)에서 $$a=3$$ 이다. 조건 (나)에서 곡선 $y=|f(x)|$의 수평 점근선이 $y=4$이므로 원래 함수 $y=f(x)$의 수평 점근선은 $y=4$ 또는 $y=-4$이다. $$b=4 ;\\text{또는}; b=-4$$ 조건 (다)의 $f^{-1}(-3)=2$에서 $f(2)=-3$이다. (i) $b=-4$일 때: $$f(x)=\\frac{k}{x-3}-4 \\implies f(2)=\\frac{k}{2-3}-4=-k-4=-3 \\implies k=-1$$ 이는 $k>0$이라는 조건에 모순이다. (ii) $b=4$일 때: $$f(x)=\\frac{k}{x-3}+4 \\implies f(2)=\\frac{k}{2-3}+4=-k+4=-3 \\implies k=7$$ 이는 $k>0$을 만족시킨다. 따라서 $f(x)=\\dfrac{7}{x-3}+4$이므로 $$f(0)=\\frac{7}{0-3}+4=-\\frac{7}{3}+4=\\frac{5}{3}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "대칭점, 절댓값 그래프의 점근선, 역함숫값 조건으로 유리함수 식을 결정하는 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "절댓값 그래프의 점근선 조건에서 b=±4 두 경우를 나누고 역함수 조건과 k>0 제약으로 유일한 함수를 결정하는 3단계 문항이다.",
+    "primaryMethod": "대칭중심 (3,b)에서 a=3, |f(x)|의 점근선 y=4에서 b=±4를 얻고 f(2)=-3과 k>0 조건으로 b=4, k=7을 확정하여 f(0)=5/3을 구한다.",
+    "decisiveStep": "b=4와 b=-4 두 경우에 각각 f(2)=-3을 적용하여 k>0을 만족하는 b=4, k=7만 선택하는 단계",
+    "crossConceptKeys": [
+      "H22-C2-07-FUNCTION_INVERSE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-263",
+    "problemTypeKey": "PT_FUNCTION_RECOVERY",
+    "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT"
+  },
+  {
+    "id": 19,
+    "sourceQid": "P113-Q01",
+    "sourceLocation": "P113 #01",
+    "displayNo": 19,
+    "sourceOrdinal": 19,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "무리식 $\\sqrt{x-3}+\\dfrac{1}{\\sqrt{7-x}}$의 값이 실수가 되도록 하는 실수 $x$의 값의 범위를 구하고, 그 풀이 과정을 서술하시오.",
+    "choices": [],
+    "answer": "$3 \\le x < 7$",
+    "solution": "무리식의 값이 실수가 되려면 근호 안의 식의 값이 $0$ 이상이어야 하고 분모는 $0$이 아니어야 한다. 첫째 항 $\\sqrt{x-3}$에서 $$x-3 \\ge 0 \\implies x \\ge 3$$ 둘째 항 $\\dfrac{1}{\\sqrt{7-x}}$에서 분모의 근호 안의 식의 값은 양수이어야 하므로 $$7-x > 0 \\implies x < 7$$ 따라서 구하는 실수 $x$의 값의 범위는 $$3 \\le x < 7$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리식의 값이 실수가 되기 위한 실수 x의 범위를 구하는 서답형 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "분자와 분모의 근호 안의 부호 조건 x-3>=0, 7-x>0을 연립하는 단순 부등식 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리식의 실수 조건과 분모가 0이 아닌 조건을 결합하는 1단계 기본 문항이다.",
+    "primaryMethod": "무리식 √(x-3)+1/√(7-x)이 실수가 되기 위한 조건 x-3>=0과 분모 조건 7-x>0을 연립하여 3<=x<7을 구한다.",
+    "decisiveStep": "분모에 있는 근호 안의 식 7-x는 0이 될 수 없으므로 7-x>0(등호 제외)으로 세우는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 20,
+    "sourceQid": "P113-Q02",
+    "sourceLocation": "P113 #02",
+    "displayNo": 20,
+    "sourceOrdinal": 20,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "무리식 $\\dfrac{3}{\\sqrt{x+1}+\\sqrt{x+4}}$의 분모를 유리화하여 간단히 하고, 그 풀이 과정을 서술하시오.",
+    "choices": [],
+    "answer": "$\\sqrt{x+4}-\\sqrt{x+1}$",
+    "solution": "분모와 분자에 각각 $\\sqrt{x+4}-\\sqrt{x+1}$을 곱하여 분모를 유리화하면 $$\\frac{3}{\\sqrt{x+1}+\\sqrt{x+4}}=\\frac{3(\\sqrt{x+4}-\\sqrt{x+1})}{(\\sqrt{x+4}+\\sqrt{x+1})(\\sqrt{x+4}-\\sqrt{x+1})}$$ $$=\\frac{3(\\sqrt{x+4}-\\sqrt{x+1})}{(x+4)-(x+1)}=\\frac{3(\\sqrt{x+4}-\\sqrt{x+1})}{3}$$ $$=\\sqrt{x+4}-\\sqrt{x+1}$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리식의 분모를 유리화하여 간단히 하는 순수 대수 연산 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "분모·분자에 켤레 무리식을 곱해 합차 공식으로 약분하는 대수 풀이이므로 해설 그림이 불필요함."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리식의 분모 유리화와 합차 공식을 직접 적용하는 1단계 기본 문항이다.",
+    "primaryMethod": "무리식 3/(√(x+1)+√(x+4))의 분모·분자에 √(x+4)-√(x+1)을 곱해 분모를 (x+4)-(x+1)=3으로 유리화하여 √(x+4)-√(x+1)로 간단히 한다.",
+    "decisiveStep": "분모의 합차 공식 (√(x+4)+√(x+1))(√(x+4)-√(x+1))=3을 이용해 분자의 3과 약분하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-268",
+    "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+    "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT"
+  },
+  {
+    "id": 21,
+    "sourceQid": "P113-Q08",
+    "sourceLocation": "P113 #08",
+    "displayNo": 21,
+    "sourceOrdinal": 21,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=\\sqrt{-3x+9}-2$의 그래프는 함수 $y=\\sqrt{-3x}$의 그래프를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동한 것이다. 상수 $a$, $b$의 값을 각각 구하고, 그 풀이 과정을 서술하시오.",
+    "choices": [],
+    "answer": "$a=3$, $b=-2$",
+    "solution": "주어진 무리함수의 식의 근호 안을 $-3$으로 묶어 변형하면 $$y=\\sqrt{-3x+9}-2=\\sqrt{-3(x-3)}-2$$ 이다. 따라서 함수 $y=\\sqrt{-3x+9}-2$의 그래프는 함수 $y=\\sqrt{-3x}$의 그래프를 $x$축의 방향으로 $3$만큼, $y$축의 방향으로 $-2$만큼 평행이동한 것이다. $$\\therefore; a=3,\\quad b=-2$$",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "무리함수의 식을 표준형으로 변형해 평행이동량을 구하는 서답형 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수를 표준형으로 묶어 x축·y축 평행이동량을 찾는 1단계 기본 문항이다.",
+    "primaryMethod": "무리함수 y=√(-3x+9)-2를 표준형 y=√(-3(x-3))-2로 변형하여 y=√(-3x)의 그래프를 x축 방향으로 a=3, y축 방향으로 b=-2만큼 평행이동한 것임을 구한다.",
+    "decisiveStep": "근호 안의 일차식 -3x+9를 x의 계수 -3으로 묶어 -3(x-3)으로 변형하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-267",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+    "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION"
+  },
+  {
+    "id": 22,
+    "sourceQid": "P113-Q09",
+    "sourceLocation": "P113 #09",
+    "displayNo": 22,
+    "sourceOrdinal": 22,
+    "questionType": "서답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "NUMERIC",
+    "standardCourse": "공통수학2",
+    "courseKey": "H22-C2",
+    "curriculum": "2022",
+    "standardUnitKey": "H22-C2-09",
+    "subUnitKey": "H22-C2-09-FUNCTION_BASIC",
+    "conceptClusterKey": "H22-C2-09-RADICAL",
+    "category": "무리함수",
+    "tags": [
+      "H22-C2-09",
+      "H22-C2-09-FUNCTION_BASIC",
+      "H22-C2-09-RADICAL"
+    ],
+    "content": "함수 $y=-\\sqrt{2x+4}+3$의 정의역과 치역을 각각 구하고, 그 풀이 과정을 서술하시오.",
+    "choices": [],
+    "answer": "정의역: $\\{x\\mid x\\ge -2\\}$, 치역: $\\{y\\mid y\\le 3\\}$",
+    "solution": "$$y=-\\sqrt{2x+4}+3=-\\sqrt{2(x+2)}+3$$ 이므로 함수 $y=-\\sqrt{2x+4}+3$의 그래프는 함수 $y=-\\sqrt{2x}$의 그래프를 $x$축의 방향으로 $-2$만큼, $y$축의 방향으로 $3$만큼 평행이동한 것이다. 근호 안의 식의 값이 $0$ 이상이어야 하므로 $2x+4\\ge 0$에서 $x\\ge -2$이다. 또, $\\sqrt{2x+4}\\ge 0$이므로 $-\\sqrt{2x+4}\\le 0$에서 $y=-\\sqrt{2x+4}+3\\le 3$이다. 따라서 주어진 함수의 정의역은 $\\{x\\mid x\\ge -2\\}$, 치역은 $\\{y\\mid y\\le 3\\}$이다.",
+    "questionPlan": {
+      "status": "EXEMPT",
+      "reason": "주어진 무리함수의 식으로부터 정의역과 치역을 구하는 서답형 문항으로 발문 그림이 불필요함."
+    },
+    "solutionPlan": {
+      "status": "EXEMPT",
+      "reason": "해설의 식과 설명으로 계산 과정을 확인할 수 있다."
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무리함수의 시작점과 근호 앞 부호를 이용해 정의역과 치역을 구하는 1단계 기본 문항이다.",
+    "primaryMethod": "무리함수 y=-√(2x+4)+3=-√(2(x+2))+3의 시작점 (-2,3)과 근호 앞의 음의 부호로부터 정의역 {x|x>=-2}와 치역 {y|y<=3}을 구한다.",
+    "decisiveStep": "2x+4>=0에서 정의역 x>=-2를 구하고 -√(2x+4)<=0에서 치역 y<=3을 결정하는 단계",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-266",
+    "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+    "templateKey": "TPL_FUNCTION_GRAPH_PROPERTY_JUDGMENT"
+  }
+];
