@@ -64,12 +64,22 @@ export function planWorkerWait({ base, lastTouch }) {
 // One look at the run list. runs: workflow_runs (any order). isAncestor(a, b): a is b or an ancestor of b.
 export async function evaluateRuns({ runs, lastTouch, isAncestor }) {
   const candidates = [];
+  let compareError;
   for (const run of (Array.isArray(runs) ? runs : []).slice(0, 30)) {
     if (!run || !run.head_sha || (run.head_branch && run.head_branch !== "main")) continue;
-    if (run.head_sha === lastTouch || await isAncestor(lastTouch, run.head_sha)) candidates.push(run);
+    try {
+      if (run.head_sha !== lastTouch && !await isAncestor(lastTouch, run.head_sha)) continue;
+    } catch (error) {
+      compareError ??= error;
+      continue;
+    }
+    // One proven success is sufficient. Comparisons for unrelated history may fail.
+    if (run.status === "completed" && run.conclusion === "success") {
+      return { verdict: "pass", run, detail: `Worker deploy run ${run.id} (${run.head_sha.slice(0, 12)}) succeeded` };
+    }
+    candidates.push(run);
   }
-  const success = candidates.find(r => r.status === "completed" && r.conclusion === "success");
-  if (success) return { verdict: "pass", run: success, detail: `Worker deploy run ${success.id} (${success.head_sha.slice(0, 12)}) succeeded` };
+  if (compareError) throw compareError;
   const active = candidates.find(r => ACTIVE.has(r.status));
   if (active) return { verdict: "wait", run: active, detail: `Worker deploy run ${active.id} (${active.head_sha.slice(0, 12)}) is ${active.status}` };
   if (candidates.length) {
