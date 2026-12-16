@@ -15,6 +15,11 @@
     resolveKey: function () {
       try {
         var view = new URLSearchParams(root.location.search).get("view") || "home";
+        // 빈 보관함·휴지통·로그인 안내에는 출제 단추가 없다. 열린 창 위에 안내를 덧씌우지 않는다.
+        if (view === "saved") {
+          return root.document.querySelector('[data-library-action="distribute"]') &&
+            !root.document.querySelector("dialog[open]") ? "saved" : "";
+        }
         if (view === "clinic") {
           // 반을 고른 뒤 &issue=1 이면 출제 단계(archive2-clinic.js readUrl 과 같은 조건).
           var p = new URLSearchParams(root.location.search);
@@ -24,6 +29,38 @@
       } catch (e) { return ""; }
     },
     screens: {
+      saved: {
+        title: "보관함에서 출제하기",
+        autoTour: false,
+        cards: [
+          {
+            title: "먼저 문제만 보여 주려면",
+            lines: [
+              "문제지 옆 **출제**를 눌러 반과 학생을 고르세요.",
+              "**정답·해설 숨기기**를 체크하고 **출제**하면 학생에게 문제만 보여요. 체크하지 않으면 정답과 해설도 함께 보여요.",
+              "체크 칸이 없거나 지원하지 않는다는 안내가 나오면 이 방식으로 출제할 수 없어요."
+            ],
+            action: { label: "출제 위치 보기", targets: [
+              { sel: '[data-library-action="distribute"]', hint: "반과 학생을 고르는 창이 열려요. 여기서는 아직 출제되지 않아요." }
+            ] }
+          },
+          {
+            title: "채점할 때 정답과 해설 공개하기",
+            lines: [
+              "**출제 내역**에서 해당 문제지의 **학생별 확인**을 누르세요.",
+              "**정답·해설 공개**를 누르고 대상을 확인한 뒤 **공개하기**를 누르세요."
+            ],
+            action: { label: "출제 내역 위치 보기", targets: [
+              { sel: '.view-switch [data-view="recent"]', hint: "여기에서 이미 출제한 문제지를 찾아요." }
+            ] }
+          }
+        ],
+        tour: [
+          { sel: ".saved-row-title", text: "출제할 문제지의 제목과 회차를 먼저 확인하세요." },
+          { sel: '[data-library-action="distribute"]', text: "**출제**를 눌러 반과 학생을 고르세요. 문제만 먼저 보여 주려면 **정답·해설 숨기기**가 있을 때 체크하세요." },
+          { sel: '.view-switch [data-view="recent"]', text: "정답과 해설은 **출제 내역 → 학생별 확인**에서 직접 공개하세요." }
+        ]
+      },
       recent: {
         title: "출제 내역 사용법",
         autoTour: false,

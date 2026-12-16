@@ -25,6 +25,7 @@ import { handleFigureReportPost, handleFigureReportsGet } from '../helpers/figur
 import { gradeCurrent, gradeError, gradingGuard, gradingPaper, gradingResponse, loadGradingCurrent,
   loadGradingItems, writeGrades } from '../helpers/exam-grading-store.js';
 import { examReadTables } from '../helpers/exam-grading-schema.js';
+import { guardedReviewMode, studentRecommendations } from '../helpers/student-recommendations.js';
 import { appendReview, listReviewEvents, reviewEvents, reviewProtection, reviewScope } from '../helpers/student-wrong-review.js';
 
 import {
@@ -280,7 +281,7 @@ function dedupeClassExamAssignments(rows = [], sessionByAssignment = new Map()) 
   return Array.from(byExam.values());
 }
 
-async function loadStudentClassExamAssignments(env, studentId, limit = 100, assignmentId = '', allowedClassIds = null, notebookOffset = null) {
+async function loadStudentClassExamAssignments(env, studentId, limit = 100, assignmentId = '', allowedClassIds = null, notebookOffset = null, studentNotebook = false) {
   const exactAssignmentId = String(assignmentId || '').trim();
   const examTables = await examReadTables(env.DB);
   const gradingReady = examTables.ready;
@@ -568,6 +569,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       (exam.wrong_ids === null || exam.wrong_ids.length > 0))
       .map(toWrongNotebookExam),
     ...reviewProtection(exams),
+    ...(studentNotebook ? guardedReviewMode(env, exams) : {}),
     notebook_next_offset: assignmentRows.length > safeLimit ? notebookOffset + safeLimit : null
   };
 }
@@ -701,6 +703,11 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
   const id = path[2];
 
   if (resource !== 'student-portal') return null;
+
+  if (id === 'recommendations') {
+    return studentRecommendations({ request, env, teacher, url, path,
+      verify: verifyStudentPortalSession, own: findStudentOwnAssignment });
+  }
 
   if (method === 'GET' && id === 'exam-pdf') {
     const studentId = String(url.searchParams.get('student_id') || '').trim();
@@ -864,7 +871,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
       if (!Number.isSafeInteger(offset) || offset < 0) {
         return studentExamResponse({ success: false, message: 'invalid notebook offset' }, 400);
       }
-      const notebook = await loadStudentClassExamAssignments(env, verified.student.id, 60, '', allowedClassIds, offset);
+      const notebook = await loadStudentClassExamAssignments(env, verified.student.id, 60, '', allowedClassIds, offset,
+        verified.accessMode === 'student');
       return studentExamResponse({ success: true, access_mode: verified.accessMode, read_only: verified.readOnly, ...notebook });
     }
     const exams = await loadStudentClassExamAssignments(

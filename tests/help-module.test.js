@@ -96,7 +96,7 @@ test('굵은 글씨 나누기와 말풍선 자리', () => {
   assert.equal(phoneBottom.dock, 'bottom');
 });
 
-test('따라 하기 자동 시작: 학생 OMR 입력과 출제 내역은 직접 열고, 기존 아카이브 화면은 유지', () => {
+test('따라 하기 자동 시작: 학생 OMR 입력과 보관함·출제 내역은 직접 열고, 기존 아카이브 화면은 유지', () => {
   const screens = Help.validateDef(CONTENT.student).def.screens;
   assert.equal(screens['omr-input'].autoTour, false, 'OMR 입력은 autoTour:false');
   assert.ok(screens['omr-input'].tour.length >= 3, 'OMR 입력의 따라 하기는 "처음 안내 다시 보기"로 볼 수 있게 남아 있다');
@@ -107,8 +107,10 @@ test('따라 하기 자동 시작: 학생 OMR 입력과 출제 내역은 직접 
   const archive = Help.validateDef(CONTENT.archive).def.screens;
   assert.equal(archive.recent.autoTour, false, '출제 내역에서는 도움말을 직접 연다');
   assert.equal(Help.shouldAutoTour(archive.recent, false, false), false);
+  assert.equal(archive.saved.autoTour, false, '보관함에서도 도움말을 직접 연다');
+  assert.equal(Help.shouldAutoTour(archive.saved, false, false), false);
   for (const [key, screen] of Object.entries(archive)) {
-    if (key !== 'recent') assert.equal(screen.autoTour, true);
+    if (key !== 'recent' && key !== 'saved') assert.equal(screen.autoTour, true);
   }
 });
 
@@ -158,9 +160,32 @@ test('패널 바깥 누르기: 패널 안·"?" 단추·다른 도움말 층은 �
   assert.ok(/\.aph-backdrop\s*\{[^}]*position:\s*fixed/.test(read('shared/help/ap-help.css')), '좁은 화면 바깥 막');
 });
 
+test('보관함 안내는 출제 단추가 있고 다른 창이 없을 때만 해당 단추와 출제 내역을 짚는다', () => {
+  const vm = require('node:vm');
+  const visible = new Set();
+  let def;
+  vm.runInNewContext(read('shared/help/content/archive.js'), {
+    URLSearchParams,
+    window: { location: { search: '?view=saved' }, APHelp: { mount: value => { def = value; } },
+      document: { querySelector: sel => visible.has(sel) ? {} : null } }
+  });
+  const issue = '[data-library-action="distribute"]';
+  assert.equal(def.resolveKey(), '');
+  visible.add(issue);
+  assert.equal(def.resolveKey(), 'saved');
+  const screen = def.screens.saved;
+  assert.ok(screen.tour.some(step => step.sel === issue));
+  assert.ok(screen.tour.some(step => step.sel === '.view-switch [data-view="recent"]'));
+  assert.match(screen.cards.flatMap(card => card.lines).join(' '), /정답·해설 숨기기.*학생별 확인.*정답·해설 공개.*공개하기/);
+  visible.add('dialog[open]');
+  assert.equal(def.resolveKey(), '');
+  visible.delete('dialog[open]');
+  assert.equal(def.resolveKey(), 'saved');
+});
+
 // 내용 자료의 선택자가 실제 화면 코드에 있는 이름인지(추측한 선택자 방지). 이름 조각이 화면 소스에 한 번도 없으면 결함.
 const SOURCES = {
-  archive: () => [...listFiles('archive', '.js').filter((f) => /archive2-(workspace|navigation|clinic)/.test(f)), 'archive/workspace.html'],
+  archive: () => [...listFiles('archive', '.js').filter((f) => /archive2-(workspace|navigation|clinic|library)/.test(f)), 'archive/workspace.html'],
   apms: () => [...listFiles('apmath/js', '.js'), 'apmath/index.html'],
   student: () => ['apmath/student/index.html', ...listFiles('apmath/student', '.js')]
 };

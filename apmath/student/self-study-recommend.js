@@ -10,6 +10,7 @@
   const Type = root.StudentSelfStudyType || require('./self-study-type.js');
   const Rec = root.StudentSelfStudyRecord || require('./self-study-record.js');
   const Net = root.StudentFetch || require('./student-fetch.js');
+  const reviewRecord = () => root.StudentWrongReviewRecord || require('./wrong-review-record.js');
   const text = value => String(value ?? '').trim();
   const norm = Type.normalizeFile;
   const key = Type.uidKey;
@@ -319,7 +320,7 @@
   // Never infer completion from the count of old registrations. History is keyed by
   // the actual UID, not a round counter. A deliberate resume still rechecks all gates.
   async function pick(ref, env) {
-    const { ctx, page, history, taken, seen, usedPositions, limit, questions, guard, shards } = env;
+    const { ctx, page, history, taken, seen, seenAliases, takenAliases, usedPositions, limit, questions, guard, shards } = env;
     const source = await origin(ref, env);
     if (!source) return;
     const base = source.info?.row;
@@ -334,12 +335,13 @@
     const struggles = attempts.length === 2 && attempts.every(e => e.outcome !== 'correct');
     const seed = [ctx.studentId, ctx.exam.assignment_id, ref.n].join('|');
     const resume = key(ctx.resumeUid);
+    const resumeAlias = seenAliases && reviewRecord().isReviewAlias(resume);
     const previous = ctx.mode === 'next' || resume ? [] : page.last.filter(p => p.n === ref.n).map(p => key(p.uid));
     const order = { direct: 0, tpl: 1, pt: 2 };
     const list = [];
     for (const row of candidates) {
       const uid = key(row.uid);
-      if (resume && uid !== resume) continue;
+      if (resume && !resumeAlias && uid !== resume) continue;
       const prior = previous.indexOf(uid);
       if (previous.length && prior < 0) continue;
       if (seen.has(uid) && !resume && prior < 0) continue;
@@ -353,10 +355,16 @@
       const uid = key(row.uid);
       const position = row.generated ? uid : pos(row.file, row.ordinal);
       if (taken.has(uid) || usedPositions.has(position)) continue;
+      // Compare only already authorized candidate rows; no extra catalogue
+      // read or UID lookup is needed to bridge a previously guarded exercise.
+      const alias = seenAliases ? await reviewRecord().reviewAlias(row.uid) : '';
+      if ((seenAliases?.size && row.uid.startsWith('s:')) || (resumeAlias && alias !== resume) ||
+          (alias && !resume && (seenAliases.has(alias) || takenAliases.has(alias)))) continue;
       const question = await hydrate(row, ref.n, env);
       if (!question) continue;
       questions.push({ ...question, no: questions.length + 1 });
       taken.add(uid);
+      if (alias) takenAliases.add(alias);
       usedPositions.add(position);
       count++;
     }
@@ -399,10 +407,15 @@
       const history = (ctx.history || []).filter(e => e && (!e.student_id || String(e.student_id) === String(ctx.studentId)));
       const seen = new Set([...page.seen, ...history.map(e => e.question_uid)].map(key));
       const taken = new Set(Array.from(ctx.extraShown || [], key));
+      // Respect the old selector exactly when there is no guarded history.
+      const bridge = history.some(e => /^review:[a-f0-9]{64}$/.test(e.review_alias || '')) ||
+        /^review:[a-f0-9]{64}$/.test(ctx.resumeUid || '') || [...taken].some(value => /^review:[a-f0-9]{64}$/.test(value));
+      const seenAliases = bridge ? new Set(history.map(reviewRecord().eventAlias).filter(Boolean)) : null;
+      const takenAliases = bridge ? new Set([...taken].filter(reviewRecord().isReviewAlias)) : null;
       const limit = Math.max(1, Number(ctx.limit) || Infinity);
       const questions = [];
       const env = { ctx, exam, issued, map, link, supply, mixed, bookSources, shards, guard, read, view,
-        page, history, seen, taken, usedPositions: new Set(), limit, questions };
+        page, history, seen, seenAliases, taken, takenAliases, usedPositions: new Set(), limit, questions };
       for (const ref of refs) {
         if (questions.length >= limit) break;
         const before = questions.length;

@@ -362,3 +362,21 @@ test('held or fingerprint-mismatched positions cannot re-enter through direct ma
   errors.add('data/archive2-catalog-shards-v1/student-type/index.json');
   assert.equal((await loadRound({ ...ctx, directOnly: true })).failed, true);
 });
+
+test('guarded attempt aliases are global across assignments but cannot bypass ordinary protection on resume or saved page', async () => {
+  const { ctx } = fixture();
+  const review = id => 'review:' + sha('student-review-alias-v1|' + id);
+  const guarded = { ...marks(similar(1)), assignment_id: 'other-assignment', kind: 'direct',
+    question_uid: 'guarded:' + '1'.repeat(64), review_alias: review(uid(similar(1))) };
+  assert.equal((await first(ctx)).ssUid, uid(similar(1)));
+  const data = new Map();
+  ctx.storage = { getItem: k => data.get(k), setItem: (k, v) => data.set(k, v) };
+  ctx.remember = true;
+  await loadRound(ctx); // Re-open an earlier page once the hold is lifted.
+  assert.equal((await first({ ...ctx, history: [guarded] })).ssUid, uid(similar(2)));
+  assert.equal((await first({ ...ctx, history: [guarded], resumeUid: guarded.review_alias })).ssUid, uid(similar(1)));
+  ctx.exams = [{ archive_file: 'MIXED:open', mixed_payload_json: JSON.stringify({ questions: [{ questionUid: uid(similar(1)) }] }) }];
+  assert.equal((await first({ ...ctx, history: [guarded], resumeUid: guarded.review_alias })).ssUid, uid(similar(3)));
+  const stranger = { ...guarded, student_id: 'another' };
+  assert.equal((await first({ ...fixture().ctx, history: [stranger] })).ssUid, uid(similar(1)));
+});

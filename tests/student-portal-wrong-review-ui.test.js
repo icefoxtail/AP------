@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const vm = require('node:vm');
 const Record = require('../apmath/student/wrong-review-record.js');
@@ -27,7 +28,7 @@ function makeServer() {
     async post(payload) {
       calls.push(payload);
       const { assignment_id, session_id, grade_scope } = payload;
-      for (const event of payload.events) events.set(event.event_id, { ...event, assignment_id, session_id, grade_scope });
+      for (const { review_receipt, ...event } of payload.events) events.set(event.event_id, { ...event, assignment_id, session_id, grade_scope });
       return { ok: true, event_ids: payload.events.map(e => e.event_id) };
     }
   };
@@ -318,4 +319,262 @@ test('a figure-only explanation stays hidden until revealing the card, without d
     assert.match(text, /class="ss-figure ss-solution-figure"><img src="assets\/s.svg"/);
     assert.doesNotMatch(text, /틀 문장/);
   }
+});
+
+const canonical = n => 'qid_v1_' + String(n).padStart(64, '0');
+const alias = n => 'review:' + createHash('sha256').update('student-review-alias-v1|' + canonical(n)).digest('hex');
+const safeCard = (no, ssSrc = 1, ssKind = 'direct') => ({
+  no, ssSrc, ssKind, ssKey: 'guarded:' + String(no).padStart(64, '0'),
+  ssReviewAlias: alias(no), ssReviewReceipt: 'r1.' + String(no).repeat(91),
+  content: '연습용 질문 ' + no, choices: ['하나', '둘'], answer: '②', solution: '연습용 풀이 ' + no
+});
+const openPage = () => ({ exams: [exam], review_protected_complete: true, review_protected: [] });
+const guardedPage = () => ({ exams: [], review_protected_complete: false,
+  review_recommendations_mode: 'guarded-v1', review_protected: [{ assignment_id: 'held-private' }] });
+
+test('only affirmative guarded pages can recover practice; every other page still needs complete protection', async () => {
+  const read = (...pages) => Review.readPages(({ notebook_offset: i }) => ({
+    ...pages[i], notebook_next_offset: i + 1 < pages.length ? i + 1 : null
+  }));
+  for (const pages of [[openPage(), guardedPage()], [guardedPage(), openPage(), guardedPage()]]) {
+    const result = await read(...pages);
+    assert.equal(result.guarded, true);
+    assert.equal(result.complete, false, 'legacy callers cannot read a paper');
+    assert.equal(result.exams.get('a1'), exam);
+    assert.deepEqual(result.protectedExams, []);
+  }
+  for (const patch of [
+    { review_protected_complete: true }, { review_recommendations_mode: 'v2' },
+    { review_protected_complete: undefined }, { review_recommendations_mode: undefined },
+    { review_protected: null }, { review_protected: [{}] }
+  ]) {
+    const result = await read(guardedPage(), openPage(), { ...guardedPage(), ...patch });
+    assert.equal(result.complete, false);
+    assert.equal(result.guarded, false);
+    assert.equal(result.exams.get('a1'), exam, 'originals remain available');
+  }
+});
+
+function portalFixture() {
+  const html = fs.readFileSync(path.resolve(__dirname, '../apmath/student/index.html'), 'utf8');
+  const session = { studentId: 's1', studentToken: 'synthetic' };
+  const f = { calls: [], current: true, mapReads: 0, publicCalls: 0, latest: exam,
+    pages: [openPage(), guardedPage()], body: { questions: [safeCard(1), safeCard(2, 1, 'tpl')] } };
+  const ctx = vm.createContext({
+    URLSearchParams, isTeacherPreview: false, StudentWrongReview: Review, StudentWrongReviewRecord: Record,
+    similarLinksMap: {}, typeIndexData: {}, selfStudyStorage: localStorage, loadSimilarLinks() { f.mapReads++; },
+    StudentSelfStudyRecommend: { loadRound() { f.publicCalls++; return { questions: [direct] }; } },
+    async apiRequest(path, init) {
+      f.calls.push({ path, init });
+      if (path.startsWith('student-portal/recommendations?')) return f.respond ? f.respond() : f.body;
+      const query = new URLSearchParams(path.split('?')[1]);
+      if (query.has('assignment_id')) return { exams: [f.latest] };
+      const i = Number(query.get('notebook_offset'));
+      return { ...f.pages[i], notebook_next_offset: i + 1 < f.pages.length ? i + 1 : null };
+    }
+  });
+  for (const [start, end] of [['    async function apiGet(', '    async function downloadExamPdf('],
+    ['    function reviewExams(', '    async function renderWrongNotebook('],
+    ['    function normalizeOmrWrongIds(', '    function omrVersion(']]) {
+    vm.runInContext(html.slice(html.indexOf(start), html.indexOf(end)), ctx);
+  }
+  const request = (settings = {}) => ctx.recommendWrongReview(session, () => f.current, {
+    exam, wrongNumbers: [1], ...settings
+  });
+  return Object.assign(f, { ctx, html, request, session });
+}
+
+test('guarded requests contain only the student, submitted assignment and optional wrong number, never history or public sources', async () => {
+  const f = portalFixture();
+  const round = await f.request();
+  assert.equal(round.guarded, true);
+  assert.deepEqual(round.questions.map(q => q.ssKind), ['direct', 'tpl']);
+  assert.equal(f.calls[2].path, 'student-portal/recommendations?student_id=s1&assignment_id=a1');
+  const item = await f.request({ limit: 1, extraShown: ['not-a-candidate'], resumeUid: 'stale-resume',
+    history: [{ question_uid: safeCard(1).ssKey }] });
+  assert.equal(item.questions[0].ssKey, safeCard(2).ssKey);
+  assert.equal(item.questions[0].no, 1);
+  assert.equal(f.calls[6].path, 'student-portal/recommendations?student_id=s1&assignment_id=a1&original_no=1');
+  const revisit = await f.request({ limit: 1, resumeUid: safeCard(2).ssKey });
+  assert.equal(revisit.questions[0].ssKey, safeCard(2).ssKey);
+  for (const { path, init } of f.calls) {
+    assert.equal(init.headers['X-Student-Token'], 'synthetic');
+    assert.equal(init.headers.Authorization, undefined);
+    assert.equal(init.cache, 'no-store');
+    assert.equal(init.body, undefined);
+    assert.doesNotMatch(path, /candidate|held|resume|synthetic|\.js|uid/i);
+    if (path.includes('recommendations?')) assert.equal(init.redirect, 'error');
+  }
+  assert.equal(f.mapReads + f.publicCalls, 0);
+  f.pages = [openPage()];
+  const ordinary = await f.request();
+  assert.equal(ordinary.questions[0], direct);
+  assert.equal(f.mapReads, 1);
+  assert.equal(f.publicCalls, 1);
+});
+
+test('incomplete capability, account/view change, stale submission, empty batch and network errors never fall back', async () => {
+  const f = portalFixture();
+  f.ctx.isTeacherPreview = true;
+  f.ctx.readTeacherPreviewToken = () => 'teacher';
+  await assert.rejects(f.request(), /PROTECTION/);
+  f.ctx.isTeacherPreview = false;
+  assert.ok(f.calls.every(c => !c.path.includes('recommendations?')));
+  f.pages[1].review_recommendations_mode = 'unknown';
+  await assert.rejects(f.request(), /PROTECTION/);
+  f.pages[1] = guardedPage();
+  await assert.rejects(f.request({ exam: { ...exam, wrong_ids: [2] } }), /SUBMISSION/);
+  const graded = { ...exam, grading: { input_hash: 'old', round_no: 1 } };
+  f.latest = { ...exam, grading: { input_hash: 'new', round_no: 2 } };
+  await assert.rejects(f.request({ exam: graded }), /SUBMISSION/);
+  for (const patch of [{ session_id: 'new' }, { is_submitted: 0 }, { wrong_ids: [] }, { is_excluded: true },
+    { archive_file: 'other.js' }, { is_cancelled: true }, { is_replaced: true }]) {
+    f.latest = { ...exam, ...patch };
+    await assert.rejects(f.request(), /SUBMISSION/);
+  }
+  f.latest = exam;
+  await assert.rejects(f.request({ guardedHistory: async () => null }), /HISTORY_UNAVAILABLE/);
+  f.respond = () => { throw new Error('offline'); };
+  await assert.rejects(f.request(), /offline/);
+  f.respond = () => ({ questions: [] });
+  assert.deepEqual(await f.request(), { guarded: true, questions: [], failed: false, exhausted: false });
+  f.respond = () => { f.current = false; return f.body; };
+  await assert.rejects(f.request(), /NOTEBOOK_CHANGED/);
+  assert.equal(f.mapReads + f.publicCalls, 0);
+});
+
+test('guarded card shape is closed, keyed to the disclosed wrong numbers, bounded per source and all-or-nothing', async () => {
+  const first = safeCard(1), second = safeCard(2, 2, 'pt'), third = safeCard(3, 2, 'tpl');
+  const parse = payload => Review.guardedRound(payload, { wrongNumbers: [1, 2] });
+  assert.equal((await parse({ questions: [first, second, third] })).questions.length, 3);
+  const bad = [
+    { sourceArchiveFile: 'no' }, { ssUid: 'no' }, { ssKey: first.ssKey }, { ssKey: 'raw' }, { no: 3 },
+    { ssReviewAlias: first.ssReviewAlias }, { ssReviewAlias: canonical(2) }, { ssReviewReceipt: 'missing-proof' },
+    { ssKind: 'original' }, { ssSrc: 3 }, { answer: 2 }, { choices: [''] }, { choices: [0] },
+    { content: '<img>' }, { solution: '[JS 기준 풀이] 확인 전' }, { content: 'archive/exams/source.js' }
+  ];
+  for (const patch of bad) await assert.rejects(parse({ questions: [first, { ...second, ...patch }] }), /UNVERIFIED/);
+  await assert.rejects(parse({ questions: [first, safeCard(2), safeCard(3)] }), /UNVERIFIED/);
+  await assert.rejects(parse({ questions: [first], excluded: [] }), /UNVERIFIED/);
+});
+
+test('guarded exam cards use the existing journal without a source fetch, a new public round or an OMR write', async () => {
+  const { ctx, html, session, calls } = portalFixture();
+  const study = require('../apmath/student/self-study-view.js');
+  const store = localStorage(), server = makeServer(), journal = open(server, { storage: store });
+  let shown, reads = 0;
+  const app = { querySelector: () => null };
+  Object.assign(ctx, {
+    session: { student_id: session.studentId }, selfStudyStorage: () => store, window: { scrollTo() {} },
+    StudentSelfStudyView: { ...study, loadExamQuestions() { reads++; throw new Error('no public paper'); },
+      show(set, opts) { shown = { set, opts }; } },
+    StudentSelfStudySimilar: {}, StudentSelfStudyRecord: require('../apmath/student/self-study-record.js'),
+    findOmrExam: () => exam, getStudentPortalRecordedSubmission: () => 'submitted', isOmrReviewAvailable: () => true,
+    getWrongReviewJournal: () => journal, makeSelfStudyRemote: () => null, selfStudyRecorder: null,
+    selfStudyTypeExhausted: new Set(), isStudentAuthContextCurrent: () => true,
+    isStudentViewCurrent: () => true, enterStudentView: () => ({}), escapeHtml: String,
+    renderPreviewNotice: () => '', $: () => app, captureStudentAuthContext: () => session
+  });
+  vm.runInContext(html.slice(html.indexOf('    async function openSelfStudy('), html.indexOf('    function openSelfStudyWrong(')), ctx);
+  await ctx.openSelfStudy('similar', 'a1');
+  assert.ok(shown, app.innerHTML);
+  assert.match(shown.opts.headerHtml, /data-ss-guarded/);
+  assert.deepEqual(Array.from(shown.opts.bottomActions, x => x.label), ['오답 다시 풀기']);
+  const entry = shown.set.questions[0];
+  const markup = study.renderCard(entry, { text: require('../archive/render-text.js'), resolveHtml: s => s });
+  assert.match(markup, /ss-reveal ss-answer[^>]*hidden/);
+  assert.match(markup, /ss-reveal ss-solution[^>]*hidden/);
+  assert.doesNotMatch(markup, /held-private|\.js|synthetic/);
+  shown.opts.recorder.record(entry.ssKey, { r: 'c', p: 2 });
+  await journal.flush();
+  const event = journal.history(exam, 1)[0];
+  assert.equal(event.original_uid, 'w:1');
+  assert.equal(event.question_uid, entry.ssKey);
+  assert.equal(event.review_alias, entry.ssReviewAlias);
+  assert.equal(event.review_receipt, undefined);
+  assert.equal(server.calls[0].events[0].review_receipt, entry.ssReviewReceipt);
+  assert.doesNotMatch(JSON.stringify(shown.set), /ssReviewReceipt/);
+  assert.equal(event.outcome, 'correct');
+  assert.doesNotMatch(JSON.stringify(server.calls) + store.dump(), /연습용|held-private|\.js|synthetic/);
+  assert.ok(calls.every(c => !c.init.body));
+  assert.equal(reads, 0);
+  shown.opts.recorder.stop();
+  journal.dispose();
+});
+
+test('guarded ranking shares seen and deliberate resume with canonical historical UIDs, including another submitted assignment', async () => {
+  const questions = [safeCard(1), safeCard(2, 1, 'tpl')];
+  const all = options => Review.guardedRound({ questions }, { wrongNumbers: [1], ...options });
+  const event = { ...action('direct', 'correct', 1, canonical(1)), assignment_id: 'old-exam' };
+  assert.deepEqual((await all({ history: [event] })).questions.map(q => q.ssReviewAlias), [alias(2)]);
+  const guided = await all({ history: [event], limit: 1, resumeUid: canonical(1) });
+  assert.equal(guided.questions[0].ssReviewAlias, alias(1));
+  assert.equal(guided.questions[0].ssReviewReceipt, safeCard(1).ssReviewReceipt);
+  assert.equal((await all({ history: [{ ...event, question_uid: canonical(1).slice(7) }], limit: 1 })).questions[0].ssReviewAlias, alias(2));
+  assert.deepEqual((await all({ history: [{ ...event, question_uid: 's:1:legacy.js:1' }] })).questions, []);
+  const switchedKey = { ...event, question_uid: 'guarded:' + 'a'.repeat(64), review_alias: alias(1) };
+  assert.equal((await all({ history: [switchedKey], limit: 1 })).questions[0].ssReviewAlias, alias(2));
+  assert.equal((await all({ history: [switchedKey], limit: 1, resumeUid: alias(1) })).questions[0].ssReviewAlias, alias(1));
+  assert.equal((await all({ history: [switchedKey], limit: 1, resumeUid: alias(3) })).questions[0].ssReviewAlias, alias(2));
+});
+
+test('device refresh, resumed attempts and other assignments use one first-attempt identity; raw journal shapes remain intact', async () => {
+  for (const reverse of [false, true]) {
+    const publicEvent = action('direct', 'correct', reverse ? 2 : 1, canonical(1));
+    const guardedEvent = { ...action('direct', 'correct', reverse ? 1 : 2, safeCard(1).ssKey), review_alias: alias(1) };
+    const rows = [publicEvent, guardedEvent].sort((a, b) => a.attempted_at.localeCompare(b.attempted_at));
+    let journal = open({ async get() { return { ok: true, events: rows }; } });
+    assert.equal(await journal.refresh(), true);
+    const history = journal.history(exam, 1);
+    const first = Record.firstAttempts(journal.all());
+    assert.equal(Record.plan(history, at + DAY, first).firstTry, 1);
+    assert.equal(first.size, 1);
+    assert.equal(Record.plan([{ ...guardedEvent, outcome: 'wrong' }]).resumeUid, alias(1));
+    assert.deepEqual(history, rows);
+    journal.dispose();
+    const other = { ...rows[1], assignment_id: 'older' };
+    journal = open({ async get() { return { ok: true, events: [rows[0], other] }; } });
+    assert.equal(await journal.refresh(), true);
+    const globalFirst = Record.firstAttempts(journal.all());
+    assert.equal(globalFirst.size, 1);
+    assert.equal(Record.plan([other], at + DAY, globalFirst).firstTry, 0);
+    journal.dispose();
+  }
+});
+
+test('write-only proof survives a disconnected reload, but terminal rejection clears it, keeps an unconfirmed marker and never posts a bare UID', async () => {
+  const server = makeServer(), storage = localStorage(), proof = safeCard(1).ssReviewReceipt;
+  let journal = open({ ...server, async post() { throw new Error('offline'); } }, { storage });
+  await journal.refresh();
+  const event = journal.add({ ...meta, entry: safeCard(1) }, { outcome: 'wrong' });
+  assert.equal(await journal.flush(), false);
+  assert.equal(event.review_receipt, undefined);
+  assert.doesNotMatch(JSON.stringify(journal.all()), /review_receipt|r1\./);
+  assert.equal(storage.length, 1);
+  assert.match(storage.dump(), /review_receipt/);
+  journal.dispose();
+
+  const rejected = [];
+  journal = open({ ...server, async post(body) {
+    rejected.push(body);
+    const e = new Error('expired'); e.code = 'REVIEW_PROOF_EXPIRED'; throw e;
+  } }, { storage });
+  await journal.refresh();
+  assert.equal(rejected.length, 1);
+  assert.equal(rejected[0].events[0].event_id, event.event_id);
+  assert.equal(rejected[0].events[0].review_receipt, proof);
+  assert.equal(journal.status().unconfirmed, 1);
+  assert.equal(journal.status().pending, 0);
+  assert.match(Review.syncText(journal.status()), /저장하지 못한/);
+  assert.doesNotMatch(storage.dump(), /review_receipt|r1\./);
+  assert.match(storage.dump(), /"unconfirmed":true/);
+  assert.equal(journal.all().length, 0);
+  journal.dispose();
+  journal = open(server, { storage });
+  await journal.refresh();
+  assert.equal(journal.status().unconfirmed, 1);
+  assert.equal(server.calls.length, 0);
+  assert.equal(journal.add({ ...meta, entry: { ...safeCard(1), ssReviewReceipt: null } }, { outcome: 'correct' }), null);
+  assert.equal(server.calls.length, 0);
+  journal.dispose();
 });
