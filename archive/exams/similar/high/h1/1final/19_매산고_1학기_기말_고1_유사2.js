@@ -1,0 +1,1146 @@
+window.examTitle = "19_매산고_1학기_기말_고1_유사2";
+window.examDisplayTitle = "2019 매산고 1학기 기말고사 고1 수학 유사2";
+window.examMeta = {
+  "stem": "19_매산고_1학기_기말_고1_유사2",
+  "sourceArchiveFile": "original/high/h1/1final/19_매산고_1학기_기말_고1_기출.js",
+  "examFolder": "1final",
+  "grade": "고1",
+  "curriculum": "2015",
+  "generationMode": "EXAM_FOLLOWUP",
+  "difficultyProfile": "SOURCE_BALANCED",
+  "round": 2,
+  "questionCount": 20,
+  "totalScore": 100.0,
+  "ans_seq": [
+    5,
+    3,
+    4,
+    1,
+    4,
+    4,
+    5,
+    1,
+    2,
+    1,
+    5,
+    2,
+    2,
+    3,
+    3
+  ]
+};
+window.questionBank = [
+  {
+    "id": 1,
+    "sourceQid": "1",
+    "sourceQuestionNo": "1",
+    "displayNo": "1",
+    "sourceOrdinal": 1,
+    "points": 3.9,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-09",
+    "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
+    "conceptClusterKey": "H15-SA-09-COORDINATE_METRIC",
+    "category": "평면좌표",
+    "tags": [
+      "객관식",
+      "두 점 사이의 거리"
+    ],
+    "content": "두 점 $A(2,-3)$, $B(a,5)$ 사이의 거리가 $10$일 때, 모든 실수 $a$의 값의 합은? [3.9점]",
+    "choices": [
+      "$-4$",
+      "$-2$",
+      "$0$",
+      "$2$",
+      "$4$"
+    ],
+    "answer": "⑤",
+    "solution": "두 점 $A(2,-3)$, $B(a,5)$ 사이의 거리가 $10$이므로\n$$\\sqrt{(a-2)^2+(5-(-3))^2}=10 \\implies (a-2)^2+64=100 \\implies (a-2)^2=36$$\n따라서 $a-2=6$ 또는 $a-2=-6$이므로 $a=8$ 또는 $a=-4$이다.\n그러므로 모든 실수 $a$의 값의 합은 $8+(-4)=4$이다.\n정답은 ⑤이다.",
+    "questionPlan": {
+      "reason": "두 점 사이의 거리가 주어졌을 때 미지 좌표의 합을 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "두 점 사이 거리 공식과 제곱근 방정식만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 거리 계산에서 거리가 주어졌을 때 가능한 $x$좌표의 합을 구하도록 전환했다.",
+    "primaryMethod": "$(a-2)^2+8^2=100$에서 $(a-2)^2=36$을 푼다.",
+    "decisiveStep": "$a=8, -4$의 합 $4$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-053",
+    "problemTypeKey": "PT_COORD_DISTANCE",
+    "templateKey": "TPL_COORD_DISTANCE_DIRECT"
+  },
+  {
+    "id": 2,
+    "sourceQid": "2",
+    "sourceQuestionNo": "2",
+    "displayNo": "2",
+    "sourceOrdinal": 2,
+    "points": 4.0,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-08",
+    "subUnitKey": "H15-SA-08-QUADRATIC_INEQUALITY",
+    "conceptClusterKey": "H15-SA-08-QUADRATIC_INEQUALITY",
+    "category": "이차부등식",
+    "tags": [
+      "객관식",
+      "이차부등식",
+      "완전제곱식"
+    ],
+    "content": "이차부등식 $x^2-6x+9\\le 0$의 해를 구하면? [4.0점]",
+    "choices": [
+      "해가 없다",
+      "해가 모든 실수이다",
+      "$x=3$",
+      "$x\\ge 3$",
+      "$x\\neq 3$인 모든 실수"
+    ],
+    "answer": "③",
+    "solution": "좌변을 인수분해하면 $(x-3)^2\\le 0$이다.\n실수 $x$에 대하여 항상 $(x-3)^2\\ge 0$이므로 $(x-3)^2\\le 0$이 성립하는 경우는 $(x-3)^2=0$일 때뿐이다.\n따라서 구하는 해는 $x=3$이다.\n정답은 ③이다.",
+    "questionPlan": {
+      "reason": "완전제곱식 이차부등식의 특수해를 판별하는 순수 대수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "완전제곱식의 비음수 성질 판정만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "해가 없는 부등식에서 등호가 포함된 특수해 $x=3$을 판별하도록 바꾸었다.",
+    "primaryMethod": "$(x-3)^2\\le 0$과 $(x-3)^2\\ge 0$에서 $(x-3)^2=0$을 얻는다.",
+    "decisiveStep": "해가 $x=3$임을 확인한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_REAL_NUMBER"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-047",
+    "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+    "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_SIGN_INTERVAL"
+  },
+  {
+    "id": 3,
+    "sourceQid": "3",
+    "sourceQuestionNo": "3",
+    "displayNo": "3",
+    "sourceOrdinal": 3,
+    "points": 4.0,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-09",
+    "subUnitKey": "H15-SA-09-GEOMETRY_APPLICATION",
+    "conceptClusterKey": "H15-SA-09-GEOMETRY_APPLICATION",
+    "category": "평면좌표",
+    "tags": [
+      "객관식",
+      "외분점",
+      "거리"
+    ],
+    "content": "두 점 $A(1,-2)$, $B(2,1)$에 대하여 선분 $AB$를 $2:1$로 외분하는 점 $Q$와 원점 $O$ 사이의 거리는? [4.0점]",
+    "choices": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+    ],
+    "answer": "④",
+    "solution": "선분 $AB$를 $2:1$로 외분하는 점 $Q$의 좌표는\n$$Q\\left(\\dfrac{2\\cdot 2-1\\cdot 1}{2-1},\\;\\dfrac{2\\cdot 1-1\\cdot(-2)}{2-1}\\right)=Q(3,4)$$\n따라서 원점 $O(0,0)$과 점 $Q(3,4)$ 사이의 거리는\n$$\\overline{OQ}=\\sqrt{3^2+4^2}=5$$\n정답은 ④이다.",
+    "questionPlan": {
+      "reason": "외분점의 좌표를 구한 뒤 원점까지의 거리를 계산하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "외분점 공식과 원점 거리 계산만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 외분점 좌표 구하기에서 원점까지의 거리 계산까지 연결했다.",
+    "primaryMethod": "외분점 $Q(3,4)$를 먼저 구한다.",
+    "decisiveStep": "$\\overline{OQ}=\\sqrt{3^2+4^2}=5$를 계산한다.",
+    "crossConceptKeys": [
+      "CC_COORD_DISTANCE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-056",
+    "problemTypeKey": "PT_COORD_SECTION",
+    "templateKey": "TPL_SECTION_EXTERNAL"
+  },
+  {
+    "id": 4,
+    "sourceQid": "4",
+    "sourceQuestionNo": "4",
+    "displayNo": "4",
+    "sourceOrdinal": 4,
+    "points": 4.1,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-09",
+    "subUnitKey": "H15-SA-09-TRIANGLE_CENTROID_AREA",
+    "conceptClusterKey": "H15-SA-09-TRIANGLE_CENTROID_AREA",
+    "category": "평면좌표",
+    "tags": [
+      "객관식",
+      "무게중심"
+    ],
+    "content": "세 점 $A(-1,2)$, $B(4,-3)$, $C(a,b)$를 꼭짓점으로 하는 삼각형 $ABC$의 무게중심의 좌표가 $(2,1)$일 때, $a+b$의 값은? [4.1점]",
+    "choices": [
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$",
+      "$11$"
+    ],
+    "answer": "①",
+    "solution": "삼각형 $ABC$의 무게중심의 좌표가 $(2,1)$이므로\n$$\\dfrac{-1+4+a}{3}=2 \\implies 3+a=6 \\implies a=3$$\n$$\\dfrac{2+(-3)+b}{3}=1 \\implies -1+b=3 \\implies b=4$$\n따라서 $a+b=3+4=7$이다.\n정답은 ①이다.",
+    "questionPlan": {
+      "reason": "무게중심의 좌표로부터 미지 꼭짓점 좌표를 역산하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "무게중심 공식 역산만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "무게중심 직접 계산에서 무게중심이 주어졌을 때 꼭짓점 좌표를 역산하게 했다.",
+    "primaryMethod": "무게중심 공식으로 $\\dfrac{-1+4+a}{3}=2$, $\\dfrac{2-3+b}{3}=1$을 세운다.",
+    "decisiveStep": "$a=3, b=4$를 구해 $a+b=7$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-057",
+    "problemTypeKey": "PT_COORD_CENTROID",
+    "templateKey": "TPL_CENTROID_DIRECT"
+  },
+  {
+    "id": 5,
+    "sourceQid": "5",
+    "sourceQuestionNo": "5",
+    "displayNo": "5",
+    "sourceOrdinal": 5,
+    "points": 4.1,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-10",
+    "subUnitKey": "H15-SA-10-DISTANCE_ANGLE",
+    "conceptClusterKey": "H15-SA-10-DISTANCE_ANGLE",
+    "category": "점과 직선 사이의 거리",
+    "tags": [
+      "객관식",
+      "점과 직선 사이의 거리"
+    ],
+    "content": "점 $(2,-1)$과 직선 $5x-12y+k=0$ 사이의 거리가 $2$일 때, 모든 실수 $k$의 값의 합은? [4.1점]",
+    "choices": [
+      "$-50$",
+      "$-48$",
+      "$-46$",
+      "$-44$",
+      "$-42$"
+    ],
+    "answer": "④",
+    "solution": "점 $(2,-1)$과 직선 $5x-12y+k=0$ 사이의 거리가 $2$이므로\n$$\\dfrac{|5\\cdot 2-12\\cdot(-1)+k|}{\\sqrt{5^2+(-12)^2}}=2 \\implies \\dfrac{|k+22|}{13}=2 \\implies |k+22|=26$$\n따라서 $k+22=26$ 또는 $k+22=-26$이므로 $k=4$ 또는 $k=-48$이다.\n그러므로 모든 실수 $k$의 값의 합은 $4+(-48)=-44$이다.\n정답은 ④이다.",
+    "questionPlan": {
+      "reason": "점과 직선 사이의 거리가 주어졌을 때 직선의 상수항 합을 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "점-직선 거리 공식과 절댓값 방정식만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 거리 계산에서 거리가 주어졌을 때 직선의 상수항 합을 역산하도록 전환했다.",
+    "primaryMethod": "거리 공식 $\\dfrac{|k+22|}{13}=2$에서 $|k+22|=26$을 세운다.",
+    "decisiveStep": "$k=4, -48$의 합 $-44$를 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-064",
+    "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+    "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT"
+  },
+  {
+    "id": 6,
+    "sourceQid": "6",
+    "sourceQuestionNo": "6",
+    "displayNo": "6",
+    "sourceOrdinal": 6,
+    "points": 4.2,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-10",
+    "subUnitKey": "H15-SA-10-LINE_EQUATION",
+    "conceptClusterKey": "H15-SA-10-LINE_EQUATION",
+    "category": "직선의 방정식",
+    "tags": [
+      "객관식",
+      "직선의 방정식",
+      "절편"
+    ],
+    "content": "점 $(-1,4)$를 지나고 기울기가 $3$인 직선의 $x$절편을 $a$, $y$절편을 $b$라 할 때, $a+b$의 값은? [4.2점]",
+    "choices": [
+      "$\\dfrac{8}{3}$",
+      "$\\dfrac{10}{3}$",
+      "$4$",
+      "$\\dfrac{14}{3}$",
+      "$\\dfrac{16}{3}$"
+    ],
+    "answer": "④",
+    "solution": "점 $(-1,4)$를 지나고 기울기가 $3$인 직선의 방정식은\n$$y-4=3(x+1) \\implies y=3x+7$$\n이 직선의 $x$절편은 $y=0$을 대입하여 $a=-\\dfrac{7}{3}$이고, $y$절편은 $b=7$이다.\n따라서 $a+b=-\\dfrac{7}{3}+7=\\dfrac{14}{3}$이다.\n정답은 ④이다.",
+    "questionPlan": {
+      "reason": "한 점과 기울기로 직선을 세워 두 절편의 합을 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "직선의 방정식과 절편 계산만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "$y$절편 하나만 구하던 것을 $x$절편과 $y$절편의 합을 구하도록 확장했다.",
+    "primaryMethod": "직선 $y=3x+7$을 구한다.",
+    "decisiveStep": "$x$절편 $-\\dfrac{7}{3}$과 $y$절편 $7$을 더해 $\\dfrac{14}{3}$을 얻는다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-059",
+    "problemTypeKey": "PT_LINE_EQUATION",
+    "templateKey": "TPL_LINE_POINT_SLOPE"
+  },
+  {
+    "id": 7,
+    "sourceQid": "7",
+    "sourceQuestionNo": "7",
+    "displayNo": "7",
+    "sourceOrdinal": 7,
+    "points": 4.2,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-07",
+    "subUnitKey": "H15-SA-07-HIGHER_EQUATION",
+    "conceptClusterKey": "H15-SA-07-HIGHER_EQUATION",
+    "category": "삼차방정식",
+    "tags": [
+      "객관식",
+      "삼차방정식",
+      "근과 계수의 관계"
+    ],
+    "content": "삼차방정식 $x^3+3x^2-2x+1=0$의 세 근을 $\\alpha, \\beta, \\gamma$라 할 때, $\\dfrac{1}{\\alpha\\beta}+\\dfrac{1}{\\beta\\gamma}+\\dfrac{1}{\\gamma\\alpha}$의 값은? [4.2점]",
+    "choices": [
+      "$-3$",
+      "$-1$",
+      "$1$",
+      "$2$",
+      "$3$"
+    ],
+    "answer": "⑤",
+    "solution": "삼차방정식의 근과 계수의 관계에 의하여\n$$\\alpha+\\beta+\\gamma=-3,\\quad \\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=-2,\\quad \\alpha\\beta\\gamma=-1$$\n구하는 식을 통분하면\n$$\\dfrac{1}{\\alpha\\beta}+\\dfrac{1}{\\beta\\gamma}+\\dfrac{1}{\\gamma\\alpha}=\\dfrac{\\alpha+\\beta+\\gamma}{\\alpha\\beta\\gamma}=\\dfrac{-3}{-1}=3$$\n정답은 ⑤이다.",
+    "questionPlan": {
+      "reason": "삼차방정식의 근과 계수의 관계로 대칭 분수식의 값을 구하는 순수 대수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "통분과 삼차방정식 근과 계수의 관계 대입만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "일차 역수합에서 두 근의 곱의 역수합 $\\dfrac{1}{\\alpha\\beta}+\\dfrac{1}{\\beta\\gamma}+\\dfrac{1}{\\gamma\\alpha}$로 전환했다.",
+    "primaryMethod": "통분하여 $\\dfrac{\\alpha+\\beta+\\gamma}{\\alpha\\beta\\gamma}$로 정리한다.",
+    "decisiveStep": "근과 계수의 관계로 $\\dfrac{-3}{-1}=3$을 계산한다.",
+    "crossConceptKeys": [
+      "CC_VIETA_RELATIONS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-039",
+    "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+    "templateKey": "TPL_H1_HIGHER_FACTOR_ROOT"
+  },
+  {
+    "id": 8,
+    "sourceQid": "8",
+    "sourceQuestionNo": "8",
+    "displayNo": "8",
+    "sourceOrdinal": 8,
+    "points": 4.4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-08",
+    "subUnitKey": "H15-SA-08-SYSTEM_INEQUALITY",
+    "conceptClusterKey": "H15-SA-08-SYSTEM_INEQUALITY",
+    "category": "일차부등식",
+    "tags": [
+      "객관식",
+      "연립일차부등식",
+      "정수해"
+    ],
+    "content": "연립부등식 $\\begin{cases}3x-4\\le 2x+1\\\\2(x-1)>x-5\\end{cases}$를 만족시키는 정수 $x$의 개수는? [4.4점]",
+    "choices": [
+      "$8$",
+      "$7$",
+      "$6$",
+      "$5$",
+      "$4$"
+    ],
+    "answer": "①",
+    "solution": "첫 번째 부등식 $3x-4\\le 2x+1$을 풀면 $x\\le 5$이다.\n두 번째 부등식 $2x-2>x-5$를 풀면 $x>-3$이다.\n따라서 연립부등식의 해는 $-3<x\\le 5$이고, 이를 만족시키는 정수 $x$는 $-2,-1,0,1,2,3,4,5$의 $8$개다.\n정답은 ①이다.",
+    "questionPlan": {
+      "reason": "연립일차부등식을 풀어 해집합 안의 정수 개수를 구하는 순수 대수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "일차부등식 두 개 풀이와 정수 개수 세기만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 1,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 해 구하기에서 유한 구간으로 바꾸어 정수 개수를 구하게 했다.",
+    "primaryMethod": "두 부등식을 풀어 공통범위 $-3<x\\le 5$를 구한다.",
+    "decisiveStep": "정수 $-2$부터 $5$까지 $8$개를 센다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_INTEGER"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-046",
+    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+    "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
+  },
+  {
+    "id": 9,
+    "sourceQid": "9",
+    "sourceQuestionNo": "9",
+    "displayNo": "9",
+    "sourceOrdinal": 9,
+    "points": 4.4,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-07",
+    "subUnitKey": "H15-SA-07-SUBSTITUTION_SYSTEM",
+    "conceptClusterKey": "H15-SA-07-SUBSTITUTION_SYSTEM",
+    "category": "여러 가지 방정식",
+    "tags": [
+      "객관식",
+      "연립이차방정식",
+      "인수분해"
+    ],
+    "content": "연립방정식 $\\begin{cases}x^2-3xy+2y^2=0\\\\x^2+y^2=10\\end{cases}$의 해 $(x,y)$에 대하여 $xy$의 최댓값은? [4.4점]",
+    "choices": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$8$",
+      "$10$"
+    ],
+    "answer": "②",
+    "solution": "첫 번째 식을 인수분해하면 $(x-y)(x-2y)=0$이므로 $x=y$ 또는 $x=2y$이다.\n① $x=y$일 때: $y^2+y^2=10 \\implies y^2=5$이므로 $xy=y^2=5$이다.\n② $x=2y$일 때: $(2y)^2+y^2=10 \\implies 5y^2=10 \\implies y^2=2$이므로 $xy=2y^2=4$이다.\n따라서 $xy$의 최댓값은 $5$이다.\n정답은 ②이다.",
+    "questionPlan": {
+      "reason": "이차동차식 인수분해형 연립방정식의 해에서 xy의 최댓값을 구하는 순수 대수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "두 경우 분기와 대입 계산만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "특정 해 고르기에서 모든 해에 대한 $xy$의 최댓값을 비교하게 했다.",
+    "primaryMethod": "$(x-y)(x-2y)=0$에서 $x=y$와 $x=2y$로 경우를 나눈다.",
+    "decisiveStep": "두 경우의 $xy$ 값 $5$와 $4$ 중 최댓값 $5$를 구한다.",
+    "crossConceptKeys": [
+      "CC_FACTORIZATION"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-041",
+    "problemTypeKey": "PT_H1_SYSTEM_EQUATION",
+    "templateKey": "TPL_H1_SYSTEM_DIRECT"
+  },
+  {
+    "id": 10,
+    "sourceQid": "10",
+    "sourceQuestionNo": "10",
+    "displayNo": "10",
+    "sourceOrdinal": 10,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-10",
+    "subUnitKey": "H15-SA-10-PARALLEL_PERPENDICULAR",
+    "conceptClusterKey": "H15-SA-10-PARALLEL_PERPENDICULAR",
+    "category": "두 직선의 평행과 수직",
+    "tags": [
+      "객관식",
+      "직선",
+      "수직",
+      "교점"
+    ],
+    "content": "두 직선 $2x+ay-4=0$, $bx-3y+c=0$이 점 $(1,2)$에서 수직으로 만날 때, 상수 $a, b, c$에 대하여 $a+b+c$의 값은? [4.5점]",
+    "choices": [
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$",
+      "$11$"
+    ],
+    "answer": "①",
+    "solution": "두 직선이 점 $(1,2)$를 지나므로 첫 번째 직선에 $(1,2)$를 대입하면\n$$2(1)+a(2)-4=0 \\implies 2a=2 \\implies a=1$$\n두 직선이 서로 수직이므로 $2b+a(-3)=0$에서 $2b-3=0$, 즉 $b=\\dfrac{3}{2}$이다.\n두 번째 직선도 점 $(1,2)$를 지나므로 대입하면\n$$\\dfrac{3}{2}(1)-3(2)+c=0 \\implies c=6-\\dfrac{3}{2}=\\dfrac{9}{2}$$\n따라서 $a+b+c=1+\\dfrac{3}{2}+\\dfrac{9}{2}=7$이다.\n정답은 ①이다.",
+    "questionPlan": {
+      "reason": "교점 통과 조건과 수직 조건을 연립해 세 미지수를 결정하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "점 대입과 수직 조건식 연립만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "교점과 수직 조건을 새롭게 구성해 세 상수의 합 $a+b+c$를 구하게 했다.",
+    "primaryMethod": "점 $(1,2)$를 첫째 직선에 대입해 $a=1$을 구하고 수직 조건 $2b-3a=0$으로 $b$를 구한다.",
+    "decisiveStep": "둘째 직선에 $(1,2)$를 대입해 $c=\\dfrac{9}{2}$를 얻고 $a+b+c=7$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-062",
+    "problemTypeKey": "PT_LINE_RELATION",
+    "templateKey": "TPL_RELATION_PERPENDICULAR_PARAMETER"
+  },
+  {
+    "id": 11,
+    "sourceQid": "11",
+    "sourceQuestionNo": "11",
+    "displayNo": "11",
+    "sourceOrdinal": 11,
+    "points": 4.5,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-11",
+    "subUnitKey": "H15-SA-11-CIRCLE_EQUATION",
+    "conceptClusterKey": "H15-SA-11-CIRCLE_EQUATION",
+    "category": "원의 방정식",
+    "tags": [
+      "객관식",
+      "원",
+      "지름",
+      "중심",
+      "넓이"
+    ],
+    "content": "두 점 $A(-1,2)$, $B(5,-6)$을 지름의 양 끝 점으로 하는 원의 중심의 좌표가 $(a,b)$이고 넓이가 $c\\pi$일 때, 세 상수 $a, b, c$에 대하여 $a+b+c$의 값은? [4.5점]",
+    "choices": [
+      "$15$",
+      "$18$",
+      "$20$",
+      "$22$",
+      "$25$"
+    ],
+    "answer": "⑤",
+    "solution": "원의 중심 $(a,b)$는 선분 $AB$의 중점이므로\n$$(a,b)=\\left(\\dfrac{-1+5}{2},\\;\\dfrac{2+(-6)}{2}\\right)=(2,-2)$$\n원의 반지름의 길이를 $r$이라 하면 $r^2=(5-2)^2+(-6-(-2))^2=9+16=25$이므로 원의 넓이는 $25\\pi$이고 $c=25$이다.\n따라서 $a+b+c=2+(-2)+25=25$이다.\n정답은 ⑤이다.",
+    "questionPlan": {
+      "reason": "지름 양 끝점으로 원의 중심과 넓이를 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "중점 공식과 반지름 제곱 계산만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "중심 좌표와 반지름 제곱이 정수로 떨어지도록 새 좌표를 배치했다.",
+    "primaryMethod": "중점 $(2,-2)$와 반지름 제곱 $r^2=25$를 구한다.",
+    "decisiveStep": "$a+b+c=2-2+25=25$를 계산한다.",
+    "crossConceptKeys": [
+      "CC_MIDPOINT",
+      "CC_COORD_DISTANCE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-066",
+    "problemTypeKey": "PT_CIRCLE_EQUATION",
+    "templateKey": "TM_CIRCLE_CENTER_RADIUS"
+  },
+  {
+    "id": 12,
+    "sourceQid": "12",
+    "sourceQuestionNo": "12",
+    "displayNo": "12",
+    "sourceOrdinal": 12,
+    "points": 4.6,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-11",
+    "subUnitKey": "H15-SA-11-INTERSECTION",
+    "conceptClusterKey": "H15-SA-11-INTERSECTION",
+    "category": "원과 직선의 위치 관계",
+    "tags": [
+      "객관식",
+      "원",
+      "직선",
+      "교점",
+      "정수"
+    ],
+    "content": "원 $x^2+y^2=9$와 직선 $y=2x+k$가 서로 다른 두 점에서 만나도록 하는 정수 $k$의 개수는? [4.6점]",
+    "choices": [
+      "$11$",
+      "$13$",
+      "$15$",
+      "$17$",
+      "$19$"
+    ],
+    "answer": "②",
+    "solution": "원의 중심 $(0,0)$과 직선 $2x-y+k=0$ 사이의 거리가 반지름 $3$보다 작아야 하므로\n$$\\dfrac{|k|}{\\sqrt{2^2+(-1)^2}}<3 \\implies \\dfrac{|k|}{\\sqrt{5}}<3 \\implies |k|<3\\sqrt{5}=\\sqrt{45}$$\n$6<\\sqrt{45}<7$이므로 이를 만족시키는 정수 $k$는 $-6,-5,\\dots,5,6$으로 모두 $13$개다.\n정답은 ②이다.",
+    "questionPlan": {
+      "reason": "원과 직선이 두 점에서 만날 거리 조건에서 정수 k의 개수를 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "중심-직선 거리 부등식과 제곱근 근사 비교만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 2,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "실수 범위 고르기에서 무리수 경계($\\sqrt{45}$) 안의 정수 개수를 세도록 전환했다.",
+    "primaryMethod": "$\\dfrac{|k|}{\\sqrt{5}}<3$에서 $|k|<\\sqrt{45}$를 얻는다.",
+    "decisiveStep": "$6<\\sqrt{45}<7$이므로 정수 $k$가 $13$개임을 센다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_INTEGER"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-068",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_INTERSECTION_COUNT"
+  },
+  {
+    "id": 13,
+    "sourceQid": "13",
+    "sourceQuestionNo": "13",
+    "displayNo": "13",
+    "sourceOrdinal": 13,
+    "points": 4.6,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-11",
+    "subUnitKey": "H15-SA-11-INTERSECTION",
+    "conceptClusterKey": "H15-SA-11-INTERSECTION",
+    "category": "원과 직선의 위치 관계",
+    "tags": [
+      "객관식",
+      "원",
+      "삼각형의 넓이",
+      "최댓값과 최솟값"
+    ],
+    "content": "원 $x^2+y^2=8$ 위의 점 $P$와 두 점 $A(0,-8)$, $B(8,0)$에 대하여 삼각형 $PAB$의 넓이의 최댓값과 최솟값의 차는? [4.6점]",
+    "choices": [
+      "$24$",
+      "$32$",
+      "$40$",
+      "$48$",
+      "$64$"
+    ],
+    "answer": "②",
+    "solution": "두 점 $A(0,-8)$, $B(8,0)$ 사이의 거리는 $\\overline{AB}=\\sqrt{8^2+8^2}=8\\sqrt{2}$이고, 직선 $AB$의 방정식은 $x-y-8=0$이다.\n원의 중심 $(0,0)$과 직선 $x-y-8=0$ 사이의 거리 $d$는\n$$d=\\dfrac{|-8|}{\\sqrt{1^2+(-1)^2}}=4\\sqrt{2}$$\n원의 반지름의 길이가 $r=\\sqrt{8}=2\\sqrt{2}$이고 $d>r$이므로, 직선 $AB$에서 점 $P$까지의 거리의 최댓값은 $d+r$, 최솟값은 $d-r$이다.\n따라서 삼각형 $PAB$의 넓이의 최댓값 $M$과 최솟값 $m$의 차는\n$$M-m=\\dfrac{1}{2}\\cdot\\overline{AB}\\cdot\\{(d+r)-(d-r)\\}=\\overline{AB}\\cdot r=8\\sqrt{2}\\cdot 2\\sqrt{2}=32$$\n정답은 ②이다.",
+    "questionPlan": {
+      "reason": "원 위 점과 정선분으로 만든 삼각형 넓이의 최댓값과 최솟값의 차를 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "중심-직선 거리 확인 후 M-m = AB * r 계산만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "넓이 최솟값 단독 질문에서 최댓값과 최솟값의 차를 구하도록 목표를 확장했다.",
+    "primaryMethod": "$d=4\\sqrt{2}>r=2\\sqrt{2}$를 확인한 뒤 넓이 차 공식 $\\overline{AB}\\cdot r$을 적용한다.",
+    "decisiveStep": "$8\\sqrt{2}\\cdot 2\\sqrt{2}=32$를 계산한다.",
+    "crossConceptKeys": [
+      "CC_TRIANGLE_AREA",
+      "CC_POINT_LINE_DISTANCE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-068",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_INTERSECTION_COUNT"
+  },
+  {
+    "id": 14,
+    "sourceQid": "14",
+    "sourceQuestionNo": "14",
+    "displayNo": "14",
+    "sourceOrdinal": 14,
+    "points": 4.7,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-08",
+    "subUnitKey": "H15-SA-08-ABSOLUTE_INEQUALITY",
+    "conceptClusterKey": "H15-SA-08-ABSOLUTE_INEQUALITY",
+    "category": "절댓값 부등식",
+    "tags": [
+      "객관식",
+      "절댓값",
+      "일차부등식",
+      "정수해"
+    ],
+    "content": "부등식 $2|x+1|+|x-2|\\le 7$을 만족시키는 모든 정수 $x$의 값의 합은? [4.7점]",
+    "choices": [
+      "$-2$",
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$"
+    ],
+    "answer": "③",
+    "solution": "구간을 $x<-1$, $-1\\le x<2$, $x\\ge 2$로 나누어 푼다.\n① $x<-1$일 때: $-2(x+1)-(x-2)\\le 7 \\implies -3x\\le 7 \\implies -\\dfrac{7}{3}\\le x<-1$\n② $-1\\le x<2$일 때: $2(x+1)-(x-2)\\le 7 \\implies x+4\\le 7 \\implies -1\\le x<2$\n③ $x\\ge 2$일 때: $2(x+1)+(x-2)\\le 7 \\implies 3x\\le 7 \\implies 2\\le x\\le\\dfrac{7}{3}$\n①, ②, ③을 종합하면 $-\\dfrac{7}{3}\\le x\\le\\dfrac{7}{3}$이므로 정수 $x$는 $-2,-1,0,1,2$이다.\n따라서 모든 정수 $x$의 값의 합은 $0$이다.\n정답은 ③이다.",
+    "questionPlan": {
+      "reason": "계수가 다른 두 절댓값 일차부등식을 구간별로 풀어 정수 합을 구하는 순수 대수 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "세 구간 분기와 일차부등식 풀이만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "정수 개수 대신 정수 해의 합을 묻고 양쪽 경계가 대칭 분수 $\\pm\\dfrac{7}{3}$가 되도록 구성했다.",
+    "primaryMethod": "$x=-1, 2$를 경계로 세 구간을 나누어 $-\\dfrac{7}{3}\\le x\\le\\dfrac{7}{3}$을 구한다.",
+    "decisiveStep": "정수 $-2,-1,0,1,2$의 합 $0$을 계산한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_INTEGER"
+    ],
+    "integrationPattern": "CASE_BRANCH",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-050",
+    "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_EXTREMUM",
+    "templateKey": "TPL_CAUCHY_MINIMUM"
+  },
+  {
+    "id": 15,
+    "sourceQid": "15",
+    "sourceQuestionNo": "15",
+    "displayNo": "15",
+    "sourceOrdinal": 15,
+    "points": 4.8,
+    "questionType": "객관식",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-09",
+    "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
+    "conceptClusterKey": "H15-SA-09-COORDINATE_METRIC",
+    "category": "평면좌표",
+    "tags": [
+      "객관식",
+      "이등변삼각형",
+      "두 점 사이의 거리"
+    ],
+    "content": "직선 $y=-x$ 위의 점 $P$와 두 점 $A(-2,4)$, $B(2,2)$에 대하여 $\\overline{PA}=\\overline{PB}$가 되는 점 $P$의 좌표를 $(a,b)$라 할 때, $a-b$의 값은? [4.8점]",
+    "choices": [
+      "$-4$",
+      "$-3$",
+      "$-2$",
+      "$-1$",
+      "$0$"
+    ],
+    "answer": "③",
+    "solution": "점 $P$가 직선 $y=-x$ 위의 점이므로 $P(t,-t)$라 하자.\n$\\overline{PA}=\\overline{PB}$에서 $\\overline{PA}^2=\\overline{PB}^2$이므로\n$$(t+2)^2+(-t-4)^2=(t-2)^2+(-t-2)^2$$\n$(t+2)^2$을 양변에서 소거하면 $(t+4)^2=(t-2)^2$이다.\n전개하면 $t^2+8t+16=t^2-4t+4 \\implies 12t=-12 \\implies t=-1$이다.\n따라서 $P(-1,1)$이므로 $a=-1, b=1$이고, $a-b=-1-1=-2$이다.\n정답은 ③이다.",
+    "questionPlan": {
+      "reason": "직선 y=-x 위에서 두 정점으로부터 같은 거리에 있는 점의 좌표를 구하는 순수 해석기하 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "매개변수 거리 제곱 등식 풀이만으로 완결되는 순수 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "단순 점 선택 대신 $\\overline{PA}=\\overline{PB}$ 조건을 만족하는 점 $P(a,b)$의 $a-b$를 구하게 했다.",
+    "primaryMethod": "$P(t,-t)$를 두고 $\\overline{PA}^2=\\overline{PB}^2$에서 $(t+4)^2=(t-2)^2$을 푼다.",
+    "decisiveStep": "$t=-1$, 즉 $P(-1,1)$에서 $a-b=-2$를 구한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-053",
+    "problemTypeKey": "PT_COORD_DISTANCE",
+    "templateKey": "TPL_COORD_DISTANCE_DIRECT"
+  },
+  {
+    "id": 16,
+    "sourceQid": "16",
+    "sourceQuestionNo": "단답형 1",
+    "displayNo": "단답형 1",
+    "sourceOrdinal": 16,
+    "points": 5.0,
+    "questionType": "단답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-09",
+    "subUnitKey": "H15-SA-09-TRIANGLE_CENTROID_AREA",
+    "conceptClusterKey": "H15-SA-09-TRIANGLE_CENTROID_AREA",
+    "category": "평면좌표",
+    "tags": [
+      "단답형",
+      "평행선",
+      "삼각형의 넓이",
+      "닮음"
+    ],
+    "content": "[단답형 1] 세 꼭짓점의 좌표가 $A(0,3)$, $B(-16,-9)$, $C(4,0)$인 삼각형 $ABC$가 있다. $\\overline{AC}=\\overline{AD}$가 되도록 점 $D$를 선분 $AB$ 위에 잡는다. 점 $A$를 지나면서 선분 $DC$와 평행한 직선이 선분 $BC$의 연장선과 만나는 점을 $P$라 하고, 삼각형 $ABP$의 넓이를 $S_1$, 삼각형 $ADC$의 넓이를 $S_2$라 할 때, $\\dfrac{q}{p}S_1=S_2$를 만족시키는 서로소인 두 자연수 $p, q$에 대하여 $p+q$의 값을 구하시오. [5점]",
+    "choices": [],
+    "answer": "$19$",
+    "solution": "두 점 $A(0,3), C(4,0)$ 사이의 거리는 $\\overline{AC}=\\sqrt{4^2+(-3)^2}=5$이고, 두 점 $A(0,3), B(-16,-9)$ 사이의 거리는 $\\overline{AB}=\\sqrt{(-16)^2+(-12)^2}=20$이다.\n$\\overline{AD}=\\overline{AC}=5$이므로 $\\overline{AD}:\\overline{AB}=5:20=1:4$, $\\overline{BD}:\\overline{BA}=15:20=3:4$이다.\n따라서 $S_2=\\triangle ADC=\\dfrac{1}{4}\\triangle ABC$이다.\n한편 $DC\\parallel AP$이므로 $\\triangle BDC\\sim\\triangle BAP$이고 $\\overline{BC}:\\overline{BP}=\\overline{BD}:\\overline{BA}=3:4$이다.\n즉 $\\overline{BP}=\\dfrac{4}{3}\\overline{BC}$이므로 $S_1=\\triangle ABP=\\dfrac{4}{3}\\triangle ABC$이다.\n그러므로 $\\dfrac{S_2}{S_1}=\\dfrac{1/4}{4/3}=\\dfrac{3}{16}$, 즉 $\\dfrac{3}{16}S_1=S_2$이다.\n$p=16, q=3$은 서로소인 자연수이므로 $p+q=19$이다.",
+    "questionPlan": {
+      "mode": "EXEMPT",
+      "reason": "세 꼭짓점의 좌표와 점 D, P의 작도 조건 모두 발문에 명시되어 있다."
+    },
+    "solutionPlan": {
+      "reason": "선분 길이 비로 닮음비와 두 삼각형 넓이 비를 계산하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "좌표와 선분 비를 $1:4$로 새로 설정해 평행선 닮음과 넓이 비를 구하게 했다.",
+    "primaryMethod": "$\\overline{AC}=5, \\overline{AB}=20$에서 $S_2=\\dfrac{1}{4}\\triangle ABC$를 구하고, $DC\\parallel AP$로 $\\overline{BP}=\\dfrac{4}{3}\\overline{BC}$를 얻는다.",
+    "decisiveStep": "$S_1=\\dfrac{4}{3}\\triangle ABC$와 비교해 $\\dfrac{3}{16}S_1=S_2$, $p+q=19$를 구한다.",
+    "crossConceptKeys": [
+      "CC_TRIANGLE_AREA",
+      "CC_COORD_DISTANCE"
+    ],
+    "conditionKeys": [
+      "COND_NATURAL_NUMBER"
+    ],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-058",
+    "problemTypeKey": "PT_COORD_CENTROID",
+    "templateKey": "TPL_CENTROID_APPLICATION"
+  },
+  {
+    "id": 17,
+    "sourceQid": "17",
+    "sourceQuestionNo": "단답형 2",
+    "displayNo": "단답형 2",
+    "sourceOrdinal": 17,
+    "points": 5.0,
+    "questionType": "단답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-11",
+    "subUnitKey": "H15-SA-11-TANGENT",
+    "conceptClusterKey": "H15-SA-11-TANGENT",
+    "category": "원의 접선",
+    "tags": [
+      "단답형",
+      "이차함수",
+      "원",
+      "접선",
+      "방멱"
+    ],
+    "content": "[단답형 2] 이차함수 $y=x^2+ax+b$의 그래프가 $x$축과 두 점 $A, B$에서 만나고 두 점의 $x$좌표는 모두 음수이다. 두 점 $A, B$를 지나는 원 $C$의 중심의 $x$좌표가 $-5$이고, 원점 $O$에서 원 $C$에 그은 접선의 접점을 $P$라 할 때 $\\overline{OP}=4$이다. $5a+b$의 값을 구하시오. [5점]",
+    "choices": [],
+    "answer": "$66$",
+    "solution": "두 점 $A(\\alpha,0), B(\\beta,0)$ ($\\alpha<0, \\beta<0$)이라 하면 $\\alpha, \\beta$는 이차방정식 $x^2+ax+b=0$의 두 근이다.\n원 $C$의 중심의 $x$좌표가 $-5$이므로 현 $AB$의 중점의 $x$좌표가 $-5$이다. 따라서 $\\dfrac{\\alpha+\\beta}{2}=-5$에서 $\\alpha+\\beta=-10$이므로 근과 계수의 관계에 의하여 $a=-(\\alpha+\\beta)=10$이다.\n한편 원점 $O$에서 원 $C$에 그은 접선의 접점이 $P$이므로 방멱 정리(또는 중심 $C(-5,c)$에서의 피타고라스 정리)에 의하여\n$$\\overline{OP}^2=\\overline{OA}\\cdot\\overline{OB}=(-\\alpha)(-\\beta)=\\alpha\\beta$$\n$\\overline{OP}=4$이므로 $b=\\alpha\\beta=4^2=16$이다.\n(이때 $x^2+10x+16=(x+2)(x+8)=0$의 두 근 $-2, -8$은 모두 음수이다.)\n따라서 $5a+b=5\\cdot 10+16=66$이다.",
+    "questionPlan": {
+      "mode": "EXEMPT",
+      "reason": "교점의 위치, 중심의 가로 좌표와 접선의 길이 모두 발문에 명시되어 있다."
+    },
+    "solutionPlan": {
+      "reason": "현의 중점 좌표로 a를, 원점에서의 접선 길이 제곱으로 상수항 b를 구하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 4,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "중심 $x$좌표 $-5$와 접선 길이 $4$로 재구성해 $5a+b$를 구하게 했다.",
+    "primaryMethod": "현 $AB$의 중점 $x$좌표가 $-5$임에서 $a=10$을, $\\overline{OP}^2=\\overline{OA}\\cdot\\overline{OB}$에서 $b=16$을 구한다.",
+    "decisiveStep": "$5a+b=50+16=66$을 계산한다.",
+    "crossConceptKeys": [
+      "CC_VIETA_RELATIONS"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-070",
+    "problemTypeKey": "PT_CIRCLE_TANGENT",
+    "templateKey": "TM_TANGENT_AT_POINT"
+  },
+  {
+    "id": 18,
+    "sourceQid": "18",
+    "sourceQuestionNo": "단답형 3",
+    "displayNo": "단답형 3",
+    "sourceOrdinal": 18,
+    "points": 5.0,
+    "questionType": "단답형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-11",
+    "subUnitKey": "H15-SA-11-INTERSECTION",
+    "conceptClusterKey": "H15-SA-11-INTERSECTION",
+    "category": "원과 직선의 위치 관계",
+    "tags": [
+      "단답형",
+      "원",
+      "현의 길이",
+      "직각삼각형"
+    ],
+    "content": "[단답형 3] 반지름의 길이가 $5$이고 중심이 $O$인 원에서 점 $O$를 지나는 직선 $l$과 원 위의 두 점 $B, C$를 지나는 직선 $m$의 교점을 $A$라 하자. $\\overline{OA}=4$, 점 $O$에서 직선 $m$에 내린 수선의 발을 $I$, 점 $I$에서 직선 $l$에 내린 수선의 발을 $H$라 할 때, $\\overline{HI}=2$이다. 선분 $BC$의 길이를 구하시오. [5점]",
+    "choices": [],
+    "answer": "$2\\sqrt{17}$",
+    "solution": "$\\angle OIA=90^\\circ$인 직각삼각형 $OIA$에서 $\\overline{OA}=4$이고 빗변 $OA$에 내린 수선의 발 $H$에 대하여 $\\overline{HI}=2$이다.\n$\\angle IOA=\\theta$라 하면 $\\overline{OI}=4\\cos\\theta$이고 $\\overline{HI}=\\overline{OI}\\sin\\theta=4\\sin\\theta\\cos\\theta=2$이므로 $\\sin\\theta\\cos\\theta=\\dfrac{1}{2}$이다.\n$(\\sin\\theta-\\cos\\theta)^2=1-2\\sin\\theta\\cos\\theta=0$이므로 $\\sin\\theta=\\cos\\theta=\\dfrac{\\sqrt{2}}{2}$이다.\n따라서 중심 $O$에서 현 $BC$까지의 거리는 $\\overline{OI}=4\\cdot\\dfrac{\\sqrt{2}}{2}=2\\sqrt{2}$이다.\n반지름의 길이가 $5$이므로 피타고라스 정리에 의하여 현 $BC$의 길이는\n$$\\overline{BC}=2\\sqrt{5^2-(2\\sqrt{2})^2}=2\\sqrt{25-8}=2\\sqrt{17}$$",
+    "questionPlan": {
+      "mode": "EXEMPT",
+      "reason": "두 직선과 수선의 발 및 길이 조건 모두 발문에 명시되어 있다."
+    },
+    "solutionPlan": {
+      "reason": "직각삼각형 OIA의 빗변 높이 HI=2 조건으로 OI를 구해 현 BC의 길이를 계산하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 5,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "원 반지름 $5$와 $\\overline{OA}=4, \\overline{HI}=2$로 설정해 직각이등변삼각형 성질로 현의 길이를 구하게 했다.",
+    "primaryMethod": "$4\\sin\\theta\\cos\\theta=2$에서 $\\sin\\theta=\\cos\\theta=\\dfrac{\\sqrt{2}}{2}$임을 보여 $\\overline{OI}=2\\sqrt{2}$를 구한다.",
+    "decisiveStep": "피타고라스 정리로 $\\overline{BC}=2\\sqrt{25-8}=2\\sqrt{17}$을 계산한다.",
+    "crossConceptKeys": [
+      "CC_PYTHAGOREAN"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-069",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_CHORD_LENGTH"
+  },
+  {
+    "id": 19,
+    "sourceQid": "19",
+    "sourceQuestionNo": "서술형 1",
+    "displayNo": "서술형 1",
+    "sourceOrdinal": 19,
+    "points": 10.0,
+    "questionType": "서술형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "CONFIRMATION",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-10",
+    "subUnitKey": "H15-SA-10-DISTANCE_ANGLE",
+    "conceptClusterKey": "H15-SA-10-DISTANCE_ANGLE",
+    "category": "점과 직선 사이의 거리",
+    "tags": [
+      "서술형",
+      "평행한 두 직선 사이의 거리",
+      "증명"
+    ],
+    "content": "[서술형 1] 평행한 두 직선 $ax+by+c=0$과 $ax+by+c'=0$ ($ab\\neq 0$, $c\\neq c'$) 사이의 거리가 $\\dfrac{|c-c'|}{\\sqrt{a^2+b^2}}$임을 점과 직선 사이의 거리 공식을 이용하여 보이시오. [10점]",
+    "choices": [],
+    "answer": "$\\dfrac{|c-c'|}{\\sqrt{a^2+b^2}}$",
+    "solution": "직선 $ax+by+c=0$ 위의 임의의 한 점을 $P(x_1,y_1)$이라 하면 점 $P$는 이 직선 위에 있으므로\n$$ax_1+by_1+c=0 \\implies ax_1+by_1=-c$$\n평행한 두 직선 사이의 거리는 한 직선 위의 점 $P(x_1,y_1)$에서 다른 직선 $ax+by+c'=0$까지의 거리와 같으므로 점과 직선 사이의 거리 공식에 의하여\n$$d=\\dfrac{|ax_1+by_1+c'|}{\\sqrt{a^2+b^2}}$$\n여기에 $ax_1+by_1=-c$를 대입하면\n$$d=\\dfrac{|-c+c'|}{\\sqrt{a^2+b^2}}=\\dfrac{|c-c'|}{\\sqrt{a^2+b^2}}$$\n따라서 평행한 두 직선 사이의 거리는 $\\dfrac{|c-c'|}{\\sqrt{a^2+b^2}}$이다.",
+    "questionPlan": {
+      "reason": "평행한 두 직선 사이의 거리 공식을 점과 직선 사이의 거리 공식으로 유도하는 순수 서술 문항임",
+      "mode": "EXEMPT"
+    },
+    "solutionPlan": {
+      "reason": "임의의 점 대입과 거리 공식 대입만으로 완결되는 순수 수식 증명임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 3,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "점과 직선 사이 거리 공식 유도에서 평행한 두 직선 사이의 거리 공식 유도로 증명 주제를 전환했다.",
+    "primaryMethod": "첫째 직선 위 임의의 점 $P(x_1,y_1)$에 대하여 $ax_1+by_1=-c$임을 세운다.",
+    "decisiveStep": "둘째 직선까지의 거리 식 $\\dfrac{|ax_1+by_1+c'|}{\\sqrt{a^2+b^2}}$에 대입해 공식을 유도한다.",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-064",
+    "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+    "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT"
+  },
+  {
+    "id": 20,
+    "sourceQid": "20",
+    "sourceQuestionNo": "서술형 2",
+    "displayNo": "서술형 2",
+    "sourceOrdinal": 20,
+    "points": 10.0,
+    "questionType": "서술형",
+    "layoutTag": "grid",
+    "wide": false,
+    "variationType": "ADVANCED",
+    "standardCourse": "수학(상)",
+    "courseKey": "수학(상)",
+    "curriculum": "2015",
+    "standardUnitKey": "H15-SA-11",
+    "subUnitKey": "H15-SA-11-INTERSECTION",
+    "conceptClusterKey": "H15-SA-11-INTERSECTION",
+    "category": "원의 방정식",
+    "tags": [
+      "서술형",
+      "원",
+      "내분점",
+      "정사영",
+      "최댓값"
+    ],
+    "content": "[서술형 2] 길이가 $4$인 선분 $AB$를 지름으로 하는 원(중심 $O$) 위에 $\\overline{AC}=2$인 점 $C$가 있다. 점 $C$를 지나고 선분 $AB$에 평행한 직선이 원과 만나는 점 중 $C$가 아닌 점을 $D$라 하자. 선분 $AB$를 $3:1$로 내분하는 점을 $P$라 하고, 두 점 $O, P$의 중점을 $M$이라 하자. 원 위의 점 $Q$에서 직선 $MD$에 내린 수선의 발을 $H$라 할 때, 선분 $DH$의 길이의 최댓값을 구하시오. [10점]",
+    "choices": [],
+    "answer": "$2+\\dfrac{7\\sqrt{13}}{13}$",
+    "solution": "원의 중심 $O$를 원점 $(0,0)$, 직선 $AB$를 $x$축으로 놓으면 반지름이 $2$이므로 $A(-2,0)$, $B(2,0)$이다.\n$\\overline{OA}=\\overline{OC}=\\overline{AC}=2$이므로 $\\triangle OAC$는 정삼각형이고, 점 $C$를 제2사분면 위의 점이라 하면 $C(-1,\\sqrt{3})$, $D(1,\\sqrt{3})$이다.\n선분 $AB$를 $3:1$로 내분하는 점은 $P(1,0)$이고, $O, P$의 중점은 $M\\left(\\dfrac{1}{2},0\\right)$이다.\n직선 $MD$의 방정식은 기울기가 $\\dfrac{\\sqrt{3}-0}{1-1/2}=2\\sqrt{3}$이므로 $2\\sqrt{3}x-y-\\sqrt{3}=0$이다.\n점 $O(0,0)$에서 직선 $MD$에 내린 수선의 발을 $H_0$라 하면\n$$\\overline{OH_0}=\\dfrac{|-\\sqrt{3}|}{\\sqrt{(2\\sqrt{3})^2+(-1)^2}}=\\dfrac{\\sqrt{3}}{\\sqrt{13}}$$\n직각삼각형 $OH_0D$에서 $\\overline{OD}=2$이므로 피타고라스 정리에 의하여\n$$\\overline{DH_0}=\\sqrt{2^2-\\left(\\dfrac{\\sqrt{3}}{\\sqrt{13}}\\right)^2}=\\sqrt{4-\\dfrac{3}{13}}=\\sqrt{\\dfrac{49}{13}}=\\dfrac{7}{\\sqrt{13}}$$\n한편 원 위의 점 $Q$에서 직선 $MD$에 내린 수선의 발 $H$와 $H_0$ 사이의 거리 $\\overline{H_0H}$의 최댓값은 원의 반지름 $2$이다. 직선 $MD$와 평행하게 $O$에서 $Q$로 이동할 때 수선의 발도 같은 방향으로 같은 거리만큼 이동한다. 이때 $H_0$에서 $D$의 반대쪽으로 $H$가 오도록 $Q$를 택하면 구하는 선분 $DH$의 길이의 최댓값은\n$$\\overline{DH_0}+2=2+\\dfrac{7\\sqrt{13}}{13}$$",
+    "questionPlan": {
+      "mode": "EXEMPT",
+      "reason": "지름, 현 및 내분점과 수선의 발의 정의 모두 발문에 명시되어 있다."
+    },
+    "solutionPlan": {
+      "reason": "좌표평면 배치 후 중심에서 직선 MD까지의 거리로 DH_0를 구하고 반지름 2를 더하는 수식 해설임",
+      "mode": "EXEMPT"
+    },
+    "difficultyBucket": 5,
+    "difficultyConfidence": "high",
+    "difficultyBoundaryFlag": "NONE",
+    "difficultyReason": "원의 지름을 $4$로 바꾸어 좌표평면 위에서 직선 $MD$에 대한 정사영 최댓값을 유도하게 했다.",
+    "primaryMethod": "좌표평면에 $A(-2,0), B(2,0), D(1,\\sqrt{3}), M\\left(\\dfrac{1}{2},0\\right)$을 배치하고 $\\overline{OH_0}=\\dfrac{\\sqrt{3}}{\\sqrt{13}}$을 구한다.",
+    "decisiveStep": "$\\overline{DH_0}=\\dfrac{7}{\\sqrt{13}}$에 원의 반지름 $2$를 더해 $2+\\dfrac{7\\sqrt{13}}{13}$을 얻는다.",
+    "crossConceptKeys": [
+      "CC_INTERNAL_DIVISION",
+      "CC_PYTHAGOREAN",
+      "CC_POINT_LINE_DISTANCE"
+    ],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL",
+    "hold": false,
+    "rpmPrimaryRecordId": "H1-RPM-068",
+    "problemTypeKey": "PT_CIRCLE_LINE_RELATION",
+    "templateKey": "TM_CIRCLE_INTERSECTION_COUNT"
+  }
+];
