@@ -1,0 +1,59 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 포물선은 가로축 위의 한 점에서 만난다.",
+  "newVisualInformation": [
+    "두 포물선은 가로축 위의 한 점에서 만난다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 포물선은 가로축 위의 한 점에서 만난다.",
+      "mappedTo": "graphPlan"
+    }
+  ]
+}
