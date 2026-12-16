@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      11,
+      -1,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3/4",
+          "19/4"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "50",
+          "-14",
+          "1"
+        ],
+        "domain": [
+          "17/4",
+          "39/4"
+        ],
+        "color": "GREEN",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "10"
+        ],
+        "color": "GREEN",
+        "label": "y=5"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "9",
+          "y": "5",
+          "coordinates": false
+        }
+      ],
+      "segments": []
+    }
+  },
+  "caption": "수평선과 두 포물선이 차례로 만나는 네 점이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "수평선과 두 포물선이 차례로 만나는 네 점이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "수평선과 두 포물선이 차례로 만나는 네 점이다."
+  ]
+}
