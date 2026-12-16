@@ -64,6 +64,35 @@ function fixture(t,{count=3,max=1,pending=ordinal=>ordinal===1,sourceOverrides={
   return {root,git,read,put,bytes,uid,bank,head,reportPath,first,replay,refreshRegistry};
 }
 
+test('a published subset registers only its exact UID and bytes, preserving the rest for retry',async t=>{
+  const {stageNativeBatch, scopeOf, readGitRegistration}=await import('../tools/ci/archive-release/registration.mjs');
+  const f=fixture(t,{count:3,pending:()=>false});
+  const file='archive/exams/'+source;
+  const target={sourceArchiveFile:source,sourceOrdinal:2,questionUid:f.uid(2),sourceSha256:sha(f.bytes(file))};
+  const run=async (item,write=false)=>{
+    const job={id:'e'.repeat(64),source:f.head,targets:[item]};
+    job.scope=scopeOf(job);
+    return withGitHubEnvironment({GITHUB_ACTIONS:'true',GITHUB_REF:'refs/heads/main'},
+      ()=>stageNativeBatch({root:f.root,job,batch:[item],reportPath:f.reportPath,write}));
+  };
+  await assert.rejects(run({...target,questionUid:f.uid(3)}),/PUBLISHED_SOURCE_DRIFT/);
+  await assert.rejects(run({...target,sourceSha256:'e'.repeat(64)}),/PUBLISHED_SOURCE_DRIFT/);
+  const r=await run(target,true);
+  assert.deepEqual(r.results.map(item=>item.questionUid),[f.uid(2)]);
+  assert.equal(r.applied,1);
+  assert.deepEqual(Object.keys(f.read(statePath).pending),[source+'#1',source+'#3']);
+  assert.equal((await f.replay()).replayVerified,true);
+  const job={id:'e'.repeat(64),source:f.head,targets:[target]};
+  job.scope=scopeOf(job);
+  const {splitDocument,SHARD_DIR}=await import('../archive/tools/meta-foundation/question-metadata-format.mjs');
+  for(const [file,content] of splitDocument(f.read(metaPath)).shards)f.put(SHARD_DIR+'/'+file,content);
+  f.git('add','.archive-meta-register','archive');
+  f.git('commit','-qm','staged publication receipt');
+  const result=readGitRegistration(f.root,job,'HEAD');
+  assert.equal(result.receipts.length,1);
+  assert.equal(result.receipts[0].questionUid,target.questionUid);
+});
+
 test('the production writer rejects an explicit PR ref before changing any fixture data',async t=>{
   const f=fixture(t,{count:1,pending:()=>false});
   const guarded=[metaPath,identityPath,statePath,'archive/exams/'+source,
