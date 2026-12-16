@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      15,
+      -4,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-19",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "2",
+          "8"
+        ],
+        "color": "GREEN",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-115",
+          "22",
+          "-1"
+        ],
+        "domain": [
+          "8",
+          "14"
+        ],
+        "color": "GREEN",
+        "label": "y=h(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "x": "11",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "11",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "PA",
+          "from": "P",
+          "to": "A"
+        },
+        {
+          "id": "QB",
+          "from": "Q",
+          "to": "B"
+        },
+        {
+          "id": "RC",
+          "from": "R",
+          "to": "C"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점 Q가 R로 평행이동할 때 가로축과의 직사각형을 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점 Q가 R로 평행이동할 때 가로축과의 직사각형을 비교한다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 Q가 R로 평행이동할 때 가로축과의 직사각형을 비교한다."
+  ]
+}
