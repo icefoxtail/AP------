@@ -5,6 +5,7 @@
     "rows": [
       {
         "kind": "SET",
+        "label": "첫째 식",
         "pieces": [
           {
             "lo": {
@@ -18,6 +19,7 @@
       },
       {
         "kind": "SET",
+        "label": "둘째 식",
         "pieces": [
           {
             "lo": {
@@ -31,26 +33,35 @@
       }
     ]
   },
-  "caption": "두 해집합의 오른쪽 반직선이 같으려면 닫힌 시작점이 모두 −4여야 한다.",
-  "accessibilityDescription": "두 해집합의 오른쪽 반직선이 같으려면 닫힌 시작점이 모두 −4여야 한다.",
+  "numberLineCaption": {
+    "text": "두 부등식의 해 일치"
+  },
+  "caption": "파란색 첫째 식과 주황색 둘째 식의 해집합이 모두 −4 이상으로 일치한다.",
+  "accessibilityDescription": "파란색 첫째 식의 해와 주황색 둘째 식의 해가 모두 −4 이상의 오른쪽 반직선으로 일치함을 나타낸 수직선 그림이다.",
+  "sourceQuote": "두 일차부등식의 해가 서로 같으므로",
   "sourceConditions": [
     {
       "id": "c0",
-      "condition": "첫째 부등식의 닫힌 시작점",
+      "condition": "첫째 부등식의 닫힌 시작점 -4",
       "mappedTo": [
         "numberLine.rows.0.pieces.0"
       ]
     },
     {
       "id": "c1",
-      "condition": "둘째 부등식과 일치하는 닫힌 시작점",
+      "condition": "둘째 부등식과 일치하는 닫힌 시작점 -4",
       "mappedTo": [
         "numberLine.rows.1.pieces.0"
       ]
     }
   ],
   "newVisualInformation": [
-    "두 해집합의 오른쪽 반직선이 같으려면 닫힌 시작점이 모두 −4여야 한다."
+    "파란색 첫째 식과 주황색 둘째 식의 해가 모두 −4 이상으로 일치한다."
   ],
-  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q18-solution.svg"
+  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q18-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q18-solution-result.json",
+    "statePath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q18-solution-state.json",
+    "svgPath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q18-solution-solution.svg"
+  }
 }
