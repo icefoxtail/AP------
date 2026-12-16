@@ -1127,17 +1127,12 @@
         const change = state.undo.at(-1);
         if (!change) return;
         if (lockedIndex(change.index)) return;
-        const next = state.selected.slice();
-        next[change.index] = change.before;
-        const r = C.review(next, request(true), ownHistoryContext());
+        const restored = Parts.undoReplacement(state.selected, state.pins, change);
+        const r = C.review(restored.selected, request(true), ownHistoryContext());
         if (r.status === "HARD_BLOCK")
           throw new Error(r.hardFailures.join(" "));
         state.undo.pop();
-        state.selected = next;
-        if (change.wasPinned)
-          state.pins = state.pins.map((uid) =>
-            uid === change.after.questionUid ? change.before.questionUid : uid,
-          );
+        Object.assign(state, restored);
         // state.prepared는 그대로 둔다: 되돌린 문항 하나만 다시 복원하고 나머지는 확인 뒤 재사용한다(replaceWith와 같다).
         scheduleSave();
         render();

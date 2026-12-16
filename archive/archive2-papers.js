@@ -26,5 +26,14 @@
       locked.has(q.questionUid) ? q : replacements[i],
     );
   }
-  return { partIndex, receipt, lockedUids, status, preserve };
+  function undoReplacement(selected, pins, change) {
+    const next = selected.slice();
+    next[change.index] = change.before;
+    // A pin added after replacement belongs to the outgoing question only.
+    const restored = change.wasPinned
+      ? pins.map(uid => uid === change.after.questionUid ? change.before.questionUid : uid)
+      : pins.filter(uid => uid !== change.after.questionUid);
+    return { selected: next, pins: restored };
+  }
+  return { partIndex, receipt, lockedUids, status, preserve, undoReplacement };
 });

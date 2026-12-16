@@ -145,3 +145,24 @@ test("이력 API는 취소·제외 대상·타 학생·빈 응답을 빼고 출�
     assert(!(await read()).coverageChecked);
   } finally { db.close(); }
 });
+
+test("교체 후 고정하고 되돌리면 다른 고정과 회차를 유지하고 다시 저장할 수 있다", () => {
+  const Papers = require("../archive/archive2-papers.js");
+  const { plan, byUid, take } = fixture(12, 3);
+  const original = take();
+  original.pins = [original.uids[1]];
+  plan.rounds.push(original, take());
+  const sibling = structuredClone(plan.rounds[1]);
+  const selected = S.recordsFor(original, byUid);
+  const before = selected[0];
+  const after = { ...byUid.get(plan.scope.find(u => !original.uids.includes(u))), rowId: before.rowId };
+  selected[0] = after;
+  const change = { index: 0, before, after, wasPinned: false };
+  const pins = [...original.pins, after.questionUid];
+  const restored = Papers.undoReplacement(selected, pins, change);
+  plan.rounds[0] = S.pack(restored.selected, restored.pins);
+  assert.deepEqual(plan.rounds, [original, sibling]);
+  assert.ok(S.valid(JSON.parse(JSON.stringify(plan))));
+  assert.deepEqual(Papers.undoReplacement(selected, pins, { ...change, wasPinned: true }).pins,
+    [...original.pins, before.questionUid]);
+});

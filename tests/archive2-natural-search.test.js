@@ -96,3 +96,27 @@ test("runtime assets ship on the Finder without replacing the legacy search", ()
     assert.ok(html.indexOf(file) < html.indexOf("archive2-workspace-find.js"));
   }
 });
+
+test("중간 난이도는 시험 종류로 해석하지 않고 문항 수를 보존한다", () => {
+  for (const raw of ["중2 중간 난이도 5문제", "중2 중간 난도 5개", "중2 중간난이도 5문항"]) {
+    const { filters: f, errors } = N.parse(raw);
+    assert.ok(errors.length, raw);
+    assert.deepEqual([f.grade, f.examType, f.difficulty, f.count, f.topic], ["중2", "", "", 5, ""]);
+  }
+  for (const raw of ["중2 중간고사 난이도 3 5문제", "중2 중간 난이도 3단계 5개", "중2 중간 난이도 3 5문항", "중2 중간 난이도 3 문제 5개"]) {
+    const { filters: f, errors } = N.parse(raw);
+    assert.deepEqual(errors, [], raw);
+    assert.deepEqual([f.examType, f.difficulty, f.count], ["mid", 3, 5]);
+  }
+});
+
+test("금지한 작도와 다른 풀이로 대체한 방법은 근거에서 제외한다", () => {
+  for (const content of ["보조선을 그리지 마시오.", "보조선을 <b>그리지</b> 마세요.", "보조선을 사용하지 말 것."]) {
+    assert.equal(N.sourceMatch({ content }, { method: "required" }), "", content);
+    assert.equal(N.sourceMatch({ solution: content }, { method: "auxiliary" }), "", content);
+  }
+  const f = { method: "factoring" };
+  assert.equal(N.sourceMatch({ solution: "인수분해 대신 근의 공식을 사용한다." }, f), "");
+  assert.equal(N.sourceMatch({ solution: "근의 공식 대신 인수분해를 이용한다." }, f), N.methods.factoring);
+  assert.equal(N.sourceMatch({ solution: "인수분해 대신 치환한다. 이후 인수분해를 이용한다." }, f), N.methods.factoring);
+});

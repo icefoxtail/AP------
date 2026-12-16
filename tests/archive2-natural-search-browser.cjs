@@ -60,8 +60,21 @@ async function verify(browser, width, list) {
     assert.equal(actual.grade, grade);
     assert.equal(actual.active.length, Math.min(10, uids.length));
     assert.ok(actual.active.every(uid => uids.includes(uid)));
-    if (exam) assert.deepEqual(actual.files, [exam]);
-    else assert.deepEqual(actual.levels, [4]);
+    if (exam) {
+      assert.deepEqual(actual.files, [exam]);
+      const first = action => page.locator('#question-list [data-action="' + action + '"][data-index="0"]');
+      await first("replace").click();
+      await page.locator('[data-action="candidate-use"]').first().click();
+      await first("pin").click();
+      assert.equal(await first("pin").getAttribute("aria-pressed"), "true");
+      await page.locator('#question-list [data-action="undo"]').click();
+      const restored = await page.evaluate(async () => {
+        const [paper] = await Archive2SeriesEditor.buildPapers();
+        return paper.worksheet_plan.rounds[0];
+      });
+      assert.deepEqual(restored.uids, actual.active);
+      assert.deepEqual(restored.pins, []);
+    } else assert.deepEqual(actual.levels, [4]);
     await checkWidth();
     await page.goBack();
     assert.equal(await count(), expectedCount);
@@ -87,6 +100,11 @@ async function verify(browser, width, list) {
   assert.ok(await count() > auxiliary);
   await op("undo").click();
   assert.equal(await count(), auxiliary);
+  await send("중2 중간 난이도 5문제");
+  assert.match(await page.locator("[data-ns-status]").innerText(), /1~5/);
+  assert.equal(await page.locator('[data-ns-field="count"]').inputValue(), "5");
+  assert.equal(await page.locator('[data-ns-field="difficulty"]').inputValue(), "");
+  assert.equal(await op("compose").count(), 0);
   await send("중2 닮음 어려운 문제 10개");
   assert.match(await page.locator("[data-ns-status]").innerText(), /모호/);
   assert.equal(await result.count(), 0);

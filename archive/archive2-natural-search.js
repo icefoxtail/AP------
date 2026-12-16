@@ -49,6 +49,16 @@
     take(/(?:중(?:학교)?|고(?:등학교)?)\s*[1-3](?!\d)(?:\s*학년)?/g, "grade", s => s[0] + s.match(/[1-3]/)[0]);
     take(/(?:20\d{2}(?:\s*년(?:도)?)?|\d{2}\s*년(?:도)?)/g, "year", s => 2000 + Number(s.match(/\d+/)[0]) % 100);
     take(/([12])\s*학기/g, "semester", (_, s) => s);
+    // In "중간 난이도 5문제" the number belongs to the count. Keep an
+    // explicit level ("중간 난이도 3단계 5문제") available for normal parsing.
+    text = text.replace(/중간\s*(?:난이도|난도)\s*[:=]?\s*/g, (phrase, offset, input) => {
+      const rest = input.slice(offset + phrase.length);
+      const startsWithCount = /^\d+\s*(?:개|문항|문제)/.test(rest);
+      const separateCount = /^\d+\s*(?:문항|문제)\s*\d+\s*(?:개|문항|문제)/.test(rest);
+      if (/^\d+/.test(rest) && (!startsWithCount || separateCount)) return phrase;
+      errors.push("‘중간 난이도’는 1~5 중 한 단계로 지정해 주세요.");
+      return " ";
+    });
     take(/(중간|기말)(?:\s*고사)?/g, "examType", (_, s) => s === "기말" ? "final" : "mid");
     take(/(?:난이도|난도)\s*[:=]?\s*(\d+)(?:\s*단계)?|(\d+)\s*단계/g, "difficulty", (_, a, b) => Number(a || b));
     take(/(\d+)\s*(?:개|문항|문제)/g, "count", (_, n) => Number(n));
@@ -146,7 +156,11 @@
       auxiliary: /보조\s*선(?:을|으로)?[^.]{0,24}(?:그어|그리|그려|그으|긋|작도|이용|활용|사용)|(?:평행선|수선|대각선|연장선)(?:을|으로)[^.]{0,10}(?:그어|그으|긋|그리|그려)/,
       substitution: /치환/, discriminant: /판별식/, square: /완전제곱식/, factoring: /인수분해/, elimination: /가감법/, insertion: /대입법/,
     }[filters.method];
-    return lines.some(line => !/필요\s*없|않|없이|불필요|아니|말고|안\s*그/.test(line) && pattern.test(line))
+    // Only the method after "대신" is being used. A prohibition is not an instruction.
+    return lines.some(line => {
+      const evidence = line.split("대신").at(-1);
+      return !/필요\s*없|않|없이|불필요|아니|말고|안\s*그|지\s*(?:마|말)/.test(evidence) && pattern.test(evidence);
+    })
       ? methods[filters.method] : "";
   }
 
