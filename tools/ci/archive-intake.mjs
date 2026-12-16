@@ -48,11 +48,19 @@ export function mainEntries(main) {
 export function plan(items, tree, occupied = new Set(), open = 0, paused = false) {
   const batches = [], held = [], identical = [], pending = [];
   const seen = new Set();
+  const planned = new Map(), conflicts = new Set();
+  for (const { changes, status } of items) {
+    if (status !== 'approved') continue;
+    for (const {name,after} of changes) {
+      if (planned.has(name) && planned.get(name) !== after) conflicts.add(name);
+      planned.set(name,after);
+    }
+  }
   let current;
   for (const item of items) {
     const { branch, changes } = item;
     const sets = Math.max(...['before','after'].map(k => changes.filter(c => exam(c.name) && c[k]).length));
-    const invalid = !item.review?.trim() || !sets || changes.some(c => !allowed.test(c.name) ||
+    const invalid = item.status !== 'approved' || !item.review?.trim() || !sets || changes.some(c => conflicts.has(c.name) || !allowed.test(c.name) ||
       /[\x00-\x1f\x7f\ufffd]/.test(c.name) || (c.after && !c.after.startsWith('100644 ')));
     if (invalid) { held.push({branch,reason:'scope or review'}); continue; }
     const delta = changes.filter(c => (tree.get(c.name) ?? null) !== c.after);
@@ -105,6 +113,9 @@ function snapshot() {
 
 function prepare(inputs, snap) {
   const {main,prs} = snap;
+  const deferred = inputs.filter(i=>i.status!=='approved').map(i=>({branch:i.branch,reason:'not approved'}));
+  inputs = inputs.filter(i=>i.status==='approved');
+  if (!inputs.length) return {ready:[],pending:[],identical:[],held:deferred};
   for (const i of inputs) {
     if (!sha.test(i.head) || !sha.test(i.base) || typeof i.branch !== 'string' || !i.branch ||
       typeof i.review !== 'string' || !/^[a-zA-Z0-9_./-]+$/.test(i.branch)) throw Error('Invalid intake record');
@@ -126,10 +137,11 @@ function prepare(inputs, snap) {
   const occupied = new Set();
   if (items.some(i=>i.changes.some(c=>(tree.get(c.name)??null)!==c.after))) {
     // One metadata-only fetch covers the open PRs. Avoid hundreds of API calls per batch.
-    if (prs.length) git('fetch','--filter=blob:none','--no-tags','--no-write-fetch-head',
+    const complete = git('rev-parse','--is-shallow-repository') === 'false';
+    if (complete && prs.length) git('fetch','--filter=blob:none','--no-tags','--no-write-fetch-head',
       'origin',...prs.map(p=>'refs/pull/'+p.number+'/head'));
     for (const p of prs) {
-      if (git('rev-parse','--is-shallow-repository') === 'false') {
+      if (complete) {
         const base = git('merge-base',main,p.head.sha);
         for (const change of diff(base,p.head.sha)) occupied.add(change.name);
         continue;
@@ -142,7 +154,9 @@ function prepare(inputs, snap) {
       }
     }
   }
-  return plan(items,tree,occupied,snap.active);
+  const result = plan(items,tree,occupied,snap.active);
+  result.held.push(...deferred);
+  return result;
 }
 
 function submit(batch, snap) {
@@ -176,6 +190,8 @@ function main() {
   if (!Array.isArray(inputs) || !inputs.length) throw Error('Expected reviewed sources');
   if (!/^(?:https:\/\/github\.com\/|git@github\.com:)icefoxtail\/AP------(?:\.git)?$/.test(git('remote','get-url','origin')))
     throw Error('Unexpected origin');
+  if (git('remote','get-url','--push','--all','origin') !== git('remote','get-url','origin'))
+    throw Error('Unexpected push destination');
   if (mode==='--plan') {
     console.log(JSON.stringify(prepare(inputs,snapshot()),null,2)); return;
   }
