@@ -1,0 +1,585 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "tr-0edae63d6495-3aa9e9ad",
+  "examUid": "26_왕운중_2학기_기말_중1_기출",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+  "expectedSourceBlobSha1": "518656e2649077db4eb8e984601fc81c903b200a",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "dots",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/wangun-m1-formal-types-20261216",
+      "commit": "269bb54da6616f54ba8ea5a5dcb802160f7b511e",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-wangun/2026.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+        "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_ca57dafc0c27f4566a40eda16e4dad8bef6fb9a35f8b879aed6c86e468291e3f",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_INTERIOR_EXTERIOR_SUM"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_ANGLE_SUM"
+      },
+      "rationale": "오각형 내각합 540°에서 직각과 나머지 세 각 125°, 110°, 105°를 빼면 x=110°이다. 내각의 다섯 항 비를 분배하는 문제가 아니다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "0845c59f451ca359ad94090ff352a90e62765319838ffc484c49f1c8ac568dc1",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_5e1c8783658aa4001b7592d222ce4479d061ca58b5bacc70fdd01237716bcf56",
+      "sourceOrdinal": 2,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_INTERIOR_EXTERIOR_SUM"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_ANGLE_SUM"
+      },
+      "rationale": "외각의 합 360°에서 70°+60°+70°+80°를 빼 80°를 구하고, 그 외각의 보각인 내각 x=100°를 구한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "5d6addba550bfc2a69b630195ef4de97476e61483b77400a5afaa6fb572913fd",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_924736debe85ba697ef10eeba80dcbaf767381e81564cc324d497062a867dd0b",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "rationale": "30° 부채꼴 넓이 4π/3으로 반지름 4를 복원하고, 두 반지름과 호가 닿는 거리를 두 번 더해 2(8+2π/3)을 얻는다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "a9c40b35194530042dd9049d5eb98866060994aa07792026662207f977d5573a",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_8fbdb5f05f910e39727930db77c2953b598adb727307d93ad5412e9b9b00294f",
+      "sourceOrdinal": 4,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT"
+      },
+      "rationale": "정삼각형 면이 한 꼭짓점에 3개 이상 모이고 각의 합은 360° 미만이므로 3·4·5개만 가능하다. 정사면체·정팔면체·정이십면체 및 최대 5개 조건으로 발언을 검증한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "1a9884c064b98f56d933b8821d7773cbc00073871a308ed912512a3e991bf4da",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_9a896ef4f9dc402f663b70ce0f34b8ed69ef289c3fd64474beff21a9e667d4e9",
+      "sourceOrdinal": 5,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_CORE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_COUNT"
+      },
+      "rationale": "육각뿔대·오각기둥·육각뿔의 밑면과 꼭짓점 구조를 구별해 2×6, 2×5, 6+1로 개수를 비교한다. 사각뿔 하나의 구성요소를 세는 문제가 아니다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "7096ca627845268e7d3fee89d1518ddd4b8a6f70cb440c876fd74a02c918830c",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_dec1d732bb43458004a1114aa86848f4971f8cd4ae01d6c72182984be675de3c",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT"
+      },
+      "rationale": "중심각이 같은 두 호의 현은 같지만 AC<AB+BC=2AB이므로 중심각을 두 배로 해도 현의 길이가 두 배가 되지 않음을 판별한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "265106d45bf8cbd61abfaf929c1c6d1956298d66915811b39218d663a50fc7b5",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_25c8622f378665fa9834374c5f2ff4295f11543e7d0d304d99bf7dc54c3d4962",
+      "sourceOrdinal": 7,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "rationale": "한 꽃잎을 60° 부채꼴 두 개에서 정삼각형 두 개를 덜어 낸 모양으로 나눈다. 그림의 여섯 꽃잎은 6×2(8π/3−S)=32π−12S이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "3a5eb1238f0f8202966a84f28d78575ffc336fca8321cda26eccd7453d1769a4",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_02a8034a6446d344cb807f0356c50649882fb9072f172edfef356f204051afe9",
+      "sourceOrdinal": 8,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC"
+      },
+      "rationale": "같은 두 호와 주어진 호의 비로 반원의 중심각 비를 2:5:2로 놓아 ∠POQ=100°를 구하고, 반지름이 같은 삼각형의 밑각을 40°로 정한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "78a73b32d1c4ea7e926bc53eef6901d0f96b3b4efd07349a23eae1fa99465417",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_6fdb355db0ee63716a71906a51d6b5bc0d668184c32b9f7eab8d17d7d247ed39",
+      "sourceOrdinal": 9,
+      "before": {
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_AXIS_SECTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_AXIS_SECTION"
+      },
+      "rationale": "회전축을 포함하는 단면에서 넓이가 (14+10)×6/2=72인 사다리꼴 두 개가 대칭을 이루므로 단면적은 144이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "b6840774eda47cbe663e93e9b9a77cf01e18dd4bbfffe83a18b6f20e0ad42e02",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_4046125fdae8afc3ea711d75779e942f901f79347c93f6690cf3d3b026d8b12f",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_INTERIOR_EXTERIOR_SUM"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_DIRECT_INTERIOR_EXTERIOR_TOTALS"
+      },
+      "rationale": "내부점에서 꼭짓점까지 이은 n개 삼각형의 각 합에서 중심의 360°를 빼 내각합 180°(n−2)를 얻고, 180°n에서 이를 빼 외각합 360°를 증명한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "f68f86951235234586a12f11455aa225920ac4c632d9481a32631dbf361ab7fa",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_e80065173c17eafc9c0b1ae8d048a9498dfd767f5206de98c42ed31ea57e681f",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_DIAGONAL_FORMULA"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_PAIR_COUNT"
+      },
+      "rationale": "네 꼭짓점에서 자신과 이웃을 뺀 17개씩을 세고, 네 점 사이 여섯 쌍 중 이웃 AB·CD를 뺀 네 대각선의 중복만 제거해 68−4=64를 얻는다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "ac211ab01a8da1fd824d0727092422fceec9337309310979997e6ef3cbad5184",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_6a667fdee3d6070a444ebe42517c337192b128f75b199096cf20e0a10a3bdc86",
+      "sourceOrdinal": 12,
+      "before": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_SURFACE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_SURFACE"
+      },
+      "rationale": "남은 구의 부피 비 7/8로 반지름 6을 구하고 남은 곡면 126π에 새로 드러난 사분원 세 개 27π를 더해 153π를 얻는다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "22d3be166420c8e1ca01bd603f5d93b90c07f026286d6cafd7cb83ca0b400176",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_9124a394718fee93ba598de073fbbf43b24252fdac5bf9a69f7958729747263d",
+      "sourceOrdinal": 13,
+      "before": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_VOLUME_SUM"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_VOLUME_SUM"
+      },
+      "rationale": "회전축과 윤곽으로 입체를 반지름 3인 원뿔·원기둥·반구로 나누고 세 부피 9π, 54π, 18π를 더한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "6940512aa4c65fdbd04f2f7521fb5eed261a0232605f3458eedbd8b80980c815",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_78c899da95b12f3dc06f92e76c02942df08c627654889621c5a941ed4b7cecad",
+      "sourceOrdinal": 14,
+      "before": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_FRUSTUM_SURFACE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_FRUSTUM_SURFACE"
+      },
+      "rationale": "사각뿔대의 밑면과 합동인 사다리꼴 옆면을 나누어 본 뒤 물에 닿은 종이만 합산한다. 수면에 해당하는 윗면은 빼고 5²+4×(5+3)×4/2=89이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "49680be51614d17ef512a612ef06660196b0cc2fcfce14e93751b8ea400b44a0",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_e9006bea4dfcf82db2623aa64b38d0f5c6b25ad87d9e530d8681858d072c5116",
+      "sourceOrdinal": 15,
+      "before": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_RELATIVE_FREQUENCY_RATIO"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY"
+      },
+      "rationale": "한 집단의 0초 이상 10초 미만 계급 도수 8을 총도수 40으로 나누어 상대도수 0.2를 구한다. 두 집단 사이의 상대도수 비는 쓰지 않는다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "181970babfcb4b5e955e7bdd414b96680d06abda3232e8b288f4d41685b8bbd2",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_4c4e06fcc99447d40fa29ebe5516e5e260d3e9d724d9c57ebc63ae3501790c8d",
+      "sourceOrdinal": 16,
+      "before": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY"
+      },
+      "rationale": "각 반의 총도수와 계급 도수를 양방향으로 환산해 A=5/20, B=1, C=25×0.2를 얻고 B−A+C를 계산한다. 한쪽 방향의 인원 환산만으로는 부족하다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "ac6d3086df6825116ab834d56a3578f67d4bd3d52c7916022f4ba4c3be37761b",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_c96834e1373927be4d6542dade872dce404d366e9ffba0f776fb33096687cbba",
+      "sourceOrdinal": 17,
+      "before": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_CORE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE"
+      },
+      "rationale": "계급 도수를 총도수로 나눈 값이 상대도수이므로 전 계급을 합하면 총도수/총도수=1이다. 인원수가 커지면 상대도수 합도 커진다는 진술을 반박한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "587aa1c0c2977c5a5d896b2b334aae2758cecd9d37237f54a6528bd9767192eb",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_2aa0a09b0623510d83299681699d51eae09327ff005767970035d2ce3a078a01",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MISSING_FREQUENCY"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MISSING_FREQUENCY"
+      },
+      "rationale": "히스토그램에서 보이는 3, 4, 5, 2명과 비율로 복원한 35×2/7=10명을 총 35명에서 빼어 보이지 않는 계급 11명을 찾는다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "cb1d5f67203e1b4da09007fc2eb383f93370f4024c77558ee59b0254ca8ea0de",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_b712e648951af4d5878c8ae3d6e9aca3737d2462c32b95c077cd6ec2dbf09cef",
+      "sourceOrdinal": 19,
+      "before": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_GROUP_COUNT_COMPARISON"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_GROUP_COUNT_COMPARISON"
+      },
+      "rationale": "B의 56개와 상대도수 0.28로 전체 200개를 역산하고 A는 300개로 정한다. 같은 당도 계급의 300×0.24와 200×0.12를 실제 개수로 환산해 비교한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "83b79b690e7a6dfaef57948e8ea9131f3451b72df9f353cf0f20f897332c6db0",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_8b2489f16d5abb82b88e8b764a9080a28278d053bd333897dabcb9e8f5336ddc",
+      "sourceOrdinal": 20,
+      "before": {
+        "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
+        "templateKey": "TPL_M1_CENTRAL_TENDENCY_CONSTRAINT_RECONSTRUCTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
+        "templateKey": "TPL_M1_CENTRAL_TENDENCY_CONSTRAINT_RECONSTRUCTION"
+      },
+      "rationale": "중앙값 38.5와 최빈값 39가 적어도 세 번 나오는 조건으로 10번째는 38, 11~13번째는 39가 된다. 세 번째 계급까지 누적 13명 이상이라는 제약과 정수 도수의 대소 관계로 3·4·6·7명을 복원한다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "82a1a3a3cef0d1c81854e9447e43c35ae32eb4cff1ff6fbbab136b9e9dd446ff",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_bed78d19e3699c4b0c09bee01718f8673faaadd267fe85205e80bea31b9f3fdc",
+      "sourceOrdinal": 21,
+      "before": {
+        "problemTypeKey": "PT_M1_TRIANGLE_ANGLE_CHASE",
+        "templateKey": "TPL_M1_TRIANGLE_ANGLE_CHASE_CHAINED_ISOSCELES"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_TRIANGLE_ANGLE_CHASE",
+        "templateKey": "TPL_M1_TRIANGLE_ANGLE_CHASE_CHAINED_ISOSCELES"
+      },
+      "rationale": "AD=BD인 삼각형의 밑각을 x로 놓아 평각에서 ∠ADC=2x를 얻고, AD=AC인 다음 삼각형의 밑각도 2x이므로 x+(180°−4x)=75°를 푼다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "eda920194ff865009ef706a89c323d1cc087571d22b8af6258434a59617bd573",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_ad3697beed27d03aa903e4ceaecd73b46a90c29eeccf6c038fb87125da5e2327",
+      "sourceOrdinal": 22,
+      "before": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_DIFFERENCE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_DIFFERENCE"
+      },
+      "rationale": "높이가 30으로 같은 바깥 원기둥과 속을 뺀 원기둥의 부피 차 π(15²−5²)×30을 구하고 한 단위의 부피 150π로 나눈다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "873d6d083e4504f41fef8fdfc4a109db235235732052596d1e48b226b5fb4eeb",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_0f60987fce3d7a6e2ff738173b32373e46ca3c2d9c961c0e4dac38b5e10d1027",
+      "sourceOrdinal": 23,
+      "before": {
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_CUMULATIVE_CUTOFF"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_CUMULATIVE_CUTOFF"
+      },
+      "rationale": "도수분포다각형에서 도수 1·5·8·6·4·1을 읽고 큰 기록 쪽 누적 5번째와 작은 기록 쪽 누적 3번째의 계급을 각각 찾는다. 후자의 상대도수는 5/25이다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "a76c9e5df89ed30478ad8519f80bd8c62fff9ff7606a9d2b1c89edc1f365faa6",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-0edae63d6495-3aa9e9ad.type-ledger.json",
+          "sha256": "8ec30028a76af5ad315aa299b5b310abd319b6f9b521a8f8924d7a33622406e4"
+        }
+      ]
+    }
+  ]
+}

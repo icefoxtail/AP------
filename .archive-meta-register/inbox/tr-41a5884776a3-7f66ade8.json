@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "tr-41a5884776a3-7f66ade8",
+  "examUid": "24_왕운중_2학기_기말_중1_수학",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/2final/24_왕운중_2학기_기말_중1_수학.js",
+  "expectedSourceBlobSha1": "376b26af4fa2a1a5e993c8726a73bc865c55869a",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "사용자 결정 2026-11-17: 유형(PT/TPL)은 dots 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md CURRENT). 판정 근거 문장은 증거 원장에 있다.",
+    "judge": "dots",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/wangun-m1-formal-types-20261216",
+      "commit": "269bb54da6616f54ba8ea5a5dcb802160f7b511e",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-wangun/2024.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+        "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_412754443f85747ce4890e8afc74aeb5d0ad694ce29aa65e1291f9c480f21418",
+      "sourceOrdinal": 2,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_REGULAR_POLYGON_ANGLE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_REGULAR_POLYGON_ANGLE"
+      },
+      "rationale": "이웃한 내각·외각의 합 180°를 3:1로 나누면 외각 45°이고, 외각 총합 360°를 45°로 나누어 8변을 정한다(③). 정다각형 내·외각의 보각으로 변 수를 역산하는 TPL이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "ea64db9bc5b7a84b4d12bd0f019cfe2e7f4fcab1b446f08c06f58e389b1341c8",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_bb57713b55e14ec7b4a9f2c88131e4c8fc31a098c44e2fc21cd47fcf0a59fbe4",
+      "sourceOrdinal": 5,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_PROPERTY_AUDIT"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_PROPERTY_AUDIT"
+      },
+      "rationale": "모든 보기를 공식을 적용해 판별한다. 10각형 내각합 1440°, 정8각형 외각 45°, 13각형 한 꼭짓점 대각선 13−3=10(11 아님), 7각형 전체 대각선 14, 9각형 분할 삼각형 7이므로 ③만 거짓이다. 대각선 개수 단독형이 아니라 각·대각선 성질 검토형이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "6c6c5ea9542ff0034d23d99d0d4a4c71eaaed4d53507108c5a8dcf329e7ea039",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_950d0c567ba744a10a0a8eb2b3ebccca7981ba3a48bb5da95be45de22642bceb",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_M1_CIRCLE_COMPOSITE_ARC_PERIMETER"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_M1_CIRCLE_COMPOSITE_ARC_PERIMETER"
+      },
+      "rationale": "그림의 색칠 경계를 12cm인 네 변과 왼쪽 꼭짓점을 중심으로 하는 반지름 12cm, 중심각 120°의 호 한 개로 나눈다. 48+2π·12·120/360=48+8π(②). 각 추적 자체가 아니라 호와 선분의 복합 둘레다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "2998a00d49a8d6b77ddd1f1cfc126fcffcffe545dafb47b662a3119c3bf06ec0",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_deee38d5b788ac6e915dbad15defbb555f74f983d513849c7eb1ad227a9d3f07",
+      "sourceOrdinal": 7,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "rationale": "그림에서 DF 호를 보는 중심각과 COE는 지름의 맞꼭지각이다. 원 전체는 2(15+14+3)=64비, DF는 3비이므로 3cm를 3/64로 나눈 64cm(④). 중심각↔호 길이 비례의 역산이며 원주각이나 색칠 도형의 선분 합이 아니다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "ee847a2816b94f68f7dd526017e5b55646ad850831d26ff85e9964d6fa8264ac",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_59ff6faafe76a9119b6d204f42d8cd7c7986b063138d367ec3a27544b6692c23",
+      "sourceOrdinal": 10,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_M1_CIRCLE_COMPOSITE_ARC_PERIMETER"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_M1_CIRCLE_COMPOSITE_ARC_PERIMETER"
+      },
+      "rationale": "현행 SVG는 큰 원의 아래 반원도 색칠되어 있다. 큰 원 반지름 6+4=10의 전체 원주 20π, 작은 반원호 6π+4π, 흰 반원에 접한 지름선분 12+8을 합쳐 30π+20(④). 색칠 영역의 호·직선 경계 분해가 결정 단계다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "d7cc177028057197e12218cde75f22eb9eac047965e1e7dfbca528392081fa9e",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_26ab5e93f881b70d55b8517d61e1c779c737157a7306f28cd6f70bd28b86aed6",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT"
+      },
+      "rationale": "합동인 정다각형 면뿐이라는 조건만으로는 부족하다. 꼭짓점마다 같은 수의 면이 모여야 하므로 이 조건을 빠뜨린 ④가 틀리다. 면 모양·다면체 종류·꼭짓점의 면 수를 판별하는 정의 적용형이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "4cb1f58c219e42c78a2859e6c6acff8f86cfc8775ec09ecc618c8fba41d2baf8",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_0a047a07bb2b85c6005640744492442d93cae75ebd4af20fd6c3f5a5f81d8715",
+      "sourceOrdinal": 13,
+      "before": {
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_PROPERTIES_CLAIM_AUDIT"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_PROPERTIES_CLAIM_AUDIT"
+      },
+      "rationale": "회전축을 포함하는 단면은 구=원, 원기둥=직사각형, 원뿔=삼각형, 원뿔대=사다리꼴, 반구=반원이다. 짝 진술 다섯 개를 따로 검증해 ㄱ·ㄴ·ㄹ(④). 대칭·단면 넓이 계산형이 아니라 진술 검토형이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "10e7440292c5875192eb61c8c51ea2b37d1fb3b2e43eb11d05704e388c65e2f0",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_cc8e33060ea2f9df16d5daabaeea73def88be9dcf00a86032d1d3f63fec25f9d",
+      "sourceOrdinal": 14,
+      "before": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE"
+      },
+      "rationale": "두 도형은 서로 붙인 합성입체가 아니다. 그림1에서 삼각기둥 겉넓이 2·24+24·10=288, 그림2의 사다리꼴 밑면 36, 둘레 28을 읽어 같은 각기둥 공식 2·36+28h=2·288을 적용하면 h=18cm(④). 겉넓이비는 목표 겉넓이를 주는 조건이며, 결정 단계는 표준 각기둥 공식을 미지 높이에 역적용하는 것이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "c3261d68ba23e2cfd51cf6fc3aeb62c54aef334fc35a34617f8a1a75e3f53e7d",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_8bfafdeba785feb2052349ea5279d59dfb74bfacc5ccdc8e0a0161c3c9357729",
+      "sourceOrdinal": 16,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT"
+      },
+      "rationale": "모든 면이 합동인 정삼각형이라도 꼭짓점마다 3개 또는 4개가 모이면 정다면체가 아니다(⑤). 총면수나 모서리 수로 계산하는 것이 아니라 꼭짓점별 같은 면 수 조건을 대조한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "2710258c38b93e097d39a6bb7c1415628d57d96506c6d97c826d84c4f54deeff",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_dbfbdf2800303f350ea162510f61b7c91188e97f5dd7c181fa3f95fc9bf14134",
+      "sourceOrdinal": 17,
+      "before": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_DISTRIBUTION_GRAPH_COMPARISON"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_DISTRIBUTION_GRAPH_COMPARISON"
+      },
+      "rationale": "실선 A반·점선 B반의 6~9권 계급은 각각 .35와 .25이다. 9~12권은 둘 다 .25, 마지막 두 계급은 둘 다 .15+.10=.25, 전체 합계는 각각 1이다. ③만 틀린 두 집단 계급별 상대도수 그래프 직접 비교이며 인원수 환산은 필요 없다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "d33f315a761809714d88cd26f79727181dcb4d6d0b6d38372472ebf7feee103c",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_3177952323f8389ae5a416b19ec6dfa0806e8f3ebda2b30f38b37faae41db158",
+      "sourceOrdinal": 18,
+      "before": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION"
+      },
+      "rationale": "4명과 상대도수 .08의 대응을 뒤집어 전체 4/.08=50명을 복원하고 a=.2·50=10, b=15/50=.3(①)을 각각 구한다. 표나 그래프 누락 칸 형식이 아닌 전체 인원 복원형이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "29f4d2af7be8d500f240b8772108e7990240402c95d4cd30b471b81aa9c7d7d8",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_930f72bdad783a8a1f7a0f12e1a4cbe0eb244d9024cfa5ff15a55756ad8cc849",
+      "sourceOrdinal": 19,
+      "before": {
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MULTI_CELL_RECONSTRUCTION"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MULTI_CELL_RECONSTRUCTION"
+      },
+      "rationale": "상대도수 표의 둘째 행 대응 20명↔.25로 합계 C=80명을 복원하고, 별도 계급의 상대도수 A=8/80=.1와 도수 B=80·.3=24를 채워 합 104.1(①)을 정한다. 혼합 도수·상대도수 표의 다중 셀 복원이다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "488c21b374a44a0df745d46629fb1e7a5302c7d1167cf5b58b77c9fdbfb97035",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_01d555a93b8196f2408df534415082df5cc58a82058bc219f8a12565728ff9b0",
+      "sourceOrdinal": 22,
+      "before": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "after": {
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE"
+      },
+      "rationale": "그림의 F–B–C와 E–A–B 연장선 및 평행선·60°로 세 부채꼴의 (반지름,각)=(2,60°),(4,60°),(6,120°)를 차례로 확정한다. πr²θ/360에 대입해 12π+8π/3−2π/3=14π. 둘레나 사다리꼴 넓이가 아니라 연결된 부채꼴 넓이의 합차다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "372d76c550712a6365e40a4a9d9a51254ad1c724844535a8c7822d8381bcb107",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_3c95ffbe52da26793d611831f28128ef3b00182a14d8bf29d52c0da8fa426b15",
+      "sourceOrdinal": 23,
+      "before": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_CONSERVATION"
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_CONSERVATION"
+      },
+      "rationale": "반지름 3인 구 세 개가 꼭 맞아 통 높이는 18cm. 몸통 162π에서 구 세 개 108π를 빼 물의 부피 54π를 구하고, 공을 꺼내도 그 물 부피는 보존되므로 9πh=54π에서 h=6cm이다. 단순 잔여 부피가 아니라 물의 부피 보존으로 높이를 환산한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "7487bd64beb6a82cf52149ec26b96a7a072f6ba390741bd669738c49d7cba7a1",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-41a5884776a3-7f66ade8.type-ledger.json",
+          "sha256": "76a0cbe419003bab673f75ab4c49e9f88c3efa2f8d2d7c01ba1526a6c3e5cdcb"
+        }
+      ]
+    }
+  ]
+}
