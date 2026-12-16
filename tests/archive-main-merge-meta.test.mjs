@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import canonical from '../archive/archive2-canonical.js';
-import {planQuestion,nativeReviewReceipt,activeBindingContext,sourceFingerprint,contentFingerprint,loadBank,sourcePath,selectTargets,registerMergedSource,settleInventory,backlogCounts} from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
+import {planQuestion,mergedReceiptValues,assertMergedSourceRpm,nativeReviewReceipt,activeBindingContext,sourceFingerprint,contentFingerprint,loadBank,sourcePath,selectTargets,registerMergedSource,settleInventory,backlogCounts} from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
 import {textFingerprint} from '../archive/tools/meta-foundation/text-binding-lib.mjs';
 import {explicitRegistrationMode,inferRegistrationMode} from '../archive/tools/meta-foundation/registration-mode.mjs';
 import {validateActiveMetaFields} from '../archive/tools/meta-foundation/active-registry.mjs';
@@ -2086,4 +2086,119 @@ test('inventory-first requires matching identity, catalog and metadata, preserve
   assert.equal(state.inventoryNotes[keys[3]].questionUid,undefined);
   settleInventory(state,[keys[0]],new Set(),context,catalog);
   assert.equal(state.inventoryNotes[keys[0]],undefined);
+});
+
+function freshM1Source() {
+  const f=fixture();
+  f.source='types/middle/m1/new.js';f.previous=null;
+  for(const o of [f.question,f.current,f.identity])Object.assign(o,{sourceArchiveFile:f.source});
+  for(const o of [f.question,f.current,f.registry.bindingRows[0]])Object.assign(o,{
+    curriculum:'2022',standardCourse:'중1 수학',standardUnitKey:'M1-01',subUnitKey:'M1-01-PRIME_FACTORIZATION'});
+  Object.assign(f.registry.activePacks.get('MIDDLE3'),{curricula:['2022'],standardCourses:['중1 수학']});
+  f.validate=()=>({status:'VALIDATED',activeBinding:true,difficultyComplete:true,curriculum:'2022'});
+  f.question.rpmPrimaryRecordId='M1-RPM-114';
+  f.current.metadataRevision='archive-registration-sync-v1';
+  return f;
+}
+test('new M1 source: RPM labels follow the selected ID without changing PT/TPL, QA or source',()=>{
+  const f=freshM1Source(),before=structuredClone(f.question),r=planQuestion(f);
+  assert.equal(r.status,'APPLY');assert.deepEqual(f.question,before);
+  assert.equal(r.final.rpmPrimaryRecordId,'M1-RPM-114');
+  assert.deepEqual([r.final.rpmL1,r.final.rpmL2,r.final.rpmL3,r.final.rpmL4],['소인수분해','소인수분해','소수와 합성수','소수·합성수 판별']);
+  assert.equal(r.final.problemTypeKey,f.question.problemTypeKey);
+  assert.equal(r.final.templateKey,f.question.templateKey);
+  assert.equal(r.final.metadataApprovalType,'MAIN_MERGE');assert.equal(r.final.reviewStatus,'review_required');
+  const receipt={metadataRegistrationStatus:'REGISTERED',inputHash:r.inputHash,values:r.final};
+  assert.equal(planQuestion({...f,current:r.final,priorReceipt:receipt}).status,'ALREADY_REGISTERED');
+  const q={...f.question,rpmPrimaryRecordId:'M1-RPM-115'};
+  assert.notEqual(planQuestion({...f,question:q}).inputHash,r.inputHash);
+  assert.deepEqual(planQuestion({...f,question:q,current:r.final,priorReceipt:receipt}).reasons,['M1_RPM_REPLAY_CONFLICT']);
+});
+test('new M1 source: reject unknown, cross-curriculum and conflicting RPM instead of assigning labels',()=>{
+  const f=freshM1Source();
+  for(const id of ['M1-RPM-99999','M1-RPM-001','M2-RPM-114','M1-RPM-164',''])
+    assert.equal(planQuestion({...f,question:{...f.question,rpmPrimaryRecordId:id}}).status,'SUPPLEMENT_PENDING');
+  assert.deepEqual(planQuestion({...f,current:{...f.current,rpmL3:'existing'}}).reasons,['M1_RPM_EXISTING_VALUE_CONFLICT']);
+});
+test('existing, other-grade, original and no-ID sources keep the original route',()=>{
+  for(const f of [fixture(),freshM1Source(),freshM1Source(),freshM1Source()].map((v,i)=>{
+    if(i===0){v.previous=null;v.question.rpmPrimaryRecordId='M1-RPM-114';v.current.metadataRevision='archive-registration-sync-v1';}
+    if(i===1)v.previous={...v.question};
+    if(i===2){v.source='original/middle/m1/1mid/old.js';v.current.sourceArchiveFile=v.identity.sourceArchiveFile=v.source;}
+    if(i===3)delete v.question.rpmPrimaryRecordId;
+    return v;
+  })){
+    const q={...f.question};delete q.rpmPrimaryRecordId;
+    const r=planQuestion(f);assert.equal(r.status,'APPLY');assert.equal(r.final.rpmL3,undefined);
+    assert.deepEqual(r,planQuestion({...f,question:q}));
+  }
+});
+
+function issuedM1Source() {
+  const f=freshM1Source(),first=planQuestion(f);
+  assert.equal(first.status,'APPLY');
+  const requestId='main-'+first.questionUid.slice(7,23)+'-'+first.inputHash.slice(0,24);
+  const current={...first.final,metadataRevision:'archive-main-merge-meta-v1:'+requestId,
+    registrationEvidence:['.archive-meta-register/auto/receipts/'+requestId+'.json']};
+  const priorReceipt={schemaVersion:'archive-main-merge-meta-v1',requestId,questionUid:first.questionUid,
+    sourceArchiveFile:f.source,sourceOrdinal:1,metadataRegistrationStatus:'REGISTERED',
+    approvalBasis:'MAIN_MERGED_EXPLICIT_METADATA',inputHash:first.inputHash,values:mergedReceiptValues(first)};
+  return {...f,current,previous:{...f.question},priorReceipt};
+}
+
+test('M1 follow-up: reject a changed, deleted or contradictory source RPM without altering metadata',()=>{
+  const f=issuedM1Source(),before=structuredClone(f.current);
+  for(const change of [{rpmPrimaryRecordId:'M1-RPM-115'},{rpmPrimaryRecordId:null},
+    {rpmL4:'conflicting'},{curriculum:'2015'},{standardUnitKey:'M1-03'},{remove:true}]) {
+    const question={...f.question,...change};
+    if(change.remove) { delete question.remove;delete question.rpmPrimaryRecordId; }
+    const r=planQuestion({...f,question});
+    assert.equal(r.status,'SUPPLEMENT_PENDING');
+    assert.deepEqual(r.reasons,['M1_RPM_REPLAY_CONFLICT']);
+    assert.deepEqual(f.current,before);
+  }
+});
+
+test('M1 follow-up: no RPM re-enrollment from evidence bound to another UID, file or ordinal',()=>{
+  const f=issuedM1Source();
+  for(const change of [{questionUid:'other'},{sourceArchiveFile:'similar/middle/m1/other.js'},
+     {sourceOrdinal:2},{requestId:'wrong'},{metadataRegistrationStatus:'PENDING'}]) {
+    const r=planQuestion({...f,priorReceipt:{...f.priorReceipt,...change}});
+    assert.deepEqual(r.reasons,['M1_RPM_RECEIPT_MISMATCH']);
+  }
+  for(const change of [{metadataApprovalType:'FINAL_QA'},{metadataApprovalType:'REVIEW2'},
+      {reviewStatus:'reviewed_pass'},{metadataStatus:'approved_full'}]) {
+    const current={...f.current,...change};
+    const result=planQuestion({...f,current});
+    assert.equal(result.bindM1Rpm,undefined);
+    assert.notEqual(result.reasons?.[0],'M1_RPM_REPLAY_CONFLICT');
+  }
+});
+
+test('M1 follow-up: solution-only change retains RPM in the next receipt and replays',()=>{
+  const f=issuedM1Source(),question={...f.question,solution:'updated solution'};
+  const identity={...f.identity,sourceFingerprint:sourceFingerprint(question)};
+  const r=planQuestion({...f,question,identity});
+  assert.equal(r.status,'APPLY');
+  assert.ok(!r.changedFields.includes('rpmPrimaryRecordId'));
+  const values=mergedReceiptValues(r);
+  assert.equal(values.rpmPrimaryRecordId,'M1-RPM-114');
+  assert.equal(values.rpmL4,'소수·합성수 판별');
+  const requestId='main-'+identity.questionUid.slice(7,23)+'-'+r.inputHash.slice(0,24);
+  const current={...r.final,metadataRevision:'archive-main-merge-meta-v1:'+requestId,
+    registrationEvidence:[...f.current.registrationEvidence,'.archive-meta-register/auto/receipts/'+requestId+'.json']};
+  const priorReceipt={...f.priorReceipt,requestId,inputHash:r.inputHash,values};
+  const replay={...f,current,question,identity,priorReceipt};
+  assert.equal(planQuestion(replay).status,'ALREADY_REGISTERED');
+  const changed={...question,rpmPrimaryRecordId:'M1-RPM-115'};
+  assert.deepEqual(planQuestion({...replay,previous:question,question:changed}).reasons,['M1_RPM_REPLAY_CONFLICT']);
+});
+
+test('M1 verification: explicit RPM is compared to source independently of the student payload',()=>{
+  const {question,priorReceipt}=issuedM1Source();
+  assert.doesNotThrow(()=>assertMergedSourceRpm(question,priorReceipt));
+  assert.throws(()=>assertMergedSourceRpm({...question,rpmPrimaryRecordId:'M1-RPM-115'},priorReceipt),/REGISTERED_SOURCE_RPM_MISMATCH/);
+  assert.throws(()=>assertMergedSourceRpm({},priorReceipt),/REGISTERED_SOURCE_RPM_MISMATCH/);
+  assert.doesNotThrow(()=>assertMergedSourceRpm({}, {...priorReceipt,values:{}}));
+  assert.doesNotThrow(()=>assertMergedSourceRpm({}, {...priorReceipt,sourceArchiveFile:'original/middle/m1/1mid/a.js'}));
 });

@@ -4,7 +4,7 @@ import vm from "node:vm";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { pendingSearchResolver } from "./pending-search-types.mjs";
-import { pendingRpmResolver } from "./pending-rpm-hints.mjs";
+import { pendingRpmResolver, mergedM1RpmResolver } from "./pending-rpm-hints.mjs";
 import core from "../archive2-core.js";
 import unifiedUnits from "../archive2-unified-units.js";
 import { materializePackageShards } from "./materialize-archive-package-shards.mjs";
@@ -173,6 +173,7 @@ const unitHinter = createUnitHinter({
 // Only the disposable student projection receives inferred search facets.
 const pendingHints = new Map();
 const crosswalkDir = "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0";
+const mergedM1Rpm = mergedM1RpmResolver(() => JSON.parse(read(crosswalkDir + "/middle1.json")));
 const pendingHint = process.env.ARCHIVE_STUDENT_RPM_HINTS === "1" ? pendingRpmResolver({
   crosswalks: fs.readdirSync(path.join(root, crosswalkDir)).filter(f => f.endsWith(".json"))
     .map(f => JSON.parse(read(crosswalkDir + "/" + f))),
@@ -811,6 +812,10 @@ for (const exam of exams) {
         if (hint) pendingSearchCount++;
       }
       if (hint) pendingHints.set(record, hint);
+    }
+    if (validJoin && bindingKind === "row" && !registrationPending && !shifted) {
+      const rpm = mergedM1Rpm(record, meta, question);
+      if (rpm) record.metadataAssignmentEvidence.rpmMetadata = rpm;
     }
     examRecords.push(record);
     records.push(record);

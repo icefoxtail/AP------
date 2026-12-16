@@ -84,3 +84,34 @@ test('conflicting, unlisted or inactive alternatives cannot be ignored', () => {
     assert.equal(resolver([family], { templates: methods })(record, meta, { ...source, ptTplCandidate }), undefined);
   }
 });
+
+import { mergedM1RpmResolver } from '../archive/tools/pending-rpm-hints.mjs';
+import toc from '../archive/rpm-middle-toc.js';
+import evidence from '../archive/tools/archive2-catalog-evidence.cjs';
+
+test('M1 MAIN_MERGE displays only the bound registered source path, including in a slim catalog', () => {
+  const id = 'M1-RPM-114', request = 'main-' + 'a'.repeat(16) + '-' + 'b'.repeat(24);
+  const rpmPath = { majorUnit:'소인수분해', midUnit:'소인수분해', l3:'소수와 합성수', l4:'소수·합성수 판별' };
+  const current = { id, curriculum:'2022', scope:'M1-1', standardUnitKey:'M1-01', subUnitKey:'M1-01-PRIME_FACTORIZATION', rpmPath };
+  const read = mergedM1RpmResolver(() => ({ status:'ACTIVE_REFERENCE', records:[current] }));
+  const r = { ...record, sourceFile:'types/middle/m1/new.js', questionUid:'uid', metadataAssignmentEvidence:{} };
+  const q = { rpmPrimaryRecordId:id };
+  const m = { ...q, subUnitKey:current.subUnitKey, questionUid:'uid', curriculum:'2022', standardUnitKey:'M1-01', metadataStatus:'registered_merged_source',
+    metadataRegistrationStatus:'REGISTERED', metadataApprovalType:'MAIN_MERGE',
+    metadataRegistrationBasis:'MAIN_MERGED_EXPLICIT_METADATA', metadataRevision:'archive-main-merge-meta-v1:' + request,
+    registrationEvidence:['.archive-meta-register/auto/receipts/' + request + '.json'],
+    rpmL1:rpmPath.majorUnit, rpmL2:rpmPath.midUnit, rpmL3:rpmPath.l3, rpmL4:rpmPath.l4 };
+  const rpmMetadata = read(r,m,q);
+  const slim = evidence.trimResolvedRecord({ ...r, metadataAssignmentEvidence:{ rpmMetadata } });
+  const found = toc.resolveRecord(slim,'M1');
+  assert.equal(found.basis,'BOUND_RPM_METADATA_PATH');
+  assert.equal(found.granularity,'LEAF');
+  assert.equal(found.basePath.L4,rpmPath.l4);
+  assert.equal(rpmMetadata.rpmSemanticStatus,undefined);
+  for (const change of [{subUnitKey:'M1-01-GCD_LCM'},{rpmL4:'changed'},{registrationEvidence:[]},{metadataApprovalType:'REVIEW2'},{curriculum:'2015'}])
+    assert.equal(read(r,{...m,...change},q),undefined);
+  for (const change of [{sourceIssueHold:true},{metaBinding:''},{sourceFile:'original/middle/m1/a.js'},{metadataConflicts:['type']}])
+    assert.equal(read({...r,...change},m,q),undefined);
+  assert.equal(read(r,m,{}),undefined);
+  assert.deepEqual(r.metadataAssignmentEvidence,{});
+});
