@@ -3760,6 +3760,9 @@ function _ttNormalizeDateString(value) {
 
 function _ttGetStudentJoinDate(s) {
     if (!s) return '';
+    // 학생 정보의 등원일을 우선하고, 미등록 학생만 기존 등록 날짜를 사용한다.
+    var startedAt = _ttNormalizeDateString(s.onboarding_started_at || s.onboardingStartedAt);
+    if (startedAt) return startedAt;
     return _ttNormalizeDateString(
         s.join_date || s.joined_at || s.enrolled_at || s.enrollment_date ||
         s.registered_at || s.registration_date || s.created_at || s.createdAt || ''
