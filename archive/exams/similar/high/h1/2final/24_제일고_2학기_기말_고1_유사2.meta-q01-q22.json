@@ -1,0 +1,931 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "24_제일고_2학기_기말_고1_유사2-candidate-v1",
+  "examUid": "24_제일고_2학기_기말_고1_유사2",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사2.js",
+  "expectedSourceBlobSha1": "18c8ec989951af4f0dafdb4f33590ba7a0c36968",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_72ddaf6242b5d9e34d6d46d8baedcc117fdc0981ce5562ecfc03ebc7d59a66e0",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-123",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 양의 약수 개수에서 짝수라는 제한 조건을 추가해 소인수 $2$의 지수 범위를 $1 \\le a \\le 3$으로 좁히도록 변형하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_EVEN_DIVISOR"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$216=2^3\\times 3^3$으로 소인수분해한 뒤 $2$의 지수는 $1\\sim 3$, $3$의 지수는 $0\\sim 3$에서 선택한다.",
+      "decisiveStep": "짝수가 되려면 소인수 $2$의 지수가 $0$이 될 수 없음을 파악하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 양의 약수 개수에서 짝수라는 제한 조건을 추가해 소인수 $2$의 지수 범위를 $1 \\le a \\le 3$으로 좁히도록 변형하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5bef786218b430feb9ea887caf2fb1d22f626de713fdbf0dfeb73b4ac51e8f35",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-096",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "대우를 이용해 $\\sim p \\to \\sim q$를 $Q \\subset P$로 전환하고 집합 연산 동치식 $Q-P=\\varnothing$을 고르게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_CONTRAPOSITIVE"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\sim p \\to \\sim q$의 대우 $q \\to p$로부터 $Q \\subset P$를 얻고 동치인 $Q-P=\\varnothing$을 찾는다.",
+      "decisiveStep": "$P^C \\subset Q^C$가 $Q \\subset P$와 같음을 파악하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "대우를 이용해 $\\sim p \\to \\sim q$를 $Q \\subset P$로 전환하고 집합 연산 동치식 $Q-P=\\varnothing$을 고르게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_e938a74e042f85c38e728f59bac1d30db019a631a6b99488b60ad2f445b7be4b",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-095",
+        "problemTypeKey": "PT_PROPOSITION_TRANSFORM",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_CONSTRUCTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "대우 변환을 통해 네 조건이 하나의 연쇄 $p\\to q\\to r\\to s$로 이어지도록 재구성하고 역 명제 $s\\to p$를 오답으로 배치하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_SYLLOGISM"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\sim r \\to \\sim q$의 대우 $q \\to r$을 구해 $p \\to q \\to r \\to s$의 연결 관계를 세운다.",
+      "decisiveStep": "가운데 조건의 대우를 취해 4개 조건을 한 줄로 연결하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "대우 변환을 통해 네 조건이 하나의 연쇄 $p\\to q\\to r\\to s$로 이어지도록 재구성하고 역 명제 $s\\to p$를 오답으로 배치하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_7b47ef3db1ce2e04ec66b2e540be9d9154a0f3841e19616bb478b03ca2c9d6e2",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-097",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "부등호에 등호($\\le$)를 포함시켜 부정 시 엄격 부등호($>$)로 전환되고 $k>3$에서 정수 최솟값 $4$를 고르게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_UNIVERSAL_QUAD"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "명제의 부정 '모든 실수 $x$에 대하여 $x^2-6x+2k+3 > 0$'에 판별식 $D/4 < 0$을 적용한다.",
+      "decisiveStep": "$\\le 0$의 부정이 $> 0$이므로 판별식 조건 $D/4 < 0$에서 등호가 빠짐을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "부등호에 등호($\\le$)를 포함시켜 부정 시 엄격 부등호($>$)로 전환되고 $k>3$에서 정수 최솟값 $4$를 고르게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_cedf13270d5111e87611c88e7b1eb6e1b0f974f22390356a84e052a8e6260ccd",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-07",
+        "subUnitKey": "H15-SB-07-PERMUTATION_RESTRICTED",
+        "conceptClusterKey": "H15-SB-07-PERMUTATION_RESTRICTED",
+        "rpmPrimaryRecordId": "H1-RPM-125",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "집단 인원 구성을 $(4, 2, 2)$로 바꾸어 전체 배열 $4!$과 내부 배열 $4!\\times 2!$의 구분을 확인하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ADJACENT_PAIR"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "남학생 묶음, 선생님 묶음, 여학생 $2$명의 총 $4$개 대상 배열 $4!$에 내부 배열 $4!\\times 2!$를 곱한다.",
+      "decisiveStep": "묶음 수와 여학생 수를 합친 전체 배열 대상이 $4$개임을 정확히 세는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "집단 인원 구성을 $(4, 2, 2)$로 바꾸어 전체 배열 $4!$과 내부 배열 $4!\\times 2!$의 구분을 확인하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_26d623a379d095a7b4bac9f46cc6b5e140e14e4d8d91fe51b29e7d223b8a1fd3",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-097",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "절댓값 일차부등식 $|x-1|<a$와 닫힌구간 이차부등식을 결합해 경계 등호 포함 여부를 판별하도록 발전시켰다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NECESSARY_SUBSET"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$p$의 진리집합 $[-2, 6]$이 $q$의 진리집합 $(1-a, 1+a)$를 포함하도록 양 끝 부등식을 연립한다.",
+      "decisiveStep": "열린구간 $(1-a, 1+a)$가 닫힌구간 $[-2, 6]$에 포함되므로 $1-a=-2$일 때도 성립함을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "절댓값 일차부등식 $|x-1|<a$와 닫힌구간 이차부등식을 결합해 경계 등호 포함 여부를 판별하도록 발전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_71c84eb5fb2d6d8595feb898952dffd12689aaae3d3c26fa139dcb94acda2144",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-123",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "동심원 부채꼴 3개와 내·외부 영역 구조로 바꾸어 $A$와 $E$가 인접하지 않으면서 모두 $B,C,D$와 인접함을 파악하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ADJACENT_DIFF"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "서로 모두 인접한 $B, C, D$를 먼저 ${}_5P_3$으로 칠한 뒤 $A$와 $E$에 각각 남은 $2$가지 색을 칠한다.",
+      "decisiveStep": "$A$와 $E$는 서로 인접하지 않으므로 같은 색을 칠할 수 있어 각각 $2$가지씩 선택 가능함을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "동심원 부채꼴 3개와 내·외부 영역 구조로 바꾸어 $A$와 $E$가 인접하지 않으면서 모두 $B,C,D$와 인접함을 파악하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_94be8aa8e8973043efa70d4cfba05138c222b067ccf5415f85cb795dc0aa26d6",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-083",
+        "problemTypeKey": "PT_SUBSET_COUNT",
+        "templateKey": "TPL_SUBSET_COUNT_POWERSET_BASIC",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "참인 특칭 명제를 직접 주던 기존 문항을 '전칭 명제가 거짓'이라는 표현으로 바꾸어 부정 판별을 한 단계 추가하였다.",
+        "crossConceptKeys": [
+          "CC_SET_PROPOSITION"
+        ],
+        "conditionKeys": [
+          "COND_AT_LEAST_ONE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "주어진 전칭 명제가 거짓임을 부정해 '$6$의 약수 중 적어도 하나를 포함'으로 바꾼 뒤 여사건으로 센다.",
+      "decisiveStep": "공집합을 제외한 전체 $2^6-1$에서 $\\{4,5\\}$의 비공집합 부분집합 $2^2-1$을 빼는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "참인 특칭 명제를 직접 주던 기존 문항을 '전칭 명제가 거짓'이라는 표현으로 바꾸어 부정 판별을 한 단계 추가하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3cda2afbdca9ed090b444afb8be9464adf7f2c97c502eb2ce0580eb9480aea98",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-099",
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "계수 비율이 대칭인 $(2x+3y)$와 $(\\frac{2}{x}+\\frac{3}{y})$를 곱해 분수 최솟값 $\\frac{25}{12}$를 구하도록 설계하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_AMGM_POSITIVE"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(2x+3y)\\left(\\dfrac{2}{x}+\\dfrac{3}{y}\\right)$를 전개한 뒤 $\\dfrac{x}{y}+\\dfrac{y}{x} \\ge 2$를 적용하고 $12$로 나눈다.",
+      "decisiveStep": "주어진 식 $2x+3y=12$를 곱해 전개한 뒤 등호 조건까지 확인하고 $12$로 나누는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "계수 비율이 대칭인 $(2x+3y)$와 $(\\frac{2}{x}+\\frac{3}{y})$를 곱해 분수 최솟값 $\\frac{25}{12}$를 구하도록 설계하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_45a13e0b58cb8187a137a5a2d80782f0706d7efda7b00c338c11d08332088027",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-108",
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "분모 $x^2+2x-3$의 인수분해와 세 분수식의 통분·계수비교를 연습하는 기본 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_RATIONAL_EXPR"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x^2+2x-3=(x-1)(x+3)$으로 통분해 분자를 전개·정리한다.",
+      "decisiveStep": "분자 $4(x+3)-(x-1)-5$에서 괄호 앞 음수 부호를 정확히 분배하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "분모 $x^2+2x-3$의 인수분해와 세 분수식의 통분·계수비교를 연습하는 기본 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_7bc3043cbb5567476bafbf0f78d28035a41a647b859bcf5771d89eece965f233",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-112",
+        "problemTypeKey": "PT_FUNCTION_RECOVERY",
+        "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "두 대칭 직선의 교점으로 점근선을 얻고 역함수의 정점 $(5,3)$을 $(3,5)$로 바꾸어 대입하는 복합 문항이다.",
+        "crossConceptKeys": [
+          "CC_RATIONAL_INVERSE"
+        ],
+        "conditionKeys": [
+          "COND_SYMMETRY_CENTER",
+          "COND_INVERSE_SWAP"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "두 대칭 직선 $y=x+2, y=-x+6$의 교점 $(2,4)$로 $a, b$를 구하고 점 $(3,5)$를 대입해 $c$를 찾는다.",
+      "decisiveStep": "역함수가 $(5,3)$을 지난다는 조건을 원함수가 $(3,5)$를 지난다는 조건으로 전환하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "두 대칭 직선의 교점으로 점근선을 얻고 역함수의 정점 $(5,3)$을 $(3,5)$로 바꾸어 대입하는 복합 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5b15bdfe59a0d498a7ea1f0c85a23f916ba6497efea7bdfa416ff4609ce6e7ea",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-118",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
+        "templateKey": "TPL_GRAPH_ORDER_INTERVAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "제1사분면에서 시작해 왼쪽 아래로 뻗는 무리함수의 $x$절편과 $y$절편을 계산해 제4사분면 통과 여부를 판별하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_IRRATIONAL_PROPS"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "시작점 $(3,2)$, $x$절편 $(1,0)$, $y$절편 $(0, 2-\\sqrt{6})$을 구해 지나는 사분면과 역함수를 확인한다.",
+      "decisiveStep": "$y$절편 $2-\\sqrt{6} < 0$과 $x$절편 $1 > 0$을 비교해 제$4$사분면을 지남을 밝히는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "제1사분면에서 시작해 왼쪽 아래로 뻗는 무리함수의 $x$절편과 $y$절편을 계산해 제4사분면 통과 여부를 판별하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_620a90d069d54197cb52ed30007c77f6f1f53261985f62bb69ee1943889d005b",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-111",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_QUADRANT",
+        "templateKey": "TPL_FUNCTION_QUADRANT_DIRECT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "표준형 분자 $2k-4$가 $0$ 이하인 경우($k=1,2$)까지 빠뜨리지 않고 점검해야 정답 $5$를 얻는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_AVOID_QUADRANT"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "13",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "표준형 $3+\\dfrac{2k-4}{x-2}$에서 $2k-4 \\le 0$인 경우와 $2k-4 > 0$인 경우의 $y$절편 조건을 함께 본다.",
+      "decisiveStep": "$2k-4 \\le 0$일 때 $x<2$인 그래프가 항상 $y \\ge 3$ 위에 있어 제$3$사분면을 지나지 않음을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "표준형 분자 $2k-4$가 $0$ 이하인 경우($k=1,2$)까지 빠뜨리지 않고 점검해야 정답 $5$를 얻는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5c77b7f0a8f4c085e2af7c0b284339df63794da127591356705ebafe1ac1106c",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-117",
+        "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+        "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "위로 볼록한 증가 무리함수 $\\sqrt{x+2}+1$에서 정점 $(0,2)$와 양 끝점의 기울기를 비교해 $b-a$ 최솟값을 구하는 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_CONVEX_SLOPE_BOUND"
+        ],
+        "conditionKeys": [
+          "COND_INTERVAL_INEQ"
+        ],
+        "integrationPattern": "SYNTHESIS",
+        "sourceQid": "14",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "정점 $(0,2)$에서 구간 양 끝점 $(2,3), (7,4)$까지의 기울기 $\\dfrac{1}{2}, \\dfrac{2}{7}$과 곡선의 볼록성을 비교한다.",
+      "decisiveStep": "곡선 $\\sqrt{x+2}+1$이 직선 $\\frac{1}{2}x+2$보다 항상 아래에 있음을 $\\left(\\frac{x}{2}+1\\right)^2-(x+2)\\ge 0$으로 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "위로 볼록한 증가 무리함수 $\\sqrt{x+2}+1$에서 정점 $(0,2)$와 양 끝점의 기울기를 비교해 $b-a$ 최솟값을 구하는 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_e1e32bb0886f7f1a86540c79282c814f721316cae650aa4374d1eb3eca598e6f",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-116",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "평행이동 후 축 대칭하던 순서를 '원점 대칭이동 후 평행이동'으로 바꾸어 변환 순서와 부호 처리를 점검하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_GRAPH_TRANSFORM"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "원점 대칭($x\\to -x, y\\to -y$) 후 평행이동($x\\to x+2, y\\to y-3$)을 순서대로 적용하고 $(k,1)$을 대입한다.",
+      "decisiveStep": "원점 대칭된 $-2x$에 $x+2$를 대입할 때 괄호 $-2(x+2)$를 정확히 처리하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "평행이동 후 축 대칭하던 순서를 '원점 대칭이동 후 평행이동'으로 바꾸어 변환 순서와 부호 처리를 점검하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_fc55e7522a98ea4a633f1eec492faa01a627a656d9f56d6df4ce1c440c929129",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-109",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "점근선과 겹쳐지는 기본형을 결합해 표준형을 세운 뒤 일반형으로 통분하여 세 상수의 합을 구하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_GRAPH_TRANSLATION"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "16",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "표준형 $y=-\\dfrac{5}{x+2}+4$를 세운 뒤 통분하여 일반형 $\\dfrac{ax+b}{x+c}$와 비교한다.",
+      "decisiveStep": "표준형 분자에 $-5$를 그대로 두고 통분해 $b=4(2)-5=3$을 얻는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "점근선과 겹쳐지는 기본형을 결합해 표준형을 세운 뒤 일반형으로 통분하여 세 상수의 합을 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_faa46a1d00b582df5d2cabd7cf8994ddee22ec76c927561abc14d84e7a6053a5",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-114",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "점근선 교점 $(1,2)$와 표준형 분자 $12$를 구해 대칭 직선과의 두 교점 거리를 $\\sqrt{2}|\\alpha-\\beta|$로 계산하는 문항이다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_SYMMETRY_CENTER"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "17",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "표준형 $2+\\dfrac{12}{x-1}$에서 대칭 직선 $y=x+1$을 구하고 $(x-1)^2=12$로 두 교점 거리를 계산한다.",
+      "decisiveStep": "연립방정식이 $(x-1)^2=12$로 바로 정리되어 두 근의 차 $4\\sqrt{3}$에 $\\sqrt{2}$를 곱하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "점근선 교점 $(1,2)$와 표준형 분자 $12$를 구해 대칭 직선과의 두 교점 거리를 $\\sqrt{2}|\\alpha-\\beta|$로 계산하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_325eedbee53b6d1e64cad8168c118f67651ae992b91c3c6a9639d8af6d788885",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-121",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "두 평행이동 곡선 위의 교점 좌표가 $(y_A-4)^2+(y_A-4)=y_C^2+y_C$로 같아짐을 이용해 $y_A-4=y_C$를 이끌어내는 최고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_LINE_SEGMENT_RATIO"
+        ],
+        "conditionKeys": [
+          "COND_SEGMENT_RATIO"
+        ],
+        "integrationPattern": "DEEP_COMPOSITE",
+        "sourceQid": "18",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "직선 $y=-x+k$ 위의 세 교점 식을 비교해 $y_A-4=y_C$를 얻고 $\\overline{AB}=3\\overline{BC}$와 연립한다.",
+      "decisiveStep": "$(y_A-4)^2+(y_A-4)=y_C^2+y_C$에서 양수 조건으로 $y_A-4=y_C$를 도출하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "두 평행이동 곡선 위의 교점 좌표가 $(y_A-4)^2+(y_A-4)=y_C^2+y_C$로 같아짐을 이용해 $y_A-4=y_C$를 이끌어내는 최고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c69c7db1469472bc067ae725fc58d9ccf52464b124c987eaaba20326789e9aed",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-099",
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "최댓값·최솟값과 함께 등호 성립 조건에서의 $(x,y)$ 좌표쌍까지 모두 구해 서술하도록 구성하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_CAUCHY_EQUALITY"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "19",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "19",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "코시-슈바르츠 부등식 $(2^2+(-3)^2)(x^2+y^2) \\ge (2x-3y)^2$과 등호 조건 $\\dfrac{x}{2}=\\dfrac{y}{-3}$을 연립한다.",
+      "decisiveStep": "등호 조건 $x=2t, y=-3t$를 $x^2+y^2=13$에 대입해 $t=\\pm 1$을 구하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "최댓값·최솟값과 함께 등호 성립 조건에서의 $(x,y)$ 좌표쌍까지 모두 구해 서술하도록 구성하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d5d486639656000aac345e3bf6ae7e109c761df2461eaa8e95a2b56ce0ab6521",
+      "sourceOrdinal": 20,
+      "sourceQid": "20",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-094",
+        "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "귀류법 대신 대우를 이용한 증명법을 명시해 가정과 결론의 부정 전환 및 $n=2k-1$ 대입 논리를 서술하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_CONTRAPOSITIVE"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "20",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "20",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "대우 '$n$이 홀수이면 $n^2$도 홀수이다'를 세우고 $n=2k-1$을 제곱해 $2(2k^2-2k)+1$ 꼴로 정리한다.",
+      "decisiveStep": "대우 명제를 정확히 쓰고 $n^2$이 $2(\\text{정수})+1$ 꼴임을 보이는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "귀류법 대신 대우를 이용한 증명법을 명시해 가정과 결론의 부정 전환 및 $n=2k-1$ 대입 논리를 서술하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_04885071600d14af79bca9c4e847f69eb1d1e1aac45fbf35f4a7acfa4835cedd",
+      "sourceOrdinal": 21,
+      "sourceQid": "21",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "분모와 분자의 일차항 계수가 $3, 4$로 달라 정의역과 치역의 제외값이 유리수 $\\frac{4}{3}$와 정수 $-2$로 구별되게 설계하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INVERSE_SWAP"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "21",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "21",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$y=\\dfrac{4x-1}{3x+6}$을 $x$에 대하여 정리한 뒤 $x, y$를 바꾸고, 원함수의 치역·정의역을 맞바꾼다.",
+      "decisiveStep": "역함수의 정의역과 치역이 원함수의 치역과 정의역임을 정확히 서술하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "분모와 분자의 일차항 계수가 $3, 4$로 달라 정의역과 치역의 제외값이 유리수 $\\frac{4}{3}$와 정수 $-2$로 구별되게 설계하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9e775202e26b1c20a215e88e4a0a78bfd7829e2254209604c6d6d20748de4a8c",
+      "sourceOrdinal": 22,
+      "sourceQid": "22",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-121",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "무리수 계수 대신 $\\sqrt{4x}=2\\sqrt{x}$를 사용해 깔끔한 유리수 넓이 $\\frac{25}{2}$로부터 무리방정식을 풀어 $n=4$를 구하게 하였다.",
+        "crossConceptKeys": [
+          "CC_IRRAT_GEOM_EQ"
+        ],
+        "conditionKeys": [
+          "COND_NATURAL_NUMBER"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "22",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js",
+          "sourceQid": "22",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "두 수직선 위의 선분 길이 $\\sqrt{n}, \\sqrt{n+5}$로 사다리꼴 넓이 식을 세우고 무리방정식 $\\sqrt{n}+\\sqrt{n+5}=5$를 푼다.",
+      "decisiveStep": "무리방정식 $\\sqrt{n+5}=5-\\sqrt{n}$을 제곱하여 $10\\sqrt{n}=20$을 얻고 무연근 여부를 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "무리수 계수 대신 $\\sqrt{4x}=2\\sqrt{x}$를 사용해 깔끔한 유리수 넓이 $\\frac{25}{2}$로부터 무리방정식을 풀어 $n=4$를 구하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}
