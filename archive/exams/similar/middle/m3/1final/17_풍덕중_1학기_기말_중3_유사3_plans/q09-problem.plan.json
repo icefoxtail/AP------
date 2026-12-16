@@ -1,0 +1,74 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-2/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "-6",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-6",
+        "y": "-24",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "-6"
+      ],
+      "y": [
+        "-6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "3"
+        },
+        {
+          "id": "Q",
+          "curveX": "-6"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점이 원점인 위로 볼록한 포물선이 제사사분면의 주어진 점을 지난다.",
+  "accessibilityDescription": "꼭짓점이 원점인 위로 볼록한 포물선이 제사사분면의 주어진 점을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 원점인 위로 볼록한 포물선이 제사사분면의 주어진 점을 지난다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 원점인 위로 볼록한 포물선이 제사사분면의 주어진 점을 지난다."
+  ]
+}

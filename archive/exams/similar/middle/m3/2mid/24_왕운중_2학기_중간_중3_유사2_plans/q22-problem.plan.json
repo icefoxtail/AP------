@@ -1,0 +1,86 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-4",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "-2",
+        "marker": "NONE"
+      },
+      {
+        "id": "Y",
+        "x": "0",
+        "y": "6",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "8",
+        "y": "6",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "4"
+        },
+        {
+          "id": "B",
+          "curveX": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점과 세로축과의 교점 및 원점을 이은 삼각형이다.",
+  "accessibilityDescription": "포물선의 꼭짓점과 세로축과의 교점 및 원점을 이은 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선의 꼭짓점과 세로축과의 교점 및 원점을 이은 삼각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점과 세로축과의 교점 및 원점을 이은 삼각형이다."
+  ]
+}

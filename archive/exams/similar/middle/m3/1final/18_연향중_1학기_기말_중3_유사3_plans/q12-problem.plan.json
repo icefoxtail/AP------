@@ -1,0 +1,80 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "3",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "caption": "원점에서 만나는 아래로 볼록한 두 포물선 중 첫 번째 함수의 폭이 두 번째 함수보다 좁다.",
+  "accessibilityDescription": "원점에서 만나는 아래로 볼록한 두 포물선 중 첫 번째 함수의 폭이 두 번째 함수보다 좁다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점에서 만나는 아래로 볼록한 두 포물선 중 첫 번째 함수의 폭이 두 번째 함수보다 좁다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점에서 만나는 아래로 볼록한 두 포물선 중 첫 번째 함수의 폭이 두 번째 함수보다 좁다."
+  ]
+}

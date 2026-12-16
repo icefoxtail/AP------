@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-7",
+          "6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-3",
+        "y": "-16",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-7",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "Y",
+        "x": "0",
+        "y": "-7",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "curveX": "-7"
+        },
+        {
+          "id": "B",
+          "curveX": "-3"
+        },
+        {
+          "id": "C",
+          "curveX": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "원점과 가로축의 음의 부분에 있는 교점 및 꼭짓점과 세로축과의 교점을 이은 사각형이다.",
+  "accessibilityDescription": "원점과 가로축의 음의 부분에 있는 교점 및 꼭짓점과 세로축과의 교점을 이은 사각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점과 가로축의 음의 부분에 있는 교점 및 꼭짓점과 세로축과의 교점을 이은 사각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점과 가로축의 음의 부분에 있는 교점 및 꼭짓점과 세로축과의 교점을 이은 사각형이다."
+  ]
+}

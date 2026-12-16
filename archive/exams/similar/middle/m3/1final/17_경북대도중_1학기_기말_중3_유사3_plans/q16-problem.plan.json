@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3/2",
+        "y": "19/4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "7",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "7",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "g",
+        "slope": "1",
+        "intercept": "-2",
+        "intersectionX": []
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "1"
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "-1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 위의 점과 그 아래의 직선 위의 점을 연결하는 세로 선분이다.",
+  "accessibilityDescription": "포물선 위의 점과 그 아래의 직선 위의 점을 연결하는 세로 선분이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 위의 점과 그 아래의 직선 위의 점을 연결하는 세로 선분이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선 위의 점과 그 아래의 직선 위의 점을 연결하는 세로 선분이다."
+  ]
+}

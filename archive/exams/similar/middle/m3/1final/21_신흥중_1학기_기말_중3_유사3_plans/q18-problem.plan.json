@@ -1,0 +1,101 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "0",
+          "-1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "12",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "10",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": [
+        "10",
+        "12"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "0"
+        },
+        {
+          "id": "A",
+          "curveX": "-2"
+        },
+        {
+          "id": "B",
+          "curveX": "4"
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        }
+      ]
+    }
+  },
+  "caption": "아치의 최고점과 왼쪽 및 오른쪽 두 지점의 지면으로부터의 높이를 표시하였다.",
+  "accessibilityDescription": "아치의 최고점과 왼쪽 및 오른쪽 두 지점의 지면으로부터의 높이를 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "아치의 최고점과 왼쪽 및 오른쪽 두 지점의 지면으로부터의 높이를 표시하였다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아치의 최고점과 왼쪽 및 오른쪽 두 지점의 지면으로부터의 높이를 표시하였다."
+  ]
+}

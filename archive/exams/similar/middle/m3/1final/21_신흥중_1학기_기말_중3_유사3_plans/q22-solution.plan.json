@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-2",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-3",
+        "marker": "NONE"
+      },
+      {
+        "id": "I",
+        "x": "-2",
+        "y": "5",
+        "marker": "NONE"
+      },
+      {
+        "id": "J",
+        "x": "6",
+        "y": "5",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "-1",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "-1",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "-3",
+        "-1"
+      ]
+    }
+  },
+  "caption": "꼭짓점이 제사사분면에 있으며 세로축과 음의 부분에서 만나는 아래로 볼록한 포물선이다.",
+  "accessibilityDescription": "꼭짓점이 제사사분면에 있으며 세로축과 음의 부분에서 만나는 아래로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 제사사분면에 있으며 세로축과 음의 부분에서 만나는 아래로 볼록한 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 제사사분면에 있으며 세로축과 음의 부분에서 만나는 아래로 볼록한 포물선이다."
+  ]
+}

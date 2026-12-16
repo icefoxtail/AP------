@@ -1,0 +1,120 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3/2000"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-200",
+        "y": "60",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "200",
+        "y": "60",
+        "marker": "NONE"
+      },
+      {
+        "id": "T",
+        "x": "100",
+        "y": "15",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "100",
+        "200"
+      ],
+      "y": [
+        "60"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-200"
+        },
+        {
+          "id": "B",
+          "curveX": "200"
+        },
+        {
+          "id": "C",
+          "x": "-200",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "200",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "100"
+        },
+        {
+          "id": "Q",
+          "x": "100",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "curveX": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "다리 중앙을 꼭짓점으로 하는 포물선과 양쪽 두 주탑 및 오른쪽의 수직 케이블이다.",
+  "accessibilityDescription": "다리 중앙을 꼭짓점으로 하는 포물선과 양쪽 두 주탑 및 오른쪽의 수직 케이블이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "다리 중앙을 꼭짓점으로 하는 포물선과 양쪽 두 주탑 및 오른쪽의 수직 케이블이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "다리 중앙을 꼭짓점으로 하는 포물선과 양쪽 두 주탑 및 오른쪽의 수직 케이블이다."
+  ]
+}

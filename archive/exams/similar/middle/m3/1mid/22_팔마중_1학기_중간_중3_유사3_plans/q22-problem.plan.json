@@ -1,0 +1,380 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "hiddenPointNames": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "As0",
+      "refs": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "id": "As1",
+      "refs": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "As2",
+      "refs": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "As3",
+      "refs": [
+        "A3",
+        "A0"
+      ]
+    },
+    {
+      "id": "Bs0",
+      "refs": [
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "id": "Bs1",
+      "refs": [
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "id": "Bs2",
+      "refs": [
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "id": "Bs3",
+      "refs": [
+        "B3",
+        "B0"
+      ]
+    },
+    {
+      "id": "Cs0",
+      "refs": [
+        "C0",
+        "C1"
+      ]
+    },
+    {
+      "id": "Cs1",
+      "refs": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "Cs2",
+      "refs": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "Cs3",
+      "refs": [
+        "C3",
+        "C0"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 490
+  },
+  "planeMarks": {},
+  "sourceQuote": "한 눈금의 길이가 $1$인 모눈종이 위에 수직선과",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑변이 한 직선 위에 놓인 정사각형 A, B, C의 넓이 비는 9:4:1이다.",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "caption": "밑변이 한 직선 위에 놓인 정사각형 A, B, C의 넓이 비는 9:4:1이다.",
+  "accessibilityDescription": "밑변이 한 직선 위에 놓인 정사각형 A, B, C의 넓이 비는 9:4:1이다.",
+  "newVisualInformation": [
+    "밑변이 한 직선 위에 놓인 정사각형 A, B, C의 넓이 비는 9:4:1이다."
+  ],
+  "figureRole": "problem",
+  "sourceArchiveFile": "archive/exams/similar/middle/m3/1mid/22_팔마중_1학기_중간_중3_유사3.js",
+  "sourceQid": 22,
+  "assetPath": "assets/images/22_팔마중_1학기_중간_중3_유사3/q22-problem.svg"
+}

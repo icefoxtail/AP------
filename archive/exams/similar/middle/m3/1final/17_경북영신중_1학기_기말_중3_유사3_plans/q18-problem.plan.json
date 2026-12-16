@@ -1,0 +1,94 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-5",
+        "y": "9",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2"
+      ],
+      "y": [
+        "9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-2"
+        },
+        {
+          "id": "B",
+          "curveX": "-5"
+        },
+        {
+          "id": "C",
+          "curveX": "1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "가로축에 접하는 포물선의 꼭짓점과 높이가 같은 두 점을 이은 삼각형이다.",
+  "accessibilityDescription": "가로축에 접하는 포물선의 꼭짓점과 높이가 같은 두 점을 이은 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "가로축에 접하는 포물선의 꼭짓점과 높이가 같은 두 점을 이은 삼각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축에 접하는 포물선의 꼭짓점과 높이가 같은 두 점을 이은 삼각형이다."
+  ]
+}

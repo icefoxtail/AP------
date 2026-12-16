@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-2",
+        "y": "9",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-5",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "M",
+        "x": "0",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "1"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "-2"
+        },
+        {
+          "id": "H",
+          "axis": "x",
+          "value": "-2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "axisV",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "대칭축은 가로좌표가 음수 이인 직선이며 가로축의 일에서 만나는 위로 볼록한 포물선이다.",
+  "accessibilityDescription": "대칭축은 가로좌표가 음수 이인 직선이며 가로축의 일에서 만나는 위로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "대칭축은 가로좌표가 음수 이인 직선이며 가로축의 일에서 만나는 위로 볼록한 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭축은 가로좌표가 음수 이인 직선이며 가로축의 일에서 만나는 위로 볼록한 포물선이다."
+  ]
+}

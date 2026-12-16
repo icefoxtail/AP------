@@ -1,0 +1,61 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-1",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "caption": "가로축과 만나는 두 점 사이에서 세로축의 음의 부분을 지나는 아래로 볼록한 포물선이다.",
+  "accessibilityDescription": "가로축과 만나는 두 점 사이에서 세로축의 음의 부분을 지나는 아래로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "가로축과 만나는 두 점 사이에서 세로축의 음의 부분을 지나는 아래로 볼록한 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축과 만나는 두 점 사이에서 세로축의 음의 부분을 지나는 아래로 볼록한 포물선이다."
+  ]
+}

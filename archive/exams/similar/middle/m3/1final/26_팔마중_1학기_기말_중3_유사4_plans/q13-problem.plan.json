@@ -1,0 +1,59 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-7",
+          "0",
+          "4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-7",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3/2",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3/2",
+        "y": "2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-7"
+      ]
+    }
+  },
+  "caption": "꼭짓점이 세로축 위에서 원점 아래로 일곱 칸 내려간 포물선이다.",
+  "accessibilityDescription": "꼭짓점이 세로축 위에서 원점 아래로 일곱 칸 내려간 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 세로축 위에서 원점 아래로 일곱 칸 내려간 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 세로축 위에서 원점 아래로 일곱 칸 내려간 포물선이다."
+  ]
+}

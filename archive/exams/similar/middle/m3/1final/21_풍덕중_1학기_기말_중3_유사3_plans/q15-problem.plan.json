@@ -1,0 +1,78 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "-6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-3",
+        "y": "16",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-7",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-7"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-7"
+        },
+        {
+          "id": "B",
+          "curveX": "1"
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "x": "-3",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "가로축과 만나는 두 점은 세로로 표시된 대칭축에서 같은 거리에 있다.",
+  "accessibilityDescription": "가로축과 만나는 두 점은 세로로 표시된 대칭축에서 같은 거리에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "가로축과 만나는 두 점은 세로로 표시된 대칭축에서 같은 거리에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축과 만나는 두 점은 세로로 표시된 대칭축에서 같은 거리에 있다."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-3",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "6",
+        "y": "-3",
+        "marker": "NONE"
+      },
+      {
+        "id": "I",
+        "x": "4",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "8",
+        "y": "1",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "33",
+              "-12",
+              "1"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "intersectionX": [
+          "4"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "2"
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "-3"
+        },
+        {
+          "id": "M",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "N",
+          "x": "6",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PM",
+          "from": "P",
+          "to": "M"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QN",
+          "from": "Q",
+          "to": "N"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선의 꼭짓점을 이은 선분과 가로축 사이에 직사각형이 놓여 있다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점을 이은 선분과 가로축 사이에 직사각형이 놓여 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선의 꼭짓점을 이은 선분과 가로축 사이에 직사각형이 놓여 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점을 이은 선분과 가로축 사이에 직사각형이 놓여 있다."
+  ]
+}

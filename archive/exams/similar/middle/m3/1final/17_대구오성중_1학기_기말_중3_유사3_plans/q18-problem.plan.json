@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-2",
+        "y": "9",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-5",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "Y",
+        "x": "0",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "curveX": "-2"
+        },
+        {
+          "id": "B",
+          "curveX": "-5"
+        },
+        {
+          "id": "C",
+          "curveX": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 꼭짓점과 가로축 왼쪽 교점 및 원점과 세로축 교점을 차례로 이은 사각형이다.",
+  "accessibilityDescription": "포물선의 꼭짓점과 가로축 왼쪽 교점 및 원점과 세로축 교점을 차례로 이은 사각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선의 꼭짓점과 가로축 왼쪽 교점 및 원점과 세로축 교점을 차례로 이은 사각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점과 가로축 왼쪽 교점 및 원점과 세로축 교점을 차례로 이은 사각형이다."
+  ]
+}

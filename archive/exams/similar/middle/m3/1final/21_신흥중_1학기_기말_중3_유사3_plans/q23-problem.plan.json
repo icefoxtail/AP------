@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-15",
+          "-12",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-27",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "5",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "curveX": "2"
+        },
+        {
+          "id": "A",
+          "curveX": "-1"
+        },
+        {
+          "id": "B",
+          "curveX": "5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "아래로 볼록한 포물선의 꼭짓점과 가로축과의 두 교점을 이은 삼각형이다.",
+  "accessibilityDescription": "아래로 볼록한 포물선의 꼭짓점과 가로축과의 두 교점을 이은 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "아래로 볼록한 포물선의 꼭짓점과 가로축과의 두 교점을 이은 삼각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 볼록한 포물선의 꼭짓점과 가로축과의 두 교점을 이은 삼각형이다."
+  ]
+}

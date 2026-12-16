@@ -1,0 +1,112 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "0",
+          "1/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "4",
+        "marker": "NONE"
+      },
+      {
+        "id": "R1",
+        "x": "3",
+        "y": "7",
+        "marker": "NONE"
+      },
+      {
+        "id": "T1",
+        "x": "9",
+        "y": "31",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3",
+        "y": "7",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "9"
+      ],
+      "y": [
+        "4",
+        "7"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "0"
+        },
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "curveX": "3"
+        },
+        {
+          "id": "S",
+          "x": "9",
+          "y": "0"
+        },
+        {
+          "id": "T",
+          "curveX": "9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        },
+        {
+          "id": "ST",
+          "from": "S",
+          "to": "T"
+        }
+      ]
+    }
+  },
+  "caption": "지면에서 꼭짓점까지의 높이와 오른쪽 두 지점에서의 레일 높이를 나타낸 포물선이다.",
+  "accessibilityDescription": "지면에서 꼭짓점까지의 높이와 오른쪽 두 지점에서의 레일 높이를 나타낸 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "지면에서 꼭짓점까지의 높이와 오른쪽 두 지점에서의 레일 높이를 나타낸 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지면에서 꼭짓점까지의 높이와 오른쪽 두 지점에서의 레일 높이를 나타낸 포물선이다."
+  ]
+}

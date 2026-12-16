@@ -1,0 +1,66 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3/4",
+          "-1",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1/2",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3/2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "1/2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "M",
+        "x": "1",
+        "y": "-5/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "caption": "위로 볼록한 포물선의 축이 세로축의 왼쪽에 있고 가로축과 두 점에서 만난다.",
+  "accessibilityDescription": "위로 볼록한 포물선의 축이 세로축의 왼쪽에 있고 가로축과 두 점에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "위로 볼록한 포물선의 축이 세로축의 왼쪽에 있고 가로축과 두 점에서 만난다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위로 볼록한 포물선의 축이 세로축의 왼쪽에 있고 가로축과 두 점에서 만난다."
+  ]
+}

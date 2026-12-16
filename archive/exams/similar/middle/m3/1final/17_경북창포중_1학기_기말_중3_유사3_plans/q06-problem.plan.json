@@ -1,0 +1,94 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-6",
+        "y": "18",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "6",
+        "y": "18",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "18"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "18",
+        "intersectionX": [
+          "-6",
+          "6"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "18"
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "18"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "18"
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "18"
+        }
+      ],
+      "segments": []
+    }
+  },
+  "caption": "포물선 위 점과 세로축 사이의 수평선에 중점과 오른쪽 삼등분점을 표시하였다.",
+  "accessibilityDescription": "포물선 위 점과 세로축 사이의 수평선에 중점과 오른쪽 삼등분점을 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 위 점과 세로축 사이의 수평선에 중점과 오른쪽 삼등분점을 표시하였다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선 위 점과 세로축 사이의 수평선에 중점과 오른쪽 삼등분점을 표시하였다."
+  ]
+}

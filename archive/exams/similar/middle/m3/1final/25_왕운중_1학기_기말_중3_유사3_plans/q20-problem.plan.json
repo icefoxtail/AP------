@@ -1,0 +1,104 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-12",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-16",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-4",
+        "y": "20",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "8",
+        "y": "20",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-2"
+        },
+        {
+          "id": "B",
+          "curveX": "6"
+        },
+        {
+          "id": "C",
+          "curveX": "2"
+        },
+        {
+          "id": "D",
+          "curveX": "0"
+        },
+        {
+          "id": "E",
+          "axis": "y",
+          "value": "12"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "AE",
+          "from": "A",
+          "to": "E"
+        },
+        {
+          "id": "BE",
+          "from": "B",
+          "to": "E"
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 가로축 교점 두 개와 꼭짓점을 이은 삼각형과 세로축 양의 부분에 꼭짓점을 둔 삼각형이다.",
+  "accessibilityDescription": "포물선의 가로축 교점 두 개와 꼭짓점을 이은 삼각형과 세로축 양의 부분에 꼭짓점을 둔 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선의 가로축 교점 두 개와 꼭짓점을 이은 삼각형과 세로축 양의 부분에 꼭짓점을 둔 삼각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 가로축 교점 두 개와 꼭짓점을 이은 삼각형과 세로축 양의 부분에 꼭짓점을 둔 삼각형이다."
+  ]
+}

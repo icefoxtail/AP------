@@ -1,0 +1,62 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-8",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-3",
+        "marker": "NONE"
+      },
+      {
+        "id": "A",
+        "x": "0",
+        "y": "5",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "4",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-3",
+        "5"
+      ]
+    }
+  },
+  "caption": "꼭짓점이 오른쪽 두 칸 아래 세 칸에 있고 세로축의 오를 지나는 포물선이다.",
+  "accessibilityDescription": "꼭짓점이 오른쪽 두 칸 아래 세 칸에 있고 세로축의 오를 지나는 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 오른쪽 두 칸 아래 세 칸에 있고 세로축의 오를 지나는 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 오른쪽 두 칸 아래 세 칸에 있고 세로축의 오를 지나는 포물선이다."
+  ]
+}

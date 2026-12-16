@@ -1,0 +1,119 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-4/3",
+        "y": "8/9",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4/3",
+        "y": "8/9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "4/3"
+        },
+        {
+          "id": "B",
+          "curveX": "-4/3"
+        },
+        {
+          "id": "C",
+          "x": "-4/3",
+          "y": "-16/9"
+        },
+        {
+          "id": "D",
+          "x": "4/3",
+          "y": "-16/9"
+        },
+        {
+          "id": "E",
+          "x": "4/3",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "원점을 공통 꼭짓점으로 하는 두 포물선에 걸쳐 있는 정사각형과 오른쪽 변이 가로축과 만나는 점이다.",
+  "accessibilityDescription": "원점을 공통 꼭짓점으로 하는 두 포물선에 걸쳐 있는 정사각형과 오른쪽 변이 가로축과 만나는 점이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점을 공통 꼭짓점으로 하는 두 포물선에 걸쳐 있는 정사각형과 오른쪽 변이 가로축과 만나는 점이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점을 공통 꼭짓점으로 하는 두 포물선에 걸쳐 있는 정사각형과 오른쪽 변이 가로축과 만나는 점이다."
+  ]
+}

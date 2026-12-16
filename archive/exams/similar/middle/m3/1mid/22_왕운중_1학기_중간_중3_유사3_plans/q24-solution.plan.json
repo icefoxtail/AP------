@@ -1,0 +1,50 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 4.47213595499958,
+        "depth": 3.872983346207417
+      },
+      "height": 6.928203230275509,
+      "names": "ABCDE"
+    },
+    {
+      "id": "s2",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 1.4907119849998598,
+        "depth": 1.2909944487358056
+      },
+      "height": 2.309401076758503,
+      "names": "FGHIK"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true,
+      "label": "3h"
+    },
+    {
+      "solid": "s2",
+      "height": true,
+      "label": "h"
+    }
+  ],
+  "caption": "원래 사각뿔과 높이가 그 1/3인 닮은 작은 사각뿔의 비교.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "밑면 가로 √20, 세로 √15, 높이 √48, 작은 뿔 높이는 전체의 1/3",
+      "mappedTo": "solids"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 사각뿔의 밑면과 높이"
+  ]
+}

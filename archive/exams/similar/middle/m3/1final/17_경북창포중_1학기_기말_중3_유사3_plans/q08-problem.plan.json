@@ -1,0 +1,103 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "1",
+        "y": "1/4",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "9/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "9/4"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1/4"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "1/4"
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "9/4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "제일사분면의 정사각형의 왼쪽 아래와 오른쪽 위의 꼭짓점이 포물선 위에 있다.",
+  "accessibilityDescription": "제일사분면의 정사각형의 왼쪽 아래와 오른쪽 위의 꼭짓점이 포물선 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "제일사분면의 정사각형의 왼쪽 아래와 오른쪽 위의 꼭짓점이 포물선 위에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제일사분면의 정사각형의 왼쪽 아래와 오른쪽 위의 꼭짓점이 포물선 위에 있다."
+  ]
+}

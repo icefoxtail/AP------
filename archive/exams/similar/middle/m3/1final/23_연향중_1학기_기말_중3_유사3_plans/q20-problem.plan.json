@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "4",
+          "1/2"
+        ],
+        "domain": [
+          "-9",
+          "1"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-4",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "9"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "-6"
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "-6"
+        },
+        {
+          "id": "D",
+          "x": "8",
+          "y": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "세로축 위에서 만나는 두 포물선의 교점과 두 꼭짓점 등을 이은 사각형이다.",
+  "accessibilityDescription": "세로축 위에서 만나는 두 포물선의 교점과 두 꼭짓점 등을 이은 사각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "세로축 위에서 만나는 두 포물선의 교점과 두 꼭짓점 등을 이은 사각형이다.",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세로축 위에서 만나는 두 포물선의 교점과 두 꼭짓점 등을 이은 사각형이다."
+  ]
+}
