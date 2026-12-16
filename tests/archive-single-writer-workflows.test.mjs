@@ -10,6 +10,7 @@ import { classifyRegistrationFailure, issueBody, shouldTriage } from '../tools/c
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const workflow = name => fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8');
+const preview = workflow('archive-meta-preview.yml');
 const writer = workflow('archive-main-auto-meta.yml');
 const pages = workflow('archive-pages-release.yml');
 const problemBankMeta = workflow('problem-bank-meta.yml');
@@ -116,7 +117,7 @@ test('only the serialized post-publication writer persists shared outputs, using
   assert.doesNotMatch(requeue, /steps\.persist_required|workflow_run/);
   assert.match(requeue, /gh workflow run archive-main-auto-meta\.yml --ref main/);
   assert.doesNotMatch(step(register, /^        id: prepare$/m), /persist_required/);
-  assert.doesNotMatch(job(writer, 'test'), /--race-fetch-scope|--regenerate/);
+  assert.doesNotMatch(job(preview, 'test'), /--race-fetch-scope|--regenerate/);
   assert.match(register.split('    steps:')[0], /timeout-minutes: 345/);
   assert.match(step(register, /^        id: persist$/m), /timeout-minutes: 170/);
   // The reviewed inbox lane may run 120 minutes; its enclosing prepare step must outlast it.
@@ -134,7 +135,7 @@ test('only the serialized post-publication writer persists shared outputs, using
 
 test('PR validation jobs do not retain checkout credentials or inherit the main writer permission', () => {
   assert.match(writer, /^permissions:\n  contents: read\njobs:/m);
-  const pr = job(writer, 'test');
+  const pr = job(preview, 'test');
   assert.match(pr, /if: github\.event_name == 'pull_request'/);
   for (const [name, text] of [['writer fixtures', pr],
     ['QID9 validation', workflow('auto-register-approved-qid9.yml')]]) {
@@ -446,4 +447,17 @@ test('actual Pages context refuses missing, malformed or unavailable workflow SH
     assert.equal(f.read('output'), '');
     assert.equal(f.read('context-evidence/context.txt'), '');
   }
+});
+
+test('PR validation and main diagnostics have disjoint triggers before queue admission', () => {
+  assert.doesNotMatch(writer, /^  pull_request:/m);
+  assert.match(preview, /^  pull_request:\n    branches: \[main\]/m);
+  assert.match(preview, /archive\/data\/item-4slot\/\*\*/);
+  assert.match(preview, /node tools\/4slot\/build-4slot-runtime/);
+  assert.match(preview, /group: archive-meta-preview-pr-.*pull_request.number/);
+  assert.doesNotMatch(preview, /: write|workflow_run:|workflow_dispatch:|schedule:/);
+  assert.match(assistant, /workflows: \[Archive Main Auto Metadata, Archive Pages Release\]\n    types: \[completed\]\n    branches: \[main\]/);
+  assert.doesNotMatch(assistant, /^concurrency:/m);
+  assert.match(assistant, /diagnose:\n.*\n    concurrency:\n      group: archive-registration-assistant-main\n      queue: max/);
+  assert.match(assistant, /conclusion != 'skipped'.*event != 'pull_request'/);
 });

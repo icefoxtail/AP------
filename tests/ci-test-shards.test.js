@@ -219,7 +219,7 @@ test('ci.yml: the `test` check keeps its name, aggregates every shard, and shard
   const aggregateJob = job('test');
   assert.doesNotMatch(aggregateJob, /\n    name:/, 'the check name is the job id `test`');
   assert.match(aggregateJob, /needs: \[plan, test-shards\]/);
-  assert.match(aggregateJob, /if: \$\{\{ always\(\) && needs\.plan\.outputs\.run == 'true' \}\}/);
+  assert.match(aggregateJob, /if: \$\{\{ always\(\) && \(github\.event_name != 'pull_request' \|\| !cancelled\(\)\) && needs\.plan\.outputs\.run == 'true' \}\}/);
   assert.match(aggregateJob, /--shards-result "\$SHARDS_RESULT"/);
   assert.match(aggregateJob, /SHARDS_RESULT: \$\{\{ needs\.test-shards\.result \}\}/);
   const shards = job('test-shards');
