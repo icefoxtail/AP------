@@ -1,0 +1,34 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE_FRUSTUM",
+      "radius": 11,
+      "height": 8,
+      "axis": true,
+      "topRadius": 4
+    }
+  ],
+  "dims": [
+    {
+      "height": true
+    },
+    {
+      "radius": "bottom"
+    }
+  ],
+  "section": {
+    "kind": "AXIAL"
+  },
+  "caption": "회전축을 포함한 단면과 밑면 반지름",
+  "sourceConditions": [
+    "작은 밑면의 반지름이 4 cm이고 큰 밑면의 반지름이 이보다 7 cm 길며 높이가 8 cm인 원뿔대를 회전축을 포함하는 평면으로 잘랐다. 단면의 넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "큰 반지름은 4+7=11(cm)이다. 단면은 두 평행변이 8 cm와 22 cm인 사다리꼴이므로 (8+22)×8÷2=120(cm²)이다. 따라서 정답은 120 cm²입니다."
+  ],
+  "solidCaption": {
+    "text": "작은 밑면의 반지름 4 cm"
+  }
+}

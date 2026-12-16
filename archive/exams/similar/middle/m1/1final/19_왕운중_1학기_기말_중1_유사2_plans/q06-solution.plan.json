@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "3/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "requiredPoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        20
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        8,
+        20
+      ],
+      "y": [
+        12,
+        30
+      ]
+    },
+    "axisTitles": {
+      "x": "시간",
+      "y": "물의 양"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "8",
+          "y": "12"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "시간(분)에 따른 물의 양(L)",
+  "accessibilityDescription": "시간(분)에 따른 물의 양(L)",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "빈 수조에 일정한 속도로 물을 채운다. 시간(분)과 물의 양(L)의 그래프는 (0, 0)과 (8, 12)를 지나는 직선이다. 20분 뒤 물의 양은 몇 L인가?",
+      "mappedTo": "graphPlan"
+    },
+    {
+      "id": "logic",
+      "condition": "8분에 12 L씩 들어오므로 1분에 12÷8=1.5 L가 들어온다. 20분 뒤에는 1.5×20=30 L이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "시간(분)에 따른 물의 양(L)"
+  ],
+  "sourceQuote": "빈 수조에 일정한 속도로 물을 채운다. 시간(분)과 물의 양(L)의 그래프는 (0, 0)과 (8, 12)를 지나는 직선이다. 20분 뒤 물의 양은 몇 L인가?"
+}

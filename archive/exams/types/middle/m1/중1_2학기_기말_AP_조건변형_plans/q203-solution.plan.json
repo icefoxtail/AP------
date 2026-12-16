@@ -1,0 +1,72 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 8,
+              "depth": 8
+            },
+            "height": 8,
+            "names": "........"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#b1"
+            ]
+          }
+        ],
+        "highlights": [
+          {
+            "face": "top",
+            "fill": "LIGHT"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "뚫은 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 8,
+            "baseFill": "WARM"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "같은 높이의 입체에서 빼는 원기둥",
+  "sourceConditions": [
+    "한 변이 8 cm인 정육면체를 한 면의 중심에서 반대쪽 면까지 수직으로 뚫었다. 구멍은 반지름 2 cm인 원기둥이다. 남은 부피를 구하시오."
+  ],
+  "newVisualInformation": [
+    "정육면체 부피는 512 cm³이고 구멍은 4π×8=32π cm³이므로 뺀다. 따라서 정답은 (512−32π) cm³입니다."
+  ]
+}

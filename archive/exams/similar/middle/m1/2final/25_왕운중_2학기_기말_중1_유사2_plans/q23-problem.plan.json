@@ -1,0 +1,118 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "삼각뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "POLYGON",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  15
+                ]
+              ]
+            },
+            "height": 12,
+            "names": "...."
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#b1"
+            ]
+          },
+          {
+            "edge": [
+              "#b0",
+              "#b2"
+            ]
+          },
+          {
+            "height": true
+          }
+        ],
+        "highlights": []
+      }
+    },
+    {
+      "caption": {
+        "text": "삼각기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "POLYGON",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            "height": 8,
+            "names": "......"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#b1"
+            ],
+            "label": "x"
+          },
+          {
+            "edge": [
+              "#b0",
+              "#b2"
+            ]
+          },
+          {
+            "edge": [
+              "#b0",
+              "#t0"
+            ]
+          }
+        ],
+        "highlights": []
+      }
+    }
+  ],
+  "caption": "물을 옮기기 전 두 물 덩어리의 모양",
+  "sourceConditions": [
+    "기울인 두 그릇의 물은 각각 삼각뿔과 삼각기둥 모양이다. 삼각뿔의 밑면은 두 직각변이 12 cm, 15 cm인 직각삼각형이고 높이는 12 cm이다. 삼각기둥의 밑면은 두 직각변이 6 cm, x cm인 직각삼각형이고 기둥 높이는 8 cm이다. 첫 그릇의 물 36 cm³를 둘째로 옮기면 양이 같아진다. 옮기기 전의 x를 구하는 과정을 서술하시오."
+  ],
+  "newVisualInformation": [
+    "물을 옮기기 전 두 물 덩어리의 모양"
+  ]
+}

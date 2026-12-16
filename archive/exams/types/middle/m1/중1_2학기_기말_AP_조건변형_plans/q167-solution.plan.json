@@ -1,0 +1,43 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 6,
+      "height": 5,
+      "baseFill": {
+        "face": "TOP",
+        "fill": "LIGHT"
+      }
+    },
+    {
+      "kind": "CYLINDER",
+      "radius": 6,
+      "height": 5,
+      "baseFill": {
+        "face": "BOTTOM",
+        "fill": "LIGHT"
+      }
+    },
+    {
+      "kind": "CYLINDER",
+      "radius": 6,
+      "height": 5,
+      "baseFill": {
+        "face": "BOTTOM",
+        "fill": "LIGHT"
+      }
+    }
+  ],
+  "solidCaption": {
+    "text": "세 조각의 분리 예시"
+  },
+  "caption": "세 조각에서 마주 보는 절단면",
+  "sourceConditions": [
+    "반지름 6 cm인 원기둥을 회전축에 수직인 평면 두 개로 잘라 세 조각으로 나눴다. 새로 생긴 모든 절단면의 넓이의 합을 구하시오."
+  ],
+  "newVisualInformation": [
+    "한 번 자를 때마다 반지름 6 cm인 원 두 개가 생긴다. 네 개의 합은 4×36π=144π(cm²)이다. 따라서 정답은 144π cm²입니다."
+  ]
+}

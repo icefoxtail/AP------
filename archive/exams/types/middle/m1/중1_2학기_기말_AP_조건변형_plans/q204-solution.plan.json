@@ -1,0 +1,69 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 12,
+              "depth": 12
+            },
+            "height": 12,
+            "names": "........"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#b1"
+            ]
+          }
+        ],
+        "highlights": [
+          {
+            "face": "top",
+            "fill": "LIGHT"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "구멍 높이 12 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 12,
+            "baseFill": "WARM"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "같은 높이의 입체에서 빼는 원기둥",
+  "sourceConditions": [
+    "모든 모서리 길이의 합이 144 cm인 정육면체를 한 면의 중심에서 반대쪽 면까지 수직으로 뚫었다. 구멍은 반지름 3 cm인 원기둥이다. 남은 부피를 구하시오."
+  ],
+  "newVisualInformation": [
+    "모서리가 12개이므로 한 변은 144÷12=12(cm)이다. 정육면체 부피는 1728 cm³이고 구멍은 9π×12=108π cm³이므로 뺀다. 따라서 정답은 (1728−108π) cm³입니다."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "14"
+        ]
+      },
+      {
+        "coefficients": [
+          "34",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "6",
+        "y": "14"
+      },
+      {
+        "x": "10",
+        "y": "14"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 6,
+        "y": 14
+      },
+      {
+        "id": "B",
+        "x": 10,
+        "y": 14
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        16
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        6,
+        10,
+        16
+      ],
+      "y": [
+        2,
+        14
+      ]
+    },
+    "axisTitles": {
+      "x": "시간",
+      "y": "높이"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "3/4"
+    }
+  },
+  "figureRole": "problem",
+  "caption": "시간(초)에 따른 승강대의 높이(m)",
+  "accessibilityDescription": "시간(초)에 따른 승강대의 높이(m)",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "승강대의 시간(초)과 높이(m)를 나타낸 그래프는 (0, 2), (6, 14), (10, 14), (16, 2)를 차례로 선분으로 이은 모양이 16초마다 반복된다. 옳지 않은 설명은?",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "시간(초)에 따른 승강대의 높이(m)"
+  ],
+  "sourceQuote": "승강대의 시간(초)과 높이(m)를 나타낸 그래프는 (0, 2), (6, 14), (10, 14), (16, 2)를 차례로 선분으로 이은 모양이 16초마다 반복된다. 옳지 않은 설명은?"
+}

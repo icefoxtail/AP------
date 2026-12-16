@@ -1,0 +1,62 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 10,
+            "height": 6,
+            "baseFill": true
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "뚫은 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 5,
+            "height": 6,
+            "baseFill": "WARM"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "같은 높이의 입체에서 빼는 원기둥",
+  "sourceConditions": [
+    "밑면 반지름 10 cm, 뚫기 전 부피가 600π cm³인 원기둥을 축을 따라 반지름 5 cm인 원기둥 모양으로 관통시켰다. 남은 부피를 구하시오."
+  ],
+  "newVisualInformation": [
+    "높이는 600π÷(100π)=6(cm)이다. 밑넓이 차는 75π cm²이다. 높이 6 cm를 곱하면 450π cm³이다."
+  ]
+}

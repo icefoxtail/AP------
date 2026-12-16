@@ -1,0 +1,39 @@
+{
+ "capability": "stat-chart-figure-v1",
+ "chart": {
+  "kind": "FREQUENCY_POLYGON",
+  "boundaries": [
+   "0",
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "series": [
+   {
+    "frequencies": [
+     3,
+     8,
+     5,
+     2
+    ]
+   }
+  ],
+  "grid": true,
+  "showValues": true,
+  "xTitle": "기록",
+  "yTitle": "도수"
+ },
+ "caption": "알려진 계급의 도수분포다각형",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "도수분포다각형의 네 계급값은 5, 15, 25, 35이고 도수는 차례로 3, 8, 5, 2이다. 최고점의 가로좌표를 구하시오.",
+   "mappedTo": "chart.series"
+  }
+ ],
+ "newVisualInformation": [
+  "알려진 계급의 도수분포다각형에서 계급별 도수를 같은 눈금으로 비교한다."
+ ],
+ "sourceQuote": "도수분포다각형의 네 계급값은 5, 15, 25, 35이고 도수는 차례로 3, 8, 5, 2이다. 최고점의 가로좌표를 구하시오."
+}

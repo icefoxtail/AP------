@@ -1,0 +1,66 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 2,
+            "height": 18,
+            "id": "s1",
+            "orientation": "APEX_DOWN"
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s1",
+            "radius": "top"
+          },
+          {
+            "solid": "s1",
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원기둥 수위 6 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 10
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "3/5",
+          "fill": "BOTTOM"
+        }
+      }
+    }
+  ],
+  "caption": "옮긴 물의 높이 비교",
+  "sourceConditions": [
+    "밑면 반지름 2 cm, 높이 18 cm인 원뿔 용기에 가득 찬 물을 같은 반지름의 충분히 높은 원기둥에 옮긴다. 물의 높이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "물의 부피는 4π×18÷3=24π cm³이다. 같은 밑넓이 4π cm²로 나누면 6 cm이다."
+  ]
+}

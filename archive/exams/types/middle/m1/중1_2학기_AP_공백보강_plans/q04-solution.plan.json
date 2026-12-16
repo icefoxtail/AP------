@@ -1,0 +1,193 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "105579",
+              "denominator": "9638"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-105579",
+              "denominator": "9638"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P",
+    "Q",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "m",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      },
+      {
+        "id": "n",
+        "count": 2,
+        "segments": [
+          "sAP",
+          "sBP"
+        ]
+      }
+    ]
+  },
+  "caption": "양 끝점에서 같은 거리에 있는 점과 선분의 중점",
+  "accessibilityDescription": "양 끝점에서 같은 거리에 있는 점과 선분의 중점",
+  "figureRole": "solution",
+  "sourceQuote": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "A와 B를 중심으로 같은 반지름의 두 원을 그려 두 교점 P, Q를 얻었다. 직선 PQ와 선분 AB의 교점이 M이다. AM=2x+1, BM=13일 때 x는?",
+      "mappedTo": "mathPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "양 끝점에서 같은 거리에 있는 점과 선분의 중점"
+  ]
+}

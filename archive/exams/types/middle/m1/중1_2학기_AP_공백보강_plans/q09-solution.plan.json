@@ -1,0 +1,231 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "87",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "29",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "87",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-29",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "Q",
+    "R",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sQB",
+      "refs": [
+        "Q",
+        "B"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sPR",
+      "refs": [
+        "P",
+        "R"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sQR",
+      "refs": [
+        "Q",
+        "R"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOR",
+      "refs": [
+        "O",
+        "R"
+      ],
+      "dashed": false
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "m",
+        "count": 1,
+        "segments": [
+          "sOP",
+          "sOQ"
+        ]
+      },
+      {
+        "id": "n",
+        "count": 2,
+        "segments": [
+          "sPR",
+          "sQR"
+        ]
+      }
+    ]
+  },
+  "caption": "두 쌍의 같은 길이와 공통인 변으로 삼각형의 합동을 확인하는 그림",
+  "accessibilityDescription": "두 쌍의 같은 길이와 공통인 변으로 삼각형의 합동을 확인하는 그림",
+  "figureRole": "solution",
+  "sourceQuote": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "∠AOB의 두 변 위에 OP=OQ가 되도록 P, Q를 잡고 내부에 R을 찍었다. OR이 각의 이등분선임을 SSS 합동으로 보이려 한다. PR=3x−2, QR=x+8일 때 필요한 x의 값은?",
+      "mappedTo": "mathPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 쌍의 같은 길이와 공통인 변으로 삼각형의 합동을 확인하는 그림"
+  ]
+}

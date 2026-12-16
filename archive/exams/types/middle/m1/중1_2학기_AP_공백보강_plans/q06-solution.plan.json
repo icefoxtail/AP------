@@ -1,0 +1,236 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "23412",
+              "denominator": "2255"
+            },
+            {
+              "kind": "rational",
+              "numerator": "41911",
+              "denominator": "5357"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "23412",
+              "denominator": "2255"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-41911",
+              "denominator": "5357"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "46824",
+              "denominator": "2255"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "81263",
+              "denominator": "5398"
+            },
+            {
+              "kind": "rational",
+              "numerator": "71945",
+              "denominator": "6342"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "81263",
+              "denominator": "5398"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-71945",
+              "denominator": "6342"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "Q",
+    "R",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sQB",
+      "refs": [
+        "Q",
+        "B"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "sPR",
+      "refs": [
+        "P",
+        "R"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sQR",
+      "refs": [
+        "Q",
+        "R"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOR",
+      "refs": [
+        "O",
+        "R"
+      ],
+      "dashed": false
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "m",
+        "count": 1,
+        "segments": [
+          "sOP",
+          "sOQ"
+        ]
+      },
+      {
+        "id": "n",
+        "count": 2,
+        "segments": [
+          "sPR",
+          "sQR"
+        ]
+      }
+    ]
+  },
+  "caption": "두 쌍의 같은 길이와 공통인 변으로 삼각형의 합동을 확인하는 그림",
+  "accessibilityDescription": "두 쌍의 같은 길이와 공통인 변으로 삼각형의 합동을 확인하는 그림",
+  "figureRole": "solution",
+  "sourceQuote": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "∠AOB=74°이다. OA와 OB 위에 OP=OQ가 되도록 각각 P와 Q를 잡았다. P와 Q를 중심으로 같은 반지름의 원을 그려 각 내부의 교점 R을 얻었다. ∠AOR의 크기는?",
+      "mappedTo": "mathPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 쌍의 같은 길이와 공통인 변으로 삼각형의 합동을 확인하는 그림"
+  ]
+}

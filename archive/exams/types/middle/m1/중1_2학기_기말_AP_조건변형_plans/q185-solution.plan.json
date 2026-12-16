@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "두 원뿔의 높이 각 12 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 12,
+            "id": "s1",
+            "orientation": "APEX_DOWN"
+          },
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 12,
+            "id": "s2",
+            "orientation": "APEX_DOWN"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원기둥 수위 8 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 12
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "2/3",
+          "fill": "BOTTOM"
+        }
+      }
+    }
+  ],
+  "caption": "옮긴 물의 높이 비교",
+  "sourceConditions": [
+    "반지름 4 cm인 원기둥에 물이 8 cm 높이로 있다. 이 물로 밑면 반지름이 같은 원뿔 용기 두 개를 가득 채웠다. 두 용기는 합동이다. 각 원뿔의 높이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "물의 절반은 같은 밑면의 기둥 높이 4 cm에 해당한다. 원뿔 높이는 그 세 배인 12 cm이다."
+  ]
+}

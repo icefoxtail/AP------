@@ -1,0 +1,38 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "HEMISPHERE",
+      "radius": 3,
+      "id": "s1",
+      "orientation": "APEX_DOWN"
+    },
+    {
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 9,
+      "id": "s2",
+      "on": "s1"
+    },
+    {
+      "kind": "HEMISPHERE",
+      "radius": 3,
+      "id": "s3",
+      "on": "s2"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "밑면에 반구를 맞붙인 입체",
+  "sourceConditions": [
+    "원기둥의 양 끝에 반지름 3 cm인 반구를 하나씩 평평한 면끼리 빈틈없이 맞붙였더니 전체 겉넓이가 90π cm²가 되었다. 원기둥의 밑면 반지름도 3 cm이다. 입체의 축 방향 전체 길이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "밑면에 반구를 맞붙인 입체"
+  ]
+}

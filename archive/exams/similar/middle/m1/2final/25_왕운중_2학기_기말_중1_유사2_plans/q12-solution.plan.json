@@ -1,0 +1,74 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄱ"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 4,
+            "baseFill": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄴ"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "net": {
+          "kind": "CYLINDER",
+          "radius": 2,
+          "height": 4,
+          "dims": [
+            {
+              "part": "rect-height"
+            }
+          ],
+          "excluded": [
+            "top"
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄷ"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "net": {
+          "kind": "CYLINDER",
+          "radius": 2,
+          "height": 4,
+          "dims": [
+            {
+              "part": "rect-height"
+            }
+          ],
+          "excluded": [
+            "top",
+            "bottom"
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "세 경우의 노출 면 비교",
+  "sourceConditions": [
+    "반지름 2 cm, 높이 4 cm인 원기둥이 있다. ㄱ은 그대로 둔 것, ㄴ은 윗면에 같은 반지름의 반구 한 개를 평평한 면끼리 붙인 것, ㄷ은 양 끝에 같은 방식으로 반구를 하나씩 붙인 것이다. 겉넓이가 작은 것부터 나열한 것은?"
+  ],
+  "newVisualInformation": [
+    "원기둥의 겉넓이는 16π+8π=24π(cm²)이다. 반구 하나를 붙일 때마다 4π cm²가 가려지고 8π cm²가 드러난다. 따라서 각각 24π, 28π, 32π cm² 순이다."
+  ]
+}

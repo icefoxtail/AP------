@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "4",
+        "y": "2"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "B",
+        "x": 4,
+        "y": 2
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        9
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "시간",
+      "y": "속력"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1"
+    },
+    "coordinateBand": {
+      "hide": [
+        "B"
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "4": "b"
+      },
+      "y": {
+        "2": "v"
+      }
+    }
+  },
+  "figureRole": "solution",
+  "caption": "시각 b부터 속력이 v로 일정해지는 예시",
+  "accessibilityDescription": "시각 b부터 속력이 v로 일정해지는 예시",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "자전거가 달리다가 속력을 계속 줄인 다음 멈추지 않고 일정한 속력으로 달렸다. 가로축을 시간, 세로축을 속력으로 한 그래프의 모양은?",
+      "mappedTo": "graphPlan"
+    },
+    {
+      "id": "logic",
+      "condition": "속력이 줄면 그래프는 오른쪽 아래로 향한다. 이후 양수인 속력이 유지되므로 가로축보다 위에서 수평이 된다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "속력을 줄인 뒤에도 자전거는 계속 달린다."
+  ],
+  "sourceQuote": "자전거가 달리다가 속력을 계속 줄인 다음 멈추지 않고 일정한 속력으로 달렸다. 가로축을 시간, 세로축을 속력으로 한 그래프의 모양은?"
+}

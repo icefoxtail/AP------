@@ -1,0 +1,60 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 8
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "도려낸 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 8
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "같은 높이의 원기둥과 원뿔",
+  "sourceConditions": [
+    "직사각형 ABCD에서 AB=6 cm, BC=8 cm이다. 변 CD의 중점 M을 잡고 삼각형 ADM을 도려낸다. 남은 부분을 직선 AD 둘레로 한 바퀴 돌린다. 원래 직사각형과 도려낸 삼각형이 각각 만드는 입체의 이름을 쓰고 남은 회전체의 부피를 구하는 과정을 서술하시오."
+  ],
+  "newVisualInformation": [
+    "직사각형은 반지름 6 cm, 높이 8 cm인 원기둥을 만든다. DM=3 cm이므로 삼각형은 반지름 3 cm, 높이 8 cm인 원뿔을 만든다. 두 부피의 차는 36π×8−9π×8÷3=264π(cm³)이다."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 5,
+      "height": 6,
+      "id": "s1"
+    },
+    {
+      "kind": "HEMISPHERE",
+      "radius": 2,
+      "id": "s2"
+    },
+    {
+      "kind": "HEMISPHERE",
+      "radius": 2,
+      "id": "s3",
+      "orientation": "APEX_DOWN"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s1",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "solidCaption": {
+    "text": "붙이기 전의 각 부분"
+  },
+  "caption": "원기둥과 반구의 분리도",
+  "sourceConditions": [
+    "반지름 5 cm, 높이 6 cm인 원기둥의 양 밑면 중앙에 반지름 2 cm인 반구를 한 개씩 평평한 면끼리 붙였다. 겉넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "원기둥과 반구의 분리도"
+  ]
+}

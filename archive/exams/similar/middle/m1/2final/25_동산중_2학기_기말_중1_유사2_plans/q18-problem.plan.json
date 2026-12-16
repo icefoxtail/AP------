@@ -1,0 +1,44 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "0",
+            "showValue": false
+          },
+          {
+            "id": "B",
+            "value": "1",
+            "showValue": false
+          },
+          {
+            "id": "C",
+            "value": "2",
+            "showValue": false
+          }
+        ],
+        "label": "시간"
+      }
+    ]
+  },
+  "caption": "A에서 B까지 감속하고 B에서 C까지 일정한 속력으로 달린다.",
+  "accessibilityDescription": "A에서 B까지 감속하고 B에서 C까지 일정한 속력으로 달린다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "자전거가 달리다가 속력을 계속 줄인 다음 멈추지 않고 일정한 속력으로 달렸다. 가로축을 시간, 세로축을 속력으로 한 그래프의 모양은?",
+      "mappedTo": "numberLine"
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 B까지 감속하고 B에서 C까지 일정한 속력으로 달린다."
+  ],
+  "numberLineCaption": {
+    "text": "감속 구간과 등속 구간"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CYLINDER",
+    "radius": 4,
+    "height": 10,
+    "dims": [
+      {
+        "part": "rect-width"
+      },
+      {
+        "part": "rect-height"
+      }
+    ],
+    "excluded": [
+      "bottom",
+      "top"
+    ]
+  },
+  "caption": "반구로 가려진 밑면은 점선으로 표시",
+  "sourceConditions": [
+    "반지름 4 cm이고 높이가 10 cm인 원기둥의 양 끝에 같은 반지름의 반구를 하나씩 평평한 면끼리 맞붙였다. 완성된 입체의 겉넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "원기둥의 옆면 8π×10=80π(cm²)에 구의 겉넓이 4π×4²=64π(cm²)를 더한다. 따라서 정답은 144π cm²입니다."
+  ]
+}

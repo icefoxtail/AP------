@@ -1,0 +1,96 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "42",
+      "0"
+    ],
+    "denominator": [
+      "0",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      12
+    ],
+    "viewport": [
+      -2,
+      12,
+      -2,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        6
+      ],
+      "y": []
+    },
+    "formulaLabel": "y=42/x",
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "1/2",
+          "intercept": "0"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "curveX": "6",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "axis": "y",
+          "value": "7"
+        },
+        {
+          "id": "B",
+          "axis": "y",
+          "value": "3"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "P",
+            "Q",
+            "B"
+          ]
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "가로가 6이고 넓이가 24인 직사각형의 두 꼭짓점 P와 Q",
+  "accessibilityDescription": "가로가 6이고 넓이가 24인 직사각형의 두 꼭짓점 P와 Q",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?",
+      "mappedTo": "graphPlan"
+    },
+    {
+      "id": "logic",
+      "condition": "가로가 6이므로 세로 PQ는 24÷6=4이다. Q의 높이는 6÷2=3이고 P의 높이는 3+4=7이다. P의 두 좌표의 곱은 a이므로 a=6×7=42이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 점 P와 Q의 높이 차를 세로로 하는 직사각형"
+  ],
+  "sourceQuote": "x좌표가 모두 6인 두 점 P, Q가 각각 y=a/x, y=x/2 위에 있다. P가 Q보다 위에 있다. 두 점에서 y축으로 수선을 그어 만든 직사각형의 넓이가 24일 때 a의 값은?"
+}

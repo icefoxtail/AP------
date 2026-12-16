@@ -1,0 +1,230 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-26521985",
+              "denominator": "9716736"
+            },
+            {
+              "kind": "rational",
+              "numerator": "42010241",
+              "denominator": "7176986"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "23934407",
+              "denominator": "9958957"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-51092133",
+              "denominator": "9913289"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "m1an0",
+        "refs": [
+          "O",
+          "A",
+          "B"
+        ],
+        "value": 48,
+        "label": "48",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "m1an1",
+        "refs": [
+          "O",
+          "B",
+          "A"
+        ],
+        "value": 67,
+        "label": "67",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "m1an2",
+        "refs": [
+          "O",
+          "C",
+          "D"
+        ],
+        "value": 38,
+        "label": "38",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "m1an3",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 65,
+        "label": "65",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "m1an4",
+        "refs": [
+          "C",
+          "O",
+          "D"
+        ],
+        "value": 65,
+        "label": "65",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "교점의 두 맞꼭지각과 두 삼각형의 내각.",
+  "accessibilityDescription": "교점의 두 맞꼭지각과 두 삼각형의 내각.",
+  "hiddenPointNames": [
+    "O"
+  ],
+  "hiddenPointStyle": "NONE"
+}

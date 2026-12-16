@@ -1,0 +1,28 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 5,
+      "height": 10,
+      "axis": true
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    }
+  ],
+  "section": {
+    "kind": "LEVEL",
+    "at": "1/2"
+  },
+  "caption": "회전축과 수직인 원 단면",
+  "sourceConditions": [
+    "원기둥을 회전축에 수직인 평면으로 잘랐더니 단면의 반원호 길이가 5π cm이다. 밑면의 넓이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "단면 둘레는 5π×2=10π(cm)이다. 단면 반지름은 5 cm이다. 밑면도 같은 원이므로 5²π cm²이다. 따라서 정답은 25π cm²입니다."
+  ]
+}

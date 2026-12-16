@@ -1,0 +1,110 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "60"
+        ]
+      },
+      {
+        "coefficients": [
+          "240"
+        ]
+      },
+      {
+        "coefficients": [
+          "-320",
+          "80"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "4",
+        "y": "240"
+      },
+      {
+        "x": "7",
+        "y": "240"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": 4,
+        "y": 240
+      },
+      {
+        "id": "N",
+        "x": 7,
+        "y": 240
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        10
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        4,
+        7,
+        10
+      ],
+      "y": [
+        240,
+        400,
+        480
+      ]
+    },
+    "axisTitles": {
+      "x": "시간",
+      "y": "거리"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/60"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "400"
+        }
+      ],
+      "segments": [
+        {
+          "id": "trace",
+          "dashed": true,
+          "from": "O",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "실선은 A, 점선은 B의 이동 거리(m)이며 시간은 분 단위이다.",
+  "accessibilityDescription": "실선은 A, 점선은 B의 이동 거리(m)이며 시간은 분 단위이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 사람의 시간(분)과 이동 거리(m)의 그래프는 다음 점을 각각 차례대로 선분으로 이은 것이다. A는 (0, 0), (4, 240), (7, 240), (10, 480)이고 B는 (0, 0), (10, 400)이다. A가 멈춘 시간과 10분 후 두 사람의 이동 거리 차를 각각 근거와 함께 서술하시오.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "실선은 A, 점선은 B의 이동 거리(m)이며 시간은 분 단위이다."
+  ],
+  "sourceQuote": "두 사람의 시간(분)과 이동 거리(m)의 그래프는 다음 점을 각각 차례대로 선분으로 이은 것이다. A는 (0, 0), (4, 240), (7, 240), (10, 480)이고 B는 (0, 0), (10, 400)이다. A가 멈춘 시간과 10분 후 두 사람의 이동 거리 차를 각각 근거와 함께 서술하시오."
+}

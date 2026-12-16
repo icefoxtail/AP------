@@ -1,0 +1,59 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 9,
+            "baseFill": true
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "구멍 높이 9 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 9,
+            "baseFill": "WARM"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "같은 높이의 입체에서 빼는 원기둥",
+  "sourceConditions": [
+    "반지름 6 cm인 원기둥에 축을 따라 반지름 2 cm인 구멍을 끝까지 뚫었다. 남은 부피가 288π cm³이다. 원기둥의 높이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "밑넓이 차는 32π cm²이므로 288π÷(32π)=9(cm)이다. 따라서 정답은 9 cm입니다."
+  ]
+}

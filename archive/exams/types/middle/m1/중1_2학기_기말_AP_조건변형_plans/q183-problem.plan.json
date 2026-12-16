@@ -1,0 +1,61 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 2,
+            "height": 18,
+            "id": "s1",
+            "orientation": "APEX_DOWN"
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s1",
+            "radius": "top"
+          },
+          {
+            "solid": "s1",
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 10
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "두 종류의 용기",
+  "sourceConditions": [
+    "밑면 반지름 2 cm, 높이 18 cm인 원뿔 용기에 가득 찬 물을 같은 반지름의 충분히 높은 원기둥에 옮긴다. 물의 높이를 구하시오."
+  ],
+  "newVisualInformation": [
+    "두 종류의 용기"
+  ]
+}

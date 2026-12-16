@@ -1,0 +1,66 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 6,
+            "height": 12,
+            "id": "s1",
+            "orientation": "APEX_DOWN"
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s1",
+            "radius": "top"
+          },
+          {
+            "solid": "s1",
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원기둥 수위 16 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 20
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "4/5",
+          "fill": "BOTTOM"
+        }
+      }
+    }
+  ],
+  "caption": "옮긴 물의 높이 비교",
+  "sourceConditions": [
+    "밑면 반지름이 6 cm이고 높이가 12 cm인 원뿔 속 물이 가득 차 있다. 이 물을 밑면 반지름 3 cm인 빈 원기둥에 전부 옮긴다. 용기는 충분히 높다. 수위를 구하시오."
+  ],
+  "newVisualInformation": [
+    "물의 부피는 36π×12÷3=144π(cm³)이다. 옮긴 뒤 높이는 144π÷(9π)=16(cm)이다. 따라서 정답은 16 cm입니다."
+  ]
+}
