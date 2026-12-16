@@ -110,8 +110,8 @@ jobs:
         # A full inventory, catalog and four-slot index can exceed 25 minutes on the release runner.
         timeout-minutes: 45
         env:
-          # Opt in only on a measured runner. Fast local Git storage can beat a verified file copy.
-          ARCHIVE_PAGES_CHECKOUT: ${{ vars.ARCHIVE_PAGES_COPY_RUNNER == runner.name && 'verified-copy' || 'git' }}
+          # Full clones stay on Git until isolated builds match byte for byte.
+          ARCHIVE_PAGES_CHECKOUT: git
         run: |
           set -euo pipefail
           node tools/ci/archive-pages-registration-projection.mjs prepare-student-worktree \

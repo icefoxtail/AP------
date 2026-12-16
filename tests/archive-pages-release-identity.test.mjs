@@ -825,8 +825,9 @@ test("Git preflight falls back on Worker, R2, runtime or package-manifest inputs
   }
 });
 
-test("only a named runner opts into verified copies on full checkouts",()=>{
+test("production full checkouts stay on Git while copy equivalence is unproven",()=>{
   const wf=fs.readFileSync(new URL('../.github/workflows/archive-pages-release.yml',import.meta.url),'utf8');
-  assert.ok(wf.includes("vars.ARCHIVE_PAGES_COPY_RUNNER == runner.name && 'verified-copy' || 'git'"));
+  assert.match(wf,/ARCHIVE_PAGES_CHECKOUT: git\s+run: \|/);
+  assert.doesNotMatch(wf,/verified-copy|ARCHIVE_PAGES_COPY_RUNNER/);
   assert.match(wf,/PAGES_PACKAGE_SECONDS=/);
 });
