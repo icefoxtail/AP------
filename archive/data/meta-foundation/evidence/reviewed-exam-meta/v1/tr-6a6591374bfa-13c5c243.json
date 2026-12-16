@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "tr-6a6591374bfa-13c5c243",
+  "requestSha256": "659ff06d777cd3a13520cf58a27e92953e268fa14b67929faf988e89f660e8c6",
+  "examUid": "23_금당중_2학기_중간_중1_유사2",
+  "sourceArchiveFile": "similar/middle/m1/2mid/23_금당중_2학기_중간_중1_유사2.js",
+  "sourceBlobSha1": "52e336bc1338e055cdce475e4de37cfc531605ba",
+  "sourceRawSha256": "a1c0401a578f6907524ba2bf5b3ffb86d31f142b3154f1e4d9f82bf3e247f797",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "f10fd633326963b47041752cfa40ba9a0ba8fa4d",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/draftpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-6a6591374bfa-13c5c243.type-ledger.json",
+        "sha256": "47dfc2d2e595e748fa9f7197eb245e12e666a5aac668f46cc2c952e57f557e32"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_2b587858441a00806a9026ab880bd5c54f57e956d44b628dcaebd67f3a509b9c",
+      "sourceArchiveFile": "similar/middle/m1/2mid/23_금당중_2학기_중간_중1_유사2.js",
+      "sourceOrdinal": 6,
+      "problemTypeKey": "PT_M1_CONTEXT_GRAPH_INTERPRETATION",
+      "templateKey": "TPL_M1_CONTEXT_GRAPH_INTERPRETATION_DISTANCE_TIME_FACT_AUDIT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-6a6591374bfa-13c5c243",
+        "judge": "Codex",
+        "rationale": "같은 시각 두 거리의 차가 양수에서 음수로 바뀌는 구간을 찾아 만나는 시점을 판단한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request",
+          "rowCourse": "중1",
+          "courseRelation": "alias"
+        },
+        "judgedSourceFingerprint": "c84b23c37eb1ce72da2df763d7562b176ff8b257f98db773ec428646f06bc98f",
+        "judgedContentFingerprint": "c951fddc71c922ec6eb5cd3f7c4857e39b757f15562f8e2c8c93c0cc20fbd8eb",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "3888e91979ff5646b632024c5ec989d42b2d92b148bb2a65dbcdef88f3f6b02b",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "f10fd633326963b47041752cfa40ba9a0ba8fa4d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/draftpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-6a6591374bfa-13c5c243.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_CONTEXT_GRAPH_INTERPRETATION",
+          "templateKey": "",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_CONTEXT_GRAPH_INTERPRETATION",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

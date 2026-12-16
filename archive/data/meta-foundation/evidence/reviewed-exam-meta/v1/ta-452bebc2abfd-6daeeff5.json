@@ -1,0 +1,1194 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-452bebc2abfd-6daeeff5",
+  "requestSha256": "a29b621cdd32f0ea0f6d308a56533a457512f322bd8774c9320375f3e7bf3ac0",
+  "examUid": "중1_1학기_소인수분해_내신유형다지기_pro",
+  "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+  "sourceBlobSha1": "0d28e58ccdba8ace3c03d48b8ecf3a0d44878321",
+  "sourceRawSha256": "88e3a89ce27c508fd628a225277f4df9e32d1581f3d89a6d4b1c5f4db5dbed73",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.type-ledger.json",
+        "sha256": "7d46be06754b228fe2e30cae242f5488d74b6db96b1c913484e445ef3c3ab71d"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 15,
+  "registryChanges": [],
+  "typeApprovals": 15,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 15,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_f89dad192f85ed90d87f30257d1bd62b7075af2a163b735af69ad42ac51a5190",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 6,
+      "problemTypeKey": "PT_M1_PRIME",
+      "templateKey": "TPL_M1_PRIME_CONDITION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "소수 2,3,5,7,11,13이 A보다 작으려면 14\\le A\\le17",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "548986e90b2c91b05b6bec556741fc35eeb324c72b280dd732631a65e6cd0493",
+        "judgedContentFingerprint": "a9d7419495b13b10c7896978e3f353719774c12954bf095675c9b1f1a3e7f9ce",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1fd2356f2a9c0a43d40c5bd4930415d2a16f412e69cccfe179f0b503c68f3e3f",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "범위에 들어가는 소수들을 순서대로 조사한 뒤 개수와 수 사이의 조건을 적용한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "548986e90b2c91b05b6bec556741fc35eeb324c72b280dd732631a65e6cd0493",
+        "judgedContentFingerprint": "a9d7419495b13b10c7896978e3f353719774c12954bf095675c9b1f1a3e7f9ce",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1fd2356f2a9c0a43d40c5bd4930415d2a16f412e69cccfe179f0b503c68f3e3f",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_9a9f1abf8cc124c55a868e270eadb3d1d760b8399cbad38a3dbe844fd98e7969",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 14,
+      "problemTypeKey": "PT_M1_POWER",
+      "templateKey": "TPL_M1_POWER_LAST",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "4^{25}의 일의 자리 4 (홀수 제곱), 5^{10}의 일의 자리 5",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "02c7e9f5a9c50ea7a9bafd3abd0c6070a9f09302ceec7a47ff286a683ac34ed6",
+        "judgedContentFingerprint": "47bb5c2cbbc2f1a5290b6c894d11ac064fdf045d2f8baf05729a14989e3f22fe",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "2f10e2022e011edc57eb2ffc9902873d65b06b2f12a022a75770555fe82117f7",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "거듭제곱의 일의 자리가 반복되는 주기를 찾아 지수를 주기로 나눈 나머지로 일의 자리를 정한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "02c7e9f5a9c50ea7a9bafd3abd0c6070a9f09302ceec7a47ff286a683ac34ed6",
+        "judgedContentFingerprint": "47bb5c2cbbc2f1a5290b6c894d11ac064fdf045d2f8baf05729a14989e3f22fe",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "2f10e2022e011edc57eb2ffc9902873d65b06b2f12a022a75770555fe82117f7",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_c5d323fad53fdba3dd92edaaf6eacf52599cb5989e899c6890cd908b02c2d95e",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 15,
+      "problemTypeKey": "PT_M1_POWER",
+      "templateKey": "TPL_M1_POWER_LAST",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "3^n의 일의 자리: 3,9,7,1 반복",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "56e0c4a4702a70f1657b4956bd6744ed8b5217962343bcd1134de982146d9279",
+        "judgedContentFingerprint": "a615b62cef6e583f45eb11e6d9a5ea64b87ee3d4cc2a304ae504f5ae74178dcc",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8463dc526d0103647e7acc0f82fa1955b6afe0e370f7ef94d624822c678a0393",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "거듭제곱의 일의 자리가 반복되는 주기를 찾아 지수를 주기로 나눈 나머지로 일의 자리를 정한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "56e0c4a4702a70f1657b4956bd6744ed8b5217962343bcd1134de982146d9279",
+        "judgedContentFingerprint": "a615b62cef6e583f45eb11e6d9a5ea64b87ee3d4cc2a304ae504f5ae74178dcc",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8463dc526d0103647e7acc0f82fa1955b6afe0e370f7ef94d624822c678a0393",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_402de12751ab484236fde90ba81031c00eb87700d0a2b3ded0ae4a150f1358d9",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 16,
+      "problemTypeKey": "PT_M1_PRIME_FACTOR",
+      "templateKey": "TPL_M1_PRIME_FACTOR_EXPONENT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "360=2^3\\times3^2\\times5",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a3e0d0f42fd809e08741af2df18ae1ff6dfeeea5cb7cf442737903106f6f5b74",
+        "judgedContentFingerprint": "13db4bbd9d309b097ddcd796199896c3889c0f30b7cc7971b2cc02588d60748a",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "11ed012c2a4758540b8d0ce340bf7114c67293f2158a5da78eeeb0c7f546cab9",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "자연수를 소수의 곱으로 나타내고 같은 소인수가 곱해진 횟수를 지수로 모은다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a3e0d0f42fd809e08741af2df18ae1ff6dfeeea5cb7cf442737903106f6f5b74",
+        "judgedContentFingerprint": "13db4bbd9d309b097ddcd796199896c3889c0f30b7cc7971b2cc02588d60748a",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "11ed012c2a4758540b8d0ce340bf7114c67293f2158a5da78eeeb0c7f546cab9",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_9c25bbc4e5b0603ac799a2b5eb9be48f7cc2a168f4fee37f69b682b7063ae241",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 17,
+      "problemTypeKey": "PT_M1_PRIME_FACTOR",
+      "templateKey": "TPL_M1_PRIME_FACTOR_SET",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "소인수의 합: ① 2+3+5=10, ② 3+7=10, ③ 2+3+5=10, ⑤ 2+3+5=10",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "cdbbd0c534fb422f66134dfbda4310cf682f43226574fc2a2507c3d1cbe28351",
+        "judgedContentFingerprint": "7e633a2164c28b2b1e9ea58a4ace1a9482d1159e2ce7423ea9b79017856ab98c",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "70de0a89188e60e9680a677d945be80dfc0a4282d6d85774dc0e1d494b40c97a",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "거듭제곱의 밑에 해당하는 서로 다른 소인수만 한 번씩 골라 합이나 크기를 비교한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "cdbbd0c534fb422f66134dfbda4310cf682f43226574fc2a2507c3d1cbe28351",
+        "judgedContentFingerprint": "7e633a2164c28b2b1e9ea58a4ace1a9482d1159e2ce7423ea9b79017856ab98c",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "70de0a89188e60e9680a677d945be80dfc0a4282d6d85774dc0e1d494b40c97a",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_21b402704814034061e76f43aae6d8e4676e5e5539a6b140a4d55935a3fb190f",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 18,
+      "problemTypeKey": "PT_M1_PRIME_FACTOR",
+      "templateKey": "TPL_M1_PRIME_FACTOR_SET",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "476=2^2\\times7\\times17",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "818fdb37eef0f99c56ffe7c29a87b1a4f12c0894358f4e6997837b22c4854ce7",
+        "judgedContentFingerprint": "210c71d7a69884ca02498d1ec8ae3a3c4f9135be513de3e615d15df684d5b744",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1173e365bf96dc6065c8ba327baf453888bd2a043fc67fdab6a5b5516574898c",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "거듭제곱의 밑에 해당하는 서로 다른 소인수만 한 번씩 골라 합이나 크기를 비교한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "818fdb37eef0f99c56ffe7c29a87b1a4f12c0894358f4e6997837b22c4854ce7",
+        "judgedContentFingerprint": "210c71d7a69884ca02498d1ec8ae3a3c4f9135be513de3e615d15df684d5b744",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1173e365bf96dc6065c8ba327baf453888bd2a043fc67fdab6a5b5516574898c",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_2f7291b2aa035fa27a9fbad6c90cae5d5d21980048744b8218c8e07f4f30f551",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 21,
+      "problemTypeKey": "PT_M1_PRIME_FACTOR",
+      "templateKey": "TPL_M1_PRIME_FACTOR_SET",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "175=5^2\\times7",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "291e8669a00eb60b79fc3f6660466b6fda5a6ae9e0e9ba329de6c49fd772853a",
+        "judgedContentFingerprint": "538209060df994a097c4da0207e02ad3e2f82c4ebcd0a586f05f032bd110ff12",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8bd6f52b4079e657f00bc2dd594d20e7cb2cb40b13b55bfe7c936dd913b57dc8",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "거듭제곱의 밑에 해당하는 서로 다른 소인수만 한 번씩 골라 합이나 크기를 비교한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "291e8669a00eb60b79fc3f6660466b6fda5a6ae9e0e9ba329de6c49fd772853a",
+        "judgedContentFingerprint": "538209060df994a097c4da0207e02ad3e2f82c4ebcd0a586f05f032bd110ff12",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8bd6f52b4079e657f00bc2dd594d20e7cb2cb40b13b55bfe7c936dd913b57dc8",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_c1ff212c5b7252e0e61f5984c4a9c859bc9271e4389dc7fae5f0a1e3fe894f3b",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 23,
+      "problemTypeKey": "PT_M1_DIVISOR",
+      "templateKey": "TPL_M1_DIVISOR_SUM",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "153=3^2\\times17",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "31c1a2d3faee5171c19fa4365ee2498f132c4828605b2c7f3f4cb2937eb9cf7c",
+        "judgedContentFingerprint": "c35461d468d8aa204b0d8cf215a64f4db605923fc41dce52f2a8c172e74ec9fb",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "24ebf02b34195e06ebe6021a83cf5b3f2aaac6ea8a6f7d63e0d02ea327a75cde",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "약수를 빠짐없이 구해 합하고 진약수만 더할 때는 자기 자신을 제외한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "31c1a2d3faee5171c19fa4365ee2498f132c4828605b2c7f3f4cb2937eb9cf7c",
+        "judgedContentFingerprint": "c35461d468d8aa204b0d8cf215a64f4db605923fc41dce52f2a8c172e74ec9fb",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "24ebf02b34195e06ebe6021a83cf5b3f2aaac6ea8a6f7d63e0d02ea327a75cde",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_e0328b5eb0bc2f6144bad2e851c5bede62fba7bc52804ae42f61f458cea46b41",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 24,
+      "problemTypeKey": "PT_M1_SQUARE_NUMBER",
+      "templateKey": "TPL_M1_SQUARE_NUMBER_COMMON",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "20=2^2\\times5, 54=2\\times3^3이므로 z^2은 2^2\\times3^3\\times5의 배수",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b4733fbdf3c9528c765950963643a4be336dfd78bb6e45695229c0b02783e849",
+        "judgedContentFingerprint": "064d78138b6b453b19674a83b38194b311759f53b7624bb02ab1de5df47bea2b",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "d975fc229809d064829ac19e3f863f3b2bc730f5b3f53f1bc89f19de82ae88c3",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "여러 수의 공배수가 되도록 최소 지수를 정한 뒤 홀수인 지수를 올려 모두 짝수로 만든다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b4733fbdf3c9528c765950963643a4be336dfd78bb6e45695229c0b02783e849",
+        "judgedContentFingerprint": "064d78138b6b453b19674a83b38194b311759f53b7624bb02ab1de5df47bea2b",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "d975fc229809d064829ac19e3f863f3b2bc730f5b3f53f1bc89f19de82ae88c3",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_fca4c2b75c09dd6fa755c717f9b3e5e09cbae4efd4a384ab3b86e1410f5841db",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 26,
+      "problemTypeKey": "PT_M1_PRIME_FACTOR",
+      "templateKey": "TPL_M1_PRIME_FACTOR_RANGE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "11\\times k (k의 소인수는 2,3,5,7,11뿐), 100\\le11k\\le200 → 10\\le k\\le18",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "ea576b7557ac23f08a37b1cd1333a6d1cdea22e96ef8464537cb354e6d7e374b",
+        "judgedContentFingerprint": "2ef34dfebe1db79bae9c269f93eb791010b0f92dd79abe8576556959db9887ee",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "e45ecda862209167ab78d4ba785f2e07a34191b72342dc75b557ce0f580e0429",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "허용되는 소인수의 조합을 정하고 그 곱이 주어진 범위에 속하는지 확인한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "ea576b7557ac23f08a37b1cd1333a6d1cdea22e96ef8464537cb354e6d7e374b",
+        "judgedContentFingerprint": "2ef34dfebe1db79bae9c269f93eb791010b0f92dd79abe8576556959db9887ee",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "e45ecda862209167ab78d4ba785f2e07a34191b72342dc75b557ce0f580e0429",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_f6917373c30e6780618fec8bda8093ecbedc3382207494c23ac227c07e7b6660",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 31,
+      "problemTypeKey": "PT_M1_DIVISOR",
+      "templateKey": "TPL_M1_DIVISOR_DIVIDES",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "\\dfrac{126}{n}이 자연수 → n은 126의 약수",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "3aef9f025e232d1f3f1dbe9a2a2c7bffe031001007b530ba118f3143e3e7cea7",
+        "judgedContentFingerprint": "0262f05a6c3c737c76e8cd4c417e28750c1fb6f17459f2c4a2c4101398cf8318",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "b204f2379f0c4e932b9881f5a399de1090712fa07aa71bd3599eace7ca439212",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "몫이 자연수가 되는지를 약수 관계로 바꾸어 조건을 만족하는 수를 판별한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "3aef9f025e232d1f3f1dbe9a2a2c7bffe031001007b530ba118f3143e3e7cea7",
+        "judgedContentFingerprint": "0262f05a6c3c737c76e8cd4c417e28750c1fb6f17459f2c4a2c4101398cf8318",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "b204f2379f0c4e932b9881f5a399de1090712fa07aa71bd3599eace7ca439212",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_2c2a79923711fc43a7c0c49de55fa26893ef37163337b8f65ebf4757f86cb33d",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 37,
+      "problemTypeKey": "PT_M1_GCD_LCM",
+      "templateKey": "TPL_M1_GCD_LCM_RANGE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "1\\sim10의 공배수 = \\text{lcm}=2^3\\times3^2\\times5\\times7=2520의 배수",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "882a0d8b04e592758c39dc4eecf8a2043e47d055032c39aef0d60ce3da48d76f",
+        "judgedContentFingerprint": "a1b55c107792a5eba648876478aa417eacb719f2a4458106418845f82c0418a3",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "0b08055f787b9fe5990582a8e1a0d90b760df2b26867ed73436b6eade4a6799d",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "주어진 수들의 최소공배수를 구하고 그 배수를 범위 안에서 조사한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "882a0d8b04e592758c39dc4eecf8a2043e47d055032c39aef0d60ce3da48d76f",
+        "judgedContentFingerprint": "a1b55c107792a5eba648876478aa417eacb719f2a4458106418845f82c0418a3",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "0b08055f787b9fe5990582a8e1a0d90b760df2b26867ed73436b6eade4a6799d",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_d82c1ac5a2fa16feb1a33ee27d80d5ca6f602ce7c7b2623b31c34c003fb8bec2",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 39,
+      "problemTypeKey": "PT_M1_DIVISOR",
+      "templateKey": "TPL_M1_DIVISOR_FILTER",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "450=2\\times3^2\\times5^2",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1b291f70df471e53897e9435d5571fc9ca991335064464577bfa2a0ea48801a8",
+        "judgedContentFingerprint": "f54da92e31b0a2341992bd879d7c646d9ee942d3a58094bcdbdf24727ea3eab0",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "22bca4a2c64ed5cc856d492c758259997d83bc4c03917d0544d017a5f7f866e4",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "제곱수 또는 배수 조건에 맞게 각 소인수 지수의 선택 범위를 제한하여 경우의 수를 곱한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1b291f70df471e53897e9435d5571fc9ca991335064464577bfa2a0ea48801a8",
+        "judgedContentFingerprint": "f54da92e31b0a2341992bd879d7c646d9ee942d3a58094bcdbdf24727ea3eab0",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "22bca4a2c64ed5cc856d492c758259997d83bc4c03917d0544d017a5f7f866e4",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_04bf219fb370642890c2204438058b3bbd42032aeaafd87df462e9ef1298fb6e",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 40,
+      "problemTypeKey": "PT_M1_DIVISOR",
+      "templateKey": "TPL_M1_DIVISOR_FILTER",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "675=3^3\\times5^2",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "83c0c64af96716594bbc0471819991a43e58d64e6bbbda8eda4560ad85c2e6cc",
+        "judgedContentFingerprint": "afe78403ae20b0ff642872b0ed7e5c1550a8db731868ffa1108c24fcbef855e6",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "c86150f314c8497e1622ecf133b0f185c99ff3344f95f597a6708df0b2b93588",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "제곱수 또는 배수 조건에 맞게 각 소인수 지수의 선택 범위를 제한하여 경우의 수를 곱한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "83c0c64af96716594bbc0471819991a43e58d64e6bbbda8eda4560ad85c2e6cc",
+        "judgedContentFingerprint": "afe78403ae20b0ff642872b0ed7e5c1550a8db731868ffa1108c24fcbef855e6",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "c86150f314c8497e1622ecf133b0f185c99ff3344f95f597a6708df0b2b93588",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_8c554ed6ccfd666ea8661eeb7196f50669b7335c4c020436b0362980304ede7e",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_내신유형다지기_pro.js",
+      "sourceOrdinal": 109,
+      "problemTypeKey": "PT_M1_FACTOR_PAIR",
+      "templateKey": "TPL_M1_FACTOR_PAIR_NATURAL",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-452bebc2abfd-dc6eff72",
+        "judge": "dots",
+        "rationale": "350=2\\times5^2\\times7, 서로소가 아니므로 공약수 5 → A=5x,\\ B=5y, xy=14",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7edb6b6d04bfb49033b1791b91581db8e928bb7eae6e2dc8e9feccc85e478b44",
+        "judgedContentFingerprint": "0ecf5d96956a036eb83b526e2c08757a9fc7c6d62263f93365306432f9a2d663",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "a2ed5720140da44a68b3b1ba562fab7448a20b6c8f5b463ad7704f4e8d7f188f",
+        "resultSource": {
+          "branch": "local",
+          "commit": "0000000000000000000000000000000000000000",
+          "file": "중1_1학기_소인수분해_내신유형다지기_pro.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-452bebc2abfd-dc6eff72.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-452bebc2abfd-6daeeff5",
+        "judge": "Codex",
+        "rationale": "주어진 곱의 약수쌍을 나열하고 서로소 여부와 합 또는 대소 조건을 확인한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "7edb6b6d04bfb49033b1791b91581db8e928bb7eae6e2dc8e9feccc85e478b44",
+        "judgedContentFingerprint": "0ecf5d96956a036eb83b526e2c08757a9fc7c6d62263f93365306432f9a2d663",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "a2ed5720140da44a68b3b1ba562fab7448a20b6c8f5b463ad7704f4e8d7f188f",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-452bebc2abfd-6daeeff5.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 15,
+  "expectedQuestionCount": 109
+}

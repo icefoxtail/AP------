@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-d6d53f802216-c406b0d3",
+  "requestSha256": "21e4e506e3cd7825cf29c55a091031d238a852d27d9ebf1fcc5049e9e5476a96",
+  "examUid": "26_신흥중_2학기_중간_중1_유사",
+  "sourceArchiveFile": "similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사.js",
+  "sourceBlobSha1": "779e9e9cd69b86d35afeeadc8934bcaeed699c88",
+  "sourceRawSha256": "a38150bfa8f93556924c63b59380470b7e4b3d353328d55c9e126bb75db504cc",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-d6d53f802216-c406b0d3.type-ledger.json",
+        "sha256": "9984b037401ff96ee4d49d385ad3c503eaa5458d9578404b5724ea3e3bc4094f"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_c02020bd99eec2220c0b500590aa13ca9a95c24ec90a1e2d86a9778d14a83c92",
+      "sourceArchiveFile": "similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사.js",
+      "sourceOrdinal": 19,
+      "problemTypeKey": "PT_M1_STAR_POLYGON_ANGLE_SUM",
+      "templateKey": "TPL_M1_STAR_POLYGON_ANGLE_SUM_DECOMPOSE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-d6d53f802216-1d48c9a0",
+        "judge": "dots",
+        "rationale": "별의 교차점에 생긴 보조 삼각형의 외각을 두 끝각의 합으로 바꾸어 중앙 삼각형 내각합180도에 다섯 끝각을 모은다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "2ebb5d666e02c1863c3d628a5b18335bc0d00bb4298828c350c3dffce2a455bc",
+        "judgedContentFingerprint": "43d50a4abf434d550041e81e3863d63c748e38be0d24be8a5cef5ecc47ad1baf",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "a75fa5fdd87433fbbd3567a4b5aee07f7092b4c00a9428291f99b17f657b3ea9",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-d6d53f802216-1d48c9a0.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_TRIANGLE_ANGLE_CONDITION",
+          "templateKey": "TPL_M1_TRIANGLE_ANGLE_CONDITION_EXTERIOR_SUM",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_TRIANGLE_ANGLE_CONDITION",
+          "templateKey": "TPL_M1_TRIANGLE_ANGLE_CONDITION_EXTERIOR_SUM",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-d6d53f802216-c406b0d3",
+        "judge": "Codex",
+        "rationale": "별을 이루는 삼각형의 내각합이나 외각 관계로 꼭짓점각을 모아 합한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "2ebb5d666e02c1863c3d628a5b18335bc0d00bb4298828c350c3dffce2a455bc",
+        "judgedContentFingerprint": "43d50a4abf434d550041e81e3863d63c748e38be0d24be8a5cef5ecc47ad1baf",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "a75fa5fdd87433fbbd3567a4b5aee07f7092b4c00a9428291f99b17f657b3ea9",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-d6d53f802216-c406b0d3.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

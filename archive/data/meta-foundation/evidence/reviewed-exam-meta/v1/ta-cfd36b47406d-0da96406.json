@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-cfd36b47406d-0da96406",
+  "requestSha256": "76df6f4824b802a9e6cc756baee8b2c41b2445544c801b5fb3e9de01847d2c12",
+  "examUid": "25_풍덕중_2학기_중간_중1_유사",
+  "sourceArchiveFile": "similar/middle/m1/2mid/25_풍덕중_2학기_중간_중1_유사.js",
+  "sourceBlobSha1": "3b0f2d43d5a0196a787d8e4a555b57f4cd9c8d2e",
+  "sourceRawSha256": "887fe2046be36b69f1cc167f76faeb0a330e3ddb4c12895c458d930b07089aa1",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-cfd36b47406d-0da96406.type-ledger.json",
+        "sha256": "f2a69739d856ba6c81e96bc4392071fe56916322d1ae3b472d7e35a891da0032"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 3,
+  "registryChanges": [],
+  "typeApprovals": 3,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 2
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_3670a8bfef35a354dc01b4cc3658404fbc1842d39404a194a5de83d16d356b61",
+      "sourceArchiveFile": "similar/middle/m1/2mid/25_풍덕중_2학기_중간_중1_유사.js",
+      "sourceOrdinal": 5,
+      "problemTypeKey": "PT_M1_STRAIGHT_ANGLE_PARTITION",
+      "templateKey": "TPL_M1_STRAIGHT_ANGLE_PARTITION_ADJACENT_RATIO_SUM",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-cfd36b47406d-351b3f3d",
+        "judge": "dots",
+        "rationale": "세 인접각의 평각 식 (2x+10)+x+(x+50)=180에서 x=30도를 구한다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "c6896d27bde60c63ae83584001a6e997722bcdfbccc47852730d823e6cf6f620",
+        "judgedContentFingerprint": "d55fa575f283cc77a8f34eda4a495ace8908456bde2a9b5ad506a3f37e07d3ed",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "9aded1fd05feb1de840e3e5cb05191d7001c5e22fe4a4273abdfe7b6ebcf9bde",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-cfd36b47406d-351b3f3d.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_INTERSECTING_ANGLE_RELATIONS",
+          "templateKey": "TPL_M1_INTERSECTING_ANGLE_RELATIONS_ANGLE_EQUATION",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_INTERSECTING_ANGLE_RELATIONS",
+          "templateKey": "TPL_M1_INTERSECTING_ANGLE_RELATIONS_ANGLE_EQUATION",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-cfd36b47406d-0da96406",
+        "judge": "Codex",
+        "rationale": "직선 위에 나란한 각의 크기를 주어진 비로 표현하고 전체를 180도로 놓는다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "c6896d27bde60c63ae83584001a6e997722bcdfbccc47852730d823e6cf6f620",
+        "judgedContentFingerprint": "d55fa575f283cc77a8f34eda4a495ace8908456bde2a9b5ad506a3f37e07d3ed",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "9aded1fd05feb1de840e3e5cb05191d7001c5e22fe4a4273abdfe7b6ebcf9bde",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-cfd36b47406d-0da96406.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_0e813c18e3f04b283237c947e05812ffbfcc922fa4d67602605236590ef22ca6",
+      "sourceArchiveFile": "similar/middle/m1/2mid/25_풍덕중_2학기_중간_중1_유사.js",
+      "sourceOrdinal": 6,
+      "problemTypeKey": "PT_M1_PERP_DISTANCE",
+      "templateKey": "TPL_M1_PERP_DISTANCE_FOOT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-cfd36b47406d-351b3f3d",
+        "judge": "dots",
+        "rationale": "C의 직각으로 A에서 BC까지의 거리는 AC=6임을 읽고 BC=10을 거리로 제시한 진술을 배제한다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8581d15eb0ef6032ebcfe19c0e043bb867e86771698652236fa3e2bfda4b5ae3",
+        "judgedContentFingerprint": "f927e6aae13dc643157ddce2dfb73890e3b460821fd72191ea02af74ec65cb41",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "46edec094d38f351b6a72eed07e2561ecca16a72e76e5d0afe598b0d420dbc5a",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-cfd36b47406d-351b3f3d.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_POINT_TO_LINE_PERPENDICULAR_DISTANCE",
+          "templateKey": "TPL_M1_POINT_TO_LINE_PERPENDICULAR_DISTANCE_CORE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_POINT_TO_LINE_PERPENDICULAR_DISTANCE",
+          "templateKey": "TPL_M1_POINT_TO_LINE_PERPENDICULAR_DISTANCE_CORE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-cfd36b47406d-0da96406",
+        "judge": "Codex",
+        "rationale": "수직으로 만나는 변이나 직선을 찾아 수선의 발을 확인하고 수선분의 길이를 거리로 해석한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8581d15eb0ef6032ebcfe19c0e043bb867e86771698652236fa3e2bfda4b5ae3",
+        "judgedContentFingerprint": "f927e6aae13dc643157ddce2dfb73890e3b460821fd72191ea02af74ec65cb41",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "46edec094d38f351b6a72eed07e2561ecca16a72e76e5d0afe598b0d420dbc5a",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-cfd36b47406d-0da96406.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_56afedcfb10d825c253cab70bab6dcc56fb8f03cc10ac6a1dc8ad996020ddd69",
+      "sourceArchiveFile": "similar/middle/m1/2mid/25_풍덕중_2학기_중간_중1_유사.js",
+      "sourceOrdinal": 23,
+      "problemTypeKey": "PT_M1_PARALLEL_ANGLE_TRANSFER",
+      "templateKey": "TPL_M1_PARALLEL_ANGLE_TRANSFER_CONVERSE_ANGLE_CHECK",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-cfd36b47406d-351b3f3d",
+        "judge": "dots",
+        "rationale": "두 교점에서 동위각 위치의45도가 일치하므로 동위각의 역으로 m∥n을 설명한다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "0418b72c14dc8891376935634547222c12b9984590d6b35c28c371a5b60cbf5e",
+        "judgedContentFingerprint": "230077359f572cf34be39af5171f97f23219de0a94f652f1d6a0cb6093ed80bb",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "623f227549fee7e9dcceb3c5480de4f8ae4bc5dfc763ad9a82cc742c1ba94421",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-cfd36b47406d-351b3f3d.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_PARALLELISM_CONVERSE",
+          "templateKey": "TPL_M1_PARALLELISM_CONVERSE_CORE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_PARALLELISM_CONVERSE",
+          "templateKey": "TPL_M1_PARALLELISM_CONVERSE_CORE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-cfd36b47406d-0da96406",
+        "judge": "Codex",
+        "rationale": "가로선을 가로지르는 한 직선에서 동위각이나 엇각이 같다는 조건으로 두 가로선의 평행을 설명한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "0418b72c14dc8891376935634547222c12b9984590d6b35c28c371a5b60cbf5e",
+        "judgedContentFingerprint": "230077359f572cf34be39af5171f97f23219de0a94f652f1d6a0cb6093ed80bb",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "623f227549fee7e9dcceb3c5480de4f8ae4bc5dfc763ad9a82cc742c1ba94421",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-cfd36b47406d-0da96406.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 3,
+  "expectedQuestionCount": 25
+}

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-222c5000cd8c-c67326d4",
+  "requestSha256": "05c77406e9874dc61a9e9240ac227a0671d79a9ec31e4c5d79f5d88a279c5461",
+  "examUid": "24_향림중_2학기_기말_중1_기출",
+  "sourceArchiveFile": "original/middle/m1/2final/24_향림중_2학기_기말_중1_기출.js",
+  "sourceBlobSha1": "61be048bb3ab4cc1e93276b0312290cd2463c3f5",
+  "sourceRawSha256": "05d181ea1a00b0a3a18533c88bff49306c57e152e1808d22cf67c0bfbecff1f3",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.type-ledger.json",
+        "sha256": "0c12dd78b1669b099ea683d6dcacf6b08d0abd252a2bd49bed264515fcada11f"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 3,
+  "registryChanges": [],
+  "typeApprovals": 3,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 2,
+    "content": 1,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_f43fdbc345727da7e652fe8c6e6d5028139b242bf900e8101f4c17dea6f0e6d8",
+      "sourceArchiveFile": "original/middle/m1/2final/24_향림중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 5,
+      "problemTypeKey": "PT_M1_FREQUENCY",
+      "templateKey": "TPL_M1_FREQUENCY_CLASS",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-222c5000cd8c-b7d83e13",
+        "judge": "dots",
+        "rationale": "계급에 속한 자료 개수는 도수이고 상대도수는 전체에 대한 도수의 비임을 구분한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "837df75660ab217b59713383711b78f7b7ab777ac0d85705bb4ff82987000af3",
+        "judgedContentFingerprint": "862ef5de4f4a987277dadea00f03b318bce642962338d1dcc5eba92707ec1ab6",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "003fa46b843d0693f396eb2ed3f1a94b236cd03ec54978c5493071e276d8c9a6",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-222c5000cd8c-b7d83e13.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+          "templateKey": null,
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-222c5000cd8c-c67326d4",
+        "judge": "Codex",
+        "rationale": "계급의 양 끝값과 계급값 및 계급의 크기 사이의 관계를 이용하여 구간을 확인한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "837df75660ab217b59713383711b78f7b7ab777ac0d85705bb4ff82987000af3",
+        "judgedContentFingerprint": "862ef5de4f4a987277dadea00f03b318bce642962338d1dcc5eba92707ec1ab6",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "003fa46b843d0693f396eb2ed3f1a94b236cd03ec54978c5493071e276d8c9a6",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_9302bfe613752a27d0d9996e8edbb06a7a5030c530ff2b9a42bb00f4cdbcfba3",
+      "sourceArchiveFile": "original/middle/m1/2final/24_향림중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 15,
+      "problemTypeKey": "PT_M1_CIRCLE_MEASURE",
+      "templateKey": "TPL_M1_CIRCLE_MEASURE_ARC_PATH",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-222c5000cd8c-b7d83e13",
+        "judge": "dots",
+        "rationale": "끝점 회전 두 구간의 사분원호 각4π와 가운데 굴러가는 직선 이동4π를 더한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a5ee008b3e9b66b8b2a3c414c823e5f8f300e828ac2d057865e7c99e87cd05c4",
+        "judgedContentFingerprint": "c1a286573fe3a383921e555167024691f6c62b617f261d8336c8f77915d464a2",
+        "rowBinding": "content",
+        "textBindingFingerprint": "c9a0bee7ffa9b88ab62ff0ec0c64b65cccd497e8d86bd6268440df6d50db3617",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-222c5000cd8c-b7d83e13.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-222c5000cd8c-c67326d4",
+        "judge": "Codex",
+        "rationale": "중심각에 해당하는 호의 길이와 직선 구간의 길이를 합하여 이동 거리를 구한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a5ee008b3e9b66b8b2a3c414c823e5f8f300e828ac2d057865e7c99e87cd05c4",
+        "judgedContentFingerprint": "c1a286573fe3a383921e555167024691f6c62b617f261d8336c8f77915d464a2",
+        "rowBinding": "content",
+        "textBindingFingerprint": "c9a0bee7ffa9b88ab62ff0ec0c64b65cccd497e8d86bd6268440df6d50db3617",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_9194f2667ed473c402677062a770c695c172fb4b15542a27a6f981b00539bb27",
+      "sourceArchiveFile": "original/middle/m1/2final/24_향림중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 24,
+      "problemTypeKey": "PT_M1_STEM_LEAF",
+      "templateKey": "TPL_M1_STEM_LEAF_READ",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-222c5000cd8c-b7d83e13",
+        "judge": "dots",
+        "rationale": "관람시간을 정렬하고 십의 자리별로 묶어 일의 자리를 오름차순 잎으로 배치한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "28cb41a64a915facc2ce227553d764b32bc1353c0ed71ef8511a10ffed32dc05",
+        "judgedContentFingerprint": "9fc70445f748a09c529b34b6107f06d536fdb225718ee0264dd04e2b93801605",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "21c90fa1441aa27d1ccddc38ee7344c4a760d312a29f2e3772824e8bcb48e698",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-222c5000cd8c-b7d83e13.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+          "templateKey": null,
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-222c5000cd8c-c67326d4",
+        "judge": "Codex",
+        "rationale": "줄기와 잎의 자릿값을 합쳐 자료를 복원하고 조건에 맞는 잎을 센다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "28cb41a64a915facc2ce227553d764b32bc1353c0ed71ef8511a10ffed32dc05",
+        "judgedContentFingerprint": "9fc70445f748a09c529b34b6107f06d536fdb225718ee0264dd04e2b93801605",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "21c90fa1441aa27d1ccddc38ee7344c4a760d312a29f2e3772824e8bcb48e698",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 3,
+  "expectedQuestionCount": 24
+}

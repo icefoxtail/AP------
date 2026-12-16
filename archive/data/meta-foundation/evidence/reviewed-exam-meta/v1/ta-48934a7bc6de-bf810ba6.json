@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-48934a7bc6de-bf810ba6",
+  "requestSha256": "fcbfb9451eb59c2591cb0d184130e286185fb7b0c47c78e563bde5e423f15e04",
+  "examUid": "17_금당중_1학기_중간_중1_유사",
+  "sourceArchiveFile": "similar/middle/m1/1mid/17_금당중_1학기_중간_중1_유사.js",
+  "sourceBlobSha1": "4345a955efe038d8a0cc9de699e275b5c4093aea",
+  "sourceRawSha256": "472ce34ad5a09a25c18ce9f4dc3d041d3b03b5783ed6714e172fee9eee4628ba",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-48934a7bc6de-bf810ba6.type-ledger.json",
+        "sha256": "d3f39049abfa9c5ce5f5583d36fd9113c4f79ff26d92bced71d43aee80438c68"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 2,
+  "registryChanges": [],
+  "typeApprovals": 2,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 2,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_f76ca56926d40f3280d90d4aed6766ad48ecf3b1e06098eb73d96e4c42003ddb",
+      "sourceArchiveFile": "similar/middle/m1/1mid/17_금당중_1학기_중간_중1_유사.js",
+      "sourceOrdinal": 10,
+      "problemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "templateKey": "TPL_M1_RATIONAL_CLASS_SYSTEM",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-48934a7bc6de-0911471f",
+        "judge": "dots",
+        "rationale": "정수의 유리수 포함관계와 유리수에0도 포함된다는 정의로 진술을 판별한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8f4a55d3e8bc2db4596eacdb0abd236cbcfa72edb8be354e88010ac598b59808",
+        "judgedContentFingerprint": "bd83c9c3468c1a60e568e14a3f50816484b341a7d3d657baa09ffd74016ee736",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "eb05233d14b480ae8cab42d24b45ab7e74b76607fd5a23bf102faf427e404363",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-48934a7bc6de-0911471f.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_RATIONAL_PROPERTY_JUDGMENT",
+          "templateKey": "TPL_M1_RATIONAL_PROPERTY_JUDGMENT_CORE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_RATIONAL_PROPERTY_JUDGMENT",
+          "templateKey": "TPL_M1_RATIONAL_PROPERTY_JUDGMENT_CORE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-48934a7bc6de-bf810ba6",
+        "judge": "Codex",
+        "rationale": "자연수는 양의 정수이고 정수는 유리수에 포함된다는 사실과 0의 분류를 이용하여 진술을 확인한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8f4a55d3e8bc2db4596eacdb0abd236cbcfa72edb8be354e88010ac598b59808",
+        "judgedContentFingerprint": "bd83c9c3468c1a60e568e14a3f50816484b341a7d3d657baa09ffd74016ee736",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "eb05233d14b480ae8cab42d24b45ab7e74b76607fd5a23bf102faf427e404363",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-48934a7bc6de-bf810ba6.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_228b040e1629931aecae6ba69e552dcaec82719cd40187ddc37c47fda771802d",
+      "sourceArchiveFile": "similar/middle/m1/1mid/17_금당중_1학기_중간_중1_유사.js",
+      "sourceOrdinal": 21,
+      "problemTypeKey": "PT_M1_INEQUALITY",
+      "templateKey": "TPL_M1_INEQUALITY_BOUND",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-48934a7bc6de-0911471f",
+        "judge": "dots",
+        "rationale": "초과·미만은 등호를 포함하지 않으므로 -4<x<3으로 고친다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b88bae6111debffa081371d908681bc65c6bb0a02388dfe3ca9b1ed8db9e24e6",
+        "judgedContentFingerprint": "e1c714f908e98d5756794289072ce233716e994b69f64f3c4681cfaf553b84a9",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "a519626a14a1e9c3a55bdd5e759fbebf5bad9de0efbd4342a2340968b53dbdc1",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-48934a7bc6de-0911471f.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_RATIONAL_PROPERTY_JUDGMENT",
+          "templateKey": "TPL_M1_RATIONAL_PROPERTY_JUDGMENT_CORE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_RATIONAL_PROPERTY_JUDGMENT",
+          "templateKey": "TPL_M1_RATIONAL_PROPERTY_JUDGMENT_CORE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-48934a7bc6de-bf810ba6",
+        "judge": "Codex",
+        "rationale": "이상과 이하에는 등호를 포함하고 초과와 미만에는 등호를 제외하여 말과 부등호를 대응시킨다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b88bae6111debffa081371d908681bc65c6bb0a02388dfe3ca9b1ed8db9e24e6",
+        "judgedContentFingerprint": "e1c714f908e98d5756794289072ce233716e994b69f64f3c4681cfaf553b84a9",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "a519626a14a1e9c3a55bdd5e759fbebf5bad9de0efbd4342a2340968b53dbdc1",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-48934a7bc6de-bf810ba6.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 2,
+  "expectedQuestionCount": 25
+}

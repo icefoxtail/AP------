@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-e95c7e349152-f46b0c0a",
+  "requestSha256": "0cffe7ece6112d3294710cd1754fe32245d36cce3d900447c93c5369223f1e72",
+  "examUid": "AP수학학원_1학기_중간_중1_모의고사_1회",
+  "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_1회.js",
+  "sourceBlobSha1": "7b46b3bd9b84c35469d39b50a1baa8b6283e675d",
+  "sourceRawSha256": "7bcd5fcda232928ee9b213c6590dc3dc89c6c91bbc9c6b6ae1fa06e51fb9ea5f",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-e95c7e349152-f46b0c0a.type-ledger.json",
+        "sha256": "ac6efab79f8ee89f977558574669432785f6525fbce6843c12edba6925beba32"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 4,
+  "registryChanges": [],
+  "typeApprovals": 4,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 0,
+    "content": 3,
+    "stale": 1
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_06740978942b779994563598344b11f3175db28c11916a3d3907c106860922f4",
+      "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_1회.js",
+      "sourceOrdinal": 1,
+      "problemTypeKey": "PT_M1_FINITE_LIST_PRIME_COUNT",
+      "templateKey": "TPL_M1_FINITE_LIST_PRIME_COUNT_CORE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e95c7e349152-839ea18b",
+        "judge": "dots",
+        "rationale": "소수 2,29,37,53,101의 5개와 합성수 15,91의 2개를 세어 차 3을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "82423d59485bf7333e4fb8600f4642af37af9694d08fc2af7013b28a6067f803",
+        "judgedContentFingerprint": "cf995de3548868ad429991ee7d830d6f4a8afda632c2ef693b9cbe6166ad1f75",
+        "rowBinding": "content",
+        "textBindingFingerprint": "9e7f4d2402a5a527ca3fc5d6c2631b5f8d309289fc505b53581d85ab4361ef25",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e95c7e349152-839ea18b.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-e95c7e349152-f46b0c0a",
+        "judge": "Codex",
+        "rationale": "주어진 목록에서 소수와 합성수를 구별하고 각각의 개수를 세어 뺀다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "82423d59485bf7333e4fb8600f4642af37af9694d08fc2af7013b28a6067f803",
+        "judgedContentFingerprint": "cf995de3548868ad429991ee7d830d6f4a8afda632c2ef693b9cbe6166ad1f75",
+        "rowBinding": "content",
+        "textBindingFingerprint": "9e7f4d2402a5a527ca3fc5d6c2631b5f8d309289fc505b53581d85ab4361ef25",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-e95c7e349152-f46b0c0a.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_6ab543eddf475ff8d6ce8592620a6c635786dcec1c317fc57efadfdab66a2c41",
+      "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_1회.js",
+      "sourceOrdinal": 11,
+      "problemTypeKey": "PT_M1_INEQUALITY",
+      "templateKey": "TPL_M1_INEQUALITY_BOUND",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e95c7e349152-839ea18b",
+        "judge": "dots",
+        "rationale": "크지 않다는 등호를 포함하므로 -1 이상 2보다 크지 않음을 -1≤x≤2로 옮긴다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b67c67f38f065b34435e8cc48a2d18d43526cc12c334e1a5691784dc12af048c",
+        "judgedContentFingerprint": "39919a28344ed8b8b8f475f5f3271b416c5916bba544dfd993520eb82dc30bd5",
+        "rowBinding": "content",
+        "textBindingFingerprint": "e0aee5e8766964942f2cedcb3eb8d38d5435d6a06202d4381e752fe4fb8cedcf",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e95c7e349152-839ea18b.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-e95c7e349152-f46b0c0a",
+        "judge": "Codex",
+        "rationale": "이상과 이하에는 등호를 포함하고 초과와 미만에는 등호를 제외하여 말과 부등호를 대응시킨다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "b67c67f38f065b34435e8cc48a2d18d43526cc12c334e1a5691784dc12af048c",
+        "judgedContentFingerprint": "39919a28344ed8b8b8f475f5f3271b416c5916bba544dfd993520eb82dc30bd5",
+        "rowBinding": "content",
+        "textBindingFingerprint": "e0aee5e8766964942f2cedcb3eb8d38d5435d6a06202d4381e752fe4fb8cedcf",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-e95c7e349152-f46b0c0a.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_cf671e44d13d087b1e22b496741da378411d2139a340ac19eb294d01ca418d93",
+      "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_1회.js",
+      "sourceOrdinal": 19,
+      "problemTypeKey": "PT_M1_POLYNOMIAL",
+      "templateKey": "TPL_M1_POLYNOMIAL_TERM",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e95c7e349152-839ea18b",
+        "judge": "dots",
+        "rationale": "3x^2-5x+7에서 x의 계수-5,차수2,상수항7을 구별해 합차 -10을 계산한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a66812009e8347a3e5a7092545816c9991cc807ffcd34d987a9515ed2dfc76f2",
+        "judgedContentFingerprint": "f67fe561f0ff5af4f68c6c14662eefd92d538fbf43e09b01c024017f52e40663",
+        "rowBinding": "content",
+        "textBindingFingerprint": "431156ef73a6db5dd14889f2d8aff11bd0375773454b54c7518cea580d693fd8",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e95c7e349152-839ea18b.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-e95c7e349152-f46b0c0a",
+        "judge": "Codex",
+        "rationale": "부호를 포함하여 항을 나누고 각 항의 문자 부분과 계수 및 상수항을 구별한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a66812009e8347a3e5a7092545816c9991cc807ffcd34d987a9515ed2dfc76f2",
+        "judgedContentFingerprint": "f67fe561f0ff5af4f68c6c14662eefd92d538fbf43e09b01c024017f52e40663",
+        "rowBinding": "content",
+        "textBindingFingerprint": "431156ef73a6db5dd14889f2d8aff11bd0375773454b54c7518cea580d693fd8",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-e95c7e349152-f46b0c0a.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_dc6c92f5a2c44bcc6790ecadb2794119a6f92a68b9f63a408e76e7d07954add6",
+      "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_1회.js",
+      "sourceOrdinal": 25,
+      "problemTypeKey": "PT_M1_TRAPEZOID_AREA",
+      "templateKey": "TPL_M1_TRAPEZOID_AREA_CORE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e95c7e349152-839ea18b",
+        "judge": "dots",
+        "rationale": "그림의 평행한 밑변a,b와 수직높이h로 (a+b)h/2를 세우고 7,11,8을 대입해72를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "bc0f83d10d324602fcd95d34aae504648e03b0b5c6a7b4bbdf0066099fdedb87",
+        "judgedContentFingerprint": "5a5ce3ab2e7d645ea5c26dda5be0c953b68baa1cf45dd5ee52884e09a64f21cb",
+        "rowBinding": "content",
+        "textBindingFingerprint": "a69b347f41495b641b934b17ae312e75c78e8f62bf03ddc35a1875574f7acc13",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e95c7e349152-839ea18b.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-e95c7e349152-f46b0c0a",
+        "judge": "Codex",
+        "rationale": "평행한 두 변의 길이 합에 높이를 곱한 뒤 절반으로 나누어 사다리꼴의 넓이를 구한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a9e85aedecaa7fc9ab8996f1e3c38cf12848b8e260fae0e672103d8fb2906ac1",
+        "judgedContentFingerprint": "387e32ab481cc9f449d82b04d60dd58f5a24a6c17f67b7c8fcd4a02d0f1b2c6e",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "a69b347f41495b641b934b17ae312e75c78e8f62bf03ddc35a1875574f7acc13",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-e95c7e349152-f46b0c0a.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 4,
+  "expectedQuestionCount": 25
+}

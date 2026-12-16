@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-438877e2f0f4-303c8f72",
+  "requestSha256": "68b275fbc0c9ffaa049178b0853e5dbabc1fd0d005f2a27140033a60444e49f6",
+  "examUid": "17_매산중_1학기_중간_중1_유사",
+  "sourceArchiveFile": "similar/middle/m1/1mid/17_매산중_1학기_중간_중1_유사.js",
+  "sourceBlobSha1": "532d34b2e97080142a8d84a3fa94eae1b4d844be",
+  "sourceRawSha256": "29f5c3165df52aa99351d16a685c94d8428132b995b338a8c1a7c1ea8512a9fb",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-438877e2f0f4-303c8f72.type-ledger.json",
+        "sha256": "f7d2ca48aec0b775f39010dc9200751c3fa92c25795ce9d11093a4f336d141d6"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_dcc4111ba4d62a575e8948325baf8c57845c69d85573aaf5376dfcb00eaf79ed",
+      "sourceArchiveFile": "similar/middle/m1/1mid/17_매산중_1학기_중간_중1_유사.js",
+      "sourceOrdinal": 8,
+      "problemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "templateKey": "TPL_M1_RATIONAL_CLASS_LINE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-438877e2f0f4-b61fd9f1",
+        "judge": "dots",
+        "rationale": "B와 E의 차9를 세 간격으로 나누어 간격3을 얻고 A,D의 수를 복원한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "e418b0258b917a24b61d8ee551cb81c510ed5d2364e2f08370b49165addf3f9b",
+        "judgedContentFingerprint": "c45e638245dc4f7cd3c96b7a1e4fb9b5564005f057a4065d9cbd5d2ae7a203a4",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "70ac19ca13181e6cfa0b1dc2226881289ac0288bfdbaba8364041631d68e0272",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-1mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-438877e2f0f4-b61fd9f1.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_COORDINATE_POINT_READING",
+          "templateKey": "TPL_COORDINATE_POINT_READING_CORE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_COORDINATE_POINT_READING",
+          "templateKey": "TPL_COORDINATE_POINT_READING_CORE",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-438877e2f0f4-303c8f72",
+        "judge": "Codex",
+        "rationale": "알려진 두 수의 차를 눈금 수로 나누어 한 칸의 크기를 구하고 각 점의 위치를 읽는다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "e418b0258b917a24b61d8ee551cb81c510ed5d2364e2f08370b49165addf3f9b",
+        "judgedContentFingerprint": "c45e638245dc4f7cd3c96b7a1e4fb9b5564005f057a4065d9cbd5d2ae7a203a4",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "70ac19ca13181e6cfa0b1dc2226881289ac0288bfdbaba8364041631d68e0272",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-438877e2f0f4-303c8f72.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 24
+}

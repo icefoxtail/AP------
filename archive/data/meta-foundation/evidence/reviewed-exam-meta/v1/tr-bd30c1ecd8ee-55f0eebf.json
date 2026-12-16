@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "tr-bd30c1ecd8ee-55f0eebf",
+  "requestSha256": "a3f57b14afc368511d7319fe65e93866b4cf46f8ff0af1cdb8322f34e579cc59",
+  "examUid": "24_향림중_2학기_중간_중1_유사2",
+  "sourceArchiveFile": "similar/middle/m1/2mid/24_향림중_2학기_중간_중1_유사2.js",
+  "sourceBlobSha1": "1bb20d0216882909b5ba743d7d0035b27554c151",
+  "sourceRawSha256": "8dd1b75ea0ca5a3f1aa8149f21e0a4767d4af1fca354e740be5b80c068abaada",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "f10fd633326963b47041752cfa40ba9a0ba8fa4d",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/draftpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-bd30c1ecd8ee-55f0eebf.type-ledger.json",
+        "sha256": "8ab4b7167d7f5a78399901a6b78ea7793e132485606719f6aa5de4832bb88b90"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 1,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_3bbff62e6048d75384f407235e7f8d4f5197388f0d26d26f1f54a75f9bbab113",
+      "sourceArchiveFile": "similar/middle/m1/2mid/24_향림중_2학기_중간_중1_유사2.js",
+      "sourceOrdinal": 11,
+      "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
+      "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_PARALLELOGRAM_MIDPOINT_AUDIT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-bd30c1ecd8ee-55f0eebf",
+        "judge": "Codex",
+        "rationale": "두 대각선이 서로를 이등분하므로 중점 양쪽의 변과 맞꼭지각을 이용해 합동을 판정한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request",
+          "rowCourse": "중1",
+          "courseRelation": "alias"
+        },
+        "judgedSourceFingerprint": "992b020aaae52134f542f3464c1b312b6569516f8aefa1662f0944a315366ee2",
+        "judgedContentFingerprint": "6608466c1c2808938011f947a320f3b87ac7fc11440b86c35a369b7cf3a2061e",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "96e4d016407963da137e183b3ab070b0ea976cee8f5448b246ea34de8cddaaec",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "f10fd633326963b47041752cfa40ba9a0ba8fa4d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/draftpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-bd30c1ecd8ee-55f0eebf.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
+          "templateKey": "",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 23
+}

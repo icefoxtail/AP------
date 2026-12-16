@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-7cbb38fc5a2b-77ad96b9",
+  "requestSha256": "77e04c885370792e2daeb5a548a6f0a3179f50950a69e4d9791788c8c90182a1",
+  "examUid": "26_왕운중_2학기_중간_중1_유사",
+  "sourceArchiveFile": "similar/middle/m1/2mid/26_왕운중_2학기_중간_중1_유사.js",
+  "sourceBlobSha1": "444960f583659524917d3384447b724365629a89",
+  "sourceRawSha256": "90449a4de2eb294e17999ab709f263ea94ee0d3632fe70536016c3896390ea61",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7cbb38fc5a2b-77ad96b9.type-ledger.json",
+        "sha256": "fa3e18d7e339f439697c0ee3ed3c808b4d8fe02972ce5ad4e048e03215e89f8b"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 1,
+  "registryChanges": [],
+  "typeApprovals": 1,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 0,
+    "content": 0,
+    "stale": 1
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_f362cbaf11d2752f63acf546a26c10482cb3d9ef770f5ac604a8984e272392d2",
+      "sourceArchiveFile": "similar/middle/m1/2mid/26_왕운중_2학기_중간_중1_유사.js",
+      "sourceOrdinal": 8,
+      "problemTypeKey": "PT_M1_INVERSE",
+      "templateKey": "TPL_M1_INVERSE_FORM",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "tr-7cbb38fc5a2b-59dfd3e3",
+        "judge": "dots",
+        "rationale": "반비례 상수 xy=-36을 구한 뒤 점의 포함 여부와 사분면 및 구간별 증감 진술을 대조한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1989a61b6043f84e3d693f59ecfe5459e29c6665e3d33e5ff1cf02d56d432ef8",
+        "judgedContentFingerprint": "0e5ea86334b7cd95c147fbd66c6405a7c16b85afbb56b69b3fe7bec1b7dfaae2",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "2ecf2f5f01113c2fe68e9d5ba83efc3d44f63307c180472d671a9354200b32bf",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/similar-m1-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-7cbb38fc5a2b-59dfd3e3.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_M1_PROPORTION_PARAMETER_EVALUATION",
+          "templateKey": "TPL_M1_PROPORTION_PARAMETER_EVALUATION_INVERSE_POINT_SUBSTITUTION",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "PT_M1_PROPORTION_PARAMETER_EVALUATION",
+          "templateKey": "TPL_M1_PROPORTION_PARAMETER_EVALUATION_INVERSE_POINT_SUBSTITUTION",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-7cbb38fc5a2b-77ad96b9",
+        "judge": "Codex",
+        "rationale": "대응하는 두 수의 곱으로 반비례 상수를 정하고 식 또는 그래프의 성질을 확인한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "d8223a009214d29aa604d01b1eeefe77f329728450fa7750f1baaa581cedad40",
+        "judgedContentFingerprint": "cc58fa2c04e6b618d1ce68094805636b9bdcac206a15bec12609102b01194b6d",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "772da7f9790cc93acbe710844daa92ec7759c1254b5db127e9fa3a86c6ea28d2",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7cbb38fc5a2b-77ad96b9.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 1,
+  "expectedQuestionCount": 23
+}

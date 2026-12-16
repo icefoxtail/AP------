@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-f510a08e8be0-970ffaa4",
+  "requestSha256": "32d2787c17116b390a6653e6260e0a57f754c264dc6fe217e38a878dbdf9a94b",
+  "examUid": "19_연향중_1학기_기말_중1_수학",
+  "sourceArchiveFile": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js",
+  "sourceBlobSha1": "26cf0e70c65779687446f1e1139cae5265849fe0",
+  "sourceRawSha256": "b7d99037469d3bf4853eb49668c257f62fb97b47dcacc7b16ac2b25b4ef022c5",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-f510a08e8be0-970ffaa4.type-ledger.json",
+        "sha256": "7a456ba88c804c0ae4731c90b579eef995236a673d731ade4d4ff3164f940a66"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 4,
+  "registryChanges": [],
+  "typeApprovals": 4,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 4,
+    "content": 0,
+    "stale": 0
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_e3d1a29ca5e72aa5f159dccd6eefbb9576b092076b78ae091ec92d9b0eeb5d11",
+      "sourceArchiveFile": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js",
+      "sourceOrdinal": 1,
+      "problemTypeKey": "PT_M1_POLYNOMIAL",
+      "templateKey": "TPL_M1_POLYNOMIAL_TERM",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-f510a08e8be0-f5f95534",
+        "judge": "dots",
+        "rationale": "항 4x²의 차수는 지수 2이며 계수 4가 아님을 확인한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a04f097ea78f5ea5306dbcf0ae4aa7ce32a4c34d485419acbd96a370c69d8246",
+        "judgedContentFingerprint": "16b444fd407f37884648b536e3a232ba049f9c9150cfac17a3d1b521a4e4e2b0",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "cfeb184425a4b84ecbdd638535fa4e601ff582c072bfe3a7e06ec050616c928b",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-f510a08e8be0-f5f95534.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-f510a08e8be0-970ffaa4",
+        "judge": "Codex",
+        "rationale": "부호를 포함하여 항을 나누고 각 항의 문자 부분과 계수 및 상수항을 구별한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a04f097ea78f5ea5306dbcf0ae4aa7ce32a4c34d485419acbd96a370c69d8246",
+        "judgedContentFingerprint": "16b444fd407f37884648b536e3a232ba049f9c9150cfac17a3d1b521a4e4e2b0",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "cfeb184425a4b84ecbdd638535fa4e601ff582c072bfe3a7e06ec050616c928b",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-f510a08e8be0-970ffaa4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_17618e0f93314e4d503fca0fe5e9c2cd667d3aae8643d7c70e2161c7e29c2036",
+      "sourceArchiveFile": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js",
+      "sourceOrdinal": 2,
+      "problemTypeKey": "PT_M1_EQUATION",
+      "templateKey": "TPL_M1_EQUATION_DEFINITION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-f510a08e8be0-f5f95534",
+        "judge": "dots",
+        "rationale": "등호로 두 식이 연결된 2x-6=-5를 찾는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1e0033ce221fcdd2f2076ee5d39a1987782919cb03baf532dafcbf32a99a3346",
+        "judgedContentFingerprint": "870adfed0b7c3718416173bac8c59bca78b0aa529d02c41a13638640d8c92598",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8cb9c3ceebc70f19316bbac07c75064e7665658f1b313b1026eb41d51027b60a",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-f510a08e8be0-f5f95534.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-f510a08e8be0-970ffaa4",
+        "judge": "Codex",
+        "rationale": "등호를 사용하여 두 수나 식을 연결한 것만 등식으로 고른다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1e0033ce221fcdd2f2076ee5d39a1987782919cb03baf532dafcbf32a99a3346",
+        "judgedContentFingerprint": "870adfed0b7c3718416173bac8c59bca78b0aa529d02c41a13638640d8c92598",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "8cb9c3ceebc70f19316bbac07c75064e7665658f1b313b1026eb41d51027b60a",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-f510a08e8be0-970ffaa4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_3effa70c3b7da0bb7b6d14c1616aa700851d701fddd6cd47a6662bd74cd61364",
+      "sourceArchiveFile": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js",
+      "sourceOrdinal": 3,
+      "problemTypeKey": "PT_M1_IDENTITY",
+      "templateKey": "TPL_M1_IDENTITY_UNDETERMINED_COEFFICIENT",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-f510a08e8be0-f5f95534",
+        "judge": "dots",
+        "rationale": "항등식의 계수 비교로 a=4,a+b=1에서 b=-3을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8442bf66bbe279cc0d5e276fb9616f1a9a7e06b5d4ea2c4dc4b7bdf316b44326",
+        "judgedContentFingerprint": "8372d94315414dfb7f2fe0f91ae2d9e82cf252942b613966a74f74aec7acf7ae",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "420073b624fdf0a0e4f2e1e8bbb05fd3db3a3d3f8b81871b956f75a27113024f",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-f510a08e8be0-f5f95534.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-f510a08e8be0-970ffaa4",
+        "judge": "Codex",
+        "rationale": "항등식 양변에서 일차항의 계수와 상수항을 각각 비교하여 미지의 계수를 정한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "8442bf66bbe279cc0d5e276fb9616f1a9a7e06b5d4ea2c4dc4b7bdf316b44326",
+        "judgedContentFingerprint": "8372d94315414dfb7f2fe0f91ae2d9e82cf252942b613966a74f74aec7acf7ae",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "420073b624fdf0a0e4f2e1e8bbb05fd3db3a3d3f8b81871b956f75a27113024f",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-f510a08e8be0-970ffaa4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_44243c43854b30f5c9613d3db733225162044fade2d91a8018058be38d5aa684",
+      "sourceArchiveFile": "original/middle/m1/1final/19_연향중_1학기_기말_중1_수학.js",
+      "sourceOrdinal": 20,
+      "problemTypeKey": "PT_M1_INVERSE",
+      "templateKey": "TPL_M1_INVERSE_GEAR",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-f510a08e8be0-f5f95534",
+        "judge": "dots",
+        "rationale": "맞물린 톱니 수가 같으므로 xy=18×6=108에서 y=108/x를 얻는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "fa67fe6b216ffab237245dbacdf333536ff21dbd8a9c66c3945bffc9a3cc7bbe",
+        "judgedContentFingerprint": "6e763d00b7181d69f1321039a7f6b0c5534ff318134ccb52d893a20a4a44a0a6",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1ea5c219b6f677521c80f34d4254fe61515f9b5c14966a32f1ac623cc28f874c",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m1-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-f510a08e8be0-f5f95534.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-f510a08e8be0-970ffaa4",
+        "judge": "Codex",
+        "rationale": "맞물려 움직인 톱니 수가 같으므로 톱니 수와 회전수의 곱을 일정하게 놓는다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "fa67fe6b216ffab237245dbacdf333536ff21dbd8a9c66c3945bffc9a3cc7bbe",
+        "judgedContentFingerprint": "6e763d00b7181d69f1321039a7f6b0c5534ff318134ccb52d893a20a4a44a0a6",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1ea5c219b6f677521c80f34d4254fe61515f9b5c14966a32f1ac623cc28f874c",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-f510a08e8be0-970ffaa4.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 4,
+  "expectedQuestionCount": 23
+}

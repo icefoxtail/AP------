@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-registration-v2",
+  "requestId": "ta-7e2d16e42bba-b631d43f",
+  "requestSha256": "6681ff9abc56154e211a29be0741ee0fb7f0b418b5a0c220f60353571fcb3270",
+  "examUid": "중1_1학기_일차식의계산",
+  "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+  "sourceBlobSha1": "f15699a95305d97b9e60a7210fb2856c35675ccc",
+  "sourceRawSha256": "9401aa4d2812a4f60bb8870bc770ad338b465fa763a9e951d2c6aeefc2a65c73",
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.type-ledger.json",
+        "sha256": "627443caf1bb2442db8591237e44245516130b2b8daf0739c3e178b03f83beb0"
+      }
+    ]
+  },
+  "fieldScope": "TYPE_ONLY",
+  "metadataRegistrationStatus": "REGISTERED",
+  "examFinalQaStatus": "NOT_EVALUATED_BY_REGISTRAR",
+  "consumerSearchStatus": "NOT_RUN",
+  "totalQuestions": 5,
+  "registryChanges": [],
+  "typeApprovals": 5,
+  "newMetadataApprovals": 0,
+  "rowBindingCounts": {
+    "exact": 4,
+    "content": 0,
+    "stale": 1
+  },
+  "appliedRecords": [],
+  "appliedIdentityRecords": [],
+  "fingerprintRepairs": [],
+  "runtimeRecords": [],
+  "typeRecords": [
+    {
+      "questionUid": "qid_v1_bd549e9da0dd33323761ccd52ef5faf2507f33da44ccec6202c9512753608d01",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+      "sourceOrdinal": 9,
+      "problemTypeKey": "PT_M1_EQUATION",
+      "templateKey": "TPL_M1_EQUATION_SOLUTION_SET",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7e2d16e42bba-9b248604",
+        "judge": "dots",
+        "rationale": "0x+3=3은 상수로 일차식이 아니므로④.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "912c0d935233fdf8190878f93aa99cc6f8826b73c089908e15eca0b5e75d5234",
+        "judgedContentFingerprint": "abec5dab010eb6807a40b38ec2944a908892bd52bbe837595f3ef35974c7e02a",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "6760b9106c894a8c5ff03a9140126aab0987a82228cf79e045b31ae839d22c42",
+        "resultSource": {
+          "branch": "data/type-judgment-t-20261116",
+          "commit": "e73ea4c1ac790d04b0a8faa1c7e85673e0e1362d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-t/types-m1.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7e2d16e42bba-9b248604.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-7e2d16e42bba-b631d43f",
+        "judge": "Codex",
+        "rationale": "식을 정리한 뒤 미지수 값에 따라 등식의 참과 거짓이 달라지는지 확인한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "912c0d935233fdf8190878f93aa99cc6f8826b73c089908e15eca0b5e75d5234",
+        "judgedContentFingerprint": "abec5dab010eb6807a40b38ec2944a908892bd52bbe837595f3ef35974c7e02a",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "6760b9106c894a8c5ff03a9140126aab0987a82228cf79e045b31ae839d22c42",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_0f318a25084ecf34a3913ddbd5d0c38e8d92de5c7ce571312b6abc3f8f9eeb42",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+      "sourceOrdinal": 43,
+      "problemTypeKey": "PT_M1_LITERAL_VALUE",
+      "templateKey": "TPL_M1_LITERAL_VALUE_SUBSTITUTE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7e2d16e42bba-cfaa89f8",
+        "judge": "claude-sonnet-5.5",
+        "rationale": "주어진 수를 식에 대입하고 통분하는 풀이에서 틀린 곳을 찾아 바르게 계산한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "4bf5a67edf322092c99dd50c247b921b8f16ef31e3081ee8dd6651cba0a70bc7",
+        "judgedContentFingerprint": "541ce726452eddb5706c2cb117138d6442f791d2b50cc328730a3f6318eca9fa",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "28739db51fdaca114c7d151ded0b52e81d2a83f0e16ae9254213355500e6f547",
+        "resultSource": {
+          "branch": "data/type-judgment-t-20261116",
+          "commit": "e73ea4c1ac790d04b0a8faa1c7e85673e0e1362d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-t/types-m1.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7e2d16e42bba-cfaa89f8.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-7e2d16e42bba-b631d43f",
+        "judge": "Codex",
+        "rationale": "음수는 괄호로 묶어 문자 자리에 대입하고 거듭제곱의 범위와 계산 순서를 지킨다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "4bf5a67edf322092c99dd50c247b921b8f16ef31e3081ee8dd6651cba0a70bc7",
+        "judgedContentFingerprint": "541ce726452eddb5706c2cb117138d6442f791d2b50cc328730a3f6318eca9fa",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "28739db51fdaca114c7d151ded0b52e81d2a83f0e16ae9254213355500e6f547",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_b87b22bec7f0359ed3f5c3bdd26039794cfefcf8fd5f579f24b88d845a8e9676",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+      "sourceOrdinal": 45,
+      "problemTypeKey": "PT_M1_LINEAR_EXPRESSION_STRUCTURE",
+      "templateKey": "TPL_M1_LINEAR_EXPRESSION_SIGNED_SUM_DIFFERENCE",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7e2d16e42bba-cfaa89f8",
+        "judge": "claude-sonnet-5.5",
+        "rationale": "(-1)^(4n-1)=-1, (-1)^(2n)=1로 정리한 뒤 분수 계수 일차식을 통분해 동류항끼리 계산한다",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "3f1fb98b90fb31d997e1e943ae0d240e0172c6b06e85ec5790ed41662d240779",
+        "judgedContentFingerprint": "e8f2fa6d915d437e0a4536ef2d456eef8960cc0b0b708fe26e358731ba594826",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "534c6aeedaea4d495be940141a97d633a27e8a885382c5aab81377089f0e9d81",
+        "resultSource": {
+          "branch": "data/type-judgment-t-20261116",
+          "commit": "e73ea4c1ac790d04b0a8faa1c7e85673e0e1362d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-t/types-m1.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7e2d16e42bba-cfaa89f8.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-7e2d16e42bba-b631d43f",
+        "judge": "Codex",
+        "rationale": "홀수 지수인 4n-1에서 -1의 거듭제곱을 -1로 바꾸고 각 항의 부호를 반영하여 식을 정리한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "3f1fb98b90fb31d997e1e943ae0d240e0172c6b06e85ec5790ed41662d240779",
+        "judgedContentFingerprint": "e8f2fa6d915d437e0a4536ef2d456eef8960cc0b0b708fe26e358731ba594826",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "534c6aeedaea4d495be940141a97d633a27e8a885382c5aab81377089f0e9d81",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_681d718722ad8a8eab0ecd08cb3b0cff570d23646574c626b013b54f366e2a76",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+      "sourceOrdinal": 52,
+      "problemTypeKey": "PT_M1_TRANSLATION",
+      "templateKey": "TPL_M1_TRANSLATION_AREA",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7e2d16e42bba-9b248604",
+        "judge": "dots",
+        "rationale": "그림의 외곽 여섯 변을 합하면(y+3)+(x-6)+3+6+y+x=2x+2y+6.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "ab80623b5e68db959d4c1c25ac23f59e5956d1c8787ef3fca973ca55d9d7824a",
+        "judgedContentFingerprint": "4bfcd82ac7cb3ad5b12249d983ca78810377fe729c348b3e487421af2f8446b3",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "f666520eedd13354ff430852cf8edc6324358a150f464f8745e28cd693e1f5b0",
+        "resultSource": {
+          "branch": "data/type-judgment-t-20261116",
+          "commit": "e73ea4c1ac790d04b0a8faa1c7e85673e0e1362d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-t/types-m1.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7e2d16e42bba-9b248604.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-7e2d16e42bba-b631d43f",
+        "judge": "Codex",
+        "rationale": "주어진 문자로 각 변의 길이를 표현하고 넓이 또는 둘레 공식에 대입하여 필요한 부분을 구한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "ab80623b5e68db959d4c1c25ac23f59e5956d1c8787ef3fca973ca55d9d7824a",
+        "judgedContentFingerprint": "4bfcd82ac7cb3ad5b12249d983ca78810377fe729c348b3e487421af2f8446b3",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "f666520eedd13354ff430852cf8edc6324358a150f464f8745e28cd693e1f5b0",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_1490218d3d9e4d74bc8ccbb1c897f33b5d409a415807bcedaf10d9da35a7bab9",
+      "sourceArchiveFile": "types/middle/m1/중1_1학기_일차식의계산.js",
+      "sourceOrdinal": 55,
+      "problemTypeKey": "PT_M1_RATIONAL_ARITHMETIC",
+      "templateKey": "TPL_M1_RATIONAL_ARITHMETIC_DISTRIBUTION",
+      "fieldStatus": {
+        "problemType": "approved_direct_judgment",
+        "template": "draft_single_model"
+      },
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-7e2d16e42bba-9b248604",
+        "judge": "dots",
+        "rationale": "분배법칙으로 근처 기준수에 대한 차를 모아2008,1000,565668.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "901ce1c2979334dcfa4e3a3d0331e047b31b4b5f06843ab839868386b09c7b86",
+        "judgedContentFingerprint": "4646f03c35249a66c3c4ac15ad082d89270994d35ed4713ff5dbef8a78472e92",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "435f46b0d4cb8ec3ca02c66d7091625666e6651686910cc9dfad722d1e510544",
+        "resultSource": {
+          "branch": "data/type-judgment-t-20261116",
+          "commit": "e73ea4c1ac790d04b0a8faa1c7e85673e0e1362d",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-t/types-m1.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-7e2d16e42bba-9b248604.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "templateApproval": {
+        "schemaVersion": "archive-template-append-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "ta-7e2d16e42bba-b631d43f",
+        "judge": "Codex",
+        "rationale": "999와 1001을 1000에서 1을 빼거나 더한 수로 바꾸고 분배법칙을 적용한다.",
+        "grade": "draft_single_model",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중1 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "901ce1c2979334dcfa4e3a3d0331e047b31b4b5f06843ab839868386b09c7b86",
+        "judgedContentFingerprint": "4646f03c35249a66c3c4ac15ad082d89270994d35ed4713ff5dbef8a78472e92",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "435f46b0d4cb8ec3ca02c66d7091625666e6651686910cc9dfad722d1e510544",
+        "resultSource": {
+          "branch": "work/m1-type-evidence-9cbc40",
+          "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-7e2d16e42bba-b631d43f.json",
+        "priorTemplate": {
+          "templateKey": "",
+          "templateStatus": "manual_review_pending"
+        }
+      }
+    }
+  ],
+  "outputDigests": [],
+  "scope": "PARTIAL_UIDS",
+  "partialUidCount": 5,
+  "expectedQuestionCount": 58
+}
