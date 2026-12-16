@@ -10,7 +10,7 @@ const { createLocalStudentWorker } = require(process.env.AP_GROWTH_FIXTURE || '.
 const root = path.resolve(__dirname,'..');
 const output = process.argv.find(a => a.startsWith('--output='))?.slice(9);
 const classId = 'qa-navigation-class', assignment = 'qa-navigation-complete', session = 'qa-navigation-session';
-const origin = 'http://127.0.0.1:8891';
+const origin = 'http://127.0.0.1:18751';
 const date = '2026-12-16';
 const url = id => origin + '/AP------/apmath/?' + new URLSearchParams({
     counselClass:classId,counselAssignment:assignment,counselSession:session,counselStudent:id
@@ -49,7 +49,25 @@ async function seed(worker) {
     ]);
 }
 
-async function run(browser,worker,width,height) {
+async function addJournal({db,identity:{id}}) {
+    // The same original contains a wrong answer and an unknown new variant;
+    // its retry and a view must not inflate first-attempt denominators.
+    const events = [
+        ['original','qa-navigation-question-2','wrong'],
+        ['direct','practice-x','unknown'],
+        ['direct','practice-y','correct'],
+        ['tpl','practice-z','wrong'],
+        ['tpl','practice-z','correct'],
+        ['direct','practice-x','viewed']
+    ];
+    await db.batch(events.map(([kind,uid,outcome], index)=>db.prepare(`
+        INSERT INTO student_wrong_review_events
+          (student_id,assignment_id,session_id,class_id,original_no,source_uid,question_uid,event_id,attempted_at,outcome,kind,body)
+          VALUES (?,?,?,?,2,'qa-navigation-question-2',?,?,?,?,?,'{}')`)
+        .bind(id,assignment,session,classId,uid,'growth-'+index,date+'T00:00:0'+index+'Z',outcome,kind)));
+}
+
+async function run(browser,worker,width,height,withJournal = false) {
     const ctx = await browser.newContext({ viewport:{width,height}, locale:'ko-KR',timezoneId:'Asia/Seoul', serviceWorkers:'block',
         isMobile:width<500, hasTouch:width<=820 });
     const writes = [], errors = [];
@@ -104,9 +122,17 @@ async function run(browser,worker,width,height) {
         const text=await panel.innerText();
         assert.match(text,/\+50%p/);
         assert.match(text,/오답 표시 2\/4문항/);
-        assert.match(text,/원본 재해결\s*1\/1/);
-        assert.match(text,/새 유사 첫 시도\s*미확인/);
-        assert.match(text,/반복 오답\s*미확인/);
+        if (withJournal) {
+            assert.match(text,/원본 재해결\s*0\/1/);
+            assert.match(text,/새 유사 첫 시도\s*1\/2/);
+            assert.match(text,/반복 오답\s*1\/1/);
+            assert.match(text,/복습 이력 · 모르겠음 1회/);
+            assert.doesNotMatch(text,/모두 맞혔습니다|원본 해결 확인/);
+        } else {
+            assert.match(text,/원본 재해결\s*1\/1/);
+            assert.match(text,/새 유사 첫 시도\s*미확인/);
+            assert.match(text,/반복 오답\s*미확인/);
+        }
         const geometry=await panel.evaluate(el=>({x:el.getBoundingClientRect().x,width:el.getBoundingClientRect().width,
             overflows:el.scrollWidth-el.clientWidth, viewport:innerWidth,body:document.documentElement.scrollWidth}));
         assert.ok(geometry.overflows<=1 && geometry.x>=-1 && geometry.x+geometry.width<=geometry.viewport+1 && geometry.body<=geometry.viewport+1,JSON.stringify(geometry));
@@ -137,12 +163,40 @@ async function run(browser,worker,width,height) {
             await field.fill(saved);
             assert.deepEqual(writes,[]);
         }
+        const accepted = await field.inputValue();
+        const inspect = el => ({
+            donut: el.querySelector('.ac-donut').style.background,
+            summary: el.querySelector('.ac-highlight section p').textContent,
+            memo: el.querySelector('.ac-teacher-opinion')?.textContent,
+            bars: [...el.querySelectorAll('.ac-track i')].map(bar=>bar.style.width)
+        });
+        const presented = await page.locator('.ac-result .ac-attempt').evaluate(inspect);
+        assert.equal(presented.memo, accepted);
+        if (withJournal) {
+            assert.match(accepted,/유사문항은 2개 중 1개/);
+            assert.match(accepted,/1문항은 아직 맞히지 못했습니다/);
+        }
+        await page.evaluate(()=>{window.print=()=>{window.testPrint=true;};});
+        await action('print').click();
+        await page.waitForFunction(()=>window.testPrint);
+        await page.emulateMedia({media:'print'});
+        const printed = await page.locator('#ac-print-root .ac-attempt').evaluate(inspect);
+        assert.deepEqual(printed, presented);
+        assert.deepEqual(printed.bars,['50%','50%']);
+        assert.match(printed.donut,/50%/);
+        const printText = await page.locator('#ac-print-root').innerText();
+        assert.doesNotMatch(printText,/교사용|반복 오답|qa-navigation|다른 합성 학생/);
+        assert.match(printText,/단원과 난도를 함께 확인할 수 있는 문항이 없습니다/);
+        if(output) await page.pdf({path:path.join(output,'growth-'+width+'.pdf'),format:'A4',printBackground:true});
+        await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+        await page.emulateMedia({media:'screen'});
         await page.locator('[data-ac-action="student"][data-value="second-s"]').click();
         await panel.getByText('100% (2/2)',{exact:true}).waitFor();
         assert.doesNotMatch(await panel.innerText(),/기존 의견|자습으로 다시 푼|오답 표시 2\/4|원본 재해결\s*1\/1/);
+        assert.doesNotMatch(await panel.innerText(),/원본 재해결\s*0\/1|새 유사 첫 시도\s*1\/2/);
         assert.equal(await field.inputValue(),'');
         assert.deepEqual(errors,[]);
-        console.log(width+'x'+height,'PASS',JSON.stringify(geometry));
+        console.log(width+'x'+height, withJournal ? 'journal mixed' : 'legacy only', 'PASS print parity',JSON.stringify(geometry));
     } catch(e) {
         console.error(errors, (await page.locator('body').innerText()).slice(-700));
         throw e;
@@ -159,6 +213,8 @@ async function run(browser,worker,width,height) {
         browser=await chromium.launch({executablePath:process.env.AP_CHROME,headless:true});
         console.log('Chrome',browser.version());
         for(const [width,height] of [[1440,960],[820,1180],[390,844]]) await run(browser,worker,width,height);
+        await addJournal(worker);
+        for(const [width,height] of [[1440,960],[820,1180],[390,844]]) await run(browser,worker,width,height,true);
         assert.deepEqual(blocked,[]);
     } finally { await browser?.close(); await worker.dispose(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

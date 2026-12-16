@@ -1,4 +1,6 @@
 /* Teacher Finder: a compact opt-in query, same tokens and touch size as the existing filters. */
+.ns-home-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+.ns-home-head .home-link { color: var(--brand-ink); }
 .ns-search {
   min-width: 0;
   border: 1px solid var(--line);
@@ -33,6 +35,8 @@
 .ns-search .ns-names, .ns-search .ns-wait { margin: 0; color: var(--ink-2); }
 .ns-search .ns-warning { margin: 0; color: var(--warn); padding: 10px 12px; background: var(--warn-bg); border-radius: var(--radius-field); }
 .ns-search [data-ns-status]:empty { display: none; }
+.ns-search :is([data-ns-status], [data-ns-summary]) { scroll-margin-block: 84px 200px; }
+.ns-search :is([data-ns-status], [data-ns-summary]):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .ns-list { margin: 0; padding: 0; list-style: none; }
 .ns-list li { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--line); }
 .ns-list li span { color: var(--ink-2); }

@@ -21,7 +21,7 @@
         const single = entry.pack.submitted.filter(s => s.studentId === entry.session.studentId && !s.archived).length === 1;
         const legacy = data.self_study_available === true && Array.isArray(data.self_study) && single;
         const result = {
-            journal, legacy, original: pair(), fresh: pair(), repeated: pair(), latest: pair(), similar: pair(),
+            journal, legacy, hasOriginalHistory: false, original: pair(), fresh: pair(), repeated: pair(), latest: pair(), similar: pair(),
             uncertain: 0, unknown: 0, latestUnknown: 0, unattempted: 0, wrong: wrong.size, next: []
         };
         if (entry.session.archived) return result;
@@ -46,16 +46,30 @@
                 if (![oa, oc, pa, pc, fa, fc, unknown, misses].every(valid) ||
                     oc > oa || pc > pa || fc > fa || fa > pa || fc > pc || fa - fc > pa - pc ||
                     oa + pa !== oc + pc + unknown + misses) { result.uncertain++; continue; }
+                const { original_unknown: ou, fresh_unknown: fu } = row;
+                const split = ou !== undefined || fu !== undefined;
+                // Keep issued originals with only unknown or ambiguous tries out
+                // of the denominator instead of reviving a stale latest answer.
+                if (oa) result.hasOriginalHistory = true;
+                if (split && (!valid(ou) || !valid(fu) || ou > oa - oc || fu > fa - fc ||
+                    ou + fu > unknown || unknown - ou - fu > pa - pc - (fa - fc))) {
+                    result.uncertain++; continue;
+                }
                 result.unknown += unknown;
                 if (oa + pa > unknown) {
                     result.repeated.counted++;
                     if (misses >= 2) { repeats.add(no); result.repeated.correct++; }
                 }
-                if (oc || oa > unknown) {
+                if (split ? oa > ou : oc || oa > unknown) {
                     result.original.counted++;
                     if (oc) { recovered.add(no); result.original.correct++; }
-                } else if (oa && misses) result.uncertain++;
-                // unknown_count is not broken down by kind. Count only where
+                } else if (!split && oa && misses) result.uncertain++;
+                if (split) {
+                    result.fresh.counted += fa - fu;
+                    result.fresh.correct += fc;
+                    continue;
+                }
+                // Older Workers only report the total unknown count. Count where
                 // the number of fresh unknowns has a unique solution.
                 const low = Math.max(0, unknown - (oa - oc) - (pa - pc - (fa - fc)));
                 const high = Math.min(unknown, fa - fc);
@@ -97,7 +111,7 @@
             const skill = skills.get(label);
             skill.nos.push(q.no);
             if (repeats.has(q.no)) skill.repeated++;
-            if (!(result.original.counted ? recovered : latestRight).has(q.no)) skill.pending++;
+            if (!(result.hasOriginalHistory ? recovered : latestRight).has(q.no)) skill.pending++;
         }
         result.next = [...skills.values()].sort((a,b) =>
             b.repeated - a.repeated || b.pending - a.pending || b.nos.length - a.nos.length || a.nos[0] - b.nos[0]).slice(0, 3);
@@ -129,9 +143,11 @@
             const { from, through, exam } = growth.current;
             lines.push(from + '~' + through + ' 일반 시험 첫 제출에서 정오가 확인된 ' + checked(exam) + '문항 중 ' + exam.correct + '문항을 맞혔습니다.');
         }
-        const solved = stats.original.counted ? stats.original : stats.latest;
-        if (solved.counted) lines.push('이번 시험에서 틀린 문제 중 자습으로 다시 푼 ' + solved.counted + '문항 ' +
-            (solved.correct === solved.counted ? '모두 맞혔습니다.' : '중 ' + solved.correct + '문항을 맞혔습니다.'));
+        const solved = stats.hasOriginalHistory ? stats.original : stats.latest;
+        if (solved.counted) lines.push('이번 시험 오답을 자습으로 다시 푼 결과, ' +
+            (solved.correct === 0 ? solved.counted + '문항은 아직 맞히지 못했습니다.' :
+                solved.correct === solved.counted ? solved.counted + '문항을 모두 맞혔습니다.' :
+                    solved.counted + '문항 중 ' + solved.correct + '문항을 맞혔습니다.'));
         if (stats.fresh.counted) lines.push('처음 푼 유사문항은 ' + stats.fresh.counted + '개 중 ' + stats.fresh.correct + '개를 맞혔습니다.');
         return lines.join(' ');
     }
@@ -167,25 +183,25 @@
             '<small>구분할 수 없는 출제 ' + (growth.current.unknown_kind + growth.previous.unknown_kind) + '회는 제외했습니다.</small>' : '') :
             growth?.status === 'limit' ? '<p>비교 범위가 ' + growth.limit + '회를 넘어 일부 결과로 추세를 계산하지 않았습니다.</p>' :
             '<p>기간별 기록을 확인하지 못했습니다. <button type="button" class="ac-button" data-ac-action="growth-retry">다시 조회</button></p>';
-        const solved = stats.original.counted ? stats.original : stats.latest;
+        const solved = stats.hasOriginalHistory ? stats.original : stats.latest;
         const text = memo(entry, stats, growth);
         return '<h3>학생 성장 <small>교사용 · ' + esc(entry.pack.assignment.className) + ' · ' + esc(entry.session.name || '이름 미확인') + '</small></h3>' +
             '<p>최초 정답률 · 출제일 기준 직전 28일과 최근 28일 (한국 시간)</p>' + official +
             '<small>회차별 현재 유효한 첫 제출의 정답 / 정오 확인 문항입니다. 미응시는 배정 명단에 있고 제출 기록이 없는 경우입니다. 부분득점과 미확인은 빼고 계산합니다.</small>' +
             packets + '<h4>이번 응시 자습 · ' + esc(entry.pack.assignment.date || '출제일 미확인') + ' 출제분의 조회 시점 누적</h4>' +
             '<div class="ac-growth-stats">' +
-                tile('원본 재해결', fraction(solved), stats.original.counted ? '한 번 이상 해결 / 정오 확인 원본' : '자습표 최근 정답 / 정오 확인 원본') +
+                tile('원본 재해결', fraction(solved), stats.hasOriginalHistory ? '한 번 이상 해결 / 정오 확인 원본' : '자습표 최근 정답 / 정오 확인 원본') +
                 tile('새 유사 첫 시도', fraction(stats.fresh), '첫 정답 / 정오 확인 첫 시도') +
                 tile('반복 오답', fraction(stats.repeated), '자습 오답 2회 이상 / 정오 확인 복습 묶음') + '</div>' +
             '<small>공식 오답 ' + stats.wrong + '문항 기준 · 자습 기록은 성적에 반영하지 않습니다. ' +
-                (stats.journal ? '모르겠음 ' + stats.unknown + '회. ' : '복습 이력이 없어 첫 시도와 반복 오답은 미확인입니다. ') +
-                (stats.legacy ? '자습표 최근 유사 정답 ' + fraction(stats.similar) + ' · 모르겠음 ' + stats.latestUnknown + '개 · 미시도 ' + stats.unattempted + '개. ' : '자습표 연결 미확인. ') +
+                (stats.journal ? '<br>복습 이력 · 모르겠음 ' + stats.unknown + '회. ' : '복습 이력이 없어 첫 시도와 반복 오답은 미확인입니다. ') +
+                (stats.legacy ? '<br>자습표 최근 기록 · 유사 정답 ' + fraction(stats.similar) + ' · 모르겠음 ' + stats.latestUnknown + '개 · 미시도 ' + stats.unattempted + '개. ' : '자습표 연결 미확인. ') +
                 (stats.uncertain ? '구분할 수 없는 기록은 제외했습니다.' : '') + '</small>' +
             (stats.next.length ? '<h4>보강할 유형</h4><ul>' + stats.next.map(skill => '<li>' + esc(skill.label) + ' · ' +
                 skill.nos.join(', ') + '번' + (!skill.pending ? ' · 원본 해결 확인' : '') + (skill.repeated ? ' · 반복 오답 ' + skill.repeated + '문항' : '') + '</li>').join('') + '</ul>' :
                 '<small>보강을 제안할 확정 오답이 없습니다.</small>') +
             (text ? '<section class="ac-growth-note"><p>' + esc(text) + '</p><button type="button" class="ac-button" data-ac-action="growth-add"' +
-                (editable ? '' : ' disabled') + '>선생님 의견에 추가</button><small>추가 후 직접 저장하세요. 자동 발송하지 않습니다.</small></section>' : '');
+                (editable ? '' : ' disabled') + '>선생님 의견에 추가</button><small>의견은 직접 저장해 주세요. 자동 발송되지 않습니다.</small></section>' : '');
     }
 
     return { analyze, matches, memo, panel, trend };

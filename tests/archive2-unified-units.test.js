@@ -35,6 +35,7 @@ function joinedUnitIndex(data, index, metadata = { records: [] }) {
 
 function harness(data) {
   const events = new Map(), nodes = new Map(), storage = new Map();
+  const windowEvents = new Map();
   const node = id => {
     if (!nodes.has(id)) nodes.set(id, {
       innerHTML: '', textContent: '', dataset: {},
@@ -59,7 +60,7 @@ function harness(data) {
         events.get(name).push(callback);
       },
     },
-    addEventListener() {},
+    addEventListener: (name, callback) => windowEvents.set(name, callback),
     fetch: async url => ({ ok: true, json: async () => JSON.parse(read(new URL(String(url)).pathname.replace(/^\/archive\//, ''))) }),
     Archive2Core: core,
     Archive2UnifiedUnits: Unified,
@@ -87,6 +88,10 @@ function harness(data) {
   w.state.indexVersion = data.indexVersion;
   return {
     w, ctx,
+    async popstate(url) {
+      ctx.location = new URL(url);
+      await windowEvents.get('popstate')();
+    },
     async click(dataset) {
       for (const callback of events.get('click') || [])
         await callback({ target: { closest: () => ({ dataset }) } });
@@ -132,6 +137,29 @@ test('학교별 기출 선택 자료: no grade filter preserves the selected 고
   assert.equal(reloaded.state.filters.grade, '고2');
   assert.equal(reloaded.state.filters.semanticSubject, 'GEOMETRY');
   assert.deepEqual(plain(reloaded.state.sources), [file]);
+
+  const { w: restored, ctx, click: edit, popstate } = harness(data);
+  restored.state.view = 'home';
+  let address = ctx.location;
+  ctx.history.pushState = ctx.history.replaceState = (_, __, next) => { address = new URL(next); };
+  restored.applyDraft(plain(w.draft()));
+  assert.equal(address.searchParams.get('view'), 'compose');
+  assert.deepEqual(address.searchParams.getAll('source'), [file]);
+  assert.deepEqual(plain(restored.state.selected.map(q => q.questionUid)), plain(w.state.selected.map(q => q.questionUid)));
+  await edit({ action: 'sources-clear' });
+  assert.deepEqual(plain(restored.state.sources), []);
+  assert.deepEqual(address.searchParams.getAll('source'), []);
+  assert.equal(address.searchParams.has('range'), false);
+  await edit({ action: 'restore-cleared' });
+  assert.deepEqual(plain(restored.state.sources), [file]);
+  assert.deepEqual(address.searchParams.getAll('source'), [file]);
+  assert.equal(restored.state.selected.length, 20);
+  const savedAddress = address.href;
+  await edit({ action: 'new-draft' });
+  assert.deepEqual(address.searchParams.getAll('source'), []);
+  await popstate(savedAddress);
+  assert.deepEqual(plain(restored.state.sources), [file]);
+  assert.deepEqual(new Set(restored.scopeOptions().flatMap(scope => scope.scopeQuestionUids)), new Set(expected));
 });
 
 test('학교별 기출 선택 자료: mixed grades, missing sources and a cleared selection cannot become a whole-grade paper', async () => {
@@ -150,9 +178,15 @@ test('학교별 기출 선택 자료: mixed grades, missing sources and a cleare
   }
   w.state.view = 'compose';
   w.state.urlSources = [file, 'not-in-catalog.js'];
-  w.applySourceRoute();
+  assert.match(w.applySourceRoute(), /다시 선택/);
   assert.equal(w.state.view, 'find');
   assert.match(ctx.document.getElementById('status').textContent, /다시 선택/);
+  w.state.view = 'compose';
+  w.state.urlSources = [file, another.file];
+  assert.match(w.applySourceRoute(), /같은 학년/);
+  assert.equal(w.state.view, 'find');
+  assert.deepEqual(plain(w.state.sources), [file, another.file]);
+  assert.match(ctx.document.getElementById('status').textContent, /같은 학년/);
 });
 
 test('reviewed 2009 Yeonhyang Q10 is discoverable under its original curriculum and historical topic', async () => {

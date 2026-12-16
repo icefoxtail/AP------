@@ -41,6 +41,23 @@ test("ambiguous, negative, out of range and unsupported phrases never collapse t
   assert.equal(topic, "화성인이좋아하는");
   assert.equal(N.topicEvidence(topic, { record: {}, unitLabel: "도형의 닮음" }, "", []), "");
 });
+test("학년도와 과목 뒤 조사를 단원으로 오해하지 않고 난이도 범위는 되묻는다", () => {
+  for (const raw of [
+    "2026학년도 금당고 고2 2학기 기말 기하에서 5문제",
+    "26학년도 금당고 고2 2학기 기말 기하와 벡터에서 5개",
+    "금당고 26년도 고2 2학기 기말 기하 5문항",
+  ]) {
+    const { filters: f, errors } = N.parse(raw, ["금당고"]);
+    assert.deepEqual(errors, [], raw);
+    assert.deepEqual([f.grade, f.school, f.year, f.semester, f.examType, f.subject, f.topic, f.count],
+      ["고2", "금당고", 2026, "2", "final", "GEOMETRY", "", 5], raw);
+    assert.deepEqual(N.parse(N.editableQuery(f), ["금당고"]).filters, f);
+  }
+  for (const text of ["중2 닮음 난이도 3에서 5 사이 10개", "중2 닮음 난도 3단계에서 4단계까지 5문항"])
+    assert.match(N.parse(text).errors.join(" "), /모호/);
+  assert.equal(N.parse("고2 기하평균 5문항").filters.subject, "");
+  assert.equal(N.parse("고2 기하평균 5문항").filters.topic, "기하평균");
+});
 test("a combined unit heading, a shared solution heading, or negation is not evidence", () => {
   const entry = { record: {}, unitLabel: "도형의 닮음과 피타고라스 정리" };
   assert.equal(N.topicEvidence("닮음", entry, "피타고라스 정리", []), "");

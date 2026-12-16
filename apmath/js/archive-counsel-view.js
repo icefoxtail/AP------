@@ -175,7 +175,7 @@
             '<div class="ac-chip-grid">' + questions.map((q, i) => markChip(q, entry.marks[i], interactive)).join('') +
             '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 ' + (entry.report.totals.partial ? '<b>△</b> 부분득점 ' : '') + '<b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
             (report.byUnit.groups.length ? '<section class="ac-analysis-grid"><div>' + rowTitle('단원별 결과') +
-                bars(report.byUnit.groups, naturalCopy) + '</div><div>' + rowTitle('단원 × 난도') + matrix(report, naturalCopy) + '</div></section>' : '') +
+                bars(report.byUnit.groups, naturalCopy) + '</div><div>' + rowTitle('단원 × 난도') + (matrix(report, naturalCopy) || '<p class="ac-muted">단원과 난도를 함께 확인할 수 있는 문항이 없습니다.</p>') + '</div></section>' : '') +
             '<section>' + rowTitle('다시 볼 유형', '이 시험에서 틀린 문항 기준') +
             (comments ? '<div class="ac-type-grid">' + comments + '</div>' : '<p class="ac-muted">' +
                 (totals.unchecked ? '확인된 오답이 아직 없습니다.' : '확인된 오답이 없습니다.') + '</p>') + '</section>' +

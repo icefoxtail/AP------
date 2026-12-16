@@ -16,7 +16,7 @@
     rememberCurrentHistoryEntry, render, renderControls, renderMobileActions, replaceUrlState, request,
     review, routeUrl, saveWorkSignature, savedPaperIds, scopeOptions, seal, selectedScopePaths,
     selectedScopeQuestionUids, showDialog, state, storageKey, teacherSessionOk, unifiedIndex, unique,
-    updateOriginalPreview, workspaceMatchOptions;
+    updateOriginalPreview, urlState, workspaceMatchOptions;
   WS.links.push(() => {
     ({
       $, META_FACET_FILTERS, QuickTree, SAVED_PAPER_UUID, api, assessmentSelectionOptions, button,
@@ -25,7 +25,7 @@
       rememberCurrentHistoryEntry, render, renderControls, renderMobileActions, replaceUrlState, request,
       review, routeUrl, saveWorkSignature, savedPaperIds, scopeOptions, seal, selectedScopePaths,
       selectedScopeQuestionUids, showDialog, state, storageKey, teacherSessionOk, unifiedIndex, unique,
-      updateOriginalPreview, workspaceMatchOptions
+      updateOriginalPreview, urlState, workspaceMatchOptions
     } = WS.api);
   });
   V.classRows = [];
@@ -579,9 +579,14 @@
       state.saveResultState = data.savedPaperIds?.length ? "SAVED" : data.saveError ? "FAILED" : "";
     }
     if (state.saveResultState === "SAVING") state.saveResultState = "RESULT_UNKNOWN";
-    const hadUidRoute = Boolean(state.uidRoute || state.urlUids.length);
+    const enteringCompose = state.view !== "compose";
+    const hadRoute = state.uidRoute || state.urlUids.length || previousScopeState.sources.length ||
+      state.urlSources.length || state.editSavedPaperId;
     state.uidRoute = null;
     state.urlUids = [];
+    state.editSavedPaperId = "";
+    state.urlSources = [...state.sources];
+    state.urlRange = state.sources.length && state.distribution === "all" ? "all" : "";
     state.filters = restoredFilters;
     state.scopes = restoredScopeKeys;
     state.scopeNotice = droppedScopeCount
@@ -625,7 +630,9 @@
     state.ackWarnings = false;
     state.view = "compose";
     state.inspector = "summary";
-    if (hadUidRoute) replaceUrlState();
+    // 이어하기 must reload this source selection, not the home page or a previous paper.
+    if (enteringCompose) urlState();
+    else if (hadRoute || state.sources.length) replaceUrlState();
     render();
     status(
       (data.indexVersion === state.catalog.indexVersion
@@ -1516,9 +1523,10 @@
       return;
     }
     if (state.selected.length) save();
+    const hadSources = state.view === "compose" && (state.sources.length || state.urlSources.length);
     const hadUidRoute = resetWorkingDraft();
     state.view = "compose";
-    if (hadUidRoute) replaceUrlState();
+    if (hadUidRoute || hadSources) replaceUrlState();
     render();
     scheduleSave();
   }
@@ -1537,6 +1545,8 @@
       composeNotice: "",
       selected: [],
       sources: [],
+      urlSources: [],
+      urlRange: "",
       scopes: [],
       buckets: [],
       includeExtended: false,

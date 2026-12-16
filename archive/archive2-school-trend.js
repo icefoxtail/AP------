@@ -173,7 +173,25 @@
     return [...groups.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ko"));
   }
 
-  function analyze(sample, readings, labelOf = () => "") {
+  // Finder knows the original curriculum; a unified unit can cover multiple revisions.
+  // Neither an ambiguous paper nor an empty entry is evidence of a change.
+  function curriculumFor(years, finderIndex) {
+    const byYear = new Map(), unknown = [];
+    for (const { exam } of years) {
+      const keys = finderIndex?.get(Core.normalizeFile(exam.file))?.curriculumKeys;
+      const revision = keys?.size === 1 ? text([...keys][0]) : "";
+      if (/^20\d\d$/.test(revision)) byYear.set(yearOf(exam), revision);
+      else unknown.push(yearOf(exam));
+    }
+    const revisions = [...new Set(byYear.values())].sort();
+    const notice = [
+      revisions.length > 1 ? revisions.join("·") + " 개정 기출이 섞여 있어 연도별 시험 범위가 다를 수 있습니다." : "",
+      unknown.length ? unknown.join("·") + "년은 교육과정을 확인하지 못했습니다." : "",
+    ].filter(Boolean).join(" ");
+    return { byYear, notice };
+  }
+
+  function analyze(sample, readings, labelOf = () => "", finderIndex) {
     const byFile = new Map(readings.map(r => [r.exam.file, r]));
     const years = sample.papers.map(e => byFile.get(e.file)).filter(p => p?.items.length && isOriginal(p.exam));
     if (years[0]?.exam.file !== sample.anchor.file) return null;
@@ -183,7 +201,7 @@
     const threshold = Math.max(2, Math.ceil(years.length / 2));
     const frequent = types.filter(g => g.approvedYears.size >= threshold)
       .sort((a, b) => b.approvedYears.size - a.approvedYears.size || b.approved - a.approved);
-    return { sample, years, items, summary: stats(items), units, types, threshold, frequent,
+    return { sample, years, items, summary: stats(items), units, types, threshold, frequent, curriculum: curriculumFor(years, finderIndex),
       failed: readings.filter(r => r.failed), scope: new Set(years[0].items.map(q => q.unit).filter(Boolean)) };
   }
 
@@ -237,7 +255,8 @@
     }
     const note = yearsText + "년 기출 기준 · " + (extras.length ? "기출과 연결 유사" : "기출") +
       " · " + (rows ? rows.map(row => row.label + " " + row.count + "문항").join("·")
-        : units.map(t => t.label).join("·") + (mode === "mock" ? " 비중 참고" : "")) + " · 연습용이며 실제 출제 예측이 아닙니다.";
+        : units.map(t => t.label).join("·") + (mode === "mock" ? " 비중 참고" : "")) + " · 연습용이며 실제 출제 예측이 아닙니다." +
+      (report.curriculum.notice ? " " + report.curriculum.notice : "");
     return { source: "school", subject: subjectOf(sample.anchor), title: sample.title + " " + label, filters: { grade: sample.anchor.grade },
       purpose: modes[mode][1], count, rounds, uids: [...candidates.keys()], weights, writtenUids, formCheckComplete: true,
       difficulties: mode === "hard" ? [4, 5] : [1, 2, 3, 4, 5], note,
@@ -251,10 +270,12 @@
     const fraction = (num, den) => den ? num + "/" + den : "자료 없음";
     const yearRow = ({ exam, items }) => {
       const a = stats(items);
+      const revision = report.curriculum.byYear.get(yearOf(exam));
       const score = a.points === a.total ? (a.sum / 100) + "점" + (a.sum === 10000 ? "" : " · 합계 확인 필요")
         : "배점 " + fraction(a.points, a.total) + " 확인";
       const open = button("source-output-direct", exam.year + "년 기출", 'type="button" data-mode="exam" data-exam="' + examIndexOf(exam) + '"');
       return `<li><div>${open}<strong>${a.total}문항</strong></div>
+        <span>${revision ? revision + " 개정" : "교육과정 미확인"}</span>
         <span>서술형 ${fraction(a.essays, a.forms)} · 난이도 4·5 ${fraction(a.hard, a.difficulty)}</span>
         <span>유형 승인 ${fraction(a.approved, a.total)} · 단원 ${fraction(a.units, a.total)}</span>
         <span>${score}${a.fallback ? " (기록값 " + a.fallback + "개 포함)" : ""}</span></li>`;
@@ -273,6 +294,8 @@
       </div>
       <p>등록 학교명·학년·표준 과목·학기·시험이 같은 기출입니다. 다른 학교명이나 약칭, 유사문제는 합산하지 않습니다.</p>
       ${years.length === 1 ? '<p class="trend-warning">비교할 다른 연도가 없습니다. 한 해의 구성만 보여 드립니다.</p>' : ""}
+      ${years.length === 2 ? '<p class="trend-warning">기출이 2개년뿐이라 한 해의 구성에 따라 비율이 크게 달라질 수 있습니다.</p>' : ""}
+      ${report.curriculum.notice ? '<p class="trend-warning" data-trend-curriculum>' + esc(report.curriculum.notice) + '</p>' : ""}
       ${sample.ambiguous.length ? '<p class="trend-warning">' + sample.ambiguous.join("·") + '년은 같은 조건의 원본이 여럿입니다. 직접 고른 시험 외에 중복된 해는 제외했습니다.</p>' : ""}
       ${issue ? '<p class="trend-warning">' + esc(issue) + ' <button type="button" data-trend-retry>다시 확인</button></p>' : ""}
       <h3>여러 해에 나온 유형</h3>
@@ -380,7 +403,7 @@
         if (identity(current) !== sample.key || Number(current.qCount) !== Number(anchor.qCount)) throw new Error();
         const originals = await readPapers(sample.papers, catalog, { active });
         if (!active()) return;
-        report = analyze(sample, originals, api.metaFacetLabel);
+        report = analyze(sample, originals, api.metaFacetLabel, state.finderIndex);
         if (!report) throw new Error();
         body.innerHTML = reportHtml(report, api);
         const practice = body.querySelector("[data-trend-practice]");

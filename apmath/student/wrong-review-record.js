@@ -62,6 +62,9 @@
     const resume = due && !nextAt && Boolean(latest);
     return {
       originalSolved, firstTry, misses, nextAt, due, resume, latest,
+      // A due original can be unfinished even though the student solved it last week.
+      // Keep that earlier success in the totals, but don't skip the new attempt.
+      resumeOriginal: resume && latest.kind === 'original' && latest.outcome === 'started',
       // An unfinished variant has to pass today's visibility/source checks again before showing it.
       resumeUid: resume && latest.kind !== 'original' && latest.outcome !== 'correct' ? latest.question_uid : ''
     };

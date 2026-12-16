@@ -102,6 +102,10 @@ test('The period and demand join use class/date and session-keyed indexes, not a
       assert.match(plan, /SEARCH cancelled USING INDEX idx_archive_assignment_events_assignment_time/);
       assert.match(plan, /SEARCH replacement USING INDEX idx_archive_assignment_events_related/);
       assert.doesNotMatch(plan, /SCAN (?:wrong_answers|exam_sessions|exam_grade_case|cancelled|replacement|[qwtihg])\b/);
+      if (sql === exposureSql) {
+        assert.match(plan, /SEARCH paper USING INDEX .* \(id=\?\)/);
+        assert.match(plan, /SEARCH known USING INDEX .* \(assignment_id=\? AND order_no=\?\)/);
+      }
       if (sql === demandSql) {
         assert.match(plan, /SEARCH s USING INDEX eg_hist_owner/);
         assert.match(plan, /SEARCH w USING COVERING INDEX eg_wrong_lookup/);
@@ -161,6 +165,34 @@ test('Real worker + isolated D1: teacher scope, exact completed results, respons
     assert.deepEqual(first.rows, [wrong(1, 1, 2)]);
     assert.equal(first.unlinked, 1);
     assert.deepEqual(first.assigned, [uid(1), uid(2)]);
+    // A future unit worksheet may have only a frozen payload. It affects
+    // available inventory, never the number of confirmed wrong answers.
+    const generated = 'ALITE-DEMO-B01-Q01-C01';
+    const mix = (id, count, questions, offset = 2, owner = cls) => insert(
+      `INSERT INTO class_exam_assignments(id,class_id,exam_title,exam_date,question_count,archive_file,mixed_payload_json)
+       VALUES (?,?,'private-title',?,?,'MIXED:'||?1,?)`, id, owner, date(offset), count,
+      typeof questions === 'string' ? questions : JSON.stringify({ questions }));
+    await mix('planned', 7, [
+      { questionUid: uid(10), solution: 'private-title' }, { questionUid: uid(11) },
+      { source_question_uid: uid(12) }, { _sourceQuestionUid: uid(13) },
+      { questionUid: generated, generatedUid: generated }, { questionUid: 'private-title' }, 'not-an-object'
+    ]);
+    await insert(`INSERT INTO class_exam_assignment_questions(assignment_id,order_no,resolution_status)
+      VALUES ('planned',1,'UNRESOLVED')`);
+    await insert(`INSERT INTO class_exam_assignment_questions(assignment_id,order_no,question_uid,source_archive_file,source_question_ordinal,resolution_status)
+      VALUES ('planned',2,?,'original/a.js',2,'VERIFIED')`, uid(2));
+    await mix('misaligned', 2, [{ questionUid: uid(14) }]);
+    await mix('malformed', 1, '{bad');
+    await mix('not-an-array', 1, { questionUid: uid(14) });
+    await mix('too-far-away', 1, [{ questionUid: uid(15) }], 46);
+    await mix('other-class', 1, [{ questionUid: uid(16) }], 0, 'qa-navigation-other-class');
+    const planned = await query();
+    assert.deepEqual(planned.assigned, [generated, uid(1), uid(2), uid(10), uid(12), uid(13)]);
+    assert.equal(planned.unknownAssigned, first.unknownAssigned + 6);
+    assert.deepEqual(planned.rows, first.rows);
+    assert.equal(planned.unlinked, first.unlinked);
+    await insert("UPDATE class_exam_assignments SET cancelled_at=? WHERE id='planned'", date(0));
+    assert.deepEqual((await query()).assigned, first.assigned);
     const short = await (await request(endpoint + '&days=7', { headers })).json();
     assert.deepEqual(short.rows, [wrong(1)]);
     await insert("INSERT INTO assessment_result_items(session_id,student_id,order_no,result_status) VALUES ('first',?,1,'partial')", t);

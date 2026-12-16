@@ -18,6 +18,38 @@ function setArchiveQpp(qpp) {
     return render();
 }
 
+// The narrow reader reflows already-rendered A4 pages on screen only. Measure
+// both print gates against those same pages without the reader stylesheet.
+// Stay synchronous: no frame or asynchronous preparation may see this layout.
+function assertArchiveRuntimePrintLayout(mode) {
+    const verify = () => {
+        bindArchiveRuntimePrintReadiness();
+        window.APEqualSlotEngine?.assertReady(document.getElementById('print-area'));
+    };
+    if (mode !== 'vector') return verify();
+    const media = window.matchMedia('screen and (max-width: 640px)');
+    const sheet = media.matches && document.querySelector('link[rel="stylesheet"][href^="archive2-preview-mobile.css"]')?.sheet;
+    if (!sheet || sheet.disabled) return verify();
+
+    const snapshot = archiveScreenRuntime.activeSnapshot;
+    const { scrollX, scrollY } = window;
+    const restorePosition = () => {
+        if (media.matches && archiveScreenRuntime?.activeSnapshot === snapshot &&
+            (window.scrollX !== scrollX || window.scrollY !== scrollY))
+            window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+    };
+    sheet.disabled = true;
+    try {
+        verify();
+    } finally {
+        sheet.disabled = false;
+        restorePosition();
+    }
+    // Chrome also clamps the scroll position to the shorter print layout while
+    // the system dialog is open. Let screen media settle before restoring it.
+    return () => window.requestAnimationFrame(restorePosition);
+}
+
 function bindArchiveRuntimePrintReadiness() {
     const runtime = archiveScreenRuntime;
     const snapshot = runtime.activeSnapshot;

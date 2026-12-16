@@ -192,3 +192,36 @@ test('개별 오답 클리닉은 학생·반·활성 배부만 집계하고 미�
   assert.equal(current.exam.wrong,1);
   assert.match(growth.panel(entry,legacy,reply.value.growth,s=>s,true),/오답 표시 2\/5문항/);
 });
+
+test('오답과 모르겠음이 같은 묶음에 있어도 원본·새 유사의 실제 분모를 보존한다', () => {
+  const mixed = { ...first, original_attempts:1,original_correct:0,practice_attempts:4,practice_correct:2,
+    fresh_attempts:3,fresh_correct:1,wrong_count:2,unknown_count:1,original_unknown:0,fresh_unknown:1 };
+  const observe = row => growth.analyze(entry, { ...legacy, review_available:true, review:[row] });
+  const exact = observe(mixed);
+  assert.deepEqual(exact.original,{correct:0,counted:1});
+  assert.deepEqual(exact.fresh,{correct:1,counted:2});
+  assert.deepEqual(exact.repeated,{correct:1,counted:1});
+  assert.equal(exact.unknown,1);
+  assert.equal(exact.uncertain,0);
+  assert.equal(exact.next[0].pending,1);
+  assert.doesNotMatch(growth.memo(entry,exact),/모두 맞혔습니다/);
+  assert.match(growth.memo(entry,exact),/유사문항은 2개 중 1개/);
+  const other = observe({...mixed,original_unknown:1,fresh_unknown:0});
+  assert.equal(other.original.counted,0);
+  assert.deepEqual(other.fresh,{correct:1,counted:3});
+  for (const malformed of [{original_unknown:1},{fresh_unknown:-1},{fresh_unknown:0},{fresh_unknown:null}]) {
+    const invalid = observe({...mixed,...malformed});
+    assert.equal(invalid.fresh.counted,0);
+    assert.equal(invalid.uncertain,1);
+  }
+});
+
+test('취소 이력만 남은 출제도 최근 정답률과 미응시 분모에서 제외한다', async () => {
+  const {sql,paper,attempt,get} = fixture();
+  paper('cancel-history','2026-12-10');
+  attempt('cancel-s','cancel-history','a',['correct','correct','correct','correct']);
+  sql.exec(`INSERT INTO class_exam_assignment_lifecycle_events(event_id,assignment_id,actor_teacher_id,operation,operation_identity)
+    VALUES ('c','cancel-history','teacher','CANCEL','cancel-history')`);
+  const {current} = (await get()).value.growth;
+  assert.deepEqual(current.exam, {submitted:1,absent:0,correct:1,wrong:1,partial:1,unchecked:1,incomplete:0});
+});

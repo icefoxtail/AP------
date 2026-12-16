@@ -825,7 +825,10 @@
       <h1 class="visually-hidden">JS 아카이브 홈</h1>
       <div class="home-top">
         <section class="home-find" aria-labelledby="home-find-title">
-          <h2 id="home-find-title" class="home-title">학교 기출 찾기</h2>
+          <div class="ns-home-head">
+            <h2 id="home-find-title" class="home-title">학교 기출 찾기</h2>
+            ${window.Archive2NaturalFinder ? '<button type="button" class="home-link" data-view="find" data-ns-op="open">문장으로 문항 찾기</button>' : ""}
+          </div>
           <form id="archive-home-search" class="home-search" role="search">
             <label class="visually-hidden" for="archive-home-query">학교, 학년, 시험으로 검색</label>
             <input id="archive-home-query" type="search" placeholder="순천고 고1 1학기 중간" autocomplete="off" enterkeyhint="search">

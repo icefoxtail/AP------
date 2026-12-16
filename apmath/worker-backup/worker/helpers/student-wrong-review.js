@@ -349,6 +349,8 @@ export async function teacherReview(env, teacher, { studentId, classId, assignme
         SUM(kind='tpl' AND tried) AS tpl_attempts, SUM(kind='tpl' AND outcome='correct') AS tpl_correct,
         SUM(kind='pt' AND tried) AS pt_attempts, SUM(kind='pt' AND outcome='correct') AS pt_correct,
         SUM(fresh) AS fresh_attempts,SUM(fresh AND outcome='correct') AS fresh_correct,
+        SUM(kind='original' AND outcome='unknown') AS original_unknown,
+        SUM(fresh AND outcome='unknown') AS fresh_unknown,
         SUM(outcome='unknown') AS unknown_count,SUM(outcome='wrong') AS wrong_count,MAX(viewed) AS explanation_viewed,
         MAX(CASE WHEN type_rn=1 THEN pt END) AS pt,MAX(CASE WHEN type_rn=1 THEN tpl END) AS tpl,
         MAX(CASE WHEN rn=1 THEN attempted_at END) AS last_attempted_at,

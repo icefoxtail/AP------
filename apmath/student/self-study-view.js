@@ -2,8 +2,8 @@
    Input is only a set: { title, questions: [{ no, ssKey, sourceLabel?, content, choices, image, answer, solution, ... }] }.
    Each question becomes one card (stem, choices, figure). The answer and explanation stay closed until the student has
    answered: a pick-one question is graded ("채점하기"), a typed-answer question is opened with "다 풀었어요" and judged by the
-   student, and "모르겠어요" records a wrong ("모름") and opens the explanation at once - nobody is ever stuck.
-   A wrong/unknown card then asks "왜 틀렸나요?" (optional). Results are kept by a recorder (self-study-record.js):
+   student, and "모르겠어요" records "모름" separately from a wrong answer and opens the explanation at once - nobody is ever stuck.
+   A wrong/unknown card then asks where the student got stuck (optional). Results are kept by a recorder (self-study-record.js):
    local first, then the server; reopening continues where the student stopped.
 
    Step 1 ("오답 다시 풀기") builds the set with buildWrongSet(): the exam's questions filtered by the wrong numbers.
@@ -202,7 +202,7 @@
           <div class="ss-actions"><button type="button" class="btn ss-right" data-ss-act="judge-c">${entry.calculationPractice ? 'O 맞음' : '맞았어요'}</button><button type="button" class="btn ss-miss" data-ss-act="judge-w">${entry.calculationPractice ? 'X 틀림' : '틀렸어요'}</button></div></div>
         <div class="ss-result" role="status" hidden></div>
         ${answerHtml}${solutionHtml}
-        <div class="ss-why" hidden><p class="ss-why-title">왜 틀렸나요? <small>안 골라도 돼요</small></p><div class="ss-chips" role="group" aria-label="틀린 이유">${chips}</div></div>
+        <div class="ss-why" hidden><p class="ss-why-title">어디서 막혔나요? <small>안 골라도 돼요</small></p><div class="ss-chips" role="group" aria-label="막힌 이유">${chips}</div></div>
         <div class="ss-retry" hidden><button type="button" class="btn" data-ss-act="retry">다시 풀기</button></div>
       </article>`;
     } catch (error) {
@@ -409,7 +409,7 @@
 
   /* ---------- per-card state (browser side) ---------- */
 
-  const RESULT_TEXT = { c: '맞았어요', w: '틀렸어요', u: '모르겠어요로 표시했어요' };
+  const RESULT_TEXT = { c: '맞았어요', w: '틀렸어요', u: '‘모르겠어요’를 선택했어요' };
 
   /**
    * Shows one card in the state its record says: no result yet ('open', or 'review' = typed answer opened, not judged),
@@ -502,7 +502,7 @@
     container.innerHTML = shell(`
       ${assets.mathReady ? '' : '<p class="notice ss-math-notice" role="status">수식 표시를 불러오지 못해 일부 수식이 기호 그대로 보일 수 있어요.</p>'}
       ${!embedded && cards && answerable.length ? `<div class="ss-progress"><p class="ss-progress-text" data-ss-progress-text role="status" aria-live="polite"></p>
-        <button type="button" class="btn ss-retry-wrong" data-ss-retry-wrong hidden>틀린 것만 다시 풀기</button></div>` : ''}
+        <button type="button" class="btn ss-retry-wrong" data-ss-retry-wrong hidden>틀리거나 모르는 문제 다시 풀기</button></div>` : ''}
       ${cards ? `<div class="ss-list">${cards}</div>` : `<div class="empty">${escapeHtml(set?.emptyText || '표시할 문항이 없습니다.')}</div>`}
       ${cards ? bottomActions.map((action, index) => `<button type="button" class="btn btn-primary ss-next" data-ss-next="${index}">${escapeHtml(action.label)}</button>`).join('') : ''}
       ${embedded ? '' : '<button type="button" class="btn back-btn ss-back-bottom" data-ss-back>← 돌아가기</button>'}`);
@@ -558,12 +558,17 @@
       redraw(card);
       card.querySelector('.ss-result')?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
     }
-    function retry(card) {
+    function retry(card, focus = true) {
       const item = recorder.get(card.dataset.key);
       recorder.record(card.dataset.key, { r: null, why: null, p: null, n: (item?.n || 1) + 1 });
       card.dataset.state = 'open';
       card.dataset.pick = '';
       redraw(card);
+      // The retry control is now hidden; return keyboard and touch users to this question.
+      if (focus) {
+        card.querySelector('.choice-item[data-choice], [data-ss-act="done"]')?.focus({ preventScroll: true });
+        card.scrollIntoView?.({ block: 'start' });
+      }
     }
 
     screen.addEventListener('click', event => {
@@ -571,8 +576,7 @@
       if (!target?.closest) return;
       if (target.closest('[data-ss-retry-wrong]')) {
         const again = Array.from(screen.querySelectorAll('.ss-card[data-key]')).filter(card => ['w', 'u'].includes(card.dataset.state));
-        again.forEach(retry);
-        again[0]?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+        again.forEach((card, index) => retry(card, index === 0));
         return;
       }
       const card = target.closest('.ss-card[data-key]');

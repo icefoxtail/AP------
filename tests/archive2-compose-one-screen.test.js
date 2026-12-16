@@ -591,6 +591,26 @@ test('K1 같은 조건으로 다시 뽑기는 지금 문항을 후보에서 빼�
   assert.equal(w.state.selected.length, first, 'drawing again from the same pool keeps the size');
 });
 
+test('회차 제작 후 두 칸에서 결과 제목이 화면 위로 사라졌을 때만 제목을 다시 보인다', () => {
+  const { w, ctx, document } = harness();
+  let top = -170;
+  const actions = [];
+  const target = {
+    setAttribute() {}, getBoundingClientRect: () => ({ top }),
+    scrollIntoView() { actions.push('scroll'); }, focus() { actions.push('focus'); },
+  };
+  document.querySelector = selector => selector === '[data-cz-result-title]' ? target : null;
+  ctx.matchMedia = query => ({ matches: query.includes('min-width: 1100px') });
+  w.focusComposeResult();
+  assert.deepEqual(actions, [], 'ordinary two-column composition is unchanged');
+  w.state.worksheetSeries = {};
+  w.focusComposeResult();
+  assert.deepEqual(actions, ['scroll', 'focus']);
+  top = 12;
+  w.focusComposeResult();
+  assert.deepEqual(actions, ['scroll', 'focus'], 'the result is already in view');
+});
+
 test('K3 좁은 화면에서는 뽑은 뒤 결과 머리로 스크롤하고 포커스를 옮기고, 두 칸(PC)에서는 하지 않는다', () => {
   const { w, ctx, document } = harness();
   const calls = [];

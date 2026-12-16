@@ -194,6 +194,22 @@ test('today separates original success from unseen transfer; repeats cannot prom
   assert.equal(Record.plan([solved, action('original', 'completed', 5)], at + 6).due, false);
 });
 
+test('an interrupted scheduled revisit resumes the original despite an earlier success', () => {
+  const solved = action('original', 'correct', 1);
+  const transfer = action('direct', 'correct', 2);
+  const start = action('original', 'started', DAY + 3);
+  const viewed = action('original', 'viewed', DAY + 4);
+  const earlier = [solved, transfer];
+  const now = at + DAY + 10;
+  const pending = Record.plan([...earlier, start, viewed], now);
+  assert.equal(pending.resumeOriginal, true);
+  assert.equal(pending.resumeUid, '');
+  assert.equal(pending.originalSolved, true, 'starting again does not erase earlier success');
+  assert.equal(pending.firstTry, 1);
+  assert.equal(Record.plan([...earlier, start, action('original', 'correct', DAY + 5)], now).resumeOriginal, false);
+  assert.equal(Record.plan([...earlier, action('direct', 'started', DAY + 6)], now).resumeOriginal, false);
+});
+
 test('student portal auth sends review history under the session and the preview never opens the journal', async () => {
   const html = fs.readFileSync(path.resolve(__dirname, '../apmath/student/index.html'), 'utf8');
   const body = html.slice(html.indexOf('    function getWrongReviewJournal()'), html.indexOf('    function reviewExams('));

@@ -12,6 +12,7 @@
   const config = () => ({ rounds: 1, purpose: "", fresh: false, classId: "", studentId: "", classes: null, roster: [] });
   let inputs = config(), building = false;
   let historyInMemory = null;
+  const currentHistory = () => historyInMemory && historyInMemory.account === owner() ? historyInMemory.result : null;
   const reset = () => { state.worksheetSeries = null; inputs = config(); historyInMemory = null; };
   const permitted = () => !state.receipts.length && !state.sealed && !state.assignBusy && !state.saveBusy &&
     state.saveResultState !== "RESULT_UNKNOWN" && !A.isAssessmentRecipeMode();
@@ -118,12 +119,47 @@
     const requested = s.plans.reduce((n, p) => n + p.count, 0);
     return s.rounds.filter(r => r.uids.length < requested).length;
   }
+  function balanceMarkup() {
+    const s = state.worksheetSeries;
+    const planned = s.plans.reduce((n, p) => n + p.count, 0);
+    // The selector rounds each row separately. Compare the live selection, including pins
+    // and replacements, not a global percentage or the first generated round.
+    const target = [0, 0, 0, 0, 0], actual = [0, 0, 0, 0, 0];
+    for (const p of s.plans)
+      S.quota(s.bucketWeights, p.count, p.difficultyBuckets).forEach((n, i) => { target[i] += n; });
+    for (const r of state.selected) if (S.digit(r.difficultyBucket)) actual[r.difficultyBucket - 1]++;
+    const restricted = s.plans.some(p => p.difficultyBuckets.length &&
+      s.bucketWeights.some((w, i) => w > 0 && !p.difficultyBuckets.includes(i + 1)));
+    const format = s.purpose === "mock" || s.purpose === "written";
+    const essays = new Set(s.written), goal = Math.round(s.writtenRatio * planned);
+    const written = state.selected.filter(r => essays.has(r.questionUid)).length;
+    const changed = target.some((n, i) => n !== actual[i]) || (format && written !== goal);
+    const lines = [];
+    if (restricted) lines.push("지정한 난이도 안에서 목표를 다시 나눴습니다.");
+    if (changed) {
+      const supply = [0, 0, 0, 0, 0];
+      for (const uid of s.scope) {
+        const bucket = state.byUid.get(uid)?.difficultyBucket;
+        if (S.digit(bucket)) supply[bucket - 1]++;
+      }
+      const limited = target.flatMap((n, i) => n > supply[i] ? [`${i + 1}단계 후보 ${supply[i]}개`] : []);
+      if (format && goal > essays.size) limited.push(`서술형 후보 ${essays.size}개`);
+      if (limited.length) lines.push(limited.join(" · ") + "뿐입니다. 문항 수나 범위를 조정하세요.");
+      else lines.push("목표와 다릅니다. 고정 문항과 회차별 조건을 확인하고 필요한 문항을 교체하세요.");
+    } else lines.push("난이도 배분이 목표와 일치합니다.");
+    if (format) lines.push(`서술형 목표 ${goal}문항 · 실제 ${written}문항`);
+    const row = (label, counts) => `<tr><th scope="row">${label}</th>${counts.map(n => `<td>${n}</td>`).join("")}</tr>`;
+    const table = changed ? `<table aria-label="난이도별 문항 수"><thead><tr><th scope="col">난이도</th>
+      ${target.map((_, i) => `<th scope="col">${i + 1}단계</th>`).join("")}</tr></thead>
+      <tbody>${row("목표", target)}${row("실제", actual)}</tbody></table>` : "";
+    return `<div data-series-balance class="${changed ? "callout" : "cz-mix"}">${table}${lines.map(line => esc(line)).join("<br>")}</div>`;
+  }
   function resultMarkup() {
     const s = current();
     const count = s.rounds.length;
     const prior = S.counts(s.rounds.slice(0, s.active));
     const repeat = s.rounds[s.active].uids.filter(u => prior.has(u)).length;
-    const history = historyInMemory;
+    const history = currentHistory();
     const priorLine = !history ? "" : !history.ok
       ? "이력 확인 실패로 이번에는 출제 이력을 반영하지 않았습니다."
       : `이전 출제 중복 ${state.selected.filter(q => history.uids.has(q.questionUid)).length}문항 · ${history.attempted ? "풀이 확인 " + state.selected.filter(q => history.attempted.has(q.questionUid)).length + "문항" : "실제 풀이 미확인"}${history.unresolved || history.truncated || !history.coverageChecked ? " (일부 이력 미확인)" : ""}`;
@@ -189,6 +225,7 @@
       if (!Array.isArray(spec.uids) || !spec.uids.length) fail("조건에 맞는 문항이 없습니다. 기존 문제지는 그대로입니다.");
       const uids = [...new Set(spec.uids)];
       if (!S.uidList(uids, 20000)) fail("후보 범위를 2만 문항 이내로 좁혀 주세요.");
+      if (!stillCurrent()) fail("화면이 바뀌어 문제지를 바꾸지 않았습니다.");
       const history = await priorExposure(spec);
       const base = { grade: filters.grade };
       const rows = spec.rows || [{ id: "series", count, label: spec.title || "검색 결과", difficultyBuckets: spec.difficulties || [] }];
@@ -236,12 +273,24 @@
         draftId: seed, seed, sources: [], urlSources: [], urlRange: "", scopes: [], distribution: "pool", count,
         editSavedPaperId: "", studentIds: [], classId: "", studentLabels: [], questionListOpen: true, previewOpen: true,
       });
-      historyInMemory = history;
+      // Keep the target only in this teacher's live editor, never in a draft or saved paper.
+      historyInMemory = history && {
+        account, result: history, target: spec.studentId ? { studentId: spec.studentId } : { classId: spec.classId },
+      };
       previewRound(0);
       if (view !== "compose") A.urlState(); else A.replaceUrlState();
       A.save(); A.render();
       A.status(`${rounds}회분을 만들었습니다. 출력은 현재 회차, 저장은 전체 묶음입니다.`);
-      if (A.focusComposeResult) A.focusComposeResult();
+      // The generation panel is still inert until finally; a Finder dialog may also
+      // still be open. Move focus once after unlock, never after another edit or Back.
+      if (A.focusComposeResult) {
+        const result = panel?.querySelector?.("[data-cz-result-title]");
+        if (result) window.requestAnimationFrame(() => {
+          if (result.isConnected && state.worksheetSeries === s && state.view === "compose" &&
+              state.draftId === seed && owner() === account && !panel.inert &&
+              document.activeElement === document.body && !document.querySelector("dialog[open]")) A.focusComposeResult();
+        });
+      }
       return { ok: true };
     } catch (error) {
       const message = A.teacherErrorMessage(error, "문항과 범위를 확인하지 못했습니다. 기존 결과는 그대로입니다.");
@@ -267,14 +316,15 @@
   function orderCandidates(records) {
     const s = current();
     const used = S.counts(s.rounds.filter((_, i) => i !== s.active));
-    const rank = u => (used.get(u) || 0) * 3 + (historyInMemory?.attempted?.has(u) ? 2 : historyInMemory?.uids.has(u) ? 1 : 0);
+    const history = currentHistory();
+    const rank = u => (used.get(u) || 0) * 3 + (history?.attempted?.has(u) ? 2 : history?.uids.has(u) ? 1 : 0);
     records.sort((a, b) => rank(a.questionUid) - rank(b.questionUid) || C.compareRecency(a, b));
   }
   function rebuild() {
     const s = current();
     const locked = new Set(state.pins);
     const next = S.select(s, { request: { ...requestFor(s, S.rowsFor(s, state.byUid)), seed: crypto.randomUUID() },
-      byUid: state.byUid, familyRecords: state.catalog.records, history: historyInMemory,
+      byUid: state.byUid, familyRecords: state.catalog.records, history: currentHistory(),
       previous: s.rounds.filter((_, i) => i !== s.active),
       blocked: state.selected.filter(r => !locked.has(r.questionUid)).map(r => r.questionUid),
       pins: state.selected.filter(r => locked.has(r.questionUid)).map(({ questionUid, rowId }) => ({ questionUid, rowId })),
@@ -317,7 +367,8 @@
     else if (name === "series-again") {
       const s = current();
       if (s.fresh) fail("새 문제만 만들려면 새 작업에서 대상을 다시 선택해 최신 이력을 확인하세요.");
-      await startWorksheetSeries({ source: s.source, title: state.header.title, filters: { grade: s.grade },
+      if (historyInMemory && (!owner() || !currentHistory())) fail("로그인이 바뀌었습니다. 새 작업에서 출제 대상을 다시 선택하세요.");
+      await startWorksheetSeries({ ...historyInMemory?.target, source: s.source, title: state.header.title, filters: { grade: s.grade },
         subject: s.subject, uids: s.scope, purpose: s.purpose, note: s.note, rounds: s.rounds.length, rows: S.rowsFor(s, state.byUid),
         count: s.plans.reduce((n, p) => n + p.count, 0), weights: Object.fromEntries(s.scope.map((u, i) => [u, s.weights[i]])),
         writtenUids: s.written, writtenRatio: s.writtenRatio, formCheckComplete: true, bucketWeights: s.bucketWeights });
@@ -434,7 +485,7 @@
   }
   Object.assign(A, { startWorksheetSeries });
   window.Archive2SeriesEditor = {
-    enabled, change, fields, current, reset, action, resultMarkup, candidates, orderCandidates, canEditAt, canMove, moveMarkup,
+    enabled, change, fields, current, reset, action, resultMarkup, balanceMarkup, candidates, orderCandidates, canEditAt, canMove, moveMarkup,
     updateReview, requestFor, rebuild, signature, progressLabel, printLabel, titleFor, filtersForSave, buildPapers, openBundle, restoreDraft,
   };
 })();

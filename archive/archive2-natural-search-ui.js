@@ -95,7 +95,7 @@
     const notes = [];
     if (f.method === "required") notes.push("보조선을 꼭 써야 하는지는 단원 정보로 알 수 없습니다. 발문에서 직접 그리도록 한 문항만 셌습니다.");
     if (f.method === "auxiliary") notes.push("해설에 보조선 작도가 명시된 문항입니다. 유일한 풀이임을 뜻하지 않습니다.");
-    if (!checks && f.topic) notes.push("이 범위에서 ‘" + f.topic + "’ 조건을 뒷받침하는 단원·개념·유형 기록이 없습니다.");
+    if (!checks && f.topic) notes.push("‘" + f.topic + "’은 지원하지 않는 표현이거나 이 범위에 일치하는 단원·개념·유형 기록이 없습니다.");
     if (checks && !n && (f.method || f.format)) notes.push("기본 조건 " + checks + "문항에서 요청한 풀이·형식 근거를 찾지 못했습니다.");
     if (missing) notes.push(missing + "문항 부족합니다. 다른 단원이나 난이도에서 채우지 않습니다.");
     if (n > 20000) notes.push("문제지로 보낼 수 있는 후보는 2만 문항까지입니다. 조건을 더 좁혀 주세요.");
@@ -111,7 +111,7 @@
     }).join("");
     const more = n > ui.limit ? button("more", "다음 문항 더 보기") : "";
     const go = n && n <= 20000 ? button("compose", Math.min(f.count, n) + "문항으로 문제지 만들기", 'class="primary"') : "";
-    return '<div class="ns-result" data-ns-result="' + n + '"><div class="ns-row"><strong>' + esc(r.scope.grade) + " · " +
+    return '<div class="ns-result" data-ns-result="' + n + '"><div class="ns-row"><strong data-ns-summary tabindex="-1">' + esc(r.scope.grade) + " · " +
       n.toLocaleString("ko") + "문항 일치 / 요청 " + f.count + "문항</strong>" + go + "</div>" +
       (notes.length ? '<p class="ns-warning">' + notes.map(esc).join("<br>") + "</p>" : "") +
       (alternatives ? '<div class="ns-row">' + alternatives + "</div>" : "") +
@@ -121,6 +121,18 @@
   function render(count) {
     const m = owned(), s = api.state;
     m.count = count;
+    // A late exam list can redraw Finder while the teacher is already typing.
+    const input = document.activeElement;
+    if (m.focusOnOpen || (input?.id === "ns-query" && !m.pending && !m.error && !m.result)) {
+      const caret = input?.id === "ns-query" ? [input.selectionStart, input.selectionEnd] : null;
+      m.focusOnOpen = false;
+      requestAnimationFrame(() => {
+        if (m !== ui || !m.open || m.pending || s.view !== "find" || document.activeElement !== document.body) return;
+        const next = el("#ns-query");
+        next?.focus({ preventScroll: !!caret });
+        if (caret) next?.setSelectionRange(...caret);
+      });
+    }
     const key = scopeKey();
     if ((m.result && m.result.key !== key) || (m.pending && m.loadingKey !== key)) {
       sequence++; m.result = null; m.pending = ""; m.error = "검색 범위가 바뀌었습니다. 조건을 확인하고 다시 찾아 주세요.";
@@ -137,14 +149,23 @@
       '" placeholder="중2 닮음 난이도 4 문제 10개"><button type="submit" class="primary">문항 찾기</button></form>' +
       '<div class="ns-row">' + button("example", "예시: " + example) + undo +
       (recent ? '<details class="ns-recent"><summary>최근 조건 재사용</summary><div class="ns-row">' + recent + "</div></details>" : "") + "</div>" +
-      editor() + '<div role="status" aria-live="polite" data-ns-status>' +
+      editor() + '<div role="status" aria-live="polite" tabindex="-1" data-ns-status>' +
       (m.pending ? '<p class="ns-wait">' + esc(m.pending) + " " + (m.handoff ? "" : button("stop", "중단")) + "</p>" : "") +
       (m.error ? '<p class="ns-warning">' + esc(m.error) + "</p>" : "") + "</div>" + results() + "</div></details>";
   }
-  function refresh() {
+  function refresh(feedback = false) {
     if (api.state.view !== "find") return;
     const host = el("[data-ns]");
-    if (host) host.outerHTML = render(ui.count);
+    if (!host) return;
+    // Replacing the panel alone leaves keyboard users on <body>. Bring the next action
+    // above the mobile tab bar, without pulling focus from a different part of Finder.
+    const active = document.activeElement;
+    const follow = feedback && (active === document.body || host.contains(active));
+    host.outerHTML = render(ui.count);
+    if (!follow || !ui.open) return;
+    const target = el("[data-ns-summary], [data-ns-status]:not(:empty)");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest" });
   }
   function locked() {
     const s = api.state;
@@ -157,7 +178,7 @@
   function stop(message) {
     sequence++;
     ui.pending = ""; ui.error = message; ui.result = null;
-    refresh();
+    refresh(true);
   }
   function currentScope(filters) {
     const s = api.state;
@@ -173,7 +194,7 @@
     const issues = [...new Set([...errors, ...N.validate(filters)])];
     if (issues.length) return stop(issues.join(" "));
     m.pending = "검색 조건을 확인하고 있습니다.";
-    refresh();
+    refresh(true);
     try {
       await pause();
       if (!active(id, key)) return;
@@ -244,7 +265,7 @@
       m.error = error.code ? "자료나 원본 검증을 끝내지 못했습니다. 범위를 유지했습니다. 다시 찾아 주세요." :
         (error.message || "문항을 찾지 못했습니다. 조건을 확인하고 다시 찾아 주세요.");
     } finally {
-      if (sequence === id) { m.pending = ""; refresh(); }
+      if (sequence === id) { m.pending = ""; refresh(true); }
     }
   }
   function saveReturnPoint() {
@@ -335,8 +356,20 @@
     const b = event.target.closest?.("[data-ns-op]");
     if (!b) return;
     const m = owned();
-    if (locked()) return;
     const op = b.dataset.nsOp;
+    if (op === "open" && api.state.view === "home" && !api.state.busy && !api.state.saveBusy) {
+      // The existing data-view handler owns navigation, including its current Finder scope.
+      // A sentence typed in the home input stays in this tab and out of the URL.
+      const text = el("#archive-home-query")?.value.trim();
+      if (text) {
+        m.text = text;
+        m.filters = m.result = null;
+        m.error = "";
+      }
+      m.open = m.focusOnOpen = true;
+      return;
+    }
+    if (locked()) return;
     if (op === "restore-files") {
       const s = api.state;
       if (!m.cleared || s.sources.length || (s.selected.length && !s.worksheetSeries) || s.receipts.length || s.sealed || m.cleared.find !== JSON.stringify(s.find)) return;
