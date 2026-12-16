@@ -69,11 +69,20 @@
     text-decoration: underline;
 }
 .supply-links textarea { max-width: 100%; min-width: 0; }
+/* Workspace children normally cannot shrink. In the clipped desktop modal,
+   the supply pane itself must fit and scroll; on phones the modal scrolls. */
+@media (min-width: 601px) {
+    .wsx.is-supply > .supply-pane { flex: 1 1 auto; }
+}
 @media (max-width: 900px) {
     .supply-item { grid-template-columns: minmax(0, 1fr); }
     .supply-links { justify-content: space-between; }
 }
 @media (max-width: 600px) {
+    .wsx .supply-pane { overflow: visible; overscroll-behavior: auto; }
+    /* Leave the last action clear of the floating help control on phones. */
+    .supply-pane [data-cards]:not(:empty) { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+    .supply-pane .supply-links > * { scroll-margin-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
     .supply-toolbar strong { order: -1; width: 100%; }
     .supply-pane .supply-toolbar .wsx-btn { padding: 8px; }
 }

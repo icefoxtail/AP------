@@ -94,6 +94,28 @@ test("coverage counts approved years, not repeated questions or pending hints; e
   assert.doesNotMatch(JSON.stringify(practice("mock")), /do not persist|solution|answer|student/i);
 });
 
+test("curriculum change follows Finder per original paper, without changing the historical or practice scope", async () => {
+  const readings = await T.readPapers(sample.papers, catalog(latest, past), { restore });
+  const analyze = (a, b) => T.analyze(sample, readings, undefined, new Map([
+    [latest.file, { curriculumKeys: new Set(a) }], [past.file, { curriculumKeys: new Set(b) }],
+  ]));
+  const mixed = analyze(["2022"], ["2015"]);
+  const same = analyze(["2022"], ["2022"]);
+  assert.deepEqual([...mixed.curriculum.byYear], [[2026, "2022"], [2024, "2015"]]);
+  assert.match(mixed.curriculum.notice, /2015·2022 개정/);
+  assert.equal(same.curriculum.notice, "");
+  assert.deepEqual(mixed.summary, same.summary);
+  const selection = T.plan(mixed, [], options);
+  assert.match(selection.note, /2015·2022 개정/);
+  assert.deepEqual(selection.uids, T.plan(same, [], options).uids);
+  for (const unknown of [[], ["2015", "2022"], ["invalid"]]) {
+    const { byYear, notice } = analyze(["2022"], unknown).curriculum;
+    assert.equal(byYear.has(2024), false);
+    assert.match(notice, /2024년은 교육과정을 확인하지 못/);
+    assert.doesNotMatch(notice, /섞여/);
+  }
+});
+
 test("failed restore retains metadata only; unresolved identities and duplicate UIDs do not count", async () => {
   const data = catalog(latest, past);
   const missing = await report(data, async (...args) => {

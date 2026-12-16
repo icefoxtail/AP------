@@ -72,6 +72,56 @@ test("이전 출제는 순서에 반영하되 배제하지 않으며, 풀이 확
   plan.rounds.pop(); assert.deepEqual(take().uids, [uid(0)]);
 });
 
+test("같은 범위로 새 묶음을 만들 때만 같은 교사의 최신 이력을 다시 확인하고, 초안에 대상은 남기지 않는다", async () => {
+  const { byUid, plan } = fixture(6, 2);
+  const state = { catalog: { records: [...byUid.values()], indexVersion: "v" }, byUid,
+    draftId: "first", receipts: [], view: "compose", header: {}, selected: [] };
+  const calls = [];
+  let teacher = "teacher-a";
+  const api = {
+    state, isAssessmentRecipeMode: () => false, session: () => ({ id: teacher }),
+    workspaceMatchOptions: () => ({}), workspaceUseMode: () => "general", workspaceEligibility: () => ({ ok: true }),
+    status() {}, save() {}, render() {}, replaceUrlState() {}, teacherErrorMessage: e => e.message,
+    resetWorkingDraft: () => window.Archive2SeriesEditor.reset(),
+    async assignRequest(route) {
+      calls.push(route);
+      const attempted = calls.length === 1 ? plan.scope.slice(0, 4) : plan.scope.slice(2);
+      return { question_uids: plan.scope, attempted_question_uids: attempted, coverage_checked: true, incomplete_assignment_count: 0 };
+    },
+  };
+  const window = { Archive2Workspace: { api }, Archive2Core: require("../archive/archive2-core.js"),
+    Archive2GivenQuestions: Given, Archive2Series: S };
+  require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../archive/archive2-series-editor.js"), "utf8"),
+    { window, document: { getElementById: () => null }, setTimeout, crypto: require("node:crypto") });
+  const editor = window.Archive2SeriesEditor;
+  const spec = { source: "compose", filters: { grade: "중1" }, uids: plan.scope, title: "시험", subject: "수학",
+    purpose: "basic", rounds: 1, count: 2, classId: "private-class", studentId: "private-student" };
+  const result = await api.startWorksheetSeries(spec);
+  assert.equal(result.ok, true, result.error);
+  const chosen = () => new Set(state.selected.map(r => r.questionUid));
+  assert.deepEqual(chosen(), new Set([uid(4), uid(5)]));
+  await editor.action("series-again");
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1], calls[0]);
+  assert.match(calls[1], /student_ids=private-student&attempts=1/);
+  assert.deepEqual(chosen(), new Set([uid(0), uid(1)]));
+  assert.doesNotMatch(JSON.stringify(state), /private-student|private-class|teacher-a/);
+  teacher = "teacher-b";
+  await assert.rejects(editor.action("series-again"), /로그인/);
+  assert.deepEqual(chosen(), new Set([uid(0), uid(1)]));
+  editor.restoreDraft(structuredClone(state.worksheetSeries));
+  await editor.action("series-again");
+  assert.equal(calls.length, 2, "restoring a saved plan must not reuse another session's target");
+  assert.equal((await api.startWorksheetSeries({ ...spec, studentId: "" })).ok, true);
+  await editor.action("series-again");
+  assert.equal(calls.length, 4);
+  assert.match(calls[3], /class_id=private-class&attempts=1/);
+  const delayed = editor.action("series-again");
+  teacher = "teacher-c";
+  await delayed;
+  assert.equal(calls.length, 4, "the account changed before the lookup started");
+});
+
 test("동일 UID, 변조된 행·고정·묶음, 학년이나 정본 조건이 다른 문항을 거부한다", () => {
   const { plan, take, byUid } = fixture(7, 5);
   byUid.get(uid(3)).sourceGrade = "고2";

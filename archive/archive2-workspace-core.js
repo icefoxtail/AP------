@@ -14,6 +14,8 @@
   const frozenPaperCache = new Map();
   const composeMetaQueryCache = new Map();
   V.renderComposeMetaFilters = null;
+  V.renderGradeRecords = null;
+  V.renderTaxonomyRecords = null;
   let workspaceMatchCatalog = null;
   let workspaceStrictMatchOptions = null;
   let workspaceGeneralMatchOptions = null;

@@ -106,6 +106,8 @@ export async function readCounselGrowth(db, source, tables) {
       FROM class_exam_assignments a
       WHERE a.class_id=?1 AND a.exam_date BETWEEN ?2 AND ?3 AND a.cancelled_at IS NULL
         AND date(a.exam_date,'+0 days')=a.exam_date
+        AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events cancelled
+          WHERE cancelled.assignment_id=a.id AND cancelled.operation='CANCEL')
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=?4)
         AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e
           WHERE e.related_assignment_id=a.id AND e.operation='REPLACEMENT_ASSIGNMENT')

@@ -29,11 +29,31 @@ const issued = `issued AS MATERIALIZED (
 )`;
 export const coverageSql = `WITH ${issued}
   SELECT COUNT(*) papers, COALESCE(SUM(question_count),0) questions FROM issued`;
-export const exposureSql = `WITH ${issued}
-  SELECT q.question_uid uid, COUNT(*) occurrences FROM issued a
+// Unit worksheets often have UNRESOLVED position rows. Their frozen question
+// references identify issued inventory, not verified marks or actual attempts.
+// Resolve each position once, preferring a verified bridge over the snapshot.
+export const exposureSql = `WITH ${issued}, positions AS (
+  SELECT q.question_uid uid FROM issued a
   CROSS JOIN class_exam_assignment_questions q
   WHERE q.assignment_id=a.id AND q.order_no BETWEEN 1 AND a.question_count AND q.resolution_status='VERIFIED'
-  GROUP BY q.question_uid LIMIT ${maxQuestions + 1}`;
+  UNION ALL
+  SELECT CASE WHEN item.type='object' THEN COALESCE(
+    json_extract(item.value,'$.questionUid'), json_extract(item.value,'$.generatedUid'),
+    json_extract(item.value,'$.source_question_uid'), json_extract(item.value,'$._sourceQuestionUid')) END
+  FROM issued a
+  CROSS JOIN class_exam_assignments paper ON paper.id=a.id
+  CROSS JOIN json_each(CASE WHEN json_valid(paper.mixed_payload_json) THEN
+    CASE WHEN json_array_length(paper.mixed_payload_json,'$.questions')=a.question_count
+         THEN paper.mixed_payload_json END END, '$.questions') item
+  WHERE (paper.archive_file LIKE 'MIXED:%' OR paper.source_type='mixed')
+    AND item.key BETWEEN 0 AND a.question_count-1
+    AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_questions known
+                    WHERE known.assignment_id=a.id AND known.order_no=item.key+1 AND known.resolution_status='VERIFIED')
+)
+SELECT uid,COUNT(*) occurrences FROM positions
+WHERE typeof(uid)='text' AND length(uid) BETWEEN 7 AND 160
+  AND (uid GLOB 'qid_v1_*' OR uid GLOB 'ALITE-*' OR uid GLOB 'ALIVE-*')
+GROUP BY uid LIMIT ${maxQuestions + 1}`;
 export const demandSql = `WITH ${issued}, current AS MATERIALIZED (
   SELECT s.id,s.student_id,a.id aid,a.class_id,a.question_count,s.grade_active,
          COUNT(*) OVER (PARTITION BY a.id,s.student_id) AS matches
@@ -110,7 +130,9 @@ export async function similarDemand(env, teacher, url) {
     let unlinked = 0, mapped = 0;
     const assigned = [], rows = [];
     for (const row of exposure.results) {
-      if (uid.test(row.uid)) { assigned.push(row.uid); mapped += row.occurrences; }
+      if (uid.test(row.uid) || /^ALI(?:VE|TE)-[A-Za-z0-9_-]+$/.test(row.uid)) {
+        assigned.push(row.uid); mapped += row.occurrences;
+      }
     }
     for (const row of demand.results) {
       if (uid.test(row.uid)) rows.push({ uid: row.uid, learners: row.learners, attempts: row.attempts });

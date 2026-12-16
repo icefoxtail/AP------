@@ -197,7 +197,8 @@
       }
       const state = plan();
       const variant = intent === 'variant' || intent === 'support' ||
-        (intent !== 'original' && (state.resumeUid || state.originalSolved && (!state.nextAt || !state.due || intent === 'extra')));
+        (intent !== 'original' && !(intent === 'auto' && state.resumeOriginal) &&
+          (state.resumeUid || state.originalSolved && (!state.nextAt || !state.due || intent === 'extra')));
       let entry = focus.original;
       if (variant) {
         try {

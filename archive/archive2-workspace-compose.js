@@ -1691,6 +1691,7 @@
     return `<div class="cz-summary" data-cz-summary><h2 class="cz-result-title" data-cz-result-title>만들어진 문제지</h2>
       <div class="cz-count"><span class="cz-big">${state.selected.length}문항</span><span class="cz-parts">${state.worksheetSeries ? window.Archive2SeriesEditor.progressLabel() : `${parts}권`}</span></div>
       <p class="cz-mix">${unitText}</p><p class="cz-mix">${stepText}</p>
+      ${state.worksheetSeries ? window.Archive2SeriesEditor.balanceMarkup() : ""}
       ${shortage}
       ${deriveNoteMarkup()}
       <div class="cz-facts"><div class="summary-line"><span>회차</span><strong>${esc(state.round)}${state.worksheetSeries ? "회" : "차"}</strong></div><div class="summary-line"><span>선택 범위</span><strong>${state.derivationSource ? "원본 유지" : `${selectedScopeOptions().length}개`}</strong></div><div class="summary-line"><span>고정 문항</span><strong>${state.pins.length}개</strong></div><div class="summary-line"><span>이전 회차 사용</span><strong>${state.worksheetSeries ? window.Archive2Series.counts(state.worksheetSeries.rounds.slice(0, state.worksheetSeries.active)).size : unique(state.rounds.flatMap((round) => round.questionUids)).length}문항</strong></div>
@@ -1965,13 +1966,14 @@
     if (new URLSearchParams(location.search).get("perf") === "1") status(`${result.selected.length}문항 선택 · 중복 없음 · ${result.diagnostics.elapsedMs}ms`);
     else console.debug("[archive2] generate", result.selected.length, "questions", result.diagnostics.elapsedMs + "ms");
   }
-  // 좁은 화면(조건이 위, 결과가 아래)에서는 뽑은 결과가 화면 밖 아래에 생기므로 결과 머리로 옮기고 포커스를 둔다. 두 칸(PC)은
-  // 결과가 바로 옆에 보여 스크롤하지 않는다. 움직임 줄이기 설정이면 부드러운 스크롤 없이 바로 이동한다.
+  // 좁은 화면은 결과 머리로 옮긴다. 두 칸은 그대로 두되, 회차 제작 뒤 긴 조건이 접히면서
+  // 결과 머리가 화면 위로 사라진 경우만 되돌린다. 움직임 줄이기 설정이면 바로 이동한다.
   function focusComposeResult() {
     try {
-      if (window.matchMedia?.("(min-width: 1100px)")?.matches) return;
       const target = document.querySelector("[data-cz-result-title]");
       if (!target) return;
+      if (window.matchMedia?.("(min-width: 1100px)")?.matches &&
+          !(state.worksheetSeries && target.getBoundingClientRect?.().top < 0)) return;
       target.setAttribute("tabindex", "-1");
       const reduce = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
       target.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "start" });

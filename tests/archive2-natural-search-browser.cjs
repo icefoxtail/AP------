@@ -88,7 +88,7 @@ async function verifySeries(page, width, exams) {
 
 async function verify(browser, width, list) {
   const mobile = width < 1000;
-  const ctx = await browser.newContext({ viewport: { width, height: 950 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block" });
+  const ctx = await browser.newContext({ viewport: { width, height: 950 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block", offline: true });
   const errors = [], loaded = new Set();
   await ctx.route("**/*", route => {
     const request = route.request(), url = new URL(request.url());
@@ -158,6 +158,15 @@ async function verify(browser, width, list) {
   const start = Date.now();
   await op("example").click();
   const strict = await count(), elapsed = Date.now() - start;
+  const visibleFeedback = async selector => {
+    const feedback = page.locator(selector);
+    assert.ok(await feedback.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return document.activeElement === element && rect.top >= 0 && rect.bottom <= innerHeight &&
+        element.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+    }), width + "px: feedback should be focused and unobscured");
+  };
+  await visibleFeedback("[data-ns-summary]");
   assert.match(await result.innerText(), /발문/);
   if (strict < 10) assert.ok((await result.innerText()).includes((10 - strict) + "문항 부족"));
   if (!strict) assert.equal(await op("compose").count(), 0);
@@ -181,8 +190,13 @@ async function verify(browser, width, list) {
   await send("중2 닮음 어려운 문제 10개");
   assert.match(await page.locator("[data-ns-status]").innerText(), /모호/);
   assert.equal(await result.count(), 0);
+  await send("중2 닮음 난이도 3에서 5 사이 10개");
+  await visibleFeedback("[data-ns-status]");
+  assert.match(await page.locator("[data-ns-status]").innerText(), /모호/);
+  assert.equal(await op("compose").count(), 0);
   await send("중2 알수없는키워드 문제 2개");
   assert.equal(await count(), 0);
+  assert.match(await result.innerText(), /지원하지 않는 표현/);
   await page.locator(".ns-recent summary").click();
   await op("recent").first().click();
   assert.equal(await count(), auxiliary);
@@ -230,7 +244,35 @@ async function verify(browser, width, list) {
     assert.deepEqual(scope, ["고2", "GEOMETRY", exact, [file]]);
     await checkWidth();
   }
-  await verifySeries(page, width, exams);
+  await page.goto(origin + "/archive/workspace.html");
+  const phrase = "2026학년도 금당고 고2 2학기 기말 기하에서 5문제";
+  await page.locator("#archive-home-query").fill(phrase);
+  if (mobile) await op("open").tap(); else await op("open").press("Enter");
+  await page.waitForFunction(() => document.activeElement?.id === "ns-query");
+  assert.equal(await input.inputValue(), phrase);
+  assert.equal(new URL(page.url()).searchParams.has("query"), false);
+  await input.press("Enter");
+  assert.equal(await count(), exams[index].qCount);
+  await visibleFeedback("[data-ns-summary]");
+  await page.keyboard.press("Tab");
+  assert.ok(await op("compose").evaluate(button => document.activeElement === button));
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => Archive2Workspace.api.state.worksheetSeries?.source === "search");
+  assert.deepEqual(await page.evaluate(() => {
+    const s = Archive2Workspace.api.state;
+    return [s.selected.length, [...new Set(s.worksheetSeries.scope.map(uid => s.byUid.get(uid).sourceFile))]];
+  }), [5, [file]]);
+  await page.goBack();
+  assert.equal(await count(), exams[index].qCount);
+  await page.reload();
+  await page.waitForSelector(".exam-row");
+  assert.equal(await input.inputValue(), "", "teacher search history is intentionally tab-memory only");
+  assert.equal(await op("recent").count(), 0);
+  // Keep the teacher profile, but release question shards before the independent five-round test.
+  await page.close();
+  const seriesPage = await ctx.newPage();
+  seriesPage.on("pageerror", e => errors.push(e.message));
+  await verifySeries(seriesPage, width, exams);
   assert.deepEqual(errors, []);
   console.log({ chrome: browser.version(), width, strict, firstSearchMs: elapsed, auxiliary, level4, exact, legacy });
   await ctx.close();

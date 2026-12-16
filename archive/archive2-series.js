@@ -11,7 +11,7 @@
     concept: ["개념 확인", [55, 35, 10, 0, 0], "1·2단계 중심으로 개념을 넓게 확인합니다."],
     basic: ["기본 연습", [15, 50, 30, 5, 0], "2·3단계에서 기본기를 반복합니다."],
     growth: ["실력 향상", [0, 15, 40, 35, 10], "3단계에서 시작해 4·5단계로 확장합니다."],
-    school: ["내신 대비", [5, 20, 40, 25, 10], "중간 난이도 중심으로 학교별 빈출 유형을 우선합니다."],
+    school: ["내신 대비", [5, 20, 40, 25, 10], "중간 난이도 중심으로 구성합니다. 학교별 빈출 유형은 ‘출제 경향’에서 고르세요."],
     top: ["최상위권", [0, 0, 10, 35, 55], "4·5단계를 우선하되 지정한 난이도만 씁니다."],
     written: ["서술형", [5, 15, 35, 30, 15], "원본에서 서술형으로 확인된 문제만 씁니다. 단답형은 제외합니다."],
     mock: ["실전 모의고사", [10, 20, 35, 25, 10], "학교 분석 비율을 우선합니다. 직접 구성은 서술형 약 20%가 목표입니다."],
@@ -109,6 +109,11 @@
         if (record.rowId === row.id) buckets[record.difficultyBucket - 1]--;
         if (written.has(record.questionUid)) essays++;
       }
+      // When the remaining target cannot be filled, prefer the nearest allowed level.
+      // A missing level 5 should not be replaced by level 1 while level 4 is available.
+      // Keep prior rounds, history, mock format and the selector's hard filters ahead of this.
+      const needed = buckets.flatMap((n, i) => n > 0 ? [i] : []);
+      const distance = buckets.map((_, i) => needed.length ? Math.min(...needed.map(j => Math.abs(i - j))) : 0);
       const preferEssay = essays < essayGoal;
       return (record, typeCount, paired) => {
         const u = record.questionUid;
@@ -117,7 +122,7 @@
         const score = Math.min(1, (weights.get(u) || 0) / 100);
         return (used.get(u) || 0) * 1e9 + exposure * 1e7 +
           (s.purpose === "mock" && written.has(u) !== preferEssay ? 1e6 : 0) +
-          (deficit > 0 ? 0 : 100000) + (paired ? 10000 : 0) +
+          (deficit > 0 ? 0 : 100000 + distance[record.difficultyBucket - 1] * 20000) + (paired ? 10000 : 0) +
           Math.min(typeCount, 50) * 100 - Math.max(-50, deficit) - score * 50;
       };
     };

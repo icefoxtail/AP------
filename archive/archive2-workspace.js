@@ -443,6 +443,11 @@
       routeUrl(),
     );
   }
+  function replaceSourceRoute() {
+    state.urlSources = [...state.sources];
+    state.urlRange = state.sources.length && state.distribution === "all" ? "all" : "";
+    replaceUrlState();
+  }
   // Actions that never read the catalog; everything else waits for it (see deferUntilCatalog).
   const CATALOG_FREE_ACTIONS = new Set([
     "boot-retry", "home-product", "home-school", "home-all-schools", "home-search", "delete-draft", "delete-draft-confirm", "close-dialog",
@@ -582,7 +587,7 @@
       }
       const a = b.dataset.action;
       if (a === "go-compose" && b.dataset.useSources === "true" && !finderComposeGrade(true)) {
-        status("선택한 시험의 학년이 다르거나 확인되지 않습니다. 같은 학년의 시험을 선택해 주세요.", true);
+        status(SOURCE_GRADE_NOTICE, true);
         return;
       }
       if (a === "boot-retry") { location.reload(); return; }
@@ -861,12 +866,7 @@
         // An empty source list means the whole grade. Confirm every selected file before
         // replacing a draft, even when an explicit grade uses an approved 고2↔고3 projection.
         if (useSources) {
-          const missing = new Set(sources);
-          for (const record of state.catalog.records) {
-            if (missing.has(record.sourceFile) && C.browseGradeMatchesRecord(record, grade, state.catalog.projectionPolicy))
-              missing.delete(record.sourceFile);
-            if (!missing.size) break;
-          }
+          const missing = missingSourceFiles(sources, grade, state.catalog.records);
           if (missing.size) {
             state.sources = sources.filter(file => !missing.has(file));
             render();
@@ -1022,6 +1022,7 @@
         window.Archive2NaturalFinder?.beforeSourcesClear();
         state.sources = [];
         if (!state.worksheetSeries) invalidate();
+        if (state.view === "compose") replaceSourceRoute();
         render();
       } else if (a === "uid-route-clear") {
         invalidate();
@@ -1074,8 +1075,10 @@
         invalidate();
         render();
       } else if (a === "generate" || a === "rebuild") generate(a === "rebuild");
-      else if (a === "restore-cleared") restoreClearedResult();
-      else if (a === "compose-grade" || a === "compose-subject") {
+      else if (a === "restore-cleared") {
+        restoreClearedResult();
+        if (state.sources.length) replaceSourceRoute();
+      } else if (a === "compose-grade" || a === "compose-subject") {
         if (state.sealed) return;
         const filter = a === "compose-grade" ? "grade" : "semanticSubject";
         const value = a === "compose-grade" ? b.dataset.grade : b.dataset.subject;
@@ -1141,6 +1144,7 @@
         state.undo.pop();
         Object.assign(state, restored);
         // state.prepared는 그대로 둔다: 되돌린 문항 하나만 다시 복원하고 나머지는 확인 뒤 재사용한다(replaceWith와 같다).
+        status("문항 교체를 되돌렸습니다.");
         scheduleSave();
         render();
       } else if (a === "output-mode") {
@@ -1603,9 +1607,23 @@
     readUrl();
     window.Archive2NaturalFinder?.restoreFinder();
     syncUidRoute();
+    // Finder selections may have changed while this source-bound entry was in history.
+    // Never show a whole-grade pool under a URL that promises specific exams.
+    let sourceError;
+    if (state.view === "compose" && state.urlSources.length && !state.editSavedPaperId && !state.uidRoute &&
+        (state.sources.length !== state.urlSources.length || state.urlSources.some((file, i) => file !== state.sources[i]))) {
+      if (state.selected.length || state.receipts.length || state.worksheetSeries) {
+        replaceSourceRoute();
+        status("편집 중인 문제지의 범위를 유지했습니다.");
+      } else {
+        state.scopes = [];
+        sourceError = applySourceRoute({ deferNotice: true });
+      }
+    }
     if ($("modal")?.open && previousSelection !== state.recentSelectedAssignmentId)
       $("modal").close();
     render();
+    if (sourceError) status(sourceError, true);
     if (state.view === "recent") {
       const selectedAssignmentId = state.recentSelectedAssignmentId;
       try {
@@ -1812,20 +1830,32 @@
     return `<div class="resultbar"><h2>단원</h2></div><div class="callout" role="status" data-uid-route="accepted">${state.derive ? "시험지를 다시 만들어 고른" : "검색에서 선택한"} ${route.records.length}문항으로 범위가 고정되었습니다. ${names}${rest}<p>${clear}</p></div>
       <div class="scope-list"><div class="scope-group"><div class="scope-item"><label class="check"><input type="checkbox" data-scope="${esc(scope.key)}" ${scopeIsSelected(scope) ? "checked" : ""} ${state.sealed ? "disabled" : ""}>${esc(scope.label)}</label><small>${scope.count}문항</small></div></div></div>`;
   }
-  function applySourceRoute() {
+  const SOURCE_GRADE_NOTICE = "선택한 시험의 학년이 다르거나 확인되지 않습니다. 같은 학년의 시험을 선택해 주세요.";
+  function missingSourceFiles(files, grade, records) {
+    const missing = new Set(files);
+    for (const record of records) {
+      if (missing.has(record.sourceFile) && C.browseGradeMatchesRecord(record, grade, state.catalog.projectionPolicy))
+        missing.delete(record.sourceFile);
+      if (!missing.size) break;
+    }
+    return missing;
+  }
+  function applySourceRoute({ deferNotice = false } = {}) {
     if (state.view !== "compose" || !state.urlSources.length || !state.catalog?.records) return;
-    const catalogFiles = new Set(state.catalog.records.map((record) => record.sourceFile).filter(Boolean));
-    const files = state.urlSources.filter((file) => catalogFiles.has(file));
-    if (files.length !== state.urlSources.length) {
-      state.sources = [];
+    const reject = (message, keep = []) => {
+      state.sources = keep;
+      state.urlSources = [];
+      state.urlRange = "";
       state.view = "find";
       applyDefaultFinderMaterial();
       replaceUrlState();
-      status("선택한 시험을 모두 찾을 수 없습니다. 학교별 기출에서 다시 선택해 주세요.", true);
-      return;
-    }
-    state.sources = files;
-    window.Archive2SeriesEditor?.reset();
+      if (!deferNotice) status(message, true);
+      return message;
+    };
+    const catalogFiles = new Set(state.catalog.records.map((record) => record.sourceFile).filter(Boolean));
+    const files = state.urlSources.filter((file) => catalogFiles.has(file));
+    if (files.length !== state.urlSources.length)
+      return reject("선택한 시험을 모두 찾을 수 없습니다. 학교별 기출에서 다시 선택해 주세요.");
     // A routed range already names the exact source intersection. Let the
     // existing compose selector own scope filtering and output generation.
     const routedRecords = state.catalog.records.filter((record) =>
@@ -1843,6 +1873,13 @@
       ]
         .filter(Boolean),
     );
+    // Keep valid cross-grade projections. An incompatible mixed link has no
+    // single grade; show the selected files for correction instead of an empty editor.
+    if (files.length > 1 && routedGrades.size > 1 &&
+        ![...routedGrades].some(grade => !missingSourceFiles(files, grade, routedRecords).size))
+      return reject(SOURCE_GRADE_NOTICE, files);
+    state.sources = files;
+    window.Archive2SeriesEditor?.reset();
     const routedCurriculumCourses = new Set(
       routedRecords
         .filter((record) => record.curriculumKey && record.courseKey)
@@ -2510,7 +2547,7 @@
       if (catalog.complete !== false) state.light = null;
       await settleIndexesForView();
       readUrl();
-      applySourceRoute();
+      const sourceError = applySourceRoute({ deferNotice: true });
       syncUidRoute();
       if (state.uidRoute?.error) status(state.uidRoute.error, true);
       // 2) Draw what the catalog adds. Home fills its two placeholders in place; 보관함 and 출제 내역
@@ -2520,7 +2557,8 @@
       else if (state.view === "find") renderKeepingFindPlace();
       else if (state.view !== "saved") render();
       // The catalog totals live on the "자료 점검" screen; the status line only reports progress and problems.
-      if (!state.uidRoute?.error) status("");
+      if (sourceError) status(sourceError, true);
+      else if (!state.uidRoute?.error) status("");
       Boot?.end?.("index");
       Boot?.finish?.(false);
       replayDeferredClick();

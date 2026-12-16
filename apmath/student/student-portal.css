@@ -478,7 +478,7 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 .similar-all > summary { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--secondary); list-style: none; }
 .similar-all > summary::-webkit-details-marker { display: none; }
 .similar-all .similar-entry { margin-top: 0; border-top: 0; padding-top: 0; }
-/* 풀고 나서 해설: 답을 내기 전에는 정답·해설이 닫혀 있고, 결과에 따라 열린다. 모르겠어요 = 오답(모름) + 해설 바로 열림. */
+/* 풀고 나서 해설: 답을 내기 전에는 정답·해설이 닫혀 있고, 결과에 따라 열린다. 모르겠어요 = 모름(오답과 별도) + 해설 바로 열림. */
 .self-study [hidden] { display: none !important; }
 .ss-note { margin: 4px 0 0; font-size: 13px; color: var(--secondary); line-height: 1.6; }
 .ss-progress { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
@@ -486,7 +486,8 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 .ss-progress-text.is-done { color: var(--success); }
 .ss-retry-wrong { flex: 0 0 auto; border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 .ss-card[data-state="c"] { border-left: 4px solid var(--success); }
-.ss-card[data-state="w"], .ss-card[data-state="u"] { border-left: 4px solid var(--error); }
+.ss-card[data-state="w"] { border-left: 4px solid var(--error); }
+.ss-card[data-state="u"] { border-left: 4px solid var(--warning); }
 .ss-card[data-mode="mc"] .choice-item { min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ss-card[data-mode="mc"] .choice-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .ss-card[data-mode="mc"] .choice-item.is-picked { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
@@ -505,7 +506,8 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 .ss-judge .ss-miss { border-color: var(--error); color: var(--error); background: var(--error-soft); }
 .ss-result { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 16px; font-weight: 700; background: var(--surface-2); }
 .ss-result.is-c { background: var(--success-soft); color: var(--success); }
-.ss-result.is-w, .ss-result.is-u { background: var(--error-soft); color: var(--error); }
+.ss-result.is-w { background: var(--error-soft); color: var(--error); }
+.ss-result.is-u { background: var(--warning-soft); color: var(--warning); }
 .ss-why { margin-top: 12px; }
 .ss-why-title { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--text); }
 .ss-why-title small { font-weight: 400; color: var(--secondary); margin-left: 4px; }
@@ -519,6 +521,7 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 .self-study-open .button-meta:empty { display: none; }
 
 /* 오답노트 */
+.wrong-notebook [data-notebook-exams] > summary { min-height: 44px; }
 .notebook-entry { margin: 6px 0; }
 .wrong-notebook { max-width: 850px; }
 .notebook-clinic-entry { border-color: var(--control-border); }

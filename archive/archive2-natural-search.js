@@ -45,9 +45,10 @@
       if (!text.includes(school)) continue;
       text = text.split(school).join(set("school", school));
     }
-    if (/\d\s*[.,~+\-]\s*\d/.test(text)) errors.push("숫자가 모호합니다. 문항 수와 난이도를 정수 하나씩 지정해 주세요.");
+    if (/\d\s*[.,~+\-]\s*\d|(?:난이도|난도)\s*[:=]?\s*\d+\s*(?:단계)?\s*에서\s*\d/.test(text))
+      errors.push("숫자가 모호합니다. 문항 수와 난이도를 정수 하나씩 지정해 주세요.");
     take(/(?:중(?:학교)?|고(?:등학교)?)\s*[1-3](?!\d)(?:\s*학년)?/g, "grade", s => s[0] + s.match(/[1-3]/)[0]);
-    take(/(?:20\d{2}(?:\s*년(?:도)?)?|\d{2}\s*년(?:도)?)/g, "year", s => 2000 + Number(s.match(/\d+/)[0]) % 100);
+    take(/(?<!\d)(?:20\d{2}(?!\d)(?:\s*(?:학년도|년도?))?|\d{2}\s*(?:학년도|년도?))/g, "year", s => 2000 + Number(s.match(/\d+/)[0]) % 100);
     take(/([12])\s*학기/g, "semester", (_, s) => s);
     // In "중간 난이도 5문제" the number belongs to the count. Keep an
     // explicit level ("중간 난이도 3단계 5문제") available for normal parsing.
@@ -64,7 +65,7 @@
     take(/(\d+)\s*(?:개|문항|문제)/g, "count", (_, n) => Number(n));
     take(/기출\s*유사(?:문제)?|유사문제|기출(?:문제)?|교과서/g, "material", s => s.includes("유사") ? "similar" : s === "교과서" ? "textbook" : "exam");
     take(/객관식|선택형|서술형|단답형/g, "format", s => s === "선택형" ? "objective" : Object.keys(formats).find(k => formats[k] === s));
-    take(/공통\s*수학\s*[12]|확률\s*과\s*통계|확통|대수(?!식)|미적분\s*(?:II|I|1|2)|기하(?:와\s*벡터)?(?![가-힣])/gi, "subject", s => {
+    take(/공통\s*수학\s*[12]|확률\s*과\s*통계|확통|대수(?!식)|미적분\s*(?:II|I|1|2)|기하(?:와\s*벡터)?(?=에서(?:\s|$)|[^가-힣]|$)/gi, "subject", s => {
       const term = key(s).toUpperCase().replace("확통", "확률과통계").replace("미적분2", "미적분II").replace("미적분1", "미적분I").replace("기하와벡터", "기하");
       return Object.entries(subjects).find(([name]) => key(name) === term)?.[1] || "";
     });

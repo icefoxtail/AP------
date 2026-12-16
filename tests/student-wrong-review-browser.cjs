@@ -14,7 +14,7 @@ const arg = key => process.argv.find(v => v.startsWith('--' + key + '='))?.slice
 const root = path.resolve(arg('source-root') || path.join(__dirname, '..'));
 const output = path.resolve(arg('output') || path.join(require('node:os').tmpdir(), 'student-review-qa'));
 const baseline = process.argv.includes('--baseline');
-const origin = 'http://127.0.0.1:8747';
+const origin = 'http://127.0.0.1:18711';
 const prefix = '/AP------/';
 const home = origin + prefix + 'apmath/student/';
 const api = require(path.join(root, 'archive/archive-data-delivery.js'));
@@ -34,15 +34,15 @@ async function capture(page, name) {
   if (name !== 'failure') assert.ok(geometry.scrollWidth <= geometry.width + 1, name + ': layout exceeds viewport');
 }
 
-async function portal(browser, worker, state, { mobile = false, teacher = false, future = false } = {}) {
-  const ctx = await browser.newContext({ viewport: mobile ? {width:390,height:844} : {width:1440,height:900},
-    serviceWorkers: 'block', locale: 'ko-KR', timezoneId:'Asia/Seoul', isMobile: mobile, hasTouch: mobile });
-  const client = teacher ? 'teacher' : mobile ? 'mobile' : 'desktop';
+async function portal(browser, worker, state, { mobile = false, tablet = false, teacher = false, preview = false, future = false } = {}) {
+  const ctx = await browser.newContext({ viewport: tablet ? {width:820,height:1180} : mobile ? {width:390,height:844} : {width:1440,height:900},
+    serviceWorkers: 'block', locale: 'ko-KR', timezoneId:'Asia/Seoul', isMobile: mobile || tablet, hasTouch: mobile || tablet });
+  const client = preview ? 'preview' : teacher ? 'teacher' : tablet ? 'tablet' : mobile ? 'mobile' : 'desktop';
   await ctx.addInitScript(({ origin, teacherSession }) => {
     if (location.origin !== origin) return;
     localStorage.setItem('APMATH_STUDENT_INSTALL_DISMISSED_AT', String(Date.now()));
     if (teacherSession) localStorage.setItem('APMATH_SESSION', JSON.stringify(teacherSession));
-  }, {origin, teacherSession: teacher ? worker.teacherSession : null});
+  }, {origin, teacherSession: teacher || preview ? worker.teacherSession : null});
   // No route.continue(): even an unexpected third-party request never escapes.
   await ctx.route('**/*', async route => {
     const req = route.request(), url = new URL(req.url()), method = req.method();
@@ -116,8 +116,9 @@ async function portal(browser, worker, state, { mobile = false, teacher = false,
   page.setDefaultTimeout(12000);
   page.on('pageerror', e => report.errors.push(e.message));
   if (future) await page.clock.setFixedTime(new Date(Date.now() + 8*86400000));
-  await page.goto(teacher ? origin + prefix + 'apmath/index.html' : home);
-  if (!teacher) {
+  await page.goto(teacher ? origin + prefix + 'apmath/index.html' :
+    preview ? home + '?teacher_preview=1&student_id=' + worker.identity.id : home);
+  if (!teacher && !preview) {
     await page.locator('#student-name').fill(worker.identity.name);
     await page.locator('#student-pin').fill(worker.identity.pin);
     await page.locator('#login-btn').click();
@@ -146,13 +147,16 @@ async function notebook(page, restored = false) {
   if (!restored) assert.equal(await page.locator('[data-notebook-cards] .ss-solution:visible').count(), 0);
 }
 
-async function answer(card, choice = 2) {
+async function answer(card, choice = 2, { keyboardAndDoubleClick = false } = {}) {
   assert.equal(await card.locator('.ss-answer').isVisible(), false);
   assert.equal(await card.locator('.ss-solution').isVisible(), false);
   if (choice === 0) await card.locator('[data-ss-act="unknown"]').click();
   else if (await card.getAttribute('data-mode') === 'sub') {
     await reveal(card);
     await card.locator('[data-ss-act="judge-c"]').click();
+  } else if (keyboardAndDoubleClick) {
+    await card.locator('.choice-item[data-choice="' + choice + '"]').press('Enter');
+    await card.locator('[data-ss-act="grade"]').dblclick();
   } else {
     await card.locator('.choice-item[data-choice="' + choice + '"]').click();
     await card.locator('[data-ss-act="grade"]').click();
@@ -270,6 +274,7 @@ async function after(browser,worker,state,page) {
   await retryAndSwitch(worker, state, page);
   await resumeAndPractice(browser, worker, state);
   await newReleaseAndFallback(browser, worker, state);
+  await examAndClinic(browser, worker, state);
   await scheduledRevisit(browser, worker, state);
   await verifyAttempts(worker, originalScore);
   await teacherSummary(browser, worker, state);
@@ -290,12 +295,12 @@ async function retryAndSwitch(worker, state, page) {
   check('Opened a written solution without self-marking: one view, zero attempts or successes');
   const ordinary = page.locator('[data-notebook-cards] .ss-card').filter({hasText:'원문 1번'});
   state.dropReceipt = true;
-  await answer(ordinary, 1);
+  await answer(ordinary, 1, {keyboardAndDoubleClick:true});
   await page.locator('[data-review-sync-retry]').click();
   await synced(page);
   assert.ok(state.replayed);
   assert.equal((await worker.db.prepare("SELECT count(*) AS n FROM student_wrong_review_events WHERE outcome='wrong'").first()).n,1);
-  check('Notebook answer persisted once even when Chrome lost its receipt and retried the same event');
+  check('Keyboard answer + double-click persisted once even when Chrome lost its receipt and retried the same event');
   await ordinary.locator('[data-ss-why="concept"]').click();
   await synced(page);
   assert.equal(await page.locator('[data-review-mode]').inputValue(), 'batch');
@@ -335,9 +340,12 @@ async function resumeAndPractice(browser, worker, state) {
   await mobile.locator('[data-review-start]').click();
   const direct1 = await guided(mobile,'연결유사1 1번');
   await answer(direct1, 0);
+  assert.match(await direct1.locator('.ss-result').innerText(), /모르겠어요/);
+  assert.doesNotMatch(await direct1.locator('.ss-why').innerText(), /왜 틀렸나요/);
   await direct1.locator('.ss-solution').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   await capture(mobile, 'mobile-unknown');
-  await direct1.locator('[data-ss-act="retry"]').click();
+  await direct1.locator('[data-ss-act="retry"]').press('Enter');
+  assert.equal(await direct1.locator('[data-choice="1"]').evaluate(el => document.activeElement === el), true);
   await answer(direct1);
   await mobile.locator('[data-review-next]').click();
   await mobile.locator('[data-review-continue]').click();
@@ -412,6 +420,39 @@ async function newReleaseAndFallback(browser, worker, state) {
   check('A failed type index offered retry; recovery skipped held direct 5 and pending exam, served TPL then PT, then clean exhaustion');
 }
 
+async function examAndClinic(browser, worker, state) {
+  const tablet = await portal(browser, worker, state, {tablet:true});
+  await notebook(tablet, true);
+  await synced(tablet);
+  await tablet.locator('.notebook-clinic-entry button').tap();
+  await tablet.locator('body[data-student-view="clinic-list"]').waitFor();
+  await tablet.locator('.portal-secondary .back-btn').tap();
+  await synced(tablet);
+  const byExam = tablet.locator('[data-notebook-exams] summary');
+  assert.ok((await byExam.boundingBox()).height >= 44);
+  await byExam.tap();
+  await tablet.locator('[data-notebook-exam-list] a').tap();
+  const entry = tablet.locator('[onclick*="openSelfStudyWrong"]').first();
+  await entry.waitFor();
+  await entry.tap();
+  await tablet.locator('.self-study .ss-card.is-ready[data-state="c"]').first().waitFor();
+  assert.equal(await tablet.locator('.self-study .ss-card[data-state="c"]').count(), 2);
+  await capture(tablet, 'tablet-per-exam');
+  await tablet.context().close();
+  check('Tablet touch: clinic and back, exam-specific practice restored both original successes');
+
+  const preview = await portal(browser, worker, state, {tablet:true, preview:true});
+  await notebook(preview);
+  assert.equal(await preview.locator('[data-review-start]').count(), 0);
+  await preview.locator('.notebook-clinic-entry button').tap();
+  await preview.locator('#unavailable-title').filter({hasText:'오답 클리닉'}).waitFor();
+  await preview.context().close();
+  const requests = report.requests.filter(r => r.client === 'preview');
+  assert.ok(requests.some(r => r.endpoint === 'student-portal/exams' && r.status === 200));
+  assert.ok(requests.every(r => r.method === 'GET' && r.endpoint !== 'student-portal/wrong-review'));
+  check('Teacher preview: no journal, no student write and no student-only clinic');
+}
+
 async function scheduledRevisit(browser, worker, state) {
   const revisit = await portal(browser, worker, state, {mobile: true, future:true});
   await notebook(revisit,true);
@@ -425,6 +466,23 @@ async function scheduledRevisit(browser, worker, state) {
   await synced(revisit);
   await revisit.context().close();
   check('Browser clock advanced 8 days; both originals due again, no prior answers exposed');
+
+  // Simulate leaving before a previously solved original is re-answered.
+  const back = await portal(browser, worker, state, {tablet:true, future:true});
+  await notebook(back, true);
+  await synced(back);
+  const resume = back.locator('[data-review-start]');
+  assert.match(await resume.innerText(), /이어서/);
+  await resume.tap();
+  await back.locator('.review-content .ss-card.is-ready, .review-content [data-review-original]').first().waitFor();
+  await capture(back, 'tablet-resume-due');
+  assert.match(await back.locator('.review-content').innerText(), /원문 1번/);
+  const original = await guided(back, '원문 1번');
+  assert.equal(await original.locator('.ss-solution').isVisible(), false);
+  assert.equal(await original.locator('.ss-answer').isVisible(), false);
+  await synced(back);
+  await back.context().close();
+  check('Interrupted due revisit reopened the same original on a new device, not the next exercise or exhaustion');
 }
 
 async function teacherSummary(browser, worker, state) {
@@ -478,6 +536,14 @@ async function main() {
     browser = await chromium.launch(process.env.AP_CHROME ? {executablePath:process.env.AP_CHROME} : {channel:'chrome'});
     report.chrome = browser.version();
     const page = await portal(browser,worker,state);
+    if (!baseline) {
+      await page.locator('[data-portal-feature="wrong-notebook"]').click();
+      await page.locator('[data-notebook-body]').filter({hasText:'오늘 복습할 오답이 없어요'}).waitFor();
+      assert.equal(await page.locator('[data-review-start]').count(), 0);
+      await capture(page, 'desktop-empty');
+      await page.locator('.wrong-notebook .back-btn').click();
+      check('Empty notebook has no start button until the student submits wrong numbers');
+    }
     await submit(page);
     if (baseline) await before(page);
     else await after(browser,worker,state,page);
