@@ -287,4 +287,24 @@ assert(studentRouteSource.includes("UPDATE students SET status = '퇴원'"), 'AP
 assert(studentRouteSource.includes('INSERT INTO student_status_history'), 'AP withdrawn route should write status history for the two-month timetable window');
 assert(!studentRouteSource.includes("UPDATE students SET status = '제적', updated_at = DATETIME('now') WHERE id = ?"), 'AP delete route should not use 제적 for timetable-visible withdrawal');
 
+// Today is August 6. Editing the attendance start must update both the label and highlight.
+const edited = context.state.db.students.find(s => s.id === 's_new');
+function editedSlot() {
+  const row = context.getTimetableClassStudentsWithInfo('c1').find(s => s.id === edited.id);
+  return context.buildTimetableStudentSlot(row, 'c1');
+}
+edited.created_at = '2026-08-06';
+edited.onboarding_started_at = '2026-06-06';
+assert(editedSlot().includes('(6/6)'), 'the two-month boundary uses the saved attendance start');
+edited.onboarding_started_at = '2026-06-05';
+assert(!editedSlot().includes('tt-new'), 'an older start overrides a recent registration');
+edited.onboarding_started_at = '2026-08-07';
+assert(!editedSlot().includes('tt-new'), 'a future start is not highlighted early');
+edited.onboarding_started_at = '';
+assert(editedSlot().includes('(6/12)'), 'missing attendance start retains the legacy enrollment date');
+
+const worker = fs.readFileSync(path.join(root, 'apmath/worker-backup/worker/index.js'), 'utf8');
+assert(/SELECT id, name, status, memo, onboarding_started_at FROM students/.test(worker),
+  'teacher timetable rows should include the attendance start for other classes');
+
 console.log('apmath timetable withdrawn students test passed');

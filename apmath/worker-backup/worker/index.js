@@ -1256,7 +1256,7 @@ async function handleApiRequest(request, env) {
             // 시간표 전용 전체 데이터 (권한 범위와 분리, D1 바인딩 한도 회피)
             [ttAllClassStudents, ttAllStudents, ttAllClassTextbooks] = await Promise.all([
               env.DB.prepare('SELECT * FROM class_students').all(),
-              env.DB.prepare('SELECT id, name, status, memo FROM students').all(),
+              env.DB.prepare('SELECT id, name, status, memo, onboarding_started_at FROM students').all(),
               env.DB.prepare('SELECT * FROM class_textbooks ORDER BY class_id ASC, status ASC, sort_order ASC').all()
             ]);
 
