@@ -41,10 +41,32 @@ test('the embedded core table equals the reviewed manifest (the Worker bundles t
       questionStandardCourse: cfg.questionStandardCourse }]));
   assert.deepEqual(JSON.parse(JSON.stringify(canonical.TEXTBOOK_SOURCES)), expected);
   assert.equal(core.Canonical.TEXTBOOK_SOURCES, canonical.TEXTBOOK_SOURCES);
-  for (const cfg of Object.values(manifest.folders)) {
+  for (const [folder, cfg] of Object.entries(manifest.folders)) {
     assert.equal(cfg.curriculum, '2022', 'registered textbooks are 2022 revised-curriculum sets; no key conversion');
-    assert.match(cfg.grade, /^고[123]$/);
+    if (folder === '백발백중_중1-1') assert.equal(cfg.grade, '중1');
+    else assert.match(cfg.grade, /^고[123]$/);
   }
+});
+
+test('백발백중 profile sources resolve only the reviewed grades and courses', () => {
+  for (const [folder, grade, course] of [
+    ['백발백중_공통수학1', '고1', '공통수학1'],
+    ['백발백중_대수', '고2', '대수'],
+    ['백발백중_미적분1', '고2', '미적분Ⅰ'],
+    ['백발백중_중1-1', '중1', '중1 수학'],
+  ]) {
+    const cfg = manifest.folders[folder];
+    assert.equal(cfg.grade, grade);
+    assert.equal(cfg.questionStandardCourse, course);
+    assert.equal(cfg.subject, course);
+    assert.equal(cfg.unitKeys, 'profile');
+    const file = `textbooks/${folder}/set.js`;
+    const paths = { sourceFile: file, identitySourceFile: file };
+    assert.equal(canonical.resolveSourceGrade({ ...paths, registeredGrade: grade }).status, 'VALID');
+    assert.equal(canonical.resolveSnapshotSourceGrade({ ...paths, preservedGrade: grade }).status, 'VALID');
+    assert.equal(canonical.resolveSourceGrade({ ...paths, registeredGrade: '중2' }).status, 'SOURCE_GRADE_CONFLICT');
+  }
+  assert.equal(canonical.pathGrade('textbooks/미등록출판사_중1-1/set.js'), '');
 });
 
 test('every textbook JS is registered with the manifest grade, except the declared duplicate folder', () => {
@@ -267,7 +289,8 @@ test('unified units: every registered textbook question is placeable in a grade 
   for (const entry of index.byRecord.values()) {
     const cfg = manifest.folders[folderOf(entry.record.sourceFile)];
     assert.equal(entry.grade, cfg.grade);
-    assert.equal(entry.subjectLabel.replace('미적분Ⅰ', '미적분I'), cfg.subject.replace('미적분1', '미적분I'));
+    if (folderOf(entry.record.sourceFile) === '백발백중_미적분1') assert.equal(entry.subjectLabel, '미적분Ⅰ');
+    else assert.equal(entry.subjectLabel.replace('미적분Ⅰ', '미적분I'), cfg.subject.replace('미적분1', '미적분I'));
   }
 });
 
