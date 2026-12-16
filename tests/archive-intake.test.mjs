@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {plan, diff, commitBatch} from '../tools/ci/archive-intake.mjs';
 
 function unit(i, size=1) {
-  return {branch:'unit-'+i,review:'R'+i,head:String(i),
+  return {status:'approved',branch:'unit-'+i,review:'R'+i,head:String(i),
     changes:Array.from({length:size},(_,j)=>({name:j?'archive/assets/images/'+i+'/'+j+'.svg':'archive/exams/test/'+i+'.js',
       before:null,after:'100644 '+String(i).padStart(40,'0')}))};
 }
@@ -55,4 +55,11 @@ test('real Git deletion, rename and new blobs, original index preserved',t=>{
   const out=commitBatch(base,diff(base,tip));
   assert.equal(git('rev-parse',out+'^{tree}'),git('rev-parse',tip+'^{tree}'));
   assert.equal(git('status','--porcelain'),'');
+});
+test('withheld entries and both sides of conflicting edits cannot be submitted',()=>{
+  const a=unit(1), b=unit(2);
+  b.changes[0].name=a.changes[0].name;
+  const result=plan([a,b,{...unit(3),status:'hold'},unit(4)],new Map());
+  assert.equal(result.held.length,3);
+  assert.deepEqual(result.ready[0].sources.map(s=>s.branch),['unit-4']);
 });
