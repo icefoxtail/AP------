@@ -1,0 +1,85 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "coefficients": [
+      "0",
+      "4",
+      "-1/2"
+    ],
+    "domain": [
+      -0.5,
+      8.5
+    ],
+    "viewport": [
+      -2,
+      10,
+      -3,
+      10
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "axis": "x",
+          "value": "1"
+        },
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "7"
+        },
+        {
+          "id": "C",
+          "curveX": "7"
+        },
+        {
+          "id": "D",
+          "curveX": "1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "caption": "가로축과 포물선 사이에 내접하는 직사각형의 한 예이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "가로축과 포물선 사이에 내접하는 직사각형의 한 예이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축과 포물선 사이에 내접하는 직사각형의 한 예이다."
+  ]
+}
