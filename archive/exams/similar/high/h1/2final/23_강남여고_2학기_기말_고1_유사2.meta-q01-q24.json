@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "23_강남여고_2학기_기말_고1_유사2-candidate-v1",
+  "examUid": "23_강남여고_2학기_기말_고1_유사2",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사2.js",
+  "expectedSourceBlobSha1": "92343651fcf3e14c3343c8cb292663f117160eb3",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_b02cf5097006e150d40e601b8c832cc86e38a55b0812211999e95fdb59402ab6",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-08",
+        "subUnitKey": "H15-SB-08-COMBINATION_BASIC",
+        "conceptClusterKey": "H15-SB-08-COMBINATION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-129",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "상수 조합항 대신 같은 미지수 $n$을 포함한 ${}_nP_2+{}_nC_2=45$ 방정식으로 전환하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NATURAL_NUMBER"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "${}_nP_2=n(n-1)$과 ${}_nC_2=\\dfrac{n(n-1)}{2}$를 합쳐 $n(n-1)=30$을 푼다.",
+      "decisiveStep": "양변에 $2$를 곱해 $3n(n-1)=90$을 정리하고 자연수 조건으로 $n=6$을 택하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "상수 조합항 대신 같은 미지수 $n$을 포함한 ${}_nP_2+{}_nC_2=45$ 방정식으로 전환하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_bbc4f84f597b0435a477814b484c4d374355ca89badb28737caf32752f4d6f45",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-102",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 함숫값 계산에서 결과값 $5$를 주고 $g(x)$의 상수항 $k$를 역산하도록 전환하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "안쪽 함숫값 $f(2)=1$을 구한 뒤 $g(1)=1+k=5$를 푼다.",
+      "decisiveStep": "$(g\\circ f)(2)=g(f(2))$ 순서로 대입해 $k$에 관한 일차방정식을 세우는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 함숫값 계산에서 결과값 $5$를 주고 $g(x)$의 상수항 $k$를 역산하도록 전환하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_a6567d8da3e89082662d838809a51bac54a466b32d813feb78b1ebb8f2ed4c05",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "상수 $a$에서 멈추지 않고 $f(5)$를 최종 질문으로 설정해 한 단계 더 계산하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INV_DEFINITION"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$f^{-1}(7)=3$을 $f(3)=7$로 바꾸어 $a=4$를 구한 뒤 $f(5)$를 계산한다.",
+      "decisiveStep": "역함수를 직접 구하지 않고 $f(3)=7$로 즉시 전환하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "상수 $a$에서 멈추지 않고 $f(5)$를 최종 질문으로 설정해 한 단계 더 계산하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_be81e1eebcc2e2376196c2b152296a9497fa4b2f23ef010a647f4992cbf353a4",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-123",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 성별 조합에 '특정한 남학생 1명 반드시 포함' 조건을 추가해 선택 모수와 뽑는 수를 줄이도록 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_MUST_INCLUDE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "여학생 ${}_5C_2$와 특정 남학생을 제외한 나머지 $3$명 중 $1$명을 뽑는 ${}_3C_1$을 곱한다.",
+      "decisiveStep": "특정 남학생 $1$명을 미리 확정하여 남학생 선택을 ${}_4C_2$가 아닌 ${}_3C_1$로 처리하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 성별 조합에 '특정한 남학생 1명 반드시 포함' 조건을 추가해 선택 모수와 뽑는 수를 줄이도록 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b8e8bd84a6afa8817ba2c61e1407b93f3016cb54b05a1b1b50fd4b68d07a2b5a",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-111",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_QUADRANT",
+        "templateKey": "TPL_FUNCTION_QUADRANT_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "기본형 $y=k/x$에서 평행이동된 $y=k/(x-1)+2$로 확장해 대칭직선과 제3사분면 미통과를 판별하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_SIGN_K_NEG"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$k<0$일 때 $x<1$에서 $y>2$임을 확인하여 제$3$사분면을 지날 수 없음을 판별한다.",
+      "decisiveStep": "점근선 $y=2$ 위쪽($y>2$)에만 왼쪽 가지가 위치하므로 제$3$사분면에 점이 없음을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "기본형 $y=k/x$에서 평행이동된 $y=k/(x-1)+2$로 확장해 대칭직선과 제3사분면 미통과를 판별하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_0ce171218522a43c7e5778ab1034468c831e4e1884b9a990884428dca7018898",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-116",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "선행 차수와 달리 근호 안 $x$계수를 음수로 바꿔 왼쪽 위로 뻗는 무리함수의 평행이동과 사분면을 판별하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_Y_INTERCEPT_SIGN"
+        ],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$f(x)=\\sqrt{-2(x-3)}-1$로 묶어 시작점 $(3,-1)$과 $y$절편 $f(0)>0$을 확인한다.",
+      "decisiveStep": "$y$절편 $f(0)=\\sqrt{6}-1>0$을 계산해 그래프가 제$1$사분면을 거쳐 제$2$사분면으로 진입함을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "선행 차수와 달리 근호 안 $x$계수를 음수로 바꿔 왼쪽 위로 뻗는 무리함수의 평행이동과 사분면을 판별하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d7b710e2c74eea91d2553c603dc84efd2114f3d215d509b53633664b60793317",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-08",
+        "subUnitKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "conceptClusterKey": "H15-SB-08-COMBINATION_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-130",
+        "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+        "templateKey": "TPL_COMBINATION_SELECTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 혼합 탑승 여사건 대신 '여학생 수가 남학생 수보다 많을' 부등 조건으로 직접 케이스 분류를 유도하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_MAJORITY_COUNT"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "여학생이 더 많은 경우를 (여 $4$, 남 $0$)과 (여 $3$, 남 $1$)로 나누어 조합을 합산한다.",
+      "decisiveStep": "동수인 (여 $2$, 남 $2$)를 제외하고 $(4,0)$과 $(3,1)$ 두 경우만 세는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 혼합 탑승 여사건 대신 '여학생 수가 남학생 수보다 많을' 부등 조건으로 직접 케이스 분류를 유도하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_64d7f6d1394cac0816148c0b14eab2315c4a7f11240fadb666b122873b991809",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-108",
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "세 문자 중 하나($y$)가 $0$이 되는 연립 비례식을 설계해 가비의 리 또는 $k$ 치환으로 $a$를 구하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NONZERO_TRIPLE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "비례식의 공통값을 $k\\neq 0$으로 놓고 $z, y, x$를 $k$로 나타낸 뒤 $4x+5y+9z$에 대입한다.",
+      "decisiveStep": "$x,y,z$ 중 적어도 하나가 $0$이 아니므로 $k\\neq 0$임을 확인해 양변을 $k$로 나누는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "세 문자 중 하나($y$)가 $0$이 되는 연립 비례식을 설계해 가비의 리 또는 $k$ 치환으로 $a$를 구하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_33a1ac8584c5fe5da95c2927ab7bb4f43d809e732175fd1d2ef0fab70a5ecb8f",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-102",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "선행 차수의 $(g\\circ f)^{-1}$ 대신 $(f\\circ g)^{-1}$로 순서를 바꾸어 왼쪽이 아닌 오른쪽 $f^{-1}\\circ f$가 소거되도록 설계하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_COMP_INV_ORDER"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(f\\circ g)^{-1}=g^{-1}\\circ f^{-1}$를 적용해 $f^{-1}\\circ f$를 소거하고 $f(g^{-1}(1))$을 구한다.",
+      "decisiveStep": "합성의 순서가 뒤집혀 $f\\circ g^{-1}$가 남는다는 점을 정확히 정리하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "선행 차수의 $(g\\circ f)^{-1}$ 대신 $(f\\circ g)^{-1}$로 순서를 바꾸어 왼쪽이 아닌 오른쪽 $f^{-1}\\circ f$가 소거되도록 설계하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_42729f8b492306c6205b2cf35eaaedf7561288c876d3d10581eb44dfa9cef807",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-108",
+        "problemTypeKey": "PT_RATIONAL_ASYMPTOTE",
+        "templateKey": "TPL_RATIONAL_ASYMPTOTE_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "둘째 항의 분자를 $2$로 바꾸고 $a=1+\\sqrt{2}$를 대입해 `수학(하)` 유리식 범위 안에서 계수 비대칭 계산을 연습하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "안쪽 분모부터 번분수식을 $1-a$와 $2(a+1)$로 간단히 한 뒤 $a=1+\\sqrt{2}$를 대입한다.",
+      "decisiveStep": "성급히 $a$를 먼저 대입하지 않고 문자 $a$로 번분수를 정리해 $-3a-1$을 얻는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "둘째 항의 분자를 $2$로 바꾸고 $a=1+\\sqrt{2}$를 대입해 `수학(하)` 유리식 범위 안에서 계수 비대칭 계산을 연습하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_cbe6b14e04a60b1fd3471f292f7c4a3cdfbc09ef057a946d54143f6b63a8ea6e",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-106",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$X\\to X$에서 정의역과 공역의 크기가 다른 $X\\to Y$로 확장하여 밑과 지수, 순열의 방향을 정확히 구별하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "DIRECT",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$n(X)=3, n(Y)=5$에서 $a=5^3$, $b={}_5P_3$, $c=5$를 계산해 더한다.",
+      "decisiveStep": "함수의 개수가 $3^5$이 아니라 공역 원소 수를 밑으로 하는 $5^3$임을 정확히 적용하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$X\\to X$에서 정의역과 공역의 크기가 다른 $X\\to Y$로 확장하여 밑과 지수, 순열의 방향을 정확히 구별하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_52a521a85ff93686b183e63d9a8498b0feda4f5968a94d10fb1d559f8d0b4754",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-102",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단일 $a$값 구하기에서 모든 실근 $a$의 개수를 세는 문제로 전환해 $y=4$ 꼭짓점 접점 $1$개를 정확히 세게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_GRAPH_INTERSECTION_COUNT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$f(a)=t$로 두고 $f(t)=2$의 해 $t=\\frac{1}{2}, 2, 4$를 구한 뒤 각 수평선과 그래프의 교점 수를 더한다.",
+      "decisiveStep": "$t=4$일 때 $f(a)=4$를 만족하는 실수 $a$가 최댓값 점 $(1,4)$ 하나뿐임을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단일 $a$값 구하기에서 모든 실근 $a$의 개수를 세는 문제로 전환해 $y=4$ 꼭짓점 접점 $1$개를 정확히 세게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_8d223125d2a14c525acae84b3e6f7ff26a305b4d68b03a3673434f0f302860d6",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-07",
+        "subUnitKey": "H15-SB-07-PERMUTATION_RESTRICTED",
+        "conceptClusterKey": "H15-SB-07-PERMUTATION_RESTRICTED",
+        "rpmPrimaryRecordId": "H1-RPM-125",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "남녀 인원을 $4, 3$으로 바꾸고 세 소문항 조건을 양 끝 고정·양 끝 여학생·여학생 비인접으로 재구성하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_BOUNDARY_FIXED",
+          "COND_NON_ADJACENT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "13",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "양 끝 배치($2!\\times 5!$, ${}_3P_2\\times 5!$)와 사이 공간 삽입($4!\\times {}_5P_3$)을 각각 계산해 더한다.",
+      "decisiveStep": "ㄷ에서 남학생 $4$명이 만드는 빈자리가 양 끝 포함 $5$개임을 정확히 세어 ${}_5P_3$을 적용하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "남녀 인원을 $4, 3$으로 바꾸고 세 소문항 조건을 양 끝 고정·양 끝 여학생·여학생 비인접으로 재구성하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_376433ce91bf1389a173fe61329239f411bd92e8170c1478877ca38519c2e412",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-123",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 같은 줄 배치에 '같은 가로줄 컵끼리 비인접' 조건을 결합해 5칸 중 비인접 자리 선택을 추가하였다.",
+        "crossConceptKeys": [
+          "CC_NONADJACENT_SLOT_CHOICE"
+        ],
+        "conditionKeys": [
+          "COND_NON_ADJACENT",
+          "COND_ROW_SEPARATION"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "14",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "색별 가로줄을 정한 뒤 $5$칸에서 이웃하지 않는 자리($6$가지, $1$가지)와 컵 배열($2!, 3!$)을 곱한다.",
+      "decisiveStep": "$5$칸에서 $3$개가 서로 이웃하지 않는 위치가 $1, 3, 5$번 칸 $1$가지뿐임을 파악하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 같은 줄 배치에 '같은 가로줄 컵끼리 비인접' 조건을 결합해 5칸 중 비인접 자리 선택을 추가하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_599b0dfbd47ead5f1929cddd255a80314013a54281c2f0122739d974c0f95bb7",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "외부 상수 $+1$의 평행이동을 추가하여 $g(x-1)$ 형태의 역함수 표현을 정확히 도출하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INVERSE_TRANSFORM"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$y-1=f(2x-3)$으로 이항한 뒤 역함수 $g$를 씌워 $2x-3=g(y-1)$을 $x$에 대해 푼다.",
+      "decisiveStep": "외부의 $+1$을 먼저 좌변으로 넘겨 $y-1=f(2x-3)$을 만든 뒤 $g$를 적용하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "외부 상수 $+1$의 평행이동을 추가하여 $g(x-1)$ 형태의 역함수 표현을 정확히 도출하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_ad92b562f218f4da956a00a50b83fc96aefa885d9db18b2faf363f64a2131e5a",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-106",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "유계 범위 $-4<a<2$가 나오도록 계수를 설계하고 최종 목표를 부등식 범위에서 정수 개수로 전환하였다.",
+        "crossConceptKeys": [
+          "CC_PIECEWISE_SLOPE_SIGN"
+        ],
+        "conditionKeys": [
+          "COND_BIJECTION",
+          "COND_SAME_SIGN_SLOPE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "16",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$x=2$를 경계로 두 직선의 기울기 $(3a-6)$과 $(-a-4)$의 곱이 양수인 정수 $a$를 센다.",
+      "decisiveStep": "기울기가 $0$인 경우($a=-4, 2$)는 상수함수가 되어 일대일대응이 아님을 제외하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "유계 범위 $-4<a<2$가 나오도록 계수를 설계하고 최종 목표를 부등식 범위에서 정수 개수로 전환하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_fd93f2dbe374380bfca4b06123e33f02445f66d372cc80060b7ff5a786bab7cf",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-106",
+        "problemTypeKey": "PT_ONE_TO_ONE_BIJECTION",
+        "templateKey": "TPL_BIJECTION_JUDGMENT_CONDITION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "합 조건 $f(2)+g(4)=5$의 $4$가지 경우를 $g=f^{-1}$과 일대일대응으로 소거해 고정점 $f(2)=2$를 찾아내게 하였다.",
+        "crossConceptKeys": [
+          "CC_INVOLUTION_FIXED_SWAP"
+        ],
+        "conditionKeys": [
+          "COND_BIJECTION",
+          "COND_INV_PAIR"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "17",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(g\\circ f)$가 항등함수이므로 $g=f^{-1}$임을 이용해 $f(2)+g(4)=5$의 후보 $4$쌍을 소거한다.",
+      "decisiveStep": "후보 $(1,4), (4,1), (3,2)$가 모두 일대일대응 또는 $f(1)=5$에 모순됨을 밝혀 $(2,3)$을 확정하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "합 조건 $f(2)+g(4)=5$의 $4$가지 경우를 $g=f^{-1}$과 일대일대응으로 소거해 고정점 $f(2)=2$를 찾아내게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_6712791460ffe3c72ce83653b22f704385ce48fbb67a815ffd3c7bbfa4174eb2",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-112",
+        "problemTypeKey": "PT_FUNCTION_RECOVERY",
+        "templateKey": "TPL_FUNCTION_FORM_FROM_ASYMPTOTE_POINT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "새로운 주기 3 유리함수 $f(x)=-1/(x+1)$과 음의 영역을 거치는 계단식 점 대응을 결합해 좌표를 판독하게 하였다.",
+        "crossConceptKeys": [
+          "CC_PERIODIC_FUNCTION_MOD"
+        ],
+        "conditionKeys": [
+          "COND_PERIOD_3"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "18",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$f^3(x)=x$의 주기 $3$을 계산해 $f^{14}(a)=f^{20}(a)=f^2(a)$를 얻고 그림에서 $(f^2(a), f^2(a))$ 점을 찾는다.",
+      "decisiveStep": "그림의 직선 $y=x$ 위 점들 중 $(f^2(a), f^2(a))$에 해당하는 점이 $\\mathrm{D}$임을 추적하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "새로운 주기 3 유리함수 $f(x)=-1/(x+1)$과 음의 영역을 거치는 계단식 점 대응을 결합해 좌표를 판독하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4663beae374c34b9242e278b76fabfeeb24451a419a5ba340bf5b4276a160b95",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-121",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "접선의 기울기를 $3$으로 바꾸어 접점 좌표 분수 계산과 삼각형 넓이 방정식 $\\frac{2}{9}a^2=2$를 유도하게 하였다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT_TANGENT",
+          "CC_TRIANGLE_COORDINATE_AREA"
+        ],
+        "conditionKeys": [
+          "COND_TANGENT_SLOPE",
+          "COND_POSITIVE_PARAM"
+        ],
+        "integrationPattern": "DEEP_COMPOSITE",
+        "sourceQid": "19",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "19",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "접선 판별식으로 $b=\\frac{10}{3}a$와 접점 $\\mathrm{C}$를 $a$로 나타낸 뒤 $\\triangle\\mathrm{ABC}$ 넓이식으로 $a$를 구한다.",
+      "decisiveStep": "접점 $\\mathrm{C}(-\\frac{8}{9}a, \\frac{2}{3}a)$의 $x$좌표가 $-a$보다 크므로 실제 무리함수 곡선 위의 유효 접점임을 확인하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "접선의 기울기를 $3$으로 바꾸어 접점 좌표 분수 계산과 삼각형 넓이 방정식 $\\frac{2}{9}a^2=2$를 유도하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_51ab05a07894e8485f5cc8e949466de209dc503ba1476f7cca2d183f7cb1f821",
+      "sourceOrdinal": 20,
+      "sourceQid": "20",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-04",
+        "subUnitKey": "H15-SB-04-RATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-04-RATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-109",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "평행이동량 $2$와 분자 $8$의 조합으로 등적변형 직사각형 넓이 방정식을 세워 이차방정식 해 $t=4$를 찾게 하였다.",
+        "crossConceptKeys": [
+          "CC_TRANSLATION_EQUAL_AREA"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE_PARAM"
+        ],
+        "integrationPattern": "DEEP_COMPOSITE",
+        "sourceQid": "20",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "20",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "평행이동의 불변 가로 폭 $2$를 이용해 곡선 사이 넓이를 $2(t-y_C)$로 환산하고 $y_C=\\frac{4t}{t+4}$를 대입한다.",
+      "decisiveStep": "곡선으로 둘러싸인 도형의 넓이가 평행이동 등적변형에 의해 직사각형 넓이 $2(t-y_C)$와 같음을 파악하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "평행이동량 $2$와 분자 $8$의 조합으로 등적변형 직사각형 넓이 방정식을 세워 이차방정식 해 $t=4$를 찾게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_abc2c3be8b1265c619c36df0e40c8aecacb3e7771d451f5a7d150e68bd5f3938",
+      "sourceOrdinal": 21,
+      "sourceQid": "21",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "역함수 식 비교 대신 역함수가 지나는 두 점 좌표를 제시해 $f^{-1}(x)=y \\iff f(y)=x$ 대칭성을 활용하게 하였다.",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_INV_POINT_SWAP"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "21",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "21",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$f^{-1}(2)=0 \\iff f(0)=2$에서 $a$를 구하고 $f^{-1}(b)=8 \\iff f(8)=b$에서 $b$를 구한다.",
+      "decisiveStep": "역함수의 식을 직접 구하지 않고 두 점의 좌표를 뒤집어 원함수에 대입하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "역함수 식 비교 대신 역함수가 지나는 두 점 좌표를 제시해 $f^{-1}(x)=y \\iff f(y)=x$ 대칭성을 활용하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_732e7e6e8594f86cf6c8b4996d36761e28e3095a16b0f14dd1d7a9849e0f988f",
+      "sourceOrdinal": 22,
+      "sourceQid": "22",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_GRAPH",
+        "rpmPrimaryRecordId": "H1-RPM-117",
+        "problemTypeKey": "PT_DOMAIN_RANGE_SURJECTIVITY",
+        "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_DIRECT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "음의 부호가 붙은 감소 무리함수로 전환하여 구간의 왼쪽 끝에서 최댓값, 오른쪽 끝에서 최솟값이 나옴을 확인하게 하였다.",
+        "crossConceptKeys": [
+          "CC_RATIONAL_TO_IRRATIONAL_COEFF"
+        ],
+        "conditionKeys": [
+          "COND_CLOSED_INTERVAL"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "22",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "22",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "그래프의 점근선 $x=-1, y=2$와 점 $(1,0)$으로 $a,b,c$를 구한 뒤 감소함수 양 끝값을 대입한다.",
+      "decisiveStep": "$y=-\\sqrt{2x-2}+1$이 감소함수이므로 $x=3$에서 최댓값, $x=9$에서 최솟값을 가짐을 구분하는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "음의 부호가 붙은 감소 무리함수로 전환하여 구간의 왼쪽 끝에서 최댓값, 오른쪽 끝에서 최솟값이 나옴을 확인하게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3838e1b1db3697984103863d96a2933a8c44702c5149d9d4e400169920881d03",
+      "sourceOrdinal": 23,
+      "sourceQid": "23",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-06",
+        "subUnitKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "conceptClusterKey": "H15-SB-06-COUNTING_PRINCIPLE",
+        "rpmPrimaryRecordId": "H1-RPM-122",
+        "problemTypeKey": "PT_H1_COUNTING_PRINCIPLE_GENERAL",
+        "templateKey": "TPL_H1_COUNTING_DIRECT_CASE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "실근을 갖지 않을 조건에서 서로 다른 두 실근 조건으로 전환하고 일차항 계수를 $2a$로 두어 $D/4>0$을 쓰게 하였다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT_COUNTING"
+        ],
+        "conditionKeys": [
+          "COND_DICE_DOMAIN",
+          "COND_STRICT_INEQ"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "23",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "23",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "판별식 $D/4=a^2-3b>0$에서 $a=1$부터 $6$까지 가능한 주사위 눈 $b$의 개수를 합산한다.",
+      "decisiveStep": "$a=3$일 때 $3b<9$에서 등호 $b=3$을 제외하고 $b=1, 2$의 $2$개만 세는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "실근을 갖지 않을 조건에서 서로 다른 두 실근 조건으로 전환하고 일차항 계수를 $2a$로 두어 $D/4>0$을 쓰게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_cec02ee150705d15309f1bba22b6279355434a785004efe8f9d3b452f7241af8",
+      "sourceOrdinal": 24,
+      "sourceQid": "24",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-05",
+        "subUnitKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "conceptClusterKey": "H15-SB-05-IRRATIONAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-121",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
+        "templateKey": "TPL_FUNCTION_INTERSECTION_TWO_FUNCTIONS",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 교점 존재 범위에서 '서로 다른 두 점' 조건으로 바꾸어 시작점 통과 대신 $a>0$과 접선 $a<\\frac{1}{2}$의 열린 구간을 찾게 하였다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT_TANGENT"
+        ],
+        "conditionKeys": [
+          "COND_TWO_INTERSECTIONS",
+          "COND_FIXED_POINT_LINE"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "24",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2final/23_강남여고_2학기_기말_고1_기출.js",
+          "sourceQid": "24",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "정점 $(0,3)$을 지나는 직선이 곡선에 접할 때 $a=\\frac{1}{2}$을 구하고 $a\\le 0$일 때 교점이 $1$개 이하임을 확인한다.",
+      "decisiveStep": "$a\\le 0$에서는 감소/수평 직선이라 증가하는 무리함수와 두 번 만날 수 없음을 밝혀 하한을 $a>0$으로 잡는 단계이다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 교점 존재 범위에서 '서로 다른 두 점' 조건으로 바꾸어 시작점 통과 대신 $a>0$과 접선 $a<\\frac{1}{2}$의 열린 구간을 찾게 하였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}
