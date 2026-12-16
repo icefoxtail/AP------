@@ -1,5 +1,5 @@
 window.examTitle = "24_충무고_1학기_중간_고2_확률과통계";
-window.examDisplayTitle = "24 충무고 1학기 중간 고2 확률과통계 (교정본)";
+window.examDisplayTitle = "24 충무고 1학기 중간 고2 확률과통계";
 window.examMeta = {
   "stem": "24_충무고_1학기_중간_고2_확률과통계",
   "sourceType": "ORIGINAL",

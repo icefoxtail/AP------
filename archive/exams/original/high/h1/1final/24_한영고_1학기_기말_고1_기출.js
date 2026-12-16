@@ -1,5 +1,5 @@
 window.examTitle = "24_한영고_1학기_기말_고1_기출";
-window.examDisplayTitle = "24 한영고 1학기 기말 고1 기출 (교정본)";
+window.examDisplayTitle = "24 한영고 1학기 기말 고1 기출";
 window.examMeta = {
   "stem": "24_한영고_1학기_기말_고1_기출",
   "sourceType": "ORIGINAL",
@@ -182,7 +182,7 @@ window.questionBank = [
   {
     "id": 7,
     "questionType": "객관식",
-    "content": "[그림의 길이 보완 · 원본과 다름] 그림과 같이 직사각형 모양의 방에서 로봇 청소기가 점$P$에서 출발하여 두 선분 $AB,CD$위의 한 점씩을 거쳐 점 $Q$로 이동하려고 한다. $\\overline{AP}=\\overline{CQ}=2$일 때, 로봇 청소기가 움직인 최단거리는? (단, 로봇 청소기의 크기는 무시한다.) [4점]<br><img src=\"assets/images/24_한영고_1학기_기말_고1_기출/q07.png\" class=\"question-img\"><br>단, $AD=6$이다.",
+    "content": "그림과 같이 직사각형 모양의 방에서 로봇 청소기가 점$P$에서 출발하여 두 선분 $AB,CD$위의 한 점씩을 거쳐 점 $Q$로 이동하려고 한다. $\\overline{AP}=\\overline{CQ}=2$일 때, 로봇 청소기가 움직인 최단거리는? (단, 로봇 청소기의 크기는 무시한다.) [4점]<br><img src=\"assets/images/24_한영고_1학기_기말_고1_기출/q07.png\" class=\"question-img\"><br>단, $AD=6$이다.",
     "choices": [
       "$8\\sqrt{2}$",
       "$9\\sqrt{2}$",

@@ -1,5 +1,5 @@
 window.examTitle = "23_여양고_2학기_중간_고1_기출";
-window.examDisplayTitle = "23 여양고 2학기 중간 고1 기출 (교정본)";
+window.examDisplayTitle = "23 여양고 2학기 중간 고1 기출";
 window.examMeta = {
   "stem": "23_여양고_2학기_중간_고1_기출",
   "sourceType": "ORIGINAL",
@@ -487,7 +487,7 @@ window.questionBank = [
   {
     "id": 18,
     "questionType": "객관식",
-    "content": "[조건 보완 · 원본과 다름] 전체집합 $U=\\{1,2,\\ldots,8\\}$에서 $A$는 짝수 전체의 집합이고 $B$는 $6$의 양의 약수 전체의 집합이다. $S(X)$를 집합 $X$의 모든 원소의 합이라 할 때, $S(A-B)=kS(B-A)$를 만족시키는 자연수 $k$의 값은? [5점]",
+    "content": "전체집합 $U=\\{1,2,\\ldots,8\\}$에서 $A$는 짝수 전체의 집합이고 $B$는 $6$의 양의 약수 전체의 집합이다. $S(X)$를 집합 $X$의 모든 원소의 합이라 할 때, $S(A-B)=kS(B-A)$를 만족시키는 자연수 $k$의 값은? [5점]",
     "choices": [
       "1",
       "2",

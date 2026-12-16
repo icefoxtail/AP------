@@ -1,5 +1,5 @@
 window.examTitle = "24_여천고_2학기_중간_고1_기출";
-window.examDisplayTitle = "24 여천고 2학기 중간 고1 기출 (교정본)";
+window.examDisplayTitle = "24 여천고 2학기 중간 고1 기출";
 window.examMeta = {
   "stem": "24_여천고_2학기_중간_고1_기출",
   "sourceType": "ORIGINAL",
@@ -240,7 +240,7 @@ window.questionBank = [
   {
     "id": 9,
     "questionType": "객관식",
-    "content": "[조건 보완 · 원본과 다름] 세 조건 $p,q,r$의 진리집합을 각각 $P,Q,R$라 할 때, 세 집합 $P,Q,R$의 포함 관계가 그림과 같다. $<\\text{보기}>$에서 참인 명제인 것만을 있는 대로 고른 것은? (단, $U$는 전체집합) [3.8점]<br><img src=\"assets/images/24_여천고_2학기_중간_고1_기출/q09.png\" class=\"question-img\"><br>ㄱ. $r\\Rightarrow q$<br>ㄴ. $p\\Rightarrow q$<br>ㄷ. $r\\Rightarrow\\sim p$",
+    "content": "세 조건 $p,q,r$의 진리집합을 각각 $P,Q,R$라 할 때, 세 집합 $P,Q,R$의 포함 관계가 그림과 같다. $<\\text{보기}>$에서 참인 명제인 것만을 있는 대로 고른 것은? (단, $U$는 전체집합) [3.8점]<br><img src=\"assets/images/24_여천고_2학기_중간_고1_기출/q09.png\" class=\"question-img\"><br>ㄱ. $r\\Rightarrow q$<br>ㄴ. $p\\Rightarrow q$<br>ㄷ. $r\\Rightarrow\\sim p$",
     "choices": [
       "ㄱ",
       "ㄱ,ㄷ",

@@ -1,5 +1,5 @@
 window.examTitle = "23_한영고_1학기_기말_고2_수학I";
-window.examDisplayTitle = "23 한영고 1학기 기말 고2 수학I (교정본)";
+window.examDisplayTitle = "23 한영고 1학기 기말 고2 수학I";
 window.examMeta = {
   "stem": "23_한영고_1학기_기말_고2_수학I",
   "sourceType": "ORIGINAL",

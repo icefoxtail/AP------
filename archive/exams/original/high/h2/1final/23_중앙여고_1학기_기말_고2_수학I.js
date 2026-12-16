@@ -1,5 +1,5 @@
 window.examTitle = "23_중앙여고_1학기_기말_고2_수학I";
-window.examDisplayTitle = "23 중앙여고 1학기 기말 고2 수학I (교정본)";
+window.examDisplayTitle = "23 중앙여고 1학기 기말 고2 수학I";
 window.examMeta = {
   "stem": "23_중앙여고_1학기_기말_고2_수학I",
   "sourceType": "ORIGINAL",
@@ -69,7 +69,7 @@ window.questionBank = [
   {
     "id": 3,
     "questionType": "객관식",
-    "content": "[조건 보완 · 원본과 다름] 함수 $y=a\\cos \\left( bx-\\dfrac{\\pi}{2}\\right)+c$의 최댓값은 3, 최솟값은 $-1$이고 최소 양의 주기는 $2\\pi$이다. 상수 $a,b,c$에 대하여 $a\\times b\\times c$의 값은? (단, $a>0,b>0$) [3.9점]",
+    "content": "함수 $y=a\\cos \\left( bx-\\dfrac{\\pi}{2}\\right)+c$의 최댓값은 3, 최솟값은 $-1$이고 최소 양의 주기는 $2\\pi$이다. 상수 $a,b,c$에 대하여 $a\\times b\\times c$의 값은? (단, $a>0,b>0$) [3.9점]",
     "choices": [
       "2",
       "$\\dfrac{5}{2}$",

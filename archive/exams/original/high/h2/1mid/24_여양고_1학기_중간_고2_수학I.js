@@ -1,5 +1,5 @@
 window.examTitle = "24_여양고_1학기_중간_고2_수학I";
-window.examDisplayTitle = "24 여양고 1학기 중간 고2 수학I (교정본)";
+window.examDisplayTitle = "24 여양고 1학기 중간 고2 수학I";
 window.examMeta = {
   "stem": "24_여양고_1학기_중간_고2_수학I",
   "sourceType": "ORIGINAL",

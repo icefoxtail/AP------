@@ -1,5 +1,5 @@
 window.examTitle = "23_중앙여고_1학기_기말_고2_확률과통계";
-window.examDisplayTitle = "23 중앙여고 1학기 기말 고2 확률과통계 (교정본)";
+window.examDisplayTitle = "23 중앙여고 1학기 기말 고2 확률과통계";
 window.examMeta = {
   "stem": "23_중앙여고_1학기_기말_고2_확률과통계",
   "sourceType": "ORIGINAL",

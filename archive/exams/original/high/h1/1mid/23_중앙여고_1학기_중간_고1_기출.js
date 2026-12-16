@@ -1,5 +1,5 @@
 window.examTitle = "23_중앙여고_1학기_중간_고1_기출";
-window.examDisplayTitle = "23 중앙여고 1학기 중간 고1 기출 (교정본)";
+window.examDisplayTitle = "23 중앙여고 1학기 중간 고1 기출";
 window.examMeta = {
   "stem": "23_중앙여고_1학기_중간_고1_기출",
   "sourceType": "ORIGINAL",

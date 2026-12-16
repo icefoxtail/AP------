@@ -1,5 +1,5 @@
 window.examTitle = "24_한영고_2학기_기말_고1_기출";
-window.examDisplayTitle = "24 한영고 2학기 기말 고1 기출 (교정본)";
+window.examDisplayTitle = "24 한영고 2학기 기말 고1 기출";
 window.examMeta = {
   "stem": "24_한영고_2학기_기말_고1_기출",
   "sourceType": "ORIGINAL",
@@ -100,7 +100,7 @@ window.questionBank = [
   {
     "id": 4,
     "questionType": "객관식",
-    "content": "[선지 교정 · 원본과 다름] 함수 $y=2x-10$의 역함수는? [4.0점]",
+    "content": "함수 $y=2x-10$의 역함수는? [4.0점]",
     "choices": [
       "$y=2x+10$",
       "$y=\\frac x2-10$",
@@ -322,7 +322,7 @@ window.questionBank = [
   {
     "id": 12,
     "questionType": "객관식",
-    "content": "[조건 보완 · 원본과 다름] 함수 $f(x)=\\sqrt{ax+b}+c$ (단, $a,b,c$는 $0$이 아닌 실수)에 대하여 함수 $y=f(x)$의 그래프가 제$1$사분면, 제$2$사분면, 제$4$사분면을 지날 때, &lt;보기&gt;에서 옳은 것만을 있는 대로 고른 것은? [4.5점]<br>ㄱ. $a<0$<br>ㄴ. $b>0$<br>ㄷ. $c<0$",
+    "content": "함수 $f(x)=\\sqrt{ax+b}+c$ (단, $a,b,c$는 $0$이 아닌 실수)에 대하여 함수 $y=f(x)$의 그래프가 제$1$사분면, 제$2$사분면, 제$4$사분면을 지날 때, &lt;보기&gt;에서 옳은 것만을 있는 대로 고른 것은? [4.5점]<br>ㄱ. $a<0$<br>ㄴ. $b>0$<br>ㄷ. $c<0$",
     "choices": [
       "ㄱ",
       "ㄴ",
