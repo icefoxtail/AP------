@@ -1,0 +1,79 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "coefficients": [
+      "0",
+      "6",
+      "-1"
+    ],
+    "domain": [
+      -0.4,
+      6.4
+    ],
+    "viewport": [
+      -2,
+      8,
+      -3,
+      12
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "curveX": "0"
+        },
+        {
+          "id": "A",
+          "curveX": "5"
+        },
+        {
+          "id": "P",
+          "curveX": "2"
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O",
+    "A": "A",
+    "P": "P",
+    "Q": "Q"
+  },
+  "caption": "포물선과 직선 사이에서 가로 좌표가 같은 두 점을 잇는 선분의 예이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "포물선과 직선 사이에서 가로 좌표가 같은 두 점을 잇는 선분의 예이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 직선 사이에서 가로 좌표가 같은 두 점을 잇는 선분의 예이다."
+  ]
+}

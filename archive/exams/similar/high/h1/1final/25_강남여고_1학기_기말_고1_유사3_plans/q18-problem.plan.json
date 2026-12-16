@@ -1,0 +1,88 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "coefficients": [
+      "0",
+      "-4",
+      "1"
+    ],
+    "domain": [
+      -2.3,
+      6.3
+    ],
+    "viewport": [
+      -4,
+      8,
+      -6,
+      16
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "0"
+        },
+        {
+          "id": "B",
+          "curveX": "6"
+        },
+        {
+          "id": "C",
+          "curveX": "4"
+        },
+        {
+          "id": "D",
+          "curveX": "-2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "caption": "포물선 위 네 점을 이은 사다리꼴과 두 교점을 이은 대각선이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "포물선 위 네 점을 이은 사다리꼴과 두 교점을 이은 대각선이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선 위 네 점을 이은 사다리꼴과 두 교점을 이은 대각선이다."
+  ]
+}
