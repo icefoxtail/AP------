@@ -30,6 +30,7 @@ import { isAuditPreservation,isPreservableAuditRecord,loadAuditPreservation,plan
 
 import { nativeAuthorityHoldState } from './native-authority-correction.mjs';
 import { explicitRegistrationMode } from './registration-mode.mjs';
+import { fillRpmFromRecordId } from './reviewed-rpm-provenance.mjs';
 import { classifyMetaBinding, loadRebinds, textFingerprint } from './text-binding-lib.mjs';
 
 export const VERSION = 'archive-main-merge-meta-v1';
@@ -335,7 +336,41 @@ export function activeBindingContext({candidate,check,registry,runtimeOwner}) {
 }
 
 // The official ACTIVE validator is supplied by loadContext; fixtures use the same public interface.
-export function planQuestion({question:q, previous, current, identity, registry, validate, source, ordinal, runtimeOwner, priorReceipt, nativeSource, canonicalParentRetry, textRebinds}) {
+// Source sync creates the pending row before the first automatic registration.
+// Only this path may introduce M1 RPM labels. Keep old inputs and receipts byte-compatible.
+const M1_RPM_ID = 'rpmPrimaryRecordId';
+const M1_RPM_LABELS = ['rpmL1','rpmL2','rpmL3','rpmL4'];
+function newM1Rpm({root,source,q,current,previous,priorReceipt,cache}) {
+  if(previous || !/^(?:types|similar)\/middle\/m1\//.test(source) || q.curriculum!=='2022'
+    || !Object.hasOwn(q,M1_RPM_ID)) return null;
+  const id=q[M1_RPM_ID];
+  // A retry must bind exactly the same ID and values. Never migrate historical approvals here.
+  if(priorReceipt?.values?.[M1_RPM_ID] && current.metadataApprovalType==='MAIN_MERGE') {
+    if(id!==current[M1_RPM_ID] || id!==priorReceipt.values[M1_RPM_ID]
+      || M1_RPM_LABELS.some(k=>!current[k] || current[k]!==priorReceipt.values[k])) return {reason:'M1_RPM_REPLAY_CONFLICT'};
+    return {values:pick(current,[M1_RPM_ID,...M1_RPM_LABELS])};
+  }
+  if(priorReceipt || current.metadataStatus!=='registration_pending_semantic_review'
+    || current.metadataRevision!=='archive-registration-sync-v1' || current.metadataApprovalType
+    || current.typeApproval || current.templateApproval || current.registrationEvidence?.length) return null;
+  if(typeof id!=='string' || !id.startsWith('M1-RPM-')) return {reason:'M1_RPM_RECORD_INVALID'};
+  const file='archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json';
+  if(!cache.has(file)) cache.set(file,new Map(read(root,file).records.map(row=>[row.id,row])));
+  const row=cache.get(file).get(id);
+  if(!row || row.curriculum!==q.curriculum || row.standardUnitKey!==q.standardUnitKey)
+    return {reason:'M1_RPM_RECORD_CONTEXT_MISMATCH'};
+  const values={[M1_RPM_ID]:id},reportTags=[];
+  fillRpmFromRecordId({root,final:values,cache,questionUid:current.questionUid,reportTags});
+  if(!M1_RPM_LABELS.every(k=>typeof values[k]==='string' && values[k].trim()))
+    return {reason:'M1_RPM_RECORD_UNRESOLVED'};
+  for(const obj of [q,current]) {
+    if(obj.rpmPrimaryId || obj.rpmPrimaryPath || Object.keys(values).some(k=>obj[k]!=null && obj[k]!=='' && obj[k]!==values[k]))
+      return {reason:'M1_RPM_EXISTING_VALUE_CONFLICT'};
+  }
+  return {values};
+}
+
+export function planQuestion({question:q, rpmCache=new Map(), previous, current, identity, registry, validate, source, ordinal, runtimeOwner, priorReceipt, nativeSource, canonicalParentRetry, textRebinds}) {
   const reject = (...reasons) => ({status:'SUPPLEMENT_PENDING',reasons,questionUid:identity?.questionUid||current?.questionUid||null,sourceArchiveFile:source,sourceOrdinal:ordinal});
   if (!identity || !current || identity.questionUid!==current.questionUid || identity.sourceArchiveFile!==source || current.sourceArchiveFile!==source || Number(identity.sourceOrdinal)!==ordinal || Number(current.sourceOrdinal)!==ordinal) return reject('UID_JOIN_MISMATCH');
   if(originalSourceError.isSubject({questionUid:identity.questionUid,source,ordinal}))return reject(originalSourceError.REASON);
@@ -397,7 +432,9 @@ export function planQuestion({question:q, previous, current, identity, registry,
   }
   if(!candidate.problemTypeKey||!candidate.templateKey) return reject('DECLARED_PT_TPL_MISSING');
   const parentRetryInput=canonicalParentRetry?{requestSha256:canonicalParentRetry.requestSha256,masterSha256:canonicalParentRetry.request.masterRef.sha256}:null;
-  const hashInput={source,ordinal,student:pick(q,STUDENT),metadata:semantic(q),registry:registry.registrySha,...(parentRetryInput?{canonicalParentRetry:parentRetryInput}:{})};
+  const rpm=newM1Rpm({root:nativeSource?.root||registry.root||ROOT,source,q,current,previous,priorReceipt,cache:rpmCache});
+  if(rpm?.reason)return reject(rpm.reason);
+  const hashInput={source,ordinal,student:pick(q,STUDENT),metadata:semantic(q),...(rpm?{rpm:rpm.values}:{}),registry:registry.registrySha,...(parentRetryInput?{canonicalParentRetry:parentRetryInput}:{})};
   const inputHash=hash(hashInput);
   const hasSourceRationale=!sourceMetaChanged||Boolean(String(q.primaryMethod||'').trim()&&String(q.decisiveStep||'').trim());
   // Reusing an existing byte-bound native approval does not produce new metadata.
@@ -456,7 +493,7 @@ export function planQuestion({question:q, previous, current, identity, registry,
     return reject('EXPLICIT_PARTIAL_REVIEW_HOLD');
   // identity의 전체 지문이 낡은 행은 행의 전체 지문도 그대로 둔다(내용 지문 cf만 현재로). 이 등록기는 identity를 고치지 않으므로
   // 행만 현재 지문으로 바꾸면 행≠identity 어긋남이 새로 생겨 다른 등록 길(FINAL_QA·난이도)이 "divergence"로 거절한다.
-  const final={...candidate,sourceFingerprint:identity.sourceFingerprint===fp?fp:(current.sourceFingerprint??fp),contentFingerprint:cf,curriculum:check.curriculum,curriculumKey:check.curriculum,
+  const final={...candidate,...rpm?.values,sourceFingerprint:identity.sourceFingerprint===fp?fp:(current.sourceFingerprint??fp),contentFingerprint:cf,curriculum:check.curriculum,curriculumKey:check.curriculum,
     courseKey:check.curriculum===current.curriculumKey&&current.courseKey?current.courseKey:candidate.standardCourse,
     L1:parentLabels.L1,L2:parentLabels.L2,L3:pt.canonicalLabelKo,L4:tpl.canonicalLabelKo,
     foundationTaxonomyStatus:'CONFIRMED',projectionStatus:'REUSE',metaFoundationStatus:'ACTIVE',
@@ -484,7 +521,7 @@ export function planQuestion({question:q, previous, current, identity, registry,
     }
   }
   // A rerun after a build can canonicalize summary fields; compare actual registered values, not wall-clock data.
-  const effectiveFields=[...FIELDS.filter(k=>Object.hasOwn(final,k)), 'sourceFingerprint','contentFingerprint','L1','L2','L3','L4'];
+  const effectiveFields=[...FIELDS.filter(k=>Object.hasOwn(final,k)),...(rpm?[M1_RPM_ID]:[]), 'sourceFingerprint','contentFingerprint','L1','L2','L3','L4'];
   if(priorReceipt?.metadataRegistrationStatus==='REGISTERED'&&effectiveFields.every(k=>equal(current[k],final[k]))) {
     // An issued receipt keeps its original identity after the retired field is dropped.
     const previousInputHash=hash({...hashInput,metadata:{...hashInput.metadata,legacyLevelCompatibility:q.legacyLevelCompatibility??null}});
@@ -754,7 +791,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     return report;
   }
   const textRebinds=loadRebinds(root);
-  const c=await contextLoader(root),banks=new Map(),sourceBindings=new Map(),sourceReadCache=new Map(),previousBanks=new Map(),changedPacks=new Set(),outputs=new Map();
+  const c=await contextLoader(root),rpmCache=new Map(),banks=new Map(),sourceBindings=new Map(),sourceReadCache=new Map(),previousBanks=new Map(),changedPacks=new Set(),outputs=new Map();
   if(replay&&c.registry.registrySha!==replay.registrySha)throw Error('AUTO_META_REPLAY_REGISTRY_DRIFT');
   const rowBinding=key=>{
     const identity=c.identityByJoin.get(key),current=c.metaByUid.get(identity?.questionUid);
@@ -857,7 +894,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
       const runtimeOwner=c.owners.get(id?.questionUid),nativeSource=sourceBindings.get(source);
       if(['FINAL_QA','REVIEW2','META_PIPELINE_AUDIT'].includes(current?.metadataApprovalType)&&!nativeSource.blobSha1)
         nativeSource.blobSha1=execFileSync('git',['hash-object','--path',rel,'--stdin'],{cwd:root,input:nativeSource.bytes,encoding:'utf8',stdio:['pipe','pipe','pipe']}).trim();
-      result=planQuestion({question:q,previous:previousBanks.get(prevKey)[ordinal-1],current,identity:id,registry:c.registry,validate:c.validate,source,ordinal,runtimeOwner,priorReceipt:prior,canonicalParentRetry:parentRetry,textRebinds,
+      result=planQuestion({question:q,rpmCache,previous:previousBanks.get(prevKey)[ordinal-1],current,identity:id,registry:c.registry,validate:c.validate,source,ordinal,runtimeOwner,priorReceipt:prior,canonicalParentRetry:parentRetry,textRebinds,
         nativeSource:{...nativeSource,...(parentRetry?{previousSourceBytes:execFileSync('git',['show',`${target.baseCommit}:${rel}`],{cwd:root,maxBuffer:16*1024*1024,stdio:['pipe','pipe','pipe']})}:{}),identityMap:c.identityMap,identityByJoin:c.identityByJoin,runtimeRecord:c.runtimes.get(runtimeOwner)?.data.records.find(r=>r.questionUid===id?.questionUid),
           runtimeStatus:c.runtimes.get(runtimeOwner)?.data.status}});
       if(result.status==='APPLY') {
@@ -873,7 +910,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
           before:pick(current,result.changedFields),after:pick(final,result.changedFields),changedFields:result.changedFields};
         const receipt={...request,metadataRegistrationStatus:'REGISTERED',consumerStatus:'PENDING_VERIFICATION',
           studentPayloadHash:result.studentPayloadHash,coreChanged:result.coreChanged,reviewPreserved:result.preserveReview,
-          values:pick(final,[...FIELDS,'sourceFingerprint','contentFingerprint','L1','L2','L3','L4']),
+          values:pick(final,[...FIELDS,...(result.changedFields.includes(M1_RPM_ID)?[M1_RPM_ID]:[]),'sourceFingerprint','contentFingerprint','L1','L2','L3','L4']),
           ...(result.canonicalParentRetry?{canonicalParentRetry:result.canonicalParentRetry,registeredMetadataSha256:hash(final)}:{})};
         const existing=read(root,reqPath);
         if(existing&&!equal(existing,request))throw Error('IMMUTABLE_REQUEST_CONFLICT');
@@ -995,7 +1032,8 @@ export async function verifyMergedSource({root=ROOT,reportPath}) {
   for(const r of report.results.filter(r=>r.status==='APPLY'||report.canonicalParentRetryRequest&&r.status==='ALREADY_REGISTERED')) {
     const receipt=read(root,r.receiptPath),row=c.metaByUid.get(r.questionUid),owner=c.owners.get(r.questionUid),rt=c.runtimes.get(owner)?.data.records.find(x=>x.questionUid===r.questionUid),consumer=byUid.get(r.questionUid);
     if(!receipt||!row||!rt||!consumer)throw Error('REGISTERED_UID_MISSING:'+r.questionUid);
-    for(const f of ['problemTypeKey','templateKey','crossConceptKeys','conditionKeys','integrationPattern','difficultyBucket']) {
+    for(const f of ['problemTypeKey','templateKey','crossConceptKeys','conditionKeys','integrationPattern','difficultyBucket',
+      ...(receipt.values?.[M1_RPM_ID]?[M1_RPM_ID,...M1_RPM_LABELS]:[])]) {
       if(!equal(row[f],receipt.values[f])||!equal(rt[f],receipt.values[f]))throw Error(`REGISTERED_PARITY:${r.questionUid}.${f}`);
     }
     const q=loadBank(fs.readFileSync(path.join(root,'archive/exams',r.sourceArchiveFile),'utf8'))[r.sourceOrdinal-1];

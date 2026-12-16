@@ -2087,3 +2087,49 @@ test('inventory-first requires matching identity, catalog and metadata, preserve
   settleInventory(state,[keys[0]],new Set(),context,catalog);
   assert.equal(state.inventoryNotes[keys[0]],undefined);
 });
+
+function freshM1Source() {
+  const f=fixture();
+  f.source='types/middle/m1/new.js';f.previous=null;
+  for(const o of [f.question,f.current,f.identity])Object.assign(o,{sourceArchiveFile:f.source});
+  for(const o of [f.question,f.current,f.registry.bindingRows[0]])Object.assign(o,{
+    curriculum:'2022',standardCourse:'중1 수학',standardUnitKey:'M1-01',subUnitKey:'M1-01-PRIME_FACTORIZATION'});
+  Object.assign(f.registry.activePacks.get('MIDDLE3'),{curricula:['2022'],standardCourses:['중1 수학']});
+  f.validate=()=>({status:'VALIDATED',activeBinding:true,difficultyComplete:true,curriculum:'2022'});
+  f.question.rpmPrimaryRecordId='M1-RPM-114';
+  f.current.metadataRevision='archive-registration-sync-v1';
+  return f;
+}
+test('new M1 source: RPM labels follow the selected ID without changing PT/TPL, QA or source',()=>{
+  const f=freshM1Source(),before=structuredClone(f.question),r=planQuestion(f);
+  assert.equal(r.status,'APPLY');assert.deepEqual(f.question,before);
+  assert.equal(r.final.rpmPrimaryRecordId,'M1-RPM-114');
+  assert.deepEqual([r.final.rpmL1,r.final.rpmL2,r.final.rpmL3,r.final.rpmL4],['소인수분해','소인수분해','소수와 합성수','소수·합성수 판별']);
+  assert.equal(r.final.problemTypeKey,f.question.problemTypeKey);
+  assert.equal(r.final.templateKey,f.question.templateKey);
+  assert.equal(r.final.metadataApprovalType,'MAIN_MERGE');assert.equal(r.final.reviewStatus,'review_required');
+  const receipt={metadataRegistrationStatus:'REGISTERED',inputHash:r.inputHash,values:r.final};
+  assert.equal(planQuestion({...f,current:r.final,priorReceipt:receipt}).status,'ALREADY_REGISTERED');
+  const q={...f.question,rpmPrimaryRecordId:'M1-RPM-115'};
+  assert.notEqual(planQuestion({...f,question:q}).inputHash,r.inputHash);
+  assert.deepEqual(planQuestion({...f,question:q,current:r.final,priorReceipt:receipt}).reasons,['M1_RPM_REPLAY_CONFLICT']);
+});
+test('new M1 source: reject unknown, cross-curriculum and conflicting RPM instead of assigning labels',()=>{
+  const f=freshM1Source();
+  for(const id of ['M1-RPM-99999','M1-RPM-001','M2-RPM-114','M1-RPM-164',''])
+    assert.equal(planQuestion({...f,question:{...f.question,rpmPrimaryRecordId:id}}).status,'SUPPLEMENT_PENDING');
+  assert.deepEqual(planQuestion({...f,current:{...f.current,rpmL3:'existing'}}).reasons,['M1_RPM_EXISTING_VALUE_CONFLICT']);
+});
+test('existing, other-grade, original and no-ID sources keep the original route',()=>{
+  for(const f of [fixture(),freshM1Source(),freshM1Source(),freshM1Source()].map((v,i)=>{
+    if(i===0){v.previous=null;v.question.rpmPrimaryRecordId='M1-RPM-114';v.current.metadataRevision='archive-registration-sync-v1';}
+    if(i===1)v.previous={...v.question};
+    if(i===2){v.source='original/middle/m1/1mid/old.js';v.current.sourceArchiveFile=v.identity.sourceArchiveFile=v.source;}
+    if(i===3)delete v.question.rpmPrimaryRecordId;
+    return v;
+  })){
+    const q={...f.question};delete q.rpmPrimaryRecordId;
+    const r=planQuestion(f);assert.equal(r.status,'APPLY');assert.equal(r.final.rpmL3,undefined);
+    assert.deepEqual(r,planQuestion({...f,question:q}));
+  }
+});
