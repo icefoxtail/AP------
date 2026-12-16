@@ -22,8 +22,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "conceptClusterKey": "H22-C-06-INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -67,9 +67,9 @@ window.questionBank = [
     "decisiveStep": "정수 -6~0까지 7개 계수",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-179",
-    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL"
   },
   {
     "layoutTag": "wide",
@@ -182,8 +182,8 @@ window.questionBank = [
     "hold": false,
     "points": 3,
     "rpmPrimaryRecordId": "H1-RPM-193",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_H1_BINOMIAL_PARAMETER_RELATION"
   },
   {
     "layoutTag": "wide",
@@ -192,8 +192,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -235,7 +235,7 @@ window.questionBank = [
     "decisiveStep": "a=3, b=2, c=11, d=-4 구하여 합 12 계산",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-200",
+    "rpmPrimaryRecordId": "H1-RPM-287",
     "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
     "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT"
   },
@@ -302,8 +302,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -346,7 +346,7 @@ window.questionBank = [
     "decisiveStep": "A(c,d)^T = (5,5)^T 구하여 성분 합 3+5+2+5=15 계산",
     "hold": false,
     "points": 4,
-    "rpmPrimaryRecordId": "H1-RPM-201",
+    "rpmPrimaryRecordId": "H1-RPM-294",
     "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
     "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
   },
@@ -357,8 +357,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -401,9 +401,9 @@ window.questionBank = [
     "decisiveStep": "DB의 성분이 각각 A팀·B팀 총액과 일치 확인",
     "hold": false,
     "points": 4,
-    "rpmPrimaryRecordId": "H1-RPM-201",
+    "rpmPrimaryRecordId": "H1-RPM-297",
     "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "templateKey": "TPL_H1_MATRIX_PRODUCT_MODEL"
   },
   {
     "layoutTag": "wide",
@@ -802,8 +802,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -847,9 +847,9 @@ window.questionBank = [
     "decisiveStep": "B^2 = 9A^4 = -9A에서 k=-9 도출",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-202",
-    "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_POLYNOMIAL"
   },
   {
     "layoutTag": "wide",
@@ -858,8 +858,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "conceptClusterKey": "H22-C-06-INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -903,9 +903,9 @@ window.questionBank = [
     "decisiveStep": "-5 포함을 위해 -2k-1 < -5 (등호 제외)에서 k > 2 도출",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-178",
-    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL"
   },
   {
     "layoutTag": "wide",
@@ -914,8 +914,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -953,7 +953,7 @@ window.questionBank = [
     "decisiveStep": "-9/5 < k < 3 안의 정수 -1, 0, 1, 2 (4개) 도출",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-179",
+    "rpmPrimaryRecordId": "H1-RPM-285",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
   },
@@ -1013,8 +1013,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1051,9 +1051,9 @@ window.questionBank = [
     "decisiveStep": "150 * [[0,1],[0,0]]에서 성분 합 150 도출",
     "hold": false,
     "points": 7,
-    "rpmPrimaryRecordId": "H1-RPM-202",
-    "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_POLYNOMIAL"
   },
   {
     "layoutTag": "wide",
@@ -1062,8 +1062,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-EQUATION_APPLICATION",
-    "conceptClusterKey": "H22-C-06-EQUATION_APPLICATION",
+    "subUnitKey": "H22-C-06-HIGHER_EQUATION",
+    "conceptClusterKey": "H22-C-06-HIGHER_EQUATION",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1101,8 +1101,8 @@ window.questionBank = [
     "decisiveStep": "t1*t2<0 (-3<k<-3/2)와 D=0, t>0 (k=0) 결합",
     "hold": false,
     "points": 8,
-    "rpmPrimaryRecordId": "H1-RPM-176",
-    "problemTypeKey": null,
-    "templateKey": null
+    "rpmPrimaryRecordId": "H1-RPM-173",
+    "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+    "templateKey": "TPL_H1_HIGHER_DEGREE_EQUATION_ROOT"
   }
 ];

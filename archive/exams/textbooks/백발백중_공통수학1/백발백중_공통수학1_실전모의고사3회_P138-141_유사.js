@@ -22,8 +22,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -65,7 +65,7 @@ window.questionBank = [
     "decisiveStep": "a=4, b=5, c=-5 구하여 a+b+c=4 계산",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-200",
+    "rpmPrimaryRecordId": "H1-RPM-287",
     "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
     "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT"
   },
@@ -104,7 +104,7 @@ window.questionBank = [
       "$28$"
     ],
     "answer": "①",
-    "solution": "그림의 도로망에서 각 지점 사이의 길의 수는 $\\mathrm{A}-\\mathrm{B}$ $2$가지, $\\mathrm{B}-\\mathrm{C}$ $3$가지, $\\mathrm{C}-\\mathrm{D}$ $2$가지, $\\mathrm{A}-\\mathrm{C}$ $2$가지, $\\mathrm{B}-\\mathrm{D}$ $1$가지이다.\n한 번 지나간 지점을 다시 지나지 않고 $\\mathrm{A}$에서 $\\mathrm{D}$로 가는 경로를 분류하면 다음과 같다.\n(i) $\\mathrm{A} \\to \\mathrm{B} \\to \\mathrm{C} \\to \\mathrm{D}$: $2 \\times 3 \\times 2 = 12$(가지)\n(ii) $\\mathrm{A} \\to \\mathrm{B} \\to \\mathrm{D}$: $2 \\times 1 = 2$(가지)\n(iii) $\\mathrm{A} \\to \\mathrm{C} \\to \\mathrm{D}$: $2 \\times 2 = 4$(가지)\n(iv) $\\mathrm{A} \\to \\mathrm{C} \\to \\mathrm{B} \\to \\mathrm{D}$: $2 \\times 3 \\times 1 = 6$(가지)\n따라서 구하는 모든 경우의 수는 $12 + 2 + 4 + 6 = 24$이다.",
+    "solution": "주어진 도로망에서 각 지점 사이의 길의 수는 $\\mathrm{A}-\\mathrm{B}$ $2$가지, $\\mathrm{B}-\\mathrm{C}$ $3$가지, $\\mathrm{C}-\\mathrm{D}$ $2$가지, $\\mathrm{A}-\\mathrm{C}$ $2$가지, $\\mathrm{B}-\\mathrm{D}$ $1$가지이다.\n한 번 지나간 지점을 다시 지나지 않고 $\\mathrm{A}$에서 $\\mathrm{D}$로 가는 경로를 분류하면 다음과 같다.\n(i) $\\mathrm{A} \\to \\mathrm{B} \\to \\mathrm{C} \\to \\mathrm{D}$: $2 \\times 3 \\times 2 = 12$(가지)\n(ii) $\\mathrm{A} \\to \\mathrm{B} \\to \\mathrm{D}$: $2 \\times 1 = 2$(가지)\n(iii) $\\mathrm{A} \\to \\mathrm{C} \\to \\mathrm{D}$: $2 \\times 2 = 4$(가지)\n(iv) $\\mathrm{A} \\to \\mathrm{C} \\to \\mathrm{B} \\to \\mathrm{D}$: $2 \\times 3 \\times 1 = 6$(가지)\n따라서 구하는 모든 경우의 수는 $12 + 2 + 4 + 6 = 24$이다.",
     "questionPlan": {
       "mode": "EXEMPT",
       "reason": "발문에 주어진 위치와 관계 및 수치를 직접 제시했다."
@@ -188,8 +188,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "conceptClusterKey": "H22-C-06-INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -233,9 +233,9 @@ window.questionBank = [
     "decisiveStep": "k/3 - 5 < 0에서 k < 15, 자연수 14개 도출",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-178",
-    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL"
   },
   {
     "layoutTag": "wide",
@@ -344,8 +344,8 @@ window.questionBank = [
     "hold": false,
     "points": 4,
     "rpmPrimaryRecordId": "H1-RPM-193",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_H1_BINOMIAL_PARAMETER_RELATION"
   },
   {
     "layoutTag": "wide",
@@ -410,8 +410,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -454,7 +454,7 @@ window.questionBank = [
     "decisiveStep": "X+Y의 네 성분 합 35/5 = 7 계산",
     "hold": false,
     "points": 5,
-    "rpmPrimaryRecordId": "H1-RPM-200",
+    "rpmPrimaryRecordId": "H1-RPM-287",
     "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
     "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT"
   },
@@ -663,7 +663,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "④",
-    "solution": "주어진 방정식의 좌변을 인수분해하면\n$\\{g(x)-f(x)\\}\\{g(x)-h(x)\\}=0$\n이므로 $g(x)=f(x)$ 또는 $g(x)=h(x)$이다.\n그림에서 두 이차함수 $y=f(x),\\; y=g(x)$의 그래프는 서로 다른 두 점에서 만나므로 방정식 $g(x)=f(x)$는 서로 다른 $2$개의 실근을 갖는다.\n또한 이차함수 $y=g(x)$의 그래프와 직선 $y=h(x)$는 한 점에서 접하므로 방정식 $g(x)=h(x)$는 $1$개의 실근(중근)을 갖고, 이 접점은 $y=f(x)$와 $y=g(x)$의 두 교점과 일치하지 않는다.\n따라서 구하는 서로 다른 실근의 개수는 $2 + 1 = 3$이다.",
+    "solution": "주어진 방정식의 좌변을 인수분해하면\n$\\{g(x)-f(x)\\}\\{g(x)-h(x)\\}=0$\n이므로 $g(x)=f(x)$ 또는 $g(x)=h(x)$이다.\n조건에 따라 두 이차함수 $y=f(x),\\; y=g(x)$의 그래프는 서로 다른 두 점에서 만나므로 방정식 $g(x)=f(x)$는 서로 다른 $2$개의 실근을 갖는다.\n또한 이차함수 $y=g(x)$의 그래프와 직선 $y=h(x)$는 한 점에서 접하므로 방정식 $g(x)=h(x)$는 $1$개의 실근(중근)을 갖고, 이 접점은 $y=f(x)$와 $y=g(x)$의 두 교점과 일치하지 않는다.\n따라서 구하는 서로 다른 실근의 개수는 $2 + 1 = 3$이다.",
     "questionPlan": {
       "mode": "EXEMPT",
       "reason": "발문에 주어진 위치와 관계 및 수치를 직접 제시했다."
@@ -691,8 +691,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -736,7 +736,7 @@ window.questionBank = [
     "decisiveStep": "X^2=X 확인 후 12X 계산",
     "hold": false,
     "points": 5,
-    "rpmPrimaryRecordId": "H1-RPM-201",
+    "rpmPrimaryRecordId": "H1-RPM-294",
     "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
     "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
   },
@@ -747,8 +747,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -792,9 +792,9 @@ window.questionBank = [
     "decisiveStep": "a=7, b=12 구하여 b-a=5 계산",
     "hold": false,
     "points": 5,
-    "rpmPrimaryRecordId": "H1-RPM-202",
-    "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_POLYNOMIAL"
   },
   {
     "layoutTag": "wide",
@@ -803,8 +803,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -848,7 +848,7 @@ window.questionBank = [
     "decisiveStep": "-4<=a<-3, 5<a<=6 도출 후 p+q+r+s=4 계산",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-179",
+    "rpmPrimaryRecordId": "H1-RPM-285",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
   },
@@ -916,8 +916,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -953,7 +953,7 @@ window.questionBank = [
     "decisiveStep": "a=9, b=-4 도출 후 ab=-36 계산",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-178",
+    "rpmPrimaryRecordId": "H1-RPM-286",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
   },
@@ -1014,8 +1014,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1054,7 +1054,7 @@ window.questionBank = [
     "decisiveStep": "2<=x<=3 구하여 최댓값-최솟값 3-2=1 계산",
     "hold": false,
     "points": 7,
-    "rpmPrimaryRecordId": "H1-RPM-178",
+    "rpmPrimaryRecordId": "H1-RPM-286",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
   },
@@ -1065,8 +1065,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1105,8 +1105,8 @@ window.questionBank = [
     "decisiveStep": "A(3,1)^T=(17,-6)^T 도출 후 ab=-102 계산",
     "hold": false,
     "points": 7,
-    "rpmPrimaryRecordId": "H1-RPM-202",
-    "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_POLYNOMIAL"
   }
 ];

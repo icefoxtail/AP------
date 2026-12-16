@@ -175,8 +175,8 @@ window.questionBank = [
     "points": 3,
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-144",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT"
   },
   {
     "id": 4,
@@ -732,7 +732,7 @@ window.questionBank = [
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-143",
     "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
-    "templateKey": null
+    "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR"
   },
   {
     "id": 14,
@@ -1064,8 +1064,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-EQUATION_APPLICATION",
-    "conceptClusterKey": "H22-C-06-EQUATION_APPLICATION",
+    "subUnitKey": "H22-C-06-HIGHER_EQUATION",
+    "conceptClusterKey": "H22-C-06-HIGHER_EQUATION",
     "category": "여러 가지 방정식",
     "tags": [
       "삼차방정식",
@@ -1096,8 +1096,8 @@ window.questionBank = [
     "item4slotVersion": 1,
     "points": 7,
     "hold": false,
-    "rpmPrimaryRecordId": "H1-RPM-176",
-    "problemTypeKey": null,
-    "templateKey": null
+    "rpmPrimaryRecordId": "H1-RPM-172",
+    "problemTypeKey": "PT_H1_HIGHER_DEGREE_EQUATION",
+    "templateKey": "TPL_H1_HIGHER_DEGREE_EQUATION_ROOT"
   }
 ];

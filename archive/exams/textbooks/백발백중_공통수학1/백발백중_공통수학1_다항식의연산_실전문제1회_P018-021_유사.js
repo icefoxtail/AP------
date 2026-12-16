@@ -754,8 +754,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-144",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT"
   },
   {
     "id": 15,

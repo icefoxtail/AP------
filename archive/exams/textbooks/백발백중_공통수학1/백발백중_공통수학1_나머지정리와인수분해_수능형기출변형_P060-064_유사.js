@@ -59,8 +59,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-145",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_RESTORE"
   },
   {
     "id": 2,
@@ -106,8 +106,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-145",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_RESTORE"
   },
   {
     "id": 3,
@@ -359,8 +359,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-142",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_THEOREM_REDUCE"
   },
   {
     "id": 8,
@@ -412,8 +412,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-142",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+    "templateKey": "TPL_H1_REMAINDER_THEOREM_REDUCE"
   },
   {
     "id": 9,
@@ -465,8 +465,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-144",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT"
   },
   {
     "id": 10,
@@ -512,7 +512,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "hold": false,
     "rpmPrimaryRecordId": "H1-RPM-144",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_H1_FACTOR_THEOREM",
+    "templateKey": "TPL_H1_FACTOR_THEOREM_ROOT"
   }
 ];

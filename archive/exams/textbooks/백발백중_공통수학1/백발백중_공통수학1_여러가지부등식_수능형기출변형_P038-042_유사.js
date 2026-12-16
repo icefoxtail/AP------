@@ -135,8 +135,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "conceptClusterKey": "H22-C-06-INEQUALITY",
     "category": "여러 가지 부등식",
     "tags": [
       "연립부등식",
@@ -173,9 +173,9 @@ window.questionBank = [
     "item4slotVersion": 1,
     "points": 3,
     "hold": false,
-    "rpmPrimaryRecordId": "H1-RPM-178",
-    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL"
   },
   {
     "id": 4,
@@ -191,8 +191,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "conceptClusterKey": "H22-C-06-INEQUALITY",
     "category": "여러 가지 부등식",
     "tags": [
       "연립부등식",
@@ -229,9 +229,9 @@ window.questionBank = [
     "item4slotVersion": 1,
     "points": 4,
     "hold": false,
-    "rpmPrimaryRecordId": "H1-RPM-178",
-    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
+    "rpmPrimaryRecordId": "H1-RPM-290",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL"
   },
   {
     "id": 5,
@@ -247,8 +247,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "tags": [
       "연립부등식",
@@ -285,7 +285,7 @@ window.questionBank = [
     "item4slotVersion": 1,
     "points": 4,
     "hold": false,
-    "rpmPrimaryRecordId": "H1-RPM-179",
+    "rpmPrimaryRecordId": "H1-RPM-285",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
   },
@@ -303,8 +303,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "tags": [
       "연립부등식",
@@ -341,7 +341,7 @@ window.questionBank = [
     "item4slotVersion": 1,
     "points": 4,
     "hold": false,
-    "rpmPrimaryRecordId": "H1-RPM-179",
+    "rpmPrimaryRecordId": "H1-RPM-285",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
   },

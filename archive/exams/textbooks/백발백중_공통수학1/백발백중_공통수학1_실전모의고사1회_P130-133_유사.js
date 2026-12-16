@@ -67,8 +67,8 @@ window.questionBank = [
     "hold": false,
     "points": 3,
     "rpmPrimaryRecordId": "H1-RPM-193",
-    "problemTypeKey": null,
-    "templateKey": null
+    "problemTypeKey": "PT_COUNTING_SELECTION_DISTRIBUTION",
+    "templateKey": "TPL_COMBINATION_SELECTION"
   },
   {
     "layoutTag": "wide",
@@ -77,8 +77,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_BASIC",
-    "conceptClusterKey": "H22-C-09-MATRIX_BASIC",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -121,7 +121,7 @@ window.questionBank = [
     "decisiveStep": "a_11=2, a_12=1, a_21=3, a_22=1 행렬 구성",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-198",
+    "rpmPrimaryRecordId": "H1-RPM-295",
     "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
     "templateKey": "TPL_H1_MATRIX_BASIC_DIRECT"
   },
@@ -132,8 +132,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -176,7 +176,7 @@ window.questionBank = [
     "decisiveStep": "-3<=x<4에서 정수 7개 카운트",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-179",
+    "rpmPrimaryRecordId": "H1-RPM-285",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
   },
@@ -187,8 +187,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
+    "conceptClusterKey": "H22-C-06-HIGHER_INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -232,7 +232,7 @@ window.questionBank = [
     "decisiveStep": "5/2<=x<7에서 정수 3,4,5,6 합 18 계산",
     "hold": false,
     "points": 3,
-    "rpmPrimaryRecordId": "H1-RPM-179",
+    "rpmPrimaryRecordId": "H1-RPM-285",
     "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
     "templateKey": "TPL_H1_LINEAR_INEQUALITY_PARAMETER_INTEGER"
   },
@@ -465,8 +465,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-06",
-    "subUnitKey": "H22-C-06-SYSTEM",
-    "conceptClusterKey": "H22-C-06-SYSTEM",
+    "subUnitKey": "H22-C-06-INEQUALITY",
+    "conceptClusterKey": "H22-C-06-INEQUALITY",
     "category": "여러 가지 부등식",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -509,9 +509,9 @@ window.questionBank = [
     "decisiveStep": "(x+1)(x-5)>=0 전개",
     "hold": false,
     "points": 5,
-    "rpmPrimaryRecordId": "H1-RPM-178",
-    "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
-    "templateKey": "TPL_H1_LINEAR_INEQUALITY_INTERVAL"
+    "rpmPrimaryRecordId": "H1-RPM-292",
+    "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
+    "templateKey": "TPL_H1_ABSOLUTE_PIECEWISE_CASE"
   },
   {
     "layoutTag": "wide",
@@ -520,8 +520,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_BASIC",
-    "conceptClusterKey": "H22-C-09-MATRIX_BASIC",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -565,7 +565,7 @@ window.questionBank = [
     "decisiveStep": "공통근 z=3 도출 후 x+y+z=2 계산",
     "hold": false,
     "points": 5,
-    "rpmPrimaryRecordId": "H1-RPM-199",
+    "rpmPrimaryRecordId": "H1-RPM-293",
     "problemTypeKey": "PT_H1_MATRIX_BASIC_OPERATION",
     "templateKey": "TPL_H1_MATRIX_BASIC_EQUALITY"
   },
@@ -686,8 +686,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_OPERATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_OPERATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -730,7 +730,7 @@ window.questionBank = [
     "decisiveStep": "p=5, q=2, r=3, s=6 도출 후 -6 계산",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-201",
+    "rpmPrimaryRecordId": "H1-RPM-294",
     "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
     "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
   },
@@ -769,7 +769,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "ㄱ. 이차함수 $y = ax^2 + bx + c$의 그래프가 $x$축과 서로 다른 두 점에서 만나므로 판별식 $b^2 - 4ac > 0$이다. (참)\nㄴ. $x = \\alpha$에서 두 그래프가 만나므로 $a\\alpha^2 + b\\alpha + c = p\\alpha + q$이다. (거짓)\nㄷ. $ax^2 + (b-p)x + c - q \\le 0 \\iff ax^2 + bx + c \\le px + q$이고, 그림에서 포물선이 직선보다 아래쪽에 있거나 만나는 구간은 $\\alpha \\le x \\le \\beta$이다. (참)\n따라서 옳은 것은 ㄱ, ㄷ이다.",
+    "solution": "ㄱ. 이차함수 $y = ax^2 + bx + c$의 그래프가 $x$축과 서로 다른 두 점에서 만나므로 판별식 $b^2 - 4ac > 0$이다. (참)\nㄴ. $x = \\alpha$에서 두 그래프가 만나므로 $a\\alpha^2 + b\\alpha + c = p\\alpha + q$이다. (거짓)\nㄷ. $ax^2 + (b-p)x + c - q \\le 0 \\iff ax^2 + bx + c \\le px + q$이고, 아래로 볼록한 포물선이 직선보다 아래쪽에 있거나 만나는 구간은 $\\alpha \\le x \\le \\beta$이다. (참)\n따라서 옳은 것은 ㄱ, ㄷ이다.",
     "questionPlan": {
       "mode": "EXEMPT",
       "reason": "주어진 수치와 도형 또는 배열의 관계를 글로 모두 제시했다."
@@ -797,8 +797,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -842,9 +842,9 @@ window.questionBank = [
     "decisiveStep": "A=[[1,0],[0,0]] 반례(ㄱ 거짓), (A-B)^2=O로부터 (A-B)^4=O(ㄷ 참)",
     "hold": false,
     "points": 6,
-    "rpmPrimaryRecordId": "H1-RPM-202",
-    "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_IDENTITY_POWER_CLAIMS"
   },
   {
     "layoutTag": "wide",
@@ -1057,8 +1057,8 @@ window.questionBank = [
     "courseKey": "H22-C",
     "curriculum": "2022",
     "standardUnitKey": "H22-C-09",
-    "subUnitKey": "H22-C-09-MATRIX_APPLICATION",
-    "conceptClusterKey": "H22-C-09-MATRIX_APPLICATION",
+    "subUnitKey": "H22-C-09-CORE",
+    "conceptClusterKey": "H22-C-09-CORE",
     "category": "행렬과 그 연산",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -1096,8 +1096,8 @@ window.questionBank = [
     "decisiveStep": "x=-16, y=48에서 x+y=32 계산",
     "hold": false,
     "points": 7,
-    "rpmPrimaryRecordId": "H1-RPM-202",
-    "problemTypeKey": "PT_H1_MATRIX_MULTIPLICATION",
-    "templateKey": "TPL_H1_MATRIX_PRODUCT_DIRECT"
+    "rpmPrimaryRecordId": "H1-RPM-288",
+    "problemTypeKey": "PT_H1_MATRIX_POWER_IDENTITY",
+    "templateKey": "TPL_H1_MATRIX_POWER_POLYNOMIAL"
   }
 ];
