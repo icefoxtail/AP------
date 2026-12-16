@@ -927,6 +927,7 @@ async function loadData(isInitial = false) {
         wrong_clinic_status: Array.isArray(data.wrong_clinic_status) ? data.wrong_clinic_status : [],
         report_exam_cohort_stats: Array.isArray(data.report_exam_cohort_stats) ? data.report_exam_cohort_stats : [],
         exam_blueprints: Array.isArray(data.exam_blueprints) ? data.exam_blueprints : [],
+        question_reports_enabled: data.question_reports_enabled === true,
         exam_question_reviews: Array.isArray(data.exam_question_reviews) ? data.exam_question_reviews : [],
         exam_analysis_meta: Array.isArray(data.exam_analysis_meta) ? data.exam_analysis_meta : [],
         attendance_history: Array.isArray(data.attendance_history) ? data.attendance_history : [],
@@ -987,6 +988,7 @@ async function refreshDataOnly() {
 
     state.db = { 
         ...state.db, 
+        question_reports_enabled: data.question_reports_enabled === true,
         students: Array.isArray(data.students) ? normalizeStudentRows(data.students) : (state.db.students || []),
         classes: Array.isArray(data.classes) ? data.classes : (state.db.classes || []),
         class_students: Array.isArray(data.class_students) ? data.class_students : (state.db.class_students || []),

@@ -9,7 +9,7 @@ const crypto = require('node:crypto');
 const { createRequire } = require('node:module');
 const { applyFixtureStatement } = require('./helpers/d1-fixture-sql.cjs');
 
-async function createLocalStudentWorker(root, { outboundService } = {}) {
+async function createLocalStudentWorker(root, { questionReportSecret, outboundService } = {}) {
   const worker = path.join(root, 'apmath/worker-backup/worker');
   const requireWorker = createRequire(path.join(worker, 'package.json'));
   const { build } = requireWorker('esbuild');
@@ -22,10 +22,11 @@ async function createLocalStudentWorker(root, { outboundService } = {}) {
   const mf = new Miniflare({
     modules: true, script: bundle.outputFiles[0].text,
     compatibilityDate: '2026-07-11', compatibilityFlags: ['nodejs_compat'],
-    ...(outboundService ? { outboundService } : {}),
+    cf: false, // Keep Miniflare's automatic request.cf lookup offline.
+    outboundService: outboundService || (() => new Response(null, { status: 403 })),
     d1Databases: ['DB'],
     r2Buckets: ['EXAM_PDF_BUCKET', 'HOMEWORK_PHOTO_BUCKET', 'D1_BACKUP_BUCKET'],
-    bindings: { ARCHIVE2_ENABLED: 'true' }
+    bindings: { ARCHIVE2_ENABLED: 'true', ...(questionReportSecret ? { QUESTION_REPORT_SECRET: questionReportSecret } : {}) }
   });
   const db = await mf.getD1Database('DB');
   for (const filename of ['schema.sql', 'schema_planner.sql']) {

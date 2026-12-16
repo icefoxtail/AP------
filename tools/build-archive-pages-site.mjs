@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { buildStudentSvgRefresh } from './lib/build-student-svg-refresh.mjs';
 import { buildSimilarLinks } from './lib/build-similar-links.mjs';
+import { buildSupplyEntries } from './lib/build-similar-supply.mjs';
 import { buildExamList } from './lib/build-exam-list.mjs';
 import { buildQuestionMetadataBrowser } from './lib/build-question-metadata-browser.mjs';
 import { buildCatalogShards, buildStudentTypeShards, STUDENT_TYPE_SHARDS_PREFIX } from './lib/build-archive2-catalog-shards.mjs';
@@ -789,6 +790,10 @@ export async function addCatalogShards(plan, {
   let built;
   try { built = await buildAll(plan.root); }
   catch (error) { return retainStudent(error?.message || error); }
+  if (taken.has('apmath/js/similar-supply.js') && publicDataOffsite) {
+    const supply = await buildSupplyEntries(plan.root, built, plan.entries);
+    built = { ...built, entries: [...built.entries, ...supply] };
+  }
   const student = { entries: studentEntries(built.entries), indexVersion: built.index.indexVersion };
   const conflict = built.entries.find((entry) => taken.has(entry.path));
   if (conflict) return retainStudent(`catalog shard path conflicts with a packaged file: ${conflict.path}`, student);

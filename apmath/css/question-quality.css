@@ -1,0 +1,37 @@
+dialog.qq-dialog {
+    box-sizing: border-box; position: fixed; inset: 0; margin: auto; z-index: 10000;
+    width: min(34rem, calc(100vw - 28px)); max-width: none; max-height: 88dvh; overflow: auto;
+    padding: 20px; border: 1px solid #dde4ed; border-radius: 20px; color: #192f48; background: #fff;
+    font-family: inherit; font-size: 15px; line-height: 1.55; text-align: left; word-break: keep-all; overflow-wrap: anywhere;
+    box-shadow: 0 16px 70px #0f1b3440; overscroll-behavior: contain;
+}
+.qq-dialog::backdrop { background: rgba(13, 31, 54, .50); }
+.qq-dialog * { box-sizing: border-box; }
+.qq-dialog header, .qq-dialog .qq-filters, .qq-dialog .qq-actions {
+    position: static; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    margin: 0; padding: 0; height: auto; background: transparent; border: 0; box-shadow: none;
+}
+.qq-dialog .qq-actions { justify-content: flex-start; }
+.qq-dialog .qq-filters { align-items: end; }
+.qq-dialog h2, .qq-dialog h3 { margin: 0; color: #142d4b; font-size: 19px; font-weight: 700; }
+.qq-dialog h3 { font-size: 16px; }
+.qq-dialog h3 span { color: #155d9d; margin-left: 5px; }
+.qq-dialog p { margin: 10px 0 14px; color: #41536d; font-size: 14px; line-height: 1.55; }
+.qq-dialog form, .qq-dialog article, .qq-dialog label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.qq-dialog label { flex: 1; min-width: 130px; gap: 5px; font-size: 14px; font-weight: 600; }
+.qq-dialog button, .qq-dialog select, .qq-dialog input {
+    width: auto; min-height: 44px; border: 1px solid #c6d2e0; border-radius: 11px; padding: 8px 12px;
+    background: #fff; color: #203d60; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer;
+}
+.qq-dialog button { font-size: 14px; font-weight: 600; }
+.qq-dialog .qq-primary, .qq-dialog [data-qq-next]:nth-child(2) { color: #fff; background: #164e93; border-color: #164e93; }
+.qq-dialog button:disabled { opacity: .65; cursor: wait; }
+.qq-dialog :focus-visible { outline: 3px solid #5084cf; outline-offset: 2px; }
+.qq-dialog small, .qq-dialog summary { color: #4e617c; font-size: 13px; line-height: 1.5; }
+.qq-dialog summary { cursor: pointer; color: #185b9a; padding: 5px 0; }
+.qq-dialog article { border-top: 1px solid #dae2eb; margin: 17px 0; padding-top: 16px; gap: 7px; }
+.qq-dialog article p { margin: 0; }
+.qq-dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f5fa; padding: 10px; border-radius: 10px; font: 13px/1.6 monospace; }
+.qq-dialog [role=status]:empty { display: none; }
+.qq-dialog .qq-message { font-weight: 600; margin-bottom: 0; color: #174575; }
+@media print { dialog.qq-dialog { display: none !important; } }

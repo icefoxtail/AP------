@@ -16,6 +16,7 @@ import {
 import { saveAssessmentResultItems } from '../helpers/assessment-result-items.js';
 import { buildStudentClinicLineage, unavailableClinicLineage } from '../helpers/clinic-provenance.js';
 import { loadStudentLearningHistory } from '../helpers/student-learning-history.js';
+import { handleQuestionQuality, qualityConfigured } from '../helpers/question-quality.js';
 import { handleFigureReportPost, handleFigureReportsGet } from '../helpers/figure-reports.js';
 import { gradeCurrent, gradeError, gradingGuard, gradingPaper, gradingResponse, loadGradingCurrent,
   loadGradingItems, writeGrades } from '../helpers/exam-grading-store.js';
@@ -493,6 +494,8 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       subject: row.subject || null,
       created_at: row.created_at || '',
       updated_at: row.updated_at || '',
+      ...(qualityConfigured(env) && row.has_live_session && !row.is_review_only && !hidden &&
+          !row.replaced_by_assignment_id && !row.is_cancelled && !row.is_excluded ? { question_reports_enabled: true } : {}),
       has_live_session: Boolean(row.has_live_session || legacy),
       has_historical_session: Boolean(row.has_historical_session),
       is_submitted: row.has_live_session || legacy ? 1 : ambiguousLegacyAssignments.has(row.id) ? null : 0,
@@ -949,6 +952,8 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     if (packet.error === 'not_submitted') return jsonResponse({ success: false, message: '제출 후 오답을 저장할 수 있습니다.' }, 409);
     return jsonResponse({ success: true, packet });
   }
+
+  if (id === 'question-reports') return handleQuestionQuality(request, env, teacher, path, url, verifyStudentPortalSession);
 
   // "그림이 이상해요" 신고(학생 POST, 선생님 집계 GET). 학생 정보는 저장하지 않는다(helpers/figure-reports.js).
   if (method === 'POST' && id === 'figure-report') {

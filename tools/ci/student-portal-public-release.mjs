@@ -30,6 +30,7 @@ const sourcePaths = [
   'apmath/student/wrong-notebook.js', 'apmath/student/self-study-similar.js', 'apmath/student/self-study-type.js',
   'apmath/student/self-study-recommend.js', 'apmath/student/wrong-review-record.js', 'apmath/student/wrong-review.js',
   'apmath/student/calculation-review.js', 'archive/calculation/calculation-formula-prompt.js', 'archive/calculation/selection.js',
+  'apmath/student/question-quality.js', 'apmath/css/question-quality.css',
   'apmath/js/student-navigation.js', 'apmath/js/similar-exam.js', 'apmath/css/student-navigation.css',
   'apmath/css/student-tools.css', 'apmath/css/apms-ui-foundation.css',
   'apmath/planner/index.html', 'apmath/homework/index.html', 'apmath/playground/index.html',

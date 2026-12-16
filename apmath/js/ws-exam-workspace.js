@@ -144,7 +144,15 @@ function wsxBarHtml() {
         }).join('')}</div>`;
     }
     const omrTable = '<button type="button" class="btn apms-unified-quiet wsx-btn wsx-bar__omr" id="wsx-omr-table" onclick="wsxOpenOmrTable()">표로 한 번에 입력</button>';
-    return left + omrTable;
+    const supply = globalThis.SimilarSupply && wsx.classId && ['admin', 'teacher'].includes(state.auth?.role)
+        ? '<button type="button" class="btn apms-unified-quiet wsx-btn" data-open-supply onclick="wsxOpenSupply()">유사 제작 우선순위</button>' : '';
+    return left + supply + omrTable;
+}
+
+function wsxOpenSupply() {
+    if (!wsx || !wsx.classId || !globalThis.SimilarSupply) return;
+    const current = wsxClasses().find(c => String(c.id) === String(wsx.classId));
+    if (current) globalThis.SimilarSupply.open(document.getElementById('wsx-root'), wsx.classId, current.name);
 }
 
 // 작업 화면을 닫고 일괄 OMR 입력 화면(openOmrInput)을 연다. 그 화면의 "AP MATH" 버튼은 이 반의 작업 화면으로 돌아온다(goOmrInputHome).
@@ -304,6 +312,17 @@ function wsxWeakUnitsHtml(detail) {
             <span class="wsx-weak__count">${wsxEsc(item.count)}회${canOpen ? ' ›' : ''}</span>
         </${end}>`;
     }).join('');
+}
+
+function wsxReportQuestion() {
+    const assignment = wsxDetail()?.matchedAssignment;
+    if (!assignment?.id || assignment.cancelled_at || !state.db?.question_reports_enabled || !globalThis.QuestionQuality) return;
+    const auth = captureWriteSession();
+    QuestionQuality.report(Number(assignment.question_count), async (path, data) => {
+        if (!isCurrentWriteSession(auth) || wsxDetail()?.matchedAssignment?.id !== assignment.id)
+            throw new Error('시험을 다시 선택해 주세요.');
+        return api.post(path, { ...data, assignment_id: assignment.id }, { onlineOnly: true });
+    });
 }
 
 function wsxPdfButtonHtml(detail) {
@@ -577,6 +596,10 @@ function wsxDetailHtml() {
             <div class="wsx-detail__meta">${wsxEsc(meta)}</div>
             <div class="wsx-detail__tools">
                 ${wsxPdfButtonHtml(detail)}
+                ${globalThis.QuestionQuality && state.db?.question_reports_enabled && !exam.isDraft &&
+                    detail.matchedAssignment?.id && !detail.matchedAssignment.cancelled_at &&
+                    detail.matchedAssignment.question_count > 0 && detail.matchedAssignment.question_count <= 80 ?
+                    '<button type="button" class="btn apms-unified-quiet wsx-btn" onclick="wsxReportQuestion()">문항 오류 신고</button>' : ''}
                 ${!exam.isDraft && !unknownRoster ? globalThis.AssignmentStudentVisibility?.markup(
                     detail.gradeStatus?.assignment || detail.matchedAssignment,
                     { buttonClass: 'btn apms-unified-quiet wsx-btn', name: exam.displayTitle }

@@ -163,7 +163,8 @@
   // What changing one finder filter (a select, the grade buttons) does besides storing the value.
   function applyFinderFilterChange(key) {
     if (key === "grade") {
-      state.sources = [];
+      // Clearing the grade is not a request to clear explicitly chosen exam files.
+      if (state.find.grade) state.sources = [];
       state.find.semanticSubject = "";
       state.find.family = "";
     }
@@ -727,13 +728,16 @@
     const analysisLink = kind === "exam" && /^original\//.test(exam.file || "")
       ? `<a class="exam-row-analysis" href="../apmath/?${esc(new URLSearchParams({ examAnalysis: exam.file }).toString())}" target="_blank" rel="noopener" aria-label="${esc(label)} 분석표">분석표</a>`
       : "";
+    const analysis = analysisLink && options.more && window.Archive2SchoolTrend
+      ? `<div class="school-trend-links">${analysisLink}${button("school-trend", "출제 경향", `type="button" data-school-file="${esc(exam.file)}" aria-label="${esc(label)} 출제 경향과 예상 시험지"`)}</div>`
+      : analysisLink;
     const picked = options.multi && multiPicked.includes(exam.file);
     const more = options.more
       ? `<details class="finder-card-more"><summary>더보기</summary><div class="finder-card-more-menu">${button("source-toggle", options.selected ? "선택됨" : "문항 선택", `data-exam="${index}" aria-pressed="${!!options.selected}" class="small"`)}</div></details>`
       : "";
     return `<article class="exam-row ${gradeClass(exam.grade)}${options.selected ? " selected" : ""}${picked ? " multi-on" : ""}${options.multi ? " has-pick" : ""}${withSimilarCell ? "" : " no-sim"}" data-similar-count="${similarCount}">
       ${options.multi ? multiPickButton(exam, index, " lead", typesRow ? shortTitle : "") : ""}<div class="exam-row-spine"><span class="exam-row-year">${esc(book || typesRow ? exam.grade || "–" : year || "–")}</span><span class="exam-row-grade">${esc(book ? "교과서" : typesRow ? "유형" : exam.grade || "")}</span></div>
-      <div class="exam-row-main">${book ? tag + titleButton : titleButton + tag}<div class="exam-row-meta">${esc(meta)}${badges}</div>${range ? `<div class="exam-row-range">범위 ${esc(range)}</div>` : ""}${analysisLink}</div>
+      <div class="exam-row-main">${book ? tag + titleButton : titleButton + tag}<div class="exam-row-meta">${esc(meta)}${badges}</div>${range ? `<div class="exam-row-range">범위 ${esc(range)}</div>` : ""}${analysis}</div>
       <div class="exam-row-actions" role="group" aria-label="${esc(label)} 시험지·해설·정답·출제">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(direct).join("")}${button("source-issue", "출제", `type="button" class="primary" data-exam="${index}" aria-label="${esc(label)} 반에 출제"`)}${mock("mock-in-actions")}${more}</div>
       ${withSimilarCell ? similarCellMarkup(exam, index, pairs, options.multi, mock("mock-in-sim")) : ""}
     </article>`;
@@ -913,6 +917,8 @@
       <section class="find-panel" aria-label="검색 조건">${finderSearchMarkup(state.find)}${finderQuickMarkup(state.find)}<div class="find-options">${showSimilarFilter ? `<label class="find-check"><input type="checkbox" data-filter="similarOnly" data-group="find"${state.find.similarOnly ? " checked" : ""}>유사문제 있는 시험만</label>` : ""}${finderMoreFiltersMarkup(state.find)}</div>${finderActiveMarkup(state.find)}</section>
       ${state.find.material && !["exam", "textbook", "types"].includes(state.find.material) ? '<a class="assessment-entry" href="assessment/assessment-mvp.html"><span><strong>평가 보관함</strong><small>진단·단원·학기 평가용으로 준비된 시험지</small></span><span>시험지 보기</span></a>' : ""}
       ${lightResultsPending() ? '<p class="muted find-light-note" role="status" aria-live="polite">문항 단위 검색을 준비하는 중…</p>' : ""}
+      ${window.Archive2NaturalFinder?.undoMarkup() || ""}
+      ${window.Archive2NaturalFinder?.render(exams.length) || ""}
       <div class="find-resultbar"><h2>${esc(findSummaryText(state.find, exams.length))}</h2>${showSimilarFilter && withSimilar ? `<span class="find-sim-count">유사문제 있는 시험 ${withSimilar.toLocaleString()}개</span>` : ""}${exams.length ? '<span class="find-multi-hint">체크하면 여러 시험지를 한꺼번에 출제할 수 있습니다.</span>' : ""}</div>
       <div class="exam-rows find-rows">${showSimilarFilter && exams.length ? '<div class="exam-rows-head" aria-hidden="true"><span>기출</span><span>이 시험의 유사문제</span></div>' : ""}${rows}</div>
       ${!exams.length ? (lightResultsPending() ? '<div class="empty find-empty-pending">문항까지 찾는 중입니다. 준비가 끝나면 결과가 나옵니다.</div>' : emptyFindMarkup()) : ""}

@@ -99,6 +99,7 @@
     syncUidRoute,
     renderUidRoute,
     applySourceRoute,
+    ensureCatalogForButton,
     loadRecentOnBoot,
     refreshRecentRowsFromCatalog,
     settleIndexesForView,
@@ -155,6 +156,7 @@
   function noteRenderedViewTransition() {
     if (V.lastRenderedView === state.view) return;
     const previousView = V.lastRenderedView;
+    if (previousView === "find") window.Archive2NaturalFinder?.leaveFinder();
     V.lastRenderedView = state.view;
     state.assignmentStatusLoadVersion++;
     if (previousView === "recent" && state.view !== "recent")
@@ -442,6 +444,8 @@
     "recent-retry", "recent-open-saved", "saved-output", "saved-paper-issue", "saved-paper-view",
     // The rows of the home exam list: opening an original reads the exam list only (never the catalog).
     "source-output-direct", "similar-list",
+    // This dialog opens immediately and then requests the shards for its own sample.
+    "school-trend",
     // "작업 파일 불러오기": 누르는 순간 파일 선택창을 열어야 한다(브라우저는 누른 직후의 사용자 활성에서만 열어 준다. 카탈로그를 기다린 뒤 다시 누르면 느린 망에서 활성이 끝나 열리지 않는다).
     // 카탈로그는 파일을 읽은 뒤 필요한 만큼만 기다린다(change 처리의 ensureCatalogForButton).
     "import",
@@ -599,6 +603,16 @@
         status("저장 결과를 확인할 때까지 작업 중인 문제지의 편집을 잠급니다. 출력과 작업 백업은 사용할 수 있습니다.", true);
         return;
       }
+      if (a?.startsWith("series-")) {
+        await window.Archive2SeriesEditor.action(a, b);
+        return;
+      }
+      if ((a === "generate" || a === "rebuild") && window.Archive2SeriesEditor?.enabled()) {
+        if (state.worksheetSeries) window.Archive2SeriesEditor.rebuild();
+        else if (a === "generate") await WS.api.startWorksheetSeries();
+        else generate(true);
+        return;
+      }
       if (a === "assignment-derive" || /^derive-/.test(a || "")) {
         await deriveAction(a, b);
         return;
@@ -609,6 +623,10 @@
       }
       if (a === "assignment-status") {
         await openRecentAssignmentStatus(b.dataset.assignment);
+        return;
+      }
+      if (a === "school-trend") {
+        await window.Archive2SchoolTrend.open(b.dataset.schoolFile);
         return;
       }
       if (a === "library-reload") {
@@ -974,7 +992,8 @@
         state.sources = state.sources.includes(f)
           ? state.sources.filter((x) => x !== f)
           : [...state.sources, f];
-        invalidate();
+        // Choosing a new Finder scope must not erase the active series when returning via Back.
+        if (!state.worksheetSeries) invalidate();
         render();
       } else if (a === "source-issue") {
         rememberRecentExam(recentTarget(catalogExams()[Number(b.dataset.exam)]));
@@ -993,8 +1012,9 @@
       } else if (a === "original-review" || a === "original-targets") {
         setOriginalStep(a === "original-review" ? "review" : "targets");
       } else if (a === "sources-clear") {
+        window.Archive2NaturalFinder?.beforeSourcesClear();
         state.sources = [];
-        invalidate();
+        if (!state.worksheetSeries) invalidate();
         render();
       } else if (a === "uid-route-clear") {
         invalidate();
@@ -1225,6 +1245,10 @@
     const el = event.target;
     rememberComposeConditions();
     try {
+      if (el.id?.startsWith("series-")) {
+        await window.Archive2SeriesEditor.change(el);
+        return;
+      }
       if (isQuickAssessmentView() && el.id === "five-minute-level") {
         quickState.presets[state.view] = quickProduct().order[Number(el.value)] || "standard";
         render();
@@ -1575,6 +1599,7 @@
     state.assignmentStatusLoadVersion++;
     const previousSelection = state.recentSelectedAssignmentId;
     readUrl();
+    window.Archive2NaturalFinder?.restoreFinder();
     syncUidRoute();
     if ($("modal")?.open && previousSelection !== state.recentSelectedAssignmentId)
       $("modal").close();
@@ -1730,6 +1755,7 @@
   function applyUidRoute() {
     if (state.view !== "compose" || !state.urlUids.length || !state.catalog?.records || state.editSavedPaperId)
       return;
+    window.Archive2SeriesEditor?.reset();
     const route = resolveUidRoute(state.urlUids);
     state.uidRoute = route;
     state.sources = [];
@@ -1797,6 +1823,7 @@
       return;
     }
     state.sources = files;
+    window.Archive2SeriesEditor?.reset();
     // A routed range already names the exact source intersection. Let the
     // existing compose selector own scope filtering and output generation.
     const routedRecords = state.catalog.records.filter((record) =>

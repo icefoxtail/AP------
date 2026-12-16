@@ -154,7 +154,7 @@
       : `<button type="button" data-library-action="library-status" data-status="ARCHIVED">보관</button>`;
     return `<section class="panel saved-paper-detail">
       <div class="intro"><div><p class="muted"><button type="button" class="saved-library-back" data-library-action="list">보관함</button> / ${statusLabel}</p><h1>${esc(title)}</h1><p class="muted">${esc(paperMetaLabel(paper))}</p></div>
-        <div class="actions saved-paper-more-wrap"><button type="button" class="primary" data-library-action="distribute" data-paper-id="${esc(paper.id)}">출제</button><details class="saved-paper-more"><summary>더보기</summary><div class="saved-paper-more-menu">${batchAction(paper, esc(paper.id))}<a class="button-like" href="workspace.html?view=compose&amp;edit_saved_paper=${encodeURIComponent(paper.id)}">수정본 만들기</a><button type="button" data-library-action="copy">정확히 복사</button><button type="button" data-library-action="rename" data-paper-id="${esc(paper.id)}">이름 변경</button>${statusAction}<button type="button" data-library-action="list">목록</button></div></details></div></div>
+        <div class="actions saved-paper-more-wrap"><button type="button" class="primary" data-library-action="distribute" data-paper-id="${esc(paper.id)}">출제</button><details class="saved-paper-more"><summary>더보기</summary><div class="saved-paper-more-menu">${batchAction(paper, esc(paper.id))}<a class="button-like" href="workspace.html?view=compose&amp;edit_saved_paper=${encodeURIComponent(paper.id)}">${paper.worksheet_series ? "묶음 이어서 편집" : "수정본 만들기"}</a><button type="button" data-library-action="copy">정확히 복사</button><button type="button" data-library-action="rename" data-paper-id="${esc(paper.id)}">이름 변경</button>${statusAction}<button type="button" data-library-action="list">목록</button></div></details></div></div>
       <div class="actions saved-paper-modes" role="group" aria-label="출력 미리보기">
         ${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([value, label]) => `<button type="button" data-library-action="mode" data-mode="${value}" class="small ${mode === value ? "active" : ""}">${label}</button>`).join("")}
         <button type="button" data-library-action="print" data-mode="${esc(mode)}" class="small">새 창에서 출력</button>
@@ -273,7 +273,9 @@
           ? '<span class="muted">기존 삭제 항목은 복원할 수 없습니다.</span>'
           : `<button type="button" data-library-action="library-status" data-paper-id="${id}" data-status="ACTIVE">복원</button>`;
     const trashed = status === "TRASHED";
-    const parts = Number(paper.part_count) > 1 ? `${Number(paper.part_count)}권 중 ${Number(paper.part_index) + 1}권` : "";
+    const parts = Number(paper.part_count) > 1
+      ? paper.worksheet_series ? `전체 ${Number(paper.part_count)}회 중 ${Number(paper.part_index) + 1}회`
+        : `${Number(paper.part_count)}권 중 ${Number(paper.part_index) + 1}권` : "";
     const meta = [globalThis.ExamDisplayTitle?.displaySubjectOf?.(paper.subject) ?? paper.subject, dayLabel(paper.created_at) ? `${dayLabel(paper.created_at)} 저장` : "", parts]
       .filter(Boolean).map((value) => `<span>${esc(value)}</span>`).join('<span aria-hidden="true">·</span>');
     // "출제 전": 출제 이력이 불러와진 뒤(paintHistory) 최근 90일 안에 저장했고 출제 기록이 없는 저장본에만 켠다. 출제하면 다음 이력에서 사라진다.
@@ -288,7 +290,7 @@
           <details class="saved-paper-more"><summary>더보기</summary><div class="saved-paper-more-menu">
             <button type="button" data-library-action="detail" data-paper-id="${id}">상세 보기</button>
             ${batchAction(paper, id)}
-            <a class="button-like" href="workspace.html?view=compose&amp;edit_saved_paper=${encodeURIComponent(paper.id)}">수정본 만들기</a>
+            <a class="button-like" href="workspace.html?view=compose&amp;edit_saved_paper=${encodeURIComponent(paper.id)}">${paper.worksheet_series ? "묶음 이어서 편집" : "수정본 만들기"}</a>
             <button type="button" data-library-action="rename" data-paper-id="${id}">이름 변경</button>
             ${statusAction}
             <button type="button" data-library-action="delete" data-paper-id="${id}" class="danger">휴지통으로</button>

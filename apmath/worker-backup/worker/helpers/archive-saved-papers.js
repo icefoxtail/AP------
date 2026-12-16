@@ -6,6 +6,7 @@ import {
   validateApprovedMixedQuestions,
 } from "./archive2-questions.js";
 import core from "../../../../archive/archive2-core.js";
+import seriesCore from "../../../../archive/archive2-series.js";
 import output from "../../../../archive/archive2-output.js";
 import outputContract from "../../../../archive/archive2-output-contract.js";
 import { validateCalculationSources, calculationPracticeLevels } from "./calculation-sources.js";
@@ -349,6 +350,21 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
   if (!Array.isArray(input.papers) || input.papers.length < 1 || input.papers.length > MAX_SAVED_PAPERS)
     fail(`1~${MAX_SAVED_PAPERS} papers required`, 400);
 
+  // Only a complete worksheet contract can opt into reuse BETWEEN rounds. A normal
+  // split paper and a fresh-only series keep batch-wide uniqueness. One transaction
+  // still contains every round, and every occurrence goes through the full verifier.
+  const plan = input.papers[0]?.worksheet_plan;
+  const isSeries = plan !== undefined;
+  if (input.papers.some((paper, i) => (i > 0 && paper?.worksheet_plan !== undefined) ||
+      (!isSeries && paper?.meta?.worksheetVersion !== undefined)) ||
+      (isSeries && (calculation || !seriesCore.valid(plan) || plan.parents !== undefined ||
+        plan.grade !== selectionFilters.grade || plan.rounds.length !== input.papers.length ||
+        !SAVED_PAPER_BATCH_ID.test(input.papers[0]?.meta?.seriesId || "") ||
+        input.papers.some((paper, i) => paper?.meta?.worksheetVersion !== seriesCore.VERSION ||
+          paper.meta.seriesId !== input.papers[0].meta.seriesId || paper.meta.roundNo !== i + 1 ||
+          paper.meta.workedExamples !== undefined ||
+          stableStringify(paper.meta.questionUids) !== stableStringify(plan.rounds[i].uids)))))
+    fail("문제지 회차와 문항 순서를 확인해 주세요.", 409);
   const requestHash = await computeSavedPaperRequestHash(input);
   let totalQuestions = 0;
   const prepared = [];
@@ -356,6 +372,7 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
   const workedExamplesByPaper = [];
   for (let i = 0; i < input.papers.length; i++) {
     const paper = input.papers[i];
+    if (isSeries && !plan.fresh) seenUids.clear();
     if (!isPlainObject(paper) || Number(paper.part_index) !== i || !Array.isArray(paper.questions) || !isPlainObject(paper.meta))
       fail("권 번호, 문항 또는 시험지 설정이 올바르지 않습니다.", 409);
     if (paper.questions.length < 1 || paper.questions.length > 50)
@@ -394,6 +411,21 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
         });
   } catch (error) {
     throw withQuestionPlace(error, input.papers);
+  }
+  if (isSeries) {
+    const byUid = new Map(currentCatalog.records.map(record => [record.questionUid, record]));
+    for (const round of plan.rounds) {
+      const rows = seriesCore.rowsFor(plan, byUid, round);
+      for (const row of rows) {
+        if (row.count > plan.plans.find(p => p.id === row.id).count) fail("요청한 범위별 문항 수를 초과했습니다.", 409);
+      }
+      round.uids.forEach((uid, i) => {
+        const record = byUid.get(uid), row = rows.find(item => item.id === round.rowIds[i]);
+        if (!record || !row || !seriesCore.digit(record.difficultyBucket) ||
+            !core.rowMatches(record, row, { useMode: "general" }))
+          fail("선택한 회차의 범위나 난이도가 일치하지 않습니다.", 409);
+      });
+    }
   }
   const currentIndexVersion = currentCatalog.indexVersion;
   const sourceGradeByUid = new Map(
@@ -455,7 +487,8 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
       title,
       count: paper.questions.length,
       grade: selectionFilters.grade,
-      subject: core.subjectProjectionLabel(selectionFilters) || selectionFilters.courseKey || "",
+      subject: core.subjectProjectionLabel(selectionFilters) || selectionFilters.courseKey ||
+        (isSeries && /^중[123]$/.test(selectionFilters.grade) ? "수학" : ""),
       questionUids: expectedUids,
       printHeaderOptions: output.normalize(paper.meta.printHeaderOptions || paper.meta.header || {}, title),
       includeQr: paper.meta.includeQr === true,
@@ -474,6 +507,9 @@ export async function prepareSavedPaperBatch(env, input, metadataAuthority = nul
       meta,
       bridgeRows,
       selectionFilters,
+      // Teacher-only, covered by the snapshot hash. Never copy the scope, pins or
+      // sibling rounds into student-facing meta / questions.
+      ...(isSeries && i === 0 ? { worksheetPlan: plan } : {}),
       assets: assetsByPaper[i],
       verifiedAt: new Date().toISOString(),
     };

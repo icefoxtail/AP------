@@ -2276,7 +2276,9 @@ export async function handleExams(request, env, teacher, path, url) {
         const from = normalizeBoardDate(url.searchParams.get('from')) || '';
         return jsonResponse({
           success: true,
-          ...(await loadGivenQuestionUids(env, { studentIds, classId: classId || '', from })),
+          ...(await loadGivenQuestionUids(env, { studentIds, classId: classId || '', from,
+            withAttempts: url.searchParams.get('attempts') === '1',
+            teacherId: isAdminUser(currentTeacher) ? null : currentTeacher.id })),
         });
       } catch (error) {
         return jsonResponse({ success: false, error: error.message || 'given questions lookup failed' }, error.status || 500);

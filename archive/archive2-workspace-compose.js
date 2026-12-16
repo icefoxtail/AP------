@@ -147,6 +147,7 @@
   V.renderingScopes = false;
   V.renderPoolCache = null;
   function scopeOptions() {
+    if (state.worksheetSeries) return state.rows.map(row => ({ ...row, key: row.id, unified: true }));
     // S9: a UID route is one fixed scope over exactly the requested questions (no per-click scan).
     if (state.uidRoute) {
       const result = state.uidRoute.scopes;
@@ -452,6 +453,7 @@
     return picked;
   }
   function selectedScopeOptions() {
+    if (state.worksheetSeries) return scopeOptions();
     return pickedScopeNodes().filter((scope) => scope.count > 0);
   }
   // 대단원 키 목록에서 같은 대단원의 자식 키를 뺀다(대단원이 자식을 포함한다).
@@ -506,6 +508,7 @@
       .filter((r) => r.count > 0 || state.distribution !== "all");
   }
   function pool() {
+    if (state.worksheetSeries) return window.Archive2SeriesEditor.candidates();
     if (V.renderingScopes && V.renderPoolCache) return V.renderPoolCache;
     // A failed UID route never falls back to the whole catalog.
     if (state.uidRoute && !state.uidRoute.scopes.length) return [];
@@ -523,6 +526,7 @@
     return result;
   }
   function request(useFrozen = false) {
+    if (state.worksheetSeries) return window.Archive2SeriesEditor.requestFor(state.worksheetSeries, state.rows);
     const rows = useFrozen ? state.rows : planRows();
     const paths = useFrozen ? unique(rows.flatMap(row => row.paths || (row.path ? [row.path] : []))) : selectedScopePaths();
     const scopeQuestionUids = useFrozen
@@ -554,6 +558,7 @@
     };
   }
   function saveWorkSignature() {
+    if (state.worksheetSeries) return window.Archive2SeriesEditor.signature();
     const req = request(state.selected.length > 0);
     return JSON.stringify({
       indexVersion: state.indexVersion || state.catalog?.indexVersion || "",
@@ -582,6 +587,7 @@
       req.historyReady = true;
     }
     const result = C.review(state.selected, req, ctx);
+    if (state.worksheetSeries) window.Archive2SeriesEditor.updateReview(result);
     if (state.indexVersion !== state.catalog.indexVersion) {
       result.status = "HARD_BLOCK";
       result.hardFailures.push(
@@ -1687,7 +1693,7 @@
       <p class="cz-mix">${unitText}</p><p class="cz-mix">${stepText}</p>
       ${shortage}
       ${deriveNoteMarkup()}
-      <div class="cz-facts"><div class="summary-line"><span>회차</span><strong>${esc(state.round)}차</strong></div><div class="summary-line"><span>선택 범위</span><strong>${state.derivationSource ? "원본 유지" : `${selectedScopeOptions().length}개`}</strong></div><div class="summary-line"><span>고정 문항</span><strong>${state.pins.length}개</strong></div><div class="summary-line"><span>이전 회차 사용</span><strong>${unique(state.rounds.flatMap((round) => round.questionUids)).length}문항</strong></div>
+      <div class="cz-facts"><div class="summary-line"><span>회차</span><strong>${esc(state.round)}차</strong></div><div class="summary-line"><span>선택 범위</span><strong>${state.derivationSource ? "원본 유지" : `${selectedScopeOptions().length}개`}</strong></div><div class="summary-line"><span>고정 문항</span><strong>${state.pins.length}개</strong></div><div class="summary-line"><span>이전 회차 사용</span><strong>${state.worksheetSeries ? window.Archive2Series.counts(state.worksheetSeries.rounds.slice(0, state.worksheetSeries.active)).size : unique(state.rounds.flatMap((round) => round.questionUids)).length}문항</strong></div>
       ${typeCoverageLine()}
       ${state.selected.length ? `<div class="summary-line" data-year-distribution><span>출제 연도</span><strong>${yearDistribution(state.selected).map((item) => `${esc(item.label)} ${item.count}문항`).join(" · ")}</strong></div>` : ""}</div>
       ${r ? `<div class="callout ${r.status === "HARD_BLOCK" ? "danger" : r.status === "PASS" ? "good" : ""}"><strong>${r.status === "PASS" ? "검증 통과" : r.status === "WARN" ? "확인할 내용이 있습니다" : "출력·출제 차단"}</strong>${[...r.hardFailures, ...r.warnings].map((m) => `<div>${esc(m)}</div>`).join("")}<div>중복 없이 ${r.metrics.uniqueUidCount}문항 · 원본 ${r.metrics.sourceCount}개 시험</div></div>` : ""}
@@ -1725,6 +1731,7 @@
     return `${top}<div class="cz-result-body" ${unknown ? "inert" : ""}>${renderResultSummary(r)}${renderPaper()}${renderOutputSettings()}${renderResultFinish(r)}</div>`;
   }
   function renderConditions() {
+    if (state.worksheetSeries) return window.Archive2SeriesEditor.resultMarkup();
     if (state.derivationSource) return `<div class="cz-block">${renderDerivedComposition()}</div>`;
     const receiptNote = state.receipts.length
       ? '<p class="callout" role="status">이미 출제한 문제지가 있어 조건은 바꿀 수 없습니다. 남은 문제지의 문항을 교체하거나 새 작업을 시작하세요.</p>'
@@ -1733,7 +1740,7 @@
       ? `<div class="callout">선택한 시험 ${state.sources.length}개 안에서 선택합니다. ${button("sources-clear", "전체 아카이브로 변경", 'class="small"')}</div>`
       : "";
     const parts = composeParts();
-    return `${receiptNote}${state.uidRoute ? "" : filterMarkup(state.filters, "compose", "primary")}${sources}${parts.amount}<div class="cz-block compose-range cz-scope">${renderScopes()}</div>${parts.tail}`;
+    return `${receiptNote}${state.uidRoute ? "" : filterMarkup(state.filters, "compose", "primary")}${sources}${parts.amount}${window.Archive2SeriesEditor?.fields() || ""}<div class="cz-block compose-range cz-scope">${renderScopes()}</div>${parts.tail}`;
   }
   function renderCompose() {
     const unknown = state.saveResultState === "RESULT_UNKNOWN";
@@ -1850,13 +1857,14 @@
           state.includeQr,
         ]),
         key = `archive2-${state.draftId}-${state.round}-${index}-${(await Source.digest(partSignature)).slice(0, 12)}`;
+      const partTitle = state.worksheetSeries ? window.Archive2SeriesEditor.titleFor(state.round - 1) : state.header.title;
       const meta = {
         title:
           records.length > 50
-            ? `${state.header.title} · ${index + 1}권`
-            : state.header.title,
-        customTitle: state.header.title,
-        identityTitle: state.header.title,
+            ? `${partTitle} · ${index + 1}권`
+            : partTitle,
+        customTitle: partTitle,
+        identityTitle: partTitle,
         count: part.length,
         grade: state.filters.grade,
         subject: C.subjectProjectionLabel(state.filters) || composeSubjectLabel(),
@@ -1865,8 +1873,8 @@
           ...state.header,
           title:
             records.length > 50
-              ? `${state.header.title} · ${index + 1}권`
-              : state.header.title,
+              ? `${partTitle} · ${index + 1}권`
+              : partTitle,
         },
         includeQr: state.includeQr === true,
         qpp: state.qpp,
@@ -1971,6 +1979,8 @@
     } catch {}
   }
   function replace(index) {
+    if (state.worksheetSeries && state.pins.includes(state.selected[index]?.questionUid))
+      throw new Error("고정을 해제한 뒤 교체하세요.");
     if (lockedIndex(index))
       throw new Error("이미 학생에게 출제한 문제지는 변경할 수 없습니다.");
     const selectionFilters = {
@@ -1991,6 +2001,7 @@
         !used.has(r.questionUid) &&
         !excluded.has(r.questionUid),
     ).sort(C.compareRecency);
+    if (state.worksheetSeries) window.Archive2SeriesEditor.orderCandidates(V.candidateRecords);
     showDialog(
       `${Math.floor(index / 50) + 1}권 ${(index % 50) + 1}번 교체 · ${current.L2}`,
       `<p class="muted">현재 출제 조건·출처·학생 이력을 유지합니다. 후보 ${V.candidateRecords.length}문항</p>${
@@ -2013,6 +2024,8 @@
     const next = state.selected.slice();
     next[replacementIndex] = after;
     const check = C.review(next, request(true), ownHistoryContext());
+    if (state.worksheetSeries && (check.status === "HARD_BLOCK" || state.pins.includes(before.questionUid) ||
+      !pool().some(r => r.questionUid === candidate.questionUid))) throw new Error("현재 회차에 사용할 수 없는 문항입니다.");
     if (!V.candidateRecords.some((r) => r.questionUid === candidate.questionUid))
       throw new Error("현재 교체 후보가 아닙니다.");
     state.undo.push({

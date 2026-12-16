@@ -90,6 +90,8 @@ function listRow(row) {
     part_index: Number(row.part_index),
     part_count: Number(row.part_count),
     save_batch_id: row.save_batch_id,
+    ...(row.snapshot_json?.includes('"worksheetVersion":"worksheet-series-v1"') && Number(row.part_count) > 1
+      ? { worksheet_series: true } : {}),
     created_at: row.created_at,
   };
 }
