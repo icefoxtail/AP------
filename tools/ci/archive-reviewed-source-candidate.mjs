@@ -271,7 +271,7 @@ function validateClosedInputGraph({ root, baseCommit, inputCommit, envelope, man
     [undefined, 'M3_REVIEWED_METADATA_V1', 'M2_NATIVE_PROPOSAL_V3'].includes(manifest.transportProfile), 'MANIFEST_SCHEMA');
   exactKeys(manifest.identityRef, ['path', 'blobSha1', 'sha256']);
   requireThat(manifest.identityRef.path === 'archive/data/question_identity_map.json', 'IDENTITY_PATH');
-  const identity = immutable(baseCommit, manifest.identityRef.path, { metadataOnly: false, maxBytes: 64 * 1024 * 1024 });
+  const identity = immutable(baseCommit, manifest.identityRef.path, { metadataOnly: false, maxBytes: 96 * 1024 * 1024 });
   verifiedRef(manifest.identityRef, identity);
   requireThat(identity.value.schemaVersion === 'question-identity-map-v1' && Array.isArray(identity.value.records), 'IDENTITY_SCHEMA');
   const resolver = createQuestionIdentityResolver(identity.value);

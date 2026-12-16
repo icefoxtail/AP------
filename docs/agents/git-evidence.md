@@ -26,6 +26,10 @@
 - `tools/check-git-growth.mjs`는 파일 하나당 한도(일반 64MB, 분석 2MB, 임시 8MB)와 변경 묶음 전체 한도(새로 들어오는 객체 합계, **512MB**, `FOOTPRINT_LIMITS.changesetBytes`)를 따로 본다. 묶음 한도를 64MB에서 512MB로 올렸다. 이유: 이 검사는 이미지 자산 때문에 만들었는데 이미지는 어차피 저장소 밖으로 나가고, 등록 요청 수백 개나 등록 봇의 스냅샷 같은 정상 데이터 PR도 커서 한도가 빡빡하면 거짓 차단만 난다. 파일당 한도와 분류 규칙은 그대로다.
 - PR 검사는 `pull_request.base.sha`가 아니라 테스트 병합 커밋(HEAD)의 첫 부모를 기준으로 잰다. 이유: PR을 연 뒤 main이 앞서가면 base.sha가 낡아 남이 main에 올린 커밋까지 이 PR의 변경으로 세어졌다(2026-11-12 문서 2개짜리 PR이 130MB로 차단).
 
+## 문항 UID 파일 크기 (2026-12-16)
+
+등록기가 쓰는 단일 파일 `archive/data/question_identity_map.json`의 상한은 96 MiB다. 기존 출력이 71,742,957바이트로 늘어 등록 저장에 실패했다. 이 파일도 변경 묶음의 총량에 포함한다. 일반 파일의 64 MiB 상한과 시험별 메타 조각화는 유지한다. 추후 UID 파일도 분할 저장하게 되면 단일 파일 상한의 필요성을 재검토한다.
+
 ## 운영 메타 조각화 (정본 시험지 메타)
 - git에는 `archive/data/question-metadata/v1/<sha256(sourceArchiveFile)>.json`(시험 하나의 레코드, questionUid 오름차순, 한 줄에 한 레코드)과 `_head.json`(records 외 최상위 키)만 있다. `archive/data/question_metadata.json`은 git이 무시하는 **조립본**으로, 모든 작업 폴더에 있어야 하고 읽는 쪽(화면·Worker 입력·catalog·검수 도구)은 그 한 파일을 그대로 읽는다. 새 클론·새 워크트리·`git checkout`/`restore`/rebase 뒤에는 `node archive/tools/meta-foundation/question-metadata-format.mjs assemble`로 만든다(`tools/run-tests.js`와 워크플로는 자동으로 한다). 조립본과 조각이 어긋났는지는 `check`로 본다.
 - 쓰는 도구(등록기 등)는 쓰기 전에 조립본이 조각과 같은지 확인해 다르면 멈추고, 쓴 뒤 바뀐 시험의 조각만 고치고 사라진 시험의 조각은 지운다. 조립본이 없으면 "assemble을 먼저 실행하라"는 한 줄 오류가 난다. 조립본을 직접 고치지 않는다(옛 도구가 직접 쓰면 위 확인이 잡는다). 조립본을 git에 다시 넣으면 파일당 한도(64MB)에 걸린다.

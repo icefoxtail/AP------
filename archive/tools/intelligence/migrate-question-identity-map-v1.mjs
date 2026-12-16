@@ -47,7 +47,7 @@ function readJson(file) {
 
 function readHeadIdentity() {
   const raw = execFileSync('git', ['-C', repoRoot, 'show', 'HEAD:archive/data/question_identity_map.json'], {
-    maxBuffer: 64 * 1024 * 1024
+    maxBuffer: 96 * 1024 * 1024
   }).toString('utf8');
   return { raw, value: JSON.parse(raw) };
 }
