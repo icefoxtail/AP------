@@ -771,7 +771,7 @@ function buildInstrumentation({root,max,originStats,pendingBefore,pendingAfter,t
 
 // plan:true stops after target selection (read-only, no registry context, no writes) so a caller can tell cheaply whether
 // a run has any work; with zero targets it returns the same NO_CHANGE report a full run would.
-export async function registerMergedSource({root=ROOT,write:doWrite=false,reportPath,replayReportPath,canonicalParentRetryRequestPath,canonicalParentRetryRequestSha256,mode=explicitRegistrationMode(process.env),plan=false,contextLoader=context}={}) {
+export async function registerMergedSource({root=ROOT,write:doWrite=false,reportPath,replayReportPath,canonicalParentRetryRequestPath,canonicalParentRetryRequestSha256,mode=explicitRegistrationMode(process.env),plan=false,contextLoader=context,published}={}) {
   root=path.resolve(root);
   if(!['merge','digest'].includes(mode))throw Error('REGISTRATION_MODE_INVALID');
   if(plan&&(doWrite||replayReportPath||canonicalParentRetryRequestPath))throw Error('AUTO_META_PLAN_READ_ONLY');
@@ -786,7 +786,26 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   const parentRetry=retryRef?loadCanonicalParentRetry(root,retryRef.path,retryRef.sha256):null;
   if(canonicalParentRetryRequestSha256&&!parentRetry)throw Error('CANONICAL_PARENT_RETRY:REQUEST_REQUIRED');
   const originStats=replay||parentRetry?null:{};
-  const targets=replay?structuredClone(replay.targets):parentRetry?canonicalParentRetryTargets(parentRetry):selectTargets(root,state,config,head,originStats,mode);
+  const candidates=replay?structuredClone(replay.targets):parentRetry?canonicalParentRetryTargets(parentRetry):selectTargets(root,state,config,head,originStats,mode);
+  let targets=candidates;
+  const allowed=new Map();
+  if(published) {
+    // Library only. Intersect with the same native target selection for every
+    // invocation. This capability cannot add approvals or expand retry scope.
+    if(replay||parentRetry||mode!=='digest'||!config.enabled||(config.inventoryFirst&&!state.inventoryNotes)||
+       !/^[a-f0-9]{64}$/.test(published.scope)||!/^[a-f0-9]{40}$/.test(published.source)||
+       !Array.isArray(published.targets)||!published.targets.length||published.targets.length>config.maxQuestionsPerRun)
+      throw Error('INVALID_PUBLISHED_BATCH');
+    git(root,'merge-base','--is-ancestor',published.source,head);
+    for(const t of published.targets) {
+      const key=sourcePath(t.sourceArchiveFile)+'#'+t.sourceOrdinal;
+      if(allowed.has(key)||!canonicalQuestionUid.test(t.questionUid)||!Number.isInteger(t.sourceOrdinal)||t.sourceOrdinal<1||
+         !/^[a-f0-9]{64}$/.test(t.sourceSha256))throw Error('INVALID_PUBLISHED_UID');
+      allowed.set(key,t);
+    }
+    targets=candidates.filter(([key])=>allowed.has(key));
+    if(targets.length!==allowed.size)throw Error('PUBLISHED_TARGET_NOT_ELIGIBLE');
+  }
   if(parentRetry&&!equal(targets,canonicalParentRetryTargets(parentRetry)))throw Error('CANONICAL_PARENT_RETRY:TARGET_SCOPE');
   if(parentRetry)for(const [key,target]of targets) {
     const queued=state.pending?.[key]??state.inventoryNotes?.[key]?.target,item=parentRetry.request.items.find(r=>r.sourceOrdinal===target.sourceOrdinal);
@@ -794,6 +813,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     if(!queued&&!state.latestReceipts?.[item.questionUid])throw Error('CANONICAL_PARENT_RETRY:PENDING_TARGET_REQUIRED');
   }
   const report={schemaVersion:VERSION,head,base:state.lastProcessedCommit,write:doWrite,mode,...backlogCounts(state.pending),mergeNotReached:0,results:[],studentFilesChanged:0,unrelatedMetadataChanged:0,...(parentRetry?{canonicalParentRetryRequest:{path:parentRetry.path,sha256:parentRetry.requestSha256},selectedUidCount:parentRetry.request.items.length}:{})};
+  if(published)report.publicationScope=published.scope;
   const migrate=config.inventoryFirst===true&&!replay&&!parentRetry&&!state.inventoryNotes&&Object.keys(state.pending||{}).length>0;
   if(migrate)report.inventoryMigration=true;
   if(!targets.length&&!migrate){
@@ -824,6 +844,10 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   const nextState=structuredClone(state);nextState.pending={...state.pending};nextState.latestReceipts={...state.latestReceipts};nextState.completedPilots=[...(state.completedPilots||[])];
   const beforeRows=new Map(c.metadata.records.map(r=>[r.questionUid,hash(r)])),touched=new Set(),sourceHashes=new Map();
   const deferred=new Set();
+  if(published)for(const [key,target]of candidates) {
+    if(!allowed.has(key)&&originStats.diffKeys.has(key))
+      nextState.pending[key]={...target,origin:'merge',mergeHead:head};
+  }
   const max=config.maxQuestionsPerRun||100;
   if(!Number.isInteger(max)||max<1||max>500)throw Error('BATCH_LIMIT_INVALID');
   if(parentRetry&&targets.length>max)throw Error('CANONICAL_PARENT_RETRY:BATCH_LIMIT');
@@ -869,6 +893,8 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
     if(sourceReadError)preflightReasons.push(sourceReadError);
     if(!/^[a-f0-9]{40}$/.test(target?.baseCommit||''))preflightReasons.push('PENDING_BASE_COMMIT_INVALID');
     const id=c.identityByJoin.get(key),current=c.metaByUid.get(id?.questionUid);
+    if(published&&(allowed.get(key).questionUid!==id?.questionUid||allowed.get(key).sourceSha256!==sourceDigest))
+      throw Error('PUBLISHED_SOURCE_DRIFT:'+key);
     const priorPath=state.latestReceipts?.[id?.questionUid];
     let priorReceiptSha=null,priorReceiptState='NONE';
     if(priorPath) {
@@ -1016,6 +1042,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   if(parentRetry&&!replay&&nextState.inventoryNotes)for(const [key] of targets)delete nextState.inventoryNotes[key];
   if(!replay) {
     const batch={schemaVersion:REPLAY_VERSION,head,configSha256:hash(config),registrySha:c.registry.registrySha,
+      ...(published?{publicationScope:published.scope}:{}),
       targets:attemptedTargets,results:attemptedResults,sourceHashes:Object.fromEntries(sourceHashes),
       rowBindings:attemptedTargets.map(([key])=>rowBinding(key)),
       immutableOutputs:Object.fromEntries([...outputs].filter(([p])=>p.startsWith(`${AUTO}/requests/`)||p.startsWith(`${AUTO}/receipts/`)).map(([p,obj])=>[p,sha256(json(obj))]))};
