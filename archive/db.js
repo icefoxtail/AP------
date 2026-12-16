@@ -5061,6 +5061,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/26_강남여고_1학기_중간_고1_유사4.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사.js",
       "school": "강남여고",
       "topic": "",
@@ -5155,6 +5186,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사4.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C2-01",
+      "rangeStartUnit": "평면좌표",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C2-05",
+      "rangeEndUnit": "집합",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-01",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C2-05",
+          "rangeEndUnit": "집합",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사5.js",
       "school": "강남여고",
       "topic": "",
       "grade": "고1",
@@ -5309,6 +5371,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사5.js",
+      "school": "광양제철고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/1final/26_금당고_1학기_기말_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -5341,6 +5434,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1final/26_금당고_1학기_기말_고1_유사3.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1final/26_금당고_1학기_기말_고1_유사4.js",
       "school": "금당고",
       "topic": "",
       "grade": "고1",
@@ -5557,6 +5681,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/26_금당고_1학기_중간_고1_유사4.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -5681,6 +5836,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사5.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C2-01",
+      "rangeStartUnit": "평면좌표",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C2-05",
+      "rangeEndUnit": "집합",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-01",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C2-05",
+          "rangeEndUnit": "집합",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1final/26_매산고_1학기_기말_고1_유사.js",
       "school": "매산고",
       "topic": "",
@@ -5713,6 +5899,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1final/26_매산고_1학기_기말_고1_유사3.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1final/26_매산고_1학기_기말_고1_유사4.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -5929,6 +6146,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/26_매산고_1학기_중간_고1_유사4.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사.js",
       "school": "매산고",
       "topic": "",
@@ -6053,6 +6301,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사4.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        },
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-01",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C2-05",
+          "rangeEndUnit": "집합",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사5.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -6279,6 +6568,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/26_매산여고_1학기_중간_고1_유사4.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사.js",
       "school": "매산여고",
       "topic": "",
@@ -6403,6 +6723,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사5.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-01",
+      "rangeStartUnit": "평면좌표",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C2-05",
+      "rangeEndUnit": "집합",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-01",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C2-05",
+          "rangeEndUnit": "집합",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1final/26_복성고_1학기_기말_고1_유사.js",
       "school": "복성고",
       "topic": "",
@@ -6435,6 +6786,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1final/26_복성고_1학기_기말_고1_유사3.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1final/26_복성고_1학기_기말_고1_유사4.js",
       "school": "복성고",
       "topic": "",
       "grade": "고1",
@@ -6651,6 +7033,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/26_복성고_1학기_중간_고1_유사4.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사.js",
       "school": "복성고",
       "topic": "",
@@ -6775,6 +7188,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사5.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-01",
+      "rangeStartUnit": "평면좌표",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C2-05",
+      "rangeEndUnit": "집합",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-01",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C2-05",
+          "rangeEndUnit": "집합",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1final/26_순천고_1학기_기말_고1_유사.js",
       "school": "순천고",
       "topic": "",
@@ -6838,6 +7282,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1final/26_순천고_1학기_기말_고1_유사3.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-02",
+      "rangeStartUnit": "항등식과 나머지 정리",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-02",
+          "rangeStartUnit": "항등식과 나머지 정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1final/26_순천고_1학기_기말_고1_유사4.js",
       "school": "순천고",
       "topic": "",
       "grade": "고1",
@@ -7054,6 +7529,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1final/26_순천여고_1학기_기말_고1_유사4.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-02",
+      "rangeStartUnit": "항등식과 나머지 정리",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-02",
+          "rangeStartUnit": "항등식과 나머지 정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사.js",
       "school": "팔마고",
       "topic": "",
@@ -7117,6 +7623,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사3.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사4.js",
       "school": "팔마고",
       "topic": "",
       "grade": "고1",
@@ -7333,6 +7870,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/26_팔마고_1학기_중간_고1_유사4.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사.js",
       "school": "팔마고",
       "topic": "",
@@ -7457,6 +8025,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사5.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-01",
+      "rangeStartUnit": "평면좌표",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C2-05",
+      "rangeEndUnit": "집합",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-01",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C2-05",
+          "rangeEndUnit": "집합",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1final/26_효천고_1학기_기말_고1_유사.js",
       "school": "효천고",
       "topic": "",
@@ -7550,6 +8149,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1final/26_효천고_1학기_기말_고1_유사4.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 26,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/1mid/26_효천고_1학기_중간_고1_유사.js",
       "school": "효천고",
       "topic": "",
@@ -7613,6 +8243,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1mid/26_효천고_1학기_중간_고1_유사3.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 26,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1mid/26_효천고_1학기_중간_고1_유사4.js",
       "school": "효천고",
       "topic": "",
       "grade": "고1",
@@ -8230,6 +8891,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사4.js",
+      "school": "삼산중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M3-03",
+      "rangeStartUnit": "이차방정식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M3-04",
+      "rangeEndUnit": "이차함수와 그래프",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-03",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M3-04",
+          "rangeEndUnit": "이차함수와 그래프",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/1mid/26_삼산중_1학기_중간_중3_유사.js",
       "school": "삼산중",
       "topic": "",
@@ -8324,6 +9016,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/1mid/26_삼산중_1학기_중간_중3_유사4.js",
+      "school": "삼산중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M3-01",
+      "rangeStartUnit": "실수와 그 계산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M3-02",
+      "rangeEndUnit": "다항식의 곱셈과 인수분해",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-01",
+          "rangeStartUnit": "실수와 그 계산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M3-02",
+          "rangeEndUnit": "다항식의 곱셈과 인수분해",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/1mid/26_삼산중_1학기_중간_중3_유사5.js",
       "school": "삼산중",
       "topic": "",
       "grade": "중3",
@@ -8509,6 +9232,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/1mid/26_연향중_1학기_중간_중3_유사5.js",
+      "school": "연향중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-01",
+      "rangeStartUnit": "실수와 그 계산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M3-02",
+      "rangeEndUnit": "다항식의 곱셈과 인수분해",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-01",
+          "rangeStartUnit": "실수와 그 계산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M3-02",
+          "rangeEndUnit": "다항식의 곱셈과 인수분해",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사.js",
       "school": "왕운중",
       "topic": "",
@@ -8572,6 +9326,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사3.js",
+      "school": "왕운중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2026,
+      "semester": "1",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-03",
+      "rangeStartUnit": "이차방정식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M3-04",
+      "rangeEndUnit": "이차함수와 그래프",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-03",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M3-04",
+          "rangeEndUnit": "이차함수와 그래프",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사5.js",
       "school": "왕운중",
       "topic": "",
       "grade": "중3",
@@ -8758,6 +9543,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/1mid/26_왕운중_1학기_중간_중3_유사3.js",
+      "school": "왕운중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2026,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-01",
+      "rangeStartUnit": "실수와 그 계산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M3-02",
+      "rangeEndUnit": "다항식의 곱셈과 인수분해",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-01",
+          "rangeStartUnit": "실수와 그 계산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M3-02",
+          "rangeEndUnit": "다항식의 곱셈과 인수분해",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/1mid/26_왕운중_1학기_중간_중3_유사4.js",
       "school": "왕운중",
       "topic": "",
       "grade": "중3",
@@ -15729,6 +16545,78 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2final/25_금당고_2학기_기말_고1_유사6.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-03",
+      "rangeStartUnit": "원의 방정식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-03",
+          "rangeStartUnit": "원의 방정식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/1mid/25_금당고_1학기_중간_고1_유사4.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        },
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-06",
+          "rangeEndUnit": "이차방정식의 근과 계수",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/2mid/25_금당고_2학기_중간_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -15978,6 +16866,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1mid/25_매산고_1학기_중간_고1_유사3.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1mid/25_매산고_1학기_중간_고1_유사4.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -16432,6 +17351,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/25_순천고_2학기_기말_고1_유사3.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/25_순천고_2학기_기말_고1_유사4.js",
       "school": "순천고",
       "topic": "",
       "grade": "고1",
@@ -17009,6 +17959,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2final/25_제일고_2학기_기말_고1_유사4.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-02",
+      "rangeStartUnit": "직선의 방정식",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-02",
+          "rangeStartUnit": "직선의 방정식",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1mid/25_제일고_1학기_중간_고1_유사.js",
       "school": "제일고",
       "topic": "",
@@ -17339,6 +18320,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "similar/high/h1/2final/25_팔마고_2학기_기말_고1_유사4.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1mid/25_팔마고_1학기_중간_고1_유사.js",
       "school": "팔마고",
       "topic": "",
@@ -17639,6 +18651,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/25_효천고_2학기_기말_고1_유사3.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2025,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/25_효천고_2학기_기말_고1_유사4.js",
       "school": "효천고",
       "topic": "",
       "grade": "고1",
@@ -18383,6 +19426,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/2final/25_금당중_2학기_기말_중3_유사2.js",
+      "school": "금당중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2025,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/2final/25_금당중_2학기_기말_중3_유사3.js",
       "school": "금당중",
       "topic": "",
       "grade": "중3",
@@ -22448,6 +23522,99 @@ window.mainDB = {
       "primaryStandardCourse": "확률과 통계"
     },
     {
+      "file": "original/high/h2/2final/24_부영여고_2학기_기말_고2_수학II.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-06",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-06",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/24_부영여고_1학기_중간_고2_수학I.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-07",
+      "rangeEndUnit": "삼각방정식과 삼각부등식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-07",
+          "rangeEndUnit": "삼각방정식과 삼각부등식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2mid/24_부영여고_2학기_중간_고2_수학II.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
       "file": "original/high/h2/1mid/24_수피아여고_1학기_중간_고2_확률과통계.js",
       "school": "수피아여고",
       "topic": "",
@@ -22559,6 +23726,254 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "original/high/h2/2final/24_여양고_2학기_기말_고2_수학II.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1final/24_여양고_1학기_기말_고2_확률과통계.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-PS-03",
+      "rangeStartUnit": "확률의 뜻과 활용",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-PS-04",
+      "rangeEndUnit": "조건부확률",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-03",
+          "rangeStartUnit": "확률의 뜻과 활용",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-PS-04",
+          "rangeEndUnit": "조건부확률",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/1mid/24_여양고_1학기_중간_고2_수학I.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-07",
+      "rangeEndUnit": "삼각방정식과 삼각부등식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-07",
+          "rangeEndUnit": "삼각방정식과 삼각부등식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/1final/24_여천고_1학기_기말_고2_수학I.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/24_여천고_2학기_기말_고2_수학II.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-M2-06",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-06",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1final/24_여천고_1학기_기말_고2_확률과통계.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 18,
+      "rangeStartUnitKey": "H15-PS-03",
+      "rangeStartUnit": "확률의 뜻과 활용",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-PS-04",
+      "rangeEndUnit": "조건부확률",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-03",
+          "rangeStartUnit": "확률의 뜻과 활용",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-PS-04",
+          "rangeEndUnit": "조건부확률",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/1mid/24_여천고_1학기_중간_고2_수학I.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-07",
+      "rangeEndUnit": "삼각방정식과 삼각부등식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-07",
+          "rangeEndUnit": "삼각방정식과 삼각부등식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2mid/24_여천고_2학기_중간_고2_수학II.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
       "file": "original/high/h2/2mid/24_조대부고_2학기_중간_고2_수학II.js",
       "school": "조대부고",
       "topic": "",
@@ -22588,6 +24003,68 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/2mid/24_충무고_2학기_중간_고2_수학II.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/24_충무고_1학기_중간_고2_확률과통계.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-03",
+      "rangeEndUnit": "확률의 뜻과 활용",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-03",
+          "rangeEndUnit": "확률의 뜻과 활용",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
     },
     {
       "file": "original/high/h2/1final/24_팔마고_1학기_기말_고2_수학I.js",
@@ -22712,6 +24189,130 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "확률과통계"
+    },
+    {
+      "file": "original/high/h2/1final/24_한영고_1학기_기말_고2_수학I.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/24_한영고_2학기_기말_고2_수학II.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M2-06",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-06",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/24_한영고_1학기_중간_고2_수학I.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-07",
+      "rangeEndUnit": "삼각방정식과 삼각부등식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-07",
+          "rangeEndUnit": "삼각방정식과 삼각부등식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/1mid/24_한영고_1학기_중간_고2_확률과통계.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 19,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-03",
+      "rangeEndUnit": "확률의 뜻과 활용",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-03",
+          "rangeEndUnit": "확률의 뜻과 활용",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
     },
     {
       "file": "similar/high/h2/1final/24_강남여고_1학기_기말_고2_수학I_유사.js",
@@ -24294,6 +25895,109 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "original/high/h1/1final/24_부영여고_1학기_기말_고1_기출.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SA-04",
+      "rangeStartUnit": "복소수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H15-SA-10",
+      "rangeEndUnit": "직선의 방정식",
+      "rangeEndUnitOrder": 10,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-10",
+          "rangeEndUnit": "직선의 방정식",
+          "rangeEndUnitOrder": 10
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2mid/24_부영여고_2학기_중간_고1_기출.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/1mid/24_부영여고_1학기_중간_고1_기출.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-07",
+      "rangeEndUnit": "여러 가지 방정식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-07",
+          "rangeEndUnit": "여러 가지 방정식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "original/high/h1/1mid/24_순천고_1학기_중간_고1_기출.js",
       "school": "순천고",
       "topic": "",
@@ -24392,6 +26096,171 @@ window.mainDB = {
           "rangeEndUnitKey": "M3-04",
           "rangeEndUnit": "이차함수와 그래프",
           "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/2final/24_여양고_2학기_기말_고1_기출.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "original/high/h1/1final/24_여양고_1학기_기말_고1_기출.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SA-05",
+      "rangeStartUnit": "이차방정식",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-SA-12",
+      "rangeEndUnit": "도형의 이동",
+      "rangeEndUnitOrder": 12,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-05",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2final/24_여천고_2학기_기말_고1_기출.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "original/high/h1/1final/24_여천고_1학기_기말_고1_기출.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SA-07",
+      "rangeStartUnit": "여러 가지 방정식",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H15-SA-11",
+      "rangeEndUnit": "원의 방정식",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-07",
+          "rangeStartUnit": "여러 가지 방정식",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H15-SA-11",
+          "rangeEndUnit": "원의 방정식",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2mid/24_여천고_2학기_중간_고1_기출.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
         }
       ],
       "primaryStandardCourse": ""
@@ -24541,6 +26410,78 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "original/high/h1/2final/24_중앙여고_2학기_기말_고1_기출.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-06",
+          "rangeStartUnit": "이차방정식의 근과 계수",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-SA-06",
+          "rangeEndUnit": "이차방정식의 근과 계수",
+          "rangeEndUnitOrder": 6
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/1final/24_충무고_1학기_기말_고1_기출.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SA-04",
+      "rangeStartUnit": "복소수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H15-SA-10",
+      "rangeEndUnit": "직선의 방정식",
+      "rangeEndUnitOrder": 10,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-10",
+          "rangeEndUnit": "직선의 방정식",
+          "rangeEndUnitOrder": 10
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "original/high/h1/1mid/24_팔마고_1학기_중간_고1_기출.js",
       "school": "팔마고",
       "topic": "",
@@ -24567,6 +26508,78 @@ window.mainDB = {
           "rangeEndUnitKey": "H15-SA-07",
           "rangeEndUnit": "여러 가지 방정식",
           "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2final/24_한영고_2학기_기말_고1_기출.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-08",
+          "rangeEndUnit": "여러 가지 부등식",
+          "rangeEndUnitOrder": 8
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/1final/24_한영고_1학기_기말_고1_기출.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SA-05",
+      "rangeStartUnit": "이차방정식",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-SA-12",
+      "rangeEndUnit": "도형의 이동",
+      "rangeEndUnitOrder": 12,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-05",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
         }
       ],
       "primaryStandardCourse": "수학(상)"
@@ -24666,6 +26679,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사2.js",
       "school": "강남여고",
       "topic": "",
       "grade": "고1",
@@ -24872,6 +26916,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/24_금당고_2학기_기말_고1_유사.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/24_금당고_2학기_기말_고1_유사2.js",
       "school": "금당고",
       "topic": "",
       "grade": "고1",
@@ -25283,7 +27358,69 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1mid/24_매산고_1학기_중간_고1_유사4.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-07",
+      "rangeEndUnit": "여러 가지 방정식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-07",
+          "rangeEndUnit": "여러 가지 방정식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사2.js",
       "school": "매산여고",
       "topic": "",
       "grade": "고1",
@@ -25376,6 +27513,37 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/24_매산여고_1학기_중간_고1_유사4.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/1mid/24_순천고_1학기_중간_고1_유사.js",
       "school": "순천고",
       "topic": "",
@@ -25408,6 +27576,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1mid/24_순천고_1학기_중간_고1_유사3.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-02",
+      "rangeStartUnit": "항등식과 나머지 정리",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-02",
+          "rangeStartUnit": "항등식과 나머지 정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1mid/24_순천고_1학기_중간_고1_유사4.js",
       "school": "순천고",
       "topic": "",
       "grade": "고1",
@@ -25500,6 +27699,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1mid/24_순천여고_1학기_중간_고1_유사4.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-06",
+      "rangeEndUnit": "이차방정식의 근과 계수",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-06",
+          "rangeEndUnit": "이차방정식의 근과 계수",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/1mid/24_여수고_1학기_중간_고1_유사.js",
       "school": "여수고",
       "topic": "",
@@ -25562,7 +27792,69 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/24_여수고_1학기_중간_고1_유사3.js",
+      "school": "여수고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2final/24_제일고_2학기_기말_고1_유사.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-07",
+      "rangeEndUnit": "순열",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-07",
+          "rangeEndUnit": "순열",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/24_제일고_2학기_기말_고1_유사2.js",
       "school": "제일고",
       "topic": "",
       "grade": "고1",
@@ -26013,6 +28305,68 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/1mid/24_한영고_1학기_중간_고1_유사4.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/2final/24_효천고_2학기_기말_고1_유사2.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2024,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
     },
     {
       "file": "similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사.js",
@@ -27027,6 +29381,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사4.js",
+      "school": "신흥중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M3-02",
+      "rangeStartUnit": "다항식의 곱셈과 인수분해",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M3-04",
+      "rangeEndUnit": "이차함수와 그래프",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-02",
+          "rangeStartUnit": "다항식의 곱셈과 인수분해",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M3-04",
+          "rangeEndUnit": "이차함수와 그래프",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사.js",
       "school": "신흥중",
       "topic": "",
@@ -27307,6 +29692,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사3.js",
+      "school": "연향중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-03",
+      "rangeStartUnit": "이차방정식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M3-04",
+      "rangeEndUnit": "이차함수와 그래프",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-03",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M3-04",
+          "rangeEndUnit": "이차함수와 그래프",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사4.js",
       "school": "연향중",
       "topic": "",
       "grade": "중3",
@@ -27647,6 +30063,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/1final/24_왕운중_1학기_기말_중3_유사4.js",
+      "school": "왕운중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2024,
+      "semester": "1",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-02",
+      "rangeStartUnit": "다항식의 곱셈과 인수분해",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M3-03",
+      "rangeEndUnit": "이차방정식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-02",
+          "rangeStartUnit": "다항식의 곱셈과 인수분해",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M3-03",
+          "rangeEndUnit": "이차방정식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사.js",
       "school": "왕운중",
       "topic": "",
@@ -27772,6 +30219,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/1mid/24_왕운중_1학기_중간_중3_유사3.js",
+      "school": "왕운중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2024,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-01",
+      "rangeStartUnit": "실수와 그 계산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M3-02",
+      "rangeEndUnit": "다항식의 곱셈과 인수분해",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-01",
+          "rangeStartUnit": "실수와 그 계산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M3-02",
+          "rangeEndUnit": "다항식의 곱셈과 인수분해",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/1mid/24_왕운중_1학기_중간_중3_유사4.js",
       "school": "왕운중",
       "topic": "",
       "grade": "중3",
@@ -31053,6 +33531,68 @@ window.mainDB = {
       "primaryStandardCourse": "확률과 통계"
     },
     {
+      "file": "original/high/h2/1final/23_부영여고_1학기_기말_고2_수학I.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/23_부영여고_2학기_기말_고2_수학II.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
       "file": "original/high/h2/1mid/23_부영여고_1학기_중간_고2_대수.js",
       "school": "부영여고",
       "topic": "",
@@ -31082,6 +33622,37 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "original/high/h2/2mid/23_부영여고_2학기_중간_고2_수학II.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
     },
     {
       "file": "original/high/h2/1mid/23_순천고_1학기_중간_고2_수학I.js",
@@ -31363,6 +33934,502 @@ window.mainDB = {
       "primaryStandardCourse": "확률과통계"
     },
     {
+      "file": "original/high/h2/1final/23_여수여고_1학기_기말_고2_수학I.js",
+      "school": "여수여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/1final/23_여수여고_1학기_기말_고2_확률과통계.js",
+      "school": "여수여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-04",
+      "rangeEndUnit": "조건부확률",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-04",
+          "rangeEndUnit": "조건부확률",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/2mid/23_여수여고_2학기_중간_고2_수학II.js",
+      "school": "여수여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/2mid/23_여수여고_2학기_중간_고2_확률과통계.js",
+      "school": "여수여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 25,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-05",
+      "rangeEndUnit": "확률분포",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-05",
+          "rangeEndUnit": "확률분포",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/1final/23_여양고_1학기_기말_고2_수학I.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-10",
+      "rangeEndUnit": "수열의 합",
+      "rangeEndUnitOrder": 10,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-10",
+          "rangeEndUnit": "수열의 합",
+          "rangeEndUnitOrder": 10
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/23_여양고_2학기_기말_고2_수학II.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1final/23_여양고_1학기_기말_고2_확률과통계.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-PS-03",
+      "rangeStartUnit": "확률의 뜻과 활용",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-PS-04",
+      "rangeEndUnit": "조건부확률",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-03",
+          "rangeStartUnit": "확률의 뜻과 활용",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-PS-04",
+          "rangeEndUnit": "조건부확률",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/1mid/23_여양고_1학기_중간_고2_수학I.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-05",
+      "rangeEndUnit": "삼각함수의 뜻과 값",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-05",
+          "rangeEndUnit": "삼각함수의 뜻과 값",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2mid/23_여양고_2학기_중간_고2_수학II.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/23_여양고_1학기_중간_고2_확률과통계.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-03",
+      "rangeEndUnit": "확률의 뜻과 활용",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-03",
+          "rangeEndUnit": "확률의 뜻과 활용",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/2mid/23_여양고_2학기_중간_고2_확률과통계.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-PS-03",
+      "rangeStartUnit": "확률의 뜻과 활용",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-PS-05",
+      "rangeEndUnit": "확률분포",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-03",
+          "rangeStartUnit": "확률의 뜻과 활용",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-PS-05",
+          "rangeEndUnit": "확률분포",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/1final/23_여천고_1학기_기말_고2_수학I.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/23_여천고_2학기_기말_고2_수학II.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M2-06",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-06",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/23_여천고_1학기_중간_고2_수학I.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-07",
+      "rangeEndUnit": "삼각방정식과 삼각부등식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-07",
+          "rangeEndUnit": "삼각방정식과 삼각부등식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2mid/23_여천고_2학기_중간_고2_수학II.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/23_여천고_1학기_중간_고2_확률과통계.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-03",
+      "rangeEndUnit": "확률의 뜻과 활용",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-03",
+          "rangeEndUnit": "확률의 뜻과 활용",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
       "file": "original/high/h2/1final/23_제일고_1학기_기말_고2_수학I.js",
       "school": "제일고",
       "topic": "",
@@ -31642,6 +34709,68 @@ window.mainDB = {
       "primaryStandardCourse": "수학II"
     },
     {
+      "file": "original/high/h2/1final/23_중앙여고_1학기_기말_고2_수학I.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/1final/23_중앙여고_1학기_기말_고2_확률과통계.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-04",
+      "rangeEndUnit": "조건부확률",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-04",
+          "rangeEndUnit": "조건부확률",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
       "file": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_대수.js",
       "school": "중앙여고",
       "topic": "",
@@ -31651,7 +34780,7 @@ window.mainDB = {
       "examType": "mid",
       "subject": "대수",
       "contentType": "기출",
-      "qCount": 5,
+      "qCount": 24,
       "rangeStartUnitKey": "H22-A-01",
       "rangeStartUnit": "지수와 로그",
       "rangeStartUnitOrder": 1,
@@ -31671,6 +34800,192 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "original/high/h2/2mid/23_중앙여고_2학기_중간_고2_수학II.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-06",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-06",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/23_중앙여고_1학기_중간_고2_확률과통계.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "확률과통계",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-PS-01",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-PS-02",
+      "rangeEndUnit": "이항정리",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "확률과 통계",
+          "courseCode": "H15-PS",
+          "rangeStartUnitKey": "H15-PS-01",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-PS-02",
+          "rangeEndUnit": "이항정리",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/1final/23_충무고_1학기_기말_고2_수학I.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/23_충무고_2학기_기말_고2_수학II.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-06",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-06",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/23_충무고_1학기_중간_고2_수학I.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-07",
+      "rangeEndUnit": "삼각방정식과 삼각부등식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-07",
+          "rangeEndUnit": "삼각방정식과 삼각부등식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2mid/23_충무고_2학기_중간_고2_수학II.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
     },
     {
       "file": "original/high/h2/1final/23_팔마고_1학기_기말_고2_수학I.js",
@@ -31859,6 +35174,68 @@ window.mainDB = {
       "primaryStandardCourse": "확률과 통계"
     },
     {
+      "file": "original/high/h2/1final/23_한영고_1학기_기말_고2_수학I.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-05",
+      "rangeStartUnit": "삼각함수의 뜻과 값",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-M1-11",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-05",
+          "rangeStartUnit": "삼각함수의 뜻과 값",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-M1-11",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학I"
+    },
+    {
+      "file": "original/high/h2/2final/23_한영고_2학기_기말_고2_수학II.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-06",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H15-M2-09",
+      "rangeEndUnit": "적분의 활용",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-06",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H15-M2-09",
+          "rangeEndUnit": "적분의 활용",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
       "file": "original/high/h2/1mid/23_한영고_1학기_중간_고2_대수.js",
       "school": "한영고",
       "topic": "",
@@ -31888,6 +35265,68 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "original/high/h2/2mid/23_한영고_2학기_중간_고2_수학II.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "수학II",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M2-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M2-06",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "수학II",
+          "courseCode": "H15-M2",
+          "rangeStartUnitKey": "H15-M2-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M2-06",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "수학II"
+    },
+    {
+      "file": "original/high/h2/1mid/23_화양고_1학기_중간_고2_수학I.js",
+      "school": "화양고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-M1-01",
+      "rangeStartUnit": "지수의 뜻과 성질",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-M1-06",
+      "rangeEndUnit": "삼각함수의 그래프",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "수학I",
+          "courseCode": "H15-M1",
+          "rangeStartUnitKey": "H15-M1-01",
+          "rangeStartUnit": "지수의 뜻과 성질",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-M1-06",
+          "rangeEndUnit": "삼각함수의 그래프",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "수학I"
     },
     {
       "file": "similar/high/h2/1final/23_강남여고_1학기_기말_고2_수학I_유사.js",
@@ -35299,6 +38738,78 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "original/high/h1/1final/23_부영여고_1학기_기말_고1_기출.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SA-05",
+      "rangeStartUnit": "이차방정식",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H15-SA-10",
+      "rangeEndUnit": "직선의 방정식",
+      "rangeEndUnitOrder": 10,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-05",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-SA-10",
+          "rangeEndUnit": "직선의 방정식",
+          "rangeEndUnitOrder": 10
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2mid/23_부영여고_2학기_중간_고1_기출.js",
+      "school": "부영여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "original/high/h1/1mid/23_부영여고_1학기_중간_고1_기출.js",
       "school": "부영여고",
       "topic": "",
@@ -35495,6 +39006,150 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "original/high/h1/2mid/23_여양고_2학기_중간_고1_기출.js",
+      "school": "여양고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-05",
+          "rangeStartUnit": "이차방정식",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/2final/23_여천고_2학기_기말_고1_기출.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "original/high/h1/1final/23_여천고_1학기_기말_고1_기출.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SA-04",
+      "rangeStartUnit": "복소수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H15-SA-10",
+      "rangeEndUnit": "직선의 방정식",
+      "rangeEndUnitOrder": 10,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-10",
+          "rangeEndUnit": "직선의 방정식",
+          "rangeEndUnitOrder": 10
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2mid/23_여천고_2학기_중간_고1_기출.js",
+      "school": "여천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "original/high/h1/1mid/23_여천고_1학기_중간_고1_기출.js",
       "school": "여천고",
       "topic": "",
@@ -35596,6 +39251,130 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/2final/23_중앙여고_2학기_기말_고1_기출.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "original/high/h1/1final/23_중앙여고_1학기_기말_고1_기출.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-SA-04",
+      "rangeStartUnit": "복소수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H15-SA-12",
+      "rangeEndUnit": "도형의 이동",
+      "rangeEndUnitOrder": 12,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/1mid/23_중앙여고_1학기_중간_고1_기출.js",
+      "school": "중앙여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-08",
+      "rangeEndUnit": "여러 가지 부등식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-08",
+          "rangeEndUnit": "여러 가지 부등식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/1final/23_충무고_1학기_기말_고1_기출.js",
+      "school": "충무고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SA-04",
+      "rangeStartUnit": "복소수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H15-SA-11",
+      "rangeEndUnit": "원의 방정식",
+      "rangeEndUnitOrder": 11,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-11",
+          "rangeEndUnit": "원의 방정식",
+          "rangeEndUnitOrder": 11
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
     },
     {
       "file": "original/high/h1/1mid/23_충무고_1학기_중간_고1_기출.js",
@@ -35732,6 +39511,119 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "original/high/h1/2final/23_한영고_2학기_기말_고1_기출.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-08",
+          "rangeEndUnit": "여러 가지 부등식",
+          "rangeEndUnitOrder": 8
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "original/high/h1/1final/23_한영고_1학기_기말_고1_기출.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SA-08",
+      "rangeStartUnit": "여러 가지 부등식",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H15-SA-12",
+      "rangeEndUnit": "도형의 이동",
+      "rangeEndUnitOrder": 12,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "original/high/h1/2mid/23_한영고_2학기_중간_고1_기출.js",
+      "school": "한영고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-08",
+          "rangeEndUnit": "여러 가지 부등식",
+          "rangeEndUnitOrder": 8
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-07",
+          "rangeEndUnit": "순열",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "original/high/h1/1mid/23_한영고_1학기_중간_고1_기출.js",
       "school": "한영고",
       "topic": "",
@@ -35764,6 +39656,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-04",
+          "rangeEndUnit": "복소수",
+          "rangeEndUnitOrder": 4
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사2.js",
       "school": "강남여고",
       "topic": "",
       "grade": "고1",
@@ -36022,6 +39955,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/23_금당고_2학기_기말_고1_유사.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/23_금당고_2학기_기말_고1_유사3.js",
       "school": "금당고",
       "topic": "",
       "grade": "고1",
@@ -36475,6 +40439,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/23_매산여고_2학기_기말_고1_유사2.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1mid/23_매산여고_1학기_중간_고1_유사.js",
       "school": "매산여고",
       "topic": "",
@@ -36867,6 +40862,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1mid/23_순천고_1학기_중간_고1_유사3.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-08",
+      "rangeEndUnit": "여러 가지 부등식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-08",
+          "rangeEndUnit": "여러 가지 부등식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/1final/23_순천여고_1학기_기말_고1_유사.js",
       "school": "순천여고",
       "topic": "",
@@ -37136,6 +41162,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사2.js",
+      "school": "여수여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2023,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-05",
+      "rangeEndUnit": "이차방정식",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-05",
+          "rangeEndUnit": "이차방정식",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사3.js",
       "school": "여수여고",
       "topic": "",
       "grade": "고1",
@@ -39353,6 +43410,47 @@ window.mainDB = {
       "primaryStandardCourse": "중2 수학"
     },
     {
+      "file": "similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사2.js",
+      "school": "풍덕중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중2 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M2-05",
+      "rangeStartUnit": "도형의 성질",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "M2-05",
+      "rangeEndUnit": "도형의 성질",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "중2 수학",
+          "courseCode": "M2",
+          "rangeStartUnitKey": "M2-05",
+          "rangeStartUnit": "도형의 성질",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "M2-05",
+          "rangeEndUnit": "도형의 성질",
+          "rangeEndUnitOrder": 5
+        },
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중2 수학"
+    },
+    {
       "file": "similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사.js",
       "school": "풍덕중",
       "topic": "",
@@ -39612,6 +43710,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사.js",
+      "school": "향림중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2023,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사2.js",
       "school": "향림중",
       "topic": "",
       "grade": "중3",
@@ -46295,6 +50424,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사2.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/22_강남여고_1학기_기말_고1_유사.js",
       "school": "강남여고",
       "topic": "",
@@ -46358,6 +50518,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_강남여고_2학기_중간_고1_유사.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 24,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-09",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/22_강남여고_2학기_중간_고1_유사2.js",
       "school": "강남여고",
       "topic": "",
       "grade": "고1",
@@ -46522,6 +50723,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/22_금당고_2학기_기말_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/22_금당고_1학기_기말_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -46585,6 +50817,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_금당고_2학기_중간_고1_유사.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/22_금당고_2학기_중간_고1_유사2.js",
       "school": "금당고",
       "topic": "",
       "grade": "고1",
@@ -46739,6 +51002,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/22_매산고_2학기_기말_고1_유사2.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/22_매산고_1학기_기말_고1_유사.js",
       "school": "매산고",
       "topic": "",
@@ -46802,6 +51096,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_매산고_2학기_중간_고1_유사.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/22_매산고_2학기_중간_고1_유사2.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -47049,7 +51374,69 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/1mid/22_매산여고_1학기_중간_고1_유사3.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "공통수학1",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "similar/high/h1/2final/22_복성고_2학기_기말_고1_유사.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-02",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-02",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/22_복성고_2학기_기말_고1_유사2.js",
       "school": "복성고",
       "topic": "",
       "grade": "고1",
@@ -47143,6 +51530,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-04",
+      "rangeEndUnit": "유리함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-04",
+          "rangeEndUnit": "유리함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/22_복성고_2학기_중간_고1_유사2.js",
       "school": "복성고",
       "topic": "",
       "grade": "고1",
@@ -47307,6 +51725,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/22_순천여고_2학기_기말_고1_유사2.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-11",
+          "rangeStartUnit": "원의 방정식",
+          "rangeStartUnitOrder": 11,
+          "rangeEndUnitKey": "H15-SA-11",
+          "rangeEndUnit": "원의 방정식",
+          "rangeEndUnitOrder": 11
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1final/22_순천여고_1학기_기말_고1_유사.js",
       "school": "순천여고",
       "topic": "",
@@ -47370,6 +51829,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-02",
+          "rangeStartUnit": "항등식과 나머지정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H15-SA-02",
+          "rangeEndUnit": "항등식과 나머지정리",
+          "rangeEndUnitOrder": 2
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/22_순천여고_2학기_중간_고1_유사2.js",
       "school": "순천여고",
       "topic": "",
       "grade": "고1",
@@ -47626,6 +52126,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/22_제일고_2학기_기말_고1_유사2.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-03",
+          "rangeStartUnit": "인수분해",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SA-04",
+          "rangeEndUnit": "복소수",
+          "rangeEndUnitOrder": 4
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1mid/22_제일고_1학기_중간_고1_유사.js",
       "school": "제일고",
       "topic": "",
@@ -47770,7 +52311,79 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2mid/22_제일고_2학기_중간_고1_유사2.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-12",
+          "rangeStartUnit": "도형의 이동",
+          "rangeStartUnitOrder": 12,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/2final/22_팔마고_2학기_기말_고1_유사.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/22_팔마고_2학기_기말_고1_유사2.js",
       "school": "팔마고",
       "topic": "",
       "grade": "고1",
@@ -47864,6 +52477,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_팔마고_2학기_중간_고1_유사.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/22_팔마고_2학기_중간_고1_유사2.js",
       "school": "팔마고",
       "topic": "",
       "grade": "고1",
@@ -48018,6 +52662,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/22_효천고_2학기_기말_고1_유사2.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/22_효천고_1학기_기말_고1_유사.js",
       "school": "효천고",
       "topic": "",
@@ -48101,6 +52776,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/22_효천고_2학기_중간_고1_유사.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2022,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-12",
+          "rangeStartUnit": "도형의 이동",
+          "rangeStartUnitOrder": 12,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/22_효천고_2학기_중간_고1_유사2.js",
       "school": "효천고",
       "topic": "",
       "grade": "고1",
@@ -49391,6 +54107,47 @@ window.mainDB = {
       "primaryStandardCourse": "중2 수학"
     },
     {
+      "file": "similar/middle/m3/2final/22_매산중_2학기_기말_중3_유사2.js",
+      "school": "매산중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중2 수학",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "M2-05",
+      "rangeStartUnit": "도형의 성질",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "M2-05",
+      "rangeEndUnit": "도형의 성질",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "중2 수학",
+          "courseCode": "M2",
+          "rangeStartUnitKey": "M2-05",
+          "rangeStartUnit": "도형의 성질",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "M2-05",
+          "rangeEndUnit": "도형의 성질",
+          "rangeEndUnitOrder": 5
+        },
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-05",
+          "rangeStartUnit": "삼각비",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "M3-06",
+          "rangeEndUnit": "원의 성질",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "중2 수학"
+    },
+    {
       "file": "similar/middle/m3/1final/22_매산중_1학기_기말_중3_유사.js",
       "school": "매산중",
       "topic": "",
@@ -49670,6 +54427,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/2final/22_신흥중_2학기_기말_중3_유사2.js",
+      "school": "신흥중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/1mid/22_신흥중_1학기_중간_중3_유사.js",
       "school": "신흥중",
       "topic": "",
@@ -49919,6 +54707,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사.js",
+      "school": "연향중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사2.js",
       "school": "연향중",
       "topic": "",
       "grade": "중3",
@@ -50486,6 +55305,37 @@ window.mainDB = {
       "primaryStandardCourse": "중3 수학"
     },
     {
+      "file": "similar/middle/m3/2final/22_팔마중_2학기_기말_중3_유사2.js",
+      "school": "팔마중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
       "file": "similar/middle/m3/1mid/22_팔마중_1학기_중간_중3_유사.js",
       "school": "팔마중",
       "topic": "",
@@ -50735,6 +55585,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사.js",
+      "school": "풍덕중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2022,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "M3-06",
+      "rangeStartUnit": "원의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M3-07",
+      "rangeEndUnit": "통계",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-06",
+          "rangeStartUnit": "원의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M3-07",
+          "rangeEndUnit": "통계",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사2.js",
       "school": "풍덕중",
       "topic": "",
       "grade": "중3",
@@ -55154,6 +60035,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/21_강남여고_2학기_기말_고1_유사2.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 29,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/21_강남여고_1학기_기말_고1_유사.js",
       "school": "강남여고",
       "topic": "",
@@ -55217,6 +60129,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 26,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/21_강남여고_2학기_중간_고1_유사2.js",
       "school": "강남여고",
       "topic": "",
       "grade": "고1",
@@ -55443,6 +60386,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/21_금당고_2학기_기말_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-07",
+          "rangeEndUnit": "여러 가지 방정식",
+          "rangeEndUnitOrder": 7
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1final/21_금당고_1학기_기말_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -55629,6 +60613,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2mid/21_금당고_2학기_중간_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/21_매산고_1학기_기말_고1_유사.js",
       "school": "매산고",
       "topic": "",
@@ -55692,6 +60707,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/21_매산고_2학기_중간_고1_유사.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/21_매산고_2학기_중간_고1_유사2.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -55939,7 +60985,69 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사3.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-07",
+      "rangeEndUnit": "여러 가지 방정식",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-07",
+          "rangeEndUnit": "여러 가지 방정식",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/2final/21_복성고_2학기_기말_고1_유사.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-07",
+      "rangeEndUnit": "순열",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-07",
+          "rangeEndUnit": "순열",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/21_복성고_2학기_기말_고1_유사2.js",
       "school": "복성고",
       "topic": "",
       "grade": "고1",
@@ -56073,6 +61181,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2mid/21_복성고_2학기_중간_고1_유사2.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-10",
+          "rangeStartUnit": "직선의 방정식",
+          "rangeStartUnitOrder": 10,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사.js",
       "school": "복성고",
       "topic": "",
@@ -56166,7 +61315,69 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사4.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-09",
+      "rangeEndUnit": "평면좌표",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-09",
+          "rangeEndUnit": "평면좌표",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/2final/21_순천고_2학기_기말_고1_유사.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/21_순천고_2학기_기말_고1_유사2.js",
       "school": "순천고",
       "topic": "",
       "grade": "고1",
@@ -56260,6 +61471,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/21_순천고_2학기_중간_고1_유사.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-10",
+          "rangeStartUnit": "직선의 방정식",
+          "rangeStartUnitOrder": 10,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/21_순천고_2학기_중간_고1_유사2.js",
       "school": "순천고",
       "topic": "",
       "grade": "고1",
@@ -56434,6 +61686,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/21_제일고_2학기_기말_고1_유사2.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-09",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1final/21_제일고_1학기_기말_고1_유사.js",
       "school": "제일고",
       "topic": "",
@@ -56497,6 +61790,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/21_제일고_2학기_중간_고1_유사.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-11",
+          "rangeStartUnit": "원의 방정식",
+          "rangeStartUnitOrder": 11,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/21_제일고_2학기_중간_고1_유사2.js",
       "school": "제일고",
       "topic": "",
       "grade": "고1",
@@ -56661,6 +61995,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/21_팔마고_2학기_기말_고1_유사2.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/21_팔마고_1학기_기말_고1_유사.js",
       "school": "팔마고",
       "topic": "",
@@ -56724,6 +62089,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/21_팔마고_2학기_중간_고1_유사.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/21_팔마고_2학기_중간_고1_유사2.js",
       "school": "팔마고",
       "topic": "",
       "grade": "고1",
@@ -56888,6 +62284,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/21_효천고_2학기_기말_고1_유사2.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-12",
+          "rangeStartUnit": "도형의 이동",
+          "rangeStartUnitOrder": 12,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1final/21_효천고_1학기_기말_고1_유사.js",
       "school": "효천고",
       "topic": "",
@@ -56951,6 +62388,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2021,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-10",
+          "rangeStartUnit": "직선의 방정식",
+          "rangeStartUnitOrder": 10,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/21_효천고_2학기_중간_고1_유사2.js",
       "school": "효천고",
       "topic": "",
       "grade": "고1",
@@ -64944,6 +70422,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2mid/20_금당고_2학기_중간_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-12",
+          "rangeStartUnit": "도형의 이동",
+          "rangeStartUnitOrder": 12,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -65006,7 +70525,69 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사3.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-08",
+      "rangeEndUnit": "여러 가지 부등식",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-08",
+          "rangeEndUnit": "여러 가지 부등식",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/2final/20_매산고_2학기_기말_고1_유사.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/20_매산고_2학기_기말_고1_유사2.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -65100,6 +70681,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/20_매산고_2학기_중간_고1_유사.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 20,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/20_매산고_2학기_중간_고1_유사2.js",
       "school": "매산고",
       "topic": "",
       "grade": "고1",
@@ -65254,6 +70866,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/20_매산여고_2학기_기말_고1_유사2.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-07",
+      "rangeEndUnit": "순열",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-07",
+          "rangeEndUnit": "순열",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/20_매산여고_1학기_기말_고1_유사.js",
       "school": "매산여고",
       "topic": "",
@@ -65317,6 +70960,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/20_매산여고_2학기_중간_고1_유사.js",
+      "school": "매산여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-11",
+          "rangeStartUnit": "원의 방정식",
+          "rangeStartUnitOrder": 11,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/20_매산여고_2학기_중간_고1_유사2.js",
       "school": "매산여고",
       "topic": "",
       "grade": "고1",
@@ -65491,7 +71175,89 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2mid/20_복성고_2학기_중간_고1_유사2.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-10",
+          "rangeStartUnit": "직선의 방정식",
+          "rangeStartUnitOrder": 10,
+          "rangeEndUnitKey": "H15-SA-10",
+          "rangeEndUnit": "직선의 방정식",
+          "rangeEndUnitOrder": 10
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/2mid/20_순천고_2학기_중간_고1_유사.js",
+      "school": "순천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-09",
+          "rangeStartUnit": "평면좌표",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/20_순천고_2학기_중간_고1_유사2.js",
       "school": "순천고",
       "topic": "",
       "grade": "고1",
@@ -65626,6 +71392,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2final/20_순천여고_2학기_기말_고1_유사.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-04",
+          "rangeStartUnit": "복소수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H15-SA-04",
+          "rangeEndUnit": "복소수",
+          "rangeEndUnitOrder": 4
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-07",
+          "rangeEndUnit": "순열",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2final/20_순천여고_2학기_기말_고1_유사2.js",
       "school": "순천여고",
       "topic": "",
       "grade": "고1",
@@ -65852,7 +71659,69 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2mid/20_제일고_2학기_중간_고1_유사2.js",
+      "school": "제일고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/2final/20_효천고_2학기_기말_고1_유사.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2final/20_효천고_2학기_기말_고1_유사2.js",
       "school": "효천고",
       "topic": "",
       "grade": "고1",
@@ -65946,6 +71815,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/20_효천고_2학기_중간_고1_유사.js",
+      "school": "효천고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2020,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/20_효천고_2학기_중간_고1_유사2.js",
       "school": "효천고",
       "topic": "",
       "grade": "고1",
@@ -70862,6 +76762,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/19_강남여고_2학기_기말_고1_유사2.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-07",
+          "rangeEndUnit": "순열",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1final/19_강남여고_1학기_기말_고1_유사.js",
       "school": "강남여고",
       "topic": "",
@@ -71058,6 +76999,47 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h1/2final/19_금당고_2학기_기말_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-11",
+          "rangeStartUnit": "원의 방정식",
+          "rangeStartUnitOrder": 11,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
       "file": "similar/high/h1/1final/19_금당고_1학기_기말_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -71151,6 +77133,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2mid/19_금당고_2학기_중간_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사.js",
       "school": "금당고",
       "topic": "",
@@ -71183,6 +77196,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사2.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "1",
+      "examType": "mid",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SA-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SA-05",
+      "rangeEndUnit": "이차방정식",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SA-05",
+          "rangeEndUnit": "이차방정식",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
+      "file": "similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사3.js",
       "school": "금당고",
       "topic": "",
       "grade": "고1",
@@ -71543,6 +77587,37 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/19_복성고_2학기_중간_고1_유사.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H15-SB-01",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H15-SB-03",
+      "rangeEndUnit": "함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-03",
+          "rangeEndUnit": "함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
+      "file": "similar/high/h1/2mid/19_복성고_2학기_중간_고1_유사2.js",
       "school": "복성고",
       "topic": "",
       "grade": "고1",
@@ -71975,6 +78050,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(하)"
     },
     {
+      "file": "similar/high/h1/2final/19_팔마고_2학기_기말_고1_유사2.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H15-SB-03",
+      "rangeStartUnit": "함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H15-SB-08",
+      "rangeEndUnit": "조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-03",
+          "rangeStartUnit": "함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H15-SB-08",
+          "rangeEndUnit": "조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "수학(하)"
+    },
+    {
       "file": "similar/high/h1/1final/19_팔마고_1학기_기말_고1_유사.js",
       "school": "팔마고",
       "topic": "",
@@ -72038,6 +78144,47 @@ window.mainDB = {
     },
     {
       "file": "similar/high/h1/2mid/19_팔마고_2학기_중간_고1_유사.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "2",
+      "examType": "mid",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "",
+      "rangeStartUnit": "",
+      "rangeStartUnitOrder": 999,
+      "rangeEndUnitKey": "",
+      "rangeEndUnit": "",
+      "rangeEndUnitOrder": 999,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-08",
+          "rangeStartUnit": "여러 가지 부등식",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        },
+        {
+          "standardCourse": "수학(하)",
+          "courseCode": "H15-SB",
+          "rangeStartUnitKey": "H15-SB-01",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H15-SB-02",
+          "rangeEndUnit": "명제",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h1/2mid/19_팔마고_2학기_중간_고1_유사2.js",
       "school": "팔마고",
       "topic": "",
       "grade": "고1",
@@ -74488,6 +80635,37 @@ window.mainDB = {
     },
     {
       "file": "similar/middle/m3/2final/19_왕운중_2학기_기말_중3_유사.js",
+      "school": "왕운중",
+      "topic": "",
+      "grade": "중3",
+      "year": 2019,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중3 수학",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "M3-05",
+      "rangeStartUnit": "삼각비",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "M3-06",
+      "rangeEndUnit": "원의 성질",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "중3 수학",
+          "courseCode": "M3",
+          "rangeStartUnitKey": "M3-05",
+          "rangeStartUnit": "삼각비",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "M3-06",
+          "rangeEndUnit": "원의 성질",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "중3 수학"
+    },
+    {
+      "file": "similar/middle/m3/2final/19_왕운중_2학기_기말_중3_유사2.js",
       "school": "왕운중",
       "topic": "",
       "grade": "중3",
@@ -98488,6 +104666,2790 @@ window.mainDB = {
       "primaryStandardCourse": "대수"
     },
     {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_삼각함수의그래프_P008-011_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말 기출문제집 삼각함수의 그래프 P008-011 유사 21문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_삼각함수의그래프_P012-015_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말 기출문제집 삼각함수의 그래프 P012-015 유사 21문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_삼각함수의그래프_P022-025_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말 기출문제집 실전 문제 1회 P022-025 유사 22문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_등차수열과등비수열_P061-063_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 등차수열과등비수열 P061-063 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-A-06",
+      "rangeStartUnit": "등차수열과 등비수열",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-A-06",
+      "rangeEndUnit": "등차수열과 등비수열",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-06",
+          "rangeStartUnit": "등차수열과 등비수열",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-A-06",
+          "rangeEndUnit": "등차수열과 등비수열",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_등차수열과등비수열_P064-068_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 등차수열과등비수열 P064-068 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-A-06",
+      "rangeStartUnit": "등차수열과 등비수열",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-A-06",
+      "rangeEndUnit": "등차수열과 등비수열",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-06",
+          "rangeStartUnit": "등차수열과 등비수열",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-A-06",
+          "rangeEndUnit": "등차수열과 등비수열",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_등차수열과등비수열_P069-074_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 등차수열과등비수열 P069-074 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-06",
+      "rangeStartUnit": "등차수열과 등비수열",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-A-06",
+      "rangeEndUnit": "등차수열과 등비수열",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-06",
+          "rangeStartUnit": "등차수열과 등비수열",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-A-06",
+          "rangeEndUnit": "등차수열과 등비수열",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_등차수열과등비수열_P075-080_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 등차수열과등비수열 P075-080 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-06",
+      "rangeStartUnit": "등차수열과 등비수열",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-A-06",
+      "rangeEndUnit": "등차수열과 등비수열",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-06",
+          "rangeStartUnit": "등차수열과 등비수열",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-A-06",
+          "rangeEndUnit": "등차수열과 등비수열",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_등차수열과등비수열_P081-085_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 등차수열과등비수열 P081-085 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-06",
+      "rangeStartUnit": "등차수열과 등비수열",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-A-06",
+      "rangeEndUnit": "등차수열과 등비수열",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-06",
+          "rangeStartUnit": "등차수열과 등비수열",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-A-06",
+          "rangeEndUnit": "등차수열과 등비수열",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_등차수열과등비수열_P086-092_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 등차수열과등비수열 P086-092 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 18,
+      "rangeStartUnitKey": "H22-A-06",
+      "rangeStartUnit": "등차수열과 등비수열",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-A-06",
+      "rangeEndUnit": "등차수열과 등비수열",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-06",
+          "rangeStartUnit": "등차수열과 등비수열",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-A-06",
+          "rangeEndUnit": "등차수열과 등비수열",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_사인법칙과코사인법칙_P037-040_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 사인법칙과코사인법칙 P037-040 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-05",
+      "rangeStartUnit": "사인법칙과 코사인법칙",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-A-05",
+      "rangeEndUnit": "사인법칙과 코사인법칙",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-05",
+          "rangeStartUnit": "사인법칙과 코사인법칙",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-A-05",
+          "rangeEndUnit": "사인법칙과 코사인법칙",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_사인법칙과코사인법칙_P041-045_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 사인법칙과코사인법칙 P041-045 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-05",
+      "rangeStartUnit": "사인법칙과 코사인법칙",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-A-05",
+      "rangeEndUnit": "사인법칙과 코사인법칙",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-05",
+          "rangeStartUnit": "사인법칙과 코사인법칙",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-A-05",
+          "rangeEndUnit": "사인법칙과 코사인법칙",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_사인법칙과코사인법칙_P046-051_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 사인법칙과코사인법칙 P046-051 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-05",
+      "rangeStartUnit": "사인법칙과 코사인법칙",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-A-05",
+      "rangeEndUnit": "사인법칙과 코사인법칙",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-05",
+          "rangeStartUnit": "사인법칙과 코사인법칙",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-A-05",
+          "rangeEndUnit": "사인법칙과 코사인법칙",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_사인법칙과코사인법칙_P052-055_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 사인법칙과코사인법칙 P052-055 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-05",
+      "rangeStartUnit": "사인법칙과 코사인법칙",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-A-05",
+      "rangeEndUnit": "사인법칙과 코사인법칙",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-05",
+          "rangeStartUnit": "사인법칙과 코사인법칙",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-A-05",
+          "rangeEndUnit": "사인법칙과 코사인법칙",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_사인법칙과코사인법칙_P056-058_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 사인법칙과코사인법칙 P056-058 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-A-05",
+      "rangeStartUnit": "사인법칙과 코사인법칙",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-A-05",
+      "rangeEndUnit": "사인법칙과 코사인법칙",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-05",
+          "rangeStartUnit": "사인법칙과 코사인법칙",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-A-05",
+          "rangeEndUnit": "사인법칙과 코사인법칙",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_삼각함수의그래프_P026-029_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 삼각함수의그래프 P026-029 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_삼각함수의그래프_P030-034_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 삼각함수의그래프 P030-034 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수열의합_P095-098_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수열의합 P095-098 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-07",
+      "rangeStartUnit": "수열의 합",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-A-07",
+      "rangeEndUnit": "수열의 합",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-07",
+          "rangeStartUnit": "수열의 합",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-A-07",
+          "rangeEndUnit": "수열의 합",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수열의합_P099-104_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수열의합 P099-104 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-07",
+      "rangeStartUnit": "수열의 합",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-A-07",
+      "rangeEndUnit": "수열의 합",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-07",
+          "rangeStartUnit": "수열의 합",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-A-07",
+          "rangeEndUnit": "수열의 합",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수열의합_P105-109_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수열의합 P105-109 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-07",
+      "rangeStartUnit": "수열의 합",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-A-07",
+      "rangeEndUnit": "수열의 합",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-07",
+          "rangeStartUnit": "수열의 합",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-A-07",
+          "rangeEndUnit": "수열의 합",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수열의합_P110-115_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수열의합 P110-115 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-A-07",
+      "rangeStartUnit": "수열의 합",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-A-07",
+      "rangeEndUnit": "수열의 합",
+      "rangeEndUnitOrder": 7,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-07",
+          "rangeStartUnit": "수열의 합",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-A-07",
+          "rangeEndUnit": "수열의 합",
+          "rangeEndUnitOrder": 7
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수학적귀납법_P116-122_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수학적귀납법 P116-122 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-07",
+      "rangeStartUnit": "수열의 합",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-07",
+          "rangeStartUnit": "수열의 합",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수학적귀납법_P123-127_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수학적귀납법 P123-127 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-08",
+      "rangeStartUnit": "수학적 귀납법",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-08",
+          "rangeStartUnit": "수학적 귀납법",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수학적귀납법_P128-133_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수학적귀납법 P128-133 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-08",
+      "rangeStartUnit": "수학적 귀납법",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-08",
+          "rangeStartUnit": "수학적 귀납법",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_수학적귀납법_P134-139_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 수학적귀납법 P134-139 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-08",
+      "rangeStartUnit": "수학적 귀납법",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-08",
+          "rangeStartUnit": "수학적 귀납법",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_실전모의고사1회_P140-146_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 실전모의고사1회 P140-146 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_실전모의고사2회_P147-151_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 실전모의고사2회 P147-151 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_실전모의고사3회_P152-155_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 실전모의고사3회 P152-155 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_실전모의고사4회_P156-159_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 실전모의고사4회 P156-159 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_1학기말기출_실전모의고사5회_P160-163_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수 1학기말기출 실전모의고사5회 P160-163 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-08",
+      "rangeEndUnit": "수학적 귀납법",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-08",
+          "rangeEndUnit": "수학적 귀납법",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P122-128_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P122-128 유사 24문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P129-133_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P129-133 유사 25문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P134-142_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P134-142 유사 22문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P143-146_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P143-146 유사 21문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P147-154_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P147-154 유사 23문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P155-158_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P155-158 유사 22문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P159-166_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 삼각함수 P159-166 유사 25문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_실전모의고사1회_P168-171_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 실전 모의고사 1회 P168-171 유사 20문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_실전모의고사2회_P172-175_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 실전 모의고사 2회 P172-175 유사 20문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_실전모의고사3회_P176-179_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 실전 모의고사 3회 P176-179 유사 20문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_실전모의고사4회_P180-183_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 실전 모의고사 4회 P180-183 유사 20문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_실전모의고사5회_P184-187_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 대수(상) 실전 모의고사 5회 P184-187 유사 20문항",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그_P027-031_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그_P027-031_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그_P032-035_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그_P032-035_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그_P036-042_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그_P036-042_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그_P043-047_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그_P043-047_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그_지수함수_P048-054_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그_지수함수_P048-054_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-02",
+      "rangeEndUnit": "지수함수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-02",
+          "rangeEndUnit": "지수함수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그함수_P086-089_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그함수_P086-089_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-03",
+      "rangeStartUnit": "로그함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-A-03",
+      "rangeEndUnit": "로그함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-03",
+          "rangeStartUnit": "로그함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-A-03",
+          "rangeEndUnit": "로그함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그함수_P090-093_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그함수_P090-093_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-03",
+      "rangeStartUnit": "로그함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-A-03",
+      "rangeEndUnit": "로그함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-03",
+          "rangeStartUnit": "로그함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-A-03",
+          "rangeEndUnit": "로그함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그함수_P094-102_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그함수_P094-102_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-03",
+      "rangeStartUnit": "로그함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-A-03",
+      "rangeEndUnit": "로그함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-03",
+          "rangeStartUnit": "로그함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-A-03",
+          "rangeEndUnit": "로그함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그함수_P103-107_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그함수_P103-107_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-03",
+      "rangeStartUnit": "로그함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-A-03",
+      "rangeEndUnit": "로그함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-03",
+          "rangeStartUnit": "로그함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-A-03",
+          "rangeEndUnit": "로그함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_로그함수_삼각함수_P108-117_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_로그함수_삼각함수_P108-117_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-03",
+      "rangeStartUnit": "로그함수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-03",
+          "rangeStartUnit": "로그함수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_삼각함수_P118-121_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_삼각함수_P118-121_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-04",
+      "rangeStartUnit": "삼각함수",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-A-04",
+      "rangeEndUnit": "삼각함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-04",
+          "rangeStartUnit": "삼각함수",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-A-04",
+          "rangeEndUnit": "삼각함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수_P007-010_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수_P007-010_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수_P011-015_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수_P011-015_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수_P016-020_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수_P016-020_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수_P021-026_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수_P021-026_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-01",
+      "rangeStartUnit": "지수와 로그",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-A-01",
+      "rangeEndUnit": "지수와 로그",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-01",
+          "rangeStartUnit": "지수와 로그",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-A-01",
+          "rangeEndUnit": "지수와 로그",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수함수_P055-058_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수함수_P055-058_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-A-02",
+      "rangeStartUnit": "지수함수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-A-02",
+      "rangeEndUnit": "지수함수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-02",
+          "rangeStartUnit": "지수함수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-A-02",
+          "rangeEndUnit": "지수함수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수함수_P059-063_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수함수_P059-063_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-A-02",
+      "rangeStartUnit": "지수함수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-A-02",
+      "rangeEndUnit": "지수함수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-02",
+          "rangeStartUnit": "지수함수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-A-02",
+          "rangeEndUnit": "지수함수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수함수_P064-071_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수함수_P064-071_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-A-02",
+      "rangeStartUnit": "지수함수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-A-02",
+      "rangeEndUnit": "지수함수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-02",
+          "rangeStartUnit": "지수함수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-A-02",
+          "rangeEndUnit": "지수함수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수함수_로그함수_P072-076_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수함수_P072-076_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-A-02",
+      "rangeStartUnit": "지수함수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-A-02",
+      "rangeEndUnit": "지수함수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-02",
+          "rangeStartUnit": "지수함수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-A-02",
+          "rangeEndUnit": "지수함수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_대수/백발백중_대수_지수함수_로그함수_P077-085_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_대수_지수함수_로그함수_P077-085_유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "대수",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-A-02",
+      "rangeStartUnit": "지수함수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-A-03",
+      "rangeEndUnit": "로그함수",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "대수",
+          "courseCode": "H22-A",
+          "rangeStartUnitKey": "H22-A-02",
+          "rangeStartUnit": "지수함수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-A-03",
+          "rangeEndUnit": "로그함수",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용1_기출Best1회_P100-102_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용1 기출Best1회 P100-102 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 16,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용1_기출Best2회_P103-105_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용1 기출Best2회 P103-105 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 16,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용1_변형유형서술형_P106-111_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용1 변형유형서술형 P106-111 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용1_수능형기출변형_P120-122_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용1 수능형기출변형 P120-122 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용1_실전문제1회_P112-115_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용1 실전문제1회 P112-115 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용1_실전문제2회_P116-119_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용1 실전문제2회 P116-119 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용2_기출Best1회_P126-129_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용2 기출Best1회 P126-129 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용2_기출Best2회_P130-133_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용2 기출Best2회 P130-133 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용2_변형유형서술형_P134-139_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용2 변형유형서술형 P134-139 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용2_수능형기출변형_P148-152_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용2 수능형기출변형 P148-152 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용2_실전문제1회_P140-143_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용2 실전문제1회 P140-143 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_도함수의활용2_실전문제2회_P144-147_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 도함수의활용2 실전문제2회 P144-147 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_미분계수와도함수_기출Best1회_P068-071_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 미분계수와도함수 기출Best1회 P068-071 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_미분계수와도함수_기출Best2회_P072-075_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 미분계수와도함수 기출Best2회 P072-075 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_미분계수와도함수_변형유형서술형_P076-083_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 미분계수와도함수 변형유형서술형 P076-083 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-04",
+      "rangeEndUnit": "도함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-04",
+          "rangeEndUnit": "도함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_미분계수와도함수_수능형기출변형_P092-096_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 미분계수와도함수 수능형기출변형 P092-096 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-04",
+      "rangeEndUnit": "도함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-04",
+          "rangeEndUnit": "도함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_미분계수와도함수_실전문제1회_P084-087_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 미분계수와도함수 실전문제1회 P084-087 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-04",
+      "rangeEndUnit": "도함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-04",
+          "rangeEndUnit": "도함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_미분계수와도함수_실전문제2회_P088-091_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 미분계수와도함수 실전문제2회 P088-091 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-04",
+      "rangeEndUnit": "도함수",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-04",
+          "rangeEndUnit": "도함수",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_실전모의고사1회_P154-157_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 실전모의고사1회 P154-157 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_실전모의고사2회_P158-161_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 실전모의고사2회 P158-161 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_실전모의고사3회_P162-165_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 실전모의고사3회 P162-165 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_실전모의고사4회_P166-169_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 실전모의고사4회 P166-169 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_실전모의고사5회_P170-173_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 실전모의고사5회 P170-173 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-05",
+      "rangeEndUnit": "도함수의 활용",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-05",
+          "rangeEndUnit": "도함수의 활용",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의극한_기출Best1회_P008-011_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의극한 기출Best1회 P008-011 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-01",
+      "rangeEndUnit": "함수의 극한",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-01",
+          "rangeEndUnit": "함수의 극한",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의극한_기출Best2회_P012-015_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의극한 기출Best2회 P012-015 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-01",
+      "rangeEndUnit": "함수의 극한",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-01",
+          "rangeEndUnit": "함수의 극한",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의극한_변형유형서술형_P016-023_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의극한 변형유형서술형 P016-023 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-01",
+      "rangeEndUnit": "함수의 극한",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-01",
+          "rangeEndUnit": "함수의 극한",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의극한_수능형기출변형_P032-036_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의극한 수능형기출변형 P032-036 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-01",
+      "rangeEndUnit": "함수의 극한",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-01",
+          "rangeEndUnit": "함수의 극한",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의극한_실전문제1회_P024-027_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의극한 실전문제1회 P024-027 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-01",
+      "rangeEndUnit": "함수의 극한",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-01",
+          "rangeEndUnit": "함수의 극한",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의극한_실전문제2회_P028-031_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의극한 실전문제2회 P028-031 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-01",
+      "rangeStartUnit": "함수의 극한",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-M1-01",
+      "rangeEndUnit": "함수의 극한",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-01",
+          "rangeStartUnit": "함수의 극한",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-M1-01",
+          "rangeEndUnit": "함수의 극한",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의연속_기출Best1회_P040-042_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의연속 기출Best1회 P040-042 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 15,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-02",
+      "rangeEndUnit": "함수의 연속",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-02",
+          "rangeEndUnit": "함수의 연속",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의연속_기출Best2회_P043-045_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의연속 기출Best2회 P043-045 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 15,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-02",
+      "rangeEndUnit": "함수의 연속",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-02",
+          "rangeEndUnit": "함수의 연속",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의연속_변형유형서술형_P046-053_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의연속 변형유형서술형 P046-053 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-02",
+      "rangeEndUnit": "함수의 연속",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-02",
+          "rangeEndUnit": "함수의 연속",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의연속_수능형기출변형_P062-064_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의연속 수능형기출변형 P062-064 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-02",
+      "rangeEndUnit": "함수의 연속",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-02",
+          "rangeEndUnit": "함수의 연속",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의연속_실전문제1회_P054-057_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의연속 실전문제1회 P054-057 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-02",
+      "rangeEndUnit": "함수의 연속",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-02",
+          "rangeEndUnit": "함수의 연속",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
+      "file": "textbooks/백발백중_미적분1/백발백중_미적분1_함수의연속_실전문제2회_P058-061_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 미적분Ⅰ 함수의연속 실전문제2회 P058-061 유사",
+      "grade": "고2",
+      "examType": "textbook",
+      "subject": "미적분Ⅰ",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-02",
+      "rangeEndUnit": "함수의 연속",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-02",
+          "rangeEndUnit": "함수의 연속",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "미적분Ⅰ"
+    },
+    {
       "file": "textbooks/비상교육_기하/비상_기하_공간도형_중단원학습점검_고2/비상_기하_공간도형_중단원학습점검_고2.js",
       "school": "비상교육",
       "topic": "비상 기하 공간도형 중단원 학습 점검",
@@ -107304,6 +116266,1862 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학2"
     },
     {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_나머지정리와인수분해_기출Best1회_P034-038_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 나머지정리와인수분해 기출Best1회 P034-038 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-03",
+      "rangeEndUnit": "인수분해",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-03",
+          "rangeEndUnit": "인수분해",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_나머지정리와인수분해_기출Best2회_P039-043_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 나머지정리와인수분해 기출Best2회 P039-043 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-03",
+      "rangeEndUnit": "인수분해",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-03",
+          "rangeEndUnit": "인수분해",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_나머지정리와인수분해_변형유형서술형_P044-049_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 나머지정리와인수분해 변형유형서술형 P044-049 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 12,
+      "rangeStartUnitKey": "H22-C-02",
+      "rangeStartUnit": "항등식과 나머지 정리",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-C-03",
+      "rangeEndUnit": "인수분해",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-02",
+          "rangeStartUnit": "항등식과 나머지 정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-C-03",
+          "rangeEndUnit": "인수분해",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_나머지정리와인수분해_수능형기출변형_P060-064_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 나머지정리와인수분해 수능형기출변형 P060-064 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-02",
+      "rangeEndUnit": "항등식과 나머지 정리",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-02",
+          "rangeEndUnit": "항등식과 나머지 정리",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_나머지정리와인수분해_실전문제1회_P050-054_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 나머지정리와인수분해 실전문제1회 P050-054 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-03",
+      "rangeEndUnit": "인수분해",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-03",
+          "rangeEndUnit": "인수분해",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_나머지정리와인수분해_실전문제2회_P055-059_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 나머지정리와인수분해 실전문제2회 P055-059 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-03",
+      "rangeEndUnit": "인수분해",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-03",
+          "rangeEndUnit": "인수분해",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_다항식의연산_기출Best1회_P008-010_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 다항식의연산 기출Best1회 P008-010 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 15,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-01",
+      "rangeEndUnit": "다항식의 연산",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-01",
+          "rangeEndUnit": "다항식의 연산",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_다항식의연산_기출Best2회_P011-013_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 다항식의연산 기출Best2회 P011-013 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 15,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-01",
+      "rangeEndUnit": "다항식의 연산",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-01",
+          "rangeEndUnit": "다항식의 연산",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_다항식의연산_변형유형서술형_P014-017_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 다항식의연산 변형유형서술형 P014-017 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 8,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-01",
+      "rangeEndUnit": "다항식의 연산",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-01",
+          "rangeEndUnit": "다항식의 연산",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_다항식의연산_수능형기출변형_P026-028_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 다항식의연산 수능형기출변형 P026-028 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-01",
+      "rangeEndUnit": "다항식의 연산",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-01",
+          "rangeEndUnit": "다항식의 연산",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_다항식의연산_실전문제1회_P018-021_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 다항식의연산 실전문제1회 P018-021 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-02",
+      "rangeEndUnit": "항등식과 나머지 정리",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-02",
+          "rangeEndUnit": "항등식과 나머지 정리",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_다항식의연산_실전문제2회_P022-025_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 다항식의연산 실전문제2회 P022-025 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-01",
+      "rangeEndUnit": "다항식의 연산",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-01",
+          "rangeEndUnit": "다항식의 연산",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_복소수_기출Best1회_P068-071_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 복소수 기출Best1회 P068-071 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 17,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-04",
+      "rangeEndUnit": "복소수와 이차방정식",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_복소수_기출Best2회_P072-075_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 복소수 기출Best2회 P072-075 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 17,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-04",
+      "rangeEndUnit": "복소수와 이차방정식",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_복소수_변형유형서술형_P076-081_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 복소수 변형유형서술형 P076-081 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-04",
+      "rangeEndUnit": "복소수와 이차방정식",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_복소수_수능형기출변형_P090-092_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 복소수 수능형기출변형 P090-092 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-04",
+      "rangeEndUnit": "복소수와 이차방정식",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_복소수_실전문제1회_P082-085_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 복소수 실전문제1회 P082-085 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-04",
+      "rangeEndUnit": "복소수와 이차방정식",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_복소수_실전문제2회_P086-089_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 복소수 실전문제2회 P086-089 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-04",
+      "rangeEndUnit": "복소수와 이차방정식",
+      "rangeEndUnitOrder": 4,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-04",
+          "rangeEndUnit": "복소수와 이차방정식",
+          "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_순열_기출Best1회_P046-049_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 순열 기출Best1회 P046-049 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-07",
+      "rangeStartUnit": "합의 법칙과 곱의 법칙",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-07",
+          "rangeStartUnit": "합의 법칙과 곱의 법칙",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_순열_기출Best2회_P050-053_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 순열 기출Best2회 P050-053 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-07",
+      "rangeStartUnit": "합의 법칙과 곱의 법칙",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-07",
+          "rangeStartUnit": "합의 법칙과 곱의 법칙",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_순열_변형유형서술형_P054-059_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 순열 변형유형서술형 P054-059 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-C-07",
+      "rangeStartUnit": "합의 법칙과 곱의 법칙",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-07",
+          "rangeStartUnit": "합의 법칙과 곱의 법칙",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_순열_수능형기출_P068-070_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 순열 수능형기출 P068-070 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-C-07",
+      "rangeStartUnit": "합의 법칙과 곱의 법칙",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-07",
+          "rangeStartUnit": "합의 법칙과 곱의 법칙",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_순열_실전문제1회_P060-063_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 순열 실전문제1회 P060-063 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-07",
+      "rangeStartUnit": "합의 법칙과 곱의 법칙",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-07",
+          "rangeStartUnit": "합의 법칙과 곱의 법칙",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_순열_실전문제2회_P064-067_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 순열 실전문제2회 P064-067 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-07",
+      "rangeStartUnit": "합의 법칙과 곱의 법칙",
+      "rangeStartUnitOrder": 7,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-07",
+          "rangeStartUnit": "합의 법칙과 곱의 법칙",
+          "rangeStartUnitOrder": 7,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사1회_P130-133_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사1회 P130-133 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-06",
+      "rangeStartUnit": "여러 가지 방정식과 부등식",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-06",
+          "rangeStartUnit": "여러 가지 방정식과 부등식",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사1회_P162-165_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사1회 P162-165 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사2회_P134-137_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사2회 P134-137 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-06",
+      "rangeStartUnit": "여러 가지 방정식과 부등식",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-06",
+          "rangeStartUnit": "여러 가지 방정식과 부등식",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사2회_P166-169_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사2회 P166-169 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사3회_P138-141_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사3회 P138-141 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사3회_P170-173_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사3회 P170-173 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사4회_P142-145_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사4회 P142-145 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사4회_P174-177_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사4회 P174-177 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사5회_P146-149_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사5회 P146-149 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_실전모의고사5회_P178-181_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 실전모의고사5회 P178-181 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-01",
+      "rangeStartUnit": "다항식의 연산",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-01",
+          "rangeStartUnit": "다항식의 연산",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지방정식_기출Best1회_P134-137_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지방정식 기출Best1회 P134-137 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지방정식_기출Best2회_P138-141_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지방정식 기출Best2회 P138-141 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지방정식_변형유형서술형_P142-147_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지방정식 변형유형서술형 P142-147 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 12,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지방정식_수능형기출변형_P156-160_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지방정식 수능형기출변형 P156-160 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지방정식_실전문제1회_P148-151_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지방정식 실전문제1회 P148-151 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-04",
+      "rangeStartUnit": "복소수와 이차방정식",
+      "rangeStartUnitOrder": 4,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-04",
+          "rangeStartUnit": "복소수와 이차방정식",
+          "rangeStartUnitOrder": 4,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지방정식_실전문제2회_P152-155_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지방정식 실전문제2회 P152-155 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-02",
+      "rangeStartUnit": "항등식과 나머지 정리",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-02",
+          "rangeStartUnit": "항등식과 나머지 정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지부등식_기출Best1회_P010-014_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지부등식 기출Best1회 P010-014 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지부등식_기출Best2회_P015-019_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지부등식 기출Best2회 P015-019 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지부등식_수능형기출변형_P038-042_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지부등식 수능형기출변형 P038-042 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-C-06",
+      "rangeStartUnit": "여러 가지 방정식과 부등식",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-06",
+          "rangeStartUnit": "여러 가지 방정식과 부등식",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지부등식_실전문제1회_P028-032_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지부등식 실전문제1회 P028-032 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-06",
+      "rangeStartUnit": "여러 가지 방정식과 부등식",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-06",
+          "rangeStartUnit": "여러 가지 방정식과 부등식",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지부등식_실전문제2회_P033-037_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지부등식 실전문제2회 P033-037 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_여러가지부등식_집중공략서술형_P020-027_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 여러가지부등식 집중공략서술형 P020-027 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-06",
+      "rangeEndUnit": "여러 가지 방정식과 부등식",
+      "rangeEndUnitOrder": 6,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-06",
+          "rangeEndUnit": "여러 가지 방정식과 부등식",
+          "rangeEndUnitOrder": 6
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_이차방정식과이차함수_기출Best1회_P098-102_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 이차방정식과이차함수 기출Best1회 P098-102 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_이차방정식과이차함수_기출Best2회_P103-107_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 이차방정식과이차함수 기출Best2회 P103-107 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_이차방정식과이차함수_변형유형서술형_P108-113_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 이차방정식과이차함수 변형유형서술형 P108-113 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_이차방정식과이차함수_수능형기출변형_P124-128_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 이차방정식과이차함수 수능형기출변형 P124-128 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_이차방정식과이차함수_실전문제1회_P114-118_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 이차방정식과이차함수 실전문제1회 P114-118 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-05",
+      "rangeStartUnit": "이차방정식과 이차함수",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-05",
+          "rangeStartUnit": "이차방정식과 이차함수",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_이차방정식과이차함수_실전문제2회_P119-123_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 이차방정식과이차함수 실전문제2회 P119-123 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C-03",
+      "rangeStartUnit": "인수분해",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-C-05",
+      "rangeEndUnit": "이차방정식과 이차함수",
+      "rangeEndUnitOrder": 5,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-03",
+          "rangeStartUnit": "인수분해",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-C-05",
+          "rangeEndUnit": "이차방정식과 이차함수",
+          "rangeEndUnitOrder": 5
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_조합_기출Best1회_P074-077_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 조합 기출Best1회 P074-077 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-08",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-08",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_조합_기출Best2회_P078-081_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 조합 기출Best2회 P078-081 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-08",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-08",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_조합_변형유형서술형_P082-087_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 조합 변형유형서술형 P082-087 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-C-08",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-08",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_조합_수능형기출_P096-098_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 조합 수능형기출 P096-098 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 6,
+      "rangeStartUnitKey": "H22-C-08",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-08",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_조합_실전문제1회_P088-091_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 조합 실전문제1회 P088-091 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-08",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-08",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_조합_실전문제2회_P092-095_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 조합 실전문제2회 P092-095 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-08",
+      "rangeStartUnit": "순열과 조합",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C-08",
+      "rangeEndUnit": "순열과 조합",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-08",
+          "rangeStartUnit": "순열과 조합",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C-08",
+          "rangeEndUnit": "순열과 조합",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_행렬과그연산_기출Best1회_P102-105_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 행렬과그연산 기출Best1회 P102-105 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-09",
+      "rangeStartUnit": "행렬과 그 연산",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-09",
+          "rangeStartUnit": "행렬과 그 연산",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_행렬과그연산_기출Best2회_P106-109_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 행렬과그연산 기출Best2회 P106-109 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C-09",
+      "rangeStartUnit": "행렬과 그 연산",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-09",
+          "rangeStartUnit": "행렬과 그 연산",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_행렬과그연산_변형유형서술형_P110-115_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 행렬과그연산 변형유형서술형 P110-115 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 14,
+      "rangeStartUnitKey": "H22-C-09",
+      "rangeStartUnit": "행렬과 그 연산",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-09",
+          "rangeStartUnit": "행렬과 그 연산",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_행렬과그연산_수능형기출변형_P124-128_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 행렬과그연산 수능형기출변형 P124-128 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 10,
+      "rangeStartUnitKey": "H22-C-09",
+      "rangeStartUnit": "행렬과 그 연산",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-09",
+          "rangeStartUnit": "행렬과 그 연산",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_행렬과그연산_실전문제1회_P116-119_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 행렬과그연산 실전문제1회 P116-119 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-09",
+      "rangeStartUnit": "행렬과 그 연산",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-09",
+          "rangeStartUnit": "행렬과 그 연산",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학1/백발백중_공통수학1_행렬과그연산_실전문제2회_P120-123_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 공통수학1 행렬과그연산 실전문제2회 P120-123 유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학1",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "H22-C-09",
+      "rangeStartUnit": "행렬과 그 연산",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C-09",
+      "rangeEndUnit": "행렬과 그 연산",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학1",
+          "courseCode": "H22-C",
+          "rangeStartUnitKey": "H22-C-09",
+          "rangeStartUnit": "행렬과 그 연산",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C-09",
+          "rangeEndUnit": "행렬과 그 연산",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학1"
+    },
+    {
       "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_P10_Q01_20261019_B001_S1_S2.js",
       "school": "백발백중",
       "topic": "백발백중 공통수학2 10쪽 고1 유사문항 S1·S2",
@@ -108336,6 +119154,383 @@ window.mainDB = {
       "subject": "공통수학2",
       "contentType": "교과서",
       "qCount": 50,
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_무리함수_P114-118_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_무리함수_P114-118_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C2-09",
+      "rangeStartUnit": "무리함수",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-09",
+          "rangeStartUnit": "무리함수",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_무리함수_P119-123_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_무리함수_P119-123_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C2-09",
+      "rangeStartUnit": "무리함수",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-09",
+          "rangeStartUnit": "무리함수",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_무리함수_P124-131_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_무리함수_P124-131_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-C2-09",
+      "rangeStartUnit": "무리함수",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-09",
+          "rangeStartUnit": "무리함수",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_무리함수_P132-136_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_무리함수_P132-136_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C2-09",
+      "rangeStartUnit": "무리함수",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-09",
+          "rangeStartUnit": "무리함수",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_무리함수_P137-144_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_무리함수_P137-144_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-09",
+      "rangeStartUnit": "무리함수",
+      "rangeStartUnitOrder": 9,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-09",
+          "rangeStartUnit": "무리함수",
+          "rangeStartUnitOrder": 9,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_실전모의고사1회_P146-149_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_실전모의고사1회_P146-149_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_실전모의고사2회_P150-153_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_실전모의고사2회_P150-153_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_실전모의고사3회_P154-157_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_실전모의고사3회_P154-157_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_실전모의고사4회_P158-161_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_실전모의고사4회_P158-161_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_실전모의고사5회_P162-165_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_실전모의고사5회_P162-165_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "H22-C2-06",
+      "rangeStartUnit": "명제",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-06",
+          "rangeStartUnit": "명제",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_유리함수_P93-98_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_유리함수_P93-98_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-08",
+      "rangeStartUnit": "유리함수",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C2-08",
+      "rangeEndUnit": "유리함수",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-08",
+          "rangeStartUnit": "유리함수",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C2-08",
+          "rangeEndUnit": "유리함수",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_유리함수_P99-103_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_유리함수_P99-103_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "H22-C2-08",
+      "rangeStartUnit": "유리함수",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C2-08",
+      "rangeEndUnit": "유리함수",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-08",
+          "rangeStartUnit": "유리함수",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C2-08",
+          "rangeEndUnit": "유리함수",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "textbooks/백발백중_공통수학2/백발백중_공통수학2_유리함수_무리함수_P104-113_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중_공통수학2_유리함수_무리함수_P104-113_유사",
+      "grade": "고1",
+      "examType": "textbook",
+      "subject": "공통수학2",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-08",
+      "rangeStartUnit": "유리함수",
+      "rangeStartUnitOrder": 8,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-08",
+          "rangeStartUnit": "유리함수",
+          "rangeStartUnitOrder": 8,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
       "primaryStandardCourse": "공통수학2"
     },
     {
@@ -113476,6 +124671,992 @@ window.mainDB = {
           "rangeEndUnitKey": "M1-03",
           "rangeEndUnit": "문자와 식",
           "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_문자의사용과식_쌍둥이집중공략_P99-103_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 문자의 사용과 식 기출Best 쌍둥이·집중공략 P99-103 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-03",
+      "rangeStartUnit": "문자와 식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-03",
+          "rangeStartUnit": "문자와 식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_문자의사용과식_서술형실전1회_P104-108_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 문자의 사용과 식 서술형·실전문제 1회 P104-108 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "M1-03",
+      "rangeStartUnit": "문자와 식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-03",
+          "rangeStartUnit": "문자와 식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_문자의사용과식_실전2회최다오답_P109-112_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 문자의 사용과 식 실전문제 2회·최다오답 P109-112 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 19,
+      "rangeStartUnitKey": "M1-03",
+      "rangeStartUnit": "문자와 식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-03",
+          "rangeStartUnit": "문자와 식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_소인수분해_기출Best_P8-11_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 소인수분해 기출Best P8-11 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_소인수분해_실전문제_P18-21_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 소인수분해 실전문제 P18-21 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_소인수분해_쌍둥이집중서술_P12-17_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 소인수분해 쌍둥이·집중공략·서술형 P12-17 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_소인수분해최대공약수_P22-29_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 소인수분해·최대공약수 P22-29 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수_기출Best쌍둥이_P48-52_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수 기출Best·쌍둥이 P48-52 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수_마무리_계산기출Best_P63-70_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수 마무리·계산 기출Best P63-70 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수_실전문제1-2회_P59-62_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수 실전문제 1·2회 P59-62 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수_쌍둥이집중서술실전1회_P53-58_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수 쌍둥이·집중공략·서술형·실전1회 P53-58 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수의계산_기출Best쌍둥이_P71-74_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수의 계산 기출Best·쌍둥이 P71-74 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수의계산_실전문제1회_P84-87_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수의 계산 실전문제 1회 P84-87 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수의계산_실전문제2회_P88-91_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수의 계산 실전문제 2회 P88-91 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수의계산_쌍둥이집중서술_P75-83_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수의 계산 쌍둥이·집중공략·서술형 P75-83 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_정수와유리수의계산마무리_문자의사용과식_기출Best_P92-98_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 정수와 유리수의 계산 최다오답·문자의 사용과 식 기출Best P92, P96-98 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_고난도기출_P168-172_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 고난도 기출문제 P168-172 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_고난도기출_P173_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 고난도 기출문제 P173 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 4,
+      "rangeStartUnitKey": "M1-03",
+      "rangeStartUnit": "문자와 식",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-03",
+          "rangeStartUnit": "문자와 식",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_교과서쏙_고난도기출_P163-167_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 교과서 쏙 문제·고난도 기출문제 P163-167 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 21,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사1회_P114-117_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 1회 P114-117 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사2회_P118-121_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 2회 P118-121 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사3회_P122-125_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 3회 P122-125 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사4회_P126-129_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 4회 P126-129 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사5회_P130-133_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 5회 P130-133 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사6회_P134-137_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 6회 P134-137 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_실전모의고사7회_P138-141_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 실전 모의고사 7회 P138-141 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 25,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_족집게마무리80선_P142-145_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 족집게 마무리 80선 P142-145 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_족집게마무리80선_P146-149_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 족집게 마무리 80선 P146-149 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 23,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_족집게마무리80선_P150-153_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 족집게 마무리 80선 P150-153 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 22,
+      "rangeStartUnitKey": "M1-02",
+      "rangeStartUnit": "정수와 유리수",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-02",
+          "rangeStartUnit": "정수와 유리수",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_족집게마무리80선_P154-157_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 족집게 마무리 P154-157 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_족집게마무리서술형_교과서쏙_P158-162_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 중간 족집게 마무리 서술형·교과서 쏙 문제 P158-162 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 20,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-03",
+      "rangeEndUnit": "문자와 식",
+      "rangeEndUnitOrder": 3,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-03",
+          "rangeEndUnit": "문자와 식",
+          "rangeEndUnitOrder": 3
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_최대공약수실전2회_정수와유리수_P41-48_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 최대공약수 실전2회·최다오답 및 정수와 유리수 P41-48 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-02",
+      "rangeEndUnit": "정수와 유리수",
+      "rangeEndUnitOrder": 2,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-02",
+          "rangeEndUnit": "정수와 유리수",
+          "rangeEndUnitOrder": 2
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_최대공약수최소공배수_기출Best_P30-33_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 최대공약수와 최소공배수 기출Best P30-33 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "textbooks/백발백중_중1-1/백발백중_중1-1_최대공약수최소공배수_집중서술실전1회_P34-40_유사.js",
+      "school": "백발백중",
+      "topic": "백발백중 중1-1 최대공약수와 최소공배수 집중공략·서술형·실전1회 P34-40 유사",
+      "grade": "중1",
+      "examType": "textbook",
+      "subject": "중1 수학",
+      "contentType": "교과서",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-01",
+      "rangeStartUnit": "소인수분해",
+      "rangeStartUnitOrder": 1,
+      "rangeEndUnitKey": "M1-01",
+      "rangeEndUnit": "소인수분해",
+      "rangeEndUnitOrder": 1,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-01",
+          "rangeStartUnit": "소인수분해",
+          "rangeStartUnitOrder": 1,
+          "rangeEndUnitKey": "M1-01",
+          "rangeEndUnit": "소인수분해",
+          "rangeEndUnitOrder": 1
         }
       ],
       "primaryStandardCourse": "중1 수학"

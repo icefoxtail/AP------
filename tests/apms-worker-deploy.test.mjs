@@ -173,6 +173,21 @@ const ancestry = new Map([[`${T}>${AFTER}`, true]]);
 const isAncestor = async (a, b) => a === b || ancestry.get(`${a}>${b}`) === true;
 const run = (id, sha, status, conclusion = null, extra = {}) => ({ id, head_sha: sha, head_branch: "main", status, conclusion, created_at: `2026-10-30T00:00:${String(id).padStart(2, "0")}Z`, html_url: `https://x/runs/${id}`, ...extra });
 
+test("evaluateRuns: a verified deployment survives unrelated compare errors, but an error alone never passes", async () => {
+  const deployed = run(2, AFTER, "completed", "success");
+  const stale = run(1, BEFORE, "completed", "success");
+  const seen = [];
+  const check = runs => evaluateRuns({ runs, lastTouch: T, isAncestor: async (a, b) => {
+    seen.push(b);
+    if (b === BEFORE) throw new Error("HTTP 422");
+    return isAncestor(a, b);
+  } });
+  assert.equal((await check([deployed, stale])).run.id, deployed.id);
+  assert.deepEqual(seen, [AFTER]);
+  assert.equal((await check([stale, deployed])).verdict, "pass");
+  await assert.rejects(check([stale]), /HTTP 422/);
+});
+
 test("evaluateRuns: success on the touching commit or a descendant passes; unrelated runs are ignored", async () => {
   assert.equal((await evaluateRuns({ runs: [run(1, T, "completed", "success")], lastTouch: T, isAncestor })).verdict, "pass");
   assert.equal((await evaluateRuns({ runs: [run(1, AFTER, "completed", "success")], lastTouch: T, isAncestor })).verdict, "pass", "a newer deploy contains the change");

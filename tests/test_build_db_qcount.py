@@ -54,6 +54,18 @@ class TextbookSimilarFilenameTests(unittest.TestCase):
 
 
 class BuildDbQCountTests(unittest.TestCase):
+    def test_only_complete_literal_uid_bank_can_refresh_count(self):
+        import json
+        with tempfile.TemporaryDirectory() as temp:
+            p = Path(temp) / "exam.js"
+            a, b = [{"questionUid": "qid_v1_" + c * 64} for c in "ab"]
+            for items, suffix, expected in [
+                ([a, b], "", True), ([a, a], "", False), ([a, {}], "", False),
+                ([a], "", False), ([a, b], "window.questionBank.pop();", False)
+            ]:
+                p.write_text("window.questionBank = " + json.dumps(items) + ";" + suffix, encoding="utf8")
+                self.assertEqual(build_db.has_explicit_question_count(p, 2), expected)
+
     def test_extracts_questions_from_window_exam_data_root_object(self):
         source = '''window.examData = {
   "title": "sample",
