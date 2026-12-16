@@ -1,0 +1,38 @@
+name: Archive Queue Monitor
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+  checks: read
+  pull-requests: read
+concurrency:
+  group: archive-queue-monitor
+  cancel-in-progress: false
+jobs:
+  queue:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ci
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure pressure and inspect transient PR failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_PAGES_RELEASE_RECEIPT_URL: ${{ vars.ARCHIVE_PAGES_RELEASE_RECEIPT_URL }}
+          QUEUE_ENFORCE: ${{ vars.ARCHIVE_QUEUE_ENFORCE }}
+        run: node tools/ci/archive-queue.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-queue-state
+          path: ${{ runner.temp }}/state.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,4 +1,5 @@
 // Run from a trusted checkout, never execute the submitted trees or touch the user's index.
+import { lastState, checkSubmission } from './archive-queue.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -194,6 +195,11 @@ function main() {
     throw Error('Unexpected push destination');
   if (mode==='--plan') {
     console.log(JSON.stringify(prepare(inputs,snapshot()),null,2)); return;
+  }
+  const state = lastState();
+  if (state?.active && checkSubmission(state)) {
+    console.log(JSON.stringify({paused:true,pending:inputs.map(i=>i.branch)}));
+    return;
   }
   const mainSha = api('git/ref/heads/main').object.sha;
   api('git/refs','POST',{ref:'refs/heads/'+lock,sha:mainSha});
