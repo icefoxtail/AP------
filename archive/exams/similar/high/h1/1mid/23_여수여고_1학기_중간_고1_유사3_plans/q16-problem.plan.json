@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-6",
+          "-4",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "6",
+          "4",
+          "-2"
+        ]
+      },
+      {
+        "coefficients": [
+          "-6",
+          "-4",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "0"
+      },
+      {
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "formula": "abs(2x^2-4x-6)",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 1,
+        "y": 8
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "가로축 아래의 부분을 위로 접어 올린 이차함수의 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "가로축 아래의 부분을 위로 접어 올린 이차함수의 그래프이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축 아래의 부분을 위로 접어 올린 이차함수의 그래프이다."
+  ]
+}
