@@ -217,6 +217,27 @@ test('a concurrent recovery cannot invoke a second writer while a registration l
   assert.equal(calls,1);
 });
 
+test('registration continues automatically and reuses the first durable batch after interrupted acknowledgment',async t=>{
+  const f=await fixture(t);
+  await f.publish('batch');
+  const seen=new Set(),writes=[];
+  const hooks={
+    budget:1, groupTargets:job=>job.targets.map((target,i)=>({lane:'changed',since:i,targets:[target]})),
+    lookupGit:async job=>job.targets.every(t=>seen.has(t.questionUid))?mockReadback(job):null,
+    register:async (part,renew)=>{
+      await renew();
+      assert.equal(part.targets.length,1);
+      const id=part.targets[0].questionUid;
+      assert.ok(!seen.has(id));
+      seen.add(id);writes.push(id);
+      if(writes.length===1)throw Error('interrupted');
+    },
+  };
+  await assert.rejects(f.resume(hooks),/interrupted/);
+  assert.equal((await f.resume(hooks)).state,'DONE');
+  assert.deepEqual(writes,[uid('가'),uid('나')]);
+});
+
 test('corrupt and omitted sources, images, approval or an incomplete image audit cannot advance the pointer',async t=>{
   const f=await fixture(t);
   for (const [change,reason] of [

@@ -47,6 +47,8 @@
 
 **공개 범위로 제한하는 방법.** A·B·C 모두 신판이 main에 있어도 B가 구판 유지라면 A와 C의 공개된 UID만 전달한다. `registrationTargets`는 유지·제외 목록을 빼고 원천 경로와 해시·순번·UID·그림 및 검토 근거를 묶는다. 단일 등록기의 선택 목록과 교집합을 취하고 실제 파일이나 UID가 바뀌면 새 판본에서 다시 계산한다. 처리점 이후 변경 중 이번에 처리하지 않는 것은 영속 대기에 보존한다. 같은 규칙을 자동·정시·수동 재개에 적용한다. 기존 CLI는 그대로 두고 격리한 호출만 이 입력을 전달한다.
 
+**자동 재개.** 전환 호스트가 승인 단위별로 묶은 `groupTargets`를 제공하면 [배치 처리기](../../../tools/ci/archive-release/registration.mjs)가 전체 공개 대상과 대조한 뒤 대기 몫을 순환 배분한다. 정적 시험지에서는 전후 순번·UID와 문항 전체 값을 대조해 변경 후보를 좁힌다. 그 밖의 시험지는 기존 판정기의 확인을 거친다. 임대 만료 전과 Git 저장 직전에 현재 작업권을 확인한다. 각 묶음의 원격 저장이 확인돼야 다음 묶음으로 넘어가고, 중단 후에는 이미 저장한 묶음을 재사용한다. 상한을 넘는 단일 승인 묶음은 별도로 표시하고 나머지는 계속 처리한다. 기존 운영 등록기에 이 실행 경로를 자동 연결하지 않는다.
+
 **중1 RPM의 완료 증거.** [#5856](https://github.com/icefoxtail/AP------/pull/5856)에서 신규 2,103개의 격리 실행과 모의 등록 증거로 경량 카탈로그 연결을 검사했다. [등록기 검증](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/archive/tools/meta-foundation/auto-register-merged-source.mjs#L1062-L1086)은 RPM 보존과 소비자 PT/TPL 등을 검사하지만, 실제 공개된 네 단계의 표시까지 보증하지는 않는다. 아래 연결을 **동일 UID·판본마다** 확인한다.
 
 > 원본의 RPM ID·개정·단원 → 실제 영수증의 학생용 해시·ID·L1~L4 → 등록행과 실행 팩의 동일 값 → [카탈로그 적용 지점](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/archive/tools/build-archive2-catalog.mjs#L816-L819)의 `metadataAssignmentEvidence.rpmMetadata` → 실제 공개판의 해당 UID와 네 단계. [표시 조건](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/archive/tools/pending-rpm-hints.mjs#L73-L107)이 맞지 않으면 실패 항목을 분리한다. 표시 성공과 독립 검수 등급·선택 가능 여부는 별개다.

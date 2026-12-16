@@ -136,6 +136,41 @@ export function nextBatch(groups, budget = 300) {
   return { selected: chosen.flatMap(g => g.targets), rest, oversized, continueNow: rest.length > 0 };
 }
 
+// The caller owns the serialized Git writer. Its existing verification, replay,
+// non-forced push and remote fetch all finish before the next batch. On restart
+// the same batches are reconstructed and only missing commits are dispatched.
+export async function drainRegistration({ job, groups, budget, renew, lookupGit, persist }) {
+  const allowed = new Map(job.targets.map(t => [t.questionUid,hashJSON(t)]));
+  if (job.scope !== scopeOf(job) || allowed.size !== job.targets.length) throw Error('INVALID_JOB');
+  for (const group of groups) for (const target of group.targets) {
+    if (allowed.get(target.questionUid) !== hashJSON(target)) throw Error('UNPUBLISHED_TARGET');
+    allowed.delete(target.questionUid);
+  }
+  if (allowed.size) throw Error('INCOMPLETE_BATCH_SCOPE');
+  const blocked = [];
+  let pending = groups, persisted = 0, reused = 0;
+  while (pending.length) {
+    const { selected, rest, oversized } = nextBatch(pending,budget);
+    pending = rest;
+    blocked.push(...oversized);
+    if (!selected.length) break;
+    const part = { id:job.id, source:job.source, targets:selected };
+    part.scope = scopeOf(part);
+    await renew();
+    let result = await lookupGit(structuredClone(part));
+    if (!result) {
+      await renew();
+      await persist(structuredClone(part), renew);
+      await renew();
+      result = await lookupGit(structuredClone(part));
+      if (!result) throw Error('GIT_READBACK_PENDING');
+      persisted += selected.length;
+    } else reused += selected.length;
+    validateRegistration(part, result);
+  }
+  return { persisted, reused, blocked };
+}
+
 // No implicit write or workflow dispatch. The existing serialized writer can stage
 // one verified subset in an isolated checkout and still runs native replay/Consumer checks.
 export async function stageNativeBatch({ root, job, batch, reportPath, write = false }) {

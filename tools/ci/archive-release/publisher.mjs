@@ -4,7 +4,7 @@ import { digest } from '../../lib/archive-public-data.mjs';
 import { FORMAT, openReader, verifyDescriptor } from './reader.mjs';
 import { sha, hashJSON } from './ledger.mjs';
 import { stageSnapshot } from './snapshot.mjs';
-import { registrationTargets, validateRegistration } from './registration.mjs';
+import { registrationTargets, validateRegistration, drainRegistration } from './registration.mjs';
 
 const proofKey = id => 'proofs/' + id + '.json';
 
@@ -109,7 +109,7 @@ export function publisher({ ledger, store, proofs, privateKey, publicKey, app, a
 
   // The student probe must verify UID order, selection and role-specific behavior.
   // Interrupted runs resume from the durable state, never a workflow's exit code.
-  async function resume({ probe, lookupGit, register, compareIndex }) {
+  async function resume({ probe, lookupGit, register, compareIndex, groupTargets, budget = 300 }) {
     let row = await ledger.current();
     const snapshot = await recover(row);
     if (row.state === 'DONE') return row;
@@ -138,7 +138,15 @@ export function publisher({ ledger, store, proofs, privateKey, publicKey, app, a
         let git = await lookupGit(request());
         if (!git) {
           await ledger.renew(token);
-          await register(request(), () => ledger.renew(token));
+          const renew = () => ledger.renew(token);
+          if (groupTargets) {
+            const result = await drainRegistration({ job:request(), groups:await groupTargets(request()),
+              budget, renew, lookupGit, persist:register });
+            if (result.blocked.length) return { ...row, blocked:result.blocked };
+          } else {
+            if (targets.length > budget) throw Error('BATCH_GROUPS_REQUIRED');
+            await register(request(), renew);
+          }
           await ledger.renew(token);
           git = await lookupGit(request());
         }
