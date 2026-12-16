@@ -303,6 +303,27 @@ function verifyMaster(row, master, taxonomy, bindings, conditions) {
     defaultSelectable: L4.defaultSelectable ?? L3.defaultSelectable ?? scope.defaultSelectable,
   } : {};
 }
+// The 2026-12-09 solution repair was registered between the frozen review
+// and the removal of student-facing editorial labels. Verify that intermediate
+// version from its immutable Git object, without rewriting the sealed review.
+function verifyPriorSolution({ row, sourceFile, q, id, meta, contentFingerprint }) {
+  const previousBlob = '55b97b6ff5e6d09714e39d43e8943f36ad29c2e8';
+  if (sourceFile !== 'similar/high/h1/2final/25_팔마고_2학기_기말_고1_유사.js' ||
+      row.sourceOrdinal !== 20 || Number(row.qid) !== 20 ||
+      row.questionUid !== 'qid_v1_ba5e09e788a76847098655adabb4d03f01961023bb25f0ae04aa22ba8e8b3a5f' ||
+      meta.sourceFingerprint !== id.sourceFingerprint ||
+      meta.contentFingerprint !== contentFingerprint ||
+      row.sourceBodyFingerprint !== contentFingerprint) return false;
+  const bytes = execFileSync('git', ['cat-file', 'blob', previousBlob], { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
+  requireAssert(gitBlob(bytes) === previousBlob, 'solution predecessor bytes q20');
+  const prior = loadQuestions(bytes, sourceFile)?.[row.sourceOrdinal - 1];
+  return Boolean(prior && prior.answer === row.independentAnswer &&
+    bodyHash(prior) === contentFingerprint && sourceHash(prior) === id.sourceFingerprint &&
+    normalized({ ...prior, solution: q.solution }) === normalized(q) &&
+    prior.solution.replace(/^\[키포인트\] /, '').replace(/\n정석 풀이:\r?\n/, '\n') === q.solution);
+}
+
+
 export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}) {
   if (!fs.existsSync(ledgerDir)) return { status: 'NO_LEDGER' };
   const files = fs.readdirSync(ledgerDir).filter((x) => x.endsWith('.review.json')).sort();
@@ -390,6 +411,11 @@ export function applyReviewedLegacySimilarLedgers({ prepareSourceLinksFor } = {}
         (receiptFailure || 'reviewed per-item content digest') + ' q' + row.qid);
       requireAssert(q.standardUnitKey === row.standardUnitKey && q.subUnitKey === row.subUnitKey &&
         q.standardUnit === row.standardUnit && q.subUnit === row.subUnit, 'physical canonical unit mismatch q' + row.qid);
+      if (solutionOnlyChange && !sourceBindings.includes(id.sourceFingerprint) &&
+          id.sourceFingerprint !== row.oldSourceFingerprint &&
+          verifyPriorSolution({ row, sourceFile, q, id, meta, contentFingerprint })) {
+        sourceBindings.push(id.sourceFingerprint);
+      }
       requireAssert([meta.sourceFingerprint, row.sourceFingerprint].includes(row.oldSourceFingerprint) ||
         sourceBindings.includes(meta.sourceFingerprint), 'unrecognized prior fingerprint q' + row.qid);
       requireAssert([meta.contentFingerprint, row.sourceBodyFingerprint].includes(row.oldSourceBodyFingerprint) ||
