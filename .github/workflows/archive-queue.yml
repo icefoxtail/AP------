@@ -27,6 +27,7 @@ jobs:
       - name: Measure pressure and inspect transient PR failures
         env:
           GH_TOKEN: ${{ github.token }}
+          ARCHIVE_PAGES_RELEASE_RECEIPT_URL: ${{ vars.ARCHIVE_PAGES_RELEASE_RECEIPT_URL }}
           QUEUE_ENFORCE: ${{ vars.ARCHIVE_QUEUE_ENFORCE }}
         run: node tools/ci/archive-queue.mjs
       - uses: actions/upload-artifact@v4

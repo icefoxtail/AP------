@@ -43,3 +43,8 @@ test('network during setup only, never a code failure, missing evidence, or time
   assert.equal(retryKind(run,[{...job,steps:[{name:'Run tests',conclusion:'failure'}]}],ann),'code-or-unknown');
   assert.equal(retryKind({conclusion:'timed_out'},[],[]),'resource');
 });
+test('receipt read failure or unverified SHA cannot count as published',async()=>{
+  const {releaseStatus}=await import('../tools/ci/archive-queue.mjs');
+  assert.deepEqual(await releaseStatus('x',async()=>({registeredMainSHA:'x'})),{status:'unverified'});
+  assert.deepEqual(await releaseStatus('x',async()=>{throw Error('HTTP 404');}),{status:'unavailable'});
+});

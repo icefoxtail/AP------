@@ -1,3 +1,4 @@
+import {receiptUrl,readLiveReceipt,validateReleaseIdentity} from './archive-pages-live-inputs.mjs';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -114,22 +115,43 @@ function inspectFailures(now,state) {
   return findings;
 }
 
-function main() {
+export async function releaseStatus(main, read = readLiveReceipt) {
+  try {
+    const receipt=await read(receiptUrl({repo,configured:process.env.ARCHIVE_PAGES_RELEASE_RECEIPT_URL || ''}));
+    if (!validateReleaseIdentity(receipt,{requireGate:true})) return {status:'unverified'};
+    const published=receipt.registeredMainSHA;
+    // Non-shipped changes can legitimately leave an older receipt in place.
+    return {published,status:published===main ? 'same-sha' : 'different-sha'};
+  } catch { return {status:'unavailable'}; }
+}
+
+async function main() {
+  const inspect=process.argv[2]==='--inspect';
+  if (!inspect) {
   if (process.env.GITHUB_REPOSITORY!==repo || process.env.GITHUB_REF!=='refs/heads/main' ||
       !['schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)) throw Error('Trusted main only');
-  const previous=lastState();
+  }
+  const previous=inspect ? null : lastState();
   const queued=collect('queued'), pending=collect('pending');
   const now=Date.now();
   const deployments=[...pending.rows,...queued.rows].filter(r=>r.head_branch==='main' && deploy.has(r.name));
   const state=decide({now,previous,queued:queued.total,pending:pending.total,
     deployMinutes:Math.max(0,...deployments.map(r=>elapsed(now,r.created_at))),
-    enforce:process.env.QUEUE_ENFORCE==='true'});
+    enforce:!inspect && process.env.QUEUE_ENFORCE==='true'});
   state.deployments=deployments.map(r=>({id:r.id,sha:r.head_sha,minutes:elapsed(now,r.created_at)}));
-  state.failures=inspectFailures(now,state);
+  if (!inspect) state.failures=inspectFailures(now,state);
   const mainSha=api('git/ref/heads/main').object.sha;
   state.main=mainSha;
+  state.pages=await releaseStatus(mainSha);
+  for (const file of ['archive-pages-release','apms-worker-deploy']) {
+    const newest=api('actions/workflows/'+file+'.yml/runs?branch=main&per_page=1').workflow_runs[0];
+    if (!newest) continue;
+    state[file]={id:newest.id,sha:newest.head_sha,status:newest.status,conclusion:newest.conclusion};
+    if (newest.conclusion==='failure') state.warnings.push(file+' failed');
+  }
+  if (inspect) { console.log(JSON.stringify(state,null,2));return; }
   for (const warning of state.warnings) console.log('::warning::'+warning);
   fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'state.json'),JSON.stringify(state));
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Archive queue\n\n~~~json\n'+JSON.stringify(state,null,2)+'\n~~~\n');
 }
-if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await main();
