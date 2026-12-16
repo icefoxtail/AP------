@@ -180,3 +180,31 @@ test("the same seed gives the same selection whether the catalog is slim or comp
     }
   }
 });
+
+test("catalog string IDs minimize decimal bytes without changing decoded rows", () => {
+  const rows = Array.from({ length: 128 }, (_, i) => ({
+    uid: 'uid-' + i, ordinal: i, flag: i === 0, tags: ['x', 'y'],
+    ...(i >= 110 ? { label: '공통', mirror: '공통', detail: { key: 'nested' } } : {}),
+  }));
+  const packed = lib.packRecords({ indexVersion: 'v' }, rows);
+  assert.equal(packed.encoding, 'column-dictionary-v1');
+  assert.equal(packed.indexVersion, 'v');
+  assert.equal(packed.strings[0], '공통');
+  assert.deepEqual(packed.strings.slice(1), rows.map(row => row.uid));
+  assert.equal(packed.records[0][4], null);
+  assert.deepEqual(core.decodeCatalog(JSON.parse(JSON.stringify(packed))).records, rows);
+  assert.deepEqual(lib.packRecords({ indexVersion: 'v' }, rows), packed);
+  // Compare against first-use IDs with the same dictionary, fields and values.
+  const old = rows.map((row, i) => [[i < 110 ? i : i === 110 ? 110 : i + 1],
+    i, row.flag, row.tags, i < 110 ? null : [111], i < 110 ? null : [111], row.detail ?? null]);
+  const firstUse = rows.map(row => row.uid);
+  firstUse.splice(111, 0, '공통');
+  assert.deepEqual(core.decodeCatalog({ ...packed, strings: firstUse, records: old }).records, rows);
+  assert.ok(JSON.stringify(packed.records).length < JSON.stringify(old).length);
+});
+
+test("v1 reserves a single integer array only at cell level", () => {
+  assert.throws(() => lib.packRecords({}, [{ data: [0] }]), /Ambiguous catalog string reference in data/);
+  const records = [{ data: { group: [0] }, empty: "", zero: 0, tags: ["1"] }];
+  assert.deepEqual(core.decodeCatalog(lib.packRecords({}, records)).records, records);
+});

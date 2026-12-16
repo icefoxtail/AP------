@@ -1000,28 +1000,7 @@ const catalog = {
 const target = path.join(root, "archive/data/archive2-catalog.json");
 // Repeated labels and source paths dominate a full JSON projection. Column packing
 // changes transport only; decodeCatalog restores the exact field names and values.
-const packRecords = (catalogHeader, packRows) => {
-  const columns = [...new Set(packRows.flatMap((record) => Object.keys(record)))];
-  const strings = [],
-    stringIds = new Map();
-  const encode = (value) => {
-    if (typeof value !== "string") return value ?? null;
-    if (!stringIds.has(value)) {
-      stringIds.set(value, strings.length);
-      strings.push(value);
-    }
-    return [stringIds.get(value)];
-  };
-  return {
-    ...catalogHeader,
-    encoding: "column-dictionary-v1",
-    columns,
-    strings,
-    records: packRows.map((record) =>
-      columns.map((column) => encode(record[column])),
-    ),
-  };
-};
+const { packRecords } = catalogEvidence;
 const evidenceTarget = path.join(root, "archive", catalogEvidence.EVIDENCE_PATH);
 const overrideEvidenceDir = path.join(root, "archive/data/meta-foundation/evidence/review-overrides/v1");
 const overrideRecords = fs.existsSync(overrideEvidenceDir)
