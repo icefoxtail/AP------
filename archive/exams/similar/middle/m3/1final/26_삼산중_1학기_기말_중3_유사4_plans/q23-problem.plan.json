@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "2",
+          "-2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      4
+    ],
+    "viewport": [
+      -3,
+      4,
+      -4,
+      15
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1/2",
+        "y": "25/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "3"
+      ],
+      "y": [
+        "12"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "X1",
+          "axis": "x",
+          "value": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "X2",
+          "axis": "x",
+          "value": "3",
+          "unnamed": true
+        },
+        {
+          "id": "Y0",
+          "axis": "y",
+          "value": "12",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 x절편이 -2와 3이고 y절편이 12인 포물선이다.",
+  "accessibilityDescription": "두 x절편이 -2와 3이고 y절편이 12인 포물선이다."
+}
