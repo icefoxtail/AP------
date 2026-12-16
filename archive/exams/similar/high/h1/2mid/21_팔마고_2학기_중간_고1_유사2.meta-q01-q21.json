@@ -1,0 +1,921 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "21_팔마고_2학기_중간_고1_유사2-candidate-v1",
+  "examUid": "21_팔마고_2학기_중간_고1_유사2",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/2mid/21_팔마고_2학기_중간_고1_유사2.js",
+  "expectedSourceBlobSha1": "67eae5b4dfae49ac83f5b555b3882dceaad5eefe",
+  "expectedQuestionCount": 21,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_0318f6f56d7d65a8883a9a97da3e36d34fdafe462dd95025ad2782e0232b25e6",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_OPERATION",
+        "conceptClusterKey": "H15-SB-01-SET_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-091",
+        "problemTypeKey": "PT_SET_OPERATION_LAW",
+        "templateKey": "TPL_OPERATION_LAW_JUDGMENT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "직접 주어진 $A\\subset B$ 대신 $A-B=\\varnothing$으로 조건을 우회 제시하고 항상 참인 등식을 찾도록 전환했다.",
+        "crossConceptKeys": [
+          "CC_SET_CONTAINMENT"
+        ],
+        "conditionKeys": [
+          "COND_DIFF_EMPTY"
+        ],
+        "integrationPattern": "EQUIV_CHECK",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$A-B=\\varnothing$이 $A\\subset B$와 동치임을 파악한다.",
+      "decisiveStep": "$A\\cup B=B$의 양변에 여집합을 취한 $(A\\cup B)^c=B^c$를 고른다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "직접 주어진 $A\\subset B$ 대신 $A-B=\\varnothing$으로 조건을 우회 제시하고 항상 참인 등식을 찾도록 전환했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_72bdd890f40abd89ae077fc7890cae67862aad0c77783c67414e3a47bf0b6323",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-082",
+        "problemTypeKey": "PT_SUBSET_JUDGMENT",
+        "templateKey": "TPL_SUBSET_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$\\{\\varnothing\\}\\in A$와 $\\{\\varnothing\\}\\subset A$의 동시 판별 및 합집합 원소 개수 반례(ㄹ)를 추가해 판별력을 높였다.",
+        "crossConceptKeys": [
+          "CC_DISJOINT_SET"
+        ],
+        "conditionKeys": [
+          "COND_BOGI_VERIFY"
+        ],
+        "integrationPattern": "BOGI_CHECK",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "원소 기호 $\\in$과 부분집합 기호 $\\subset$의 차이를 구분하고 방정식 해집합을 직접 구한다.",
+      "decisiveStep": "ㄹ에서 서로소인 두 공집합 아닌 집합을 반례로 들어 ㄱ, ㄴ, ㄷ만 참임을 가려낸다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$\\{\\varnothing\\}\\in A$와 $\\{\\varnothing\\}\\subset A$의 동시 판별 및 합집합 원소 개수 반례(ㄹ)를 추가해 판별력을 높였다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d721d1620bfc1f1e8755d9cd4b812b6be07110a6cd0414efab82d9b43ba6e1fc",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-085",
+        "problemTypeKey": "PT_SET_INCLUSION",
+        "templateKey": "TPL_INCLUSION_PARAMETER",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 $A\\subset B$ 조건을 $A\\cap B=\\{2, 5\\}$ 교집합 조건으로 바꾸고 목표를 $A\\cup B$ 원소의 합으로 전환했다.",
+        "crossConceptKeys": [
+          "CC_QUADRATIC_ROOT"
+        ],
+        "conditionKeys": [
+          "COND_INTERSECTION_SET"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$5\\in A$가 되는 $a$ 후보를 구한 뒤 각각에 대해 $2\\in B$가 성립하는지 검증한다.",
+      "decisiveStep": "$a=3$일 때 $A\\cup B=\\{1, 2, 4, 5, 6\\}$을 구해 합 $18$을 계산한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 $A\\subset B$ 조건을 $A\\cap B=\\{2, 5\\}$ 교집합 조건으로 바꾸고 목표를 $A\\cup B$ 원소의 합으로 전환했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_207f30dd21cf956db49a58ebc9339086029bcc4ff6cb14b9934b1544b6d5ca5c",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-096",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "주어진 조건을 $P\\cup Q^c=U$로 바꾸고 선지에 부정 조건($\\sim p$, $\\sim q$)의 충분조건 판별을 포함시켰다.",
+        "crossConceptKeys": [
+          "CC_DEMORGAN_LAW"
+        ],
+        "conditionKeys": [
+          "COND_UNION_UNIVERSAL"
+        ],
+        "integrationPattern": "EQUIV_TRANSFORM",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$P\\cup Q^c=U$의 여집합을 취해 $Q\\subset P$를 도출한다.",
+      "decisiveStep": "$Q\\subset P$로부터 $P^c\\subset Q^c$와 $\\sim p\\implies \\sim q$가 항상 참임을 확인한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "주어진 조건을 $P\\cup Q^c=U$로 바꾸고 선지에 부정 조건($\\sim p$, $\\sim q$)의 충분조건 판별을 포함시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_99aef34329980411a1000946490ab9616a6fdf4892e1508c7e21e64936c8b4dc",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-096",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": "TPL_NEC_SUFF_DIRECT_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "기존 '필요충분조건 고르기'에서 '충분조건이지만 필요조건이 아닌 것 고르기'로 목표를 전환하고 조건 쌍을 전면 교체했다.",
+        "crossConceptKeys": [
+          "CC_ABS_INEQUALITY"
+        ],
+        "conditionKeys": [
+          "COND_SUFF_NOT_NEC"
+        ],
+        "integrationPattern": "BOGI_CHECK",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "각 보기에서 $p\\implies q$와 $q\\implies p$의 참·거짓을 모두 판별한다.",
+      "decisiveStep": "필요충분조건인 ㄴ, ㄷ을 제외하고 일방향 함의만 성립하는 ㄱ, ㄹ을 선택한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "기존 '필요충분조건 고르기'에서 '충분조건이지만 필요조건이 아닌 것 고르기'로 목표를 전환하고 조건 쌍을 전면 교체했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_dd86c7b732dbc71ab13f8150b8fe07d4a349c0827d8e5712dbc58584688281b7",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-099",
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "구하는 미지수를 $x$에서 $z$로 바꾸고 목표를 합 $M+m$에서 근과 계수의 곱 $Mm$으로 전환했다.",
+        "crossConceptKeys": [
+          "CC_VIETA_RELATIONS"
+        ],
+        "conditionKeys": [
+          "COND_3VAR_SPHERE_PLANE"
+        ],
+        "integrationPattern": "INEQ_TO_VIETA",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x+2y=9+2z$와 $x^2+y^2=18-z^2$에 코시-슈바르츠 부등식을 적용한다.",
+      "decisiveStep": "$z^2+4z-1\\le 0$의 두 경계 근의 곱을 근과 계수의 관계로 구해 $Mm=-1$을 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "구하는 미지수를 $x$에서 $z$로 바꾸고 목표를 합 $M+m$에서 근과 계수의 곱 $Mm$으로 전환했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_95ef703a765dc336c58609a7bcea61ddf6dd62b51e73bd2c7ec16d7d95150f47",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-100",
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "실수 전체 그래프 판별에서 유한 정의역·공역 $(X\\to Y)$에서의 공역 포함 여부 판별로 구조를 전환했다.",
+        "crossConceptKeys": [
+          "CC_CODOMAIN_RANGE"
+        ],
+        "conditionKeys": [
+          "COND_FINITE_X_TO_Y"
+        ],
+        "integrationPattern": "CHOICE_VERIFY",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "정의역 $X=\\{-1, 0, 1\\}$의 모든 원소를 대입해 함숫값이 $Y$에 들어가는지 확인한다.",
+      "decisiveStep": "④의 $f(-1)=-1\\notin Y$임을 확인해 함수가 아님을 판정한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "실수 전체 그래프 판별에서 유한 정의역·공역 $(X\\to Y)$에서의 공역 포함 여부 판별로 구조를 전환했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_7059412cc51a4059fe1f6450a2f6bca36b782abf66cbe1f7ba964558597ef281",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 $(f\\circ g^{-1})(a)$ 계산에서 $(g^{-1}\\circ f)^{-1}(a)$로 역함수 합성 성질을 적용하도록 발전시켰다.",
+        "crossConceptKeys": [
+          "CC_INVERSE_PROPERTY"
+        ],
+        "conditionKeys": [
+          "COND_INV_COMP_EQ_2"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(g^{-1}\\circ f)^{-1}=f^{-1}\\circ g$로 정리한 뒤 $f^{-1}(g(a))=2$를 $g(a)=f(2)$로 바꾼다.",
+      "decisiveStep": "$f(2)=1$을 $g(a)=-3a+4=1$에 대입해 $a=1$을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 $(f\\circ g^{-1})(a)$ 계산에서 $(g^{-1}\\circ f)^{-1}(a)$로 역함수 합성 성질을 적용하도록 발전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9ded11dc3aab4614c59c373dcae31199a5067731877454085c51191f306f2d29",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-107",
+        "problemTypeKey": "PT_SPECIAL_FUNCTION_PROPERTIES",
+        "templateKey": "TPL_SPECIAL_FUNCTION_DIRECT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "정의역을 $3$원소에서 $4$원소 집합으로 확장하고 합 조건과 대소 조건 (라)를 추가해 추론 단계를 늘렸다.",
+        "crossConceptKeys": [
+          "CC_ONE_TO_ONE_CORR"
+        ],
+        "conditionKeys": [
+          "COND_4ELEM_ORDER"
+        ],
+        "integrationPattern": "DEDUCTION",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "항등함수 $g(3)=3$에서 상수함수 $h(x)=3$과 $f(2)=3$을 먼저 구한다.",
+      "decisiveStep": "$f(1)+f(4)=3$과 $f(1)>f(4)$로 $f(1)=2, f(4)=1, f(3)=4$를 결정해 $7$을 계산한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "정의역을 $3$원소에서 $4$원소 집합으로 확장하고 합 조건과 대소 조건 (라)를 추가해 추론 단계를 늘렸다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_091d7203e7060575d46472a6b61f66746fc5ccc984ff4521485946e14ddb42ac",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_COUNT",
+        "conceptClusterKey": "H15-SB-01-SET_COUNT",
+        "rpmPrimaryRecordId": "H1-RPM-087",
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_OPERATION_CARDINALITY_COMPOSITE",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단순 평행이동 $x+k$를 일차변환 $2x-1$로 바꾸고, 집합 $B$의 합 대신 집합 $A$의 원소 전체를 역추적해 최대 원소를 구하도록 심화했다.",
+        "crossConceptKeys": [
+          "CC_INCLUSION_EXCLUSION"
+        ],
+        "conditionKeys": [
+          "COND_TRANSFORM_2X_1"
+        ],
+        "integrationPattern": "RECONSTRUCT",
+        "sourceQid": "10",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$S(B)=2S(A)-4$와 포함-배제 원리로 $S(A)=18$을 먼저 구한다.",
+      "decisiveStep": "$3, 5\\in A\\cap B$로부터 $\\{2, 3, 5\\}\\subset A$임을 밝히고 나머지 원소 $8$을 찾아 최댓값을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단순 평행이동 $x+k$를 일차변환 $2x-1$로 바꾸고, 집합 $B$의 합 대신 집합 $A$의 원소 전체를 역추적해 최대 원소를 구하도록 심화했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_e8a278ce8366e786a7606cc6046be513cc07d4656abb04028c121f30f543d746",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "conceptClusterKey": "H15-SB-02-NECESSARY_SUFFICIENT",
+        "rpmPrimaryRecordId": "H1-RPM-097",
+        "problemTypeKey": "PT_NEC_SUFF_RELATION",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "구간 중심을 $k$와 $-k$로 대칭 이동시켜 두 구간이 서로 멀어지는 구조에서 $P\\cap Q\\neq\\varnothing$ 정수 $k$를 찾도록 심화했다.",
+        "crossConceptKeys": [
+          "CC_INTERVAL_OVERLAP"
+        ],
+        "conditionKeys": [
+          "COND_FORALL_FALSE"
+        ],
+        "integrationPattern": "NEGATION_BOUND",
+        "sourceQid": "11",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "전칭명제가 거짓이므로 그 부정인 $P\\cap Q\\neq\\varnothing$ 조건으로 바꾼다.",
+      "decisiveStep": "닫힌구간 $[k-3, k+3]$과 열린구간 $(-k-4, -k+4)$가 만날 부등식 $-\\dfrac{7}{2}<k<\\dfrac{7}{2}$를 푼다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "구간 중심을 $k$와 $-k$로 대칭 이동시켜 두 구간이 서로 멀어지는 구조에서 $P\\cap Q\\neq\\varnothing$ 정수 $k$를 찾도록 심화했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_395ccab885daa0813c0192c49ff9b7e513311a42e71606ae7921da4b0181898e",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROOF",
+        "conceptClusterKey": "H15-SB-02-PROOF",
+        "rpmPrimaryRecordId": "H1-RPM-099",
+        "problemTypeKey": "PT_ABSOLUTE_INEQUALITY_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "이미 분리되어 있던 유리식에서 이차/일차 유리식 $\\dfrac{2x^2-4x+8}{x-2}$를 직접 분리 변형하도록 발전시켰다.",
+        "crossConceptKeys": [
+          "CC_RATIONAL_SPLIT"
+        ],
+        "conditionKeys": [
+          "COND_X_GT_2"
+        ],
+        "integrationPattern": "ALGEBRAIC_SPLIT",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "분자 $2x^2-4x+8$을 $2x(x-2)+8$로 정리하여 $2(x-2)+\\dfrac{8}{x-2}+4$ 꼴로 만든다.",
+      "decisiveStep": "산술·기하 평균으로 최솟값 $a=12$와 등호 조건 $b=4$를 구해 $a+b=16$을 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "이미 분리되어 있던 유리식에서 이차/일차 유리식 $\\dfrac{2x^2-4x+8}{x-2}$를 직접 분리 변형하도록 발전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3b3fb101546c81fbc062140d58ec2a01a98964bcd992434237faf0f9739fc2ec",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-104",
+        "problemTypeKey": "PT_INVERSE_VALUE",
+        "templateKey": "TPL_INVERSE_FUNCTION_FORM",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "원본의 그래프 읽기 방식을 복원하되 합성식과 좌표 대응 $(b, d), (b, e)$를 새로 설계한 SVG 그래프를 구현했다.",
+        "crossConceptKeys": [
+          "CC_INVERSE_PROPERTY"
+        ],
+        "conditionKeys": [
+          "COND_GRAPH_READ"
+        ],
+        "integrationPattern": "SIMPLIFY_AND_READ",
+        "sourceQid": "13",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$(f^{-1}\\circ g)^{-1}=g^{-1}\\circ f$를 적용해 식을 $f(g^{-1}(d))$로 간단히 한다.",
+      "decisiveStep": "그래프에서 $g(b)=d \\implies g^{-1}(d)=b$와 $f(b)=e$를 차례로 읽는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "원본의 그래프 읽기 방식을 복원하되 합성식과 좌표 대응 $(b, d), (b, e)$를 새로 설계한 SVG 그래프를 구현했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_e8dd372e95f29588082a64853818cb29fae9f817ba790fec6270599a3a59b81f",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-095",
+        "problemTypeKey": "PT_PROPOSITION_TRANSFORM",
+        "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_CONSTRUCTION",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "양수 제곱근 조건을 음수 경계 부등식($a<-2$)으로 바꾸어 역과 대우 작성 시 부등호 방향 전환을 점검하게 했다.",
+        "crossConceptKeys": [
+          "CC_TRUTH_SET"
+        ],
+        "conditionKeys": [
+          "COND_NEG_INEQ"
+        ],
+        "integrationPattern": "CONVERSE_CONTRA",
+        "sourceQid": "14",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "가정과 결론을 바꾸어 역을, 각각을 부정하여 바꾸어 대우를 만든다.",
+      "decisiveStep": "역에는 반례 $a=3$을 적용해 거짓임을, 대우는 $-2\\le a\\le 2$에서 참임을 확인한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "양수 제곱근 조건을 음수 경계 부등식($a<-2$)으로 바꾸어 역과 대우 작성 시 부등호 방향 전환을 점검하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9c1f963fb4dd1fc0a579eeba6c3532eb5d7001a88d2cc1c6ba1802e995f7e08a",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_COUNT",
+        "conceptClusterKey": "H15-SB-01-SET_COUNT",
+        "rpmPrimaryRecordId": "H1-RPM-087",
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_OPERATION_CARDINALITY_COMPOSITE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "기존의 전원 참여($100\\%$) 조건에 미참여자 $10\\%$ 조건 (라)를 도입해 $n(A\\cup B\\cup C)=0.90n$을 계산하도록 발전시켰다.",
+        "crossConceptKeys": [
+          "CC_INCLUSION_EXCLUSION"
+        ],
+        "conditionKeys": [
+          "COND_NEITHER_10PCT"
+        ],
+        "integrationPattern": "FORMULA_SOLVE",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$n(A\\cup B\\cup C)=0.90n$과 $n(A\\cap B)+n(B\\cap C)+n(C\\cap A)=x+3n(A\\cap B\\cap C)$를 세운다.",
+      "decisiveStep": "포함-배제 공식에서 $x=0.12n=30$을 얻어 $n=250$을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "기존의 전원 참여($100\\%$) 조건에 미참여자 $10\\%$ 조건 (라)를 도입해 $n(A\\cup B\\cup C)=0.90n$을 계산하도록 발전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5dae7f3fb40557f2f39d82da7759660a4460dfe1ca3a479c616048ce082f744b",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_BASIC",
+        "conceptClusterKey": "H15-SB-01-SET_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-080",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "'집합인 것 고르기'에서 '집합이 아닌 것 고르기'로 발문을 반전하고 공집합 판별 선지(④)를 포함시켰다.",
+        "crossConceptKeys": [
+          "CC_EMPTY_SET"
+        ],
+        "conditionKeys": [
+          "COND_AMBIGUOUS_CRITERIA"
+        ],
+        "integrationPattern": "CLASSIFICATION",
+        "sourceQid": "16",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "각 모임에 속하는 대상을 객관적으로 판별할 수 있는지 확인한다.",
+      "decisiveStep": "공집합(④)은 집합임을 짚고 기준이 모호한 ②, ③, ⑥을 선택한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "'집합인 것 고르기'에서 '집합이 아닌 것 고르기'로 발문을 반전하고 공집합 판별 선지(④)를 포함시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_41e4f71d179ca631299613fa069e95cc7864bb9d8d06460720a7c6595bd8e488",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SB-03-FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-100",
+        "problemTypeKey": "PT_FUNCTION_DEFINITION_JUDGMENT",
+        "templateKey": "TPL_FUNCTION_JUDGMENT_MAPPING",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "조건을 $n(X)=2$에서 $n(X)\\ge 2$로 확장하여 $3$원소 부분집합까지 누락 없이 나열하도록 발전시켰다.",
+        "crossConceptKeys": [
+          "CC_FACTOR_THEOREM"
+        ],
+        "conditionKeys": [
+          "COND_N_GE_2"
+        ],
+        "integrationPattern": "POLYNOMIAL_TO_SUBSETS",
+        "sourceQid": "17",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$g(x)-f(x)=0$인 삼차방정식 $x^3-4x^2+x+6=0$을 인수분해하여 해 $-1, 2, 3$을 구한다.",
+      "decisiveStep": "$\\{-1, 2, 3\\}$의 부분집합 중 $n(X)\\ge 2$인 $4$개의 집합을 빠짐없이 쓴다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "조건을 $n(X)=2$에서 $n(X)\\ge 2$로 확장하여 $3$원소 부분집합까지 누락 없이 나열하도록 발전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c83b93432a603d9030f7fa45545cc82865fc2c99209f748ca90fca6c48aa8214",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-INVERSE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-INVERSE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-105",
+        "problemTypeKey": "PT_INVERSE_GRAPH",
+        "templateKey": "TPL_INVERSE_GRAPH_GEOMETRY",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단일 교점 좌표 합에서 두 교점이 생기도록 상수항을 조정해 두 교점 사이의 거리를 구하도록 발전시켰다.",
+        "crossConceptKeys": [
+          "CC_DISTANCE_2PTS"
+        ],
+        "conditionKeys": [
+          "COND_INCREASING_QUAD"
+        ],
+        "integrationPattern": "INTERSECT_AND_DIST",
+        "sourceQid": "18",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x\\ge 2$에서 증가함수이므로 $f(x)=x$를 풀어 두 교점 $(2, 2), (3, 3)$을 찾는다.",
+      "decisiveStep": "두 점 사이의 거리 공식으로 $\\sqrt{2}$를 계산한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단일 교점 좌표 합에서 두 교점이 생기도록 상수항을 조정해 두 교점 사이의 거리를 구하도록 발전시켰다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_584fec7b66a6fba715d37808626a1b082feb218f85dd1831fc9852e0f24b766f",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-01",
+        "subUnitKey": "H15-SB-01-SET_OPERATION",
+        "conceptClusterKey": "H15-SB-01-SET_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-090",
+        "problemTypeKey": "PT_SET_OPERATION_LAW",
+        "templateKey": "TPL_OPERATION_LAW_COMPOSITE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "증명 대상 항등식을 $\\{(A\\cup B^c)\\cap(A\\cup B)\\}\\cap(A\\cap B)^c=A-B$로 전면 교체해 각 단계 법칙을 새로 판별하게 했다.",
+        "crossConceptKeys": [
+          "CC_DEMORGAN_LAW"
+        ],
+        "conditionKeys": [
+          "COND_6_LAW_BLANKS"
+        ],
+        "integrationPattern": "STEP_IDENTIFY",
+        "sourceQid": "19",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "19",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "괄호의 분배, 여집합과 자기 자신의 교집합, 여집합 기호 분배를 단계별로 읽는다.",
+      "decisiveStep": "① 분배법칙, ② 여집합의 성질, ③ 드모르간의 법칙, ④ 분배법칙, ⑤ 여집합의 성질, ⑥ 차집합의 정의를 순서대로 적는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "증명 대상 항등식을 $\\{(A\\cup B^c)\\cap(A\\cup B)\\}\\cap(A\\cap B)^c=A-B$로 전면 교체해 각 단계 법칙을 새로 판별하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_84283c85c85bb0e1a5d5019c4f1a36d0095b4e251276511e3ff82eee01bf8e3f",
+      "sourceOrdinal": 20,
+      "sourceQid": "20",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-02",
+        "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
+        "conceptClusterKey": "H15-SB-02-PROPOSITION_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-094",
+        "problemTypeKey": "PT_CONTRAPOSITIVE_PROOF",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "단일 자연수 $n$에서 두 자연수 $a, b$의 제곱합 $a^2+b^2$ 조건으로 확장해 '적어도 하나' 부정과 경우 나누기를 요구했다.",
+        "crossConceptKeys": [
+          "CC_MODULAR_CASES"
+        ],
+        "conditionKeys": [
+          "COND_AT_LEAST_ONE_NOT_3K"
+        ],
+        "integrationPattern": "CASE_PROOF",
+        "sourceQid": "20",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "20",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "대우 명제 '$a, b$ 중 적어도 하나가 $3$의 배수가 아니면 $a^2+b^2$도 $3$의 배수가 아니다'를 세운다.",
+      "decisiveStep": "$3$의 배수가 아닌 수의 제곱을 $3$으로 나눈 나머지가 $1$임을 이용해 두 경우 모두 $3$의 배수가 아님을 보인다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "단일 자연수 $n$에서 두 자연수 $a, b$의 제곱합 $a^2+b^2$ 조건으로 확장해 '적어도 하나' 부정과 경우 나누기를 요구했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3c6bd1cb76d7bd0842a8b95e845624aa26b5edb777c1ceaf11e59ee98dc1ed6b",
+      "sourceOrdinal": 21,
+      "sourceQid": "21",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(하)",
+        "curriculum": "2015",
+        "courseKey": "수학(하)",
+        "standardUnitKey": "H15-SB-03",
+        "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "conceptClusterKey": "H15-SB-03-COMPOSITE_FUNCTION",
+        "rpmPrimaryRecordId": "H1-RPM-102",
+        "problemTypeKey": "PT_COMPOSITION_EVALUATION",
+        "templateKey": "TPL_COMPOSITION_VALUE_DIRECT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "그래프에서 직접 식을 추출하는 방식을 복원하고, 대칭 삼각형 $f(x)$와 포화 함수 $g(x)$를 합성해 $3$구간 사다리꼴을 만들도록 심화했다.",
+        "crossConceptKeys": [
+          "CC_PIECEWISE_FUNC"
+        ],
+        "conditionKeys": [
+          "COND_BOUNDED_X_AXIS"
+        ],
+        "integrationPattern": "GRAPH_TO_COMPOSITE",
+        "sourceQid": "21",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/2mid/21_팔마고_2학기_중간_고1_기출.js",
+          "sourceQid": "21",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "두 그래프에서 $f(x)$와 $g(x)$의 구간별 일차식을 구한 뒤 $f(x)=2$가 되는 경계 $x=1, 3$을 찾는다.",
+      "decisiveStep": "세 구간 $[0,1], (1,3], (3,4]$에서 구한 사다리꼴의 넓이 $\\dfrac{1}{2}(4+2)\\times 2=6$을 계산한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "그래프에서 직접 식을 추출하는 방식을 복원하고, 대칭 삼각형 $f(x)$와 포화 함수 $g(x)$를 합성해 $3$구간 사다리꼴을 만들도록 심화했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}
