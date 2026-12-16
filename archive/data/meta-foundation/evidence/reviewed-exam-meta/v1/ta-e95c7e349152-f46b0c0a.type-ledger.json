@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "ta-e95c7e349152-f46b0c0a",
+  "sourceArchiveFile": "similar/middle/m1/1mid/AP수학학원_1학기_중간_중1_모의고사_1회.js",
+  "judge": "Codex",
+  "resultSource": {
+    "branch": "work/m1-type-evidence-9cbc40",
+    "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+    "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_06740978942b779994563598344b11f3175db28c11916a3d3907c106860922f4",
+      "sourceOrdinal": 1,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_FINITE_LIST_PRIME_COUNT",
+      "templateKey": "TPL_M1_FINITE_LIST_PRIME_COUNT_CORE",
+      "step": "주어진 목록에서 소수와 합성수를 구별하고 각각의 개수를 세어 뺀다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_6ab543eddf475ff8d6ce8592620a6c635786dcec1c317fc57efadfdab66a2c41",
+      "sourceOrdinal": 11,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_INEQUALITY",
+      "templateKey": "TPL_M1_INEQUALITY_BOUND",
+      "step": "이상과 이하에는 등호를 포함하고 초과와 미만에는 등호를 제외하여 말과 부등호를 대응시킨다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_cf671e44d13d087b1e22b496741da378411d2139a340ac19eb294d01ca418d93",
+      "sourceOrdinal": 19,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_POLYNOMIAL",
+      "templateKey": "TPL_M1_POLYNOMIAL_TERM",
+      "step": "부호를 포함하여 항을 나누고 각 항의 문자 부분과 계수 및 상수항을 구별한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_dc6c92f5a2c44bcc6790ecadb2794119a6f92a68b9f63a408e76e7d07954add6",
+      "sourceOrdinal": 25,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_TRAPEZOID_AREA",
+      "templateKey": "TPL_M1_TRAPEZOID_AREA_CORE",
+      "step": "평행한 두 변의 길이 합에 높이를 곱한 뒤 절반으로 나누어 사다리꼴의 넓이를 구한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-d398e27cffbc-7ac36272",
+  "examUid": "1학기_중간평가_중1_단원평가유사1",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/1mid/1학기_중간평가_중1_단원평가유사1.js",
+  "expectedSourceBlobSha1": "1ccc83c77f3c6d783f0b76c37c4c78d89fb0c566",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-d398e27cffbc-7ac36272.type-ledger.json",
+        "sha256": "7d16ed433692abc775937bb41ed3e4bfe94dd9a1ef143aa1e3f93d3f3a83af64"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_33807974c5d0cc70e7962578a2eb88b4e1d2f65719b8dcc1bee028fe8ec8636b",
+      "sourceOrdinal": 11,
+      "before": {
+        "problemTypeKey": "PT_M1_RATIONAL_CLASS",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_RATIONAL_CLASS",
+        "templateKey": "TPL_M1_RATIONAL_CLASS_SYSTEM"
+      },
+      "rationale": "자연수는 양의 정수이고 정수는 유리수에 포함된다는 사실과 0의 분류를 이용하여 진술을 확인한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "fc6dd5a156ad8dc4ae473b62121afd52c81a4bff26cf80b7b8dee6e4bf76a8f1",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-d398e27cffbc-7ac36272.type-ledger.json",
+          "sha256": "7d16ed433692abc775937bb41ed3e4bfe94dd9a1ef143aa1e3f93d3f3a83af64"
+        }
+      ]
+    }
+  ]
+}

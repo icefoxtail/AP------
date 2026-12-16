@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-0517e7ff8fa5-c5a7d5c0",
+  "examUid": "25_동산중_2학기_중간_중1_수학",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/2mid/25_동산중_2학기_중간_중1_수학.js",
+  "expectedSourceBlobSha1": "b01253533aef9761f25b5bc7967a82dc7b6a2578",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-0517e7ff8fa5-c5a7d5c0.type-ledger.json",
+        "sha256": "1000851b792fb66726fd2e88638e62905d155cd256c5193356a7a200458b40fe"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_cf49e4d1f9459afcd0cbf913119e66ebba1d55f05b21fce5277c7a12b0fe5bc4",
+      "sourceOrdinal": 12,
+      "before": {
+        "problemTypeKey": "PT_M1_RATIONAL_CLASS",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_RATIONAL_CLASS",
+        "templateKey": "TPL_M1_RATIONAL_CLASS_LINE"
+      },
+      "rationale": "알려진 두 수의 차를 눈금 수로 나누어 한 칸의 크기를 구하고 각 점의 위치를 읽는다.",
+      "scope": {
+        "curriculum": "2022",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "12292188f3a557d2db6d68b11f53c6c144ae20f0b0a3211134849959b6458fb0",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-0517e7ff8fa5-c5a7d5c0.type-ledger.json",
+          "sha256": "1000851b792fb66726fd2e88638e62905d155cd256c5193356a7a200458b40fe"
+        }
+      ]
+    }
+  ]
+}

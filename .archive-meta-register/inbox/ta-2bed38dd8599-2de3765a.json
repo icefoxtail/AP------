@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-2bed38dd8599-2de3765a",
+  "examUid": "19_연향중_1학기_기말_중1_유사",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/1final/19_연향중_1학기_기말_중1_유사.js",
+  "expectedSourceBlobSha1": "9a5d62f59db8904faf69fa2cf355e7158ae86e93",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-2bed38dd8599-2de3765a.type-ledger.json",
+        "sha256": "3d9f3e956e9735398c4db87b11379b27707421d39c8c6b8256a1a047d1db78d9"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_028f91af366dec677dfc98dd4df475d29892d476d1bec285e04682e6eb67b34e",
+      "sourceOrdinal": 1,
+      "before": {
+        "problemTypeKey": "PT_M1_POLYNOMIAL",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_POLYNOMIAL",
+        "templateKey": "TPL_M1_POLYNOMIAL_TERM"
+      },
+      "rationale": "부호를 포함하여 항을 나누고 각 항의 문자 부분과 계수 및 상수항을 구별한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "0bde8b5f567651d74f148a8c68ee5393b9deee4ca231e2cbc657fdee9358afa1",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-2bed38dd8599-2de3765a.type-ledger.json",
+          "sha256": "3d9f3e956e9735398c4db87b11379b27707421d39c8c6b8256a1a047d1db78d9"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_87b62018fa79d70113f7e60b7f1d9580412339c8e8b325a8a4bec7a14eff5932",
+      "sourceOrdinal": 2,
+      "before": {
+        "problemTypeKey": "PT_M1_EQUATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_EQUATION",
+        "templateKey": "TPL_M1_EQUATION_DEFINITION"
+      },
+      "rationale": "등호를 사용하여 두 수나 식을 연결한 것만 등식으로 고른다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "a04aad46c4b9d71ff5334ef26319c9a4de9a92354bf1bf2bd3bf16fbc5876129",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-2bed38dd8599-2de3765a.type-ledger.json",
+          "sha256": "3d9f3e956e9735398c4db87b11379b27707421d39c8c6b8256a1a047d1db78d9"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_622304fe83ec89e3fff2df72909fb9421e1ae7a6213ef992d26c5902cc2f9afa",
+      "sourceOrdinal": 3,
+      "before": {
+        "problemTypeKey": "PT_M1_IDENTITY",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_IDENTITY",
+        "templateKey": "TPL_M1_IDENTITY_UNDETERMINED_COEFFICIENT"
+      },
+      "rationale": "항등식 양변에서 일차항의 계수와 상수항을 각각 비교하여 미지의 계수를 정한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "b76d711c66b80c87ce1e2501ed55730895760941a0d19fee86fd53da390c4fef",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-2bed38dd8599-2de3765a.type-ledger.json",
+          "sha256": "3d9f3e956e9735398c4db87b11379b27707421d39c8c6b8256a1a047d1db78d9"
+        }
+      ]
+    }
+  ]
+}

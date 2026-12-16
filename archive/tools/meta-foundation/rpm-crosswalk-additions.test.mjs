@@ -183,3 +183,31 @@ test('mixed-row selection still rejects wrong template parent, inactive keys and
   f.direct.bindingStatus = 'MISSING';
   assert.equal(f.resolve().projectionReasonCode, 'CROSSWALK_COMPATIBILITY_ROW_AMBIGUOUS');
 });
+
+test('a PT-only predecessor permits explicit selection only for the same PT', t => {
+  const f = fixture(t, 'M1-RPM-225');
+  const row = clone(crosswalk.records.find(item => item.id === 'M1-RPM-225-S2P-16C3'));
+  f.rows.push(row); f.bind(row.problemTypeKey);
+  assert.equal(f.resolve().projectionReasonCode, 'CROSSWALK_ROW_SELECTION_PENDING');
+  f.select(row);
+  assert.equal(f.resolve().projectionStatus, 'PROJECTION_REUSE');
+  row.problemTypeKey = 'PT_M1_OTHER';
+  assert.equal(f.resolve().projectionReasonCode, 'CROSSWALK_COMPATIBILITY_ROW_AMBIGUOUS');
+});
+
+test('family binding repair preserves the entire candidate set and requires a bound selection', t => {
+  const f = fixture(t, 'M1-RPM-177');
+  assert.equal(f.original.mappingStatus, 'FAMILY_BINDING_GAP');
+  const row = { ...bindingPromotion(f.original), mappingStatus: 'FAMILY_ACTIVE' };
+  f.rows.push(row); f.bind(row.problemTypeKey);
+  assert.equal(f.resolve().projectionReasonCode, 'CROSSWALK_ROW_SELECTION_PENDING');
+  for (const { templateKey } of row.templateCandidates) {
+    f.select(row, templateKey);
+    assert.equal(f.resolve().projectionStatus, 'PROJECTION_REUSE');
+  }
+  f.select(row, 'UNLISTED');
+  assert.equal(f.resolve().projectionReasonCode, 'CROSSWALK_ROW_SELECTION_PENDING');
+  f.select(row, row.templateCandidates[0].templateKey);
+  row.templateCandidates.pop();
+  assert.equal(f.resolve().projectionReasonCode, 'CROSSWALK_COMPATIBILITY_ROW_AMBIGUOUS');
+});

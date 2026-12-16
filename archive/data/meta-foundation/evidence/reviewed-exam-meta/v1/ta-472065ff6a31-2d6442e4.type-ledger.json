@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "ta-472065ff6a31-2d6442e4",
+  "sourceArchiveFile": "types/middle/m1/중1_1학기_소인수분해_만점유형도전_pro.js",
+  "judge": "Codex",
+  "resultSource": {
+    "branch": "work/m1-type-evidence-9cbc40",
+    "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+    "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_0c778962acca15e379d38d41e86e7f17e9f998f22bf9348ed6ddc74ab1fed9bc",
+      "sourceOrdinal": 3,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_FACTOR_PAIR",
+      "templateKey": "TPL_M1_FACTOR_PAIR_NATURAL",
+      "step": "주어진 곱의 약수쌍을 나열하고 서로소 여부와 합 또는 대소 조건을 확인한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_df10ef2f9343c35713669931eacb2faf1d5d90bb9ef9e2e55379ad1f9c4b2bb9",
+      "sourceOrdinal": 4,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_PRIME",
+      "templateKey": "TPL_M1_PRIME_CONDITION",
+      "step": "범위에 들어가는 소수들을 순서대로 조사한 뒤 개수와 수 사이의 조건을 적용한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_bdd2b98159bbaaf66a6f839ef8bd45cbeb58b63c74ef92445855629ea5b88682",
+      "sourceOrdinal": 5,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_DIVISOR",
+      "templateKey": "TPL_M1_DIVISOR_PARITY",
+      "step": "번호의 약수마다 한 번씩 상태가 바뀌므로 약수의 짝과 제곱수 여부로 최종 상태를 판단한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_243ba8025bd518070f7839d88a467831e87aa8375318504ae4af5f9916439201",
+      "sourceOrdinal": 6,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_PRIME_FACTOR",
+      "templateKey": "TPL_M1_PRIME_FACTOR_RANGE",
+      "step": "허용되는 소인수의 조합을 정하고 그 곱이 주어진 범위에 속하는지 확인한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_15f6fc0da3753b1ddc603752feafac970c01fbf1a4b47e204bced136e45116e7",
+      "sourceOrdinal": 7,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_GCD_LCM",
+      "templateKey": "TPL_M1_GCD_LCM_RATIO",
+      "step": "최대공약수 또는 공통 배수를 문자로 놓고 나머지 인수의 비와 서로소 조건을 이용한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_abd390e3a947e41ad552359192a16aa9bf47b952bd2efe8dfd435eb9044e8f41",
+      "sourceOrdinal": 8,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_GCD_LCM",
+      "templateKey": "TPL_M1_GCD_LCM_COPRIME",
+      "step": "최대공약수가 1인지 확인하고 약수와 배수에 관한 명제는 정의나 반례로 검토한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    },
+    {
+      "questionUid": "qid_v1_2b82855e1516c3c2d176afbd306c2bcc4a61da153014f1400f8faca468502488",
+      "sourceOrdinal": 10,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_GCD_LCM",
+      "templateKey": "TPL_M1_GCD_LCM_COPRIME",
+      "step": "최대공약수가 1인지 확인하고 약수와 배수에 관한 명제는 정의나 반례로 검토한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model"
+    }
+  ]
+}

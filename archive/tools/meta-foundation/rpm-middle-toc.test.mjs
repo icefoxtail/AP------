@@ -197,7 +197,7 @@ test('the four M1 basic/location leaves follow chapter content while retaining t
       'M1-RPM-177': [id, 'M1-RPM-177-ALTERNATE-POSITION-20261113', 'M1-RPM-177-TRANSFER-BENT-20261113', 'M1-RPM-177-TRANSFER-DIRECT-20261113', 'M1-RPM-177-ANGLE-RATIO-20261113'],
       'M1-RPM-184': [id, 'M1-RPM-184-RIGHT-TRAPEZOID-DISTANCE-20261113'],
     }[id] || [id];
-    assert.deepEqual(base.crosswalkRecordIds, expectedCrosswalkIds);
+    assert.deepEqual(base.crosswalkRecordIds, [...expectedCrosswalkIds, id + '-AP-20261216']);
     assert.deepEqual(Toc.refinePath(base.effectivePath).basePath, Toc.normalizePath(row.basePath));
     const record = { originalCurriculum: '2022', sourceGrade: '중1',
       metadataAssignmentEvidence: { rpmMetadata: { rpmCurriculum: '2022', rpmL1: '기본 도형', rpmL2: baseL2, rpmL3: L3, rpmL4: L4 } } };

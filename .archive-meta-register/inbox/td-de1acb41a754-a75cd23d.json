@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "td-de1acb41a754-a75cd23d",
+  "examUid": "중1_1학기_문자와식_만점유형+시험만점_pro",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "types/middle/m1/중1_1학기_문자와식_만점유형+시험만점_pro.js",
+  "expectedSourceBlobSha1": "d00ec3097f00e04d5a126e244ed68067f3e5d9c5",
+  "expectedQuestionCount": 49,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-de1acb41a754-a75cd23d.type-ledger.json",
+        "sha256": "ef79e41f33187aca34bb6b540cfe0b86e4fcdff8a6d6557a41371e65a146c3b5"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_8813541f9946755d6fc5e436de7f3a30c32eca4b0e96a5e52cac6628235181f0",
+      "sourceOrdinal": 24,
+      "before": {
+        "problemTypeKey": "",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_EQUATION",
+        "templateKey": "TPL_M1_EQUATION_CLAIM"
+      },
+      "rationale": "동류항을 모은 뒤 미지수 계수가 0인지에 따라 해가 하나인 방정식과 항등식 또는 해가 없는 등식을 구별한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "b6cfbcfc80e4837ecdbeb64fd66bc6970b118b7d2b32555a69cece9b6a9ef1a3",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-de1acb41a754-a75cd23d.type-ledger.json",
+          "sha256": "ef79e41f33187aca34bb6b540cfe0b86e4fcdff8a6d6557a41371e65a146c3b5"
+        }
+      ]
+    }
+  ]
+}

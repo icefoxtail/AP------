@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "archive-type-direct-judgment-ledger-v1",
+  "requestId": "td-f6e3a6f435b9-fe3c14d9",
+  "sourceArchiveFile": "similar/middle/m1/2mid/23_연향중_2학기_중간_중1_유사2.js",
+  "judge": "Codex",
+  "resultSource": {
+    "branch": "work/m1-type-evidence-9cbc40",
+    "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+    "file": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+  },
+  "rule": "유형(PT/TPL)은 직접 판정 1회를 정본으로 받는다 (docs/agents/metadata.md, 2026-11-17 사용자 결정)",
+  "rows": [
+    {
+      "questionUid": "qid_v1_14b34dec4fd194500b9ca85d59243dea56d3e080b32e520b89f79aa8d23721e0",
+      "sourceOrdinal": 5,
+      "decision": "PICK",
+      "problemTypeKey": "PT_PERPENDICULAR_FOOT_ON_SOLID_EDGE",
+      "templateKey": "TPL_PERPENDICULAR_FOOT_ON_SOLID_EDGE_CORE",
+      "step": "윗면 직사각형의 인접한 두 변 DC와 BC가 수직이므로 두 변의 공통 끝점 C가 수선의 발이다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_680229c99a61c99f865d44f9def4edcc5bd95c4dd456d956f923353f7258717c",
+      "sourceOrdinal": 6,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_SPATIAL_LINE_PLANE_RELATIONS",
+      "templateKey": "TPL_M1_SPATIAL_LINE_PLANE_RELATIONS_SPATIAL_LINE_CLASSIFICATION",
+      "step": "한 평면에 있으면 교차·평행·일치이고 없으면 꼬인 위치이므로 이 네 경우 밖의 용어를 고른다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_ed33123b33d45d62ce68ef129db72d67734dd80ee8af06a73818680c0b4942da",
+      "sourceOrdinal": 14,
+      "decision": "PICK",
+      "problemTypeKey": "PT_TRIANGLE_AREA_FROM_SQUARE_EQUILATERAL_POSITION",
+      "templateKey": "TPL_TRIANGLE_AREA_FROM_SQUARE_EQUILATERAL_POSITION_CORE",
+      "step": "정삼각형의 꼭짓점 E를 BC에 정사영하면 중점이므로 E에서 정사각형의 옆변까지 거리는 한 변의 절반이다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_8529eb0821424a30e870a3d8a04ca30ee8f27e90d32d6d586331d8e17cabdb0e",
+      "sourceOrdinal": 17,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+      "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_ANGLE_SUM",
+      "step": "오목한 세 내각을 360도에서 각각 바깥각을 뺀 값으로 바꾼 뒤 팔각형 내각합과 세 삼각형 내각합에서 같은 항을 소거한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_a36cd7ff2aa2c8ebc436c277c4b2915b42fc127a88f37b00018c93f515f96f86",
+      "sourceOrdinal": 18,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_REGULAR_POLYGON_COMPOSITE_ANGLE",
+      "templateKey": "TPL_M1_REGULAR_POLYGON_COMPOSITE_ANGLE_SHARED_SIDE_EXTENSION_AUDIT",
+      "step": "공유변 양쪽의 정육각형·정오각형 한 외각 60도와 72도를 이용하여 연장선 사이의 둔각을 결정한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_5315661bc893eaf856e7b279e357a28cf975f1d62efcbd89c8d8de0e36c13193",
+      "sourceOrdinal": 19,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_GROUP_PAIR_COUNT",
+      "templateKey": "TPL_M1_GROUP_PAIR_COUNT_DISTINCT",
+      "step": "서로 다른 두 집단을 한 번씩만 짝짓고 두 집단 인원수의 곱을 모든 집단 쌍에 걸쳐 더한다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    },
+    {
+      "questionUid": "qid_v1_093967330a81d562671e8b838c8f66fbe39fb8851101cbf2a073dc86145d2036",
+      "sourceOrdinal": 24,
+      "decision": "PICK",
+      "problemTypeKey": "PT_M1_TRIANGLE_ANGLE_CHASE",
+      "templateKey": "TPL_M1_TRIANGLE_ANGLE_CHASE_EXTERIOR_ANGLE_EQUATION",
+      "step": "삼각형의 외각이 이웃하지 않은 두 내각의 합이므로 4x+40=75-x+65를 푼다.",
+      "note": null,
+      "figure": null,
+      "check": null,
+      "resultFile": "docs/plans/archive-one-route-upgrade/type-results-mone/picks.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-82d36ae72991-e038f6f8",
+  "examUid": "AP수학학원_1학기_기말_중1_모의고사_4회",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/1final/AP수학학원_1학기_기말_중1_모의고사_4회.js",
+  "expectedSourceBlobSha1": "09c378db0b52fe61d444cf85bc196fbf80268204",
+  "expectedQuestionCount": 25,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-82d36ae72991-e038f6f8.type-ledger.json",
+        "sha256": "e9dcf69eab1bf41e16f5ff1a72eddc7da0a01ad3976ccbd65bd75a96b753df9e"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_92910f5f81a5f1de1aa21a9b6735cf5144511375225e962356dc29fba24b0804",
+      "sourceOrdinal": 14,
+      "before": {
+        "problemTypeKey": "PT_COORDINATE_POINT_READING",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_COORDINATE_POINT_READING",
+        "templateKey": "TPL_COORDINATE_POINT_READING_REFLECTION"
+      },
+      "rationale": "x축에 대칭인 점은 x좌표를 그대로 두고 y좌표의 부호만 바꾼다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "43b4b3ecda2f1396a2e9cf7934a669e6eb607a2560efa1618a36c2e5267734bd",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-82d36ae72991-e038f6f8.type-ledger.json",
+          "sha256": "e9dcf69eab1bf41e16f5ff1a72eddc7da0a01ad3976ccbd65bd75a96b753df9e"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_f8f93773ec4f12d3bbfb8c2dbbfd51a4f2146724b54702133a5c36b5f6236c8c",
+      "sourceOrdinal": 17,
+      "before": {
+        "problemTypeKey": "PT_M1_PROPORTION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_PROPORTION",
+        "templateKey": "TPL_M1_PROPORTION_GRAPH"
+      },
+      "rationale": "비례상수의 부호와 절댓값으로 원점을 지나는 직선의 방향과 기울어진 정도를 판단한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "03f17e69434b0a92d098a833ce6965d5914ec3e07e7fe034146774c10baf765c",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-82d36ae72991-e038f6f8.type-ledger.json",
+          "sha256": "e9dcf69eab1bf41e16f5ff1a72eddc7da0a01ad3976ccbd65bd75a96b753df9e"
+        }
+      ]
+    }
+  ]
+}

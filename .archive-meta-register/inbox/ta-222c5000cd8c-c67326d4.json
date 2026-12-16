@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "ta-222c5000cd8c-c67326d4",
+  "examUid": "24_향림중_2학기_기말_중1_기출",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "original/middle/m1/2final/24_향림중_2학기_기말_중1_기출.js",
+  "expectedSourceBlobSha1": "61be048bb3ab4cc1e93276b0312290cd2463c3f5",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "06984b71a84b8273ee781cdba8d7d05e83423562",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/tplpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.type-ledger.json",
+        "sha256": "0c12dd78b1669b099ea683d6dcacf6b08d0abd252a2bd49bed264515fcada11f"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_f43fdbc345727da7e652fe8c6e6d5028139b242bf900e8101f4c17dea6f0e6d8",
+      "sourceOrdinal": 5,
+      "before": {
+        "problemTypeKey": "PT_M1_FREQUENCY",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_FREQUENCY",
+        "templateKey": "TPL_M1_FREQUENCY_CLASS"
+      },
+      "rationale": "계급의 양 끝값과 계급값 및 계급의 크기 사이의 관계를 이용하여 구간을 확인한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "003fa46b843d0693f396eb2ed3f1a94b236cd03ec54978c5493071e276d8c9a6",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.type-ledger.json",
+          "sha256": "0c12dd78b1669b099ea683d6dcacf6b08d0abd252a2bd49bed264515fcada11f"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_9302bfe613752a27d0d9996e8edbb06a7a5030c530ff2b9a42bb00f4cdbcfba3",
+      "sourceOrdinal": 15,
+      "before": {
+        "problemTypeKey": "PT_M1_CIRCLE_MEASURE",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_CIRCLE_MEASURE",
+        "templateKey": "TPL_M1_CIRCLE_MEASURE_ARC_PATH"
+      },
+      "rationale": "중심각에 해당하는 호의 길이와 직선 구간의 길이를 합하여 이동 거리를 구한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "c9a0bee7ffa9b88ab62ff0ec0c64b65cccd497e8d86bd6268440df6d50db3617",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.type-ledger.json",
+          "sha256": "0c12dd78b1669b099ea683d6dcacf6b08d0abd252a2bd49bed264515fcada11f"
+        }
+      ]
+    },
+    {
+      "questionUid": "qid_v1_9194f2667ed473c402677062a770c695c172fb4b15542a27a6f981b00539bb27",
+      "sourceOrdinal": 24,
+      "before": {
+        "problemTypeKey": "PT_M1_STEM_LEAF",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_STEM_LEAF",
+        "templateKey": "TPL_M1_STEM_LEAF_READ"
+      },
+      "rationale": "줄기와 잎의 자릿값을 합쳐 자료를 복원하고 조건에 맞는 잎을 센다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "21c90fa1441aa27d1ccddc38ee7344c4a760d312a29f2e3772824e8bcb48e698",
+      "templateOnly": true,
+      "templateGrade": "draft_single_model",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/ta-222c5000cd8c-c67326d4.type-ledger.json",
+          "sha256": "0c12dd78b1669b099ea683d6dcacf6b08d0abd252a2bd49bed264515fcada11f"
+        }
+      ]
+    }
+  ]
+}

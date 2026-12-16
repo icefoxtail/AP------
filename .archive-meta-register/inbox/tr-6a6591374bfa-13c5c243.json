@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "tr-6a6591374bfa-13c5c243",
+  "examUid": "23_금당중_2학기_중간_중1_유사2",
+  "scope": "PARTIAL_UIDS",
+  "fieldScope": "TYPE_ONLY",
+  "sourceArchiveFile": "similar/middle/m1/2mid/23_금당중_2학기_중간_중1_유사2.js",
+  "expectedSourceBlobSha1": "52e336bc1338e055cdce475e4de37cfc531605ba",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "DIRECT_JUDGMENT",
+    "metadataReviewed": true,
+    "reviewPassCount": 1,
+    "approvedBy": "Codex 직접 판정 2026-12-16",
+    "judge": "Codex",
+    "decisionRef": {
+      "document": "docs/agents/metadata.md",
+      "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+    },
+    "resultSource": {
+      "branch": "work/m1-type-evidence-9cbc40",
+      "commit": "f10fd633326963b47041752cfa40ba9a0ba8fa4d",
+      "file": "docs/plans/archive-one-route-upgrade/type-results-mone/draftpicks.jsonl"
+    },
+    "evidenceRefs": [
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-6a6591374bfa-13c5c243.type-ledger.json",
+        "sha256": "47dfc2d2e595e748fa9f7197eb245e12e666a5aac668f46cc2c952e57f557e32"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_2b587858441a00806a9026ab880bd5c54f57e956d44b628dcaebd67f3a509b9c",
+      "sourceOrdinal": 6,
+      "before": {
+        "problemTypeKey": "PT_M1_CONTEXT_GRAPH_INTERPRETATION",
+        "templateKey": ""
+      },
+      "after": {
+        "problemTypeKey": "PT_M1_CONTEXT_GRAPH_INTERPRETATION",
+        "templateKey": "TPL_M1_CONTEXT_GRAPH_INTERPRETATION_DISTANCE_TIME_FACT_AUDIT"
+      },
+      "rationale": "같은 시각 두 거리의 차가 양수에서 음수로 바뀌는 구간을 찾아 만나는 시점을 판단한다.",
+      "scope": {
+        "curriculum": "2015",
+        "standardCourse": "중1 수학"
+      },
+      "textBindingFingerprint": "3888e91979ff5646b632024c5ec989d42b2d92b148bb2a65dbcdef88f3f6b02b",
+      "evidenceRefs": [
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/tr-6a6591374bfa-13c5c243.type-ledger.json",
+          "sha256": "47dfc2d2e595e748fa9f7197eb245e12e666a5aac668f46cc2c952e57f557e32"
+        }
+      ]
+    }
+  ]
+}

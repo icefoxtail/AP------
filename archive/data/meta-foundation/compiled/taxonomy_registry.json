@@ -28,7 +28,7 @@
     },
     {
       "packId": "PROBABILITY_STATISTICS",
-      "version": "1.0.16"
+      "version": "1.0.17"
     },
     {
       "packId": "MIDDLE_GEOMETRY",
@@ -36,7 +36,7 @@
     },
     {
       "packId": "MIDDLE1",
-      "version": "1.0.21"
+      "version": "1.0.22"
     },
     {
       "packId": "H1_FOUNDATION",
@@ -71,8 +71,8 @@
       "version": "1.0.18"
     }
   ],
-  "problemTypeCount": 535,
-  "templateCount": 1564,
+  "problemTypeCount": 537,
+  "templateCount": 1682,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -11509,6 +11509,43 @@
           }
         }
       ]
+    },
+    {
+      "problemTypeKey": "PT_M1_COMMON_DIVISOR_MULTIPLE_SELECTION",
+      "canonicalLabelKo": "조건에 맞는 공약수와 공배수",
+      "definition": "분배, 나머지, 주기 관계를 공약수 또는 공배수 조건으로 바꿔 범위와 추가 조건에 맞는 수를 찾는다.",
+      "aliases": [],
+      "sourceUnit": "M1-01",
+      "supportingItemCount": 12,
+      "supportingQuestionUids": [
+        "qid_v1_3552e8fb1604028f3cf70a14045d05134e115836d6ebf1c869bef836f5a02039",
+        "qid_v1_b5550943303be1b16e84f9d2c25e9eeecba2799fb884d8893e61a5b3bfc676a7",
+        "qid_v1_1d659d1abe515fea74be18da425868a4a25d31de1135759f13411af47fedf8af",
+        "qid_v1_5086708ea17469c153c37d36584fe83d489ebf2088c143222ed9a77ef51cac10",
+        "qid_v1_25404cd225a4b2d26f576916744225b068b770f9e01e34a4f8ee7ba2bb0e807b",
+        "qid_v1_875f1fcf38ae19921120b5542a612155e55dcc0ac6ec409dd87bb638ed644e6a",
+        "qid_v1_bf906ddcbaf4baeb7082051a1204ac910d924b9ab3479b0d2a8d6dbb8917fe3b",
+        "qid_v1_cc94b4de335b0a105455d5522ba923ef64f6636e41883254c1b34716bd52cd9b",
+        "qid_v1_3dda4c52044f7ea796b055c86d6250c84135528d52dd11f40503087f01c7f8ed",
+        "qid_v1_cc4644b946abc809d2ed0405ba066b60d8da71f7393cf4696f5ef489d1ed8f18",
+        "qid_v1_3c6e6e683c1e563a02e62bcf3f85e34e9a2aba51eb25f713a06e6b2d8d096e06",
+        "qid_v1_1ae809d7ff49720e9320fb99980a80ca4858ca7751701357e7eb7a2753cc09c7"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "problemTypeKey": "PT_M1_GROUP_PAIR_COUNT",
+      "canonicalLabelKo": "서로 다른 집단 사이의 짝 수",
+      "definition": "두 집단에서 한 명씩 선택하는 수를 계산하고 짝의 순서를 구별하지 않아 중복을 피한다.",
+      "aliases": [],
+      "sourceUnit": "M1-06",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_5315661bc893eaf856e7b279e357a28cf975f1d62efcbd89c8d8de0e36c13193"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
     },
     {
       "problemTypeKey": "PT_H1_ABSOLUTE_VALUE_EQUATION_INEQUALITY",
@@ -33159,6 +33196,23 @@
       ]
     },
     {
+      "templateKey": "TPL_M2_COUNTING_UNORDERED_MATCH_PAIRS",
+      "parentProblemTypeKey": "PT_M2_COUNTING",
+      "canonicalLabelKo": "두 사람씩 한 번만 경기하는 경우의 수",
+      "definition": "서로 다른 두 사람을 순서 있게 고른 수에서 같은 경기를 두 번 센 중복을 없애기 위해 2로 나눈다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_656d726654c8e83093c55334c07dd6857b35ecbe20e2d3fe2878d5bc467fe7bd"
+      ],
+      "sourceUnits": [
+        "M2-08"
+      ],
+      "internalSkeleton": "서로 다른 두 사람을 순서 있게 고른 수에서 같은 경기를 두 번 센 중복을 없애기 위해 2로 나눈다."
+    },
+    {
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "parentProblemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "canonicalLabelKo": "원주각과 중심각",
@@ -45804,6 +45858,2526 @@
       "supportingQuestionUids": [
         "qid_v1_e4500c15863df6c230f46d7f25051a1ff5ab38d732cfbe28136111fe8709ce59",
         "qid_v1_8e0e2eb778fb1b34fd0382f50bbe55ba27a7a97b67f74e510e6581f3c65996e2"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_PARITY_TWO",
+      "parentProblemTypeKey": "PT_M1_PRIME_COMPOSITE_JUDGMENT",
+      "canonicalLabelKo": "소수의 홀짝과 2",
+      "definition": "소수의 합이나 차의 홀짝을 살펴 유일한 짝수 소수 2를 먼저 결정한다.",
+      "aliases": [],
+      "internalSkeleton": "소수의 합이나 차의 홀짝을 살펴 유일한 짝수 소수 2를 먼저 결정한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_1a3114a46df4f1216a87d3f7bf8eaac704068383efda793712fca540fbbcca8c",
+        "qid_v1_6f5cb8482f5f7a265de07c52d139d451e3ce7d34acfba9e4901b785d1a8bbf32",
+        "qid_v1_7e8ad91c7f0b85a4c8d4e61bb0da729568e95afb9a0be639bf5ab0a40d6a3461",
+        "qid_v1_8c09bc48c54ac7aaf102844cd257e06ba5b2a032998b47a1bf58314f97facdfd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_COMMON_DIVISOR_RANGE",
+      "parentProblemTypeKey": "PT_M1_COMMON_DIVISOR_MULTIPLE_SELECTION",
+      "canonicalLabelKo": "분배 인원과 공약수",
+      "definition": "남김없이 나누는 수를 공약수로 나타내고 범위에 맞는 인원을 선택한다.",
+      "aliases": [],
+      "internalSkeleton": "남김없이 나누는 수를 공약수로 나타내고 범위에 맞는 인원을 선택한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_3552e8fb1604028f3cf70a14045d05134e115836d6ebf1c869bef836f5a02039"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_AFTER_REMAINDER",
+      "parentProblemTypeKey": "PT_M1_COMMON_DIVISOR_MULTIPLE_SELECTION",
+      "canonicalLabelKo": "나머지를 뺀 수의 공약수",
+      "definition": "각 수에서 나머지를 빼거나 두 수의 차를 이용해 공약수를 구하고 나머지보다 큰 나눗수만 남긴다.",
+      "aliases": [],
+      "internalSkeleton": "각 수에서 나머지를 빼거나 두 수의 차를 이용해 공약수를 구하고 나머지보다 큰 나눗수만 남긴다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_b5550943303be1b16e84f9d2c25e9eeecba2799fb884d8893e61a5b3bfc676a7",
+        "qid_v1_1d659d1abe515fea74be18da425868a4a25d31de1135759f13411af47fedf8af",
+        "qid_v1_5086708ea17469c153c37d36584fe83d489ebf2088c143222ed9a77ef51cac10",
+        "qid_v1_25404cd225a4b2d26f576916744225b068b770f9e01e34a4f8ee7ba2bb0e807b",
+        "qid_v1_875f1fcf38ae19921120b5542a612155e55dcc0ac6ec409dd87bb638ed644e6a"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_OFFSET_CYCLE_COUNT",
+      "parentProblemTypeKey": "PT_M1_COMMON_DIVISOR_MULTIPLE_SELECTION",
+      "canonicalLabelKo": "시작 시각이 다른 주기의 일치",
+      "definition": "처음 일치하는 시각과 공통 반복 주기를 구해 범위 안의 횟수를 센다.",
+      "aliases": [],
+      "internalSkeleton": "처음 일치하는 시각과 공통 반복 주기를 구해 범위 안의 횟수를 센다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_bf906ddcbaf4baeb7082051a1204ac910d924b9ab3479b0d2a8d6dbb8917fe3b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_MULTIPLE_WITH_OFFSET",
+      "parentProblemTypeKey": "PT_M1_COMMON_DIVISOR_MULTIPLE_SELECTION",
+      "canonicalLabelKo": "남거나 부족한 수와 공배수",
+      "definition": "남은 양을 빼거나 부족한 양을 더해 공배수로 나타내고 원래 범위와 추가 조건을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "남은 양을 빼거나 부족한 양을 더해 공배수로 나타내고 원래 범위와 추가 조건을 확인한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_cc94b4de335b0a105455d5522ba923ef64f6636e41883254c1b34716bd52cd9b",
+        "qid_v1_3dda4c52044f7ea796b055c86d6250c84135528d52dd11f40503087f01c7f8ed",
+        "qid_v1_cc4644b946abc809d2ed0405ba066b60d8da71f7393cf4696f5ef489d1ed8f18",
+        "qid_v1_3c6e6e683c1e563a02e62bcf3f85e34e9a2aba51eb25f713a06e6b2d8d096e06",
+        "qid_v1_1ae809d7ff49720e9320fb99980a80ca4858ca7751701357e7eb7a2753cc09c7"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_SPATIAL_PLANE_PAIR_CLASSIFICATION",
+      "parentProblemTypeKey": "PT_M1_SPATIAL_LINE_PLANE_RELATIONS",
+      "canonicalLabelKo": "공간에서 두 평면의 위치 관계",
+      "definition": "두 평면의 공통부분에 따라 평행, 한 직선에서 만남, 일치로 분류하고 서로 다른 평면인 경우 일치를 제외한다.",
+      "aliases": [],
+      "internalSkeleton": "두 평면의 공통부분에 따라 평행, 한 직선에서 만남, 일치로 분류하고 서로 다른 평면인 경우 일치를 제외한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_db68fa305146fcede89180b12695f1d682fb2a4bb8f2c187cdd2f295020b2803"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_BASIC_CONSTRUCTION_PERPENDICULAR_BISECTOR",
+      "parentProblemTypeKey": "PT_M1_BASIC_CONSTRUCTION",
+      "canonicalLabelKo": "선분의 수직이등분선 작도",
+      "definition": "두 끝점을 중심으로 같은 반지름의 원호를 그려 두 교점을 잇는다. 두 끝점까지의 거리가 같다는 성질로 작도 조건과 결과를 판단한다.",
+      "aliases": [],
+      "internalSkeleton": "두 끝점을 중심으로 같은 반지름의 원호를 그려 두 교점을 잇는다. 두 끝점까지의 거리가 같다는 성질로 작도 조건과 결과를 판단한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_93464b69d9280d97c82250dca6955370eba8990a2ca090663458c214f2b6d132",
+        "qid_v1_34e3687e054c7f718cc5058dc6667e799c94e13d4f97e5579f1fd522bf151e0b",
+        "qid_v1_c12a415033afb9d01dc2e3a916b77fe0eb92bfe2b36794c2710ed68cec08fa29",
+        "qid_v1_aced2bafe8b5b2aedc5bc38a7d5125c1fe0684ce42209470ba5b32018b0ccad4",
+        "qid_v1_30db138b1034a91a3563457e16033e5fbd0c4d8fba548ae651ed1811ee66b9ee"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_BASIC_CONSTRUCTION_ANGLE_BISECTOR",
+      "parentProblemTypeKey": "PT_M1_BASIC_CONSTRUCTION",
+      "canonicalLabelKo": "각의 이등분선 작도",
+      "definition": "꼭짓점에서 같은 거리에 있는 두 변 위의 점을 잡고 두 점을 중심으로 같은 반지름의 원호를 그린다. 각 내부의 교점과 꼭짓점을 잇고 삼각형의 합동으로 두 각이 같음을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "꼭짓점에서 같은 거리에 있는 두 변 위의 점을 잡고 두 점을 중심으로 같은 반지름의 원호를 그린다. 각 내부의 교점과 꼭짓점을 잇고 삼각형의 합동으로 두 각이 같음을 확인한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_47feab4a4f47d4e27193d1e1909fb3254afd3a72f96d59aef084062da8c21e29",
+        "qid_v1_787a56eb16b58f19aceb9d88c94d50b32d35adc4d1a4c37593cf7d1f2eb7e85c",
+        "qid_v1_fd8c4c163d85bb623c55417218c342291fcd89d886ce41fbfe80bd90d8b456c3",
+        "qid_v1_89ee4b3588489b3029769d730d1285bb9f61fcc1dedd5534e11205d59ec5136e",
+        "qid_v1_f346fc62a55ef56591e422afe261061fe3668f1d54610afd14a7d307450e2381"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_CIRCLE_MEASURE_ARC_PATH",
+      "parentProblemTypeKey": "PT_M1_CIRCLE_MEASURE",
+      "canonicalLabelKo": "회전과 직선 이동",
+      "definition": "중심각에 해당하는 호의 길이와 직선 구간의 길이를 합하여 이동 거리를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "중심각에 해당하는 호의 길이와 직선 구간의 길이를 합하여 이동 거리를 구한다.",
+      "sourceUnits": [
+        "M1-06"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_9302bfe613752a27d0d9996e8edbb06a7a5030c530ff2b9a42bb00f4cdbcfba3"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_COUNT",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "약수 개수",
+      "definition": "각 소인수의 지수에 1을 더한 값들을 곱해 약수 개수를 구하거나 비교한다.",
+      "aliases": [],
+      "internalSkeleton": "각 소인수의 지수에 1을 더한 값들을 곱해 약수 개수를 구하거나 비교한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 12,
+      "supportingQuestionUids": [
+        "qid_v1_c435d6b0844b636c34ecd70cbc5aa69cd382373d296b06a55381d37dda402fe2",
+        "qid_v1_4cc57fcbd3228f2729833b130c2f9cc04f6825f411bd97a62deff9af06a86737",
+        "qid_v1_e4d913a486f437c8998dc8fd7be528d640495f54d21bef9b6ae06252a479ee0b",
+        "qid_v1_610731208e2502e31aa98a1c7e682cc01c6fff10ad074b9f5f4af0fd4a9f05aa",
+        "qid_v1_e2464db49db805c52a4aa9b224e22963aa2e10fc04c2447ff6ce1f6132a3f377",
+        "qid_v1_0e9a411b53212a6e9bdaa885374b0bc99dfc9056dade0393679ea1ad50aec47f",
+        "qid_v1_1626fae7fb99fdeebe6c9f7d94bc704fce6b96070d7992e99da8b5fa2a77efef",
+        "qid_v1_856686532ebcc1232b5460a4fcc732b01061c4c0db456e68b6c5c914d2075695",
+        "qid_v1_497e0c24119e20b3ee6d8a4f875497df506f1f0460c340f64e876d3963535f6e",
+        "qid_v1_7c31e687b7e0992871927c6ef4f993a6f8a6002ce06c1c473f4556ac660aa3dc",
+        "qid_v1_ef6cace629332fb611893a35fecf88af33c0528d8f91da39723760dff006eef3",
+        "qid_v1_993c95016b1db24bcb0382ee9ed39aa9d15ea1211e3b42f7f23819da631ba93f"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_LIST",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "약수 나열과 순서",
+      "definition": "각 소인수의 지수를 0부터 원래 지수까지 선택해 약수를 나열하고 크기순으로 정리한다.",
+      "aliases": [],
+      "internalSkeleton": "각 소인수의 지수를 0부터 원래 지수까지 선택해 약수를 나열하고 크기순으로 정리한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_86b89f7d3edb9ea24c2d6485652ae78535085e8268031cc0d2fffc5b8b9ed3bb",
+        "qid_v1_c2a8f360b8cf217a4ddb03e4ff536d26041927fbe794f5a42a13f213a8ff289e",
+        "qid_v1_7f3ee09e7ff2462c5bd8c205e6b0321288568996be6bd6d3456e0923e1748c88"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_RESTORE",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "약수 개수로 수 찾기",
+      "definition": "주어진 약수 개수를 지수에 1을 더한 값들의 곱으로 나타내고 가능한 소인수와 지수를 찾는다.",
+      "aliases": [],
+      "internalSkeleton": "주어진 약수 개수를 지수에 1을 더한 값들의 곱으로 나타내고 가능한 소인수와 지수를 찾는다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 7,
+      "supportingQuestionUids": [
+        "qid_v1_888e16d51fb5769404ebeb49804cde5ed68900e2ee8b7235928730138b90eab0",
+        "qid_v1_46d23c8783792b774dbf0182fa27fa7b89c4f381bceba05873463bf0d1fa88dc",
+        "qid_v1_21e88af7732b2b4e417386fcceb6c1247129747070196fa5b461ce5c42796d8b",
+        "qid_v1_de2eac88cbf83b9282255d8896fef7c88a8e3df673acbf5e1401ac158644785e",
+        "qid_v1_be525743062abefa18dc0ca13f7987944cc9a33a6b19960d462c8f0b4a9bbada",
+        "qid_v1_8b7a89daf5927db5306f187306938a043ecba1bc16c19f78c195551618f7e495",
+        "qid_v1_6bdf514c86d7ea7b05655b63170d4c142348aab5b776764d11cd6ee179439596"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_SUM",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "약수의 합",
+      "definition": "약수를 빠짐없이 구해 합하고 진약수만 더할 때는 자기 자신을 제외한다.",
+      "aliases": [],
+      "internalSkeleton": "약수를 빠짐없이 구해 합하고 진약수만 더할 때는 자기 자신을 제외한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_48c322c1726fac3f4cdb47c144d069176df9bcac5c49d554611e5041ea94b727",
+        "qid_v1_c1ff212c5b7252e0e61f5984c4a9c859bc9271e4389dc7fae5f0a1e3fe894f3b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_PARITY",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "약수 개수와 반복 조작",
+      "definition": "번호의 약수마다 한 번씩 상태가 바뀌므로 약수의 짝과 제곱수 여부로 최종 상태를 판단한다.",
+      "aliases": [],
+      "internalSkeleton": "번호의 약수마다 한 번씩 상태가 바뀌므로 약수의 짝과 제곱수 여부로 최종 상태를 판단한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_1268d957d64c7c5e8c4dcfc65600f75382ae785ff6dc76e65ac1ca20d99c2fa9",
+        "qid_v1_5c6c1f51b0a3dcc705bc07aacf290114f7b459efa8244f28a9c114201bef68d2",
+        "qid_v1_bdd2b98159bbaaf66a6f839ef8bd45cbeb58b63c74ef92445855629ea5b88682"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_DIVIDES",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "나누어떨어지는 조건",
+      "definition": "몫이 자연수가 되는지를 약수 관계로 바꾸어 조건을 만족하는 수를 판별한다.",
+      "aliases": [],
+      "internalSkeleton": "몫이 자연수가 되는지를 약수 관계로 바꾸어 조건을 만족하는 수를 판별한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_e6dd2a4ec2476b893ff99072c3baeb9a724157a30b0b0aa3d9bf4fc86dba425b",
+        "qid_v1_da9533d03ef26371899c6a25a17903134a0b9219838b15d4151c4a86c34c681e",
+        "qid_v1_f6917373c30e6780618fec8bda8093ecbedc3382207494c23ac227c07e7b6660"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_DIVISOR_FILTER",
+      "parentProblemTypeKey": "PT_M1_DIVISOR",
+      "canonicalLabelKo": "조건을 만족하는 약수",
+      "definition": "제곱수 또는 배수 조건에 맞게 각 소인수 지수의 선택 범위를 제한하여 경우의 수를 곱한다.",
+      "aliases": [],
+      "internalSkeleton": "제곱수 또는 배수 조건에 맞게 각 소인수 지수의 선택 범위를 제한하여 경우의 수를 곱한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_d82c1ac5a2fa16feb1a33ee27d80d5ca6f602ce7c7b2623b31c34c003fb8bec2",
+        "qid_v1_04bf219fb370642890c2204438058b3bbd42032aeaafd87df462e9ef1298fb6e",
+        "qid_v1_cf8c4a924323f9915140490275dcde3a8d5d5de8a31feceaf270a18a03c643e8"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_EQUAL_SUM_LINK",
+      "parentProblemTypeKey": "PT_M1_EQUAL_SUM",
+      "canonicalLabelKo": "연결된 합으로 빈칸 구하기",
+      "definition": "한 줄의 합을 먼저 정하고 공통으로 들어가는 수를 이용하여 이웃한 줄의 빈칸을 차례로 구한다.",
+      "aliases": [],
+      "internalSkeleton": "한 줄의 합을 먼저 정하고 공통으로 들어가는 수를 이용하여 이웃한 줄의 빈칸을 차례로 구한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_bb7bc6778e2d22472af9bc65abd8b2630f4ad9d705b5de833930c568cf4ab7d7",
+        "qid_v1_37ff32b071d8072afd780a9db673aaca06138d78a9325eaf38b6eb9127db8576",
+        "qid_v1_a945b01e9006927d889fe480d691fa92b4ba7498f10e56bb8f40dd4c2734a0b7"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_EQUAL_SUM_TOTAL",
+      "parentProblemTypeKey": "PT_M1_EQUAL_SUM",
+      "canonicalLabelKo": "전체 점수와 개인 점수",
+      "definition": "한 게임의 전체 점수를 횟수만큼 더한 뒤 다른 사람의 점수를 빼서 남은 점수를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "한 게임의 전체 점수를 횟수만큼 더한 뒤 다른 사람의 점수를 빼서 남은 점수를 구한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_6ac63c691cf7ff62c11187e020698b585fa186a3a965a24802188bd57e5217fc"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FACTOR_PAIR_NATURAL",
+      "parentProblemTypeKey": "PT_M1_FACTOR_PAIR",
+      "canonicalLabelKo": "자연수의 약수쌍",
+      "definition": "주어진 곱의 약수쌍을 나열하고 서로소 여부와 합 또는 대소 조건을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "주어진 곱의 약수쌍을 나열하고 서로소 여부와 합 또는 대소 조건을 확인한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_8c554ed6ccfd666ea8661eeb7196f50669b7335c4c020436b0362980304ede7e",
+        "qid_v1_0c778962acca15e379d38d41e86e7f17e9f998f22bf9348ed6ddc74ab1fed9bc"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FACTOR_PAIR_SIGNED",
+      "parentProblemTypeKey": "PT_M1_FACTOR_PAIR",
+      "canonicalLabelKo": "정수의 곱과 부호",
+      "definition": "절댓값의 약수 조합을 나열하고 각 수의 부호를 정해 합과 대소 관계를 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "절댓값의 약수 조합을 나열하고 각 수의 부호를 정해 합과 대소 관계를 확인한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_71de6773cdf2da87d28c95385a7886c531df64208769f7c60e5309eb3efea5c5",
+        "qid_v1_35a28747297ff7703431b24ae12a65aaeb78fba2a515a26f0f7a35f0430fcf27",
+        "qid_v1_1b192e36e397113cdef708b20f4be4627dedb156c895d728835057c2c7503db1"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FACTOR_PAIR_RESTRICT",
+      "parentProblemTypeKey": "PT_M1_FACTOR_PAIR",
+      "canonicalLabelKo": "정수인 인수의 범위",
+      "definition": "정수인 인수가 주어진 수를 나누어야 한다는 조건으로 후보를 좁힌 뒤 절댓값 조건을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "정수인 인수가 주어진 수를 나누어야 한다는 조건으로 후보를 좁힌 뒤 절댓값 조건을 확인한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_a3f510e35ea5b7110d1f934488888e6d45caea8f745151ef4a561f96838cc418",
+        "qid_v1_4da035632f7013741e6b5864d8f5b67fae1ed39e7cbf295893739beeb5a5c8cd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FREQUENCY_CLASS",
+      "parentProblemTypeKey": "PT_M1_FREQUENCY",
+      "canonicalLabelKo": "계급과 계급값",
+      "definition": "계급의 양 끝값과 계급값 및 계급의 크기 사이의 관계를 이용하여 구간을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "계급의 양 끝값과 계급값 및 계급의 크기 사이의 관계를 이용하여 구간을 확인한다.",
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_f43fdbc345727da7e652fe8c6e6d5028139b242bf900e8101f4c17dea6f0e6d8",
+        "qid_v1_c383f18d205cf5fac2439b59798c674c23d6d175be831f19443759cbb42623e8"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FREQUENCY_TOTAL",
+      "parentProblemTypeKey": "PT_M1_FREQUENCY",
+      "canonicalLabelKo": "도수의 합",
+      "definition": "전체 자료 수에서 알려진 도수의 합을 빼서 빈칸을 채운다.",
+      "aliases": [],
+      "internalSkeleton": "전체 자료 수에서 알려진 도수의 합을 빼서 빈칸을 채운다.",
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_5501bfc933fe61f0aca7bd9d9ada73e6b869ec9dc5c0b1d8911f9c0107af7825"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FREQUENCY_GRAPH",
+      "parentProblemTypeKey": "PT_M1_FREQUENCY",
+      "canonicalLabelKo": "도수 그래프 해석",
+      "definition": "계급의 크기와 막대 높이가 나타내는 값을 구별하여 그래프의 성질을 판단한다.",
+      "aliases": [],
+      "internalSkeleton": "계급의 크기와 막대 높이가 나타내는 값을 구별하여 그래프의 성질을 판단한다.",
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_6bc7fc0d6d6ba992d98aa77184dd1054d9b0ad2c1470fd653db95c8983fb1494",
+        "qid_v1_2227845f30a8b1f46c31aeb5d8e3a4642383ce919411407d102a59aabe192442",
+        "qid_v1_671bdb68cbe7a18515c3844c49d6e49881c0d744f9364909f5402a39820a1b2b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_EXP",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "소인수의 지수 비교",
+      "definition": "소인수별로 공통인 가장 작은 지수와 전체에서 가장 큰 지수를 구별하여 최대공약수 또는 최소공배수를 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "소인수별로 공통인 가장 작은 지수와 전체에서 가장 큰 지수를 구별하여 최대공약수 또는 최소공배수를 계산한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 20,
+      "supportingQuestionUids": [
+        "qid_v1_0dc7044212f253a6b9dd4e202597ce16eb13b1cc49a53d109734432da5ae92e2",
+        "qid_v1_07bb4a8c17ee07bf8a7daa50c2f9e380966288715a566904a6f073ec3cdd05bb",
+        "qid_v1_127f1a1d0f3111d5f68a7309ab9fbe624be8467157c7de8ac5ba8ef595e4da8e",
+        "qid_v1_247ade9ccdee8d04e29fc1d1ab140bcc684a6aac538d896c9d06a361bb3a909a",
+        "qid_v1_ba641330bd785121832fd9b108eeef569ad86ded5b1d83c972e5a6e22ce099f6",
+        "qid_v1_5e253e9ed7e319dca670e11dbdf7ecb983ee4b2d0178daa41f608e8393113a02",
+        "qid_v1_0b460b67d1252783b6c491c3a18223db4f74671a069e48a364df83ec50a789d8",
+        "qid_v1_f5d4fec9c2b1b2d2c5248f32a530150166a169439c1a248faecf0b6a070ffdff",
+        "qid_v1_dccfb3c301aae87f6e1bf2f5d4bffeb49b365340f81a0804bc4b223d2c732ebc",
+        "qid_v1_39d3e483ab8bab5f566494ed1c1da6e401b06b35e0bc2372f5c14f03c4485fe7",
+        "qid_v1_b0434e4dc29f07f4f32790cc95b53258f1f405034f59b8b349c64a9309de3b85",
+        "qid_v1_838fed8c7e1f3f2eb2eb9dc5a8a6141fc47dde578f38088cb3e750ec3ae8b586",
+        "qid_v1_8c595c02382277f4e8ecb8ddf8ca6fa23981a3471deb3110d798d0ca02aeede7",
+        "qid_v1_4af9b61bc282a35cd0b1cb4eed940ca1179e4a1746384f24ccb58cc6a6a73f07",
+        "qid_v1_dbd6ec5c7f336022d9a8b66f308cd84f6799f5eecf6f5bb75e547daf40ae6660",
+        "qid_v1_822702fbe8cdfd55c4e00cd606a98631c4766972b66b3fadc2e2fa93ea29545c",
+        "qid_v1_addacc77d37a237f42af93a294f187bf1ec1e1e5f6648fef455a2ffa32a50cbf",
+        "qid_v1_fea6135441a077e6c52e53532296844cd0bcddd2bc8f758b386bbe3d88f2f54d",
+        "qid_v1_3fbab20f5c498b5558010dc757f059d91b3aedf520097909ed7542e1742b01ed",
+        "qid_v1_c0f2ed2192cc504120e6169c08fc8c2297f0eb85a9be08cef8a09e9024c68d7e"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_DIVIDE",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "공약수로 나누기",
+      "definition": "공약수로 차례로 나누고 나눈 수들의 곱과 남은 인수의 포함 여부를 구별한다.",
+      "aliases": [],
+      "internalSkeleton": "공약수로 차례로 나누고 나눈 수들의 곱과 남은 인수의 포함 여부를 구별한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_ed8cf36004629ee3d53da90e7712a7e34d655ed3d2714029d9ba8ab7ba97fc90",
+        "qid_v1_469f48c01b303172928c0ac12eca13e6abba87c3fdeb84f65d2d7f2a00d0cc81",
+        "qid_v1_939260a8118cadfd9f76a7cad037a42784facb8c02e496a257bbd0a112261799"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_COPRIME",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "서로소와 공약수의 성질",
+      "definition": "최대공약수가 1인지 확인하고 약수와 배수에 관한 명제는 정의나 반례로 검토한다.",
+      "aliases": [],
+      "internalSkeleton": "최대공약수가 1인지 확인하고 약수와 배수에 관한 명제는 정의나 반례로 검토한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 8,
+      "supportingQuestionUids": [
+        "qid_v1_a17dd898e0ae0264758cb94a1e06cb4fc5005c055ba96f571d765fe7925fcaba",
+        "qid_v1_a4d94a5b033f90d4e0a17b987cfb51880c8f514f6c2c0a8cd5129fe1132c333e",
+        "qid_v1_abd390e3a947e41ad552359192a16aa9bf47b952bd2efe8dfd435eb9044e8f41",
+        "qid_v1_2b82855e1516c3c2d176afbd306c2bcc4a61da153014f1400f8faca468502488",
+        "qid_v1_29e75411df63444dbbff8e5832fd0ac32933d6334598a43c4acb44ebb2d5b048",
+        "qid_v1_8289a9da9ce6c75e17b1d25b4e20093a84a8f9d136e57c1dee8657b1a05c4064",
+        "qid_v1_bfd4dfb84260411bb2cc48ac962a2f5ee7c1fbf6debdd7aa93ec1931a29859bd",
+        "qid_v1_c9b125487698a63a675f347c0c7c915acdb47756a2aa857ecb1cda39cec0bc12"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_COMMON_COUNT",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "공약수의 개수",
+      "definition": "공약수는 최대공약수의 약수이므로 최대공약수의 각 소인수 지수에 1을 더해 곱한다.",
+      "aliases": [],
+      "internalSkeleton": "공약수는 최대공약수의 약수이므로 최대공약수의 각 소인수 지수에 1을 더해 곱한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_1d8e9365a8ab800e69b1db361af700ed43488f3cbb6f26bc162fbbcf83a31410",
+        "qid_v1_674970fa043e88923e45d6bab99cdb5a20f68acdd92e764ca8fde55c9bf9be7d",
+        "qid_v1_d8b4d326f223ddb9eeb2b7faa87b468be8b923019b074912a4520fb84faec379",
+        "qid_v1_e5b08f8ff6d34d0e30fbb67a8706bd4aea96506d73170ec48d70ec6bc6a89685",
+        "qid_v1_3d96a21dfccfdf7fcbdd60cbe1ea9ee80a0aefcbc61b431755b7423fdb891d77"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_TILE",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "정사각형과 정육면체로 채우기",
+      "definition": "주어진 길이를 나누는 최대 길이인지 길이들의 공배수인 최소 길이인지 결정한 뒤 각 방향의 개수를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "주어진 길이를 나누는 최대 길이인지 길이들의 공배수인 최소 길이인지 결정한 뒤 각 방향의 개수를 구한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_c78973c626268561495aa6c684a381ab40a3bf2de60ee1cd887c0f55f5411bad",
+        "qid_v1_5d6d9d873de46471d4c564c3c3505cb0619a5cfab511bb3dfdc702194ebd6766",
+        "qid_v1_2d16cdc345c25e386b278fc0df935de12012262f2825f11e2935ea33c09391fa",
+        "qid_v1_df66d01be6c598f31f35fa8c09271753aeadf82ba6e5955ff27b49e461a92e5e",
+        "qid_v1_2ff69d8a5c69f41d2de4a5b200c7249214dc3f00b5d7400301f00042b4af62ad"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_FRACTION",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "분수의 곱과 몫이 자연수인 조건",
+      "definition": "기약분수의 분자와 분모가 각각 나누어떨어져야 하는 조건을 공약수와 공배수로 표현한다.",
+      "aliases": [],
+      "internalSkeleton": "기약분수의 분자와 분모가 각각 나누어떨어져야 하는 조건을 공약수와 공배수로 표현한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_362c3c5f7e126d1532bfe100240a676668ded9f6f6b21b299e76a971cbdf951a",
+        "qid_v1_7d120c62db604abd358f2b4791c64d2339c50b972a85fd4f9a2c04b3915a6dd0"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_PARAMETER",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "미지수의 소인수 조건",
+      "definition": "최대공약수와 최소공배수에 나타나는 소인수의 지수를 비교하여 미지수가 갖추어야 할 인수를 정한다.",
+      "aliases": [],
+      "internalSkeleton": "최대공약수와 최소공배수에 나타나는 소인수의 지수를 비교하여 미지수가 갖추어야 할 인수를 정한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_bc922d490f38c26f1c1ca2cc5a81def50e17adabd969ca4559fcabb30e500d6a",
+        "qid_v1_4e879686f73185f45bd9238b7413e9f9376cad16aba975fc12c6ba868646093c",
+        "qid_v1_ba2036e2940820aed690d59a1312e7fba7f0c555b2115907b29e2d4ce3ab5ec7",
+        "qid_v1_f574ce8b2dd41d0b7d4d2a6907b6da7c3eb294ad337215114a0df54f61765320",
+        "qid_v1_f80f60731d7ee5d8574cdb759f91ed63068202fe847696029517d6e4c9d25fb2"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_PRODUCT",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "두 수의 곱과 최대공약수",
+      "definition": "두 자연수의 곱이 최대공약수와 최소공배수의 곱과 같음을 이용해 미지수를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "두 자연수의 곱이 최대공약수와 최소공배수의 곱과 같음을 이용해 미지수를 구한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_da816bcb9153acf28d03b7f3f2852dcd90faed7f9321a98d002ed2be5e1270d2",
+        "qid_v1_afb5ea155765f887093b95af4e5bb7c673de00cd180e0a242abbfff3af776e64",
+        "qid_v1_fa6f4e576a1d7df5fcdca3548802f560bc396b2e20ee4e84808bbd7ffe60a9c9",
+        "qid_v1_aafa4c41093f97d4f1e713a1cbd627e06c1bbfe528f87e997bb02d26739d8889",
+        "qid_v1_dff5e354d293817f84b4df614cccb4c57d21e5de3542200ab45976725a48e78b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_REMAINDER",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "나머지를 뺀 수의 공약수",
+      "definition": "나머지를 뺀 값들의 공약수 중 모든 나머지보다 큰 나눗수를 고른다.",
+      "aliases": [],
+      "internalSkeleton": "나머지를 뺀 값들의 공약수 중 모든 나머지보다 큰 나눗수를 고른다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_0653834e5176ad775e200083294b10393acf379b6d19741502a5913cabadf02c",
+        "qid_v1_639989bafef426bb05a7a1f5cbc5f3fa4a3019158b5f46c70c23412710f77092",
+        "qid_v1_6c99959c37cd80fd9818ea79ee9fe5447db3c48677310c637f7ff35c40ce9d0c",
+        "qid_v1_c2364fe9224e8f306750bfb879f440043fff504fe47a79843a6823648d7627bd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_RATIO",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "공통인수와 비",
+      "definition": "최대공약수 또는 공통 배수를 문자로 놓고 나머지 인수의 비와 서로소 조건을 이용한다.",
+      "aliases": [],
+      "internalSkeleton": "최대공약수 또는 공통 배수를 문자로 놓고 나머지 인수의 비와 서로소 조건을 이용한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 7,
+      "supportingQuestionUids": [
+        "qid_v1_3a1e30a9367bbe17d2226231da6ba37e5063f0141f7b5945f1fc1d4879997b3c",
+        "qid_v1_e01fd19798bd1d7d3c5cd99658757d3a91309c15763b27311f5894eeb0b17eb8",
+        "qid_v1_bdc04c3c6dca01ac7f5c58d7c90199ba1cade1ae94d72247b85f067c29f02b5a",
+        "qid_v1_15f6fc0da3753b1ddc603752feafac970c01fbf1a4b47e204bced136e45116e7",
+        "qid_v1_ae1be0e3458b1abc77f113a3b6e0e1c6119af970244d708ae7e832d25fd2d338",
+        "qid_v1_892ccc8a46972d516bc548994abead82ba204ab9f33c7dcdf489708aa1b76629",
+        "qid_v1_2753a312f7fb35f894a415b1c90d97010e7ffda21e291b3a5e48dc4f81f4b26d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_OFFSET",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "일정한 나머지와 공배수",
+      "definition": "같은 나머지를 빼고 공배수 조건을 적용한 뒤 원래 수의 범위를 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "같은 나머지를 빼고 공배수 조건을 적용한 뒤 원래 수의 범위를 확인한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_43ccba73ff9566a3b337af7ce70c8405d2e9f45f1249c00f1a44097ca522b89e",
+        "qid_v1_4258d199c76fcdf88bb7d296987febb2f1a036ac3fdfb6e2b7f191fbac00afe6",
+        "qid_v1_5c58398162d419aec76bbcce23f4f64134330a3ab352081252a7bab1a8d1cafe"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_RANGE",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "범위 안의 공배수",
+      "definition": "주어진 수들의 최소공배수를 구하고 그 배수를 범위 안에서 조사한다.",
+      "aliases": [],
+      "internalSkeleton": "주어진 수들의 최소공배수를 구하고 그 배수를 범위 안에서 조사한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_3cd3d4468f722bdae185beee1f632d7888b5369f765d3a46fefdce75d417e4d2",
+        "qid_v1_2c2a79923711fc43a7c0c49de55fa26893ef37163337b8f65ebf4757f86cb33d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GCD_LCM_CYCLE",
+      "parentProblemTypeKey": "PT_M1_GCD_LCM",
+      "canonicalLabelKo": "반복 주기의 일치",
+      "definition": "각 반복 간격의 최소공배수로 처음 다시 일치하는 시간이나 이동 거리를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "각 반복 간격의 최소공배수로 처음 다시 일치하는 시간이나 이동 거리를 구한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_1d7b862f138a1413338aef8656f59d19466cc98ba3c551c4229eca37d98a3b50",
+        "qid_v1_62714f75ae93aa1bbd481307fddc7d8851a8f8ff3ad2312279e499958b3cbd71",
+        "qid_v1_b04026fb5a3576f6a0318f22a93a5cd08ed18f7609a80090f018b282b89fc4cf",
+        "qid_v1_7c27ce6211a549d67954e56cf72eb59cfb924ecf2e73415393ed01ca6882aaef"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_INEQUALITY_BOUND",
+      "parentProblemTypeKey": "PT_M1_INEQUALITY",
+      "canonicalLabelKo": "부등호와 경계 포함",
+      "definition": "이상과 이하에는 등호를 포함하고 초과와 미만에는 등호를 제외하여 말과 부등호를 대응시킨다.",
+      "aliases": [],
+      "internalSkeleton": "이상과 이하에는 등호를 포함하고 초과와 미만에는 등호를 제외하여 말과 부등호를 대응시킨다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 13,
+      "supportingQuestionUids": [
+        "qid_v1_774206932c337f83cf0c2b1d56fc96ccb16f9b7b6b6d93adfc676c20c8f96284",
+        "qid_v1_adc6eadf8ff6805ad0e8c0576b866dc8ad8d28f89a95d4baae0c017c292ab891",
+        "qid_v1_c347e838d8654159e3ffbbd787799e6a03563dedadc0aa1e993e069fd950d71d",
+        "qid_v1_228b040e1629931aecae6ba69e552dcaec82719cd40187ddc37c47fda771802d",
+        "qid_v1_6ab543eddf475ff8d6ce8592620a6c635786dcec1c317fc57efadfdab66a2c41",
+        "qid_v1_126972f6460fa879279cb253c5eb90aba3b5592f4a6aea5d0f73ac177de6f8bc",
+        "qid_v1_3a72bc87f4dc4869a877b93fd6e505908b09a67ba876be4327c21946789bfb6e",
+        "qid_v1_32cdb3f1fdc8d7d362b7a94933c66e44ff3539513f7a78352833d96c386c0f96",
+        "qid_v1_f13a3d56522d963a68e0742e41cf789162d2bdfac0f8f53b3f5519083f61ddb2",
+        "qid_v1_85ad0406efe605c7f52fd733fa441ebd762e6a8862f358b69627d14182daf749",
+        "qid_v1_06461c4f2f33b213626874362c0732bccf5da44a93dce6e9ad4d96a5a495c8fc",
+        "qid_v1_0f961687a735228d6bd78ba5711f5f10f807b9e3615376fb236729a62a99c050",
+        "qid_v1_5859e4d15364643b436127f5050625393ab0f77f0b1dd77c514af1dc6254a91b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_INVERSE_GEAR",
+      "parentProblemTypeKey": "PT_M1_INVERSE",
+      "canonicalLabelKo": "톱니 수와 회전수",
+      "definition": "맞물려 움직인 톱니 수가 같으므로 톱니 수와 회전수의 곱을 일정하게 놓는다.",
+      "aliases": [],
+      "internalSkeleton": "맞물려 움직인 톱니 수가 같으므로 톱니 수와 회전수의 곱을 일정하게 놓는다.",
+      "sourceUnits": [
+        "M1-04"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_a2b0cce70d4bdacb7349d01c0cd0972d38e8a2be5ea93fac8232b4f71222027e",
+        "qid_v1_44243c43854b30f5c9613d3db733225162044fade2d91a8018058be38d5aa684"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_INVERSE_FORM",
+      "parentProblemTypeKey": "PT_M1_INVERSE",
+      "canonicalLabelKo": "반비례 식과 그래프",
+      "definition": "대응하는 두 수의 곱으로 반비례 상수를 정하고 식 또는 그래프의 성질을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "대응하는 두 수의 곱으로 반비례 상수를 정하고 식 또는 그래프의 성질을 확인한다.",
+      "sourceUnits": [
+        "M1-04"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_95957f9b1646188a5eebd82f27f0b57f554f966bdac9b98aa01fb90428a9b0bf",
+        "qid_v1_f362cbaf11d2752f63acf546a26c10482cb3d9ef770f5ac604a8984e272392d2",
+        "qid_v1_26555b8582023b15495ad121f088d552830cccf0dfee2063db1d723029777169"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_LITERAL_NOTATION",
+      "parentProblemTypeKey": "PT_M1_LITERAL",
+      "canonicalLabelKo": "곱셈과 나눗셈 기호 생략",
+      "definition": "수와 문자의 곱은 계수와 거듭제곱으로 정리하고 나눗셈은 분수로 나타내어 원래 식과 비교한다.",
+      "aliases": [],
+      "internalSkeleton": "수와 문자의 곱은 계수와 거듭제곱으로 정리하고 나눗셈은 분수로 나타내어 원래 식과 비교한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 13,
+      "supportingQuestionUids": [
+        "qid_v1_3979c4dbd9d683a39187da69453176e4309c13961a4d624a5d4d271a7eb736fc",
+        "qid_v1_89f31e3c2511a29ee80774b9ec5d240891d9916d539053c0a0cd8054d135c8ea",
+        "qid_v1_68418486938a0b793344ee9c6c67b43bb442831a258beac4a6b056e98a44d3bb",
+        "qid_v1_b712e64ec74c68ac4f96fdf89622d50efd3def7e0061c9243e6b222831f9cc71",
+        "qid_v1_7955e716154a8720d2788d299cc7b33d0a42cb25a45e5258612d9c927f548047",
+        "qid_v1_5707e31a6774e5d88493b5550add41328a7a4b4a5b9e6e625d85d3de707a8480",
+        "qid_v1_5468b46a32b5db4831cc2338f6bed0b91eb97d602be5497189ce8a8313a3c5c6",
+        "qid_v1_a4b277c3b7d9fdd91a23443653a64a0568ea5340ab55c7ac19077ff0bb5bb5c3",
+        "qid_v1_cd6fbb508ed051d4b792a97e0b02ee3c7a127119623da5a0e650b3b92ae34cd1",
+        "qid_v1_bb9c7f75721b3db658d5a69eb1d9ea922811f8e16751e4a76b56b37f4f6dadbf",
+        "qid_v1_489965fe73e6c8b571d6a11e09d55abf8e938592acf1cb2d8b970a37ac49689c",
+        "qid_v1_2b54a7796a972efe7779673063d43e353b9f2329cab27a50ea6f4126f55847be",
+        "qid_v1_496c3eef8e6ce98abab365e6fa1cecdbf50ea761cc22c58f691b86249b3f7edd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_LITERAL_VALUE_SUBSTITUTE",
+      "parentProblemTypeKey": "PT_M1_LITERAL_VALUE",
+      "canonicalLabelKo": "수 대입과 부호",
+      "definition": "음수는 괄호로 묶어 문자 자리에 대입하고 거듭제곱의 범위와 계산 순서를 지킨다.",
+      "aliases": [],
+      "internalSkeleton": "음수는 괄호로 묶어 문자 자리에 대입하고 거듭제곱의 범위와 계산 순서를 지킨다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 16,
+      "supportingQuestionUids": [
+        "qid_v1_7a9779d693e624391467d01ccee04d4112611c64eff7607bb58e0196330c6fa6",
+        "qid_v1_008adcd80153a5646482ddcaced7f1e5c93313eeb8c6be33ae48732faf40c962",
+        "qid_v1_0ca51ff99d9aea93d023a87c6d488ad718931693f5a7a359d27cb6b522a97d69",
+        "qid_v1_4ff1621d09bd1960950b013d605557aa79dddd6f69903c68256f23f676fcc8f1",
+        "qid_v1_2a1982e8e041bf47302ca22cfb0ef6d08ad97d6e96bc80443d11e1cecc5f58e4",
+        "qid_v1_42c59fd32c25ff9ac5d3b5c767be13438a25618c4a9cc9068642b4cdbd666bf1",
+        "qid_v1_f78ec004b369a15cdcf5075685bfcf87ea460bc67c465304dcf99aa89ff55ac6",
+        "qid_v1_453b6067b935098497a648e88f17015e03890a368275fc42bbcf00505fc55def",
+        "qid_v1_4bdcd4d26c9abe34c8f66a2942e4a6d43890d615d4354e6b52d96cd606a9b4f8",
+        "qid_v1_b82b0eda6b119784395a5fb9cfff9e16cc5b010319cbe6c3566a46c909e125b7",
+        "qid_v1_bf7013fb03f87527a37ff59f3ed1b0d6b7b4f1d7bf316c4c4feb078a9a5fa765",
+        "qid_v1_6e5e08d3a0dd61c4a8444cbd686886d6f1846bce455bcc6bf5b0b98e6b9db5c6",
+        "qid_v1_46319a201cdcbdc0b1e741364523fde377a6779d8e8b0f49b3fa450d40d3bf37",
+        "qid_v1_7c137dc45126085f56a8b8d533aded3e904f97f118e79cba52cfa5285add6e3e",
+        "qid_v1_0f318a25084ecf34a3913ddbd5d0c38e8d92de5c7ce571312b6abc3f8f9eeb42",
+        "qid_v1_127213f586f012598681efe8efdcf77b3cafe460e3ea50e8ef415451d9a9e486"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_LITERAL_VALUE_CUSTOM",
+      "parentProblemTypeKey": "PT_M1_LITERAL_VALUE",
+      "canonicalLabelKo": "새로 정한 연산",
+      "definition": "기호가 나타내는 식에 각 수를 순서대로 대입하고 안쪽 연산부터 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "기호가 나타내는 식에 각 수를 순서대로 대입하고 안쪽 연산부터 계산한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_0fdc26441352056a0d230027f6a34ba64d5e4aa0dd4c9e3780075f56097b534b",
+        "qid_v1_378c04026c165f0a2d51e9d2a94ef5086ef961a7210738069c4fe07f59646028",
+        "qid_v1_b02eaf5732fab0823b5a84b22c93b4a6708cc19ca5602dea57683bbbd7d347f1",
+        "qid_v1_210a6da1776784db28442e04dd572a916d9e04a150792f5b7a22cec7cacd9ead",
+        "qid_v1_04f1ce26ba76997d4f905ae20852e193fda1b4b6f067752614c690dfbee18e41"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_LITERAL_VALUE_RELATION",
+      "parentProblemTypeKey": "PT_M1_LITERAL_VALUE",
+      "canonicalLabelKo": "조건으로 대입값 정하기",
+      "definition": "절댓값과 부호 또는 주어진 비에서 대입할 값을 먼저 정한 뒤 식을 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "절댓값과 부호 또는 주어진 비에서 대입할 값을 먼저 정한 뒤 식을 계산한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_75b6b72b88c20759d5dc263e89d415988d2df78ba513f9421f7508a822229574",
+        "qid_v1_859683bbcf55a17fe6a0014f497fd947a4417f3ad97a0aa2bec48b1912cff20e",
+        "qid_v1_9ac02a5998b6724a5e527dfa0104b72bcf1338b79ef984e08ab512dbe8f6e99d",
+        "qid_v1_3d43a7f099e490f6906b75a5a01158ee88ec495a459283f58d1614f8463d7648"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_MULTIPLE_DIGIT",
+      "parentProblemTypeKey": "PT_M1_MULTIPLE",
+      "canonicalLabelKo": "자리 숫자와 배수 판별",
+      "definition": "각 자리 숫자의 합 또는 끝자리 조건을 살펴 주어진 수의 배수가 되는 숫자를 찾는다.",
+      "aliases": [],
+      "internalSkeleton": "각 자리 숫자의 합 또는 끝자리 조건을 살펴 주어진 수의 배수가 되는 숫자를 찾는다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_6b2973ced064a8bf176fced410c1c0d6d709892f4671405d3da8243315936d18",
+        "qid_v1_50f78f57d4cda9838a519ab82dfcf80951aff82b12910a88256ec34770bb62ac",
+        "qid_v1_f5acfaf4c03ababdb8f07c7de342a2eb0969742d9a8e8f0b0bb044888612672d",
+        "qid_v1_05e23ba5bc497d9f9c22bb488c59a9fdf856045a4360058dd03907fa6c489e48"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_MULTIPLE_RANGE",
+      "parentProblemTypeKey": "PT_M1_MULTIPLE",
+      "canonicalLabelKo": "범위 안의 배수 세기",
+      "definition": "주어진 범위의 배수를 세고 중복되는 공배수나 제외 조건을 반영한다.",
+      "aliases": [],
+      "internalSkeleton": "주어진 범위의 배수를 세고 중복되는 공배수나 제외 조건을 반영한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 6,
+      "supportingQuestionUids": [
+        "qid_v1_6e4358a4585a16f1f31b40026bc6288020d405c01b479b73293ebe1dbe0f5314",
+        "qid_v1_9289636e8f5a212f0bbe9ea8bda647b40d2deaad98c1cc551dbcd70c4443b6f0",
+        "qid_v1_d891b74053d879e2e2fc8bb7c69a23049709ec0c1de77ccb1173eb5538b95708",
+        "qid_v1_0383c9a3a5c9467c45b90df8616983d65deee9449fbdc2e77ccc74f4c251cda1",
+        "qid_v1_16a425ee362a5deeeca6e8d6e9215cdc95ebf9c40ab978b6aef425cd168224c7",
+        "qid_v1_5d3facf833fea2cac5de6d30461a2682f003e625f2789187884cf2d1b4a42d65"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_MULTIPLE_REMAINDER",
+      "parentProblemTypeKey": "PT_M1_MULTIPLE",
+      "canonicalLabelKo": "몫과 나머지로 수 나타내기",
+      "definition": "나누어지는 수를 나누는 수와 몫의 곱에 나머지를 더한 꼴로 나타낸다.",
+      "aliases": [],
+      "internalSkeleton": "나누어지는 수를 나누는 수와 몫의 곱에 나머지를 더한 꼴로 나타낸다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_9aede7a8c5cfa48e3e9f8b456fabe3ef1226618e6307977471d036abce9c4cdf",
+        "qid_v1_ca58acccf99b6e09e96203e745805740c326901bf81ce3d080528f8e6bbca687"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PATTERN_ARRAY",
+      "parentProblemTypeKey": "PT_M1_PATTERN",
+      "canonicalLabelKo": "배열과 도형의 규칙",
+      "definition": "단계별로 늘어나는 수나 배열의 반복 단위를 찾아 위치와 항의 관계를 나타낸다.",
+      "aliases": [],
+      "internalSkeleton": "단계별로 늘어나는 수나 배열의 반복 단위를 찾아 위치와 항의 관계를 나타낸다.",
+      "sourceUnits": [
+        "M1-01",
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 11,
+      "supportingQuestionUids": [
+        "qid_v1_7d0e148c1ace2bcda3c87790fd9da71028c425c53491e51b6bdd5cf7737fc2d2",
+        "qid_v1_b350d047a1052165477735c3446f2c392bb7b26e6ea2f46f8615cf761cd13d43",
+        "qid_v1_746bb41c5f7c5a9759f8a1fe13aa85b40297d3adffb70914a84e402f3342ee60",
+        "qid_v1_c17c6b2d809cf32eeb1c6fe4e480107a2a3147809b697f379384bc6862ef2041",
+        "qid_v1_c274d5ff9267b024cf356ddd42b97821a9c090f25d01cd12bd2ed7a767aba625",
+        "qid_v1_cf5ea3af7691268426f043440677856183470fb7af8135591fd436dd9cacac17",
+        "qid_v1_d0237718b242a197fb34a5ad0677e3602d06976aaedcf5c23912362cdf8b5a77",
+        "qid_v1_14216c543f2799a07183e6730329bc37b0efe3de1679e49f5f96902563dfbe34",
+        "qid_v1_252d7837d18a91276ba5d93131f0a4dd78f7fca2b8ce280705ec1a12f04699e0",
+        "qid_v1_fbfd88f18e95afd122eed2e2a9bf286ad73656009cb822cdaa02c893e77db8ce",
+        "qid_v1_17c15fad132ee30af397c6966507a6cf217abde4aa0ff84b95422d05402a2e54"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PATTERN_CANCEL",
+      "parentProblemTypeKey": "PT_M1_PATTERN",
+      "canonicalLabelKo": "규칙적인 합의 정리",
+      "definition": "이웃한 항을 묶거나 차로 나누어 반복해 없어지는 항과 남는 항을 구별한다.",
+      "aliases": [],
+      "internalSkeleton": "이웃한 항을 묶거나 차로 나누어 반복해 없어지는 항과 남는 항을 구별한다.",
+      "sourceUnits": [
+        "M1-01",
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_5445c9fd88d836f8896b0f65d343c9581a9c7b0c04be3f64179ff0db78ec6e20",
+        "qid_v1_82798990f9e5d07be1e9d5f0d99e6506dba37c67d397ba41ac9e331ac5c347da"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PATTERN_LOCAL",
+      "parentProblemTypeKey": "PT_M1_PATTERN",
+      "canonicalLabelKo": "이웃한 수 사이의 규칙",
+      "definition": "알려진 칸에서 이웃한 수의 관계를 찾고 같은 규칙을 빈칸에 적용한다.",
+      "aliases": [],
+      "internalSkeleton": "알려진 칸에서 이웃한 수의 관계를 찾고 같은 규칙을 빈칸에 적용한다.",
+      "sourceUnits": [
+        "M1-01",
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_7c33a7c3595acfbbbd595b21fa87be0f706c2ff584e21bb280a7a6f282ca1f7e",
+        "qid_v1_f380072149d2d5deff28b03472c74601af0f55c5e5834d83dab74a7e9e7d90a1",
+        "qid_v1_6456d693dc38a27722ecda1a2384a61a8c9687a2ddc8bbb15753a77f073f5d9d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PERP_DISTANCE_FOOT",
+      "parentProblemTypeKey": "PT_M1_PERP_DISTANCE",
+      "canonicalLabelKo": "수선과 거리",
+      "definition": "수직으로 만나는 변이나 직선을 찾아 수선의 발을 확인하고 수선분의 길이를 거리로 해석한다.",
+      "aliases": [],
+      "internalSkeleton": "수직으로 만나는 변이나 직선을 찾아 수선의 발을 확인하고 수선분의 길이를 거리로 해석한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_f49a09b9063302a0110bab1738227dd787dd4add1466d1152fb733b91b3a0ac9",
+        "qid_v1_ff6f0bf7cc510c674a8bdaa73efbd12c007a3479377c64d4f165b2ac9696881f",
+        "qid_v1_0e813c18e3f04b283237c947e05812ffbfcc922fa4d67602605236590ef22ca6"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POLYNOMIAL_TERM",
+      "parentProblemTypeKey": "PT_M1_POLYNOMIAL",
+      "canonicalLabelKo": "항과 계수의 판별",
+      "definition": "부호를 포함하여 항을 나누고 각 항의 문자 부분과 계수 및 상수항을 구별한다.",
+      "aliases": [],
+      "internalSkeleton": "부호를 포함하여 항을 나누고 각 항의 문자 부분과 계수 및 상수항을 구별한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 24,
+      "supportingQuestionUids": [
+        "qid_v1_e5c6c39a303f03299f61f46ad735e90e05c224fef51c619dd0ee5c9db2fce109",
+        "qid_v1_cfa1200cb5c6658b729725110e4aab96be575878f891f96207543a40a2741ab5",
+        "qid_v1_ad39ef54ddc16e79c9adc82b2b6e20d70d03790a626f5c7a1d6c2b4816e04bc0",
+        "qid_v1_e3d1a29ca5e72aa5f159dccd6eefbb9576b092076b78ae091ec92d9b0eeb5d11",
+        "qid_v1_2f5c7d5e06f8f1b0d88f8f8c1b3790a64dddc883d94a8cbbe5ae831be4e80ba1",
+        "qid_v1_4d9b67cc2879447a511085a249d14859edc4a3fed8872a151fef17864e9efeda",
+        "qid_v1_cf66eac49239cb9c979eb76d7e70184b3ff301c0ce6ed808544e32037dae7e33",
+        "qid_v1_1c6b1ecb71bb23a22d6c6daff464831d6fc4c11afb96a341f42beb161c193cde",
+        "qid_v1_c8503173b626e33d738ee1dd2ab379702f8e5c24ed070e34354621e4bdbd084d",
+        "qid_v1_028f91af366dec677dfc98dd4df475d29892d476d1bec285e04682e6eb67b34e",
+        "qid_v1_43745dd5d851cf52b033140c533e474877b17d869f06458ee9cedcf9fd8a6562",
+        "qid_v1_43b3a48c2cb8e8c2b17012621d00a2749bfcf44ed4f72dd957da119535945274",
+        "qid_v1_90d6f940383f6d3f024cb10c341a0e5b5b13e1d2802b41060bdbcd197868f07f",
+        "qid_v1_cf671e44d13d087b1e22b496741da378411d2139a340ac19eb294d01ca418d93",
+        "qid_v1_446c944066bb03b12d632430b0a92f80fcd6e4449d5de58adb5ae8827aa00be3",
+        "qid_v1_ac8be247b528a56226596f67819ca77d0cc0083ac487c57163dd4aa63197fa54",
+        "qid_v1_bde0096f4af87419355b4d9ba7e96568097d39a8de76c2157b079ea967291939",
+        "qid_v1_c7efed7280e7a0be11843224d402be3d965d69e841759844c0f1326a7396ff3c",
+        "qid_v1_15c723c5ff317f4f9ea746b3897e8864866f717ef3e4cc8700716b8a80234732",
+        "qid_v1_f196fed52ef3a8edc30b8f35b2bec1237f61c8b0f329b1847a84cfbb47981e2b",
+        "qid_v1_9122c5d8ec614a492efee66e374be334b5633de95e3fa672f76288461ef31fbc",
+        "qid_v1_208240a455142d2bfb72035b54e1cd0dbaabdb3f13dfd8e1496e80ef28e8b8a9",
+        "qid_v1_7bb7594ffa7b43e7222b27b79c7a1a484613b36a3f247493351e248ff20e084b",
+        "qid_v1_801ea3b9b60e352ef378ef00e89360d4464faa9b2b5b821c49a503537cd64294"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POLYNOMIAL_LIKE",
+      "parentProblemTypeKey": "PT_M1_POLYNOMIAL",
+      "canonicalLabelKo": "동류항과 식의 정리",
+      "definition": "괄호를 풀거나 곱셈과 나눗셈을 정리하고 문자 부분이 같은 항끼리 계수를 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "괄호를 풀거나 곱셈과 나눗셈을 정리하고 문자 부분이 같은 항끼리 계수를 계산한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_73d4b87c9605dddd3d8bb7b918af3d9ad1b0e01f0a3cd387294dcc18147c9794",
+        "qid_v1_319cbd1297df44fe2478388b150c40c0230f2b0cdc3f11c6d92e686989a85d61",
+        "qid_v1_530d992b4cfb3c72a19cc32bc1431252f9b4b22356c8258d4503dfcf3ebd5bb7",
+        "qid_v1_fbfa18bd55a864c2744df318e083fdfa020b3b00f1f0f8cce2588698316f2a99"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POLYNOMIAL_RESTORE",
+      "parentProblemTypeKey": "PT_M1_POLYNOMIAL",
+      "canonicalLabelKo": "등식의 빈 항 구하기",
+      "definition": "등식 양변의 항을 정리하고 미지의 항을 한쪽에 남겨 원래 식을 구한다.",
+      "aliases": [],
+      "internalSkeleton": "등식 양변의 항을 정리하고 미지의 항을 한쪽에 남겨 원래 식을 구한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_c741c464cfe2d3eafdff45d9ced5147a9918f58d21c957d2772f00b2651b2aea",
+        "qid_v1_54fb63e212ee0cee45bc36de1f9895d4358739be92be33bd096e7baa7e2c50e3",
+        "qid_v1_7a8b18f5782c10ede57b4a902421ade7f166fc1c3ec0c63ca4977a294925d00d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POLYNOMIAL_DEGREE",
+      "parentProblemTypeKey": "PT_M1_POLYNOMIAL",
+      "canonicalLabelKo": "차수에 따른 분류",
+      "definition": "식을 간단히 한 뒤 계수가 0이 아닌 항의 차수 중 가장 큰 값으로 다항식의 차수를 정한다.",
+      "aliases": [],
+      "internalSkeleton": "식을 간단히 한 뒤 계수가 0이 아닌 항의 차수 중 가장 큰 값으로 다항식의 차수를 정한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 10,
+      "supportingQuestionUids": [
+        "qid_v1_7daedd1a4924fa7baebdb0c702be688b0cec981af1f890c2b4d1836947a0eee3",
+        "qid_v1_bc708d74dc69d58b6918034d93661590dd575050d2a8a7f9f1589684082facf3",
+        "qid_v1_fb4ced25900e0d6a30085841cbf135c4c752e75badedf71704907041537cd082",
+        "qid_v1_225d3da614de277b961c2cca4cae2b5b1d4b49b736ad92f4f81be2accf3163b7",
+        "qid_v1_456ddbbfb43fb347a64fd8f306a687676b01e0053f090e56e83a96076e017853",
+        "qid_v1_1a1338fecc2bbb0a9d28d9a5a1ab067186d8b5574469406bed96ec9a3a620eda",
+        "qid_v1_15906ef434e1acf9b08955c034d8f69ea438baceb95445a5cecf5c37a6548aa5",
+        "qid_v1_6f70e854ca0ea8a66b15cb5c3244f10fd5d77d7fc4173dfd0235ce7d728e083c",
+        "qid_v1_5aa3c5dd743071e30c94fb4bd1cd6ea985c2b67f9c62c439c7631bb5efff770e",
+        "qid_v1_d54618af9e541960ab163c337926c6c1bc48d107361342f6e01b11d4b8fa4a35"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POLYNOMIAL_MONOMIAL",
+      "parentProblemTypeKey": "PT_M1_POLYNOMIAL",
+      "canonicalLabelKo": "단항식 판별",
+      "definition": "수와 문자의 곱으로 이루어진 한 항인지 확인하고 문자가 분모에 오는 식을 구별한다.",
+      "aliases": [],
+      "internalSkeleton": "수와 문자의 곱으로 이루어진 한 항인지 확인하고 문자가 분모에 오는 식을 구별한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_378ef0de9b68a2fb2c826efb4a2f05e50f509628f137dc0f50f025d3d82dd3ca",
+        "qid_v1_03af1aa9078386d78878ff3edd2efb1609ce8185fee63d310da265465cfa4b91",
+        "qid_v1_a347bce8739e94ba1768b09c8d8315888627082d9c63417213e11f43b53642b4",
+        "qid_v1_781efbb876171012e26b25a18cfd6defcae0469cb1030503a3a56a9b2272363b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POWER_LAST",
+      "parentProblemTypeKey": "PT_M1_POWER",
+      "canonicalLabelKo": "일의 자리 반복",
+      "definition": "거듭제곱의 일의 자리가 반복되는 주기를 찾아 지수를 주기로 나눈 나머지로 일의 자리를 정한다.",
+      "aliases": [],
+      "internalSkeleton": "거듭제곱의 일의 자리가 반복되는 주기를 찾아 지수를 주기로 나눈 나머지로 일의 자리를 정한다.",
+      "sourceUnits": [
+        "M1-01",
+        "M1-02"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_c9173868ac129ae8fc7af485cfbdc2d5d7ee9447e9878f5ba0c96ddc743403bb",
+        "qid_v1_9a9f1abf8cc124c55a868e270eadb3d1d760b8399cbad38a3dbe844fd98e7969",
+        "qid_v1_c5d323fad53fdba3dd92edaaf6eacf52599cb5989e899c6890cd908b02c2d95e",
+        "qid_v1_0d842df9272efdea777617102940d0dbc1685bc804d90928bf54e570c631c019"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POWER_PARITY",
+      "parentProblemTypeKey": "PT_M1_POWER",
+      "canonicalLabelKo": "마이너스 일의 거듭제곱",
+      "definition": "지수가 홀수이면 음의 일이고 짝수이면 양의 일이라는 성질을 이용한다.",
+      "aliases": [],
+      "internalSkeleton": "지수가 홀수이면 음의 일이고 짝수이면 양의 일이라는 성질을 이용한다.",
+      "sourceUnits": [
+        "M1-01",
+        "M1-02"
+      ],
+      "supportingItemCount": 7,
+      "supportingQuestionUids": [
+        "qid_v1_10cdde6755ed255cb43f36d1b70f1f7aec3ec40ba8f0b627e5b4a836e1ee3d8b",
+        "qid_v1_7edc7a81b38b84198466ca51d70ae54113a294cb4a7afd10f2c37c565cb46350",
+        "qid_v1_c4633cde4159cacfa3240abc83909baef26359388ec8baa32d3f5e07c1d53033",
+        "qid_v1_98f0a921f4f581e181004ddd666aded3780113a0c95a01d6a807d8b83b9fe491",
+        "qid_v1_4955fe1d1554e8c7b7df35eaa139f373cd7e766e110ccfd64ee51917573ee35f",
+        "qid_v1_47ecf0c02d656248fb88131bd9a1e565c35a19a4b55a048d663410ac1deb2286",
+        "qid_v1_6efaa51c91cc6059ac0becd4295b60506efdc58b61a50a7c7ca5f247e733cf8f"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_POWER_SIGN",
+      "parentProblemTypeKey": "PT_M1_POWER",
+      "canonicalLabelKo": "밑의 부호와 거듭제곱",
+      "definition": "괄호가 거듭제곱의 밑에 포함하는 범위를 확인한 뒤 지수에 따라 크기와 부호를 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "괄호가 거듭제곱의 밑에 포함하는 범위를 확인한 뒤 지수에 따라 크기와 부호를 계산한다.",
+      "sourceUnits": [
+        "M1-01",
+        "M1-02"
+      ],
+      "supportingItemCount": 6,
+      "supportingQuestionUids": [
+        "qid_v1_4d407b7b22a38117b44f4916be247f766bd1d01c75df1d3083e6f4200e9a5e65",
+        "qid_v1_dcde86769df5f58a9282b22737ad5db0458ed4fa0f8db637668355789b011058",
+        "qid_v1_f60bd0826fcaeedbf654986620a2ef75b6c28c53e8eec81a113e27c88dd586b6",
+        "qid_v1_bfb61e922a48e4914ec183d7e608ccc872fba084b088cb66540d51464a63f1bb",
+        "qid_v1_df91d0aff710c216314b75efa9fc847a88b4f17ff77fecce196b33761a16c5bb",
+        "qid_v1_731075d13ec20408c69523cd53d1d9c543f31e2026deea5cbdd25329a05d32f0"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_TEST",
+      "parentProblemTypeKey": "PT_M1_PRIME",
+      "canonicalLabelKo": "소수와 합성수의 구별",
+      "definition": "1보다 큰 자연수에서 1과 자기 자신 이외의 약수가 있는지 조사한다.",
+      "aliases": [],
+      "internalSkeleton": "1보다 큰 자연수에서 1과 자기 자신 이외의 약수가 있는지 조사한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_38d44411b60118b8f0c5ea883b69bcfb20012289f1e4b5351ef28e8271eecdeb",
+        "qid_v1_3ec53ccd70eab34ea5eea0b4443880de5dc4eda806b5e37806155c0176d400fb",
+        "qid_v1_957a78ad39223b97b86ed55e5bf9466250b20342097c3a4d80b2c066992c0378",
+        "qid_v1_5c8e1a89fd4d8f9e1860f2e8a1105881fe995c71d13ccb025fb284f1b2d92686",
+        "qid_v1_9fb434a501ba7a36815cf1d0e723a8d744a266dede56b63789130fcf84250474"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_CONDITION",
+      "parentProblemTypeKey": "PT_M1_PRIME",
+      "canonicalLabelKo": "조건에 맞는 소수",
+      "definition": "범위에 들어가는 소수들을 순서대로 조사한 뒤 개수와 수 사이의 조건을 적용한다.",
+      "aliases": [],
+      "internalSkeleton": "범위에 들어가는 소수들을 순서대로 조사한 뒤 개수와 수 사이의 조건을 적용한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_f89dad192f85ed90d87f30257d1bd62b7075af2a163b735af69ad42ac51a5190",
+        "qid_v1_df10ef2f9343c35713669931eacb2faf1d5d90bb9ef9e2e55379ad1f9c4b2bb9",
+        "qid_v1_896f72bf6f57191519ad9282f9d99624b17b4f3d1ede55a05c62771ee3b788af"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_FACTOR_EXPONENT",
+      "parentProblemTypeKey": "PT_M1_PRIME_FACTOR",
+      "canonicalLabelKo": "같은 소인수의 지수",
+      "definition": "자연수를 소수의 곱으로 나타내고 같은 소인수가 곱해진 횟수를 지수로 모은다.",
+      "aliases": [],
+      "internalSkeleton": "자연수를 소수의 곱으로 나타내고 같은 소인수가 곱해진 횟수를 지수로 모은다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 11,
+      "supportingQuestionUids": [
+        "qid_v1_62679f16c03d34857536941f0d4f62713793696538afc5a0286ec4dbccef105f",
+        "qid_v1_66042ad8977d9a216ef880e3feecf0eaeef586532ce20286f2d3b320d9c17e1f",
+        "qid_v1_098528cf4b785d2d70a83df80a274fedca0228b5a4a7cb085c90b25e95f51359",
+        "qid_v1_4402cda0870ec432e7eb3183cd2e4630b6b493b88b51e256cdbcd7d705678186",
+        "qid_v1_0aba64dfaedc424a25d84c63767b0a579b022d777051f93055bfa6905953ace3",
+        "qid_v1_402de12751ab484236fde90ba81031c00eb87700d0a2b3ded0ae4a150f1358d9",
+        "qid_v1_b03568d6b05008ec6777069bbd6a70c98292c1e429a4a4e94fb0a30139727288",
+        "qid_v1_6833e342770d3e0ea9e612f934642c1b8d005d9ee035fb812956099f063cd72e",
+        "qid_v1_72420a35fbf4f8f16a50704b48b12ef3c7b152ddc287ca811e16b25d9c5aa0f6",
+        "qid_v1_cab07123fdd99b03689714a5d2730c7804bb46e3b45ac9ebffb891e1dbd3f5dd",
+        "qid_v1_18ce67df7a2bf9aaf10b2d29f00e171634420f7a6ff0b0c431bae5b03cce5a91"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_FACTOR_SET",
+      "parentProblemTypeKey": "PT_M1_PRIME_FACTOR",
+      "canonicalLabelKo": "서로 다른 소인수",
+      "definition": "거듭제곱의 밑에 해당하는 서로 다른 소인수만 한 번씩 골라 합이나 크기를 비교한다.",
+      "aliases": [],
+      "internalSkeleton": "거듭제곱의 밑에 해당하는 서로 다른 소인수만 한 번씩 골라 합이나 크기를 비교한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 10,
+      "supportingQuestionUids": [
+        "qid_v1_0dd13c75a7a28e15094dc1208b311f732062b8b97ec9d5f0ddf550ce21fe55f2",
+        "qid_v1_c4abdaa3a57f91ac54857c1ce6df8cfd1ad43794e9adea3584c49c261cc2b67b",
+        "qid_v1_9c25bbc4e5b0603ac799a2b5eb9be48f7cc2a168f4fee37f69b682b7063ae241",
+        "qid_v1_21b402704814034061e76f43aae6d8e4676e5e5539a6b140a4d55935a3fb190f",
+        "qid_v1_2f7291b2aa035fa27a9fbad6c90cae5d5d21980048744b8218c8e07f4f30f551",
+        "qid_v1_5ed3f730c13b121107879be4649bf9d4a51693c18a1a40dc38d7938de3c2571f",
+        "qid_v1_4d8e080d459274401a4479374062c03e562c2448cdd7d9ed506d77428417de97",
+        "qid_v1_6f8d4c729dacbee5ee21bcfb0353fdccc0100a8113f3fdaed0228d836d973cdf",
+        "qid_v1_c0c4d1e061d1f082c74ec5d766020a5390c7cef4a2e876de6e95c4d9f51bd72b",
+        "qid_v1_1497d242b2a6ed7cf761586c6cc5453a2c5838db361295cb013936fa85a61d97"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_FACTOR_RANGE",
+      "parentProblemTypeKey": "PT_M1_PRIME_FACTOR",
+      "canonicalLabelKo": "소인수 조건과 범위",
+      "definition": "허용되는 소인수의 조합을 정하고 그 곱이 주어진 범위에 속하는지 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "허용되는 소인수의 조합을 정하고 그 곱이 주어진 범위에 속하는지 확인한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_fca4c2b75c09dd6fa755c717f9b3e5e09cbae4efd4a384ab3b86e1410f5841db",
+        "qid_v1_243ba8025bd518070f7839d88a467831e87aa8375318504ae4af5f9916439201",
+        "qid_v1_05c9d87486dcce06cc8712574e0df56f90bf559f120b733db572dc352852b95f"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PRIME_FACTOR_ZERO",
+      "parentProblemTypeKey": "PT_M1_PRIME_FACTOR",
+      "canonicalLabelKo": "끝자리의 영",
+      "definition": "소인수 2와 5를 한 쌍씩 묶어 만들 수 있는 10의 개수를 센다.",
+      "aliases": [],
+      "internalSkeleton": "소인수 2와 5를 한 쌍씩 묶어 만들 수 있는 10의 개수를 센다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_ded6290d1d60cb6776dec78d08fe77fc3771330991bbae18a501f0ddc8088b4d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PROPORTION_GRAPH",
+      "parentProblemTypeKey": "PT_M1_PROPORTION",
+      "canonicalLabelKo": "정비례 그래프의 모양",
+      "definition": "비례상수의 부호와 절댓값으로 원점을 지나는 직선의 방향과 기울어진 정도를 판단한다.",
+      "aliases": [],
+      "internalSkeleton": "비례상수의 부호와 절댓값으로 원점을 지나는 직선의 방향과 기울어진 정도를 판단한다.",
+      "sourceUnits": [
+        "M1-04"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_63aa5cff06cc37da209ee601983f78bcb3bb1a8a408aac1a40435140ec1a9ee2",
+        "qid_v1_f1e79385d4dd809e7a158e62756dcef11dd8b0287b7577f46976eb9bca3a196d",
+        "qid_v1_f8f93773ec4f12d3bbfb8c2dbbfd51a4f2146724b54702133a5c36b5f6236c8c"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_PROPORTION_CENTER",
+      "parentProblemTypeKey": "PT_M1_PROPORTION",
+      "canonicalLabelKo": "정비례 직선과 넓이 이등분",
+      "definition": "직사각형의 넓이를 이등분하는 직선이 대각선의 교점을 지나는 조건으로 비례상수를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "직사각형의 넓이를 이등분하는 직선이 대각선의 교점을 지나는 조건으로 비례상수를 구한다.",
+      "sourceUnits": [
+        "M1-04"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_ef8623122f692cc22051f06c9a27f92bf9330a5c825d786a78ab72cd8a4fae54"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIO_SQUARE",
+      "parentProblemTypeKey": "PT_M1_RATIO",
+      "canonicalLabelKo": "정사각형의 변 사이의 관계",
+      "definition": "맞닿은 정사각형의 변을 이용하여 같은 길이를 두 방식으로 표현하고 비례관계를 정리한다.",
+      "aliases": [],
+      "internalSkeleton": "맞닿은 정사각형의 변을 이용하여 같은 길이를 두 방식으로 표현하고 비례관계를 정리한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_01347a8ce61e6aaf29ccc169d63c783bb207a1f88cfdf8425d3dfa505fa16fdf"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_SQUARE_NUMBER_EVEN",
+      "parentProblemTypeKey": "PT_M1_SQUARE_NUMBER",
+      "canonicalLabelKo": "제곱수와 짝수 지수",
+      "definition": "소인수의 지수가 모두 짝수가 되도록 고르거나 홀수인 지수를 곱셈과 나눗셈으로 조정한다.",
+      "aliases": [],
+      "internalSkeleton": "소인수의 지수가 모두 짝수가 되도록 고르거나 홀수인 지수를 곱셈과 나눗셈으로 조정한다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 8,
+      "supportingQuestionUids": [
+        "qid_v1_37fdb6b6222c28be4d529d24dd95cfc4380a009c795c37103079b987600b8019",
+        "qid_v1_7a34a65d165c0177255744f1c4454bac25b34b1f5b63244adba7bcb4f0ca3009",
+        "qid_v1_f3ef875b06e6ffa15c3fc2cdea1c27524e52c4b53061ebda42b43969ccb24ba7",
+        "qid_v1_d3f4c197031f8df542ebf4f61fcdc6626727ab2a164c1d1743c18706eb97b481",
+        "qid_v1_1a6b807dfd97cfde336d0d49150031a393ba84b532aebcf81b26303994146dd3",
+        "qid_v1_06bc4c93807bba49a618fda8fbfd1778b149597ed2f8cfc735066891f9afdbf2",
+        "qid_v1_cffe9d1f8ef87670889f0763f95678f04d8b1991e6c20c6893392b3b77d7c4c5",
+        "qid_v1_1dc8559c7e1496a059b277f162eda1182ec2bd41d56ca70d21daccf9ca91f64a"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_SQUARE_NUMBER_COMMON",
+      "parentProblemTypeKey": "PT_M1_SQUARE_NUMBER",
+      "canonicalLabelKo": "공배수인 제곱수",
+      "definition": "여러 수의 공배수가 되도록 최소 지수를 정한 뒤 홀수인 지수를 올려 모두 짝수로 만든다.",
+      "aliases": [],
+      "internalSkeleton": "여러 수의 공배수가 되도록 최소 지수를 정한 뒤 홀수인 지수를 올려 모두 짝수로 만든다.",
+      "sourceUnits": [
+        "M1-01"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_a8688cbe36b7a7eddf976981545c32920f4d1aad5ea52b0784f46e76f514abf8",
+        "qid_v1_e0328b5eb0bc2f6144bad2e851c5bede62fba7bc52804ae42f61f458cea46b41"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_STEM_LEAF_READ",
+      "parentProblemTypeKey": "PT_M1_STEM_LEAF",
+      "canonicalLabelKo": "줄기와 잎으로 자료 복원",
+      "definition": "줄기와 잎의 자릿값을 합쳐 자료를 복원하고 조건에 맞는 잎을 센다.",
+      "aliases": [],
+      "internalSkeleton": "줄기와 잎의 자릿값을 합쳐 자료를 복원하고 조건에 맞는 잎을 센다.",
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_9194f2667ed473c402677062a770c695c172fb4b15542a27a6f981b00539bb27",
+        "qid_v1_c594f3712f1724183935d2048e28e34a1eaa074ed13a5ae7db57bf4d33096ad8"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_NOTATION",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "문자식의 표기",
+      "definition": "곱과 나눗셈을 계수와 분수로 나타내어 기호를 생략한 식이 원래 식과 같은지 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "곱과 나눗셈을 계수와 분수로 나타내어 기호를 생략한 식이 원래 식과 같은지 확인한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_3c83c259e320dfbf78674b68e98edc06e3ba445e030f08fcdccb53c3b346f2d6"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_AREA",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "도형의 길이와 넓이",
+      "definition": "주어진 문자로 각 변의 길이를 표현하고 넓이 또는 둘레 공식에 대입하여 필요한 부분을 구한다.",
+      "aliases": [],
+      "internalSkeleton": "주어진 문자로 각 변의 길이를 표현하고 넓이 또는 둘레 공식에 대입하여 필요한 부분을 구한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 10,
+      "supportingQuestionUids": [
+        "qid_v1_7bfd3ac3b1e3fdb552dc1999063ebe5a5a9e4de265160d287e4e2c59ccfcb67e",
+        "qid_v1_b5430cc7480d36bead5024eddda75331854701f51c50dc4bc2216f635d6fb734",
+        "qid_v1_d5cd68bb0b7543750b9ed702045fe20035031ca339a2a1ad10e348305351b35b",
+        "qid_v1_6f7e27230097beba6c237055af8dc6075e564beda06cd3757693d6de3092b064",
+        "qid_v1_de199194ec3f442eb45bbf645a4f80fc02142d07cda277209a6557cd5c624194",
+        "qid_v1_6f8b912a0996997a647da3bbdb2709556873f7d07e7dc419d4c7a9e3f3e0ba23",
+        "qid_v1_4e31410fbdfb4e15e1d7013afd5d901c31ea57b1588cf1b6eba932ca5d3a0773",
+        "qid_v1_7e2ccfc177ea1f105e033287dde51183f2254032895f22f5248f363134601c6a",
+        "qid_v1_d17aeffe493c2434d9847099b6cb6eed2fc0fc4f6d1813f3a4eab3ed069bde5a",
+        "qid_v1_681d718722ad8a8eab0ecd08cb3b0cff570d23646574c626b013b54f366e2a76"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_PLACE",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "자릿값의 표현",
+      "definition": "각 자리 숫자에 해당 자릿값을 곱하여 더하고 자리의 순서가 바뀌면 계수를 바꾼다.",
+      "aliases": [],
+      "internalSkeleton": "각 자리 숫자에 해당 자릿값을 곱하여 더하고 자리의 순서가 바뀌면 계수를 바꾼다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 4,
+      "supportingQuestionUids": [
+        "qid_v1_add31b451505401bf77311ce5e4cea5a27f60458a0a43227666cb8e43e891b71",
+        "qid_v1_9ccc0e32444c3198a5a5f2782e2e1151e6b19f990129c46df86a0fc53ec85c5d",
+        "qid_v1_f2c4120708917c8f046cf9759c4d5305813006ac1eef528afc8ed40882eeb293",
+        "qid_v1_036c2821d1a75e5dcac1a43e817c01be54f2838e36794db4ba4ec0d4706d2c18"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_PRICE",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "단가와 총량",
+      "definition": "단위당 양에 수량을 곱하거나 전체를 개수로 나누어 필요한 양을 식으로 나타낸다.",
+      "aliases": [],
+      "internalSkeleton": "단위당 양에 수량을 곱하거나 전체를 개수로 나누어 필요한 양을 식으로 나타낸다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 6,
+      "supportingQuestionUids": [
+        "qid_v1_1ad3386e7cc50fef104dfe947b896dcc8869aa4d65de9c0211a02106c58f8c05",
+        "qid_v1_9c8640af47d6efa903e8e413f47e963dd25e7d4023c0337bca38a71d96ff32fd",
+        "qid_v1_b7f196a93d16a986d6c8bc69351a62fd299da4f21e0f7b7371b6b8290d468369",
+        "qid_v1_71026f4c73a5b74fe5f46e26c665ebb59408884f762944063228fba238161350",
+        "qid_v1_4036e72779a97c9e90ec421171af0e07f2cb06858245a268427f000cc851c497",
+        "qid_v1_9c780515e6f14d6347ab210286693c16870d18e09774639e9754856cb46c4e53"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_RATE",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "백분율과 농도",
+      "definition": "비율을 분수로 나타내어 기준량에 곱하고 증가량이나 감소량과 최종량을 구별한다.",
+      "aliases": [],
+      "internalSkeleton": "비율을 분수로 나타내어 기준량에 곱하고 증가량이나 감소량과 최종량을 구별한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 7,
+      "supportingQuestionUids": [
+        "qid_v1_0dba449b20930d9788c708034657b19b5f282f953e7cc7c7cccf9a414f7769f7",
+        "qid_v1_4d95130be413e14396f0cf3f18de7da45fab923737a6ea6df10ed756f172a8a5",
+        "qid_v1_b396b12a9c4d2629f2f84a96ab9b91984affa6c8f0014687bdbc310ee26ad04b",
+        "qid_v1_aec807481f8c1c64c3a94a0762eb0ba93b7e370d5d822c3d83d711ede02b3936",
+        "qid_v1_58e78ecdf82e9a1cdced65b88c22290faece8eb6f0daf60d3ddae1962a86624e",
+        "qid_v1_61fe8267182b447fac96979db7a6a1cd211a96a3d7b794864f370d2456524476",
+        "qid_v1_23a503e9d690d2c9fdb0e8b11fd05af236494ffa9862f5a65c42b277121db39d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_TIME",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "단위 시간당 변화량",
+      "definition": "일정한 시간 동안의 변화량을 이용해 단위 시간당 양과 전체 양 사이의 식을 세운다.",
+      "aliases": [],
+      "internalSkeleton": "일정한 시간 동안의 변화량을 이용해 단위 시간당 양과 전체 양 사이의 식을 세운다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_74526554c9541d28f901689dffff0eabbde9c3f25ac53217bd5b0299edd3a1cf",
+        "qid_v1_dbf9ebf573112e2b70948aa03a932162661394474d06b87d586428d455f4ad11",
+        "qid_v1_3896127e428d05410b2e78bbffb678c76ea4c3b04f98e1ea10d72eba915a6168"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRANSLATION_EQUALITY",
+      "parentProblemTypeKey": "PT_M1_TRANSLATION",
+      "canonicalLabelKo": "문장으로 등식 세우기",
+      "definition": "양쪽에서 표현한 수량이 같은지 확인하고 같은 두 식을 등호로 연결한다.",
+      "aliases": [],
+      "internalSkeleton": "양쪽에서 표현한 수량이 같은지 확인하고 같은 두 식을 등호로 연결한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_fc5a892a9d8758a47c3ad64bcbe7342696e25360ea74a01de6b47e2f49bb5cfb",
+        "qid_v1_0fc65cd5b2d7c8c68af064d0cdbb7338d39b7a1111ec4fa1a0f57d3c7c9ca3f2"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRIANGLE_AREA_BASE",
+      "parentProblemTypeKey": "PT_M1_TRIANGLE_AREA",
+      "canonicalLabelKo": "밑변과 높이의 비",
+      "definition": "밑변 또는 높이가 같은 삼각형의 넓이비로 직사각형 내부의 부분 넓이를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "밑변 또는 높이가 같은 삼각형의 넓이비로 직사각형 내부의 부분 넓이를 구한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_da7804e58113cdf53df24b7b6a5810c7bff95055cb4b3e0309296c630a41a687"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_LINE",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "수직선의 눈금과 위치",
+      "definition": "알려진 두 수의 차를 눈금 수로 나누어 한 칸의 크기를 구하고 각 점의 위치를 읽는다.",
+      "aliases": [],
+      "internalSkeleton": "알려진 두 수의 차를 눈금 수로 나누어 한 칸의 크기를 구하고 각 점의 위치를 읽는다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 14,
+      "supportingQuestionUids": [
+        "qid_v1_cbc808bfcd66db059095626d8e82e01dc3f669b1785c4fb888e6ab7fcd7ee9b7",
+        "qid_v1_068f4e4bd1105266311eb3a2729c84e28ead2c3da66a65bc3bb4d56466a9d395",
+        "qid_v1_cf49e4d1f9459afcd0cbf913119e66ebba1d55f05b21fce5277c7a12b0fe5bc4",
+        "qid_v1_dcc4111ba4d62a575e8948325baf8c57845c69d85573aaf5376dfcb00eaf79ed",
+        "qid_v1_76656b64d74de9973ccfa3c544f8489e9eeaed0335bc07f026a5d6dba2fe619d",
+        "qid_v1_8ae2d3ec0e8ef6c607a0cfc4c81e084863b865d5a3f18157d7134734478669e7",
+        "qid_v1_87244fd4edc5ca900e6bc0a2efa0f3709169503ffe0c89a8e8164a32dc7147ab",
+        "qid_v1_5fd8270ad085a4f0cb24100aa61ada8c9f471aed07248ce9b8c9171ad47c2756",
+        "qid_v1_44fa57c15a6e3a712ce858b559b33a83e28eb7787328f40ef3c84f072fc11afe",
+        "qid_v1_c3f01d5e585cc6e32c36c049a3c20f3364769c79e5e27970a4dce61e88217dfd",
+        "qid_v1_1ac037e304c20fed660e639905e4bcc5e7f92b3bff8568928a5453f0367ca8a7",
+        "qid_v1_88081ef1199ecd6e998caba37179cd5b3ccac8e41dbea85aae9b640bca977cbb",
+        "qid_v1_740c0b9020cbf8e1f40e29104e764cdd7a1ca7e4ad38060190c53dfe7df6655a",
+        "qid_v1_7704b9811a35faaa3470bf835cf8e76dca36cbefce8614a209ae23a9b5f0f6c8"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_SYSTEM",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "수의 포함 관계",
+      "definition": "자연수는 양의 정수이고 정수는 유리수에 포함된다는 사실과 0의 분류를 이용하여 진술을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "자연수는 양의 정수이고 정수는 유리수에 포함된다는 사실과 0의 분류를 이용하여 진술을 확인한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 14,
+      "supportingQuestionUids": [
+        "qid_v1_f76ca56926d40f3280d90d4aed6766ad48ecf3b1e06098eb73d96e4c42003ddb",
+        "qid_v1_b48046a9bf5151f1508b48b7da141ff01fd04dcdbbacc542b88d99db1baafe28",
+        "qid_v1_10327f75cb1e6354e25b35d0fa1b232af5fbb13440c7b16d88571b7bffcf028b",
+        "qid_v1_33807974c5d0cc70e7962578a2eb88b4e1d2f65719b8dcc1bee028fe8ec8636b",
+        "qid_v1_3e684d26f58755911ab48fa36b2246ca8b2e40425cf482303b6b2d2f52735e0b",
+        "qid_v1_170c80d4f00d34b5fbf3dcbf6f73f2d77fd69efea47783f82c82939145128458",
+        "qid_v1_57bcfb1457f150ecb5d6f923400f3419a2f6857b337b0c76cf3f249b0993ff5d",
+        "qid_v1_577d64bf20ab6393278ad44b569d9d31560a42d5f55acf642c61e945eea95a40",
+        "qid_v1_e0502ab88f49c2b853e5c93b9ca6c7d452f6236e0268106e40ca347173fc9778",
+        "qid_v1_ab890284ad9511b17a5708115a12c8ff04fb9da10ef2d2f00b3b20fcd2ea8a4e",
+        "qid_v1_aa3385994916eb0615a7baf422408f7a05d102b3b42a9c3f1782de80ed9396e7",
+        "qid_v1_bc7302cda63dc664fa4ef1903e7e9685a1dfd10fcd0089a90df66f5a5b68b1d6",
+        "qid_v1_744e354e668d5feb2842ce31aa0acacd3f97be1bcdcdf023784680d94a5f0e53",
+        "qid_v1_1ba203aad7123f41f527ebff379dcb855fa14d56cee257e5c07117c6efd6a511"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_SIGN",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "양수와 음수의 구별",
+      "definition": "0을 기준으로 양수와 음수를 구분하고 0은 어느 쪽에도 포함하지 않는다.",
+      "aliases": [],
+      "internalSkeleton": "0을 기준으로 양수와 음수를 구분하고 0은 어느 쪽에도 포함하지 않는다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 8,
+      "supportingQuestionUids": [
+        "qid_v1_4b4eb7867728a8e81543e07043554f4d0bce30c2882eb31f64c03cc0f9909156",
+        "qid_v1_2918d49bae33bbaa444513fb884393d4d74054b6b31fbc9adaa565a114b0716f",
+        "qid_v1_cabb28cc5744e1fc2b0eadc37e174070742fdc231578dbe65ae10c7fb150076f",
+        "qid_v1_b360ed1678b3413d71943d31fa8da403598630f0fab293b30911a2c0c6eb0cb2",
+        "qid_v1_40e89f24dfa07f9d38d861d295911dd96cb78a1e9d3036ca4dcb2bc90ba1a78f",
+        "qid_v1_3dbf5c2969db580c0d222a48ef76c32197534d5fd8ab173a5d8d678585453feb",
+        "qid_v1_bece52db940a26576537e1463d96dcdcd13339e11ab5894a48d9e0f4521e46ab",
+        "qid_v1_2e70bfa98d2fc240cd4250e3e371550de79e700c6a241bb2aa8270ca39ab7739"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_INTEGER",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "정수와 정수가 아닌 유리수",
+      "definition": "분수와 소수를 약분하거나 계산하여 정수로 나타낼 수 있는 수를 분류하고 조건에 맞는 수를 센다.",
+      "aliases": [],
+      "internalSkeleton": "분수와 소수를 약분하거나 계산하여 정수로 나타낼 수 있는 수를 분류하고 조건에 맞는 수를 센다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 11,
+      "supportingQuestionUids": [
+        "qid_v1_38c5a2d9c13f5600f6ae64f02d71fe1926d77e5fa4e205b456de9345167d9ca9",
+        "qid_v1_d3c397cde1e7022c62d69655e1a3bf35ae514f3d9cd2b010a443883c8a9addb2",
+        "qid_v1_b69f5a2324075b959a5dbb2633618368d7390bf586abae8d0814cd34715de7cd",
+        "qid_v1_41d6c18d4685f57fbe0c3b6c2a74ebdacafb6447000c3dfc52f2b22c3bf80e34",
+        "qid_v1_39f9e70535a2a9e95a0a4e8401803779f5473b8d20e7a45d00244362fd50bace",
+        "qid_v1_f4d17c4ffcb472eba9a0bd41cbed3a3a01ad989b9651a61c29edd452a65a4dd3",
+        "qid_v1_e04681e006fdb06156d5e69c041b1a8e7869ace8bf77eb03980f04544e979f34",
+        "qid_v1_71b769379d72417ba53ff489a52e3506b61cad16b917be58a905418171f14235",
+        "qid_v1_3233240d4970498959827b1759786a69f091d3c3fcc6e54f932f17e5d841ea16",
+        "qid_v1_c391b2207e457fa86c012c9eb62ed51c51eec3a76e7889408b22bfb77ebdbedb",
+        "qid_v1_7ff810c3532546ea1e19231fd3bd2381b286400fd4af4c6dc8206d36a63e576a"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_INTERVAL",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "구간에 속하는 정수와 분수",
+      "definition": "양 끝 값의 포함 여부를 확인하고 구간 안에서 조건을 만족하는 정수 또는 분자를 센다.",
+      "aliases": [],
+      "internalSkeleton": "양 끝 값의 포함 여부를 확인하고 구간 안에서 조건을 만족하는 정수 또는 분자를 센다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 12,
+      "supportingQuestionUids": [
+        "qid_v1_11985d28293b063bb25b259ad3153c1578c41cd58478acbf480fc14d7a05a3d2",
+        "qid_v1_476aeef5fe2be78a1fd5f98e4b6713b67ff80308f5c464c2c36bc56403fba2b9",
+        "qid_v1_a8cca640d710a66d07f8f72f772b197e837f4b77a370ed545f198fe421f449e0",
+        "qid_v1_8897125562fcf7fddad85cf946713e667ee011f75f6a3100db9ee488c52153ad",
+        "qid_v1_d1884d8838a6123e211c15e9c544140436e3a12c9a451a58b562e51efd654b1f",
+        "qid_v1_50b7ca6652a15084fbd297de1cf99ba09cadd4cc55313be3ac68c27ed91e5d6b",
+        "qid_v1_8a971ba669c55b2958dd9743a73460951a05c71007003141eb95ced4827eb8aa",
+        "qid_v1_b4225c903f4e3699b09e403e5a4457f8b37527b9e00a87d8345c412ecdf34724",
+        "qid_v1_3f4c2ec9676e77b91d8d99901527cc95b8f7f7617817318c23f613b2ddf903c3",
+        "qid_v1_34b1d8a0a21e3cc5b8ffe7e2ecd65aa847e917e2b70b0b87bdc01d6e6baa1574",
+        "qid_v1_a170f2611457a52b71834b1ebd097c8ccbb7c2779e9c478555a39fa7a74c0845",
+        "qid_v1_28a61cfe49296d39cb2c1f253017103562562e727742345f9d82ada355402416"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_PRODUCT_SIGN",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "부호 조건으로 식의 부호 판단",
+      "definition": "각 수의 부호와 곱하거나 나누는 음수의 개수 및 덧셈의 부호 관계로 가능한 결과를 결정한다.",
+      "aliases": [],
+      "internalSkeleton": "각 수의 부호와 곱하거나 나누는 음수의 개수 및 덧셈의 부호 관계로 가능한 결과를 결정한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 7,
+      "supportingQuestionUids": [
+        "qid_v1_00d8192562077280ea93f1fd04d473001153fd740d1c584e14a8f2e8b8f668b1",
+        "qid_v1_0cddfb91a19fada193e3825e05f58fe4a101e51d87fd671ed9471b2e35a449ef",
+        "qid_v1_3395ec58abd0150111fc771c6f1925d4aea045b7bb01f6743f0ae89d9ec257c8",
+        "qid_v1_2c0e97d87d1ee4203c319bfd4917a89abfb97002d0b6c2235521fd8f46d88f7c",
+        "qid_v1_153c91766b6c4d710a4149b4b3768cf76c9843928189ca4dbbf6f2793ec924ff",
+        "qid_v1_44c4c7b7cfecbbd9d4a49e90c60fd5b87e48595a2aa64870a8b42dc10517b762",
+        "qid_v1_50b0b9602c7028eac0907450123004bc661bb281ed010128e6700b7c84ad7b8c"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_CHECK",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "유리수 계산 과정 검토",
+      "definition": "각 식의 부호와 연산 순서 및 계산 결과를 직접 대조하여 잘못된 단계를 찾는다.",
+      "aliases": [],
+      "internalSkeleton": "각 식의 부호와 연산 순서 및 계산 결과를 직접 대조하여 잘못된 단계를 찾는다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 8,
+      "supportingQuestionUids": [
+        "qid_v1_e55ce08ce42553bb24c5024befd48b49a67127de2911679c1526846273fcc891",
+        "qid_v1_1c5855277fb640622d49e49e80096815dac4c24c0e5ef734f837e7e0bfa61fd7",
+        "qid_v1_ac976729d38379f011b8e0512ee1095bdeb6e2368be02d7851b8e2439bd9e21c",
+        "qid_v1_39e5d4c1f26294f13228e5082f43e102f3ef1d6d0f9688c996391d96d427399b",
+        "qid_v1_7e63e1a418ef82ca16013a95340db6ec540c64442dcdde4ca33811deb58be243",
+        "qid_v1_0db5f73f09a3d27d2fadd06e29c34eeb5d5b66f1326c3b393004e148b6c378a3",
+        "qid_v1_5a5edfa245c3c6a1c3e58eb624db168a941322281b4ca56f874b6214c86d993d",
+        "qid_v1_2e729a85e7e224a48cc151eeba2702418bafed263f570b3c391f545d258c6001"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_MIDPOINT",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "수직선의 중점과 거리",
+      "definition": "두 수의 차의 절댓값과 두 수의 평균을 각각 거리와 중점으로 해석하여 위치를 정한다.",
+      "aliases": [],
+      "internalSkeleton": "두 수의 차의 절댓값과 두 수의 평균을 각각 거리와 중점으로 해석하여 위치를 정한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 16,
+      "supportingQuestionUids": [
+        "qid_v1_33d37f231d5492be1c5f1b03636537b39df067b4b59570891b3725405d42bb8f",
+        "qid_v1_27ebc575b8c83f6633fe52c999e39bf251ca3cae8834c4cdf2578c82977880a5",
+        "qid_v1_41fe48ea1837737b0c0e734bb174a63c5a5c2e4cf9433804c5b097ff5ac5096a",
+        "qid_v1_c445ffa3d002380660a6863acf576ded31eb4cb2153c711f0d5756134f807d08",
+        "qid_v1_d75bea8a55b980f034b938fc8120c4a32419b26744e7b25e72f0885515920423",
+        "qid_v1_8d93d525815b5d46777f1c4aefd6eb2879b87e484e18ab9cb9dae2dfe8af9266",
+        "qid_v1_e7f358c40640eba32403e9287fb91a671c2f45bc23d276addab7578db527d547",
+        "qid_v1_875a84e064222a75016d6195b3ad217408dd190bc28c447c5ec9c4416b3d9729",
+        "qid_v1_e6e8a1a0c177f98006f32221f02ca0d23cd8f90f502ed1ccb60defb89bc71cfb",
+        "qid_v1_36456dc089f51d027fb96aa1b595889ba399175677a2a1fadcb984675e27d9ae",
+        "qid_v1_57b1985df4d86e51d1caa5e980e104c7ecb87b0ae1f0d4889432e238275ac992",
+        "qid_v1_2288cdfc5539cfc2be8d4b1a25e8d95cef4dc322ee82507c4b4a69c6ab647ec3",
+        "qid_v1_aca63268d738b2bec3e2261a399958b3942838fea83a17f127695567e4fb3d4f",
+        "qid_v1_e6c7a155bf1f2724e20d5ee2603688de61dba1e242101c80cac56af2855f301b",
+        "qid_v1_c175ad129f606c125bbd4003eea096aef2449d4d1ebeaa15e7dc983496867325",
+        "qid_v1_2495acb0b6101a7056ec9a6a5826ea80d51647f3bce52182ecd2493d0e4169ce"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_ABS",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "절댓값과 부호 조건",
+      "definition": "절댓값이 같은 양수와 음수를 후보로 놓고 대소 관계나 거리 조건을 만족하는 경우를 고른다.",
+      "aliases": [],
+      "internalSkeleton": "절댓값이 같은 양수와 음수를 후보로 놓고 대소 관계나 거리 조건을 만족하는 경우를 고른다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 9,
+      "supportingQuestionUids": [
+        "qid_v1_b96587f57bab7c6ffdb50735a6dde089a396d5fb237075e47b262e0cfb07cfad",
+        "qid_v1_09b355bfab290d6d9cddf0b53a0ba08be870aa11da6bbd0b3e198e232aab68ff",
+        "qid_v1_c22f466f6f9b9ad6068bf1b70f8d65954ef694da16a60ab62b9e5590f20d9363",
+        "qid_v1_01526e532a98daa2ce916e0da0668887daf6c0dd9b714b2ec72f9045b00b759c",
+        "qid_v1_d0f5df990e3dbf7e6fa6273d65961e09bdb336667efc3ad1c1f3ba39dbda7e6b",
+        "qid_v1_bf8453833d64a119bb57ea5398c4ae33b067f2e2a0313b5da1ec09cfa6b4f7b5",
+        "qid_v1_26e589ecde4607a5dbcf1602fd2193f5ea614fb5cc597a97ce6dc7869d0cee77",
+        "qid_v1_d88024028775602e28cdaf56c38f7a698dbbe7320abba3c84cf68a0d3a014d62",
+        "qid_v1_04d3045ca29e15eec1ba1219ebe0cf862d1c786730d70856a8e00197829d9477"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_ABS_EXPR",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "절댓값을 포함한 식",
+      "definition": "절댓값 안의 수나 식이 음수인지 확인하고 음수이면 부호를 바꾸어 절댓값 기호를 없앤다.",
+      "aliases": [],
+      "internalSkeleton": "절댓값 안의 수나 식이 음수인지 확인하고 음수이면 부호를 바꾸어 절댓값 기호를 없앤다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_a7891ddd68a181dff2f2e674ec3b938619b83f1042636dceddc5fad14dc619bd",
+        "qid_v1_5f111f646a03cee804bd7d30caf5db29bfcd018ba9ff8e0e6d2745734f22c566",
+        "qid_v1_6cf75549cb99b18332725f5242bfe6473a187503066c4eec5b92bb9b88aa9d2f",
+        "qid_v1_eaf61ac2d2b0ea72e23d4a536dc1153ad06453745f21b97c724346d0ba9ca6ae",
+        "qid_v1_8c7e03260da636cdddc61fa912a31f353c565bcddb297dbd08356830ecc2423b"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_DEFINED",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "약속한 기호의 계산",
+      "definition": "기호의 정의에 따라 주어진 수의 값이나 연산을 정한 뒤 식을 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "기호의 정의에 따라 주어진 수의 값이나 연산을 정한 뒤 식을 계산한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_fec6277c90482b52910481ee46e75358f76a938bde2b502980325dd7e7e7b604",
+        "qid_v1_48404994ed8aa4e9013a0e2a5e727e83665be196c5e8e91293477714e5c43f60"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_PRODUCT",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "유리수의 곱과 몫",
+      "definition": "음수의 개수로 부호를 정하고 나눗셈은 역수의 곱으로 바꾸어 약분한다.",
+      "aliases": [],
+      "internalSkeleton": "음수의 개수로 부호를 정하고 나눗셈은 역수의 곱으로 바꾸어 약분한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 12,
+      "supportingQuestionUids": [
+        "qid_v1_a6491aedf18d7fed7393d41261101a82f87581f4e03733de7e5e91e1f8a9afb4",
+        "qid_v1_c0ca2054ccdf8f6111092d7c9cb857661571f464435cbb539601ded69298ea0d",
+        "qid_v1_334f1585413849a7767c552462c8e736a8a65acb4ad20286a0247bc7ef421a20",
+        "qid_v1_e0af88cfaa24f3e094c0603a43f9373d7caca74ea6989c181d0a9a350cdc8262",
+        "qid_v1_84c1a7ff0503560858815b9a46f97e0795ef54f8400bfa77a541c5e25af5c1d1",
+        "qid_v1_9df4b461c9037898f92144ac6b22a5985f1ff77158a9394e053052489ab24d61",
+        "qid_v1_1e746ac6e80d3f554a789bfd3304f4740b7bb9c730ea160bf51f29c0a6487eed",
+        "qid_v1_1a503204ed2a135a13e47ef32cdcbcd8b40383b087cdde0236fd5acc9ddbb3fd",
+        "qid_v1_dcc70107c8d5d391ec237a635f4081c5cbd70ee533016ad8e8a6ec940ec11328",
+        "qid_v1_30096573e532091e627c56f3761ef350b782a9dcb7cd80a9c9d0b7690aa9e313",
+        "qid_v1_7dbc4efb724e14b22e3bcdda204fe037294a807bd61eff796e45dd7fa50afa94",
+        "qid_v1_1503f726a57bc61383d47612d27971508f788029c9377c00af1c14732a92e597"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_RECIPROCAL",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "역수와 그 계산",
+      "definition": "두 수의 곱이 1이 되도록 각 수의 역수를 구한 뒤 필요한 연산에 대입한다.",
+      "aliases": [],
+      "internalSkeleton": "두 수의 곱이 1이 되도록 각 수의 역수를 구한 뒤 필요한 연산에 대입한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 11,
+      "supportingQuestionUids": [
+        "qid_v1_409b5ea3569f849980220a7b724521680202ff39f4b8d70113e0f8d941889854",
+        "qid_v1_e1e0c511681147fb1d236d478b586cf44676c1910e8913b1efe3398b8fa5db26",
+        "qid_v1_ba8140da11821adffea68ed9299c18e2e6e1444f5dcf2298830be58a9c01abb9",
+        "qid_v1_baa6ba15f8d69d218893e2509ebe3ab19e3ef36f40048df3eaf933e6f8f8350e",
+        "qid_v1_e93862e5fd2b5bd8e1eac08c68c2db3c3b912954de3fb5bb827c4e8adca8c246",
+        "qid_v1_de730e6ab145210e4178d9d6ee44e5ab3f15f612fc6e84930186d8d878295e2d",
+        "qid_v1_0c87ff0b982560520f3db8cde0ee15058ab8365eaf1212aa67c0901d6f019cd5",
+        "qid_v1_43d93b634961767f606667dfe4bcc22101a666cd6b2d5a3e089086d1581cff29",
+        "qid_v1_746482a8e41b112e0096677b6c9a9ae4b3c2a1fd491a2d2c485b8ef39407b5b3",
+        "qid_v1_c3e35a6cda3405bdf9ba8e08111265e8e80b38ec5f5267564f8c8208661f2a36",
+        "qid_v1_a1a1e576fbf0665064895b05ffd1060ff5a399f27627e63352fffbdce0ac60f7"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_MIXED",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "유리수의 혼합 계산",
+      "definition": "괄호 안과 거듭제곱을 정리하고 곱셈과 나눗셈을 덧셈과 뺄셈보다 먼저 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "괄호 안과 거듭제곱을 정리하고 곱셈과 나눗셈을 덧셈과 뺄셈보다 먼저 계산한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 21,
+      "supportingQuestionUids": [
+        "qid_v1_2b5c1e0785d4a918396eddaa4d00cd210433fefd73cec8d7f1ba91e523906cc1",
+        "qid_v1_9a21955ce86bc09b2b23e98a8ae05ab7d032cc898d19f3e1c5f55d935d600fed",
+        "qid_v1_eea2a22a6c666d62c395652781e694577233192cda65c9a1faa6bb4cc2f00dea",
+        "qid_v1_d1f8e1d8804189fb6156e010cd5d27a0eaac45c741afcdd3d248ccd89b03f4ff",
+        "qid_v1_f9b849a4c27f58c4ea97a1bb43adc77de661921e28c72a1f9741c5c9bbf03ebf",
+        "qid_v1_d1f472b0b6f5d565b4ed70f36e260872aa099bd0038a97eab08d1742a79a05c5",
+        "qid_v1_b8ce22913b81a684b4229fab4a2cd778015f1566163b678a9f79210b71708ad0",
+        "qid_v1_c7a654daa16f4798df5141dd9e0eb0951e3f9183dabc0ad9632f9dc4d475f9b7",
+        "qid_v1_2ef26716cb0c9ac46634c322e0ed15e6b6a01e8c08756476eda29735d93ee8fe",
+        "qid_v1_e5aa8b170222728192ee0aa2d41b697efe11a7445bb81f97c2a209a447a7293c",
+        "qid_v1_2c4eb1bdf157165f8f61ab4255a241931d462bbd408f29803a6c48529ad17421",
+        "qid_v1_3aa4de622dc2c1f51b82e4e3ad1304980d822b24160ad4aa1d8e9226c47c6b81",
+        "qid_v1_bc1b56dd781c070be16549a8d2d037bd7bf7082cb4b280c9f710b426d9955beb",
+        "qid_v1_2144038e9d7777e56306efe59c428603ec89429765f621df283f67f0311d8f2f",
+        "qid_v1_93529c98b2003a0e09f58d765598b0736f4b497764c82fe0b51cbd207623bf16",
+        "qid_v1_8189bd200b8f5cb4bb20ffb9f61a3d360c686353d79685139db8e6fecba1b24b",
+        "qid_v1_60bc215411b91a880041fdcfe4362cebcff75cb66011a041a581f19a78b22803",
+        "qid_v1_839ce99e72d8b177790b973051f035f310c5a6251d2babdb89e113741d7d818a",
+        "qid_v1_2ee5b7788adafb3cceaae9058c26c939fbe0afdf37221e124b96b4e3482adb42",
+        "qid_v1_e6d311e45db618f90bd1ea91c05ff973338ce6d76ac450eff81f55caa776ec07",
+        "qid_v1_1e43258e023e21810b5fe0461d1e6c352436f838875223e6dc5b4d9b30d0b380"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_SERIES",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "규칙적인 합의 계산",
+      "definition": "반복되는 항을 묶거나 서로 지워지는 항을 찾아 남은 항을 더한다.",
+      "aliases": [],
+      "internalSkeleton": "반복되는 항을 묶거나 서로 지워지는 항을 찾아 남은 항을 더한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 5,
+      "supportingQuestionUids": [
+        "qid_v1_d1ebd568605a694d088ef81d2f0e164133c8d8e0ebfdeb3b203ea6916e915b84",
+        "qid_v1_4dbb9b11e8f377a08cc111d105c30d3a60d77dfa492fb255c6632783068d6b6a",
+        "qid_v1_783d058943e16d7473916e004276dfc4fb9eaead62e5ce8a93cccec4f5fd7eb7",
+        "qid_v1_837760ca073354b8a12f3976b5789fea100c28857fe78fc6bb9b97d382f4680e",
+        "qid_v1_0eaf49239acd98cc622e4db7949357a60f1e25822e5de33aa5305b65955f3af9"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_DISTRIBUTE",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "분배법칙과 부호",
+      "definition": "괄호 밖의 인수를 각 항에 곱할 때 부호가 어떻게 변하는지 전개 전후를 비교한다.",
+      "aliases": [],
+      "internalSkeleton": "괄호 밖의 인수를 각 항에 곱할 때 부호가 어떻게 변하는지 전개 전후를 비교한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_4abab90a429ff7581e0840dad4f38c72645b1f8df8ab3ee1b534c36da5a3fe8e",
+        "qid_v1_f2dececb32a4fc81eee5929d8457008477102f1162c0c1dea062219eeabeb77d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_ORDER",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "유리수의 크기 비교",
+      "definition": "부호가 다른 수를 먼저 구분하고 음수끼리는 절댓값이 큰 수가 더 작다는 점을 적용한다.",
+      "aliases": [],
+      "internalSkeleton": "부호가 다른 수를 먼저 구분하고 음수끼리는 절댓값이 큰 수가 더 작다는 점을 적용한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 19,
+      "supportingQuestionUids": [
+        "qid_v1_7ba06cee8402dca5e16a56baa1825a76ceb1df82aee10eac702abafac20814f6",
+        "qid_v1_cf839ef79c65067eafead2e9fba2e6a0c579b1a80ca493a80dfeeb8e9a9d28ed",
+        "qid_v1_d5cc07555f69e1d72df725cbf57e2ff2b408e5711a7409236c4fb6abf0a3e3a3",
+        "qid_v1_0fbd66f2c36893273463721cf9841875b747abbeffcb70db229a795e739ea2de",
+        "qid_v1_a0ac96b97110e059f08ae2ec030391b3002c8516d6c06f02ebdb6407747b140b",
+        "qid_v1_cd9d90c8d9ebf86e62dc175cba6087764c1a7f8b799c5df8a72dd201f66575d6",
+        "qid_v1_dcdd925b51cf9f2cde54e265e94aa4283efd9275edf0fa2544d6abbe7bccb6ba",
+        "qid_v1_406e0569389f93a93d9828894b96da5c038069ef7f3777258b793c4b366fe330",
+        "qid_v1_fde34bf6296c6b7f50bdbcb30af9c286a9fba55ff16c3f5b5e7794d0456fd69b",
+        "qid_v1_a4969834d31a0309acefd43d9c311eefbc40b46c66d2f46d6dd534ea626be736",
+        "qid_v1_6926fbe18fd915d6f55594ffe00fddff32ce7b6fe2ee787d1a1e1bf27405b5b3",
+        "qid_v1_6af9d5e233ca6d4a00f59169d2e2f0eaa0174e79df54714233ad7dbbb48d74aa",
+        "qid_v1_6d95712cd7edbd130e870f3477b9e4fbb1e9f31a1ccfd0261a2ad73e1af91680",
+        "qid_v1_4133d93f6c30cf2dc19415ef97e1e920ab2be5d4d4e5bff68c4eaa4798aa807e",
+        "qid_v1_351b80e6591d94f1fc98280bf78adbffe3006358b720bef3cc96a446ab84a0fa",
+        "qid_v1_b7eeadef434d640984a4f3dbfc68b139859da4745a0da8f2bc8adafbfa5a0487",
+        "qid_v1_2986a24d7961e5b8b247948d326d9e97215608b80d20b84d7051712c43690483",
+        "qid_v1_694a3e5f54951ef6b94434f78effb876e6014aa5087aa30bbe0eba83c3153090",
+        "qid_v1_db5e4af7fda28fe41b0aed9b2254806d90b7832b6da0c1ce8d27033a36613504"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_SUM",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "유리수의 합과 차",
+      "definition": "뺄셈을 반대 부호의 수를 더하는 것으로 바꾸고 통분하거나 같은 부호의 항을 묶어 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "뺄셈을 반대 부호의 수를 더하는 것으로 바꾸고 통분하거나 같은 부호의 항을 묶어 계산한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 17,
+      "supportingQuestionUids": [
+        "qid_v1_31739b2eb2f8477abdfeb34773e87656e775c53ee3757b437a28a6a98d2bbaf9",
+        "qid_v1_7403a63bd227dc4d4131a6f060c2a292196d1a8dbfff32310e4d2c77cce7225f",
+        "qid_v1_41c4df81aa5548b7a6e94b1c057048ec027d40175ebccc7640d539e4cf133f9f",
+        "qid_v1_8c1cd47aeb72f60380d50d1f82e64ff2d910b5831fdc2786eb8f1478a280660f",
+        "qid_v1_64f631094ef7299fb93f3b65ee8176d97a91d6c0d0e5353df09f7864c3fe52e7",
+        "qid_v1_b55d3b975bd172ae2399b1695c7ba18216bc81ddc10ce734bc38ee8f6ed77a1f",
+        "qid_v1_5292f8f0a55dd5fb01b48aba281c60f65028da768692b59f4b79b029b882d353",
+        "qid_v1_934970f84df9137551f53972a0d1050ab675133de658c2997f0cb9a84273e7dc",
+        "qid_v1_89c935587c8f95558b4c0fe209adde88492a7049eecb60b652fce3df173cdef5",
+        "qid_v1_bb9b9d18d0c9a537cd83e201bc8b4f3ab1ac835f6b3fe9383766acdc39dbde1e",
+        "qid_v1_5e96fab5689c378c8af1fa533c5623d708bd86a1ce97933fc0452e33b16c8ab1",
+        "qid_v1_71c62ab4fc72255a31f54621039ddea5395064039677bd856132fa88f0423de4",
+        "qid_v1_d48dce6f21c8a99bbd11c74bccb1d40929bcf7eb9b98aeeac647f5e84f6dab34",
+        "qid_v1_9ff172cc57bd4dd76786185193b425d43e8a449e6b99d8a57636ac2599b26044",
+        "qid_v1_1ffcddf2de7fdd793623fcd5936bf226c5d68ad0dca30e6cbe664863161ed35b",
+        "qid_v1_d7876e1cfbb31ed443f26d21e7b21f5de4f174a904c2ad2952b0490d5027d5d9",
+        "qid_v1_d1d3dfa33511d3de92937a1421effe4bfa492bdf6517c3d53437b659af0daaa3"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_MOVE",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "수직선에서 덧셈과 뺄셈",
+      "definition": "더하는 수의 부호에 따라 이동 방향을 정하고 이동한 칸 수로 도착점을 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "더하는 수의 부호에 따라 이동 방향을 정하고 이동한 칸 수로 도착점을 확인한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_83ba13b010cef7e624360c853ee7a7b35293754d3d0dbcee749d4463b206c34c",
+        "qid_v1_cf5d11628418052c1df70752d2060641394640b1d4c97abf5e134b41f00e1f5e"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_OFFSET",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "기준 수와 변화량",
+      "definition": "큰 만큼 더하고 작은 만큼 빼도록 식을 세운 뒤 변화량의 부호를 반영한다.",
+      "aliases": [],
+      "internalSkeleton": "큰 만큼 더하고 작은 만큼 빼도록 식을 세운 뒤 변화량의 부호를 반영한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_57dbf7ecafbac318eee4035258ed9305b16628c8a032d385b2373297ff14bb26",
+        "qid_v1_0da71c87c226243251c9004e18e7edf5238f44837291458971aed724cf23be3f",
+        "qid_v1_8e6ece2010d2d52483ad2c46ce544ad20c117365ab962014cc8aa345da7fab14"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_CLASS_SUBSTITUTE",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_CLASS",
+      "canonicalLabelKo": "유리수 대입",
+      "definition": "음수인 대입값을 괄호로 묶고 지수와 부호에 유의하여 식을 계산한다.",
+      "aliases": [],
+      "internalSkeleton": "음수인 대입값을 괄호로 묶고 지수와 부호에 유의하여 식을 계산한다.",
+      "sourceUnits": [
+        "M1-02",
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_294afe92e73793f695f8137b7dc0ad7806c96fa5057052c3bf3f320528eef3d4",
+        "qid_v1_83198603c96d40267a9c18259b68164ddd1fdf401058ac4219679d1708311267"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_EQUATION_PROPERTY",
+      "parentProblemTypeKey": "PT_M1_EQUATION",
+      "canonicalLabelKo": "등식의 성질과 역의 검토",
+      "definition": "양변에 같은 연산을 하여 등식이 보존되는지 확인하고 나누거나 공통인수를 지울 때 0인 경우를 따로 검사한다.",
+      "aliases": [],
+      "internalSkeleton": "양변에 같은 연산을 하여 등식이 보존되는지 확인하고 나누거나 공통인수를 지울 때 0인 경우를 따로 검사한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 12,
+      "supportingQuestionUids": [
+        "qid_v1_c29f27fcdea4af1dc70bc2f3d79a608f48dd539fae262100f8409fbabb3764e7",
+        "qid_v1_754d5abb1f74878416bd4c10dd71fe2fd71288319bc1da1945b15346ea7065d0",
+        "qid_v1_7210e114b46fd7fc460a198766a8b5a3ae156786e1e02a3d237afa57e9ee2e72",
+        "qid_v1_2539b7e9207181189554c2a710650705e4bb8212f2830ab52680a99336585486",
+        "qid_v1_64841b1c5685a2f935da39d8d940c924f962df7703049d45e0f52230b0f025ff",
+        "qid_v1_cffabf5bc8440de55e6e90a644161977c2b8b2c3ddce4e59b0bb9a8e583fe581",
+        "qid_v1_a9756a55cf9b2718e99fcca112bafdb4b50c4c639c24f00c284d7df21fedc822",
+        "qid_v1_7929b0c5b158c339473afbfb004242ff463b27aef777827be4d174083f83a7c9",
+        "qid_v1_79327cffa672388e4472362512c3e38469c99bc0c5cb78adf3b1ba97dd950abd",
+        "qid_v1_e93656cb7e35ad94e7a27771c22d31687fdfe771b3936bb58587c7a5cb4fb39f",
+        "qid_v1_d8648798cb687be01bec7866b9f5b7ffaaf296de293ed6ad9bab75de694ff0bb",
+        "qid_v1_b1ac8bbc1cde9182ffb446dc45e2f018a16226eb4a73256ee9e683b5b540d7dd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_EQUATION_SOLUTION_SET",
+      "parentProblemTypeKey": "PT_M1_EQUATION",
+      "canonicalLabelKo": "방정식과 해의 구별",
+      "definition": "식을 정리한 뒤 미지수 값에 따라 등식의 참과 거짓이 달라지는지 확인한다.",
+      "aliases": [],
+      "internalSkeleton": "식을 정리한 뒤 미지수 값에 따라 등식의 참과 거짓이 달라지는지 확인한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_c0b4f04a5346e8d3b0efa57e47ee6ee2e90ee0cbe05c35a9a066af8491b07a07",
+        "qid_v1_bd549e9da0dd33323761ccd52ef5faf2507f33da44ccec6202c9512753608d01"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_EQUATION_CLAIM",
+      "parentProblemTypeKey": "PT_M1_EQUATION",
+      "canonicalLabelKo": "방정식과 항등식의 진술 검토",
+      "definition": "동류항을 모은 뒤 미지수 계수가 0인지에 따라 해가 하나인 방정식과 항등식 또는 해가 없는 등식을 구별한다.",
+      "aliases": [],
+      "internalSkeleton": "동류항을 모은 뒤 미지수 계수가 0인지에 따라 해가 하나인 방정식과 항등식 또는 해가 없는 등식을 구별한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_8813541f9946755d6fc5e436de7f3a30c32eca4b0e96a5e52cac6628235181f0"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_SIGNED_CHANGE_MODEL_PERCENT",
+      "parentProblemTypeKey": "PT_M1_SIGNED_CHANGE_MODEL",
+      "canonicalLabelKo": "연속적인 비율 변화",
+      "definition": "각 단계의 기준량에 증가율 또는 감소율을 반영한 배수를 순서대로 곱한다.",
+      "aliases": [],
+      "internalSkeleton": "각 단계의 기준량에 증가율 또는 감소율을 반영한 배수를 순서대로 곱한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_cadca2876bd0e658ceef7caa512862b412f3ec34b9be07a7f75a0e79fe1a1d65"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_STRAIGHT_ANGLE_PARTITION_COMPARE",
+      "parentProblemTypeKey": "PT_M1_STRAIGHT_ANGLE_PARTITION",
+      "canonicalLabelKo": "평각에서 각의 차 구하기",
+      "definition": "한 직선 위 이웃한 두 각의 합이 180도인 점을 이용하여 각의 크기를 구하고 비교한다.",
+      "aliases": [],
+      "internalSkeleton": "한 직선 위 이웃한 두 각의 합이 180도인 점을 이용하여 각의 크기를 구하고 비교한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_53311861e37719615dc603db64c1ff8a413a01daec5580b8b0a5a129b9f5afbf"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_STAR_POLYGON_ANGLE_SUM_DECOMPOSE",
+      "parentProblemTypeKey": "PT_M1_STAR_POLYGON_ANGLE_SUM",
+      "canonicalLabelKo": "별의 꼭짓점각 합과 삼각형",
+      "definition": "별을 이루는 삼각형의 내각합이나 외각 관계로 꼭짓점각을 모아 합한다.",
+      "aliases": [],
+      "internalSkeleton": "별을 이루는 삼각형의 내각합이나 외각 관계로 꼭짓점각을 모아 합한다.",
+      "sourceUnits": [
+        "M1-06"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_c02020bd99eec2220c0b500590aa13ca9a95c24ec90a1e2d86a9778d14a83c92",
+        "qid_v1_e9a2d345b8dd9ecd502fa5d644bdb632da7d705d5dc5e1c8ea0ce6f2a333bfbd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRIANGLE_CONSTRUCTION_ORDER_SSS",
+      "parentProblemTypeKey": "PT_M1_TRIANGLE_CONSTRUCTION_ORDER",
+      "canonicalLabelKo": "세 변으로 삼각형 작도",
+      "definition": "한 변을 먼저 긋고 그 양 끝점을 중심으로 나머지 두 변의 길이를 반지름으로 하는 두 원호의 교점을 정한다.",
+      "aliases": [],
+      "internalSkeleton": "한 변을 먼저 긋고 그 양 끝점을 중심으로 나머지 두 변의 길이를 반지름으로 하는 두 원호의 교점을 정한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_9207cb96f9a04f687e10d7567228c6b7ef3de0617b7a2fd924d759e75b4450e9"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_TRIANGLE_SIDE_FEASIBILITY_CLAIM",
+      "parentProblemTypeKey": "PT_M1_TRIANGLE_SIDE_FEASIBILITY",
+      "canonicalLabelKo": "삼각형 작도 가능 조건의 검토",
+      "definition": "작도에 허용된 도구와 주어진 변 또는 각의 조건으로 삼각형을 만들 수 있는지 판단한다.",
+      "aliases": [],
+      "internalSkeleton": "작도에 허용된 도구와 주어진 변 또는 각의 조건으로 삼각형을 만들 수 있는지 판단한다.",
+      "sourceUnits": [
+        "M1-05"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_af7a18bbd7061b94c134b626d79297547468f436be8f6f284fbddbda8aefd9c0"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_ROTATION_SOLID_PROPERTIES_GENERATOR",
+      "parentProblemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+      "canonicalLabelKo": "회전체의 이름과 모선",
+      "definition": "밑면과 꼭짓점의 모양을 보고 회전체를 구별한 뒤 회전하여 옆면을 만드는 선분을 찾는다.",
+      "aliases": [],
+      "internalSkeleton": "밑면과 꼭짓점의 모양을 보고 회전체를 구별한 뒤 회전하여 옆면을 만드는 선분을 찾는다.",
+      "sourceUnits": [
+        "M1-07"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_0708194c6af0daa501b86575ca3438936ab856d7da58a8d4d7f795738f23c053"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_RELATIVE",
+      "parentProblemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+      "canonicalLabelKo": "계급의 상대도수 비교",
+      "definition": "같은 계급의 도수를 각 집단의 전체 도수로 나누어 두 비율을 비교한다.",
+      "aliases": [],
+      "internalSkeleton": "같은 계급의 도수를 각 집단의 전체 도수로 나누어 두 비율을 비교한다.",
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_3b43b89aaf3395524fea5598a11d8d891cf5cfe26bb1bc2aab7b473450adde2d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_RESTORE_RELATIVE",
+      "parentProblemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+      "canonicalLabelKo": "상대도수 그래프에서 빠진 도수 복원",
+      "definition": "상대도수의 합이 1임을 이용해 빠진 비율을 구하고 전체 도수와 곱해 계급의 도수를 복원한다.",
+      "aliases": [],
+      "internalSkeleton": "상대도수의 합이 1임을 이용해 빠진 비율을 구하고 전체 도수와 곱해 계급의 도수를 복원한다.",
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_b2c990059f5de79dec1327e716be6113b7eefd919d2b2240cf4d635c84a03311",
+        "qid_v1_73a94e59b064c99ef93a03179312d53bbf3cf1d7cb112c714c344736bbfa48d3"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RECOVER_VALUE_BY_INVERSE_OPERATION_TARGET_SUM",
+      "parentProblemTypeKey": "PT_M1_RECOVER_VALUE_BY_INVERSE_OPERATION",
+      "canonicalLabelKo": "목표 합으로 빠진 수 찾기",
+      "definition": "가능한 목표 합에서 알려진 수의 합을 빼서 빠진 수를 구한다.",
+      "aliases": [],
+      "internalSkeleton": "가능한 목표 합에서 알려진 수의 합을 빼서 빠진 수를 구한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_cc141463187937a03cdd7ed29553006ed4e3fc95557c21c78d57f914b5dd8d66"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_LITERAL_EXPRESSION_EVALUATION_PERIMETER",
+      "parentProblemTypeKey": "PT_M1_LITERAL_EXPRESSION_EVALUATION",
+      "canonicalLabelKo": "길이 변화와 둘레",
+      "definition": "원래 변의 길이에서 문자로 주어진 감소량을 빼고 새 가로와 세로의 합을 두 배 한다.",
+      "aliases": [],
+      "internalSkeleton": "원래 변의 길이에서 문자로 주어진 감소량을 빼고 새 가로와 세로의 합을 두 배 한다.",
+      "sourceUnits": [
+        "M1-03"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_8ef5ba063705db6f671d5e21c33aa4a97ed7c810900890d9f8fe0b33ca04523d"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RATIONAL_ARITHMETIC_FOUR",
+      "parentProblemTypeKey": "PT_M1_RATIONAL_ARITHMETIC",
+      "canonicalLabelKo": "유리수의 사칙연산별 계산",
+      "definition": "덧셈과 뺄셈에는 부호와 통분을 적용하고 곱셈과 나눗셈에는 부호와 역수를 적용한다.",
+      "aliases": [],
+      "internalSkeleton": "덧셈과 뺄셈에는 부호와 통분을 적용하고 곱셈과 나눗셈에는 부호와 역수를 적용한다.",
+      "sourceUnits": [
+        "M1-02"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_f61002a28e33465fcfbd4b77eb2a5a36591ed15cdfb7e84e1f7f541f8c854834"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_COORDINATE_POINT_READING_LENGTH_SIGN",
+      "parentProblemTypeKey": "PT_COORDINATE_POINT_READING",
+      "canonicalLabelKo": "축과 나란한 선분의 길이와 사분면",
+      "definition": "좌표의 차의 절댓값으로 선분의 길이를 나타내고 사분면에서 결정한 부호로 좌표를 정한다.",
+      "aliases": [],
+      "internalSkeleton": "좌표의 차의 절댓값으로 선분의 길이를 나타내고 사분면에서 결정한 부호로 좌표를 정한다.",
+      "sourceUnits": [
+        "M1-04"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_666a13da9ffcf9e015190a4019c9017678929a33c728d7ca032c2392555a70bf"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_DIRECT_INVERSE_PROPORTION_CLASSIFICATION_AUDIT",
+      "parentProblemTypeKey": "PT_DIRECT_INVERSE_PROPORTION_CLASSIFICATION",
+      "canonicalLabelKo": "정비례와 반비례의 진술 검토",
+      "definition": "두 변수의 비 또는 곱이 일정한지 확인하고 비례상수의 부호와 주어진 점의 좌표로 그래프에 관한 진술을 검토한다.",
+      "aliases": [],
+      "internalSkeleton": "두 변수의 비 또는 곱이 일정한지 확인하고 비례상수의 부호와 주어진 점의 좌표로 그래프에 관한 진술을 검토한다.",
+      "sourceUnits": [
+        "M1-04"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_af10cbeca55a8fd037ee1465f57a669cfb99ae4ea2ec69b7809499fe80792218"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_GROUP_PAIR_COUNT_DISTINCT",
+      "parentProblemTypeKey": "PT_M1_GROUP_PAIR_COUNT",
+      "canonicalLabelKo": "서로 다른 집단의 두 사람 고르기",
+      "definition": "서로 다른 두 집단을 한 번씩만 짝짓고 두 집단 인원수의 곱을 모든 집단 쌍에 걸쳐 더한다.",
+      "aliases": [],
+      "internalSkeleton": "서로 다른 두 집단을 한 번씩만 짝짓고 두 집단 인원수의 곱을 모든 집단 쌍에 걸쳐 더한다.",
+      "sourceUnits": [
+        "M1-06"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_5315661bc893eaf856e7b279e357a28cf975f1d62efcbd89c8d8de0e36c13193"
       ],
       "status": "ACTIVE",
       "ownerPack": "MIDDLE1"
