@@ -235,3 +235,92 @@ test('학생 화면과 같은 틀린 이유 문구를 쓴다', () => {
     assert.deepEqual(Object.keys(S.WHY_LABELS), ['calc', 'misread', 'concept', 'method', 'guess']);
     assert.match(record, /calc: '계산 실수', misread: '문제를 잘못 읽음', concept: '개념을 모름', method: '풀이 방법이 안 떠오름', guess: '찍음'/);
 });
+
+const reviewSession = { id: 'session-a', assignment_id: 'a1', student_id: 's1', score: 65 };
+const journal = (original_no, patch = {}) => ({
+    student_id: 's1', assignment_id: 'a1', session_id: 'session-a', original_no, original_attempts: 0,
+    original_correct: 0, practice_attempts: 0, practice_correct: 0, wrong_count: 0, unknown_count: 0,
+    fresh_attempts: 0, fresh_correct: 0, ...patch
+});
+const reviewInput = { sid: 's1', session: reviewSession, wrongs: ['3', '7', 9, 12, 18, 18], available: true };
+test('오답 학습: 원본 재해결과 직접 유사·같은 풀이·같은 유형의 성과, 새 문항의 첫 시도를 합산하지 않는다', () => {
+    const input = { ...reviewInput, review: [
+        journal(3, { original_attempts: 3, original_correct: 2, wrong_count: 1, last_outcome: 'correct' }),
+        journal(7, { practice_attempts: 6, practice_correct: 4, direct_attempts: 3, direct_correct: 2,
+            tpl_attempts: 2, tpl_correct: 2, pt_attempts: 1, pt_correct: 0, fresh_attempts: 4, fresh_correct: 3,
+            wrong_count: 2, repeat_wrong: true, last_outcome: 'wrong', last_reason: 'calc', pt: 'PT-27', tpl: 'TPL-3' }),
+        journal(9, { original_attempts: 2, unknown_count: 2, last_outcome: 'unknown' }),
+        journal(12, { explanation_viewed: true, last_outcome: 'viewed' }),
+        journal(1, { original_attempts: 3, wrong_count: 3 }) // 현재 시험에서 오답이 아닌 번호
+    ], concept: (_session, no) => ({ label: no === 7 ? '로그 <단원>' : '등차수열' }),
+        typeLabel: ({ pt, tpl }) => pt === 'PT-27' && tpl === 'TPL-3' ? '밑 변환 <확인>' : '유형 미분류' };
+    const progress = S.reviewProgress(input);
+    assert.deepEqual(progress.unstarted, [12, 18]);
+    assert.deepEqual(progress.recovered, [3]);
+    assert.deepEqual(progress.repeated, [7]);
+    assert.equal(progress.unknown, 2);
+    assert.equal(progress.practiced, 3);
+    assert.equal(progress.total, 5);
+    assert.equal(S.needsReviewTypes(input.review), true);
+    const html = S.renderReviewLineHtml(progress, { student: true });
+    for (const label of ['data-review-student', '학생 자습 기록 · 시험 성적과 별개', '미학습 12번, 18번', '원본 재해결 3번',
+        '유사문항 3회 중 2회 정답', '같은 풀이 2회 중 2회 정답', '같은 유형 1회 중 0회 정답', '새 문항 첫 시도 4회 중 3회 정답',
+        '반복 오답 7번', '모름 2회(오답 제외)', '추가 지도 · 7번 로그 &lt;단원&gt; 계산 실수 연습 유형 참고: 밑 변환 &lt;확인&gt;']) {
+        assert.ok(html.includes(label), label);
+    }
+    assert.doesNotMatch(html, /PT-27|TPL-3|<단원>|<확인>|반복 오답 9번/);
+    assert.equal(reviewSession.score, 65);
+});
+
+test('오답 학습: 기능 꺼짐·응시 미확정은 숨기고, 빈 기록과 모름·서로 다른 응시를 오답으로 세지 않는다', () => {
+    const input = { ...reviewInput, wrongs: ['3'], review: [] };
+    assert.equal(S.reviewProgress({ ...input, available: false }), null);
+    assert.equal(S.reviewProgress({ ...input, review: undefined }), null);
+    assert.equal(S.reviewProgress({ ...input, session: { ...reviewSession, scoring_status: 'provisional' } }), null);
+    assert.equal(S.reviewProgress({ ...input, session: { ...reviewSession, missing_count: 1 } }), null);
+    assert.equal(S.reviewProgress({ ...input, session: { ...reviewSession, student_id: 's2' } }), null);
+    assert.equal(S.reviewProgress({ ...input, wrongs: [] }), null);
+    assert.equal(S.renderReviewLineHtml(null), '');
+    const empty = S.reviewProgress(input);
+    assert.deepEqual(empty.unstarted, [3]);
+    assert.deepEqual(empty.repeated, []);
+    const other = { original_attempts: 4, original_correct: 2, wrong_count: 2, repeat_wrong: true, last_outcome: 'wrong' };
+    const outOfScope = S.reviewProgress({ ...input, review: [
+        journal(3, { ...other, student_id: 's2' }), journal(3, { ...other, assignment_id: 'a2' }),
+        journal(3, { ...other, session_id: 'old' }), journal(1, other)
+    ] });
+    assert.deepEqual(outOfScope, empty);
+    const duplicate = S.reviewProgress({ ...input, review: [journal(3, other), journal(3, other)] });
+    assert.deepEqual(duplicate.unconfirmed, [3]);
+    assert.deepEqual(duplicate.repeated, []);
+    const noSession = S.reviewProgress({ ...input, review: [journal(3, { ...other, session_id: null })] });
+    assert.deepEqual(noSession, duplicate);
+    assert.doesNotMatch(S.renderReviewLineHtml(duplicate), /반복 오답|미학습/);
+    const unknown = S.reviewProgress({ ...input, review: [
+        journal(3, { original_attempts: 2, unknown_count: 2, wrong_count: 2, repeat_wrong: true, last_outcome: 'unknown' })
+    ] });
+    assert.equal(unknown.unknown, 2);
+    assert.deepEqual(unknown.repeated, []);
+});
+
+test('오답 학습: 반별 집계는 명단과 활성 응시만 사용하고 기존 자습 0명이어도 오답 학습은 불러온다', () => {
+    const assignments = [
+        { id: 'a1', self_study_students: 0, review_students: 1 },
+        { id: 'a2', self_study_students: 0, review_students: 0 }
+    ];
+    assert.deepEqual(S.planLoad(['a1', 'a2'], assignments), { fetch: ['a1'], empty: ['a2'] });
+    assert.equal(S.listCount(assignments, 'a1', 'review_students'), 1);
+    const rows = roster.map((row, i) => ({ ...row, session: { ...reviewSession, student_id: row.sid, id: i ? 'session-' + i : 'session-a' } }));
+    rows[2].current = { state: 'legacy_hold' };
+    const loaded = { a1: { reviewAvailable: true, review: [
+        journal(3, { original_attempts: 1, original_correct: 1, direct_attempts: 2, direct_correct: 1, practice_attempts: 2, practice_correct: 1 }),
+        journal(9, { original_attempts: 2, wrong_count: 2, last_outcome: 'wrong' }),
+        journal(9, { student_id: 'outside', original_attempts: 2, wrong_count: 2 })
+    ] } };
+    const review = S.summarizeReviewClass(rows, loaded);
+    assert.deepEqual([...review.keys()], ['s1', 's2']);
+    const html = S.renderReviewClassHtml(review);
+    assert.match(html, /data-review-class/);
+    assert.match(html, /미학습 문항 있음 1명 · 원본 재해결 1명 · 유사문항 2회 중 1회 정답 · 반복 오답 1명 · 추가 지도 1명/);
+    assert.equal(S.renderReviewClassHtml(S.summarizeReviewClass(rows, {})), '');
+});

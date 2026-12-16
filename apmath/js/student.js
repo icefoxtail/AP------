@@ -336,7 +336,9 @@ function getStudentDetailLazyState(studentId) {
             student_status_history: [],
             class_transfer_history: [],
             self_study: [],
-            self_study_available: false
+            self_study_available: false,
+            review: [],
+            review_available: false
         };
     }
     return store[key];
@@ -414,9 +416,16 @@ async function ensureStudentDetailLazyData(studentId, options = {}) {
                 // 학생 자습 기록(집계만 온다). 기능이 꺼졌거나 옛 응답이면 비워 두고 성적 탭은 아무것도 그리지 않는다.
                 entry.self_study_available = res.self_study_available === true && Array.isArray(res.self_study);
                 entry.self_study = entry.self_study_available ? res.self_study : [];
+                entry.review_available = res.review_available === true && Array.isArray(res.review);
+                entry.review = entry.review_available ? res.review : [];
                 entry.loadedAt = new Date().toISOString();
                 entry.error = '';
                 paintStudentSelfStudyLines(key);
+                if (globalThis.WsSelfStudy?.needsReviewTypes?.(entry.review) && typeof reportCenterLoadQuestionTypeLabels === 'function') {
+                    void reportCenterLoadQuestionTypeLabels().then(labels => {
+                        if (labels) paintStudentSelfStudyLines(key);
+                    }).catch(() => {});
+                }
             } else {
                 entry.error = String(res?.message || res?.error || 'student detail lazy load failed');
             }
@@ -1005,11 +1014,15 @@ async function openStudentDetail(sid, options = {}) {
     if (foundationLoads.length) await Promise.all(foundationLoads);
     if (state.ui.studentTimetableDetailRequestToken !== requestToken) return;
 
+    // 다시 연 상세 화면에서 예전 자습 없음/미학습 상태를 최신 기록처럼 보여 주지 않는다.
+    const detailData = getStudentDetailLazyState(sid);
+    detailData.review_available = false;
+    detailData.review = [];
     renderStudentDetailShell(sid, { mode, tab, returnTo: returnCtx, skipLazyKick: true });
 
     void ensureBlueprintsForSessions(exs).catch(() => {});
     if (s.timetable_scope_only !== true) {
-        void ensureStudentDetailLazyData(sid, { refresh: false });
+        void ensureStudentDetailLazyData(sid, { refresh: false, force: !!detailData.loadedAt && !detailData.inFlight });
         void ensureStudentConsultationsLoaded(sid, { refresh: false });
         void loadStudentOnboardingDetails(sid, { refresh: false });
     }
@@ -2379,13 +2392,20 @@ function openStudentSchoolLedgerFromDetail() {
 }
 
 /**
- * 성적 탭의 시험 한 건 아래 "자습" 한 줄(학생이 포털에서 오답 다시 풀기·유사 문항을 푼 기록).
- * detail-data가 아직 안 왔거나 기능이 꺼져 있으면(self_study_available가 true가 아님) 빈 문자열 → 아무것도 그리지 않는다.
+ * 성적 탭의 시험 한 건 아래 기존 자습과 자동 오답 학습. 배정·응시·오답 번호가 일치할 때만 후자를 표시한다.
  */
-function studentSelfStudyLineHtml(sid, assignmentId) {
+function studentSelfStudyLineHtml(sid, assignmentId, session, wrongRows) {
     const lazy = getStudentDetailLazyState(sid);
-    if (!lazy || lazy.self_study_available !== true || !globalThis.WsSelfStudy) return '';
-    return globalThis.WsSelfStudy.renderStudentLineHtml(lazy.self_study, assignmentId, { esc: apmsStudentDetailEsc });
+    const study = globalThis.WsSelfStudy;
+    if (!lazy || !study) return '';
+    const legacy = lazy.self_study_available === true
+        ? study.renderStudentLineHtml(lazy.self_study, assignmentId, { esc: apmsStudentDetailEsc }) : '';
+    if (!session || String(session.assignment_id) !== String(assignmentId) || !study.reviewProgress) return legacy;
+    const progress = study.reviewProgress({ sid, session, wrongs: (wrongRows || []).map(w => w.question_id),
+        available: lazy.review_available, review: lazy.review,
+        concept: typeof getWrongConceptFromSession === 'function' ? getWrongConceptFromSession : null,
+        typeLabel: typeof reportCenterQuestionTypeLabel === 'function' ? reportCenterQuestionTypeLabel : null });
+    return study.renderReviewLineHtml(progress, { esc: apmsStudentDetailEsc, student: true }) + legacy;
 }
 
 /** detail-data가 성적 탭을 그린 뒤에 도착하면, 탭을 다시 그리지 않고(체크한 오답 클리닉 선택이 지워진다) 자습 줄 자리만 채운다. */
@@ -2393,8 +2413,11 @@ function paintStudentSelfStudyLines(sid) {
     if (typeof document === 'undefined' || !document.querySelectorAll) return;
     const key = String(sid || '');
     if (!state.ui || String(state.ui.currentStudentDetailId || '') !== key) return;
+    const sessions = new Map(getStudentAcademyExamSessionsForDetail(key).map(session => [String(session.id), session]));
     document.querySelectorAll('[data-ss-assignment]').forEach(el => {
-        el.innerHTML = studentSelfStudyLineHtml(key, el.getAttribute('data-ss-assignment'));
+        const session = sessions.get(el.getAttribute('data-ss-session'));
+        el.innerHTML = studentSelfStudyLineHtml(key, el.getAttribute('data-ss-assignment'), session,
+            session ? getStudentWrongRowsForSession(key, session.id) : []);
     });
 }
 
@@ -2646,9 +2669,9 @@ function renderStudentAcademyGradeTab(sid) {
                     <div style="min-width: 0; flex: 1 1 auto;">
                         <div style="font-size: 13px; font-weight:600; color: var(--text); line-height: 1.4; overflow-wrap: anywhere;">${e.exam_title}${globalThis.ApSimilarExam?.isSimilarExamRow(e) ? ' <span style="font-size: 11px; padding: 2px 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--secondary); font-weight: 600; white-space: nowrap;" title="유사 시험지 자습용 · 성적 그래프·평균에서 제외">유사 · 자습용</span>' : ''}</div>
                         <div style="font-size: 12px; color: var(--secondary); font-weight: 500; margin-top: 2px; line-height: 1.5;">${e.exam_date}</div>
-                        ${e.assignment_id ? `<div class="ap-ss-line" data-ss-assignment="${apmsStudentDetailEsc(e.assignment_id)}">${studentSelfStudyLineHtml(sid, e.assignment_id)}</div>` : ''}
+                        ${e.assignment_id ? `<div class="ap-ss-line" data-ss-assignment="${apmsStudentDetailEsc(e.assignment_id)}" data-ss-session="${apmsStudentDetailEsc(e.id)}">${studentSelfStudyLineHtml(sid, e.assignment_id, e, wrongRows)}</div>` : ''}
                     </div>
-                    <div style="font-size: 18px; font-weight:700; color: #334155; line-height: 1.2;">${apmsStudentDetailEsc(studentExamScoreText(e))}</div>
+                    <div style="font-size: 18px; font-weight:700; color: #334155; line-height: 1.2; flex-shrink: 0; max-width: 45%; word-break: keep-all;">${apmsStudentDetailEsc(studentExamScoreText(e))}</div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;">${wrs || '<span style="font-size: 11px; color: var(--secondary); font-weight: 500;">오답 없음</span>'}</div>
                 <div style="display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;">

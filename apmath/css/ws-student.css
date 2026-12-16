@@ -238,3 +238,6 @@ body.ap-modal-open .ap-student-detail-shell > .ap-student-profile-head {
 .ap-ss-line:empty { display: none; }
 .ap-ss-line { margin-top: 3px; }
 .ap-ss-line__text { color: var(--primary); font-size: 12px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.ap-ss-line [data-review-student] { color: var(--text); word-break: keep-all; }
+.ap-ss-line [data-review-student] > div:first-child { color: var(--secondary); font-weight: 400; }
+.ap-ss-line [data-review-student] > div:nth-child(3) { color: var(--primary); font-weight: 600; }

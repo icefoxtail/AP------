@@ -453,12 +453,17 @@
   ]);
   let deferredClick = null;
   const DEFERRED_NOTICE = "자료를 준비하는 중입니다. 준비가 끝나면 이어서 진행합니다.";
+  function pendingClick(b) {
+    const { dataset } = b;
+    const sources = dataset.action === "go-compose" && dataset.useSources === "true" ? state.sources : null;
+    return { dataset: { ...dataset }, view: state.view, sources };
+  }
   // A button that needs the catalog was pressed before it is ready: say so and press it again when it is.
   function deferUntilCatalog(b) {
     // 처음 받기가 실패해 오류가 남아 있어도 같은 단추를 다시 누르면 실제로 다시 받는다(카탈로그가 없고 받는 중도 아닐 때): 새로고침이 필요 없다.
     if (state.bootError && !state.catalog && !listButtonLoading) { state.bootError = ""; catalogLoad = null; }
     if (state.bootError) { status(state.bootError, true); return; }
-    deferredClick = { dataset: { ...b.dataset }, view: state.view };
+    deferredClick = pendingClick(b);
     status(DEFERRED_NOTICE);
     // 목록 모드(홈·학교별 기출): 이 단추가 필요한 조각만 받는다(조각 3단계). 조각이 없는 환경이면 예전처럼 전체 묶음.
     if (listRowsApply()) { loadListRecords(rowNeedOf(b.dataset)); return; }
@@ -476,7 +481,7 @@
   }
   // 목록 모드에서 이미 받은 일부 조각에 이 단추가 필요로 하는 조각이 없다: 모자란 조각만 받고 같은 단추를 다시 눌러 준다.
   function deferUntilRows(b) {
-    deferredClick = { dataset: { ...b.dataset }, view: state.view };
+    deferredClick = pendingClick(b);
     status(DEFERRED_NOTICE);
     loadListRecords(rowNeedOf(b.dataset));
   }
@@ -491,6 +496,10 @@
     const pending = deferredClick;
     deferredClick = null;
     if (!pending || pending.view !== state.view) return;
+    if (pending.sources && pending.sources !== state.sources) {
+      status("준비 중에 선택한 시험이 바뀌었습니다. 선택한 자료를 확인하고 다시 눌러 주세요.", true);
+      return;
+    }
     const el = document.createElement("button");
     el.type = "button";
     el.hidden = true;
@@ -561,6 +570,10 @@
         return;
       }
       const a = b.dataset.action;
+      if (a === "go-compose" && b.dataset.useSources === "true" && !finderComposeGrade(true)) {
+        status("선택한 시험의 학년이 다르거나 확인되지 않습니다. 같은 학년의 시험을 선택해 주세요.", true);
+        return;
+      }
       if (a === "boot-retry") { location.reload(); return; }
       if (a === "shard-retry") { state.shardError = ""; render(); return; }
       if (a === "shard-back") {
@@ -817,9 +830,27 @@
         render();
         window.scrollTo(0, 0);
       } else if (a === "go-compose") {
+        const useSources = b.dataset.useSources === "true";
+        const sources = useSources ? state.sources.slice() : [];
+        const grade = finderComposeGrade(useSources);
+        // An empty source list means the whole grade. Confirm every selected file before
+        // replacing a draft, even when an explicit grade uses an approved 고2↔고3 projection.
+        if (useSources) {
+          const missing = new Set(sources);
+          for (const record of state.catalog.records) {
+            if (missing.has(record.sourceFile) && C.browseGradeMatchesRecord(record, grade, state.catalog.projectionPolicy))
+              missing.delete(record.sourceFile);
+            if (!missing.size) break;
+          }
+          if (missing.size) {
+            state.sources = sources.filter(file => !missing.has(file));
+            render();
+            status("선택한 학년에서 사용할 수 없는 시험을 제외했습니다. 선택한 자료를 다시 확인해 주세요.", true);
+            return;
+          }
+        }
         discardClearedResult();
         rememberCurrentHistoryEntry();
-        const sources = b.dataset.useSources === "true" ? state.sources.slice() : [];
         if (state.selected.length || state.receipts.length || state.sealed) newDraft();
         state.sources = sources;
         state.buckets = [];
@@ -827,12 +858,11 @@
         state.view = "compose";
         state.filters = { school: "", ...state.find };
         delete state.filters.similarOnly; // a finder-only choice, not a compose condition
+        if (useSources) delete state.filters.query; // the finder searches exam titles, not individual questions
         let findSubject = state.find.semanticSubject || "";
         if (!state.filters.grade) {
-          // A subject chosen without a grade opens compose on the grade that teaches it.
-          const subject = findSubject || Unified?.subjectForFamily?.(state.find.family) || "";
-          state.filters.grade = composeGradeOfSubject(subject);
-          findSubject = subject;
+          state.filters.grade = grade;
+          findSubject = findSubject || Unified?.subjectForFamily?.(state.find.family) || "";
         }
         if (C.hasSubjectProjection?.(state.find.grade)) {
           state.filters.semanticSubject = findSubject;
@@ -853,18 +883,14 @@
           state.filters.curriculumKey = "";
           state.filters.originalCurriculum = "";
           state.filters = withDefaultComposeSubject(reconcileUnifiedFilters(state.filters));
+          if (useSources && !state.filters.semanticSubject)
+            state.filters.semanticSubject = selectedSourceSubject();
         } else
           state.filters = C.reconcileFinderFilters(
             state.filters,
             state.catalog.taxonomy,
           );
         state.scopeNotice = "";
-        state.sources = state.sources.filter(file => state.catalog.records.some(record =>
-          record.sourceFile === file && C.browseGradeMatchesRecord(
-            record,
-            state.filters.grade,
-            state.catalog.projectionPolicy,
-          )));
         if (!state.receipts.length && !state.sealed)
           reconcileFinderSchool(state.filters);
         state.scopes = [];
@@ -1762,7 +1788,14 @@
     if (state.view !== "compose" || !state.urlSources.length || !state.catalog?.records) return;
     const catalogFiles = new Set(state.catalog.records.map((record) => record.sourceFile).filter(Boolean));
     const files = state.urlSources.filter((file) => catalogFiles.has(file));
-    if (!files.length) return;
+    if (files.length !== state.urlSources.length) {
+      state.sources = [];
+      state.view = "find";
+      applyDefaultFinderMaterial();
+      replaceUrlState();
+      status("선택한 시험을 모두 찾을 수 없습니다. 학교별 기출에서 다시 선택해 주세요.", true);
+      return;
+    }
     state.sources = files;
     // A routed range already names the exact source intersection. Let the
     // existing compose selector own scope filtering and output generation.
@@ -1789,6 +1822,7 @@
     state.filters = {};
     if (routedGrades.size === 1)
       state.filters.grade = [...routedGrades][0];
+    if (state.filters.grade && unifiedIndex()) state.filters.semanticSubject = selectedSourceSubject();
     if (routedCurriculumCourses.size === 1 && !unifiedIndex()) {
       const [curriculumKey, courseKey] = [...routedCurriculumCourses][0].split("\u0000");
       state.filters.curriculumKey = curriculumKey;
@@ -2006,7 +2040,38 @@
     // 카탈로그가 아직 없는데 누가 요청했는지 모르면 전부(예전 동작). 이미 일부가 있으면 더 필요한 것이 없다.
     return state.catalog ? { grades: [], exams: [], all: false } : { grades: [], exams: [], all: true };
   }
-  // 문제지 만들기로 갈 때 고르는 학년: 학교별 기출에서 고른 학년, 없으면 고른 과목이 가르치는 학년, 없으면 고1(go-compose 핸들러와 같은 규칙, 한 곳).
+  // 학교별 기출의 조각 요청과 실제 화면 진입에서 같은 학년으로 판정한다.
+  // 학년을 직접 고르지 않았다면 선택 자료의 학년이 우선이다. 일반 진입에서만 과목 기본값을 쓴다.
+  function finderComposeGrade(useSources) {
+    if (useSources && !state.sources.length) return "";
+    if (state.find.grade) return state.find.grade;
+    if (!useSources)
+      return composeGradeOfSubject(state.find.semanticSubject || Unified?.subjectForFamily?.(state.find.family) || "");
+    const selected = new Set(state.sources);
+    let grade = "";
+    for (const exam of catalogExams()) {
+      if (!selected.has(exam.file)) continue;
+      const sourceGrade = exam.sourceGrade || exam.grade;
+      if (exam.gradeConflict || !/^[중고][1-3]$/.test(sourceGrade) || (grade && grade !== sourceGrade)) return "";
+      grade = sourceGrade;
+      selected.delete(exam.file);
+    }
+    return selected.size ? "" : grade;
+  }
+  // Show a subject only if it describes every question in the selection; never hide
+  // part of a multi-subject exam by inferring the subject from a title or first row.
+  function selectedSourceSubject() {
+    const files = new Set(state.sources);
+    const index = unifiedIndex();
+    let subject = "";
+    for (const row of state.catalog.records) {
+      if (!files.has(row.sourceFile)) continue;
+      const value = index.byUid.get(row.questionUid)?.subject;
+      if (!value || (subject && subject !== value)) return "";
+      subject = value;
+    }
+    return subject;
+  }
   function composeGradeOfSubject(subject) {
     return /^COMMON_MATH_/.test(subject) ? "고1" : ["ALGEBRA", "PROB_STATS"].includes(subject) ? "고2" : subject ? "고3" : "고1";
   }
@@ -2022,9 +2087,8 @@
         return files.length ? { exams: files } : { all: true };
       }
       case "go-compose": {
-        const subject = state.find.semanticSubject || Unified?.subjectForFamily?.(state.find.family) || "";
-        const grade = state.find.grade || composeGradeOfSubject(subject);
-        return { grades: [grade], exams: data.useSources === "true" ? [...state.sources] : [] };
+        const useSources = data.useSources === "true";
+        return { grades: [finderComposeGrade(useSources)], exams: useSources ? [...state.sources] : [] };
       }
       case "derive-mock-open": {
         const exam = exams[Number(data.exam)];

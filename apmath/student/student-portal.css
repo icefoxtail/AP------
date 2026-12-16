@@ -529,6 +529,18 @@ body[data-student-view="omr-list"] .student-shell { gap: 12px; }
 [data-notebook-cards] { display: grid; gap: 14px; }
 [data-notebook-load] { min-height: 1px; }
 [data-notebook-status] { margin: 12px 0; }
+.review-flow { display: grid; gap: 12px; margin: 12px 0 18px; padding: 16px 0; border-block: 1px solid var(--border); }
+.review-content { display: grid; gap: 12px; min-width: 0; }
+.review-content .card-desc { margin: 0; }
+.review-heading { font-size: 17px; font-weight: 600; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.review-actions > select { width: auto; flex: 0 1 180px; }
+.review-actions > .btn-primary { min-height: 48px; flex: 1 1 150px; }
+.review-sync { font-size: 13px; color: var(--secondary); }
+.ss-card [data-review-one] { margin-top: 12px; }
+@media (max-width: 480px) {
+  .review-actions > .input, .review-actions > .btn { flex: 1 1 100%; }
+}
 .omr-grade-badges,
 .omr-point-chips {
   display: flex;

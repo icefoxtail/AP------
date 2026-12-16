@@ -385,6 +385,7 @@ function wsxStudentsHtml(detail) {
     const filter = wsx.filter;
     const rows = detail.rows.filter(r => wsxStudentMatches(r, filter));
     const selfStudy = wsxSelfStudySummary(detail);
+    const review = wsxReviewSummary(detail);
     const unknownRoster = wsxRosterUnconfirmed(detail.exam);
     if (!rows.length) return '<div class="wsx-empty">해당하는 학생이 없습니다.</div>';
     return rows.map(r => {
@@ -415,14 +416,14 @@ function wsxStudentsHtml(detail) {
                 </div>
                 ${chips ? `<span class="wsx-student__wrongs">${chips}</span>` : ''}
             </div>
+            ${review?.has(String(r.sid)) ? globalThis.WsSelfStudy.renderReviewLineHtml(review.get(String(r.sid)), { esc: wsxEsc }) : ''}
             ${open ? wsxPanelHtml(r) : ''}
         </div>`;
     }).join('');
 }
 
 // ───────────── 학생 자습 기록(포털 오답 다시 풀기·유사 문항) ─────────────
-// 서버의 새 API 없이, 시험 하나를 고를 때 기존 반 단위 시험 조회(by-class의 assignment 분기)를 한 번 더 불러 self_study를 읽는다.
-// 기능이 꺼져 있거나(self_study_available가 true가 아님) 응답에 필드가 없으면 아무것도 그리지 않는다. 계산·마크업은 ws-self-study.js.
+// 기존 반 단위 시험 조회(by-class의 assignment 분기) 한 번으로 자습 세트와 오답 학습을 따로 읽는다.
 
 function wsxSelfStudyAssignmentIds(detail) {
     if (!detail || !detail.exam || detail.exam.isDraft) return [];
@@ -443,9 +444,19 @@ function wsxSelfStudySummary(detail) {
     });
 }
 
+function wsxReviewSummary(detail) {
+    if (!detail || detail.exam?.isDraft || !wsx) return null;
+    return globalThis.WsSelfStudy?.summarizeReviewClass?.(detail.rows, wsx.selfStudy,
+        typeof getWrongConceptFromSession === 'function' ? getWrongConceptFromSession : null,
+        typeof reportCenterQuestionTypeLabel === 'function' ? reportCenterQuestionTypeLabel : null);
+}
+
 function wsxSelfStudyHtml(detail) {
     const summary = wsxSelfStudySummary(detail);
-    return summary ? globalThis.WsSelfStudy.renderClassHtml(summary, { esc: wsxEsc, open: !!wsx.selfOpen }) : '';
+    const review = globalThis.WsSelfStudy?.renderReviewClassHtml?.(wsxReviewSummary(detail)) || '';
+    const legacy = summary && (!review || summary.hasRecords)
+        ? globalThis.WsSelfStudy.renderClassHtml(summary, { esc: wsxEsc, open: !!wsx.selfOpen, alongsideReview: !!review }) : '';
+    return review + legacy;
 }
 
 function wsxSelfStudyBadge(summary, sid) {
@@ -455,7 +466,9 @@ function wsxSelfStudyBadge(summary, sid) {
 /** 시험 목록 항목 끝의 작은 "자습 N명". 목록 응답의 self_study_students가 없거나 0이면(옛 서버 포함) 그리지 않는다. */
 function wsxSelfStudyListBadge(exam) {
     if (!exam || exam.isDraft || !globalThis.WsSelfStudy) return '';
-    const text = globalThis.WsSelfStudy.examListBadgeText(exam.assignment && exam.assignment.self_study_students);
+    const count = exam.assignment?.review_students;
+    const text = [globalThis.WsSelfStudy.examListBadgeText(exam.assignment?.self_study_students),
+        Number.isInteger(count) && count > 0 ? `오답 학습 ${count}명` : ''].filter(Boolean).join(' · ');
     return text ? ` <span class="wsx-exam-item__ss">${wsxEsc(text)}</span>` : '';
 }
 
@@ -471,8 +484,12 @@ async function wsxLoadSelfStudy() {
     const wanted = wsxSelfStudyAssignmentIds(wsxDetail()).filter(id => !wsx.selfStudy[id]);
     if (!wanted.length) return;
     // 목록 응답이 이미 "0명"이라고 알려 준 시험은 추가 호출 없이 빈 기록으로 둔다(오답 있는 학생이 있으면 "자습 기록 없음" 한 줄이 그려진다).
-    const plan = globalThis.WsSelfStudy.planLoad(wanted, wsx.source && wsx.source.assignments);
-    plan.empty.forEach(id => { wsx.selfStudy[id] = { available: true, rows: [] }; });
+    const assignments = wsx.source && wsx.source.assignments;
+    const plan = globalThis.WsSelfStudy.planLoad(wanted, assignments);
+    plan.empty.forEach(id => {
+        const reviewAvailable = globalThis.WsSelfStudy.listCount(assignments, id, 'review_students') === 0;
+        wsx.selfStudy[id] = { available: true, rows: [], reviewAvailable, review: [] };
+    });
     const ids = plan.fetch;
     if (!ids.length) {
         if (!wsxStale(req) && !wsx.newForm) {
@@ -486,7 +503,9 @@ async function wsxLoadSelfStudy() {
         try {
             const res = await api.get(`exam-sessions/by-class?class=${encodeURIComponent(classId)}&assignment=${encodeURIComponent(id)}`);
             const ok = !!res && res.self_study_available === true && Array.isArray(res.self_study);
-            if (wsx && wsx.reqId === req) wsx.selfStudy[id] = { available: ok, rows: ok ? res.self_study : [] };
+            const reviewAvailable = res?.review_available === true && Array.isArray(res.review);
+            if (wsx && wsx.reqId === req) wsx.selfStudy[id] = { available: ok, rows: ok ? res.self_study : [],
+                reviewAvailable, review: reviewAvailable ? res.review : [] };
         } catch (e) {
             // 일시 실패는 기억하지 않는다(다음에 같은 시험을 고르면 다시 시도).
             if (wsx && wsx.reqId === req) delete wsx.selfStudy[id];
@@ -498,6 +517,13 @@ async function wsxLoadSelfStudy() {
     // 입력 칸이 펼쳐져 있으면 그 칸을 건드리지 않도록 자습 칸만 바꾼다(학생 줄 표시는 다음에 그릴 때 붙는다).
     if (wsx.panel) wsxSet('wsx-selfstudy', wsxSelfStudyHtml(now));
     else wsxPaint(['detail']);
+    if (ids.some(id => globalThis.WsSelfStudy.needsReviewTypes?.(wsx.selfStudy[id]?.review)) &&
+        typeof reportCenterLoadQuestionTypeLabels === 'function') {
+        const key = wsx.selKey;
+        void reportCenterLoadQuestionTypeLabels().then(labels => {
+            if (labels && !wsxStale(req) && wsx.selKey === key && !wsx.panel && !wsx.newForm) wsxPaint(['detail']);
+        }).catch(() => {});
+    }
 }
 
 function wsxNewFormHtml() {

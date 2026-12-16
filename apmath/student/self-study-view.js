@@ -73,7 +73,7 @@
   /** "[JS 기준 풀이] ..." is a stock sentence, not an explanation: such a question shows only its answer. */
   function hasRealSolution(entry) {
     const text = String(entry?.solution ?? '').trim();
-    return Boolean(text) && !PLACEHOLDER_SOLUTION.test(text);
+    return (Boolean(text) && !PLACEHOLDER_SOLUTION.test(text)) || Boolean(String(entry?.solutionImage ?? '').trim());
   }
 
   function hasAnswer(entry) {
@@ -181,7 +181,7 @@
       const answerHtml = answer ? `<div class="ss-reveal ss-answer" id="ss-a-${escapeHtml(no)}" hidden><strong>정답</strong> <span class="ss-reveal-body">${T.wrapLatex(String(entry.answer))}</span></div>` : '';
       const solutionHtml = solution
         ? `<div class="ss-reveal ss-solution" id="ss-s-${escapeHtml(no)}" hidden><strong>해설</strong>
-            <div class="ss-reveal-body">${deps.resolveHtml(formatSolution(entry.solution, T))}</div>
+            <div class="ss-reveal-body">${PLACEHOLDER_SOLUTION.test(String(entry.solution || '').trim()) ? '' : deps.resolveHtml(formatSolution(entry.solution, T))}</div>
             ${figureHtml(entry.solutionImage, entry.solutionImageAlt || '해설 그림', 'ss-figure ss-solution-figure', deps)}</div>`
         : '';
       const lockText = answer && solution ? '풀고 나면 정답·해설이 열려요.' : answer ? '풀고 나면 정답이 열려요.' : solution ? '풀고 나면 해설이 열려요.' : '';
@@ -594,6 +594,9 @@
         return;
       }
       const action = target.closest('[data-ss-act]')?.dataset.ssAct;
+      if (['grade', 'done', 'unknown'].includes(action) && card.dataset.state !== 'open') return;
+      if (['judge-c', 'judge-w'].includes(action) && card.dataset.state !== 'review') return;
+      if (action === 'retry' && !['w', 'u', 'c'].includes(card.dataset.state)) return;
       if (action === 'grade') {
         const pick = Number(card.dataset.pick) || 0;
         const result = Rec.judge(entry, pick);
@@ -605,6 +608,7 @@
       else if (action === 'done') {
         card.dataset.state = 'review';
         redraw(card);
+        recorder.viewed?.(card.dataset.key);
       }
     });
     // A choice is a div role="button": Enter / Space pick it like a tap.

@@ -41,8 +41,8 @@
   const uidKey = value => text(value).replace(/^qid_v1_/, '');
   const fullUid = value => (uidKey(value) ? `${UID_PREFIX}${uidKey(value)}` : '');
   const normalizeFile = value => text(value).replace(/\\/g, '/').replace(/^\.?\//, '').replace(/^archive\//, '').replace(/^exams\//, '');
-  // Same "family" rule as archive2-derive.js stemOf: an original paper and its 유사 papers share a stem.
-  const stemOf = file => text(file).replace(/\\/g, '/').replace(/^\/?(?:archive\/)?(?:exams\/)?[^/]+\//, '').replace(/\.js$/i, '').replace(/_유사\d*$/, '');
+  // Plain originals sometimes end with _기출 rather than a bare stem. Block either side of a family.
+  const stemOf = file => text(file).replace(/\\/g, '/').replace(/^\/?(?:archive\/)?(?:exams\/)?[^/]+\//, '').replace(/\.js$/i, '').replace(/_(?:기출|유사\d*)$/, '');
   const posKey = (file, ordinal) => `${normalizeFile(file)}#${ordinal}`;
   const hash32 = input => {
     let h = 0x811c9dc5;
@@ -62,7 +62,8 @@
       const list = (Array.isArray(value) ? value : [value]).filter(n => Number.isInteger(n) && n >= 0 && n < shards.length);
       if (list.length) files.set(file, list);
     }
-    return { shards, files, indexVersion: text(doc.indexVersion) };
+    if (doc.blockedPositions != null && !Array.isArray(doc.blockedPositions)) return null;
+    return { shards, files, indexVersion: text(doc.indexVersion), blockedPositions: new Set(doc.blockedPositions || []) };
   }
 
   /** shard file -> rows + lookups. Rows: { file, ordinal, no, tpl, pt, flags, bucket, uid, offer, tplFormal, ptFormal }. */
@@ -71,12 +72,12 @@
     const rows = [];
     for (const item of doc.items) {
       if (!Array.isArray(item) || item.length < 8) continue;
-      const [fileIndex, ordinal, no, tplIndex, ptIndex, flags, bucket, uid] = item;
+      const [fileIndex, ordinal, no, tplIndex, ptIndex, flags, bucket, uid, methodIndex] = item;
       const file = doc.files[fileIndex];
       if (!file || !Number.isInteger(ordinal) || ordinal < 1 || !/^[a-f0-9]{64}$/.test(String(uid))) continue;
       rows.push({
         file, ordinal, no: text(no), tpl: tplIndex >= 0 ? text(doc.keys[tplIndex]) : '', pt: ptIndex >= 0 ? text(doc.keys[ptIndex]) : '',
-        flags, bucket: Number(bucket) || 0, uid: String(uid),
+        method: methodIndex >= 0 ? text(doc.keys[methodIndex]) : '', flags, bucket: Number(bucket) || 0, uid: String(uid),
         offer: (flags & FLAG_OFFER) !== 0, tplFormal: (flags & FLAG_TPL_FORMAL) !== 0, ptFormal: (flags & FLAG_PT_FORMAL) !== 0
       });
     }
@@ -86,7 +87,9 @@
       byUid.set(row.uid, row); byPos.set(posKey(row.file, row.ordinal), row);
       put(byTpl, row.tpl, row); put(byPt, row.pt, row);
     }
-    return { ck: text(doc.ck), rows, byUid, byPos, byTpl, byPt };
+    const generated = Array.isArray(doc.generated) ? doc.generated : [];
+    const digests = new Map((doc.digests || []).map((sha, i) => [doc.files[i], sha]).filter(pair => pair[1]));
+    return { ck: text(doc.ck), rows, byUid, byPos, byTpl, byPt, generated, digests };
   }
 
   /* ---------- where a wrong question came from ---------- */
@@ -99,8 +102,8 @@
   }
   function refOfQuestion(question) {
     if (!question || typeof question !== 'object') return { uid: '', file: '', ordinal: NaN };
-    const uid = uidKey(question.questionUid || question.source_question_uid || question._sourceQuestionUid);
-    const file = normalizeFile(question.sourceArchiveFile || question._sourceFile || question.source_archive_file || question.sourceFile);
+    const uid = uidKey(question.questionUid || question.source_question_uid || question._sourceQuestionUid || question._questionUid || question.sourceQuestionUid);
+    const file = normalizeFile(question.sourceArchiveFile || question._sourceFile || question.source_archive_file || question.sourceFile || question._sourceArchiveFile || question.sourceTextbookFile);
     const ordinal = Number(question.sourceOrdinal ?? question._sourceQuestionOrdinal ?? question.source_question_ordinal);
     return { uid: /^[a-f0-9]{64}$/.test(uid) ? uid : '', file: /\.js$/.test(file) ? file : '', ordinal: Number.isInteger(ordinal) && ordinal > 0 ? ordinal : NaN };
   }
@@ -114,7 +117,7 @@
     const out = [];
     for (const n of numbers) {
       let ref = issued ? refOfQuestion(issued[n - 1]) : { uid: '', file: '', ordinal: NaN };
-      if (!issued && plainFile) ref = { uid: '', file: plainFile, ordinal: n };
+      if (plainFile && (!ref.file || ref.file === plainFile)) ref = { uid: ref.uid, file: plainFile, ordinal: ref.ordinal || n };
       if (ref.uid || (ref.file && Number.isInteger(ref.ordinal))) out.push({ n, ...ref });
     }
     return out;
@@ -132,8 +135,9 @@
 
   function findBase(ref, shards) {
     for (const shard of shards) {
-      const row = (ref.uid && shard.byUid.get(ref.uid)) || (ref.file && Number.isInteger(ref.ordinal) && shard.byPos.get(posKey(ref.file, ref.ordinal)));
-      if (row) return { row, shard };
+      const row = ref.uid ? shard.byUid.get(ref.uid) : ref.file && Number.isInteger(ref.ordinal) && shard.byPos.get(posKey(ref.file, ref.ordinal));
+      if (row && (!ref.file || normalizeFile(row.file) === normalizeFile(ref.file)) &&
+          (!Number.isInteger(ref.ordinal) || row.ordinal === ref.ordinal)) return { row, shard };
     }
     return null;
   }
@@ -159,9 +163,11 @@
         for (const question of issued) {
           const ref = refOfQuestion(question);
           if (ref.uid) uids.add(ref.uid);
+          const generatedUid = text(question?.generatedUid || question?.questionUid);
+          if (/^ALI(?:VE|TE)-/.test(generatedUid)) uids.add(generatedUid);
           if (ref.file && Number.isInteger(ref.ordinal)) positions.add(posKey(ref.file, ref.ordinal));
         }
-        return;
+        // Plain assignments sometimes include a frozen copy too: still block the entire family.
       }
       const archiveFile = text(exam?.archive_file);
       if (!archiveFile || archiveFile.startsWith('MIXED:')) return;
@@ -171,7 +177,7 @@
     };
     if (studied) addExam(studied, false);
     for (const exam of Array.isArray(exams) ? exams : []) {
-      if (!exam || (studied && String(exam.assignment_id) === String(studied.assignment_id))) continue;
+      if (!exam || exam === studied || (studied?.assignment_id != null && String(exam.assignment_id) === String(studied.assignment_id))) continue;
       if (isOpenExam(exam)) addExam(exam, true);
     }
     return { uids, positions, files, stems };
@@ -259,6 +265,7 @@
   function usable(question, row, view) {
     if (!question || typeof question !== 'object') return false;
     if (!view.hasAnswer(question)) return false;
+    if (row.uid && question.questionUid && uidKey(question.questionUid) !== row.uid) return false;
     if (!view.hasRealSolution(question) && !text(question.solutionImage)) return false;
     const a = digitsOf(question.id); const b = digitsOf(row.no);
     return !(Number.isFinite(a) && Number.isFinite(b) && a !== b);
@@ -307,20 +314,7 @@
       const refs = wrongRefs(ctx.exam, ctx.wrongNumbers);
       const assignmentId = String(ctx.exam?.assignment_id || '');
       const state = readRounds(ctx.storage, ctx.studentId, assignmentId);
-      const shardCache = ctx.shardCache || new Map();
-      const loadShard = async number => {
-        if (!shardCache.has(number)) {
-          const row = ctx.index.shards[number];
-          const url = new URL(`${INDEX_PATH.replace(/index\.json$/, '')}${row.path}`, ctx.baseUrl || root.location.href).href;
-          shardCache.set(number, Net.request(fetchImpl, url, { read: 'json', timeoutMs: ctx.timeoutMs })
-            .then(doc => { const shard = decodeShard(doc); if (!shard) throw new Error('STUDENT_TYPE_SHARD_INVALID'); return shard; })
-            .catch(error => { shardCache.delete(number); throw error; }));
-        }
-        return shardCache.get(number);
-      };
-      const wanted = new Set(refs.flatMap(ref => shardNumbersFor(ctx.index, ref)));
-      const loaded = new Map();
-      await Promise.all([...wanted].map(async number => loaded.set(number, await loadShard(number))));
+      const loaded = await loadShards({ ...ctx, fetchImpl }, refs);
       const wrongs = refs.map(ref => {
         const found = findBase(ref, shardNumbersFor(ctx.index, ref).map(number => loaded.get(number)).filter(Boolean));
         return found ? { n: ref.n, base: found.row, shard: found.shard } : null;
@@ -392,6 +386,29 @@
     }
   }
 
+  /** Load just the assigned course shards; never combine a stale index with a new shard. */
+  async function loadShards(ctx, refs) {
+    const cache = ctx.shardCache || new Map();
+    const loaded = new Map();
+    const wanted = new Set(refs.flatMap(ref => shardNumbersFor(ctx.index, ref)));
+    await Promise.all([...wanted].map(async number => {
+      const entry = ctx.index.shards[number];
+      const url = new URL(entry.path, new URL(INDEX_PATH, ctx.baseUrl || root.location.href)).href;
+      const key = `${ctx.index.indexVersion}:${url}`;
+      if (!cache.has(key)) {
+        cache.set(key, Net.request(ctx.fetchImpl, url, { read: 'json', timeoutMs: ctx.timeoutMs }).then(doc => {
+          const shard = decodeShard(doc);
+          if (!shard || entry.ck !== shard.ck || (ctx.index.indexVersion && ctx.index.indexVersion !== doc.indexVersion)) {
+            throw new Error('STUDENT_TYPE_SHARD_INVALID');
+          }
+          return shard;
+        }).catch(error => { cache.delete(key); throw error; }));
+      }
+      loaded.set(number, await cache.get(key));
+    }));
+    return loaded;
+  }
+
   /** index.json (small) for the portal: never throws, null when absent or malformed. */
   async function loadIndex(fetchImpl, baseUrl) {
     try {
@@ -401,6 +418,6 @@
 
   return {
     INDEX_PATH, PER_WRONG, parseIndex, decodeShard, wrongRefs, canOffer, shardNumbersFor, findBase, isOpenExam, collectExclusions,
-    pickRound, readRounds, writeRounds, loadRound, loadIndex, stemOf, normalizeFile, uidKey, fullUid
+    pickRound, readRounds, writeRounds, loadRound, loadIndex, loadShards, stemOf, normalizeFile, uidKey, fullUid, usable, posKey, hash32, refOfQuestion
   };
 });

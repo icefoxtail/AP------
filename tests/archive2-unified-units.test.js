@@ -77,7 +77,7 @@ function harness(data) {
     globalThis.workspaceTest = {state, scopeOptions, renderScopes, renderHealth, unifiedHealth, unifiedIndex, planRows, request, pool,
       draft, applyDraft, generate, review, applySourceRoute, filterMarkup, reconcileUnifiedFilters, compactSaveFilters,
       selectedScopeOptions, workspaceMatches, workspaceEligibility, applySavedPaperRevision,
-      findExams, reconcileFinderFilters, finderMoreFiltersMarkup, renderComposition};
+      findExams, reconcileFinderFilters, finderMoreFiltersMarkup, renderComposition, routeUrl};
   `);
   const w = ctx.workspaceTest;
   w.state.catalog = data;
@@ -87,12 +87,73 @@ function harness(data) {
   w.state.indexVersion = data.indexVersion;
   return {
     w, ctx,
+    async click(dataset) {
+      for (const callback of events.get('click') || [])
+        await callback({ target: { closest: () => ({ dataset }) } });
+    },
     async change(group, filter, value) {
       for (const callback of events.get('change') || [])
         await callback({ target: { dataset: { group, filter }, value } });
     },
   };
 }
+
+test('학교별 기출 선택 자료: no grade filter preserves the selected 고2 geometry source through compose', async () => {
+  const data = await catalog();
+  const file = 'original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.js';
+  const index = data.exams.findIndex(exam => exam.file === file);
+  assert.ok(index >= 0, file);
+  const choice = { action: 'go-compose', useSources: 'true' };
+  const { w, click } = harness(data);
+  w.state.view = 'find';
+  w.state.find = { material: 'exam', query: '금당고' };
+  assert.ok(w.findExams().some(exam => exam.file === file));
+  await click({ action: 'source-toggle', exam: String(index) });
+  await click(choice);
+  assert.equal(w.state.view, 'compose');
+  assert.equal(w.state.filters.grade, '고2');
+  assert.equal(w.state.filters.semanticSubject, 'GEOMETRY');
+  assert.deepEqual(plain(w.state.sources), [file]);
+  assert.deepEqual(w.routeUrl().searchParams.getAll('source'), [file]);
+  assert.deepEqual(plain(w.request().filters.sourceFiles), [file]);
+  const scopes = w.scopeOptions();
+  const expected = data.records.filter(row => row.sourceFile === file).map(row => row.questionUid);
+  assert.equal(expected.length, 20);
+  assert.deepEqual(new Set(scopes.flatMap(scope => scope.scopeQuestionUids)), new Set(expected));
+  w.state.scopes = scopes.map(scope => scope.key);
+  w.state.distribution = 'all';
+  w.generate();
+  assert.equal(w.state.selected.length, 20);
+  assert.ok(w.state.selected.every(row => row.sourceFile === file));
+  const reloaded = harness(data).w;
+  reloaded.state.view = 'compose';
+  reloaded.state.urlSources = w.routeUrl().searchParams.getAll('source');
+  reloaded.applySourceRoute();
+  assert.equal(reloaded.state.filters.grade, '고2');
+  assert.equal(reloaded.state.filters.semanticSubject, 'GEOMETRY');
+  assert.deepEqual(plain(reloaded.state.sources), [file]);
+});
+
+test('학교별 기출 선택 자료: mixed grades, missing sources and a cleared selection cannot become a whole-grade paper', async () => {
+  const data = await catalog();
+  const { w, ctx, click } = harness(data);
+  const file = 'original/high/h2/2final/26_금당고_2학기_기말_고2_기하와벡터.js';
+  const another = data.exams.find(exam => exam.sourceGrade === '고1');
+  const action = { action: 'go-compose', useSources: 'true' };
+  for (const files of [[file, another.file], [file, 'not-in-catalog.js'], []]) {
+    w.state.view = 'find';
+    w.state.find = { material: 'exam' };
+    w.state.sources = files;
+    await click(action);
+    assert.equal(w.state.view, 'find');
+    assert.match(ctx.document.getElementById('status').textContent, /선택|학년/);
+  }
+  w.state.view = 'compose';
+  w.state.urlSources = [file, 'not-in-catalog.js'];
+  w.applySourceRoute();
+  assert.equal(w.state.view, 'find');
+  assert.match(ctx.document.getElementById('status').textContent, /다시 선택/);
+});
 
 test('reviewed 2009 Yeonhyang Q10 is discoverable under its original curriculum and historical topic', async () => {
   const file = 'original/middle/m3/2mid/19_연향중_2학기_중간_중3_수학.js';

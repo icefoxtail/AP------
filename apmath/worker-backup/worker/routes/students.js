@@ -1,3 +1,4 @@
+import { teacherReview } from '../helpers/student-wrong-review.js';
 import { examReadTables } from '../helpers/exam-grading-schema.js';
 import { jsonResponse } from '../helpers/response.js';
 import { canAccessClass, canAccessStudent, getAllowedClassIds, isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
@@ -584,7 +585,10 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
         ORDER BY cth.changed_at DESC, cth.id DESC
       `).bind(studentId).all()
     ]);
-    const selfStudy = await loadSelfStudySummaryForStudent(env, studentId);
+    const [selfStudy, review] = await Promise.all([
+      loadSelfStudySummaryForStudent(env, studentId),
+      teacherReview(env, teacher, { studentId }),
+    ]);
     return jsonResponse({
       success: true,
       student_id: studentId,
@@ -592,7 +596,9 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
       student_status_history: statusHistoryRes.results || [],
       class_transfer_history: transferHistoryRes.results || [],
       self_study: selfStudy.rows,
-      self_study_available: selfStudy.available
+      self_study_available: selfStudy.available,
+      review: review.rows,
+      review_available: review.available
     });
   }
 

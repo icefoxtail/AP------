@@ -75,13 +75,13 @@ function roundOrder(file) {
 function candidateRound(file, questions) {
   const filenameRound = roundOrder(file);
   const tagRounds = [...new Set(questions.flatMap((question) => (Array.isArray(question?.tags) ? question.tags : [])
-    .map((tag) => /유사\s*([123])\s*회/u.exec(String(tag || ''))?.[1])
+    .map((tag) => /유사\s*([1-9]\d*)\s*회/u.exec(String(tag || ''))?.[1])
     .filter(Boolean).map(Number)))];
-  const fieldRounds = [...new Set(questions.map((question) => Number(question?.round)).filter((round) => Number.isInteger(round) && round >= 1 && round <= 3))];
+  const fieldRounds = [...new Set(questions.map((question) => Number(question?.round)).filter((round) => Number.isSafeInteger(round) && round >= 1))];
   const declared = [...new Set([...tagRounds, ...fieldRounds])];
-  if (filenameRound < 4 && declared.some((round) => round !== filenameRound)) return { round: 0, error: 'ROUND_MARKERS_CONFLICT' };
+  if (filenameRound >= 1 && filenameRound < Number.MAX_SAFE_INTEGER && declared.some((round) => round !== filenameRound)) return { round: 0, error: 'ROUND_MARKERS_CONFLICT' };
   if (declared.length > 1) return { round: 0, error: 'MIXED_ROUND_MARKERS' };
-  if (filenameRound < 4) return { round: filenameRound, error: '' };
+  if (filenameRound >= 1 && filenameRound < Number.MAX_SAFE_INTEGER) return { round: filenameRound, error: '' };
   if (declared.length === 1) return { round: declared[0], error: '' };
   return { round: 0, error: 'ROUND_MARKER_MISSING' };
 }
@@ -107,7 +107,7 @@ export function packTextbookSimilarMap(groupsBySource) {
   const packed = Object.create(null);
   for (const [sourceFile, group] of Object.entries(groupsBySource || {})) {
     const rounds = Array.isArray(group?.rounds) ? group.rounds : [];
-    if (rounds.length !== 3) continue;
+    if (rounds.length < 3 || rounds.some((row, i) => row.round !== i + 1)) continue;
     const firstQuestion = (rounds[0]?.sourceQuestions || {});
     const sourceQidOf = (question) => Number(Array.isArray(question) ? question[0] : question?.sourceQid);
     const orderedUids = Object.keys(firstQuestion).sort((a, b) =>
@@ -272,7 +272,9 @@ export function buildTextbookSimilarCandidates(root, suppliedManifest = null) {
     const originalQuestions = questionsBySource.get(sourceFile) || [];
     const expectedUids = originalQuestions.map((_, index) => sourceUid(sourceFile, index + 1));
     const rounds = [];
-    for (const round of [1, 2, 3]) {
+    // Three complete textbook rounds remain mandatory. Never guess a gap or publish a partial round.
+    const available = new Set(validRecords.filter(record => record.sourceFile === sourceFile).map(record => record.round));
+    for (let round = 1; round <= 3 || available.has(round); round++) {
       const sets = validRecords.filter((record) => record.sourceFile === sourceFile && record.round === round);
       const links = Object.create(null);
       const roundIssues = [];
@@ -302,7 +304,7 @@ export function buildTextbookSimilarCandidates(root, suppliedManifest = null) {
         sourceQuestions: packedLinks,
       });
     }
-    if (rounds.length === 3) map[sourceFile] = { rounds };
+    if (rounds.length >= 3 && rounds.every((row, i) => row.round === i + 1)) map[sourceFile] = { rounds };
   }
 
   const candidateMapBuffer = Buffer.from(JSON.stringify(map), 'utf8');
@@ -347,9 +349,12 @@ export function buildSimilarLinks(root) {
   for (const [sourceFile, candidateGroup] of Object.entries(candidates.map).sort(([a], [b]) => a.localeCompare(b, 'ko'))) {
     const sourceRow = catalogRows.get(sourceFile);
     if (sourceRow?.contentType !== '교과서' || !shipped(sourceFile)) continue;
-    const allRoundsRegistered = candidateGroup.rounds.length === 3 && candidateGroup.rounds.every((round) =>
-      round.files.length > 0 && round.files.every(({ file }) => catalogRows.has(file) && shipped(file)));
-    if (allRoundsRegistered) textbookGroups[sourceFile] = candidateGroup;
+    const rounds = [];
+    for (const round of candidateGroup.rounds) {
+      if (!round.files.length || !round.files.every(({ file }) => catalogRows.has(file) && shipped(file))) break;
+      rounds.push(round);
+    }
+    if (rounds.length >= 3) textbookGroups[sourceFile] = { rounds };
   }
   const textbookMap = packTextbookSimilarMap(textbookGroups);
 
