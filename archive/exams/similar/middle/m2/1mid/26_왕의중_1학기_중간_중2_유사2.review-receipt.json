@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "middle-similar-independent-review-receipt-v1",
+  "examUid": "26_왕의중_1학기_중간_중2_유사2",
+  "sourceArchiveFile": "archive/exams/similar/middle/m2/1mid/26_왕의중_1학기_중간_중2_유사2.js",
+  "candidateGitBlobSha1": "6cb2f67a5c600a144bbd360d96916ea6d40d524c",
+  "reviewedAt": "2026-12-16T23:16:37.899Z",
+  "reviewerRole": "MIDDLE_SIMILAR_REVIEWER_MERGER (Line 2 / Route 13)",
+  "signOffStatus": "SIGNED_OFF_PASS_WITH_REPAIRS",
+  "overallVerdict": "PASS",
+  "blindFirstPass": {
+    "frozenAt": "2026-12-17T08:12:00+09:00",
+    "blindMethodology": "Extracted stem, choices, and problem SVG (q24-problem.svg) only; candidate answers, solutions, and solution SVGs were strictly excluded prior to freeze.",
+    "totalSolved": 24,
+    "answerMatches": 24,
+    "answerMismatches": 0
+  },
+  "defects": [
+    {
+      "id": "R2-JS-META-SCHEMA",
+      "scope": "all_questions_and_exam_header",
+      "description": "Removed deprecated string level fields, normalized courseKey (M2 -> M2-1) and curriculum (2022), aligned unregistered problemTypeKey/templateKey to canonical middle2/taxonomy.json keys, fixed Q24 wrong PT_M2_POLYNOMIAL_DIVISION_GEOMETRIC_AREA to PT_M2_LINEAR_INEQUALITY, and added sibling meta-q01-q24.json bound to final JS blob SHA-1.",
+      "status": "VERIFIED_REPAIRED"
+    },
+    {
+      "id": "R2-Q20-AP-TABLE",
+      "scope": "qid=20",
+      "description": "Converted inline-styled HTML <table> in Q20 stem to canonical AP Table Engine pipe table so check-ap-tables.cjs passes with 0 FAIL.",
+      "status": "VERIFIED_REPAIRED"
+    },
+    {
+      "id": "R2-PLANS-AND-SVGS",
+      "scope": "all_48_plans_and_5_active_svgs",
+      "description": "Created all 48 (2*N) plans, rebuilt and visually audited all 5 active SVGs via official geometry-equation engine (q16-solution, q18-solution, q23-solution proportions rebuilt, q24-problem monochrome without area/answer leak, q24-solution BLUE/WARM split with outer dimensions and right-angle marks), and bound ARCHIVE_BOUND engineEvidence.",
+      "status": "VERIFIED_REPAIRED"
+    }
+  ],
+  "questionReviews": [
+    {
+      "qid": 1,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "ㄱ: 0.717171...=0.\\dot{7}\\dot{1}(참), ㄴ: 0.\\dot{1}9\\dot{4}여야 함(거짓), ㄷ: 1.4333...=1.4\\dot{3}(참), ㄹ: 4.\\dot{2}\\dot{4}여야 함(거짓). 옳은 것은 ㄱ, ㄷ.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 2,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "① 15/(2*5*7^2)=3/(2*7^2)는 분모에 소인수 7이 남아 순환소수. ② 7/2^4, ③ 3/5^2, ④ 3/(2^3*5), ⑤ 3/(2^2*5)는 모두 유한소수.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 3,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "x/12=x/(2^2*3)에서 3의 배수 제외, x/35=x/(5*7)에서 7의 배수 제외. 15 이하 자연수 15개 중 3의 배수 5개, 7의 배수 2개(공배수 없음) 제외하면 15-5-2=8개.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 4,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "-2.\\dot{3}\\dot{4} = -(234-2)/99 = -232/99이므로 -234/99는 옳지 않다.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 5,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "순환하지 않는 무한소수는 분수로 나타낼 수 없고 유리수가 아니다.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 6,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "ㄱ: a^(10+3-4)=a^9(참), ㄴ: x^(3+4-7)=1(거짓), ㄷ: (-2a^3b)^4=16a^12b^4(거짓), ㄹ: (-x^2/(3y^3))^3=-x^6/(27y^9)(참).",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 7,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "2^(x-1)=A => 2^x=2A. 따라서 8^x=(2^x)^3=(2A)^3=8A^3.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 8,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "15x^4y^3 * 5/(3xy^2) = 25x^3y이므로 9x^5y^5는 틀렸다.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 9,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "부호 음수이므로 b 홀수. y지수: -4 - (-2b) = 2 => b=3. x지수: a - 3b = -4 => a=5. 계수: 32/(-2)^3 = -4 => c=4. a+b+c=5+3+4=12.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 10,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "3(2x^2-x-3)-(ax^2-5x-5)=(6-a)x^2+2x-4. (6-a)+(-4)=0 => a=2.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 11,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "2x-(-4x+7y-5)=6x-7y+5. 5x-4y+3-(6x-7y+5)=-x+3y-2. a=-1, b=3, c=-2 => a+b+c=0.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 12,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "어떤 다항식 A=(10a^2-15ab)*(-2/5*ab)=-4a^3b+6a^2b^2. 바른 계산: A*(-2/5*ab)=(8/5)a^4b^2-(12/5)a^3b^3.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 13,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "2x^2-x(-2x+3)+3(-2x+3)=4x^2-9x+9. a=4, b=-9, c=9 => a-b+c=4-(-9)+9=22.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 14,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "x=4 대입 시 좌변 3(2)=6, 우변 16-10=6으로 6>6은 거짓.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 15,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "blindMatch": true,
+      "blindDerivation": "-2a+5>-2b+5 => -2a>-2b => a<b이므로 a>b는 거짓.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 16,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "⑤",
+      "candidateAnswer": "⑤",
+      "blindMatch": true,
+      "blindDerivation": "양변에 8을 곱하면 x+10<16 => x<6.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "ACTIVE_SVG_BOUND"
+    },
+    {
+      "qid": 17,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "(3/4 - 5/4 - a/8)x + 5 >= 0 => (-1/2 - a/8)x + 5 >= 0. 일차부등식이 되려면 -1/2 - a/8 != 0, 즉 a != -4.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 18,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "blindMatch": true,
+      "blindDerivation": "(5/4)x >= -5 => x >= -4. (-x+2)/2 <= a => x >= 2-2a. 2-2a=-4 => a=3.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "ACTIVE_SVG_BOUND"
+    },
+    {
+      "qid": 19,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "blindMatch": true,
+      "blindDerivation": "x/10 + 12/60 + x/15 <= 84/60 => x/6 <= 6/5 => x <= 36/5 = 7.2.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 20,
+      "questionType": "객관식",
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "blindMatch": true,
+      "blindDerivation": "3.2x + 1.2(400-x) >= 620 => 2x >= 140 => x >= 70.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 21,
+      "questionType": "서술형",
+      "blindFrozenAnswer": "11/30",
+      "candidateAnswer": "$\\dfrac{11}{30}$",
+      "blindMatch": true,
+      "blindDerivation": "x=0.3666..., 100x=36.666..., 10x=3.666..., 90x=33 => x=33/90=11/30.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 22,
+      "questionType": "서술형",
+      "blindFrozenAnswer": "21",
+      "candidateAnswer": "$21$",
+      "blindMatch": true,
+      "blindDerivation": "28/240=7/60=7/(2^2*3*5), 19/140=19/(2^2*5*7). 두 분수가 모두 유한소수가 되려면 a는 3과 7의 공배수인 21의 배수이므로 최솟값 21.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "EXEMPT"
+    },
+    {
+      "qid": 23,
+      "questionType": "서술형",
+      "blindFrozenAnswer": "12a+6b",
+      "candidateAnswer": "$12a + 6b$",
+      "blindMatch": true,
+      "blindDerivation": "직육면체 부피 4ab(8a+4b). 사각뿔 부피=(3/4)*4ab(8a+4b)=3ab(8a+4b). (1/3)*(3a*2b)*h=2abh=3ab(8a+4b) => h=12a+6b.",
+      "solutionVerified": true,
+      "problemPlanStatus": "EXEMPT",
+      "solutionPlanStatus": "ACTIVE_SVG_BOUND"
+    },
+    {
+      "qid": 24,
+      "questionType": "서술형",
+      "blindFrozenAnswer": "6",
+      "candidateAnswer": "$6$",
+      "blindMatch": true,
+      "blindDerivation": "400 - (1/2)*20*14 - (1/2)*20*x = 260 - 10x <= 400*(13/25) = 208 => 10x >= 52 => x >= 5.2. 0<=x<=20인 자연수 최솟값 6.",
+      "solutionVerified": true,
+      "problemPlanStatus": "ACTIVE_SVG_BOUND",
+      "solutionPlanStatus": "ACTIVE_SVG_BOUND"
+    }
+  ]
+}
