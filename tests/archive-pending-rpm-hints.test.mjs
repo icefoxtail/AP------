@@ -92,11 +92,11 @@ import evidence from '../archive/tools/archive2-catalog-evidence.cjs';
 test('M1 MAIN_MERGE displays only the bound registered source path, including in a slim catalog', () => {
   const id = 'M1-RPM-114', request = 'main-' + 'a'.repeat(16) + '-' + 'b'.repeat(24);
   const rpmPath = { majorUnit:'소인수분해', midUnit:'소인수분해', l3:'소수와 합성수', l4:'소수·합성수 판별' };
-  const current = { id, curriculum:'2022', scope:'M1-1', standardUnitKey:'M1-01', rpmPath };
+  const current = { id, curriculum:'2022', scope:'M1-1', standardUnitKey:'M1-01', subUnitKey:'M1-01-PRIME_FACTORIZATION', rpmPath };
   const read = mergedM1RpmResolver(() => ({ status:'ACTIVE_REFERENCE', records:[current] }));
   const r = { ...record, sourceFile:'types/middle/m1/new.js', questionUid:'uid', metadataAssignmentEvidence:{} };
   const q = { rpmPrimaryRecordId:id };
-  const m = { ...q, questionUid:'uid', curriculum:'2022', standardUnitKey:'M1-01', metadataStatus:'registered_merged_source',
+  const m = { ...q, subUnitKey:current.subUnitKey, questionUid:'uid', curriculum:'2022', standardUnitKey:'M1-01', metadataStatus:'registered_merged_source',
     metadataRegistrationStatus:'REGISTERED', metadataApprovalType:'MAIN_MERGE',
     metadataRegistrationBasis:'MAIN_MERGED_EXPLICIT_METADATA', metadataRevision:'archive-main-merge-meta-v1:' + request,
     registrationEvidence:['.archive-meta-register/auto/receipts/' + request + '.json'],
@@ -108,7 +108,7 @@ test('M1 MAIN_MERGE displays only the bound registered source path, including in
   assert.equal(found.granularity,'LEAF');
   assert.equal(found.basePath.L4,rpmPath.l4);
   assert.equal(rpmMetadata.rpmSemanticStatus,undefined);
-  for (const change of [{rpmL4:'changed'},{registrationEvidence:[]},{metadataApprovalType:'REVIEW2'},{curriculum:'2015'}])
+  for (const change of [{subUnitKey:'M1-01-GCD_LCM'},{rpmL4:'changed'},{registrationEvidence:[]},{metadataApprovalType:'REVIEW2'},{curriculum:'2015'}])
     assert.equal(read(r,{...m,...change},q),undefined);
   for (const change of [{sourceIssueHold:true},{metaBinding:''},{sourceFile:'original/middle/m1/a.js'},{metadataConflicts:['type']}])
     assert.equal(read({...r,...change},m,q),undefined);

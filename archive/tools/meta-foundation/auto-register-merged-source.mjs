@@ -1,3 +1,4 @@
+import { matchesM1RpmSubUnit } from '../pending-rpm-hints.mjs';
 import originalSourceError from '../../../tools/4slot/original-source-error-hold.cjs';
 import { questionMetadataText, writeMetadataText, assertMetadataAssembledCurrent } from './question-metadata-format.mjs';
 // Main-merge metadata registration. It applies declared metadata, never invents a semantic review.
@@ -340,16 +341,36 @@ export function activeBindingContext({candidate,check,registry,runtimeOwner}) {
 // Only this path may introduce M1 RPM labels. Keep old inputs and receipts byte-compatible.
 const M1_RPM_ID = 'rpmPrimaryRecordId';
 const M1_RPM_LABELS = ['rpmL1','rpmL2','rpmL3','rpmL4'];
+const m1Source = source => /^(?:types|similar)\/middle\/m1\//.test(source);
+
+// Follow only the automatic registrar's own M1 receipt chain. An edit that
+// changes the declared classification needs review, not an implicit rewrite.
 function newM1Rpm({root,source,q,current,previous,priorReceipt,cache}) {
-  if(previous || !/^(?:types|similar)\/middle\/m1\//.test(source) || q.curriculum!=='2022'
-    || !Object.hasOwn(q,M1_RPM_ID)) return null;
-  const id=q[M1_RPM_ID];
-  // A retry must bind exactly the same ID and values. Never migrate historical approvals here.
-  if(priorReceipt?.values?.[M1_RPM_ID] && current.metadataApprovalType==='MAIN_MERGE') {
-    if(id!==current[M1_RPM_ID] || id!==priorReceipt.values[M1_RPM_ID]
-      || M1_RPM_LABELS.some(k=>!current[k] || current[k]!==priorReceipt.values[k])) return {reason:'M1_RPM_REPLAY_CONFLICT'};
+  if(!m1Source(source)) return null;
+  const id=q[M1_RPM_ID], recorded=priorReceipt?.values?.[M1_RPM_ID];
+  if(recorded && current.metadataApprovalType==='MAIN_MERGE') {
+    if(previous) {
+      if(current.metadataStatus!=='registered_merged_source' || current.metadataRegistrationStatus!=='REGISTERED'
+        || current.metadataRegistrationBasis!=='MAIN_MERGED_EXPLICIT_METADATA' || current.curriculum!=='2022'
+        || current.reviewStatus!=='review_required' || current.typeApproval || current.templateApproval) return null;
+      if(priorReceipt.schemaVersion!==VERSION || priorReceipt.metadataRegistrationStatus!=='REGISTERED'
+        || priorReceipt.approvalBasis!=='MAIN_MERGED_EXPLICIT_METADATA'
+        || priorReceipt.questionUid!==current.questionUid || priorReceipt.sourceArchiveFile!==source
+        || priorReceipt.sourceOrdinal!==current.sourceOrdinal
+        || !/^main-[a-f0-9]{16}-[a-f0-9]{24}$/.test(priorReceipt.requestId)
+        || current.metadataRevision!==VERSION+':'+priorReceipt.requestId
+        || !Array.isArray(current.registrationEvidence)
+        || !current.registrationEvidence.includes(AUTO+'/receipts/'+priorReceipt.requestId+'.json'))
+        return {reason:'M1_RPM_RECEIPT_MISMATCH'};
+    }
+    if(q.curriculum!=='2022' || q.standardUnitKey!==current.standardUnitKey || q.subUnitKey!==current.subUnitKey
+      || typeof id!=='string' || !id.startsWith('M1-RPM-') || id!==current[M1_RPM_ID] || id!==recorded
+      || M1_RPM_LABELS.some(k=>!current[k] || current[k]!==priorReceipt.values[k]
+        || (Object.hasOwn(q,k) && q[k]!==current[k])))
+      return {reason:'M1_RPM_REPLAY_CONFLICT'};
     return {values:pick(current,[M1_RPM_ID,...M1_RPM_LABELS])};
   }
+  if(previous || q.curriculum!=='2022' || !Object.hasOwn(q,M1_RPM_ID)) return null;
   if(priorReceipt || current.metadataStatus!=='registration_pending_semantic_review'
     || current.metadataRevision!=='archive-registration-sync-v1' || current.metadataApprovalType
     || current.typeApproval || current.templateApproval || current.registrationEvidence?.length) return null;
@@ -357,7 +378,7 @@ function newM1Rpm({root,source,q,current,previous,priorReceipt,cache}) {
   const file='archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle1.json';
   if(!cache.has(file)) cache.set(file,new Map(read(root,file).records.map(row=>[row.id,row])));
   const row=cache.get(file).get(id);
-  if(!row || row.curriculum!==q.curriculum || row.standardUnitKey!==q.standardUnitKey)
+  if(!row || row.curriculum!==q.curriculum || row.standardUnitKey!==q.standardUnitKey || !matchesM1RpmSubUnit(row,q.subUnitKey))
     return {reason:'M1_RPM_RECORD_CONTEXT_MISMATCH'};
   const values={[M1_RPM_ID]:id},reportTags=[];
   fillRpmFromRecordId({root,final:values,cache,questionUid:current.questionUid,reportTags});
@@ -533,6 +554,7 @@ export function planQuestion({question:q, rpmCache=new Map(), previous, current,
     return reject('NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED');
   return {status:'APPLY',questionUid:identity.questionUid,sourceArchiveFile:source,sourceOrdinal:ordinal,inputHash,ownerPack,final,
     changedFields:effectiveFields.filter(k=>!equal(current[k],final[k])),preserveReview,coreChanged,sourceMetaChanged,
+    ...(rpm?{bindM1Rpm:true}:{}),
     studentPayloadHash:hash(pick(q,STUDENT)),sourceQuestionNo:questionNo,...(parentRetry?{canonicalParentRetry:parentRetry.proof}:{})};
 }
 
@@ -910,7 +932,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
           before:pick(current,result.changedFields),after:pick(final,result.changedFields),changedFields:result.changedFields};
         const receipt={...request,metadataRegistrationStatus:'REGISTERED',consumerStatus:'PENDING_VERIFICATION',
           studentPayloadHash:result.studentPayloadHash,coreChanged:result.coreChanged,reviewPreserved:result.preserveReview,
-          values:pick(final,[...FIELDS,...(result.changedFields.includes(M1_RPM_ID)?[M1_RPM_ID]:[]),'sourceFingerprint','contentFingerprint','L1','L2','L3','L4']),
+          values:mergedReceiptValues(result),
           ...(result.canonicalParentRetry?{canonicalParentRetry:result.canonicalParentRetry,registeredMetadataSha256:hash(final)}:{})};
         const existing=read(root,reqPath);
         if(existing&&!equal(existing,request))throw Error('IMMUTABLE_REQUEST_CONFLICT');
@@ -925,7 +947,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
         rt.data.records=records;
         c.owners.set(result.questionUid,result.ownerPack);changedPacks.add(result.ownerPack);
         nextState.latestReceipts[result.questionUid]=receiptPath;
-        result={...result,requestId,receiptPath};delete result.final;
+        result={...result,requestId,receiptPath};delete result.final;delete result.bindM1Rpm;
       }
       if(parentRetry&&result.status==='ALREADY_REGISTERED')result={...result,receiptPath:priorPath};
       if(['APPLY','ALREADY_REGISTERED'].includes(result.status)) {
@@ -1019,6 +1041,18 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
   return report;
 }
 
+// changedFields is the write delta. A receipt must still carry a previously
+// registered RPM ID when only the student's solution or other fields changed.
+export function mergedReceiptValues(result) {
+  return pick(result.final,[...FIELDS,...(result.bindM1Rpm?[M1_RPM_ID]:[]),'sourceFingerprint','contentFingerprint','L1','L2','L3','L4']);
+}
+
+export function assertMergedSourceRpm(question,receipt) {
+  if(!m1Source(receipt.sourceArchiveFile) || !receipt.values?.[M1_RPM_ID]) return;
+  if(question?.[M1_RPM_ID]!==receipt.values[M1_RPM_ID])
+    throw Error('REGISTERED_SOURCE_RPM_MISMATCH:'+receipt.questionUid);
+}
+
 export async function verifyMergedSource({root=ROOT,reportPath}) {
   const report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
   if(report.status==='CANONICAL_PARENT_RETRY_OPEN')throw Error('CANONICAL_PARENT_RETRY:REPORT_UNAPPLIED');
@@ -1038,6 +1072,7 @@ export async function verifyMergedSource({root=ROOT,reportPath}) {
     }
     const q=loadBank(fs.readFileSync(path.join(root,'archive/exams',r.sourceArchiveFile),'utf8'))[r.sourceOrdinal-1];
     if(hash(pick(q,STUDENT))!==receipt.studentPayloadHash)throw Error('REGISTERED_SOURCE_CHANGED');
+    assertMergedSourceRpm(q,receipt);
     // The actual consumer can expose a recorded-metadata lane without conferring an independent QA approval.
     const cpt=consumer.problemTypeKey||consumer.metaHintPT;
     const ctpl=consumer.templateKey||consumer.metaHintTPL;
