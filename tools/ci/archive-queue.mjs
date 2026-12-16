@@ -18,9 +18,17 @@ const api = route => JSON.parse(gh(['api','repos/'+repo+'/'+route]));
 const elapsed = (now,since) => Math.max(0,Math.floor((now-Date.parse(since))/minute));
 
 // Only read artifacts of this repository's successful, trusted main workflow.
+// GitHub's status filter can hide earlier runs on the same SHA during a new run.
+export function previousMonitorRun(read=api) {
+  const runs = read('actions/workflows/'+workflow+'/runs?branch=main&per_page=100').workflow_runs;
+  const last = runs.find(r=>r.head_repository?.full_name===repo && r.head_branch==='main' &&
+    ['schedule','workflow_dispatch'].includes(r.event) && r.status==='completed' && r.conclusion==='success');
+  if (!last && runs.length===100) throw Error('No verified monitor success in recent history');
+  return last;
+}
+
 export function lastState() {
-  const runs = api('actions/workflows/'+workflow+'/runs?branch=main&status=success&per_page=10').workflow_runs;
-  const last = runs.find(r=>r.head_repository?.full_name===repo && ['schedule','workflow_dispatch'].includes(r.event));
+  const last = previousMonitorRun();
   if (!last) return null;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'queue-state-'));
   try {

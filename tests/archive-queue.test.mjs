@@ -48,3 +48,19 @@ test('receipt read failure or unverified SHA cannot count as published',async()=
   assert.deepEqual(await releaseStatus('x',async()=>({registeredMainSHA:'x'})),{status:'unverified'});
   assert.deepEqual(await releaseStatus('x',async()=>{throw Error('HTTP 404');}),{status:'unavailable'});
 });
+
+test('a running monitor on the same SHA retains the last successful main observation',async()=>{
+  const {previousMonitorRun}=await import('../tools/ci/archive-queue.mjs');
+  const prior={head_repository:{full_name:'icefoxtail/AP------'},head_branch:'main',head_sha:'same',
+    id:1,event:'workflow_dispatch',status:'completed',conclusion:'success'};
+  const current={...prior,id:5,status:'in_progress',conclusion:null,event:'schedule'};
+  const last=previousMonitorRun(route=>{
+    assert.doesNotMatch(route,/status=/);
+    assert.match(route,/branch=main/);
+    return {workflow_runs:[current,{...prior,id:4,conclusion:'failure'},
+      {...prior,id:3,head_repository:{full_name:'other/repo'}},{...prior,id:2,event:'pull_request'},prior]};
+  });
+  assert.equal(last.id,1);
+  assert.equal(previousMonitorRun(()=>({workflow_runs:[]})),undefined);
+  assert.throws(()=>previousMonitorRun(()=>({workflow_runs:Array(100).fill(current)})));
+});
