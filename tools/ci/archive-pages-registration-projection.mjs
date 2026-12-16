@@ -180,6 +180,7 @@ export function resolvePagesRegistrationProjection({ sourceRoot, registeredMainS
 
 function runProjectionCommand(root, executable, args, env, label, timeoutMs = 20 * 60_000) {
   console.log(`\n▶ ${label}`);
+  const started = performance.now();
   const result = spawnSync(executable, args, {
     cwd: root,
     env,
@@ -188,6 +189,8 @@ function runProjectionCommand(root, executable, args, env, label, timeoutMs = 20
     timeout: timeoutMs,
     maxBuffer: 32 * 1024 * 1024,
   });
+  console.log(JSON.stringify({ status: 'PAGES_PROJECTION_STEP', label,
+    elapsedMs: Math.round(performance.now() - started), exit: result.status, signal: result.signal }));
   if (result.error || result.status !== 0)
     throw new Error(`${label} failed: ${result.error?.message || result.stderr || result.signal || result.status}`);
 }
@@ -223,32 +226,48 @@ function removeWorkflowWorktree(sourceRoot, runnerTemp, projectionRoot) {
   fs.rmdirSync(temporary);
 }
 
-function materializeRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA) {
-  const configKeys = NUL(git(sourceRoot, 'config', '--name-only', '--null', '--list'));
-  const partial = configKeys.some(key => /^(?:extensions\.partialclone|remote\..+\.(?:promisor|partialclonefilter))$/i.test(key));
-  const sparse = git(sourceRoot, 'config', '--type=bool', '--default=false', '--get', 'core.sparseCheckout').trim() === 'true';
-  if (!partial && !sparse) {
-    // A full local object store can populate the files and their index together.
-    git(sourceRoot, '-c', 'checkout.workers=4', 'worktree', 'add', '--detach', projectionRoot, registeredMainSHA);
-    return 'git-worktree';
-  }
-
-  // Partial clones may have the registered files without the corresponding blobs.
+// Reuse the clean source checkout instead of expanding the same Git pack twice.
+// Only tracked files enter the new worktree. Never hardlink mutable inputs.
+function copyRegisteredTree(sourceRoot, projectionRoot, registeredMainSHA) {
   git(sourceRoot, 'worktree', 'add', '--detach', '--no-checkout', projectionRoot, registeredMainSHA);
   git(projectionRoot, 'read-tree', registeredMainSHA);
-  for (const relative of NUL(git(sourceRoot, 'ls-files', '--full-name', '-z'))) {
+  const dirs = new Set();
+  for (const relative of NUL(git(projectionRoot, 'ls-files', '--full-name', '-z'))) {
     const input = path.join(sourceRoot, relative);
     const output = path.join(projectionRoot, relative);
+    const parent = path.dirname(output);
+    if (!dirs.has(parent)) {
+      fs.mkdirSync(parent, { recursive: true });
+      dirs.add(parent);
+    }
     const info = fs.lstatSync(input);
-    fs.mkdirSync(path.dirname(output), { recursive: true });
     if (info.isSymbolicLink()) fs.symlinkSync(fs.readlinkSync(input), output);
-    else if (info.isFile()) fs.copyFileSync(input, output, fs.constants.COPYFILE_FICLONE);
+    else if (info.isFile()) fs.copyFileSync(input, output, fs.constants.COPYFILE_FICLONE | fs.constants.COPYFILE_EXCL);
     else throw new Error('Unsupported tracked file in Pages checkout: ' + relative);
   }
-  // Check the copied tree against the registered Git objects before the
-  // compatibility generator may modify its own isolated output files.
-  git(projectionRoot, 'update-index', '--refresh');
-  return 'registered-files';
+  // Refresh compares the copied files with the index populated from the pinned tree.
+  git(projectionRoot, 'update-index', '--really-refresh');
+  if (git(projectionRoot, 'write-tree').trim() !== git(sourceRoot, 'rev-parse', registeredMainSHA + '^{tree}').trim())
+    throw new Error('Pages checkout tree mismatch');
+}
+
+function materializeRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA, preferCopy) {
+  const keys = NUL(git(sourceRoot, 'config', '--name-only', '--null', '--list'));
+  const partial = keys.some(key => /^(?:extensions\.partialclone|remote\..+\.(?:promisor|partialclonefilter))$/i.test(key));
+  const sparse = git(sourceRoot, 'config', '--type=bool', '--default=false', '--get', 'core.sparseCheckout').trim() === 'true';
+  if (partial || sparse || preferCopy) {
+    try {
+      copyRegisteredTree(sourceRoot, projectionRoot, registeredMainSHA);
+      return 'registered-files';
+    } catch (error) {
+      // Only discard our own newly allocated projection. Source checks are repeated after checkout.
+      if (!fs.existsSync(path.join(projectionRoot, '.git'))) throw error;
+      git(sourceRoot, 'worktree', 'remove', '--force', projectionRoot);
+      console.warn('PAGES_COPY_FALLBACK: rebuilding isolated checkout from the pinned Git tree');
+    }
+  }
+  git(sourceRoot, '-c', 'checkout.workers=4', 'worktree', 'add', '--detach', projectionRoot, registeredMainSHA);
+  return 'git-worktree';
 }
 
 function prepareWorkflowWorktree({ sourceRoot, runnerTemp, registeredMainSHA, evidenceProofPath, env,
@@ -261,7 +280,8 @@ function prepareWorkflowWorktree({ sourceRoot, runnerTemp, registeredMainSHA, ev
   const proofPath = evidenceProofPath || path.join(temporary, PRIVATE_PROOF);
   try {
     const started = performance.now();
-    const checkoutMode = materializeRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA);
+    const checkoutMode = materializeRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA,
+      mode === 'student' && env.ARCHIVE_PAGES_CHECKOUT === 'verified-copy');
     const checkedOut = performance.now();
     console.log(JSON.stringify({
       status: mode === 'student' ? 'PAGES_STUDENT_CHECKOUT_READY' : 'PAGES_REGISTRATION_CHECKOUT_READY',

@@ -109,6 +109,8 @@ jobs:
         if: steps.published_inputs.outputs.unchanged != 'true'
         # A full inventory, catalog and four-slot index can exceed 25 minutes on the release runner.
         timeout-minutes: 45
+        env:
+          ARCHIVE_PAGES_CHECKOUT: ${{ vars.ARCHIVE_PAGES_CHECKOUT || 'verified-copy' }}
         run: |
           set -euo pipefail
           node tools/ci/archive-pages-registration-projection.mjs prepare-student-worktree \
@@ -124,6 +126,8 @@ jobs:
           PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
         run: |
           set -euo pipefail
+          started=$SECONDS
+          trap 'echo "PAGES_PACKAGE_SECONDS=$((SECONDS-started))"' EXIT
           node tools/build-archive-pages-site.mjs \
             --root "$PACKAGE_ROOT" \
             --output "$PACKAGE_ROOT/_site" \
