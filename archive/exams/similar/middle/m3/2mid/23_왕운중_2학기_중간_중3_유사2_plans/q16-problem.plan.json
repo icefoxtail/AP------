@@ -1,0 +1,71 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7/4",
+          "-16",
+          "16"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1/2",
+        "y": "-9/4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "1/8",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "7/8",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "Y",
+        "x": "0",
+        "y": "7/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "7/8"
+        }
+      ]
+    }
+  },
+  "caption": "아래로 볼록하고 가로축의 양의 부분에서 두 번 만나는 포물선이다.",
+  "accessibilityDescription": "아래로 볼록하고 가로축의 양의 부분에서 두 번 만나는 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "아래로 볼록하고 가로축의 양의 부분에서 두 번 만나는 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 볼록하고 가로축의 양의 부분에서 두 번 만나는 포물선이다."
+  ]
+}

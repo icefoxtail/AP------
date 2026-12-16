@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "-9",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "7",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "curveX": "4"
+        },
+        {
+          "id": "A",
+          "curveX": "1"
+        },
+        {
+          "id": "B",
+          "curveX": "7"
+        }
+      ],
+      "segments": [
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점과 가로축과의 두 교점을 이은 삼각형이 포물선의 안쪽에 있다.",
+  "accessibilityDescription": "꼭짓점과 가로축과의 두 교점을 이은 삼각형이 포물선의 안쪽에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점과 가로축과의 두 교점을 이은 삼각형이 포물선의 안쪽에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점과 가로축과의 두 교점을 이은 삼각형이 포물선의 안쪽에 있다."
+  ]
+}

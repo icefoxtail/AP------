@@ -1,0 +1,114 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "A1",
+        "x": "1/12",
+        "y": "1/48",
+        "marker": "NONE"
+      },
+      {
+        "id": "C1",
+        "x": "1/4",
+        "y": "3/16",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "1/3"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1/12"
+        },
+        {
+          "id": "B",
+          "x": "1/4",
+          "y": "1/48"
+        },
+        {
+          "id": "C",
+          "curveX": "1/4"
+        },
+        {
+          "id": "D",
+          "x": "1/12",
+          "y": "3/16"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "제일사분면에 있는 정사각형의 왼쪽 아래 꼭짓점과 오른쪽 위 꼭짓점은 폭이 좁은 포물선 위에 있다.",
+  "accessibilityDescription": "제일사분면에 있는 정사각형의 왼쪽 아래 꼭짓점과 오른쪽 위 꼭짓점은 폭이 좁은 포물선 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "제일사분면에 있는 정사각형의 왼쪽 아래 꼭짓점과 오른쪽 위 꼭짓점은 폭이 좁은 포물선 위에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제일사분면에 있는 정사각형의 왼쪽 아래 꼭짓점과 오른쪽 위 꼭짓점은 폭이 좁은 포물선 위에 있다."
+  ]
+}

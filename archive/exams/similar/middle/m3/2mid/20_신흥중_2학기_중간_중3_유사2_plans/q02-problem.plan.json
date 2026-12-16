@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "6",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "2",
+        "y": "6",
+        "marker": "NONE"
+      },
+      {
+        "id": "D",
+        "x": "3",
+        "y": "-6",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "6"
+      ]
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "0",
+              "-2/3"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "caption": "원점을 공통 꼭짓점으로 하는 두 포물선이 서로 반대 방향으로 열린다.",
+  "accessibilityDescription": "원점을 공통 꼭짓점으로 하는 두 포물선이 서로 반대 방향으로 열린다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점을 공통 꼭짓점으로 하는 두 포물선이 서로 반대 방향으로 열린다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점을 공통 꼭짓점으로 하는 두 포물선이 서로 반대 방향으로 열린다."
+  ]
+}

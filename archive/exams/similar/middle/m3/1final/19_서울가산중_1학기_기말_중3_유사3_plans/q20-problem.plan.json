@@ -1,0 +1,81 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-3",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-6",
+        "y": "5",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "0",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3"
+      ],
+      "y": [
+        "-4",
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "-3"
+        },
+        {
+          "id": "Q",
+          "curveX": "0"
+        }
+      ],
+      "guides": [
+        {
+          "id": "PV",
+          "from": "P",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점은 제삼사분면에 있고 세로축의 양의 부분과 만나는 아래로 볼록한 포물선이다.",
+  "accessibilityDescription": "꼭짓점은 제삼사분면에 있고 세로축의 양의 부분과 만나는 아래로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점은 제삼사분면에 있고 세로축의 양의 부분과 만나는 아래로 볼록한 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점은 제삼사분면에 있고 세로축의 양의 부분과 만나는 아래로 볼록한 포물선이다."
+  ]
+}

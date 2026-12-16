@@ -1,0 +1,88 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "coefficients": [
+      "6",
+      "0",
+      "-1"
+    ],
+    "domain": [
+      -4.6,
+      4.6
+    ],
+    "viewport": [
+      -6,
+      6,
+      -17,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "sqrt(2)"
+        },
+        {
+          "id": "B",
+          "curveX": "-3*sqrt(2)"
+        },
+        {
+          "id": "C",
+          "axis": "x",
+          "value": "sqrt(2)"
+        },
+        {
+          "id": "D",
+          "axis": "x",
+          "value": "-3*sqrt(2)"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": false
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "A'",
+    "D": "B'"
+  },
+  "caption": "포물선과 원점을 지나는 직선의 교점에서 가로축에 수선을 내린 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "포물선과 원점을 지나는 직선의 교점에서 가로축에 수선을 내린 그림이다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 원점을 지나는 직선의 교점에서 가로축에 수선을 내린 그림이다."
+  ]
+}

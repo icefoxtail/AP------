@@ -1,0 +1,971 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "22_신흥중_2학기_중간_중3_유사2-candidate-v1",
+  "examUid": "22_신흥중_2학기_중간_중3_유사2",
+  "sourceArchiveFile": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사2.js",
+  "expectedSourceBlobSha1": "2fae513f07e6a7a3935cc3034e984dee34711a4b",
+  "expectedQuestionCount": 22,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_acc5eda549ebd0a70bb9c7497edb55a2f931169864ec90b50273ee411154fa2a",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "이차함수 y=ax^2 그래프의 폭과 증감 성질",
+        "rpmPrimaryRecordId": "M3-RPM-045",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "양의 분수 계수 그래프의 폭 비교와 증감 성질을 단일 선지로 판별하게 했다.",
+        "crossConceptKeys": [
+          "CC_QF_GRAPH_BASIC",
+          "CC_QF_WIDTH"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "꼭짓점, 대칭성, 증감, 계수의 절댓값에 따른 폭을 차례로 확인한다.",
+      "decisiveStep": "$|\\frac{1}{2}| < |2|$이므로 폭이 좁은 것이 아니라 넓음을 판별하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "양의 분수 계수 그래프의 폭 비교와 증감 성질을 단일 선지로 판별하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_8ca6bc20249ebe39c28304249976f85be5fab14e472e7338e23b421dd6a156a0",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "y축 평행이동 식에서 두 점 대입으로 미지수 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-049",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "a를 구한 뒤 두 번째 점 (-4, k)까지 이어서 구하도록 2단계로 확장했다.",
+        "crossConceptKeys": [
+          "CC_QF_TRANSLATION"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$y = ax^2 - 3$에 $(2, 5)$를 대입해 $a$를 구한 뒤 $(-4, k)$를 대입해 $k$를 구한다.",
+      "decisiveStep": "$a=2$를 구한 후 $k = 2(-4)^2 - 3 = 29$를 계산하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "a를 구한 뒤 두 번째 점 (-4, k)까지 이어서 구하도록 2단계로 확장했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_013812ecb7457b723c81401c438702bed7931475abdd1c77e83fc442310e9db2",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "표준형 식에서 꼭짓점·y절편·볼록성 판별",
+        "rpmPrimaryRecordId": "M3-RPM-050",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "음수 계수와 x+2 꼴의 표준형에서 꼭짓점과 y절편을 구별하게 했다.",
+        "crossConceptKeys": [
+          "CC_QF_STANDARD_FORM"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "표준형에서 꼭짓점 $(-2, 5)$와 $a < 0$을 읽고 $x=0$을 대입해 $y$절편을 구한다.",
+      "decisiveStep": "$x=0$ 대입 시 $-\\frac{1}{2}(4)+5 = 3$으로 $y$절편을 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "음수 계수와 x+2 꼴의 표준형에서 꼭짓점과 y절편을 구별하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d8b6db5f2a30b58b9e6998db8b21c8b74ab3cc1789e9cad40b113e601fb42833",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "그래프의 꼭짓점과 y절편으로 표준형 계수 결정",
+        "rpmPrimaryRecordId": "M3-RPM-054",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "제4사분면 꼭짓점 (3, -4)와 y절편 (0, 2)로 p의 부호를 정확히 판별하게 했다.",
+        "crossConceptKeys": [
+          "CC_QF_STANDARD_FORM"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "꼭짓점 $(3, -4)$에서 $p=-3, q=-4$를 결정하고 $(0, 2)$를 대입해 $a$를 구한다.",
+      "decisiveStep": "$y=a(x+p)^2+q$에서 $+p$ 부호에 유의해 $p=-3$을 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "제4사분면 꼭짓점 (3, -4)와 y절편 (0, 2)로 p의 부호를 정확히 판별하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_966004eff5f33a3d05098ab202b43364de8bff60b959125bd31c6ade59724541",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "x축 평행이동량과 축의 방정식 관계",
+        "rpmPrimaryRecordId": "M3-RPM-049",
+        "problemTypeKey": "PT_FUNCTION_GRAPH_TRANSFORM",
+        "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "양의 계수와 (x-3)^2 꼴에서 평행이동량과 축의 방정식을 읽고 a+2b를 구하게 했다.",
+        "crossConceptKeys": [
+          "CC_QF_TRANSLATION"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$y = 4(x-3)^2$의 평행이동량 $a=3$과 축 $x=3$을 구해 대입한다.",
+      "decisiveStep": "$a=3, b=3$을 구분해 $a+2b=9$를 계산하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "양의 계수와 (x-3)^2 꼴에서 평행이동량과 축의 방정식을 읽고 a+2b를 구하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c74b3fe8738bad4a66ece3ae5bef57b87f4c4adead09c153932bf9c6c3e41705",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "일반형 이차함수 그래프의 계수 부호 판별",
+        "rpmPrimaryRecordId": "M3-RPM-048",
+        "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "아래로 볼록, 제4사분면 꼭짓점, 양의 y절편 조합으로 계수 부호를 판별하게 했다.",
+        "crossConceptKeys": [
+          "CC_QF_GENERAL_FORM"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "볼록성으로 $a$, 축의 위치로 $b$, $y$절편의 위치로 $c$의 부호를 각각 결정한다.",
+      "decisiveStep": "축이 $y$축 오른쪽에 있으므로 $a$와 $b$의 부호가 반대임을 적용하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "아래로 볼록, 제4사분면 꼭짓점, 양의 y절편 조합으로 계수 부호를 판별하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d2efd98a9f1d1210988baeffade3b40d4f2e8914f3174e66ad0e8c5d6e4c461f",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "직각삼각형에서 두 예각의 삼각비 판별",
+        "rpmPrimaryRecordId": "M3-RPM-055",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_BASIC_RELATION",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "7-24-25 직각삼각형에서 기준각 A와 B를 혼동한 오답 선지를 배치했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_DEFINITION"
+        ],
+        "conditionKeys": [
+          "COND_RIGHT_TRIANGLE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "기준각 $A$와 $B$에 대한 대변·밑변을 구별해 각 삼각비 값을 계산한다.",
+      "decisiveStep": "각 $B$의 대변이 $\\overline{\\mathrm{AC}}=24$임을 확인해 $\\sin B = \\frac{24}{25}$를 고르는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "7-24-25 직각삼각형에서 기준각 A와 B를 혼동한 오답 선지를 배치했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_ea3b711f61c5e535928b7bd3725434398deb73d0657e09b9e60bd3710c2465c3",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "예각 범위에서 삼각비의 대소와 증감 판별",
+        "rpmPrimaryRecordId": "M3-RPM-056",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_BASIC_RELATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "〈보기〉 조합형 단일 정답으로 삼각비 증감과 45° 기준 대소 비교를 확인한다.",
+        "crossConceptKeys": [
+          "CC_TRIG_QUADRANT"
+        ],
+        "conditionKeys": [
+          "COND_ACUTE_ANGLE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "예각 구간에서 $\\sin, \\cos, \\tan$의 단조성과 $45^\\circ$ 기준 대소를 점검한다.",
+      "decisiveStep": "$45^\\circ < A < 90^\\circ$에서 $\\sin A > \\cos A$임을 판별하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "〈보기〉 조합형 단일 정답으로 삼각비 증감과 45° 기준 대소 비교를 확인한다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4bc8c5e0ef8dcb9d672c6ce7573bb66195e249a670cb3cded8c1282a2a57b257",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "특수각 삼각비 등식의 진위 판별",
+        "rpmPrimaryRecordId": "M3-RPM-058",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_SPECIAL_ANGLE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "덧셈·나눗셈·곱셈을 섞어 특수각 삼각비 계산 정확도를 점검하게 했다.",
+        "crossConceptKeys": [
+          "CC_SPECIAL_ANGLES"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "다섯 개의 등식에 특수각 삼각비 값을 각각 대입해 계산 결과를 확인한다.",
+      "decisiveStep": "$\\tan 30^\\circ \\times \\sin 60^\\circ = \\frac{1}{2}$임을 계산해 오답을 가려내는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "덧셈·나눗셈·곱셈을 섞어 특수각 삼각비 계산 정확도를 점검하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4dc31fc2f6f559bc3be09cb24134b1b0cc64abb102c6127a7de98c8b22f894f1",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "수선을 내려 일반 삼각형의 변의 길이 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-059",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": "TPL_TRIG_APPLICATION_DIRECT_MEASURE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "양 끝각을 30°, 45°로 바꾸어 수선 AH를 통해 AC를 구하게 했다.",
+        "crossConceptKeys": [
+          "CC_SPECIAL_ANGLES"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "점 $\\mathrm{A}$에서 $\\overline{\\mathrm{BC}}$에 수선 $\\overline{\\mathrm{AH}}$를 내려 두 직각삼각형으로 나눈다.",
+      "decisiveStep": "$\\overline{\\mathrm{AH}} = 4$를 구한 뒤 $\\sin 45^\\circ$로 $\\overline{\\mathrm{AC}} = 4\\sqrt{2}$를 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "양 끝각을 30°, 45°로 바꾸어 수선 AH를 통해 AC를 구하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3085dfa20e7173fa2b8b1101932fa9e404f2ca01d7046561b1d7de000340342a",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "일차함수 그래프와 좌표축이 이루는 삼각비",
+        "rpmPrimaryRecordId": "M3-RPM-056",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_BASIC_RELATION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "6-8-10 직각삼각형이 되는 일차함수 y=3/4 x+6으로 바꾸어 계산하게 했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_DEFINITION",
+          "CC_PYTHAGOREAN_THEOREM"
+        ],
+        "conditionKeys": [
+          "COND_RIGHT_TRIANGLE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "일차함수의 $x$절편·$y$절편으로 두 변을 구한 뒤 피타고라스 정리로 빗변을 구한다.",
+      "decisiveStep": "$\\cos a^\\circ = \\frac{4}{5}, \\sin a^\\circ = \\frac{3}{5}, \\tan b^\\circ = \\frac{4}{3}$을 곱하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "6-8-10 직각삼각형이 되는 일차함수 y=3/4 x+6으로 바꾸어 계산하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_699fe34805cb73419745e5ac881e0535d03b4cfc7f099ae29177f28d93ed323d",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+        "conceptClusterKey": "두 관측 지점의 각도로 탑의 높이 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-064",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "방정식 세우기에서 한 걸음 더 나아가 60°·30° 각도로 탑의 높이를 직접 구하게 했다.",
+        "crossConceptKeys": [
+          "CC_SPECIAL_ANGLES"
+        ],
+        "conditionKeys": [
+          "COND_COLLINEAR_DBC"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\overline{\\mathrm{CD}} - \\overline{\\mathrm{BD}} = 12$를 높이 $x$에 대한 식 $\\sqrt{3}x - \\frac{x}{\\sqrt{3}} = 12$로 세운다.",
+      "decisiveStep": "$\\frac{2x}{\\sqrt{3}} = 12$에서 $x = 6\\sqrt{3}$을 푸는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "방정식 세우기에서 한 걸음 더 나아가 60°·30° 각도로 탑의 높이를 직접 구하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_9c7282fb803c80638a9144b82bfd8b6eed392ba4e74219f0f6ed95533cb1f747",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+        "conceptClusterKey": "대각선으로 분할한 사각형의 넓이 합",
+        "rpmPrimaryRecordId": "M3-RPM-062",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "기하적으로 대각선 AC=14가 일치하는 사각형 수치(6, 10, 10, 16, 120°, 60°)로 설계했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_TRIANGLE_AREA"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "13",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "13",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "대각선 $\\overline{\\mathrm{AC}}$로 분할한 두 삼각형에 예각·둔각 넓이 공식을 각각 적용한다.",
+      "decisiveStep": "$\\angle\\mathrm{B}=120^\\circ$에 대해 $\\sin(180^\\circ - 120^\\circ) = \\sin 60^\\circ$를 적용하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "기하적으로 대각선 AC=14가 일치하는 사각형 수치(6, 10, 10, 16, 120°, 60°)로 설계했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4bb19622e262031b23dc10350cd3c77f241fad09c9aa2a79c40005d5e932a3cd",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+        "conceptClusterKey": "반원 내부 이등변삼각형과 부채꼴 넓이 결합",
+        "rpmPrimaryRecordId": "M3-RPM-061",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "원주각을 15°로 바꾸어 중심각 30°, 둔각 150°를 이끌어내도록 했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_TRIANGLE_AREA"
+        ],
+        "conditionKeys": [
+          "COND_RADIUS_6"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "14",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "14",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "이등변삼각형 $\\triangle\\mathrm{OBC}$의 외각 성질로 $\\angle\\mathrm{AOC}=30^\\circ$와 $\\angle\\mathrm{BOC}=150^\\circ$를 구한다.",
+      "decisiveStep": "둔각 $150^\\circ$에 대해 $\\sin 30^\\circ = \\frac{1}{2}$을 적용해 $\\triangle\\mathrm{OCB}=9$를 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "원주각을 15°로 바꾸어 중심각 30°, 둔각 150°를 이끌어내도록 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_684bb9d66790a1b3dadd11a94ef82442a59b44e7c01f011a941f5e0dc7a430ef",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+        "conceptClusterKey": "종이접기 이등변삼각형의 빗변과 넓이",
+        "rpmPrimaryRecordId": "M3-RPM-061",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "접힌 윗변과 평행한 두 변의 관계로 이등변삼각형임을 밝히고 높이와 사인으로 밑변을 구한다.",
+        "crossConceptKeys": [
+          "CC_SPECIAL_ANGLES",
+          "CC_TRIG_TRIANGLE_AREA"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "15",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "15",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "평행선 엇각과 접은 각으로 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{BC}}$를 확인하고, 높이 $6\\text{ cm}$와 $\\sin 30^\\circ$로 길이를 구한다.",
+      "decisiveStep": "$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{BC}} = \\frac{6}{\\sin 30^\\circ} = 12$를 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "접힌 윗변과 평행한 두 변의 관계로 이등변삼각형임을 밝히고 높이와 사인으로 밑변을 구한다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b9444efff3bdf88f0fde7dd24abde8df66b1c0647161bf7f814cbbf3a83f0a9c",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "표준형 이차함수의 축·꼭짓점·평행이동·y절편 종합",
+        "rpmPrimaryRecordId": "M3-RPM-050",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "위로 볼록하고 음의 x축 평행이동이 포함된 식으로 5개 소문항을 점검한다.",
+        "crossConceptKeys": [
+          "CC_QF_STANDARD_FORM"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "16",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "16",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "표준형 $y = -(x+3)^2 + 4$의 계수와 이동량을 읽어 각 성질을 답한다.",
+      "decisiveStep": "$x = 0$을 대입할 때 $-(3)^2 + 4 = -5$의 부호를 정확히 계산하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "위로 볼록하고 음의 x축 평행이동이 포함된 식으로 5개 소문항을 점검한다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_6c675c82b1c69c4532f79d9c466ab86d9d667497404db06d01f6534289a6349b",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-04",
+        "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+        "conceptClusterKey": "완전제곱식을 이용한 일반형의 표준형 변형",
+        "rpmPrimaryRecordId": "M3-RPM-051",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "선택 1은 양의 일차항, 선택 2는 분모 3인 음수 계수로 완전제곱식 변형 숙련도를 확인한다.",
+        "crossConceptKeys": [
+          "CC_QF_GENERAL_FORM",
+          "CC_QF_STANDARD_FORM"
+        ],
+        "conditionKeys": [
+          "COND_NONE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "17",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "17",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x^2$의 계수로 앞의 두 항을 묶고 일차항 계수 절반의 제곱을 더하고 뺀다.",
+      "decisiveStep": "괄호 밖으로 상수항을 꺼낼 때 $-\\frac{1}{3} \\times (-9) = +3$ 부호를 처리하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "선택 1은 양의 일차항, 선택 2는 분모 3인 음수 계수로 완전제곱식 변형 숙련도를 확인한다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_68ef2d4c1a69eac143c4dcc6527dcd8016bbeabbf3fbd20f91bab735c51ff96c",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "코사인 값의 기하적 의미 서술",
+        "rpmPrimaryRecordId": "M3-RPM-055",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_BASIC_RELATION",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "sin 대신 cos의 정의를 직각삼각형의 변의 비로 서술하게 했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_DEFINITION"
+        ],
+        "conditionKeys": [
+          "COND_RIGHT_TRIANGLE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "18",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "18",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "코사인의 정의(밑변 $\\div$ 빗변)를 $62^\\circ$ 직각삼각형에 맞추어 서술한다.",
+      "decisiveStep": "기준각 $62^\\circ$의 밑변(이웃변)과 빗변의 비임을 명시하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "sin 대신 cos의 정의를 직각삼각형의 변의 비로 서술하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_ec0ae6d35080e31b49f0da3f536990705df0725c63674e7500cbef59175330b3",
+      "sourceOrdinal": 19,
+      "sourceQid": "19",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "한 삼각비로 나머지 두 삼각비 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-056",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_BASIC_RELATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "cos A 대신 sin A=5/7을 주고 근호 간소화와 유리화까지 요구했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_DEFINITION",
+          "CC_PYTHAGOREAN_THEOREM"
+        ],
+        "conditionKeys": [
+          "COND_ACUTE_ANGLE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "19",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "19",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "빗변 $7$, 대변 $5$인 직각삼각형에서 밑변 $2\\sqrt{6}$을 구해 $\\cos A, \\tan A$를 계산한다.",
+      "decisiveStep": "$\\tan A = \\frac{5}{2\\sqrt{6}}$을 $\\frac{5\\sqrt{6}}{12}$로 유리화하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "cos A 대신 sin A=5/7을 주고 근호 간소화와 유리화까지 요구했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c0a224c5516232eb86c52a840c8adb5f61e50ee20c5dfa49839815ee41585e44",
+      "sourceOrdinal": 20,
+      "sourceQid": "20",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO",
+        "conceptClusterKey": "반지름 1인 사분원에서 여각의 삼각비 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-055",
+        "problemTypeKey": "PT_TRIG_RATIO",
+        "templateKey": "TPL_TRIG_RATIO_BASIC_RELATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "사분원 기준각을 42°로 바꾸고 cos 42°, cos 48°, tan 42°를 읽게 했다.",
+        "crossConceptKeys": [
+          "CC_TRIG_QUADRANT"
+        ],
+        "conditionKeys": [
+          "COND_RADIUS_1"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "20",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "20",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "사분원의 밑변 $\\overline{\\mathrm{OC}}$, 높이 $\\overline{\\mathrm{AC}}$, 접선 $\\overline{\\mathrm{DB}}$가 각각 어떤 삼각비인지 대응시킨다.",
+      "decisiveStep": "$\\angle\\mathrm{OAC} = 48^\\circ$에서 $\\cos 48^\\circ = \\overline{\\mathrm{AC}}$임을 연결하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "사분원 기준각을 42°로 바꾸고 cos 42°, cos 48°, tan 42°를 읽게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5514544444c474d04b3092b619bda44a6b8ee83dcf22bc12706ed1f075463310",
+      "sourceOrdinal": 21,
+      "sourceQid": "21",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+        "conceptClusterKey": "눈높이를 고려한 건물의 높이 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-064",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": null,
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "거리 40m, 각도 55°, 눈높이 1.7m로 바꾸어 소수 연산과 눈높이 합산을 확인한다.",
+        "crossConceptKeys": [
+          "CC_TRIG_DEFINITION"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "21",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "21",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "수평거리 $40\\text{ m}$에 $\\tan 55^\\circ$를 곱해 눈높이 위 높이를 구한 뒤 $1.7\\text{ m}$를 더한다.",
+      "decisiveStep": "$40 \\times 1.43 = 57.2$에 눈높이 $1.7$을 더하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "거리 40m, 각도 55°, 눈높이 1.7m로 바꾸어 소수 연산과 눈높이 합산을 확인한다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_f537684fa05a4ec0d860fef0c2c53f423ca8b705be424fcb49dda2feb3e74667",
+      "sourceOrdinal": 22,
+      "sourceQid": "22",
+      "before": null,
+      "after": {
+        "standardCourse": "중3",
+        "curriculum": "2015",
+        "courseKey": "M3",
+        "standardUnitKey": "M3-05",
+        "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
+        "conceptClusterKey": "삼각형 넓이에서 두 변과 특수각으로 대변 구하기",
+        "rpmPrimaryRecordId": "M3-RPM-066",
+        "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
+        "templateKey": "TPL_TRIG_APPLICATION_CHAINED_MEASURE",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "넓이 공식으로 AB=6을 역산한 뒤 수선 AH를 내려 피타고라스 정리로 AC를 구하게 했다.",
+        "crossConceptKeys": [
+          "CC_SPECIAL_ANGLES",
+          "CC_TRIG_TRIANGLE_AREA",
+          "CC_PYTHAGOREAN_THEOREM"
+        ],
+        "conditionKeys": [
+          "COND_POSITIVE"
+        ],
+        "integrationPattern": "NONE",
+        "sourceQid": "22",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/middle/m3/2mid/22_신흥중_2학기_중간_중3_수학.js",
+          "sourceQid": "22",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "삼각형 넓이 공식으로 $\\overline{\\mathrm{AB}}=6$을 구한 뒤 수선 $\\overline{\\mathrm{AH}}$를 내려 $\\triangle\\mathrm{ACH}$에 피타고라스 정리를 적용한다.",
+      "decisiveStep": "$\\overline{\\mathrm{BH}}=3, \\overline{\\mathrm{CH}}=5, \\overline{\\mathrm{AH}}=3\\sqrt{3}$으로 $\\overline{\\mathrm{AC}}=2\\sqrt{13}$을 구하는 단계",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "넓이 공식으로 AB=6을 역산한 뒤 수선 AH를 내려 피타고라스 정리로 AC를 구하게 했다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}

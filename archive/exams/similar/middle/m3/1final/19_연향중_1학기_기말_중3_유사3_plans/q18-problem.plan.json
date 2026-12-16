@@ -1,0 +1,67 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1/2",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "1/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "-7/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "-7/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "T",
+        "x": "1/2",
+        "y": "1/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1/2",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "caption": "위로 볼록하며 세로축의 음의 부분에서 만나고 가로축의 양의 부분에서 두 번 만나는 포물선이다.",
+  "accessibilityDescription": "위로 볼록하며 세로축의 음의 부분에서 만나고 가로축의 양의 부분에서 두 번 만나는 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "위로 볼록하며 세로축의 음의 부분에서 만나고 가로축의 양의 부분에서 두 번 만나는 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위로 볼록하며 세로축의 음의 부분에서 만나고 가로축의 양의 부분에서 두 번 만나는 포물선이다."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "-3"
+      ]
+    }
+  },
+  "caption": "아래로 볼록하고 축은 세로축 오른쪽에 있으며 세로축 절편은 음수인 포물선이다.",
+  "accessibilityDescription": "아래로 볼록하고 축은 세로축 오른쪽에 있으며 세로축 절편은 음수인 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "아래로 볼록하고 축은 세로축 오른쪽에 있으며 세로축 절편은 음수인 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래로 볼록하고 축은 세로축 오른쪽에 있으며 세로축 절편은 음수인 포물선이다."
+  ]
+}

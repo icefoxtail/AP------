@@ -1,0 +1,149 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "K",
+        "x": "5/2",
+        "y": "-75/4",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-5",
+        "y": "25/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "5",
+        "y": "25/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "formula": "-3x^2",
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "0",
+              "-3"
+            ]
+          },
+          {
+            "coefficients": [
+              "0",
+              "0",
+              "-3"
+            ]
+          }
+        ],
+        "breakpoints": [
+          {
+            "x": "5/2",
+            "y": "-75/4"
+          }
+        ],
+        "sourceDomain": {
+          "kind": "INTERVAL",
+          "range": [
+            "-3",
+            "3"
+          ],
+          "states": [
+            "CLOSED",
+            "CLOSED"
+          ]
+        },
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-4"
+        },
+        {
+          "id": "B",
+          "curveX": "4"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-12"
+        },
+        {
+          "id": "D",
+          "x": "-2",
+          "y": "-12"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "원점에서 만나는 두 포물선 위에 각각 한 쌍의 꼭짓점이 있는 사다리꼴이다.",
+  "accessibilityDescription": "원점에서 만나는 두 포물선 위에 각각 한 쌍의 꼭짓점이 있는 사다리꼴이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점에서 만나는 두 포물선 위에 각각 한 쌍의 꼭짓점이 있는 사다리꼴이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점에서 만나는 두 포물선 위에 각각 한 쌍의 꼭짓점이 있는 사다리꼴이다."
+  ]
+}

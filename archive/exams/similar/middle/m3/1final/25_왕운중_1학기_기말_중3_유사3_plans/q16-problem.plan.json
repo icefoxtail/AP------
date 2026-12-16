@@ -1,0 +1,67 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-1",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "-5",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "-5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "2"
+        }
+      ]
+    }
+  },
+  "caption": "위로 볼록하며 꼭짓점이 제사사분면인 포물선이다.",
+  "accessibilityDescription": "위로 볼록하며 꼭짓점이 제사사분면인 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "위로 볼록하며 꼭짓점이 제사사분면인 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위로 볼록하며 꼭짓점이 제사사분면인 포물선이다."
+  ]
+}

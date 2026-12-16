@@ -1,0 +1,113 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "4",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "5",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "1"
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "-15",
+          "8",
+          "-1"
+        ],
+        "intersectionX": [
+          "5/2"
+        ]
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "1",
+        "intersectionX": [
+          "1"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "h",
+        "lower": "f",
+        "from": "1",
+        "to": "2",
+        "fill": "MEDIUM"
+      },
+      {
+        "id": "S2",
+        "upper": "h",
+        "lower": "axis",
+        "from": "2",
+        "to": "4",
+        "fill": "MEDIUM"
+      },
+      {
+        "id": "S3",
+        "upper": "g",
+        "lower": "axis",
+        "from": "4",
+        "to": "5",
+        "fill": "MEDIUM"
+      }
+    ]
+  },
+  "caption": "두 포물선의 오른쪽 가지와 꼭짓점을 잇는 선분 및 가로축이 둘러싼 띠 모양의 영역이다.",
+  "accessibilityDescription": "두 포물선의 오른쪽 가지와 꼭짓점을 잇는 선분 및 가로축이 둘러싼 띠 모양의 영역이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선의 오른쪽 가지와 꼭짓점을 잇는 선분 및 가로축이 둘러싼 띠 모양의 영역이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 오른쪽 가지와 꼭짓점을 잇는 선분 및 가로축이 둘러싼 띠 모양의 영역이다."
+  ]
+}

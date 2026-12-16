@@ -1,0 +1,112 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "10",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "5",
+        "y": "25",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "10",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "M",
+        "x": "3",
+        "y": "21",
+        "marker": "NONE"
+      },
+      {
+        "id": "N",
+        "x": "7",
+        "y": "21",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "21"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "7",
+          "y": "21"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "가로축을 밑변으로 하고 포물선 위의 두 점을 위쪽 꼭짓점으로 하는 직사각형이다.",
+  "accessibilityDescription": "가로축을 밑변으로 하고 포물선 위의 두 점을 위쪽 꼭짓점으로 하는 직사각형이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "가로축을 밑변으로 하고 포물선 위의 두 점을 위쪽 꼭짓점으로 하는 직사각형이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축을 밑변으로 하고 포물선 위의 두 점을 위쪽 꼭짓점으로 하는 직사각형이다."
+  ]
+}

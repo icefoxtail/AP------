@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4/3",
+          "-4/3",
+          "2/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "-2",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3",
+        "y": "26/3",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "4",
+        "y": "4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-1",
+        "1"
+      ],
+      "y": [
+        "-2",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "가로축과 평행한 선분과 아래로 볼록한 포물선의 왼쪽 가지가 한 점에서 만나는 예이다.",
+  "accessibilityDescription": "가로축과 평행한 선분과 아래로 볼록한 포물선의 왼쪽 가지가 한 점에서 만나는 예이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "가로축과 평행한 선분과 아래로 볼록한 포물선의 왼쪽 가지가 한 점에서 만나는 예이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축과 평행한 선분과 아래로 볼록한 포물선의 왼쪽 가지가 한 점에서 만나는 예이다."
+  ]
+}

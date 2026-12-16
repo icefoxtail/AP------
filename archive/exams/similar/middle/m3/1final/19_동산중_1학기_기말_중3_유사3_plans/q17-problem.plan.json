@@ -1,0 +1,61 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8",
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-8",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "2",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-8"
+      ]
+    }
+  },
+  "caption": "세로축의 음의 부분에 꼭짓점이 있고 두 절편이 원점에서 같은 거리에 있는 포물선이다.",
+  "accessibilityDescription": "세로축의 음의 부분에 꼭짓점이 있고 두 절편이 원점에서 같은 거리에 있는 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "세로축의 음의 부분에 꼭짓점이 있고 두 절편이 원점에서 같은 거리에 있는 포물선이다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세로축의 음의 부분에 꼭짓점이 있고 두 절편이 원점에서 같은 거리에 있는 포물선이다."
+  ]
+}

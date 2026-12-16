@@ -1,0 +1,101 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "17/2",
+          "3",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-3",
+        "y": "4",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "-3",
+        "y": "-2",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-6",
+        "y": "17/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "0",
+        "y": "17/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "5/2",
+              "3",
+              "1/2"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "intersectionX": []
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-1"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선 위에서 가로좌표가 같은 두 점을 이었다.",
+  "accessibilityDescription": "두 포물선 위에서 가로좌표가 같은 두 점을 이었다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선 위에서 가로좌표가 같은 두 점을 이었다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선 위에서 가로좌표가 같은 두 점을 이었다."
+  ]
+}

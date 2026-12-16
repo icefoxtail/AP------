@@ -1,0 +1,91 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "0",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-5",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-3",
+        "y": "-14",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "3",
+        "y": "-14",
+        "marker": "NONE"
+      },
+      {
+        "id": "P1",
+        "x": "-1",
+        "y": "-6",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceLines": [
+      {
+        "id": "g",
+        "slope": "4",
+        "intercept": "8",
+        "intersectionX": []
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "-1"
+        },
+        {
+          "id": "Q",
+          "x": "-1",
+          "y": "4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "위로 볼록한 포물선 위의 점에서 수직으로 올린 선분이 포물선 위쪽 직선과 만난다.",
+  "accessibilityDescription": "위로 볼록한 포물선 위의 점에서 수직으로 올린 선분이 포물선 위쪽 직선과 만난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "위로 볼록한 포물선 위의 점에서 수직으로 올린 선분이 포물선 위쪽 직선과 만난다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위로 볼록한 포물선 위의 점에서 수직으로 올린 선분이 포물선 위쪽 직선과 만난다."
+  ]
+}

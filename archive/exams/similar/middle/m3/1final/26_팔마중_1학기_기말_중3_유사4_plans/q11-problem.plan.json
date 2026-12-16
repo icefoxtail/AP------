@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "5"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      },
+      {
+        "id": "h",
+        "coefficients": [
+          "0",
+          "0",
+          "2/3"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "caption": "원점을 꼭짓점으로 하는 세 포물선 중 가운데 곡선의 폭이 다른 두 곡선의 폭 사이에 있다.",
+  "accessibilityDescription": "원점을 꼭짓점으로 하는 세 포물선 중 가운데 곡선의 폭이 다른 두 곡선의 폭 사이에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점을 꼭짓점으로 하는 세 포물선 중 가운데 곡선의 폭이 다른 두 곡선의 폭 사이에 있다.",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점을 꼭짓점으로 하는 세 포물선 중 가운데 곡선의 폭이 다른 두 곡선의 폭 사이에 있다."
+  ]
+}
