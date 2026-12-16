@@ -2,11 +2,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { staticQuestionBank } from './static-question-bank.mjs';
 import visual from '../../archive/student-svg-refresh.js';
 
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
 function readBank(entry, source) {
+  const rows = staticQuestionBank(source);
+  if (rows) return rows;
   const scope = { window: {}, console: { log() {}, warn() {}, error() {} }, URL, URLSearchParams };
   vm.runInNewContext(source, scope, { filename: entry.path, timeout: 3000 });
   const { window } = scope;

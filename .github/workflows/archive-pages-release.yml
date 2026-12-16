@@ -121,6 +121,10 @@ jobs:
         if: steps.published_inputs.outputs.unchanged != 'true'
         timeout-minutes: 25
         env:
+          # The full catalog and the independent Git identity check exceed
+          # Node 22's default 2 GiB heap on the release runner. Scope this to
+          # the one builder, leaving memory for the OS and binary buffers.
+          NODE_OPTIONS: --max-old-space-size=4096
           PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
         run: |
           set -euo pipefail

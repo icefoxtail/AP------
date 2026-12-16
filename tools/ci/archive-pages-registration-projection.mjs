@@ -140,7 +140,13 @@ export function prepareStudentSourceProjection({ sourceRoot, projectionRoot, pro
   if (trackedChanges(projectionRoot).length || untrackedFiles(projectionRoot).length)
     throw new Error('Pages student projection requires a clean initial checkout');
   const proofFile = externalProofPath(proofPath, [sourceRoot, projectionRoot]);
-  if (hasShards(projectionRoot)) assembleMetadataFile(projectionRoot);
+  // Keep the large assembly buffers out of the parent while it waits on
+  // synchronous catalog and 4slot builds. Use the same formatter and inputs.
+  if (hasShards(projectionRoot)) {
+    const formatter = fileURLToPath(new URL('../../archive/tools/meta-foundation/question-metadata-format.mjs', import.meta.url));
+    runProjectionCommand(projectionRoot, process.execPath, [formatter, 'assemble', '--root', projectionRoot],
+      process.env, 'Assemble question metadata');
+  }
   runProjection(projectionRoot, {
     ...process.env,
     NODE_OPTIONS: process.env.NODE_OPTIONS || '--max-old-space-size=6144',
@@ -180,6 +186,7 @@ export function resolvePagesRegistrationProjection({ sourceRoot, registeredMainS
 
 function runProjectionCommand(root, executable, args, env, label, timeoutMs = 20 * 60_000) {
   console.log(`\n▶ ${label}`);
+  const started = performance.now();
   const result = spawnSync(executable, args, {
     cwd: root,
     env,
@@ -188,6 +195,7 @@ function runProjectionCommand(root, executable, args, env, label, timeoutMs = 20
     timeout: timeoutMs,
     maxBuffer: 32 * 1024 * 1024,
   });
+  console.log(JSON.stringify({ stage: label, elapsedMs: Math.round(performance.now() - started), exitCode: result.status }));
   if (result.error || result.status !== 0)
     throw new Error(`${label} failed: ${result.error?.message || result.stderr || result.signal || result.status}`);
 }

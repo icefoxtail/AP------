@@ -36,6 +36,10 @@ test('the browser copy keeps the allowed fields as they are and drops everything
 test('every record field a screen script reads from the sidecar is in the browser copy', async () => {
   const { BROWSER_RECORD_FIELDS } = await lib();
   const allowed = new Set(BROWSER_RECORD_FIELDS);
+  const { META_FIELDS } = await import('../tools/lib/build-archive2-unit-past-part.mjs');
+  for (const field of [...META_FIELDS, 'sourceArchiveFile', 'sourceOrdinal', 'sourceQuestionNo']) {
+    assert.ok(allowed.has(field), 'unit catalog requires browser field ' + field);
+  }
   const missing = [];
   const need = (where, field) => { if (!allowed.has(field)) missing.push(`${where}: ${field}`); };
 
@@ -189,6 +193,8 @@ test('for every exam the exam file gives the same merged questions as the browse
   const { examMetaExtras, projectExamMeta, examMetaKey, normalizeExamFile } = await examMetaLib();
   const browserCopy = JSON.parse(projectQuestionMetadata(fs.readFileSync(sidecar, 'utf8')).toString('utf8'));
   const extras = examMetaExtras(root, { exams: [{ file: 'exams/no-metadata-for-this-exam.js' }] });
+  const compact = examMetaExtras(root, { exams: [{ file: 'exams/no-metadata-for-this-exam.js' }] }, browserCopy);
+  assert.deepEqual(compact.byFile, extras.byFile, 'compact and standalone builds use identical metadata');
   const part = projectExamMeta(extras, 'rel-test');
   assert.deepEqual([...projectExamMeta(extras, 'rel-test').files], [...part.files], 'two builds are the same');
   assert.equal(part.index.count, part.files.size);

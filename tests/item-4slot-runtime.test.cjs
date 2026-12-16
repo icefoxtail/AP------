@@ -333,3 +333,17 @@ for(const fault of ['receipt-sha','quote-span','vector','reviewer','unsubmitted'
  const x=mod.build(f.root).index;assert.equal(x.counts.registered,0);assert.match(x.pending[0].reason,/PARTIAL_4SLOT:/);assert.equal(consumer.createIndex(x).get(uid(1)),null);
 });
 test('the written index is in the one row-per-line text form and the check accepts only that form',t=>{const f=fixture(t),p=path.join(f.root,mod.OUTPUT),{item4SlotIndexText}=require('../tools/4slot/item-4slot-index-format.cjs');mod.run(f.root,{write:true});const text=fs.readFileSync(p,'utf8');assert.equal(text,item4SlotIndexText(JSON.parse(text)));assert(text.split('\n').length>4);fs.writeFileSync(p,JSON.stringify(JSON.parse(text))+'\n');assert.throws(()=>mod.run(f.root,{check:true}),/FOUR_SLOT_RUNTIME_DRIFT/);});
+
+test('cache replay excludes other files and preserves sorted records and pending details', t => {
+ const f = fixture(t);
+ const previous = mod.build(f.root).index;
+ previous.records.reverse();
+ const expected = [...previous.records];
+ previous.records.splice(1, 0, { ...expected[0], compactPath: rel + '.other' });
+ const pending = [{ path: rel, ordinal: 2, reason: 'A' }, { path: rel, ordinal: 1, reason: 'B' }];
+ previous.pending = [pending[0], { path: rel + '.other', reason: 'other' }, pending[1]];
+ const result = mod.build(f.root, { previous });
+ assert.equal(result.stats.reusedFiles, 1);
+ assert.deepEqual(result.index.records, expected.reverse());
+ assert.deepEqual(result.index.pending, pending.reverse());
+});

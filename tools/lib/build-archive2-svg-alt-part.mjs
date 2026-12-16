@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { staticQuestionBank } from './static-question-bank.mjs';
 import { createRequire } from 'node:module';
 import { examMetaKey, normalizeExamFile } from './build-archive2-exam-meta-part.mjs';
 
@@ -25,6 +26,8 @@ export const SVG_ALT_RESOLVER_PATH = 'archive/svg-accessibility.js';
 
 // The questions of an exam file the way archive/engine.html reads them (window.questionBank, else window.examData.questions / .problems).
 export function examQuestions(source) {
+  const rows = staticQuestionBank(source);
+  if (rows) return rows;
   const sandbox = { window: {}, console: { log() {}, warn() {}, error() {} } };
   sandbox.globalThis = sandbox;
   vm.runInNewContext(source, sandbox, { timeout: 20000 });

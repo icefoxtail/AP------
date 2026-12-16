@@ -36,7 +36,10 @@ export const BROWSER_RECORD_FIELDS = Object.freeze([
 
 // Pure function of the sidecar's text, so the release identity check can recompute it from the registered shards' assembly.
 export function projectQuestionMetadata(text) {
-  const doc = JSON.parse(text);
+  return projectMetadataDocument(JSON.parse(text));
+}
+
+function projectMetadataDocument(doc) {
   if (!Array.isArray(doc.records) || !doc.records.length) throw new Error('question metadata has no records');
   const keep = new Set(BROWSER_RECORD_FIELDS);
   const records = doc.records.map((record) => {
@@ -50,12 +53,14 @@ export function projectQuestionMetadata(text) {
   return Buffer.from(`${JSON.stringify(out)}\n`, 'utf8');
 }
 
-export function buildQuestionMetadataBrowser(root) {
+export function buildQuestionMetadataBrowser(root, document) {
   for (const input of QUESTION_METADATA_BROWSER_INPUTS) {
     if (!fs.statSync(path.join(root, input), { throwIfNoEntry: false })?.isFile())
       throw new Error(`question-metadata browser copy input is missing: ${input} (assemble it first: node archive/tools/meta-foundation/question-metadata-format.mjs assemble)`);
   }
-  const content = projectQuestionMetadata(fs.readFileSync(path.join(root, QUESTION_METADATA_BROWSER_INPUTS[0]), 'utf8'));
+  const content = document === undefined
+    ? projectQuestionMetadata(fs.readFileSync(path.join(root, QUESTION_METADATA_BROWSER_INPUTS[0]), 'utf8'))
+    : projectMetadataDocument(document);
   return {
     path: QUESTION_METADATA_BROWSER_PATH,
     content,

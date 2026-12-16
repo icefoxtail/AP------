@@ -66,13 +66,16 @@ export function readQuestionIndex(root) {
 
 // Runs archive/question-meta.js and archive/meta-foundation-runtime.js the way a page does, on the bundle and catalog the builder already
 // holds (no second download or second resolve). Returns what they leave on `window`.
-export async function runBrowserMetadataScripts(root, { catalog, bundle, canonical, core }) {
+export async function runBrowserMetadataScripts(root, { catalog, bundle, canonical, core, browserDoc }) {
   const sandbox = {
     console, URL, TextDecoder, crypto: globalThis.crypto, setTimeout, clearTimeout, Promise,
     document: { baseURI: 'https://shards.invalid/archive/unit-past-exams.html' },
-    // question-meta.js asks for the browser copy first and falls back to the full sidecar: only the full one exists here
+    // Match the page: prefer the build-local browser copy, otherwise load the full sidecar.
     fetch: async (url) => {
       const rel = decodeURIComponent(new URL(url).pathname.replace(/^\/+/, ''));
+      if (browserDoc && rel === 'archive/data/question-metadata-browser-v1.json') {
+        return { ok: true, status: 200, json: async () => browserDoc };
+      }
       if (!/archive\/data\/question_metadata\.json$/.test(rel)) return { ok: false, status: 404 };
       const bytes = fs.readFileSync(path.join(root, SIDECAR_PATH));
       return { ok: true, status: 200, json: async () => JSON.parse(new TextDecoder('utf-8').decode(bytes)) };
