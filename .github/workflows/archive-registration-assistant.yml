@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: [Archive Main Auto Metadata, Archive Pages Release]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_id:
@@ -23,12 +24,13 @@ permissions:
   contents: read
   actions: read
   issues: write
-concurrency:
-  group: archive-registration-assistant-main
-  queue: max
 jobs:
   diagnose:
-    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    # Check eligibility before occupying a place in the issue writer queue.
+    concurrency:
+      group: archive-registration-assistant-main
+      queue: max
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

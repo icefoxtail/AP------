@@ -53,7 +53,7 @@ jobs:
   # the old check name. Completed test discrepancies are OPEN, while incomplete execution is reported separately.
   test:
     needs: [plan, test-shards]
-    if: ${{ always() && needs.plan.outputs.run == 'true' }}
+    if: ${{ always() && (github.event_name != 'pull_request' || !cancelled()) && needs.plan.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

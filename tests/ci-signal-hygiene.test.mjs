@@ -160,7 +160,7 @@ test("complete manual main CI reports survive cancelled pushes and bind to the t
   assert.match(missing.stdout, /without comparison/);
   assert.equal(fs.existsSync(baseline), false);
   const aggregate = ci.slice(ci.indexOf("\n  test:\n"), ci.indexOf("\n  test-shards:\n"));
-  assert.match(aggregate, /needs: \[plan, test-shards\]\s+if: \$\{\{ always\(\) && needs\.plan\.outputs\.run == 'true' \}\}/);
+  assert.match(aggregate, /needs: \[plan, test-shards\]\s+if: \$\{\{ always\(\) && \(github\.event_name != 'pull_request' \|\| !cancelled\(\)\) && needs\.plan\.outputs\.run == 'true' \}\}/);
   assert.match(aggregate, /name: Report the test open list[^\n]*\n        if: always\(\)[\s\S]*REPORT_SHA: \$\{\{ needs\.plan\.outputs\.checkout_ref \}\}[\s\S]*--sha "\$REPORT_SHA"/);
   assert.match(aggregate, /name: Upload the test open list\s+if: always\(\)[\s\S]*uses: actions\/upload-artifact@v4\s+with:\s+name: test-open-list\s+path: \$\{\{ runner\.temp \}\}\/test-open-list\/open-list\.json/);
 });
