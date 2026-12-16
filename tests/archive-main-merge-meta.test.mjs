@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import canonical from '../archive/archive2-canonical.js';
-import {planQuestion,nativeReviewReceipt,activeBindingContext,sourceFingerprint,contentFingerprint,loadBank,sourcePath,selectTargets,registerMergedSource,settleInventory,backlogCounts} from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
+import {planQuestion,mergedReceiptValues,assertMergedSourceRpm,nativeReviewReceipt,activeBindingContext,sourceFingerprint,contentFingerprint,loadBank,sourcePath,selectTargets,registerMergedSource,settleInventory,backlogCounts} from '../archive/tools/meta-foundation/auto-register-merged-source.mjs';
 import {textFingerprint} from '../archive/tools/meta-foundation/text-binding-lib.mjs';
 import {explicitRegistrationMode,inferRegistrationMode} from '../archive/tools/meta-foundation/registration-mode.mjs';
 import {validateActiveMetaFields} from '../archive/tools/meta-foundation/active-registry.mjs';
@@ -2132,4 +2132,73 @@ test('existing, other-grade, original and no-ID sources keep the original route'
     const r=planQuestion(f);assert.equal(r.status,'APPLY');assert.equal(r.final.rpmL3,undefined);
     assert.deepEqual(r,planQuestion({...f,question:q}));
   }
+});
+
+function issuedM1Source() {
+  const f=freshM1Source(),first=planQuestion(f);
+  assert.equal(first.status,'APPLY');
+  const requestId='main-'+first.questionUid.slice(7,23)+'-'+first.inputHash.slice(0,24);
+  const current={...first.final,metadataRevision:'archive-main-merge-meta-v1:'+requestId,
+    registrationEvidence:['.archive-meta-register/auto/receipts/'+requestId+'.json']};
+  const priorReceipt={schemaVersion:'archive-main-merge-meta-v1',requestId,questionUid:first.questionUid,
+    sourceArchiveFile:f.source,sourceOrdinal:1,metadataRegistrationStatus:'REGISTERED',
+    approvalBasis:'MAIN_MERGED_EXPLICIT_METADATA',inputHash:first.inputHash,values:mergedReceiptValues(first)};
+  return {...f,current,previous:{...f.question},priorReceipt};
+}
+
+test('M1 follow-up: reject a changed, deleted or contradictory source RPM without altering metadata',()=>{
+  const f=issuedM1Source(),before=structuredClone(f.current);
+  for(const change of [{rpmPrimaryRecordId:'M1-RPM-115'},{rpmPrimaryRecordId:null},
+    {rpmL4:'conflicting'},{curriculum:'2015'},{standardUnitKey:'M1-03'},{remove:true}]) {
+    const question={...f.question,...change};
+    if(change.remove) { delete question.remove;delete question.rpmPrimaryRecordId; }
+    const r=planQuestion({...f,question});
+    assert.equal(r.status,'SUPPLEMENT_PENDING');
+    assert.deepEqual(r.reasons,['M1_RPM_REPLAY_CONFLICT']);
+    assert.deepEqual(f.current,before);
+  }
+});
+
+test('M1 follow-up: no RPM re-enrollment from evidence bound to another UID, file or ordinal',()=>{
+  const f=issuedM1Source();
+  for(const change of [{questionUid:'other'},{sourceArchiveFile:'similar/middle/m1/other.js'},
+     {sourceOrdinal:2},{requestId:'wrong'},{metadataRegistrationStatus:'PENDING'}]) {
+    const r=planQuestion({...f,priorReceipt:{...f.priorReceipt,...change}});
+    assert.deepEqual(r.reasons,['M1_RPM_RECEIPT_MISMATCH']);
+  }
+  for(const change of [{metadataApprovalType:'FINAL_QA'},{metadataApprovalType:'REVIEW2'},
+      {reviewStatus:'reviewed_pass'},{metadataStatus:'approved_full'}]) {
+    const current={...f.current,...change};
+    const result=planQuestion({...f,current});
+    assert.equal(result.bindM1Rpm,undefined);
+    assert.notEqual(result.reasons?.[0],'M1_RPM_REPLAY_CONFLICT');
+  }
+});
+
+test('M1 follow-up: solution-only change retains RPM in the next receipt and replays',()=>{
+  const f=issuedM1Source(),question={...f.question,solution:'updated solution'};
+  const identity={...f.identity,sourceFingerprint:sourceFingerprint(question)};
+  const r=planQuestion({...f,question,identity});
+  assert.equal(r.status,'APPLY');
+  assert.ok(!r.changedFields.includes('rpmPrimaryRecordId'));
+  const values=mergedReceiptValues(r);
+  assert.equal(values.rpmPrimaryRecordId,'M1-RPM-114');
+  assert.equal(values.rpmL4,'소수·합성수 판별');
+  const requestId='main-'+identity.questionUid.slice(7,23)+'-'+r.inputHash.slice(0,24);
+  const current={...r.final,metadataRevision:'archive-main-merge-meta-v1:'+requestId,
+    registrationEvidence:[...f.current.registrationEvidence,'.archive-meta-register/auto/receipts/'+requestId+'.json']};
+  const priorReceipt={...f.priorReceipt,requestId,inputHash:r.inputHash,values};
+  const replay={...f,current,question,identity,priorReceipt};
+  assert.equal(planQuestion(replay).status,'ALREADY_REGISTERED');
+  const changed={...question,rpmPrimaryRecordId:'M1-RPM-115'};
+  assert.deepEqual(planQuestion({...replay,previous:question,question:changed}).reasons,['M1_RPM_REPLAY_CONFLICT']);
+});
+
+test('M1 verification: explicit RPM is compared to source independently of the student payload',()=>{
+  const {question,priorReceipt}=issuedM1Source();
+  assert.doesNotThrow(()=>assertMergedSourceRpm(question,priorReceipt));
+  assert.throws(()=>assertMergedSourceRpm({...question,rpmPrimaryRecordId:'M1-RPM-115'},priorReceipt),/REGISTERED_SOURCE_RPM_MISMATCH/);
+  assert.throws(()=>assertMergedSourceRpm({},priorReceipt),/REGISTERED_SOURCE_RPM_MISMATCH/);
+  assert.doesNotThrow(()=>assertMergedSourceRpm({}, {...priorReceipt,values:{}}));
+  assert.doesNotThrow(()=>assertMergedSourceRpm({}, {...priorReceipt,sourceArchiveFile:'original/middle/m1/1mid/a.js'}));
 });

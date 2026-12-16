@@ -58,6 +58,18 @@ export function pendingRpmResolver({ crosswalks, bindings, problemTypes, templat
   };
 }
 
+// RPM and school classifications diverge only in these reviewed M1 families.
+export function matchesM1RpmSubUnit(row, key) {
+  if (!key || !row?.subUnitKey) return false;
+  if (row.subUnitKey === key) return true;
+  if (row.subUnitKey === 'M1-05-BASIC_FIGURE' && key === 'M1-05-CONSTRUCTION_CONGRUENCE')
+    return /^M1-RPM-(?:18[5-9]|19[0-3]|18[67]-AP-20261216)$/.test(row.id);
+  if (row.subUnitKey === 'M1-01-GCD_LCM' && key === 'M1-01-PRIME_FACTORIZATION')
+    return ['M1-RPM-124','M1-RPM-125'].includes(row.id);
+  return row.subUnitKey === 'M1-02-INTEGER_RATIONAL_NUMBER' &&
+    key === 'M1-02-RATIONAL_NUMBER_OPERATIONS' && row.id === 'M1-RPM-130';
+}
+
 // Read-only path evidence for a new M1 source registered by MAIN_MERGE.
 // No assignment, approval, selection or legacy projection status is granted here.
 export function mergedM1RpmResolver(loadCrosswalk) {
@@ -84,6 +96,7 @@ export function mergedM1RpmResolver(loadCrosswalk) {
     }
     const row = byId.get(id);
     if (!row || row.curriculum !== meta.curriculum || row.standardUnitKey !== meta.standardUnitKey ||
+        !matchesM1RpmSubUnit(row, meta.subUnitKey) ||
         !/^M1-[12]$/.test(row.scope)) return;
     const rpm = { rpmPrimaryRecordId: id, rpmCurriculum: row.curriculum, rpmScope: row.scope };
     for (const [i, key] of ['majorUnit', 'midUnit', 'l3', 'l4'].entries()) {
