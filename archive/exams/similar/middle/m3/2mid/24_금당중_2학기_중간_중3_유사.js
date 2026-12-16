@@ -224,12 +224,12 @@ window.questionBank = [
     "wide": false,
     "content": "예각 $A$에 대하여 $\\tan A=3$일 때, $\\cos A - \\sin A$의 값은?",
     "choices": [
-      "$-\\dfrac{\\sqrt{10}}{5}$",
-      "$-\\dfrac{\\sqrt{10}}{10}$",
-      "$-\\dfrac{\\sqrt{10}}{5}$",
-      "$\\dfrac{\\sqrt{10}}{5}$",
-      "$\\dfrac{2\\sqrt{10}}{5}$"
-    ],
+        "$-\\dfrac{3\\sqrt{10}}{10}$",
+        "$-\\dfrac{\\sqrt{10}}{10}$",
+        "$-\\dfrac{\\sqrt{10}}{5}$",
+        "$\\dfrac{\\sqrt{10}}{5}$",
+        "$\\dfrac{2\\sqrt{10}}{5}$"
+      ],
     "answer": "③",
     "solution": "$\\tan A = 3$이므로 밑변의 길이가 $1$, 높이가 $3$인 직각삼각형을 생각하면 빗변의 길이는 $\\sqrt{1^2+3^2}=\\sqrt{10}$이다. 따라서 $\\cos A = \\dfrac{1}{\\sqrt{10}}$, $\\sin A = \\dfrac{3}{\\sqrt{10}}$이므로 $$ \\cos A - \\sin A = \\dfrac{1-3}{\\sqrt{10}} = -\\dfrac{2}{\\sqrt{10}} = -\\dfrac{\\sqrt{10}}{5} $$ 따라서 정답은 ③이다.",
     "score": 4,

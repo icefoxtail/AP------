@@ -27,7 +27,7 @@ window.questionBank=[
       "$90^\\circ$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 삼각형의 외각과 내각은 한 직선 위에서 합이 $180^\\circ$이고, 이등변삼각형의 두 밑각은 서로 같다.\n$\\angle C=180^\\circ-130^\\circ=50^\\circ$이다. 이등변삼각형이므로 $\\angle B=50^\\circ$이다. 따라서 $x=180^\\circ-50^\\circ-50^\\circ=80^\\circ$이다.\n따라서 정답은 ④이다.",
+    "solution": "삼각형의 외각과 내각은 한 직선 위에서 합이 $180^\\circ$이고, 이등변삼각형의 두 밑각은 서로 같다.\n$\\angle C=180^\\circ-130^\\circ=50^\\circ$이다. 이등변삼각형이므로 $\\angle B=50^\\circ$이다. 따라서 $x=180^\\circ-50^\\circ-50^\\circ=80^\\circ$이다.\n따라서 정답은 ④이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q01.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -71,7 +71,7 @@ window.questionBank=[
       "㉤ : $\\overline{AC}$"
     ],
     "answer": "③, ④",
-    "solution": "[키포인트] 빈칸에 들어갈 각과 변을 실제 두 삼각형의 대응 관계에 맞추어 확인한다.\n㉠은 $\\angle CAD$가 맞다. 또 $\\angle ADB=180^\\circ-\\angle B-\\angle BAD$이고 $\\angle ADC=180^\\circ-\\angle C-\\angle CAD$이므로 ㉡은 $\\angle ADC$가 맞다. 두 삼각형에서 공통인 변은 $AD$이므로 ㉢에 $BC$가 들어가는 것은 틀리다. 두 각과 그 사이의 변 $AD$가 각각 같으므로 합동 조건은 ASA이고, ㉣에 SAS가 들어가는 것도 틀리다. 합동 후 대응변은 $AB=AC$이므로 ㉤은 맞다.\n따라서 정답은 ③, ④이다.",
+    "solution": "빈칸에 들어갈 각과 변을 실제 두 삼각형의 대응 관계에 맞추어 확인한다.\n㉠은 $\\angle CAD$가 맞다. 또 $\\angle ADB=180^\\circ-\\angle B-\\angle BAD$이고 $\\angle ADC=180^\\circ-\\angle C-\\angle CAD$이므로 ㉡은 $\\angle ADC$가 맞다. 두 삼각형에서 공통인 변은 $AD$이므로 ㉢에 $BC$가 들어가는 것은 틀리다. 두 각과 그 사이의 변 $AD$가 각각 같으므로 합동 조건은 ASA이고, ㉣에 SAS가 들어가는 것도 틀리다. 합동 후 대응변은 $AB=AC$이므로 ㉤은 맞다.\n따라서 정답은 ③, ④이다.",
     "image": "",
     "imageSize": "tall",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
@@ -116,7 +116,7 @@ window.questionBank=[
       "$\\angle PDB=\\angle PDC$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 이등변삼각형의 꼭지각 이등분선은 대칭축이므로, 축 위의 점은 양쪽 꼭짓점까지의 거리가 같다.\n$AB=AC$, $\\angle BAD=\\angle CAD$, $AD$는 공통이므로 $\\triangle ABD\\cong\\triangle ACD$이다. 따라서 $BD=CD$, $\\angle ABD=\\angle ACD$, $\\angle PDB=\\angle PDC$가 성립한다. 또한 $PD$는 공통이고 $BD=CD$이므로 $\\triangle PBD\\cong\\triangle PCD$이며 $\\angle PBD=\\angle PCD$, $PB=PC$이다. 그러나 $AP=BP$는 일반적으로 성립하지 않는다.\n따라서 정답은 ①이다.",
+    "solution": "이등변삼각형의 꼭지각 이등분선은 대칭축이므로, 축 위의 점은 양쪽 꼭짓점까지의 거리가 같다.\n$AB=AC$, $\\angle BAD=\\angle CAD$, $AD$는 공통이므로 $\\triangle ABD\\cong\\triangle ACD$이다. 따라서 $BD=CD$, $\\angle ABD=\\angle ACD$, $\\angle PDB=\\angle PDC$가 성립한다. 또한 $PD$는 공통이고 $BD=CD$이므로 $\\triangle PBD\\cong\\triangle PCD$이며 $\\angle PBD=\\angle PCD$, $PB=PC$이다. 그러나 $AP=BP$는 일반적으로 성립하지 않는다.\n따라서 정답은 ①이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q03.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -160,7 +160,7 @@ window.questionBank=[
       "$93^\\circ$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 이등변삼각형의 밑각을 구한 뒤, 각의 이등분선으로 나뉜 각을 사용한다.\n$\\angle B=\\angle C=\\dfrac{180^\\circ-56^\\circ}{2}=62^\\circ$이다. $CD$가 $\\angle C$의 이등분선이므로 $\\angle BCD=31^\\circ$이다. 따라서 $\\angle BDC=180^\\circ-62^\\circ-31^\\circ=87^\\circ$이다.\n따라서 정답은 ②이다.",
+    "solution": "이등변삼각형의 밑각을 구한 뒤, 각의 이등분선으로 나뉜 각을 사용한다.\n$\\angle B=\\angle C=\\dfrac{180^\\circ-56^\\circ}{2}=62^\\circ$이다. $CD$가 $\\angle C$의 이등분선이므로 $\\angle BCD=31^\\circ$이다. 따라서 $\\angle BDC=180^\\circ-62^\\circ-31^\\circ=87^\\circ$이다.\n따라서 정답은 ②이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q04.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -204,7 +204,7 @@ window.questionBank=[
       "$80^\\circ$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 연속해서 주어진 같은 길이로 이등변삼각형을 만들고 각을 차례대로 전달한다.\n$BD=DE$이므로 $\\angle DBE=\\angle BED=20^\\circ$이고 $\\angle BDE=140^\\circ$이다. $B,D,A$가 한 직선 위에 있으므로 $\\angle ADE=40^\\circ$이다. $DE=EA$이므로 $\\angle DAE=40^\\circ$, $\\angle DEA=100^\\circ$이다. 따라서 $\\angle BEA=20^\\circ+100^\\circ=120^\\circ$이고, $B,E,C$가 한 직선 위에 있으므로 $\\angle AEC=60^\\circ$이다. $EA=AC$이므로 $\\angle ECA=60^\\circ$이고, 결국 $\\angle EAC=180^\\circ-60^\\circ-60^\\circ=60^\\circ$이다.\n따라서 정답은 ③이다.",
+    "solution": "연속해서 주어진 같은 길이로 이등변삼각형을 만들고 각을 차례대로 전달한다.\n$BD=DE$이므로 $\\angle DBE=\\angle BED=20^\\circ$이고 $\\angle BDE=140^\\circ$이다. $B,D,A$가 한 직선 위에 있으므로 $\\angle ADE=40^\\circ$이다. $DE=EA$이므로 $\\angle DAE=40^\\circ$, $\\angle DEA=100^\\circ$이다. 따라서 $\\angle BEA=20^\\circ+100^\\circ=120^\\circ$이고, $B,E,C$가 한 직선 위에 있으므로 $\\angle AEC=60^\\circ$이다. $EA=AC$이므로 $\\angle ECA=60^\\circ$이고, 결국 $\\angle EAC=180^\\circ-60^\\circ-60^\\circ=60^\\circ$이다.\n따라서 정답은 ③이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q05.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -249,7 +249,7 @@ window.questionBank=[
       "(6)과 (8) : SAS합동"
     ],
     "answer": "④",
-    "solution": "[키포인트] 직각삼각형은 빗변과 다른 한 변이 각각 같으면 RHS 합동이다.\n(4)는 빗변의 길이가 $5\\,\\mathrm{cm}$이고 한 직각변의 길이가 $4\\,\\mathrm{cm}$이다. (7)도 빗변이 $5\\,\\mathrm{cm}$이고 한 직각변이 $4\\,\\mathrm{cm}$이다. 따라서 (4)와 (7)은 빗변과 다른 한 변이 각각 같은 직각삼각형이므로 RHS 합동이다. 다른 선택지의 쌍은 표시된 길이나 예각이 서로 일치하지 않거나 제시된 합동 조건이 맞지 않는다.\n따라서 정답은 ④이다.",
+    "solution": "직각삼각형은 빗변과 다른 한 변이 각각 같으면 RHS 합동이다.\n(4)는 빗변의 길이가 $5\\,\\mathrm{cm}$이고 한 직각변의 길이가 $4\\,\\mathrm{cm}$이다. (7)도 빗변이 $5\\,\\mathrm{cm}$이고 한 직각변이 $4\\,\\mathrm{cm}$이다. 따라서 (4)와 (7)은 빗변과 다른 한 변이 각각 같은 직각삼각형이므로 RHS 합동이다. 다른 선택지의 쌍은 표시된 길이나 예각이 서로 일치하지 않거나 제시된 합동 조건이 맞지 않는다.\n따라서 정답은 ④이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q06.png",
     "imageSize": "tall",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
@@ -294,7 +294,7 @@ window.questionBank=[
       "$\\triangle AME$, RHA합동"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 직각삼각형에서 빗변과 한 직각변이 각각 같음을 찾는다.\n$\\triangle BMD$와 $\\triangle CME$는 모두 직각삼각형이다. 두 삼각형의 빗변은 각각 $MB$, $MC$이고 $M$이 중점이므로 $MB=MC$이다. 또한 직각변 $MD=ME$가 주어졌다. 따라서 빗변과 다른 한 변이 각각 같으므로 $\\triangle BMD\\cong\\triangle CME$이고 합동 조건은 RHS이다.\n따라서 정답은 ④이다.",
+    "solution": "두 직각삼각형에서 빗변과 한 직각변이 각각 같음을 찾는다.\n$\\triangle BMD$와 $\\triangle CME$는 모두 직각삼각형이다. 두 삼각형의 빗변은 각각 $MB$, $MC$이고 $M$이 중점이므로 $MB=MC$이다. 또한 직각변 $MD=ME$가 주어졌다. 따라서 빗변과 다른 한 변이 각각 같으므로 $\\triangle BMD\\cong\\triangle CME$이고 합동 조건은 RHS이다.\n따라서 정답은 ④이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q07.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -338,7 +338,7 @@ window.questionBank=[
       "세 지점에서 같은 거리에 있는 곳의 위치를 찾을 때 삼각형의 내심을 이용한다."
     ],
     "answer": "①, ⑤",
-    "solution": "[키포인트] 외심은 세 변의 수직이등분선의 교점이고, 내심은 세 내각의 이등분선의 교점이다.\n① 내심은 세 내각의 이등분선 위에 있지만 외심은 일반적으로 세 내각의 이등분선 위에 모두 있지 않으므로 옳지 않다. ② 정삼각형의 외심과 내심은 일치하므로 옳다. ③ 남아 있는 원호 위의 세 점으로 삼각형을 만들고 그 삼각형의 외심을 구하면 원의 중심을 찾을 수 있으므로 옳다. ④ 세 내각의 이등분선의 교점은 내심이고, 내심에서 세 변까지의 거리는 같으므로 옳다. ⑤ 세 지점에서 같은 거리에 있는 위치는 세 꼭짓점까지의 거리가 같은 외심을 이용해야 하므로 옳지 않다.\n따라서 정답은 ①, ⑤이다.",
+    "solution": "외심은 세 변의 수직이등분선의 교점이고, 내심은 세 내각의 이등분선의 교점이다.\n① 내심은 세 내각의 이등분선 위에 있지만 외심은 일반적으로 세 내각의 이등분선 위에 모두 있지 않으므로 옳지 않다. ② 정삼각형의 외심과 내심은 일치하므로 옳다. ③ 남아 있는 원호 위의 세 점으로 삼각형을 만들고 그 삼각형의 외심을 구하면 원의 중심을 찾을 수 있으므로 옳다. ④ 세 내각의 이등분선의 교점은 내심이고, 내심에서 세 변까지의 거리는 같으므로 옳다. ⑤ 세 지점에서 같은 거리에 있는 위치는 세 꼭짓점까지의 거리가 같은 외심을 이용해야 하므로 옳지 않다.\n따라서 정답은 ①, ⑤이다.",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -381,7 +381,7 @@ window.questionBank=[
       "$\\triangle OBN\\equiv\\triangle OCN$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 외심에서 현에 내린 수선은 현을 이등분하지만, 서로 다른 현까지의 거리가 항상 같은 것은 아니다.\n$OM\\perp AB$이므로 $AM=BM$이다. $OA=OC$이고 $OL$은 공통인 직각삼각형 $OAL$, $OCL$은 RHS 합동이므로 $\\angle OCL=\\angle OAL$이다. 외심이므로 $OB=OC$이고, 직각삼각형 $OBN$, $OCN$도 RHS 합동이다. 그러나 $OL$과 $ON$은 서로 다른 현 $AC$, $BC$까지의 거리이므로 일반적으로 같지 않다.\n따라서 정답은 ②이다.",
+    "solution": "외심에서 현에 내린 수선은 현을 이등분하지만, 서로 다른 현까지의 거리가 항상 같은 것은 아니다.\n$OM\\perp AB$이므로 $AM=BM$이다. $OA=OC$이고 $OL$은 공통인 직각삼각형 $OAL$, $OCL$은 RHS 합동이므로 $\\angle OCL=\\angle OAL$이다. 외심이므로 $OB=OC$이고, 직각삼각형 $OBN$, $OCN$도 RHS 합동이다. 그러나 $OL$과 $ON$은 서로 다른 현 $AC$, $BC$까지의 거리이므로 일반적으로 같지 않다.\n따라서 정답은 ②이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q09.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -425,7 +425,7 @@ window.questionBank=[
       "$120^\\circ$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 외심에서 각 꼭짓점까지의 거리가 같다는 성질로 이등변삼각형의 각을 연결한다.\n$\\angle ABO=\\angle ABC+\\angle CBO=20^\\circ+15^\\circ=35^\\circ$이다. $OA=OB$이므로 $\\angle BAO=35^\\circ$이다. $\\angle ACB=c$라 두면 $\\angle ACO=c+15^\\circ$이고, $OA=OC$이므로 $\\angle OAC=c+15^\\circ$이다. 따라서 $\\angle A=35^\\circ+(c+15^\\circ)=c+50^\\circ$이다. 삼각형 $ABC$에서 $(c+50^\\circ)+20^\\circ+c=180^\\circ$이므로 $c=55^\\circ$이고 $\\angle A=105^\\circ$이다.\n따라서 정답은 ②이다.",
+    "solution": "외심에서 각 꼭짓점까지의 거리가 같다는 성질로 이등변삼각형의 각을 연결한다.\n$\\angle ABO=\\angle ABC+\\angle CBO=20^\\circ+15^\\circ=35^\\circ$이다. $OA=OB$이므로 $\\angle BAO=35^\\circ$이다. $\\angle ACB=c$라 두면 $\\angle ACO=c+15^\\circ$이고, $OA=OC$이므로 $\\angle OAC=c+15^\\circ$이다. 따라서 $\\angle A=35^\\circ+(c+15^\\circ)=c+50^\\circ$이다. 삼각형 $ABC$에서 $(c+50^\\circ)+20^\\circ+c=180^\\circ$이므로 $c=55^\\circ$이고 $\\angle A=105^\\circ$이다.\n따라서 정답은 ②이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q10.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -470,7 +470,7 @@ window.questionBank=[
       "$\\angle IBC=35^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 이등변삼각형의 밑각과 내심의 각 이등분 성질을 직접 적용한다.\n$\\angle A=\\angle B=\\dfrac{180^\\circ-40^\\circ}{2}=70^\\circ$이다. 내심 $I$는 세 각의 이등분선의 교점이므로 $BI$는 $\\angle B$를 이등분한다. 따라서 $\\angle IBC=\\dfrac{70^\\circ}{2}=35^\\circ$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "이등변삼각형의 밑각과 내심의 각 이등분 성질을 직접 적용한다.\n$\\angle A=\\angle B=\\dfrac{180^\\circ-40^\\circ}{2}=70^\\circ$이다. 내심 $I$는 세 각의 이등분선의 교점이므로 $BI$는 $\\angle B$를 이등분한다. 따라서 $\\angle IBC=\\dfrac{70^\\circ}{2}=35^\\circ$이다.\n따라서 정답은 ⑤이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q11.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -515,7 +515,7 @@ window.questionBank=[
       "등변사다리꼴 : 밑변의 양 끝각의 크기가 같은 사각형"
     ],
     "answer": "②, ⑤",
-    "solution": "[키포인트] 사각형의 '뜻'에는 그 도형을 결정하는 필수 조건이 모두 들어 있어야 한다.\n① 사다리꼴은 한 쌍의 대변이 평행한 사각형이므로 옳다. ② 두 쌍의 대변의 길이가 각각 같다는 것은 평행사변형이 되는 조건이지만 평행사변형의 뜻은 두 쌍의 대변이 각각 평행한 사각형이므로 옳지 않다. ③ 마름모와 ④ 직사각형의 설명은 옳다. ⑤ 등변사다리꼴은 먼저 한 쌍의 대변이 평행한 사다리꼴이어야 하는데 이 조건이 빠졌으므로 옳지 않다.\n따라서 정답은 ②, ⑤이다.",
+    "solution": "사각형의 '뜻'에는 그 도형을 결정하는 필수 조건이 모두 들어 있어야 한다.\n① 사다리꼴은 한 쌍의 대변이 평행한 사각형이므로 옳다. ② 두 쌍의 대변의 길이가 각각 같다는 것은 평행사변형이 되는 조건이지만 평행사변형의 뜻은 두 쌍의 대변이 각각 평행한 사각형이므로 옳지 않다. ③ 마름모와 ④ 직사각형의 설명은 옳다. ⑤ 등변사다리꼴은 먼저 한 쌍의 대변이 평행한 사다리꼴이어야 하는데 이 조건이 빠졌으므로 옳지 않다.\n따라서 정답은 ②, ⑤이다.",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -558,7 +558,7 @@ window.questionBank=[
       "$\\angle ABD=\\angle BCA$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 평행사변형의 대각선은 서로를 이등분한다.\n$\\angle OAB=\\angle OBA$이므로 $\\triangle AOB$는 이등변삼각형이고 $OA=OB$이다. 평행사변형의 대각선은 서로를 이등분하므로 $OA=OC$, $OB=OD$이다. 따라서 $AC=OA+OC=2OA$, $BD=OB+OD=2OB$이고 $OA=OB$이므로 $AC=BD$이다.\n따라서 정답은 ①이다.",
+    "solution": "평행사변형의 대각선은 서로를 이등분한다.\n$\\angle OAB=\\angle OBA$이므로 $\\triangle AOB$는 이등변삼각형이고 $OA=OB$이다. 평행사변형의 대각선은 서로를 이등분하므로 $OA=OC$, $OB=OD$이다. 따라서 $AC=OA+OC=2OA$, $BD=OB+OD=2OB$이고 $OA=OB$이므로 $AC=BD$이다.\n따라서 정답은 ①이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q13.png",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
@@ -608,7 +608,7 @@ window.questionBank=[
       "$20\\,\\mathrm{cm}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 평행사변형의 대각선 교점은 각 대각선의 중점이다.\n$AO=\\dfrac{AC}{2}=4\\,\\mathrm{cm}$이고 $BO=\\dfrac{BD}{2}=6\\,\\mathrm{cm}$이다. 따라서 $\\triangle ABO$의 둘레는 $AB+AO+BO=6+4+6=16\\,\\mathrm{cm}$이다.\n따라서 정답은 ③이다.",
+    "solution": "평행사변형의 대각선 교점은 각 대각선의 중점이다.\n$AO=\\dfrac{AC}{2}=4\\,\\mathrm{cm}$이고 $BO=\\dfrac{BD}{2}=6\\,\\mathrm{cm}$이다. 따라서 $\\triangle ABO$의 둘레는 $AB+AO+BO=6+4+6=16\\,\\mathrm{cm}$이다.\n따라서 정답은 ③이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q14.png",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
@@ -654,7 +654,7 @@ window.questionBank=[
       "20"
     ],
     "answer": "①",
-    "solution": "[키포인트] 평행선과 각의 이등분선으로 생기는 이등변삼각형을 이용한다.\n$AD\\parallel BC$이므로 $\\angle FAD=\\angle AFB$이다. 또 $AF$가 $\\angle A$의 이등분선이므로 $\\angle BAF=\\angle FAD$이다. 따라서 $\\angle BAF=\\angle AFB$이고 $BF=AB=8$이다. 같은 방법으로 $CE=CD=AB=8$이다. $BC=11$이므로 $CF=BC-BF=3$이다. 또 $CE=CF+FE$이므로 $EF=8-3=5$이다. 따라서 $BF+CF+EF=8+3+5=16$이다.\n따라서 정답은 ①이다.",
+    "solution": "평행선과 각의 이등분선으로 생기는 이등변삼각형을 이용한다.\n$AD\\parallel BC$이므로 $\\angle FAD=\\angle AFB$이다. 또 $AF$가 $\\angle A$의 이등분선이므로 $\\angle BAF=\\angle FAD$이다. 따라서 $\\angle BAF=\\angle AFB$이고 $BF=AB=8$이다. 같은 방법으로 $CE=CD=AB=8$이다. $BC=11$이므로 $CF=BC-BF=3$이다. 또 $CE=CF+FE$이므로 $EF=8-3=5$이다. 따라서 $BF+CF+EF=8+3+5=16$이다.\n따라서 정답은 ①이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q15.png",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
@@ -698,7 +698,7 @@ window.questionBank=[
       "㉤ : $\\overline{CD}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 증명 과정의 빈칸을 두 삼각형의 대응 순서에 맞추어 확인한다.\n주어진 조건에서 $BC=AD$이므로 ㉠은 $AD$이다. $AD\\parallel BC$이므로 엇각 $\\angle BCA=\\angle DAC$여서 ㉡은 $\\angle DAC$이다. $AC$는 공통이므로 ㉢은 $AC$이다. 따라서 두 삼각형은 SAS 합동이다. 합동의 대응 순서에서 $\\angle BAC$와 같은 각은 $\\angle DCA$이며, 이를 이용해 $AB\\parallel CD$를 얻는다. 그러므로 ㉣에 $\\angle CAD$가 들어가는 것은 알맞지 않다.\n따라서 정답은 ④이다.",
+    "solution": "증명 과정의 빈칸을 두 삼각형의 대응 순서에 맞추어 확인한다.\n주어진 조건에서 $BC=AD$이므로 ㉠은 $AD$이다. $AD\\parallel BC$이므로 엇각 $\\angle BCA=\\angle DAC$여서 ㉡은 $\\angle DAC$이다. $AC$는 공통이므로 ㉢은 $AC$이다. 따라서 두 삼각형은 SAS 합동이다. 합동의 대응 순서에서 $\\angle BAC$와 같은 각은 $\\angle DCA$이며, 이를 이용해 $AB\\parallel CD$를 얻는다. 그러므로 ㉣에 $\\angle CAD$가 들어가는 것은 알맞지 않다.\n따라서 정답은 ④이다.",
     "image": "",
     "imageSize": "tall",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
@@ -742,7 +742,7 @@ window.questionBank=[
       "$\\angle A+\\angle B=180^\\circ$, $\\angle B+\\angle C=180^\\circ$"
     ],
     "answer": "①, ⑤",
-    "solution": "[키포인트] 평행사변형이 되는 여러 조건을 각 보기에서 정확히 확인한다.\n① 한 쌍의 대변 $AB$, $CD$가 평행하고 길이도 같으므로 평행사변형이다. ②는 서로 이웃한 두 변씩 같은 연꼴이 될 수 있다. ③은 사각형의 내각의 합으로 $\\angle D=70^\\circ$이 되어 마주 보는 각이 같지 않다. ④는 대각선 $AC$의 양쪽이 아니라 서로 다른 대각선의 일부를 같다고 한 것이므로 대각선이 서로를 이등분한다고 할 수 없다. ⑤에서 $\\angle A+\\angle B=180^\\circ$, $\\angle B+\\angle C=180^\\circ$이므로 $\\angle A=\\angle C$이고, 내각의 합으로 $\\angle B=\\angle D$이다. 두 쌍의 대각이 각각 같으므로 평행사변형이다.\n따라서 정답은 ①, ⑤이다.",
+    "solution": "평행사변형이 되는 여러 조건을 각 보기에서 정확히 확인한다.\n① 한 쌍의 대변 $AB$, $CD$가 평행하고 길이도 같으므로 평행사변형이다. ②는 서로 이웃한 두 변씩 같은 연꼴이 될 수 있다. ③은 사각형의 내각의 합으로 $\\angle D=70^\\circ$이 되어 마주 보는 각이 같지 않다. ④는 대각선 $AC$의 양쪽이 아니라 서로 다른 대각선의 일부를 같다고 한 것이므로 대각선이 서로를 이등분한다고 할 수 없다. ⑤에서 $\\angle A+\\angle B=180^\\circ$, $\\angle B+\\angle C=180^\\circ$이므로 $\\angle A=\\angle C$이고, 내각의 합으로 $\\angle B=\\angle D$이다. 두 쌍의 대각이 각각 같으므로 평행사변형이다.\n따라서 정답은 ①, ⑤이다.",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",
     "subUnit": "사각형의 성질",
     "subUnitConfidence": "candidate_evidence",
@@ -779,7 +779,7 @@ window.questionBank=[
     "content": "[서술형1] 이등변삼각형은 두 밑각의 크기는 같다. 그 이유를 설명하시오.(8점)\n(풀이) (1) 조건에 맞는 이등변삼각형 $ABC$를 그리고, 꼭지각의 이등분선을 그어 밑변과 만나는 점을 $D$라 하자.(2점)\n(2) 그 이유를 설명하시오.(6점)",
     "choices": [],
     "answer": "(1) $AB=AC$인 삼각형 $ABC$를 그리고 $\\angle A$의 이등분선 $AD$를 긋는다. $D$는 $BC$ 위에 놓고 $AB,AC$에 같은 눈금, $\\angle BAD,\\angle CAD$에 같은 각 표시를 한다. (2) $AB=AC$, $AD$ 공통, $\\angle BAD=\\angle CAD$이므로 $\\triangle ABD\\equiv\\triangle ACD$ (SAS). 따라서 대응각 $\\angle B=\\angle C$이다.",
-    "solution": "[키포인트] 꼭지각의 이등분선으로 두 삼각형을 만들고 SAS 합동을 증명한다.\n(1) $AB=AC$인 삼각형 $ABC$를 그리고, $\\angle A$의 이등분선 $AD$를 그어 $BC$와 만나게 한다. (2) $AB=AC$이고, $AD$는 공통인 변이다. 또한 $AD$가 $\\angle A$의 이등분선이므로 $\\angle BAD=\\angle CAD$이다. 따라서 두 변과 그 끼인각이 각각 같으므로 $\\triangle ABD\\cong\\triangle ACD$이다. 합동인 두 삼각형의 대응각은 같으므로 $\\angle ABD=\\angle ACD$, 즉 $\\angle B=\\angle C$이다.\n따라서 두 밑각의 크기는 같다.",
+    "solution": "꼭지각의 이등분선으로 두 삼각형을 만들고 SAS 합동을 증명한다.\n(1) $AB=AC$인 삼각형 $ABC$를 그리고, $\\angle A$의 이등분선 $AD$를 그어 $BC$와 만나게 한다. (2) $AB=AC$이고, $AD$는 공통인 변이다. 또한 $AD$가 $\\angle A$의 이등분선이므로 $\\angle BAD=\\angle CAD$이다. 따라서 두 변과 그 끼인각이 각각 같으므로 $\\triangle ABD\\cong\\triangle ACD$이다. 합동인 두 삼각형의 대응각은 같으므로 $\\angle ABD=\\angle ACD$, 즉 $\\angle B=\\angle C$이다.\n따라서 두 밑각의 크기는 같다.",
     "solutionImage": "assets/images/24_신흥중_2학기_중간_중2_수학/q18-solution.svg",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -818,7 +818,7 @@ window.questionBank=[
     "content": "[서술형2] 다음 그림에서 점 $O$가 $\\triangle ABC$의 외심이다. $\\angle B=50^\\circ$일 때, $\\angle AOC$의 크기를 구하시오.(5점)",
     "choices": [],
     "answer": "$100^\\circ$",
-    "solution": "[키포인트] 외심에서 세 꼭짓점까지의 거리가 같아 생기는 두 이등변삼각형을 이용한다.\n$\\angle ABO=x$라 두면 $OA=OB$이므로 $\\angle OAB=x$이고 $\\angle AOB=180^\\circ-2x$이다. 한편 $\\angle OBC=50^\\circ-x$이고 $OB=OC$이므로 $\\angle BCO=50^\\circ-x$이다. 따라서 $\\angle BOC=180^\\circ-2(50^\\circ-x)=80^\\circ+2x$이다. 점 $O$ 둘레의 각의 합은 $360^\\circ$이므로 $\\angle AOC=360^\\circ-(180^\\circ-2x)-(80^\\circ+2x)=100^\\circ$이다.\n따라서 구하는 각의 크기는 $100^\\circ$이다.",
+    "solution": "외심에서 세 꼭짓점까지의 거리가 같아 생기는 두 이등변삼각형을 이용한다.\n$\\angle ABO=x$라 두면 $OA=OB$이므로 $\\angle OAB=x$이고 $\\angle AOB=180^\\circ-2x$이다. 한편 $\\angle OBC=50^\\circ-x$이고 $OB=OC$이므로 $\\angle BCO=50^\\circ-x$이다. 따라서 $\\angle BOC=180^\\circ-2(50^\\circ-x)=80^\\circ+2x$이다. 점 $O$ 둘레의 각의 합은 $360^\\circ$이므로 $\\angle AOC=360^\\circ-(180^\\circ-2x)-(80^\\circ+2x)=100^\\circ$이다.\n따라서 구하는 각의 크기는 $100^\\circ$이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q19.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -858,7 +858,7 @@ window.questionBank=[
     "content": "[서술형3] 그림에서 점 $I$가 $\\triangle ABC$의 내심일 때, $\\angle C$의 크기를 구하시오.(8점)",
     "choices": [],
     "answer": "$40^\\circ$",
-    "solution": "[키포인트] 내심에서 각의 이등분선으로 나뉜 반각을 문자로 두고 두 삼각형의 내각의 합을 이용한다.\n삼각형 $ABD$에서 $\\angle ABD=2a$, $\\angle BAD=b$이므로 $2a+b+70^\\circ=180^\\circ$, 즉 $2a+b=110^\\circ$이다. 삼각형 $ABE$에서 $\\angle ABE=a$, $\\angle BAE=2b$이므로 $a+2b+80^\\circ=180^\\circ$, 즉 $a+2b=100^\\circ$이다. 두 식을 풀면 $a=40^\\circ$, $b=30^\\circ$이다. 따라서 $\\angle A=60^\\circ$, $\\angle B=80^\\circ$이고 $\\angle C=180^\\circ-60^\\circ-80^\\circ=40^\\circ$이다.\n따라서 구하는 각의 크기는 $40^\\circ$이다.",
+    "solution": "내심에서 각의 이등분선으로 나뉜 반각을 문자로 두고 두 삼각형의 내각의 합을 이용한다.\n삼각형 $ABD$에서 $\\angle ABD=2a$, $\\angle BAD=b$이므로 $2a+b+70^\\circ=180^\\circ$, 즉 $2a+b=110^\\circ$이다. 삼각형 $ABE$에서 $\\angle ABE=a$, $\\angle BAE=2b$이므로 $a+2b+80^\\circ=180^\\circ$, 즉 $a+2b=100^\\circ$이다. 두 식을 풀면 $a=40^\\circ$, $b=30^\\circ$이다. 따라서 $\\angle A=60^\\circ$, $\\angle B=80^\\circ$이고 $\\angle C=180^\\circ-60^\\circ-80^\\circ=40^\\circ$이다.\n따라서 구하는 각의 크기는 $40^\\circ$이다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q20.png",
     "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
     "subUnit": "삼각형의 성질",
@@ -900,7 +900,7 @@ window.questionBank=[
     "content": "[서술형4] 평행사변형은 두 쌍의 대변의 길이가 각각 같다. 그 이유를 설명하시오.(7점)",
     "choices": [],
     "answer": "대각선 $AC$를 긋는다. $AB\\parallel CD$에서 $\\angle BAC=\\angle DCA$, $BC\\parallel AD$에서 $\\angle BCA=\\angle DAC$이고 $AC$는 공통이다. 따라서 $\\triangle ABC\\equiv\\triangle CDA$ (ASA)이므로 대응변 $AB=CD$, $BC=AD$이다.",
-    "solution": "[키포인트] 평행사변형에 대각선을 그어 두 삼각형의 ASA 합동을 증명한다.\n$AB\\parallel CD$이므로 엇각 $\\angle BAC=\\angle DCA$이다. 또한 $BC\\parallel AD$이므로 엇각 $\\angle BCA=\\angle DAC$이다. 두 삼각형에서 $AC$는 공통인 변이므로 두 각과 그 사이의 변이 각각 같아 $\\triangle ABC\\cong\\triangle CDA$이다. 따라서 대응변의 길이가 같아 $AB=CD$, $BC=AD$이다.\n따라서 평행사변형의 두 쌍의 대변의 길이는 각각 같다.",
+    "solution": "평행사변형에 대각선을 그어 두 삼각형의 ASA 합동을 증명한다.\n$AB\\parallel CD$이므로 엇각 $\\angle BAC=\\angle DCA$이다. 또한 $BC\\parallel AD$이므로 엇각 $\\angle BCA=\\angle DAC$이다. 두 삼각형에서 $AC$는 공통인 변이므로 두 각과 그 사이의 변이 각각 같아 $\\triangle ABC\\cong\\triangle CDA$이다. 따라서 대응변의 길이가 같아 $AB=CD$, $BC=AD$이다.\n따라서 평행사변형의 두 쌍의 대변의 길이는 각각 같다.",
     "image": "assets/images/24_신흥중_2학기_중간_중2_수학/q21.png",
     "solutionImage": "assets/images/24_신흥중_2학기_중간_중2_수학/q21-solution.svg",
     "subUnitKey": "M2-05-QUADRILATERAL_PROPERTIES",

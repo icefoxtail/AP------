@@ -27,7 +27,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "solution": "[키포인트] 제곱근의 뜻을 보기마다 확인한다.\n① $\\sqrt{25}=5$이므로 거짓이다.\n② $3$의 제곱근은 $\\pm\\sqrt{3}$이므로 거짓이다.\n③ $0$의 제곱근은 $0$ 하나이므로 거짓이다.\n④ 음수 $-4$의 제곱근은 실수 범위에서 없으므로 거짓이다.\n⑤ $3$의 제곱근은 $\\pm\\sqrt{3}$이므로 참이다.\n따라서 정답은 ⑤이다.",
+    "solution": "제곱근의 뜻을 보기마다 확인한다.\n① $\\sqrt{25}=5$이므로 거짓이다.\n② $3$의 제곱근은 $\\pm\\sqrt{3}$이므로 거짓이다.\n③ $0$의 제곱근은 $0$ 하나이므로 거짓이다.\n④ 음수 $-4$의 제곱근은 실수 범위에서 없으므로 거짓이다.\n⑤ $3$의 제곱근은 $\\pm\\sqrt{3}$이므로 참이다.\n따라서 정답은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -61,7 +61,7 @@ window.questionBank = [
       "조건해석"
     ],
     "wide": false,
-    "solution": "[키포인트] 먼저 $\\sqrt{16}$의 값을 구한 뒤 그 수의 제곱근을 찾는다.\n$\\sqrt{16}=4$이다.\n$4$의 제곱근은 제곱하여 $4$가 되는 두 수이므로 $\\pm2$이다.\n따라서 정답은 ②이다.",
+    "solution": "먼저 $\\sqrt{16}$의 값을 구한 뒤 그 수의 제곱근을 찾는다.\n$\\sqrt{16}=4$이다.\n$4$의 제곱근은 제곱하여 $4$가 되는 두 수이므로 $\\pm2$이다.\n따라서 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -98,7 +98,7 @@ window.questionBank = [
       "상급"
     ],
     "wide": false,
-    "solution": "[키포인트] 근호 안의 수가 완전제곱수가 되도록 부족한 소인수를 채운다.\n$50=2\\times5^2$이므로 $\\sqrt{50x}$가 자연수가 되게 하는 가장 작은 자연수는 $x=2$이다.\n또 $45=3^2\\times5$이므로 $\\sqrt{45y}$가 자연수가 되게 하는 가장 작은 자연수는 $y=5$이다.\n따라서 $x+y$의 최솟값은\n$2+5=7$이다.\n정답은 ②이다.",
+    "solution": "근호 안의 수가 완전제곱수가 되도록 부족한 소인수를 채운다.\n$50=2\\times5^2$이므로 $\\sqrt{50x}$가 자연수가 되게 하는 가장 작은 자연수는 $x=2$이다.\n또 $45=3^2\\times5$이므로 $\\sqrt{45y}$가 자연수가 되게 하는 가장 작은 자연수는 $y=5$이다.\n따라서 $x+y$의 최솟값은\n$2+5=7$이다.\n정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -132,7 +132,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "solution": "[키포인트] 양수의 대소는 제곱값이나 간단한 근삿값으로 비교한다.\n① $4=\\sqrt{16}>\\sqrt{10}$이므로 거짓이다.\n② $\\dfrac12=\\sqrt{\\dfrac14}<\\sqrt{\\dfrac12}$이므로 거짓이다.\n③ $\\sqrt5<3$이므로 $2+\\sqrt5<5$라서 거짓이다.\n④ $-3<-\\sqrt3$이므로 거짓이다.\n⑤ $\\sqrt3<2$이므로 $5-\\sqrt3>3$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "양수의 대소는 제곱값이나 간단한 근삿값으로 비교한다.\n① $4=\\sqrt{16}>\\sqrt{10}$이므로 거짓이다.\n② $\\dfrac12=\\sqrt{\\dfrac14}<\\sqrt{\\dfrac12}$이므로 거짓이다.\n③ $\\sqrt5<3$이므로 $2+\\sqrt5<5$라서 거짓이다.\n④ $-3<-\\sqrt3$이므로 거짓이다.\n⑤ $\\sqrt3<2$이므로 $5-\\sqrt3>3$이다.\n따라서 정답은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -169,7 +169,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] $90-n$이 $0$ 이상의 완전제곱수가 되어야 한다.\n$\\sqrt{90-n}=k$라 하면 $k$는 $0$ 이상의 정수이고\n$90-n=k^2$이다.\n$n$이 자연수이므로 $k^2<90$이고, 가능한 $k$는\n$0,1,2,\\ldots,9$이다.\n각 $k$마다 $n=90-k^2$가 자연수로 하나씩 정해지므로 가능한 $n$은 모두 $10$개이다.\n따라서 정답은 ③이다.",
+    "solution": "$90-n$이 $0$ 이상의 완전제곱수가 되어야 한다.\n$\\sqrt{90-n}=k$라 하면 $k$는 $0$ 이상의 정수이고\n$90-n=k^2$이다.\n$n$이 자연수이므로 $k^2<90$이고, 가능한 $k$는\n$0,1,2,\\ldots,9$이다.\n각 $k$마다 $n=90-k^2$가 자연수로 하나씩 정해지므로 가능한 $n$은 모두 $10$개이다.\n따라서 정답은 ③이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -206,7 +206,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 유리수로 나타낼 수 있는지 하나씩 판별한다.\n$\\sqrt{49}=7$은 유리수이다.\n$0.4\\dot1$은 순환소수이므로 유리수이다.\n$-\\sqrt{21}$은 무리수이다.\n$\\sqrt{(-3.14)^2}=3.14$는 유리수이다.\n$\\sqrt2+3$은 무리수이고, $\\pi$도 무리수이다.\n따라서 무리수는 $3$개이므로 정답은 ③이다.",
+    "solution": "유리수로 나타낼 수 있는지 하나씩 판별한다.\n$\\sqrt{49}=7$은 유리수이다.\n$0.4\\dot1$은 순환소수이므로 유리수이다.\n$-\\sqrt{21}$은 무리수이다.\n$\\sqrt{(-3.14)^2}=3.14$는 유리수이다.\n$\\sqrt2+3$은 무리수이고, $\\pi$도 무리수이다.\n따라서 무리수는 $3$개이므로 정답은 ③이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -241,7 +241,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "solution": "[키포인트] 표에서 제곱값이 $5$, $6$을 사이에 두는 구간을 찾는다.\n$2.2^2=4.84<5<5.29=2.3^2$이므로\n$2.2<\\sqrt5<2.3$이다.\n따라서 $\\sqrt5$의 소수점 첫째 자리 숫자는 $a=2$이다.\n또 $2.4^2=5.76<6<6.25=2.5^2$이므로\n$2.4<\\sqrt6<2.5$이고 $b=4$이다.\n따라서 $a+b=2+4=6$이므로 정답은 ②이다.",
+    "solution": "표에서 제곱값이 $5$, $6$을 사이에 두는 구간을 찾는다.\n$2.2^2=4.84<5<5.29=2.3^2$이므로\n$2.2<\\sqrt5<2.3$이다.\n따라서 $\\sqrt5$의 소수점 첫째 자리 숫자는 $a=2$이다.\n또 $2.4^2=5.76<6<6.25=2.5^2$이므로\n$2.4<\\sqrt6<2.5$이고 $b=4$이다.\n따라서 $a+b=2+4=6$이므로 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -278,7 +278,7 @@ window.questionBank = [
       "참거짓"
     ],
     "wide": false,
-    "solution": "[키포인트] 유리수와 무리수의 성질을 보기마다 확인한다.\n① 무한소수 중 순환소수는 유리수이므로 거짓이다.\n② $0$의 제곱근은 하나이고 음수는 실수인 제곱근이 없으므로 거짓이다.\n③ 정수가 아닌 유리수도 있으므로 거짓이다.\n④ $0$은 유리수이므로 거짓이다.\n⑤ 유리수와 무리수의 합이 유리수라면 두 유리수의 차가 무리수가 되어 모순이므로 항상 무리수이다.\n따라서 정답은 ⑤이다.",
+    "solution": "유리수와 무리수의 성질을 보기마다 확인한다.\n① 무한소수 중 순환소수는 유리수이므로 거짓이다.\n② $0$의 제곱근은 하나이고 음수는 실수인 제곱근이 없으므로 거짓이다.\n③ 정수가 아닌 유리수도 있으므로 거짓이다.\n④ $0$은 유리수이므로 거짓이다.\n⑤ 유리수와 무리수의 합이 유리수라면 두 유리수의 차가 무리수가 되어 모순이므로 항상 무리수이다.\n따라서 정답은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -319,7 +319,7 @@ window.questionBank = [
       "수직선"
     ],
     "wide": false,
-    "solution": "[키포인트] 두 번의 직각삼각형에서 피타고라스 정리를 이용한다.\n한 변의 길이가 $1$인 정사각형의 대각선이므로\n$OA=\\sqrt{1^2+1^2}=\\sqrt2$이다.\n따라서 원의 반지름 $OP=OA=\\sqrt2$이다.\n직각삼각형 $OBP$에서 $BP=1$이므로\n$OB=\\sqrt{OP^2+BP^2}=\\sqrt{2+1}=\\sqrt3$이다.\n$OB=OQ$이고 $Q$는 수직선의 양의 방향에 있으므로 $Q$가 나타내는 수는 $\\sqrt3$이다.\n따라서 정답은 ②이다.",
+    "solution": "두 번의 직각삼각형에서 피타고라스 정리를 이용한다.\n한 변의 길이가 $1$인 정사각형의 대각선이므로\n$OA=\\sqrt{1^2+1^2}=\\sqrt2$이다.\n따라서 원의 반지름 $OP=OA=\\sqrt2$이다.\n직각삼각형 $OBP$에서 $BP=1$이므로\n$OB=\\sqrt{OP^2+BP^2}=\\sqrt{2+1}=\\sqrt3$이다.\n$OB=OQ$이고 $Q$는 수직선의 양의 방향에 있으므로 $Q$가 나타내는 수는 $\\sqrt3$이다.\n따라서 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -353,7 +353,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 근호의 곱셈·나눗셈과 동류근호 계산을 확인한다.\n① $\\sqrt8\\div\\sqrt2=\\sqrt4=2$이다.\n② $\\sqrt5\\times\\sqrt2=\\sqrt{10}$이다.\n③ $\\sqrt{(-5)^2}=|-5|=5$이다.\n④ $\\sqrt3+\\sqrt3=2\\sqrt3$이다.\n⑤ $2\\sqrt2-\\sqrt2=\\sqrt2$이다.\n따라서 옳은 것은 ⑤이다.",
+    "solution": "근호의 곱셈·나눗셈과 동류근호 계산을 확인한다.\n① $\\sqrt8\\div\\sqrt2=\\sqrt4=2$이다.\n② $\\sqrt5\\times\\sqrt2=\\sqrt{10}$이다.\n③ $\\sqrt{(-5)^2}=|-5|=5$이다.\n④ $\\sqrt3+\\sqrt3=2\\sqrt3$이다.\n⑤ $2\\sqrt2-\\sqrt2=\\sqrt2$이다.\n따라서 옳은 것은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -387,7 +387,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 각 항을 $\\sqrt6$의 배수로 만든다.\n$3\\sqrt{24}=3\\times2\\sqrt6=6\\sqrt6$이다.\n또\n$\\dfrac{2\\sqrt3}{\\sqrt2}=\\dfrac{2\\sqrt6}{2}=\\sqrt6$이다.\n따라서\n$3\\sqrt{24}-\\dfrac{2\\sqrt3}{\\sqrt2}=6\\sqrt6-\\sqrt6=5\\sqrt6$이다.\n그러므로 $a=5$이고 정답은 ①이다.",
+    "solution": "각 항을 $\\sqrt6$의 배수로 만든다.\n$3\\sqrt{24}=3\\times2\\sqrt6=6\\sqrt6$이다.\n또\n$\\dfrac{2\\sqrt3}{\\sqrt2}=\\dfrac{2\\sqrt6}{2}=\\sqrt6$이다.\n따라서\n$3\\sqrt{24}-\\dfrac{2\\sqrt3}{\\sqrt2}=6\\sqrt6-\\sqrt6=5\\sqrt6$이다.\n그러므로 $a=5$이고 정답은 ①이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -421,7 +421,7 @@ window.questionBank = [
       "조건해석"
     ],
     "wide": false,
-    "solution": "[키포인트] 각 보기를 같은 정도의 근삿값으로 비교한다.\n$\\sqrt2\\approx1.414$, $\\sqrt3\\approx1.732$, $\\sqrt6\\approx2.449$, $\\sqrt7\\approx2.646$을 이용하면\n① $\\sqrt{18}=3\\sqrt2\\approx4.242$,\n② $\\dfrac{8-\\sqrt6}{\\sqrt2}=4\\sqrt2-\\sqrt3\\approx3.924$,\n③ $\\sqrt3+\\sqrt8=\\sqrt3+2\\sqrt2\\approx4.560$,\n④ $\\dfrac{6+\\sqrt6}{\\sqrt3}=2\\sqrt3+\\sqrt2\\approx4.878$,\n⑤ $2\\sqrt7-\\sqrt2\\approx3.878$이다.\n가장 작은 것은 ⑤이므로 정답은 ⑤이다.",
+    "solution": "각 보기를 같은 정도의 근삿값으로 비교한다.\n$\\sqrt2\\approx1.414$, $\\sqrt3\\approx1.732$, $\\sqrt6\\approx2.449$, $\\sqrt7\\approx2.646$을 이용하면\n① $\\sqrt{18}=3\\sqrt2\\approx4.242$,\n② $\\dfrac{8-\\sqrt6}{\\sqrt2}=4\\sqrt2-\\sqrt3\\approx3.924$,\n③ $\\sqrt3+\\sqrt8=\\sqrt3+2\\sqrt2\\approx4.560$,\n④ $\\dfrac{6+\\sqrt6}{\\sqrt3}=2\\sqrt3+\\sqrt2\\approx4.878$,\n⑤ $2\\sqrt7-\\sqrt2\\approx3.878$이다.\n가장 작은 것은 ⑤이므로 정답은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -457,7 +457,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 넓이에서 각 정사각형의 한 변을 구한 뒤, 맞닿은 변은 둘레에서 두 번 빼 준다.\n$A,B,C,D$의 넓이는 차례로 $8,4,2,1$이므로 한 변의 길이는\n$2\\sqrt2,\\ 2,\\ \\sqrt2,\\ 1$이다.\n네 정사각형의 둘레를 따로 더하면\n$4(2\\sqrt2+2+\\sqrt2+1)=12\\sqrt2+12$이다.\n서로 맞닿은 변의 길이의 합은\n$2+\\sqrt2+1=3+\\sqrt2$이고, 이 부분은 두 번씩 더해졌으므로\n$2(3+\\sqrt2)$를 뺀다.\n따라서 전체 둘레는\n$12\\sqrt2+12-(6+2\\sqrt2)=10\\sqrt2+6$이다.\n정답은 ④이다.",
+    "solution": "넓이에서 각 정사각형의 한 변을 구한 뒤, 맞닿은 변은 둘레에서 두 번 빼 준다.\n$A,B,C,D$의 넓이는 차례로 $8,4,2,1$이므로 한 변의 길이는\n$2\\sqrt2,\\ 2,\\ \\sqrt2,\\ 1$이다.\n네 정사각형의 둘레를 따로 더하면\n$4(2\\sqrt2+2+\\sqrt2+1)=12\\sqrt2+12$이다.\n서로 맞닿은 변의 길이의 합은\n$2+\\sqrt2+1=3+\\sqrt2$이고, 이 부분은 두 번씩 더해졌으므로\n$2(3+\\sqrt2)$를 뺀다.\n따라서 전체 둘레는\n$12\\sqrt2+12-(6+2\\sqrt2)=10\\sqrt2+6$이다.\n정답은 ④이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -495,7 +495,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "solution": "[키포인트] 곱셈공식대로 직접 전개해 확인한다.\n① $(a+b)^2=a^2+2ab+b^2$이다.\n② $(a+5)(a-5)=a^2-25$이다.\n③ $(a-3)^2=a^2-6a+9$로 주어진 식과 같다.\n④ $(a+3)(a-5)=a^2-2a-15$이다.\n⑤ $(2a+1)(2a-3)=4a^2-4a-3$이다.\n따라서 정답은 ③이다.",
+    "solution": "곱셈공식대로 직접 전개해 확인한다.\n① $(a+b)^2=a^2+2ab+b^2$이다.\n② $(a+5)(a-5)=a^2-25$이다.\n③ $(a-3)^2=a^2-6a+9$로 주어진 식과 같다.\n④ $(a+3)(a-5)=a^2-2a-15$이다.\n⑤ $(2a+1)(2a-3)=4a^2-4a-3$이다.\n따라서 정답은 ③이다.",
     "level": "중",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
@@ -534,7 +534,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 두 합동인 사다리꼴을 붙이면 가로와 세로를 바로 읽을 수 있는 직사각형이 된다.\n직사각형의 가로는 두 밑변의 합인 $a+b$이고,\n세로는 사다리꼴의 높이인 $a-b$이다.\n따라서 넓이는\n$(a+b)(a-b)=a^2-b^2$이다.\n정답은 ③이다.",
+    "solution": "두 합동인 사다리꼴을 붙이면 가로와 세로를 바로 읽을 수 있는 직사각형이 된다.\n직사각형의 가로는 두 밑변의 합인 $a+b$이고,\n세로는 사다리꼴의 높이인 $a-b$이다.\n따라서 넓이는\n$(a+b)(a-b)=a^2-b^2$이다.\n정답은 ③이다.",
     "level": "중",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
@@ -571,7 +571,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 두 정사각형의 넓이의 합은 $x^2+y^2$이다.\n$(x+y)^2=x^2+2xy+y^2$이므로\n$x^2+y^2=(x+y)^2-2xy$이다.\n주어진 값을 대입하면\n$x^2+y^2=8^2-2\\times14=64-28=36$이다.\n따라서 정답은 ①이다.",
+    "solution": "두 정사각형의 넓이의 합은 $x^2+y^2$이다.\n$(x+y)^2=x^2+2xy+y^2$이므로\n$x^2+y^2=(x+y)^2-2xy$이다.\n주어진 값을 대입하면\n$x^2+y^2=8^2-2\\times14=64-28=36$이다.\n따라서 정답은 ①이다.",
     "level": "중",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
@@ -611,7 +611,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 분모의 켤레식을 곱해 유리화한다.\n$\\dfrac{3+\\sqrt6}{3-\\sqrt6}\n=\\dfrac{(3+\\sqrt6)^2}{3^2-(\\sqrt6)^2}$이다.\n분자는 $9+6\\sqrt6+6=15+6\\sqrt6$, 분모는 $9-6=3$이므로\n$\\dfrac{15+6\\sqrt6}{3}=5+2\\sqrt6$이다.\n따라서 $a=5$, $b=2$이고\n$a+b=7$이다.\n정답은 ③이다.",
+    "solution": "분모의 켤레식을 곱해 유리화한다.\n$\\dfrac{3+\\sqrt6}{3-\\sqrt6}\n=\\dfrac{(3+\\sqrt6)^2}{3^2-(\\sqrt6)^2}$이다.\n분자는 $9+6\\sqrt6+6=15+6\\sqrt6$, 분모는 $9-6=3$이므로\n$\\dfrac{15+6\\sqrt6}{3}=5+2\\sqrt6$이다.\n따라서 $a=5$, $b=2$이고\n$a+b=7$이다.\n정답은 ③이다.",
     "level": "중",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
@@ -645,7 +645,7 @@ window.questionBank = [
       "조건해석"
     ],
     "wide": false,
-    "solution": "[키포인트] 두 식을 각각 인수분해하여 공통인수를 찾는다.\n$9x^2-1=(3x-1)(3x+1)$이다.\n또\n$3x(x+2)-(x+2)=(x+2)(3x-1)$이다.\n두 식에 공통으로 들어 있는 인수는 $3x-1$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "두 식을 각각 인수분해하여 공통인수를 찾는다.\n$9x^2-1=(3x-1)(3x+1)$이다.\n또\n$3x(x+2)-(x+2)=(x+2)(3x-1)$이다.\n두 식에 공통으로 들어 있는 인수는 $3x-1$이다.\n따라서 정답은 ⑤이다.",
     "level": "중",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
@@ -679,7 +679,7 @@ window.questionBank = [
       "개념"
     ],
     "wide": false,
-    "solution": "[키포인트] $3x^2+x-10$에서 곱이 $-30$, 합이 $1$이 되는 두 수 $6,-5$를 이용한다.\n$3x^2+x-10\n=3x^2+6x-5x-10$이다.\n$=3x(x+2)-5(x+2)$\n$=(x+2)(3x-5)$이다.\n따라서 정답은 ②이다.",
+    "solution": "$3x^2+x-10$에서 곱이 $-30$, 합이 $1$이 되는 두 수 $6,-5$를 이용한다.\n$3x^2+x-10\n=3x^2+6x-5x-10$이다.\n$=3x(x+2)-5(x+2)$\n$=(x+2)(3x-5)$이다.\n따라서 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
@@ -713,7 +713,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] 각 이차식의 앞 두 항으로 완전제곱식의 상수항을 정한다.\n$x^2-12x+a=(x-6)^2$이 되려면 $a=36$이다.\n또\n$4x^2+12x+b=(2x+3)^2$이 되려면 $b=9$이다.\n따라서 $a+b=36+9=45$이므로 정답은 ②이다.",
+    "solution": "각 이차식의 앞 두 항으로 완전제곱식의 상수항을 정한다.\n$x^2-12x+a=(x-6)^2$이 되려면 $a=36$이다.\n또\n$4x^2+12x+b=(2x+3)^2$이 되려면 $b=9$이다.\n따라서 $a+b=36+9=45$이므로 정답은 ②이다.",
     "level": "중",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
@@ -749,7 +749,7 @@ window.questionBank = [
     "content": "다음 그림은 한 눈금의 길이가 $1$인 모눈종이에 두 선분 $AB$와 $CD$를 그린 후, $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다. 물음에 답하시오.\n\n(1) $\\overline{AB}, \\overline{CD}$의 길이를 각각 구하시오.\n(2) 점 $P, Q$가 나타내는 수를 각각 구하시오.\n(3) (2)를 이용하여 $\\overline{PQ}$의 길이를 구하는 식을 세우고, $\\overline{PQ}$의 길이를 구하시오.\n<img src=\"assets/images/21_금당중_1학기_중간_중3_기출/q21-problem-v2.svg\" alt=\"모눈 한 칸의 길이는 1이다. 수직선에서 A는 −5, C는 1이다. B는 A에서 오른쪽으로 4칸, 위로 2칸인 점이고 D는 C에서 오른쪽으로 2칸, 위로 1칸인 점이다. 파란 원호는 A를 중심으로 AB를 반지름으로 하여 A의 오른쪽에서 수직선과 만나 P를 정한다. 초록 원호는 C를 중심으로 CD를 반지름으로 하여 C의 오른쪽에서 수직선과 만나 Q를 정한다.\">",
     "choices": [],
     "answer": "(1) $\\overline{AB}=2\\sqrt{5}$, $\\overline{CD}=\\sqrt{5}$ (2) $P: -5+2\\sqrt{5}$, $Q: 1+\\sqrt{5}$ (3) $PQ=(1+\\sqrt5)-(-5+2\\sqrt5)=6-\\sqrt5$",
-    "solution": "[키포인트] 모눈의 가로·세로 변화량으로 두 선분의 길이를 구하고, 그 길이를 수직선의 이동량으로 사용한다.\n(1) $A$에서 $B$까지 가로로 $4$, 세로로 $2$만큼 차이가 나므로\n$AB=\\sqrt{4^2+2^2}=\\sqrt{20}=2\\sqrt5$이다.\n$C$에서 $D$까지는 가로로 $2$, 세로로 $1$만큼 차이가 나므로\n$CD=\\sqrt{2^2+1^2}=\\sqrt5$이다.\n\n(2) 점 $A$가 나타내는 수는 $-5$이고 $AP=AB=2\\sqrt5$이므로\n$P=-5+2\\sqrt5$이다.\n점 $C$가 나타내는 수는 $1$이고 $CQ=CD=\\sqrt5$이므로\n$Q=1+\\sqrt5$이다.\n\n(3) $P<Q$이므로\n$PQ=Q-P$이다.\n$PQ=(1+\\sqrt5)-(-5+2\\sqrt5)\n=6-\\sqrt5$이다.",
+    "solution": "모눈의 가로·세로 변화량으로 두 선분의 길이를 구하고, 그 길이를 수직선의 이동량으로 사용한다.\n(1) $A$에서 $B$까지 가로로 $4$, 세로로 $2$만큼 차이가 나므로\n$AB=\\sqrt{4^2+2^2}=\\sqrt{20}=2\\sqrt5$이다.\n$C$에서 $D$까지는 가로로 $2$, 세로로 $1$만큼 차이가 나므로\n$CD=\\sqrt{2^2+1^2}=\\sqrt5$이다.\n(2) 점 $A$가 나타내는 수는 $-5$이고 $AP=AB=2\\sqrt5$이므로\n$P=-5+2\\sqrt5$이다.\n점 $C$가 나타내는 수는 $1$이고 $CQ=CD=\\sqrt5$이므로\n$Q=1+\\sqrt5$이다.\n(3) $P<Q$이므로\n$PQ=Q-P$이다.\n$PQ=(1+\\sqrt5)-(-5+2\\sqrt5)\n=6-\\sqrt5$이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -778,7 +778,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "[키포인트] $x=2+\\sqrt3$을 식에 직접 대입하여 정리한다.\n$x^2=(2+\\sqrt3)^2=7+4\\sqrt3$이고\n$4x=8+4\\sqrt3$이다.\n따라서\n$x^2-4x-5\n=(7+4\\sqrt3)-(8+4\\sqrt3)-5\n=-6$이다.",
+    "solution": "$x=2+\\sqrt3$을 식에 직접 대입하여 정리한다.\n$x^2=(2+\\sqrt3)^2=7+4\\sqrt3$이고\n$4x=8+4\\sqrt3$이다.\n따라서\n$x^2-4x-5\n=(7+4\\sqrt3)-(8+4\\sqrt3)-5\n=-6$이다.",
     "level": "중",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
@@ -808,7 +808,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "solution": "[키포인트] 제곱근표에서 대응하는 값을 읽고, 소수점 이동은 제곱근의 성질로 처리한다.\n(1) 표에서 $5.53$에 대응하는 값은 $2.352$이므로\n$\\sqrt{5.53}\\approx2.352$이다.\n\n(2) $0.553=\\dfrac{55.3}{100}$이므로\n$\\sqrt{0.553}=\\dfrac{\\sqrt{55.3}}{10}$이다.\n표에서 $\\sqrt{55.3}\\approx7.436$이므로\n$\\sqrt{0.553}\\approx0.7436$이다.",
+    "solution": "제곱근표에서 대응하는 값을 읽고, 소수점 이동은 제곱근의 성질로 처리한다.\n(1) 표에서 $5.53$에 대응하는 값은 $2.352$이므로\n$\\sqrt{5.53}\\approx2.352$이다.\n(2) $0.553=\\dfrac{55.3}{100}$이므로\n$\\sqrt{0.553}=\\dfrac{\\sqrt{55.3}}{10}$이다.\n표에서 $\\sqrt{55.3}\\approx7.436$이므로\n$\\sqrt{0.553}\\approx0.7436$이다.",
     "level": "중",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",

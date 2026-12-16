@@ -77,7 +77,7 @@ window.questionBank = [
       "이차방정식",
       "이차방정식 인수분해"
     ],
-    "solution": "[키포인트] 인수분해하여 두 근을 구한다.\n\n$5x^2-39x-54=(5x+6)(x-9)=0$\n$5x+6=0$ 또는 $x-9=0$\n$x=-\\frac65$ 또는 $x=9$\n정답 ③.",
+    "solution": "인수분해하여 두 근을 구한다.\n$5x^2-39x-54=(5x+6)(x-9)=0$\n$5x+6=0$ 또는 $x-9=0$\n$x=-\\frac65$ 또는 $x=9$\n정답 ③.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -125,7 +125,7 @@ window.questionBank = [
       "이차방정식",
       "중근에서 계수"
     ],
-    "solution": "[키포인트] 중근이 $6$이면 $(x-6)^2=0$과 같다.\n\n$x^2+mx+n=(x-6)^2=x^2-12x+36$\n$m=-12,\\ n=36$\n$n-m=36-(-12)=48$\n정답 ⑤.",
+    "solution": "중근이 $6$이면 $(x-6)^2=0$과 같다.\n$x^2+mx+n=(x-6)^2=x^2-12x+36$\n$m=-12,\\ n=36$\n$n-m=36-(-12)=48$\n정답 ⑤.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -221,7 +221,7 @@ window.questionBank = [
       "이차방정식",
       "완전제곱식 만들기"
     ],
-    "solution": "[키포인트] 최고차항의 계수를 $1$로 만들고 완전제곱식을 이용한다.\n\n$\\frac12 x^2+2x-8=0$\n$x^2+4x=16$\n$(x+2)^2=20$\n$a=2,\\ b=20$\n$a+b=22$\n정답 ⑤.",
+    "solution": "최고차항의 계수를 $1$로 만들고 완전제곱식을 이용한다.\n$\\frac12 x^2+2x-8=0$\n$x^2+4x=16$\n$(x+2)^2=20$\n$a=2,\\ b=20$\n$a+b=22$\n정답 ⑤.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -269,7 +269,7 @@ window.questionBank = [
       "이차방정식",
       "유리근 판별"
     ],
-    "solution": "[키포인트] 근의 공식에서 제곱근 안의 수가 제곱수가 되도록 한다.\n\n$x=\\frac{-5\\pm\\sqrt{25-4(k+3)}}{2}=\\frac{-5\\pm\\sqrt{13-4k}}2$\n자연수 $k$에 대하여 $13-4k\\ge0$이므로 $k=1,2,3$.\n$k=1\\Rightarrow 9$, $k=2\\Rightarrow5$, $k=3\\Rightarrow1$.\n제곱수인 경우는 $k=1,3$.\n$1+3=4$\n정답 ④.",
+    "solution": "근의 공식에서 제곱근 안의 수가 제곱수가 되도록 한다.\n$x=\\frac{-5\\pm\\sqrt{25-4(k+3)}}{2}=\\frac{-5\\pm\\sqrt{13-4k}}2$\n자연수 $k$에 대하여 $13-4k\\ge0$이므로 $k=1,2,3$.\n$k=1\\Rightarrow 9$, $k=2\\Rightarrow5$, $k=3\\Rightarrow1$.\n제곱수인 경우는 $k=1,3$.\n$1+3=4$\n정답 ④.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -317,7 +317,7 @@ window.questionBank = [
       "이차방정식",
       "근으로 계수 결정"
     ],
-    "solution": "[키포인트] 두 근이 주어졌을 때 이차식은 최고차항 계수와 인수의 곱으로 쓴다.\n\n$3\\left(x-\\frac23\\right)(x-3)=3x^2-11x+6$\n$p=-11,\\ q=6$\n$p+q=-5$\n정답 ①.",
+    "solution": "두 근이 주어졌을 때 이차식은 최고차항 계수와 인수의 곱으로 쓴다.\n$3\\left(x-\\frac23\\right)(x-3)=3x^2-11x+6$\n$p=-11,\\ q=6$\n$p+q=-5$\n정답 ①.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -365,7 +365,7 @@ window.questionBank = [
       "이차방정식",
       "소수 포함 근의 공식"
     ],
-    "solution": "[키포인트] 분모와 소수를 없앤 뒤 근의 공식을 적용한다.\n\n$\\frac{x(x+7)}5=\\frac25x+\\frac52$\n$2x^2+10x-25=0$\n$x=\\frac{-10\\pm\\sqrt{100+200}}4=\\frac{-5\\pm\\sqrt{75}}2$\n$A=-5,\\ B=75$\n$A+B=70$\n정답 ③.",
+    "solution": "분모와 소수를 없앤 뒤 근의 공식을 적용한다.\n$\\frac{x(x+7)}5=\\frac25x+\\frac52$\n$2x^2+10x-25=0$\n$x=\\frac{-10\\pm\\sqrt{100+200}}4=\\frac{-5\\pm\\sqrt{75}}2$\n$A=-5,\\ B=75$\n$A+B=70$\n정답 ③.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -469,7 +469,7 @@ window.questionBank = [
       "이차함수",
       "이차함수 판별"
     ],
-    "solution": "[키포인트] 이차함수의 식에는 $x^2$항이 남아야 한다.\n\n① $y=2\\pi x^2$\n② $y=(x-5)(x+2)=x^2-3x-10$\n③ $y=(3x)^2+(2x)^2=13x^2$\n④ $y=2[(x+1)+(x-2)]=4x-2$\n⑤ $y=\\frac12x(x+2)$\n④만 일차함수이다.",
+    "solution": "이차함수의 식에는 $x^2$항이 남아야 한다.\n① $y=2\\pi x^2$\n② $y=(x-5)(x+2)=x^2-3x-10$\n③ $y=(3x)^2+(2x)^2=13x^2$\n④ $y=2[(x+1)+(x-2)]=4x-2$\n⑤ $y=\\frac12x(x+2)$\n④만 일차함수이다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -517,7 +517,7 @@ window.questionBank = [
       "이차함수",
       "함숫값 계산"
     ],
-    "solution": "[키포인트] 보기의 $x$값을 대입한다.\n\n$f(x)=4x^2-3x+2$\n$f(-2)=24$, $f(-1)=9$, $f(0)=2$, $f(1)=3$\n$f(2)=16-6+2=12$\n⑤의 값 $8$은 잘못되었다. 정답 ⑤.",
+    "solution": "보기의 $x$값을 대입한다.\n$f(x)=4x^2-3x+2$\n$f(-2)=24$, $f(-1)=9$, $f(0)=2$, $f(1)=3$\n$f(2)=16-6+2=12$\n⑤의 값 $8$은 잘못되었다. 정답 ⑤.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -566,7 +566,7 @@ window.questionBank = [
       "포물선 x축 대칭",
       "문제그림"
     ],
-    "solution": "[키포인트] $x$축 대칭은 모든 $y$값의 부호를 바꾼다.\n\n$y=ax^2$에 $(3,-12)$ 대입:\n$-12=9a\\Rightarrow a=-\\frac43$\n원래 그래프 $y=-\\frac43x^2$의 $x$축 대칭은\n$y=\\frac43x^2$\n정답 ④.",
+    "solution": "$x$축 대칭은 모든 $y$값의 부호를 바꾼다.\n$y=ax^2$에 $(3,-12)$ 대입:\n$-12=9a\\Rightarrow a=-\\frac43$\n원래 그래프 $y=-\\frac43x^2$의 $x$축 대칭은\n$y=\\frac43x^2$\n정답 ④.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -622,7 +622,7 @@ window.questionBank = [
       "문제그림",
       "해설SVG"
     ],
-    "solution": "[키포인트] 정사각형의 가로·세로 변 길이가 같음을 이용한다.\n\n$A=(t,t^2)$, $B=(t,9t^2)$ ($t>0$).\n한 변의 길이는 $s=9t^2-t^2=8t^2$이다.\n$C=(t+s,9t^2)$도 $y=x^2$ 위에 있으므로\n$(t+8t^2)^2=9t^2$\n$(1+8t)^2=9$, $t>0\\Rightarrow 1+8t=3$\n$t=\\frac14$, $s=\\frac12$\n$D=(t+s,t^2)=\\left(\\frac34,\\frac1{16}\\right)$\n정답 ③.",
+    "solution": "정사각형의 가로·세로 변 길이가 같음을 이용한다.\n$A=(t,t^2)$, $B=(t,9t^2)$ ($t>0$).\n한 변의 길이는 $s=9t^2-t^2=8t^2$이다.\n$C=(t+s,9t^2)$도 $y=x^2$ 위에 있으므로\n$(t+8t^2)^2=9t^2$\n$(1+8t)^2=9$, $t>0\\Rightarrow 1+8t=3$\n$t=\\frac14$, $s=\\frac12$\n$D=(t+s,t^2)=\\left(\\frac34,\\frac1{16}\\right)$\n정답 ③.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -728,7 +728,7 @@ window.questionBank = [
       "이차함수",
       "꼭짓점과 직선"
     ],
-    "solution": "[키포인트] 꼭짓점 좌표를 직선의 식에 대입한다.\n\n$y=4(x-2)^2+2a$의 꼭짓점은 $(2,2a)$이다.\n$2a=-2+4a$\n$2a=2\\Rightarrow a=1$\n정답 ①.",
+    "solution": "꼭짓점 좌표를 직선의 식에 대입한다.\n$y=4(x-2)^2+2a$의 꼭짓점은 $(2,2a)$이다.\n$2a=-2+4a$\n$2a=2\\Rightarrow a=1$\n정답 ①.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -780,7 +780,7 @@ window.questionBank = [
       "이차함수",
       "대칭축과 증감"
     ],
-    "solution": "[키포인트] 꼭짓점 기준으로 증가·감소 구간이 갈린다.\n\n$y=-x^2+4x+5=-(x-2)^2+9$\n꼭짓점 $(2,9)$, 대칭축 $x=2$.\n$x<2$에서는 증가, $x>2$에서는 감소한다.\n③은 $x>-2$ 구간 전체에서 감소한다고 하므로 틀리다.\n정답 ③.",
+    "solution": "꼭짓점 기준으로 증가·감소 구간이 갈린다.\n$y=-x^2+4x+5=-(x-2)^2+9$\n꼭짓점 $(2,9)$, 대칭축 $x=2$.\n$x<2$에서는 증가, $x>2$에서는 감소한다.\n③은 $x>-2$ 구간 전체에서 감소한다고 하므로 틀리다.\n정답 ③.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -832,7 +832,7 @@ window.questionBank = [
       "이차함수",
       "포물선 평행이동"
     ],
-    "solution": "[키포인트] 오른쪽 $1$ 이동이면 $x\\mapsto x-1$, 위로 $1$ 이동이면 $+1$이다.\n\n$f(x)=-\\frac13x^2+2x-1$\n$g(x)=f(x-1)+1$\n$k=g(1)=f(0)+1=-1+1=0$\n정답 ②.",
+    "solution": "오른쪽 $1$ 이동이면 $x\\mapsto x-1$, 위로 $1$ 이동이면 $+1$이다.\n$f(x)=-\\frac13x^2+2x-1$\n$g(x)=f(x-1)+1$\n$k=g(1)=f(0)+1=-1+1=0$\n정답 ②.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -886,7 +886,7 @@ window.questionBank = [
       "문제그림",
       "해설SVG"
     ],
-    "solution": "[키포인트] 꼭짓점을 기준으로 높이 함수를 설정한다.\n\n$P$의 높이가 $5\\,\\mathrm m$이고 수평 거리 $x$에서\n$y=ax^2+5$라 두면\n$7=16a+5\\Rightarrow a=\\frac18$.\n$x=8$에서\n$y=\\frac18\\times64+5=13\\,\\mathrm m$\n정답 ②.",
+    "solution": "꼭짓점을 기준으로 높이 함수를 설정한다.\n$P$의 높이가 $5\\,\\mathrm m$이고 수평 거리 $x$에서\n$y=ax^2+5$라 두면\n$7=16a+5\\Rightarrow a=\\frac18$.\n$x=8$에서\n$y=\\frac18\\times64+5=13\\,\\mathrm m$\n정답 ②.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -991,7 +991,7 @@ window.questionBank = [
       "이차함수",
       "사분면 조건과 y절편"
     ],
-    "solution": "[키포인트] 꼭짓점형과 사분면 조건을 함께 이용한다.\n\n$y=a(x-2)^2-5$.\n제1·2사분면의 점을 가지려면 $a>0$이다.\n제3사분면의 점이 있으려면 $x=0$ 근처에서 $y<0$이어야 한다.\n$y(0)=4a-5<0\\Rightarrow a<\\frac54$.\n따라서 $0<a<\\frac54$, 정답 ①.",
+    "solution": "꼭짓점형과 사분면 조건을 함께 이용한다.\n$y=a(x-2)^2-5$.\n제1·2사분면의 점을 가지려면 $a>0$이다.\n제3사분면의 점이 있으려면 $x=0$ 근처에서 $y<0$이어야 한다.\n$y(0)=4a-5<0\\Rightarrow a<\\frac54$.\n따라서 $0<a<\\frac54$, 정답 ①.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -1039,7 +1039,7 @@ window.questionBank = [
       "문제그림",
       "해설SVG"
     ],
-    "solution": "[키포인트] 타일의 짧은 변 $w$, 긴 변 $h$로 방정식을 세운다.\n\n그림의 가로 길이 조건: $4w=2h+2\\Rightarrow h=2w-1$.\n전체 직사각형 넓이: $4w(w+h)=176$.\n$4w(3w-1)=176$\n$3w^2-w-44=0$\n$(3w+11)(w-4)=0$.\n$w>0\\Rightarrow w=4$, $h=7$.\n타일 한 개의 넓이 $wh=4\\times7=28\\,\\mathrm{cm}^2$.",
+    "solution": "타일의 짧은 변 $w$, 긴 변 $h$로 방정식을 세운다.\n그림의 가로 길이 조건: $4w=2h+2\\Rightarrow h=2w-1$.\n전체 직사각형 넓이: $4w(w+h)=176$.\n$4w(3w-1)=176$\n$3w^2-w-44=0$\n$(3w+11)(w-4)=0$.\n$w>0\\Rightarrow w=4$, $h=7$.\n타일 한 개의 넓이 $wh=4\\times7=28\\,\\mathrm{cm}^2$.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -1135,7 +1135,7 @@ window.questionBank = [
       "문제그림",
       "해설SVG"
     ],
-    "solution": "[키포인트] 두 $x$절편은 꼭짓점의 축에 대칭이다.\n\n$y=3x^2+6x+a=3(x+1)^2+(a-3)$.\n축 $x=-1$, $\\overline{AB}=4$이므로\n$A=(-3,0)$, $B=(1,0)$.\n$0=3\\times1^2+6\\times1+a\\Rightarrow a=-9$.\n$C=(-1,a-3)=(-1,-12)$.\n$\\triangle ABC$ 넓이 $=\\frac12\\times4\\times12=24$.",
+    "solution": "두 $x$절편은 꼭짓점의 축에 대칭이다.\n$y=3x^2+6x+a=3(x+1)^2+(a-3)$.\n축 $x=-1$, $\\overline{AB}=4$이므로\n$A=(-3,0)$, $B=(1,0)$.\n$0=3\\times1^2+6\\times1+a\\Rightarrow a=-9$.\n$C=(-1,a-3)=(-1,-12)$.\n$\\triangle ABC$ 넓이 $=\\frac12\\times4\\times12=24$.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",

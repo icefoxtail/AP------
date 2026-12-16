@@ -29,7 +29,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 삼차방정식의 근을 구하기 위해 조립제법을 이용한다.\n\n계수의 합이 $1-6+11-6=0$이므로 $x=1$을 근으로 갖는다.\n조립제법을 이용하면 $x^3-6x^2+11x-6 = (x-1)(x^2-5x+6) = (x-1)(x-2)(x-3) = 0$이다.\n따라서 세 근은 $1, 2, 3$이다.\n가장 큰 근은 $3$, 가장 작은 근은 $1$이므로\n구하는 합은 $3+1=4$이다.\n\n따라서 정답은 ④이다.",
+    "solution": "삼차방정식의 근을 구하기 위해 조립제법을 이용한다.\n계수의 합이 $1-6+11-6=0$이므로 $x=1$을 근으로 갖는다.\n조립제법을 이용하면 $x^3-6x^2+11x-6 = (x-1)(x^2-5x+6) = (x-1)(x-2)(x-3) = 0$이다.\n따라서 세 근은 $1, 2, 3$이다.\n가장 큰 근은 $3$, 가장 작은 근은 $1$이므로\n구하는 합은 $3+1=4$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -65,7 +65,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 각 부등식의 해를 구한 후 공통 범위를 찾는다.\n\n1) $6x-7 < x+3 \\implies 5x < 10 \\implies x < 2$\n2) $x^2-4x+3 \\ge 0 \\implies (x-1)(x-3) \\ge 0 \\implies x \\le 1$ 또는 $x \\ge 3$\n\n두 부등식의 공통 범위를 구하면 $x \\le 1$이다.\n따라서 실수 $x$의 최댓값은 $1$이다.\n\n따라서 정답은 ①이다.",
+    "solution": "각 부등식의 해를 구한 후 공통 범위를 찾는다.\n1) $6x-7 < x+3 \\implies 5x < 10 \\implies x < 2$\n2) $x^2-4x+3 \\ge 0 \\implies (x-1)(x-3) \\ge 0 \\implies x \\le 1$ 또는 $x \\ge 3$\n두 부등식의 공통 범위를 구하면 $x \\le 1$이다.\n따라서 실수 $x$의 최댓값은 $1$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "rule_inferred",
@@ -104,7 +104,7 @@ window.questionBank = [
       "$a \\le -1$ 또는 $a \\ge 5$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 이차부등식이 항상 성립하려면 판별식 $D \\le 0$이어야 한다.\n\n이차방정식 $x^2+2ax+4a+5 = 0$의 판별식을 $D$라 할 때, 모든 실수 $x$에 대하여 부등식이 성립하려면 $D/4 \\le 0$이어야 한다.\n$\\frac{D}{4} = a^2 - (4a+5) = a^2-4a-5 \\le 0$\n$(a-5)(a+1) \\le 0$이므로\n$-1 \\le a \\le 5$이다.\n\n따라서 정답은 ③이다.",
+    "solution": "이차부등식이 항상 성립하려면 판별식 $D \\le 0$이어야 한다.\n이차방정식 $x^2+2ax+4a+5 = 0$의 판별식을 $D$라 할 때, 모든 실수 $x$에 대하여 부등식이 성립하려면 $D/4 \\le 0$이어야 한다.\n$\\frac{D}{4} = a^2 - (4a+5) = a^2-4a-5 \\le 0$\n$(a-5)(a+1) \\le 0$이므로\n$-1 \\le a \\le 5$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -145,7 +145,7 @@ window.questionBank = [
       "ㄴ, ㄷ"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $x^3+1=0$의 허근 $\\omega$는 $x^2-x+1=0$의 근이므로 $\\omega^2-\\omega+1=0$, $\\omega^3=-1$을 만족한다. 또한 $|\\omega|=1$이므로 $\\overline{\\omega}=\\dfrac{1}{\\omega}$이다.\n\nㄱ. $\\omega^3=-1$이므로 $\\omega^3=1$은 거짓이다.\n\nㄴ. $\\omega^3=-1$, $\\omega^5=\\omega^2\\omega^3=-\\omega^2$이므로\n$\\omega+\\omega^3+\\omega^5=\\omega-1-\\omega^2$이다.\n$\\omega^2-\\omega+1=0$에서 $\\omega^2=\\omega-1$이므로\n$\\omega-1-(\\omega-1)=0$이다.\n따라서 ㄴ은 참이다.\n\nㄷ. $\\omega+\\overline{\\omega}=1$, $\\omega\\overline{\\omega}=1$이고 $1-\\omega=\\overline{\\omega}$, $1-\\overline{\\omega}=\\omega$이다.\n따라서\n$\\dfrac{2}{1-\\omega}+\\dfrac{2}{1-\\overline{\\omega}}=\\dfrac{2}{\\overline{\\omega}}+\\dfrac{2}{\\omega}=2\\omega+2\\overline{\\omega}=2(\\omega+\\overline{\\omega})=2$이다.\n따라서 ㄷ은 참이다.\n\n옳은 것은 ㄴ, ㄷ이다.\n\n따라서 정답은 ⑤이다.",
+    "solution": "$x^3+1=0$의 허근 $\\omega$는 $x^2-x+1=0$의 근이므로 $\\omega^2-\\omega+1=0$, $\\omega^3=-1$을 만족한다. 또한 $|\\omega|=1$이므로 $\\overline{\\omega}=\\dfrac{1}{\\omega}$이다.\nㄱ. $\\omega^3=-1$이므로 $\\omega^3=1$은 거짓이다.\nㄴ. $\\omega^3=-1$, $\\omega^5=\\omega^2\\omega^3=-\\omega^2$이므로\n$\\omega+\\omega^3+\\omega^5=\\omega-1-\\omega^2$이다.\n$\\omega^2-\\omega+1=0$에서 $\\omega^2=\\omega-1$이므로\n$\\omega-1-(\\omega-1)=0$이다.\n따라서 ㄴ은 참이다.\nㄷ. $\\omega+\\overline{\\omega}=1$, $\\omega\\overline{\\omega}=1$이고 $1-\\omega=\\overline{\\omega}$, $1-\\overline{\\omega}=\\omega$이다.\n따라서\n$\\dfrac{2}{1-\\omega}+\\dfrac{2}{1-\\overline{\\omega}}=\\dfrac{2}{\\overline{\\omega}}+\\dfrac{2}{\\omega}=2\\omega+2\\overline{\\omega}=2(\\omega+\\overline{\\omega})=2$이다.\n따라서 ㄷ은 참이다.\n옳은 것은 ㄴ, ㄷ이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -182,7 +182,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 절댓값 기호 안이 $0$이 되는 $x=-3, 5$를 기준으로 범위를 나눈다.\n\n1) $x < -3$: $-(x+3)-2(x-5) \\le 10 \\implies -3x+7 \\le 10 \\implies x \\ge -1$ (해 없음)\n2) $-3 \\le x < 5$: $(x+3)-2(x-5) \\le 10 \\implies -x+13 \\le 10 \\implies x \\ge 3$\n범위는 $3 \\le x < 5$\n3) $x \\ge 5$: $(x+3)+2(x-5) \\le 10 \\implies 3x-7 \\le 10 \\implies x \\le \\dfrac{17}{3}$\n범위는 $5 \\le x \\le \\dfrac{17}{3}$\n각 경우의 해를 합치면 $3 \\le x \\le \\dfrac{17}{3}$이므로 $M=\\dfrac{17}{3}, m=3$이다.\n$Mm = \\dfrac{17}{3} \\times 3 = 17$이다.\n\n따라서 정답은 ②이다.",
+    "solution": "절댓값 기호 안이 $0$이 되는 $x=-3, 5$를 기준으로 범위를 나눈다.\n1) $x < -3$: $-(x+3)-2(x-5) \\le 10 \\implies -3x+7 \\le 10 \\implies x \\ge -1$ (해 없음)\n2) $-3 \\le x < 5$: $(x+3)-2(x-5) \\le 10 \\implies -x+13 \\le 10 \\implies x \\ge 3$\n범위는 $3 \\le x < 5$\n3) $x \\ge 5$: $(x+3)+2(x-5) \\le 10 \\implies 3x-7 \\le 10 \\implies x \\le \\dfrac{17}{3}$\n범위는 $5 \\le x \\le \\dfrac{17}{3}$\n각 경우의 해를 합치면 $3 \\le x \\le \\dfrac{17}{3}$이므로 $M=\\dfrac{17}{3}, m=3$이다.\n$Mm = \\dfrac{17}{3} \\times 3 = 17$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -222,7 +222,7 @@ window.questionBank = [
       "$\\frac{5\\sqrt{6}}{2}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 주어진 식을 완전제곱식의 합으로 변형한다.\n\n$x^2y^2-6xy+9 + x^2-4xy+4y^2 = 0$으로 정리하면\n$(xy-3)^2 + (x-2y)^2 = 0$이다.\n$xy=3, x=2y$를 연립하면 $2y^2=3 \\implies y^2=\\dfrac{3}{2}$이다.\n$y>0$이므로 $y=\\dfrac{\\sqrt{6}}{2}, x=\\sqrt{6}$이다.\n$x+y = \\sqrt{6} + \\dfrac{\\sqrt{6}}{2} = \\dfrac{3\\sqrt{6}}{2}$이다.\n\n따라서 정답은 ③이다.",
+    "solution": "주어진 식을 완전제곱식의 합으로 변형한다.\n$x^2y^2-6xy+9 + x^2-4xy+4y^2 = 0$으로 정리하면\n$(xy-3)^2 + (x-2y)^2 = 0$이다.\n$xy=3, x=2y$를 연립하면 $2y^2=3 \\implies y^2=\\dfrac{3}{2}$이다.\n$y>0$이므로 $y=\\dfrac{\\sqrt{6}}{2}, x=\\sqrt{6}$이다.\n$x+y = \\sqrt{6} + \\dfrac{\\sqrt{6}}{2} = \\dfrac{3\\sqrt{6}}{2}$이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -259,7 +259,7 @@ window.questionBank = [
       "$0$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 공통근을 $\\alpha$라 하고 두 식을 빼서 관계를 살핀다.\n\n$(\\alpha^2-a\\alpha+2b)-(\\alpha^2-b\\alpha+2a)=0 \\implies (b-a)\\alpha+2(b-a)=0$\n$a>b$이므로 $\\alpha=-2$이다.\n$4+2a+2b=0 \\implies a+b=-2$이다.\n나머지 두 근을 $\\beta_1, \\beta_2$라 하면 근과 계수의 관계에 의해 $\\beta_1=-b, \\beta_2=-a$이다.\n$|\\beta_1-\\beta_2|=|a-b|=2$이고 $a>b$이므로 $a-b=2$이다.\n$a+b=-2, a-b=2$를 연립하면 $a=0, b=-2$이다.\n$a+2b = 0 + 2(-2) = -4$이다.\n\n따라서 정답은 ①이다.",
+    "solution": "공통근을 $\\alpha$라 하고 두 식을 빼서 관계를 살핀다.\n$(\\alpha^2-a\\alpha+2b)-(\\alpha^2-b\\alpha+2a)=0 \\implies (b-a)\\alpha+2(b-a)=0$\n$a>b$이므로 $\\alpha=-2$이다.\n$4+2a+2b=0 \\implies a+b=-2$이다.\n나머지 두 근을 $\\beta_1, \\beta_2$라 하면 근과 계수의 관계에 의해 $\\beta_1=-b, \\beta_2=-a$이다.\n$|\\beta_1-\\beta_2|=|a-b|=2$이고 $a>b$이므로 $a-b=2$이다.\n$a+b=-2, a-b=2$를 연립하면 $a=0, b=-2$이다.\n$a+2b = 0 + 2(-2) = -4$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -296,7 +296,7 @@ window.questionBank = [
       "$2.8$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 인수 $x+2$를 분리한 뒤, 나머지 이차식의 두 근이 $(1,4)$에 들어오도록 근의 위치 조건을 확인한다.\n\n$x=-2$를 대입하면 식의 값이 $0$이므로\n$x^3+2(m+1)x^2+(4m+3)x+6=(x+2)(x^2+2mx+3)$이다.\n$x=-2<1$은 이미 조건을 만족하므로 $g(x)=x^2+2mx+3$의 두 근이 서로 다르고 모두 $1$과 $4$ 사이에 있어야 한다.\n위로 열린 포물선의 축이 구간 안에 있고 양 끝에서 함수값이 양수이며 판별식이 양수이면, 축에서 음수가 되는 지점을 기준으로 두 근이 양 끝 사이에 하나씩 놓인다. 따라서\n\n$\\frac{D}{4}=m^2-3>0$\n$g(1)=4+2m>0$\n$g(4)=19+8m>0$\n$1<-m<4$\n\n을 만족해야 한다. 이를 풀면 각각\n$m< -\\sqrt{3}$ 또는 $m>\\sqrt{3}$, $m>-2$, $m>-\\dfrac{19}{8}$, $-4<m<-1$이다.\n공통 범위는 $-2<m<-\\sqrt{3}$이다. 보기 중 이 범위에 속하는 값은 $-1.8$이다.\n\n따라서 정답은 ②이다.",
+    "solution": "인수 $x+2$를 분리한 뒤, 나머지 이차식의 두 근이 $(1,4)$에 들어오도록 근의 위치 조건을 확인한다.\n$x=-2$를 대입하면 식의 값이 $0$이므로\n$x^3+2(m+1)x^2+(4m+3)x+6=(x+2)(x^2+2mx+3)$이다.\n$x=-2<1$은 이미 조건을 만족하므로 $g(x)=x^2+2mx+3$의 두 근이 서로 다르고 모두 $1$과 $4$ 사이에 있어야 한다.\n위로 열린 포물선의 축이 구간 안에 있고 양 끝에서 함수값이 양수이며 판별식이 양수이면, 축에서 음수가 되는 지점을 기준으로 두 근이 양 끝 사이에 하나씩 놓인다. 따라서\n$\\frac{D}{4}=m^2-3>0$\n$g(1)=4+2m>0$\n$g(4)=19+8m>0$\n$1<-m<4$\n을 만족해야 한다. 이를 풀면 각각\n$m< -\\sqrt{3}$ 또는 $m>\\sqrt{3}$, $m>-2$, $m>-\\dfrac{19}{8}$, $-4<m<-1$이다.\n공통 범위는 $-2<m<-\\sqrt{3}$이다. 보기 중 이 범위에 속하는 값은 $-1.8$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H22-C-06-HIGHER_INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -334,7 +334,7 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 올라가는 길과 내려오는 길의 선택을 곱의 법칙으로 계산한다.\n\n올라가는 등산로 선택: $5$가지\n내려오는 등산로 선택: 올라간 길 제외 $4$가지\n총 경우의 수: $5 \\times 4 = 20$\n\n따라서 정답은 ⑤이다.",
+    "solution": "올라가는 길과 내려오는 길의 선택을 곱의 법칙으로 계산한다.\n올라가는 등산로 선택: $5$가지\n내려오는 등산로 선택: 올라간 길 제외 $4$가지\n총 경우의 수: $5 \\times 4 = 20$\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H22-C-07-CORE",
     "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -368,7 +368,7 @@ window.questionBank = [
       "$9$가지"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 눈의 합이 $4, 8, 12$가 되는 경우를 각각 찾아 합의 법칙을 적용한다.\n\n1) 합이 $4$: $(1,3), (2,2), (3,1) \\to 3$가지\n2) 합이 $8$: $(2,6), (3,5), (4,4), (5,3), (6,2) \\to 5$가지\n3) 합이 $12$: $(6,6) \\to 1$가지\n총 $3+5+1 = 9$가지이다.\n\n따라서 정답은 ⑤이다.",
+    "solution": "눈의 합이 $4, 8, 12$가 되는 경우를 각각 찾아 합의 법칙을 적용한다.\n1) 합이 $4$: $(1,3), (2,2), (3,1) \\to 3$가지\n2) 합이 $8$: $(2,6), (3,5), (4,4), (5,3), (6,2) \\to 5$가지\n3) 합이 $12$: $(6,6) \\to 1$가지\n총 $3+5+1 = 9$가지이다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H22-C-07-CORE",
     "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -408,7 +408,7 @@ window.questionBank = [
       "$36$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $A$가 받을 초콜릿을 먼저 선택하고 나머지를 배분한다.\n\n$A$가 받을 초콜릿 $3$개를 택하는 방법: ${}_{5}C_{3} = 10$가지\n남은 $2$개의 초콜릿을 $B, C$에게 각각 $1$개씩 주는 방법: ${}_{2}C_{1} \\times 1 = 2$가지\n전체 경우의 수: $10 \\times 2 = 20$\n\n따라서 정답은 ①이다.",
+    "solution": "$A$가 받을 초콜릿을 먼저 선택하고 나머지를 배분한다.\n$A$가 받을 초콜릿 $3$개를 택하는 방법: ${}_{5}C_{3} = 10$가지\n남은 $2$개의 초콜릿을 $B, C$에게 각각 $1$개씩 주는 방법: ${}_{2}C_{1} \\times 1 = 2$가지\n전체 경우의 수: $10 \\times 2 = 20$\n따라서 정답은 ①이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "조합",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -443,7 +443,7 @@ window.questionBank = [
       "$1440$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 수의 조합을 뽑은 후 일렬로 나열한다.\n\n홀수($1,3,5,7,9$) 중 $2$개 선택: ${}_{5}C_{2} = 10$\n짝수($2,4,6,8$) 중 $2$개 선택: ${}_{4}C_{2} = 6$\n나열하는 방법: $4! = 24$\n전체 경우의 수: $10 \\times 6 \\times 24 = 1440$\n\n따라서 정답은 ⑤이다.",
+    "solution": "수의 조합을 뽑은 후 일렬로 나열한다.\n홀수($1,3,5,7,9$) 중 $2$개 선택: ${}_{5}C_{2} = 10$\n짝수($2,4,6,8$) 중 $2$개 선택: ${}_{4}C_{2} = 6$\n나열하는 방법: $4! = 24$\n전체 경우의 수: $10 \\times 6 \\times 24 = 1440$\n따라서 정답은 ⑤이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "조합",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -480,7 +480,7 @@ window.questionBank = [
       "$30$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $A$를 고정하고 여사건을 활용한다.\n\n$A$를 맨 앞에 고정한 전체 나열: $4! = 24$\n$A$가 맨 앞, $B$가 맨 뒤에 오는 경우: $3! = 6$\n조건 만족 경우: $24 - 6 = 18$\n\n따라서 정답은 ②이다.",
+    "solution": "$A$를 고정하고 여사건을 활용한다.\n$A$를 맨 앞에 고정한 전체 나열: $4! = 24$\n$A$가 맨 앞, $B$가 맨 뒤에 오는 경우: $3! = 6$\n조건 만족 경우: $24 - 6 = 18$\n따라서 정답은 ②이다.",
     "subUnitKey": "H22-C-08-PERMUTATION",
     "subUnit": "순열",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -544,7 +544,7 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "②",
-    "solution": "[키포인트] $X=A+B$를 구하여 성분들의 합을 계산한다.\n\n$X = \\begin{pmatrix} 2 & 2 \\\\ -6 & 0 \\end{pmatrix}$이므로 성분합은 $2+2-6+0 = -2$이다.\n\n따라서 정답은 ②이다.",
+    "solution": "$X=A+B$를 구하여 성분들의 합을 계산한다.\n$X = \\begin{pmatrix} 2 & 2 \\\\ -6 & 0 \\end{pmatrix}$이므로 성분합은 $2+2-6+0 = -2$이다.\n따라서 정답은 ②이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -580,7 +580,7 @@ window.questionBank = [
       "$34$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $A^2+A+E=O$와 $A^3=E$를 이용해 세 항씩 묶어 합이 $O$가 되는 경우를 찾는다.\n\n$A^2=\\begin{pmatrix}-2&-3\\\\1&1\\end{pmatrix}$이므로\n$A^2+A+E=\\begin{pmatrix}-2&-3\\\\1&1\\end{pmatrix}+\\begin{pmatrix}1&3\\\\-1&-2\\end{pmatrix}+\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=O$이다.\n따라서 $A^2=-A-E$이고\n$A^3=A(-A-E)=-A^2-A=E$이다. 그러므로 $E,A,A^2$가 세 항씩 반복되고 각 세 항의 합은 $O$이다.\n\n$n+1$이 $3$의 배수이면 $E+A+\\cdots+A^n$을 $E+A+A^2=O$인 묶음들로 나누어 합이 $O$가 된다. 반대로 $n+1$이 $3$의 배수가 아니면 완전한 세 항 묶음 뒤에 $E$ 또는 $E+A=-A^2$가 남으므로 합은 $O$가 아니다. ($A^3=E$이므로 $A^2\\ne O$.)\n따라서 $n+1=3k$, 즉 $n=3k-1$이다.\n$1\\le n\\le100$에서 $3k-1\\le100$, 따라서 $1\\le k\\le33$이고 가능한 $n$은 $2,5,8,\\ldots,98$로 $33$개이다.\n\n따라서 정답은 ④이다.",
+    "solution": "$A^2+A+E=O$와 $A^3=E$를 이용해 세 항씩 묶어 합이 $O$가 되는 경우를 찾는다.\n$A^2=\\begin{pmatrix}-2&-3\\\\1&1\\end{pmatrix}$이므로\n$A^2+A+E=\\begin{pmatrix}-2&-3\\\\1&1\\end{pmatrix}+\\begin{pmatrix}1&3\\\\-1&-2\\end{pmatrix}+\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=O$이다.\n따라서 $A^2=-A-E$이고\n$A^3=A(-A-E)=-A^2-A=E$이다. 그러므로 $E,A,A^2$가 세 항씩 반복되고 각 세 항의 합은 $O$이다.\n$n+1$이 $3$의 배수이면 $E+A+\\cdots+A^n$을 $E+A+A^2=O$인 묶음들로 나누어 합이 $O$가 된다. 반대로 $n+1$이 $3$의 배수가 아니면 완전한 세 항 묶음 뒤에 $E$ 또는 $E+A=-A^2$가 남으므로 합은 $O$가 아니다. ($A^3=E$이므로 $A^2\\ne O$.)\n따라서 $n+1=3k$, 즉 $n=3k-1$이다.\n$1\\le n\\le100$에서 $3k-1\\le100$, 따라서 $1\\le k\\le33$이고 가능한 $n$은 $2,5,8,\\ldots,98$로 $33$개이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -614,7 +614,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $A+B=E$, $AB=O$에서 $A^2=A$, $B^2=B$, $BA=O$를 얻어 각 보기를 판정한다.\n\n$B=E-A$이므로\n$AB=A(E-A)=O$에서 $A-A^2=O$, 즉 $A^2=A$이다. 또\n$B^2=(E-A)^2=E-2A+A^2=E-A=B$이다.\n\nㄱ. $BA=(E-A)A=A-A^2=O$이므로 참이다.\nㄴ. $(A+B)^2=A^2+AB+BA+B^2=A^2+B^2$이고, $AB=O$이므로 $A^2+2AB+B^2=A^2+B^2$이다. 따라서 참이다.\nㄷ. $A^3=A^2=A$, $B^3=B^2=B$이므로 $A^3+B^3=A+B=E=(A+B)^3$이다. 따라서 참이다.\n\nㄱ, ㄴ, ㄷ이 모두 옳으므로 정답은 ⑤이다.",
+    "solution": "$A+B=E$, $AB=O$에서 $A^2=A$, $B^2=B$, $BA=O$를 얻어 각 보기를 판정한다.\n$B=E-A$이므로\n$AB=A(E-A)=O$에서 $A-A^2=O$, 즉 $A^2=A$이다. 또\n$B^2=(E-A)^2=E-2A+A^2=E-A=B$이다.\nㄱ. $BA=(E-A)A=A-A^2=O$이므로 참이다.\nㄴ. $(A+B)^2=A^2+AB+BA+B^2=A^2+B^2$이고, $AB=O$이므로 $A^2+2AB+B^2=A^2+B^2$이다. 따라서 참이다.\nㄷ. $A^3=A^2=A$, $B^3=B^2=B$이므로 $A^3+B^3=A+B=E=(A+B)^3$이다. 따라서 참이다.\nㄱ, ㄴ, ㄷ이 모두 옳으므로 정답은 ⑤이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -644,7 +644,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 각 구매 수량과 편의점별 가격을 곱해 갑과 을의 총액을 비교하고, 행렬 곱의 성분도 같은 계산인지 확인한다.\n\n갑이 A에서 쓰는 금액은\n$2\\times2000+3\\times1600+4\\times1000$\n$=4000+4800+4000$\n$=12800$원이다.\n갑이 B에서 쓰는 금액은\n$2\\times1800+3\\times1500+4\\times1200$\n$=3600+4500+4800$\n$=12900$원이다.\n을이 A에서 쓰는 금액은\n$3\\times2000+4\\times1600+3\\times1000$\n$=6000+6400+3000$\n$=15400$원이다.\n을이 B에서 쓰는 금액은\n$3\\times1800+4\\times1500+3\\times1200$\n$=5400+6000+3600$\n$=15000$원이다.\n\nㄱ. A에서는 $12800<15400$, B에서는 $12900<15000$이므로 참이다.\nㄴ. 갑의 B와 A 지출 차는 $12900-12800=100$원이므로 참이다.\nㄷ. 주어진 행렬 곱의 $(1,1)$ 성분은 첫째 행과 첫째 열의 곱의 합인 $2\\times2000+3\\times1600+4\\times1000=12800$이므로 갑이 A에 내는 금액과 같다. 참이다.\n\n따라서 ㄱ, ㄴ, ㄷ이 모두 옳아 정답은 ⑤이다.",
+    "solution": "각 구매 수량과 편의점별 가격을 곱해 갑과 을의 총액을 비교하고, 행렬 곱의 성분도 같은 계산인지 확인한다.\n갑이 A에서 쓰는 금액은\n$2\\times2000+3\\times1600+4\\times1000$\n$=4000+4800+4000$\n$=12800$원이다.\n갑이 B에서 쓰는 금액은\n$2\\times1800+3\\times1500+4\\times1200$\n$=3600+4500+4800$\n$=12900$원이다.\n을이 A에서 쓰는 금액은\n$3\\times2000+4\\times1600+3\\times1000$\n$=6000+6400+3000$\n$=15400$원이다.\n을이 B에서 쓰는 금액은\n$3\\times1800+4\\times1500+3\\times1200$\n$=5400+6000+3600$\n$=15000$원이다.\nㄱ. A에서는 $12800<15400$, B에서는 $12900<15000$이므로 참이다.\nㄴ. 갑의 B와 A 지출 차는 $12900-12800=100$원이므로 참이다.\nㄷ. 주어진 행렬 곱의 $(1,1)$ 성분은 첫째 행과 첫째 열의 곱의 합인 $2\\times2000+3\\times1600+4\\times1000=12800$이므로 갑이 A에 내는 금액과 같다. 참이다.\n따라서 ㄱ, ㄴ, ㄷ이 모두 옳아 정답은 ⑤이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -668,7 +668,7 @@ window.questionBank = [
     "content": "<b>[서-논술형 1]</b> \n남학생 $5$명과 여학생 $4$명 중에서 $5$명의 대표를 뽑을 때, 남학생이 $3$명 이상 포함되도록 뽑는 경우의 수를 구하고, 그 과정을 서술하시오. [6점]",
     "choices": [],
     "answer": "$81$",
-    "solution": "[키포인트] 남학생 수에 따라 경우를 나누어 조합을 합산한다.\n\n1) 남$3$, 여$2$: ${}_{5}C_{3} \\times {}_{4}C_{2} = 10 \\times 6 = 60$\n2) 남$4$, 여$1$: ${}_{5}C_{4} \\times {}_{4}C_{1} = 5 \\times 4 = 20$\n3) 남$5$, 여$0$: ${}_{5}C_{5} \\times 1 = 1$\n총 경우의 수: $60+20+1 = 81$\n\n따라서 구하는 값은 $81$이다.",
+    "solution": "남학생 수에 따라 경우를 나누어 조합을 합산한다.\n1) 남$3$, 여$2$: ${}_{5}C_{3} \\times {}_{4}C_{2} = 10 \\times 6 = 60$\n2) 남$4$, 여$1$: ${}_{5}C_{4} \\times {}_{4}C_{1} = 5 \\times 4 = 20$\n3) 남$5$, 여$0$: ${}_{5}C_{5} \\times 1 = 1$\n총 경우의 수: $60+20+1 = 81$\n따라서 구하는 값은 $81$이다.",
     "subUnitKey": "H22-C-08-COMBINATION",
     "subUnit": "조합",
     "subUnitConfidence": "category_or_cue_inferred",
@@ -692,7 +692,7 @@ window.questionBank = [
     "content": "<b>[서-논술형 2]</b> \n다음의 조건을 모두 만족시키는 이차 정사각행렬 $A$에 대하여 $(A+E)(A-E)=pA+qE$가 성립할 때, 정수 $p$와 $q$를 각각 구하고, 그 과정을 서술하시오. (단, 행렬 $E$는 이차단위행렬이다.) [6점]\n\n(가) $(i, j)$ 성분 $a_{ij}$가 $a_{ij}+a_{ji}=0 (i=1, 2, j=1, 2)$이다.\n\n(나) $A^2+2A+E$의 모든 성분의 합이 $-30$이다.\n\n(다) $1$행의 모든 성분의 합은 양수이다.",
     "choices": [],
     "answer": "$p=0, q=-17$",
-    "solution": "[키포인트] 조건 (가)로 $A$의 꼴을 정하고, (나), (다)로 $x$를 결정한 뒤 주어진 행렬의 곱을 계산한다.\n\n(가)에서 $2a_{11}=2a_{22}=0$이므로 대각성분은 $0$이고 $a_{12}+a_{21}=0$이다. $a_{12}=x$라 두면\n$A=\\begin{pmatrix}0&x\\\\-x&0\\end{pmatrix}$, $A^2=-x^2E$이다. 따라서\n$A^2+2A+E=\\begin{pmatrix}1-x^2&2x\\\\-2x&1-x^2\\end{pmatrix}$.\n성분의 합은 $2(1-x^2)=-30$이므로 $x^2=16$이다. 1행의 합은 $x$이고 양수이므로 $x=4$이다.\n\n$(A+E)(A-E)=A^2-E=-16E-E=-17E$이다.\n$A=\\begin{pmatrix}0&4\\\\-4&0\\end{pmatrix}$이므로\n$pA+qE=\\begin{pmatrix}q&4p\\\\-4p&q\\end{pmatrix}$.\n주어진 식과 비교하면\n$\\begin{pmatrix}q&4p\\\\-4p&q\\end{pmatrix}=-17E=\\begin{pmatrix}-17&0\\\\0&-17\\end{pmatrix}$.\n성분을 비교하여 $q=-17$, $4p=0$이므로 $p=0$이다.\n\n따라서 $p=0$, $q=-17$이다.",
+    "solution": "조건 (가)로 $A$의 꼴을 정하고, (나), (다)로 $x$를 결정한 뒤 주어진 행렬의 곱을 계산한다.\n(가)에서 $2a_{11}=2a_{22}=0$이므로 대각성분은 $0$이고 $a_{12}+a_{21}=0$이다. $a_{12}=x$라 두면\n$A=\\begin{pmatrix}0&x\\\\-x&0\\end{pmatrix}$, $A^2=-x^2E$이다. 따라서\n$A^2+2A+E=\\begin{pmatrix}1-x^2&2x\\\\-2x&1-x^2\\end{pmatrix}$.\n성분의 합은 $2(1-x^2)=-30$이므로 $x^2=16$이다. 1행의 합은 $x$이고 양수이므로 $x=4$이다.\n$(A+E)(A-E)=A^2-E=-16E-E=-17E$이다.\n$A=\\begin{pmatrix}0&4\\\\-4&0\\end{pmatrix}$이므로\n$pA+qE=\\begin{pmatrix}q&4p\\\\-4p&q\\end{pmatrix}$.\n주어진 식과 비교하면\n$\\begin{pmatrix}q&4p\\\\-4p&q\\end{pmatrix}=-17E=\\begin{pmatrix}-17&0\\\\0&-17\\end{pmatrix}$.\n성분을 비교하여 $q=-17$, $4p=0$이므로 $p=0$이다.\n따라서 $p=0$, $q=-17$이다.",
     "subUnitKey": "H22-C-09-CORE",
     "subUnit": "행렬과 그 연산 핵심 개념",
     "subUnitConfidence": "rule_inferred",
@@ -716,7 +716,7 @@ window.questionBank = [
     "content": "<b>[서-논술형 3]</b> \n이차부등식 $x^2-x < 0$을 만족하는 실수 $x$에 대하여 함수 $f(x)=x^2-2ax+a$의 함숫값이 항상 양수가 되도록 하는 상수 $a$의 값의 범위를 구하고, 그 과정을 서술하시오. [8점]",
     "choices": [],
     "answer": "$0 \\le a \\le 1$",
-    "solution": "[키포인트] $x$의 열린 범위에서 완전제곱식으로 가능성을 보이고, 범위 밖의 $a$마다 허용되는 반례를 찾는다.\n\n$x^2-x<0$에서 $x(x-1)<0$이므로 $0<x<1$이다.\n$f(x)=x^2-2ax+a=(x-a)^2+a(1-a)$이다.\n\n$0<a<1$이면 $x=a$가 구간 안에 있고 $a(1-a)>0$이다. 따라서 모든 $0<x<1$에서 $f(x)\\ge a(1-a)>0$이다.\n$a=0$이면 $f(x)=x^2>0$, $a=1$이면 $f(x)=(x-1)^2>0$이므로 두 경계값도 가능하다.\n\n$a<0$ 또는 $a>1$일 때는 다음과 같이 식을 정리한다.\n$f(x)=x^2-x+[a-(2a-1)x]$.\n대괄호가 $0$이 되도록 $t=\\dfrac{a}{2a-1}$로 두면 $f(t)=t^2-t$이다.\n$a<0$이면 $0<t<\\dfrac12$이고, $a>1$이면 $\\dfrac12<t<1$이다. 두 경우 모두 $0<t<1$이므로 $f(t)=t(t-1)<0$이다. 따라서 이 두 범위의 $a$는 조건을 만족하지 않는다.\n\n따라서 구하는 범위는 $0\\le a\\le1$이다.",
+    "solution": "$x$의 열린 범위에서 완전제곱식으로 가능성을 보이고, 범위 밖의 $a$마다 허용되는 반례를 찾는다.\n$x^2-x<0$에서 $x(x-1)<0$이므로 $0<x<1$이다.\n$f(x)=x^2-2ax+a=(x-a)^2+a(1-a)$이다.\n$0<a<1$이면 $x=a$가 구간 안에 있고 $a(1-a)>0$이다. 따라서 모든 $0<x<1$에서 $f(x)\\ge a(1-a)>0$이다.\n$a=0$이면 $f(x)=x^2>0$, $a=1$이면 $f(x)=(x-1)^2>0$이므로 두 경계값도 가능하다.\n$a<0$ 또는 $a>1$일 때는 다음과 같이 식을 정리한다.\n$f(x)=x^2-x+[a-(2a-1)x]$.\n대괄호가 $0$이 되도록 $t=\\dfrac{a}{2a-1}$로 두면 $f(t)=t^2-t$이다.\n$a<0$이면 $0<t<\\dfrac12$이고, $a>1$이면 $\\dfrac12<t<1$이다. 두 경우 모두 $0<t<1$이므로 $f(t)=t(t-1)<0$이다. 따라서 이 두 범위의 $a$는 조건을 만족하지 않는다.\n따라서 구하는 범위는 $0\\le a\\le1$이다.",
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",

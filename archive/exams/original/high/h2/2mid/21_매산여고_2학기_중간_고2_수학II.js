@@ -1142,7 +1142,7 @@ window.questionBank = [
     "choices": [],
     "images": [],
     "answer": "1) $m=1,\\ n=2$  2) $f(x)=x^2-4x+5$",
-    "solution": "[키포인트] 주어진 유한 극한을 $x$로 나누어 $f(x)/x^2$의 극한을 구한 뒤 다항함수의 차수와 계수를 정한다.\n1) $x\\to\\infty$일 때 $x-\\sqrt{f(x)}\\to2$이므로\n$\\dfrac{x-\\sqrt{f(x)}}x\\to0$이다.\n따라서 $1-\\dfrac{\\sqrt{f(x)}}x\\to0$, 즉 $\\dfrac{\\sqrt{f(x)}}x\\to1$이다.\n양변을 제곱한 극한은 $\\displaystyle\\lim_{x\\to\\infty}\\frac{f(x)}{x^2}=1$이다.\n다항함수의 차수가2보다 작으면 이 극한은0이고,2보다 크면 유한한값1이 될 수 없다. 따라서 차수는2이고 최고차항의 계수는1이다.\n즉 $\\boxed{m=1,\\ n=2}$이다.\n2) $f(0)=5$이므로 $f(x)=x^2+bx+5$라 놓는다.\n유리화하면\n$x-\\sqrt{f(x)}=\\dfrac{x^2-f(x)}{x+\\sqrt{f(x)}}=\\dfrac{-bx-5}{x+\\sqrt{x^2+bx+5}}$이다.\n분자와 분모를 $x$로 나누면\n$\\dfrac{-b-5/x}{1+\\sqrt{1+b/x+5/x^2}}\\to-\\dfrac b2$이다.\n조건에서 $-\\dfrac b2=2$이므로 $b=-4$이다.\n따라서 $\\boxed{f(x)=x^2-4x+5}$이다.",
+    "solution": "주어진 유한 극한을 $x$로 나누어 $f(x)/x^2$의 극한을 구한 뒤 다항함수의 차수와 계수를 정한다.\n1) $x\\to\\infty$일 때 $x-\\sqrt{f(x)}\\to2$이므로\n$\\dfrac{x-\\sqrt{f(x)}}x\\to0$이다.\n따라서 $1-\\dfrac{\\sqrt{f(x)}}x\\to0$, 즉 $\\dfrac{\\sqrt{f(x)}}x\\to1$이다.\n양변을 제곱한 극한은 $\\displaystyle\\lim_{x\\to\\infty}\\frac{f(x)}{x^2}=1$이다.\n다항함수의 차수가2보다 작으면 이 극한은0이고,2보다 크면 유한한값1이 될 수 없다. 따라서 차수는2이고 최고차항의 계수는1이다.\n즉 $\\boxed{m=1,\\ n=2}$이다.\n2) $f(0)=5$이므로 $f(x)=x^2+bx+5$라 놓는다.\n유리화하면\n$x-\\sqrt{f(x)}=\\dfrac{x^2-f(x)}{x+\\sqrt{f(x)}}=\\dfrac{-bx-5}{x+\\sqrt{x^2+bx+5}}$이다.\n분자와 분모를 $x$로 나누면\n$\\dfrac{-b-5/x}{1+\\sqrt{1+b/x+5/x^2}}\\to-\\dfrac b2$이다.\n조건에서 $-\\dfrac b2=2$이므로 $b=-4$이다.\n따라서 $\\boxed{f(x)=x^2-4x+5}$이다.",
     "level": "상",
     "category": "함수의 극한",
     "originalCategory": "함수의 극한",

@@ -765,7 +765,7 @@ window.questionBank = [
     "subUnit": "이차함수의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solution": "먼저 원본 도형의 직각과 $60^\\circ$ 조건을 만족하도록 좌표를 정한다.\n$A=(0,0)$, $B=(5,0)$, $C=(0,5\\sqrt3)$으로 놓는다.\n$P=(p,0)$로 두면 $0<p<5$이다.\n직선 $BC$는\n$y=-\\sqrt3x+5\\sqrt3$이다.\n$P$를 지나는 평행선 $PR$과 $AC$의 교점은\n$R=(0,\\sqrt3p)$이다.\n$BC$에 내린 수선의 발을 $Q$라고 하면\n$BC:\\sqrt3x+y=5\\sqrt3$이고 수선의 기울기는 $1/\\sqrt3$이다.\n$PQ$의 방정식 $y=\\dfrac1{\\sqrt3}(x-p)$와 $BC$를 연립한다.\n$\\dfrac{x-p}{\\sqrt3}=-\\sqrt3x+5\\sqrt3$\n$x-p=-3x+15$\n$4x=p+15$이므로\n$Q=\\left(\\dfrac{p+15}{4},\\dfrac{\\sqrt3(5-p)}4\\right)$이다.\n평행한 두 변의 길이는\n$PR=\\sqrt{p^2+(\\sqrt3p)^2}=2p$,\n$QC=\\sqrt{\\left(\\dfrac{p+15}4\\right)^2+\\left(\\dfrac{\\sqrt3(p+15)}4\\right)^2}=\\dfrac{p+15}2$이다.\n두 평행선 사이의 높이 $PQ$는\n$PQ=\\dfrac{\\sqrt3(5-p)}2$이다.\n따라서 사다리꼴 $PQCR$의 넓이 $S$는\n$S=\\dfrac12(PR+QC)\\cdot PQ$\n$=\\dfrac12\\left(2p+\\dfrac{p+15}2\\right)\\cdot\\dfrac{\\sqrt3(5-p)}2$\n$=\\dfrac{5\\sqrt3}{8}(p+3)(5-p)$\n$=\\dfrac{5\\sqrt3}{8}\\{16-(p-1)^2\\}$이다.\n$0<p<5$ 안에서 $p=1$일 때 최대가 되므로\n$S_{\\max}=\\dfrac{5\\sqrt3}{8}\\cdot16=10\\sqrt3$이다.\n\n정답은 ②이다.",
+    "solution": "먼저 도형의 직각과 $60^\\circ$ 조건을 만족하도록 좌표를 정한다.\n$A=(0,0)$, $B=(5,0)$, $C=(0,5\\sqrt3)$으로 놓는다.\n$P=(p,0)$로 두면 $0<p<5$이다.\n직선 $BC$는\n$y=-\\sqrt3x+5\\sqrt3$이다.\n$P$를 지나는 평행선 $PR$과 $AC$의 교점은\n$R=(0,\\sqrt3p)$이다.\n$BC$에 내린 수선의 발을 $Q$라고 하면\n$BC:\\sqrt3x+y=5\\sqrt3$이고 수선의 기울기는 $1/\\sqrt3$이다.\n$PQ$의 방정식 $y=\\dfrac1{\\sqrt3}(x-p)$와 $BC$를 연립한다.\n$\\dfrac{x-p}{\\sqrt3}=-\\sqrt3x+5\\sqrt3$\n$x-p=-3x+15$\n$4x=p+15$이므로\n$Q=\\left(\\dfrac{p+15}{4},\\dfrac{\\sqrt3(5-p)}4\\right)$이다.\n평행한 두 변의 길이는\n$PR=\\sqrt{p^2+(\\sqrt3p)^2}=2p$,\n$QC=\\sqrt{\\left(\\dfrac{p+15}4\\right)^2+\\left(\\dfrac{\\sqrt3(p+15)}4\\right)^2}=\\dfrac{p+15}2$이다.\n두 평행선 사이의 높이 $PQ$는\n$PQ=\\dfrac{\\sqrt3(5-p)}2$이다.\n따라서 사다리꼴 $PQCR$의 넓이 $S$는\n$S=\\dfrac12(PR+QC)\\cdot PQ$\n$=\\dfrac12\\left(2p+\\dfrac{p+15}2\\right)\\cdot\\dfrac{\\sqrt3(5-p)}2$\n$=\\dfrac{5\\sqrt3}{8}(p+3)(5-p)$\n$=\\dfrac{5\\sqrt3}{8}\\{16-(p-1)^2\\}$이다.\n$0<p<5$ 안에서 $p=1$일 때 최대가 되므로\n$S_{\\max}=\\dfrac{5\\sqrt3}{8}\\cdot16=10\\sqrt3$이다.\n정답은 ②이다.",
     "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
     "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
     "crossConceptKeys": [
@@ -816,7 +816,7 @@ window.questionBank = [
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solution": "원본 그림에서 $A$는 제1사분면, $B$는 제2사분면에 있다.\n$A$의 $x$좌표를 $u>0$, $B$의 $x$좌표를 $-v<0$으로 놓는다($v>0$).\n두 점은 $y=2x^2$ 위에 있으므로 삼각형의 넓이는\n$S_1=\\dfrac12\\cdot u\\cdot2u^2=u^3$,\n$S_2=\\dfrac12\\cdot v\\cdot2v^2=v^3$이다.\n$S_1:S_2=8:1$이므로\n$u^3:v^3=8:1$\n$u:v=2:1$이다.\n따라서 $u=2v$이다.\n두 교점의 $x$좌표는\n$2x^2=ax+4$, 즉 $2x^2-ax-4=0$의 두 근이다.\n근의 곱은 $-2$이므로\n$u(-v)=-2$\n$uv=2$이다.\n$u=2v$를 대입하면\n$2v^2=2$, $v=1$, $u=2$이다.\n두 근의 합은 $u-v=1$이므로\n$\\dfrac a2=1$, $a=2$이다.\n\n정답은 ④이다.",
+    "solution": "그림에서 $A$는 제1사분면, $B$는 제2사분면에 있다.\n$A$의 $x$좌표를 $u>0$, $B$의 $x$좌표를 $-v<0$으로 놓는다($v>0$).\n두 점은 $y=2x^2$ 위에 있으므로 삼각형의 넓이는\n$S_1=\\dfrac12\\cdot u\\cdot2u^2=u^3$,\n$S_2=\\dfrac12\\cdot v\\cdot2v^2=v^3$이다.\n$S_1:S_2=8:1$이므로\n$u^3:v^3=8:1$\n$u:v=2:1$이다.\n따라서 $u=2v$이다.\n두 교점의 $x$좌표는\n$2x^2=ax+4$, 즉 $2x^2-ax-4=0$의 두 근이다.\n근의 곱은 $-2$이므로\n$u(-v)=-2$\n$uv=2$이다.\n$u=2v$를 대입하면\n$2v^2=2$, $v=1$, $u=2$이다.\n두 근의 합은 $u-v=1$이므로\n$\\dfrac a2=1$, $a=2$이다.\n정답은 ④이다.",
     "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
     "templateKey": "TPL_H1_QUADRATIC_GRAPH_RELATION_GEOMETRY",
     "crossConceptKeys": [
@@ -906,7 +906,7 @@ window.questionBank = [
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solution": "원본 그래프에서 $x$축과 만나는 점은 $x=-3$, $x=1$이다.\n따라서 이차함수는\n$f(x)=a(x+3)(x-1)$로 쓸 수 있다.\n두 근의 중점이 축이므로\n$x=\\dfrac{-3+1}2=-1$이 꼭짓점의 $x$좌표이다.\n최솟값이 $-2$이므로\n$f(-1)=a(2)(-2)=-4a=-2$이다.\n$a=\\dfrac12$이다.\n따라서\n$f(3)=\\dfrac12(3+3)(3-1)$\n$=\\dfrac12\\cdot6\\cdot2=6$이다.\n\n정답은 $6$이다.",
+    "solution": "그래프에서 $x$축과 만나는 점은 $x=-3$, $x=1$이다.\n따라서 이차함수는\n$f(x)=a(x+3)(x-1)$로 쓸 수 있다.\n두 근의 중점이 축이므로\n$x=\\dfrac{-3+1}2=-1$이 꼭짓점의 $x$좌표이다.\n최솟값이 $-2$이므로\n$f(-1)=a(2)(-2)=-4a=-2$이다.\n$a=\\dfrac12$이다.\n따라서\n$f(3)=\\dfrac12(3+3)(3-1)$\n$=\\dfrac12\\cdot6\\cdot2=6$이다.\n정답은 $6$이다.",
     "problemTypeKey": "PT_H1_QUADRATIC_RECONSTRUCTION",
     "templateKey": "TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX",
     "crossConceptKeys": [
@@ -988,7 +988,7 @@ window.questionBank = [
     "subUnit": "나머지정리와 인수정리",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solution": "(가)는 나눗셈식이므로\n\\[\nf(x)=(x-1)\\{4x^2+g(x)\\}+\\{4x^2-[g(x)]^2\\}\\tag{1}\n\\]\n이다. **나머지의 차수는 제수의 차수보다 작아야 한다.**\n\n\\(g\\)의 차수를 \\(d\\)라고 하자. \\(d\\ge2\\)이면 나머지 \\(4x^2-g(x)^2\\)는 차수 \\(2d\\ge4\\)이고, 제수 \\(4x^2+g(x)\\)의 차수는 \\(\\max(2,d)\\) 이하이므로 나머지가 더 높아 모순이다. \\(d=0\\)이면 나머지는 \\(4x^2-\\text{(상수)}\\)로 차수가 2이고 제수도 차수가 2이므로 모순이다. 따라서 \\(d=1\\)이다.\n\n최고차항의 계수가 양수라는 조건을 이용하여\n\\[\ng(x)=mx+n,\\qquad m>0\n\\]\n라고 놓는다. 식 (1)의 나머지는\n\\[\n\\begin{aligned}\n4x^2-(mx+n)^2\n&=4x^2-(m^2x^2+2mnx+n^2)\\\\\n&=(4-m^2)x^2-2mnx-n^2.\n\\end{aligned}\n\\]\n제수 \\(4x^2+g(x)\\)는 이차식이므로 나머지가 일차 이하이려면 \\(4-m^2=0\\)이다. 따라서\n\\[\nm^2=4,\\quad m>0\\quad\\Longrightarrow\\quad m=2,\n\\]\n즉 \\(g(x)=2x+n\\)이다.\n\n이제 식 (1)을 항별로 정리한다.\n\\[\n\\begin{aligned}\nf(x)\n&=(x-1)(4x^2+g(x))+4x^2-g(x)^2\\\\\n&=4x^3-4x^2+(x-1)g(x)+4x^2-g(x)^2\\\\\n&=4x^3+(x-1)g(x)-g(x)^2.\\tag{2}\n\\end{aligned}\n\\]\n\n(나)에 의해 \\(f(x)\\)를 \\(g(x)\\)로 나눈 나머지는 \\(1/2\\)이다. \\(g(x)=2x+n\\)의 근 \\(x=-n/2\\)를 식 (2)에 대입하면 \\(g(x)\\)가 들어간 항은 모두 0이 된다.\n\n\\[\n\\begin{aligned}\nf\\left(-\\frac n2\\right)\n&=4\\left(-\\frac n2\\right)^3\\\\\n&=4\\cdot\\left(-\\frac{n^3}{8}\\right)\\\\\n&=-\\frac{n^3}{2}\\\\\n&=\\frac12.\n\\end{aligned}\n\\]\n따라서 \\(-n^3=1\\), \\(n^3=-1\\), \\(n=-1\\)이고\n\\[\ng(x)=2x-1.\n\\]\n\n식 (2)에 대입해 전개하면\n\\[\n\\begin{aligned}\nf(x)\n&=4x^3+(x-1)(2x-1)-(2x-1)^2\\\\\n&=4x^3+(2x^2-3x+1)-(4x^2-4x+1)\\\\\n&=4x^3-2x^2+x.\n\\end{aligned}\n\\]\n따라서\n\\[\n\\begin{aligned}\nf(-1)\n&=4(-1)^3-2(-1)^2+(-1)\\\\\n&=-4-2-1=\\boxed{-7}.\n\\end{aligned}\n\\]",
+    "solution": "나눗셈식에서 $f(x)=4x^3+(x-1)g(x)-g(x)^2$이다.<br>$g$가 상수이거나 2차 이상이면 나머지 $4x^2-g(x)^2$의 차수가 제수의 차수 이상이 된다. 따라서 $g$는 일차식이고, 나머지의 이차항이 없어져야 하므로 양의 최고차항 계수는 2이다.<br>$g(x)=2x+b$라 하면 $f(-b/2)=4(-b/2)^3=\\frac12$에서 $b=-1$이다. 따라서 $g(-1)=-3$이고 $f(-1)=-4+6-9=-7$이다.",
     "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
     "templateKey": "TPL_H1_REMAINDER_NESTED_DIVISION",
     "crossConceptKeys": [

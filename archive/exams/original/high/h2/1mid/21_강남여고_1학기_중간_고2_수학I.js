@@ -815,7 +815,7 @@ window.questionBank = [
       "$\\sqrt{2}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 분수를 통분한 뒤 $\\sin^2\\theta+\\cos^2\\theta=1$을 사용한다.\n$0<\\theta<\\frac\\pi2$이므로 $\\sin\\theta>0$, $1+\\cos\\theta>0$이다.\n주어진 식의 왼쪽은\n$\\dfrac{\\sin^2\\theta+(1+\\cos\\theta)^2}{\\sin\\theta(1+\\cos\\theta)}$\n$=\\dfrac{\\sin^2\\theta+\\cos^2\\theta+1+2\\cos\\theta}{\\sin\\theta(1+\\cos\\theta)}$\n$=\\dfrac{2(1+\\cos\\theta)}{\\sin\\theta(1+\\cos\\theta)}=\\dfrac2{\\sin\\theta}$이다.\n따라서 $\\frac2{\\sin\\theta}=4$에서 $\\sin\\theta=\\frac12$이다.\n$\\cos^2\\theta=1-\\sin^2\\theta=\\frac34$이고 $\\cos\\theta>0$이므로\n$\\cos\\theta=\\boxed{\\frac{\\sqrt3}{2}}$이다. 정답은 ④이다.",
+    "solution": "두 분수를 통분한 뒤 $\\sin^2\\theta+\\cos^2\\theta=1$을 사용한다.\n$0<\\theta<\\frac\\pi2$이므로 $\\sin\\theta>0$, $1+\\cos\\theta>0$이다.\n주어진 식의 왼쪽은\n$\\dfrac{\\sin^2\\theta+(1+\\cos\\theta)^2}{\\sin\\theta(1+\\cos\\theta)}$\n$=\\dfrac{\\sin^2\\theta+\\cos^2\\theta+1+2\\cos\\theta}{\\sin\\theta(1+\\cos\\theta)}$\n$=\\dfrac{2(1+\\cos\\theta)}{\\sin\\theta(1+\\cos\\theta)}=\\dfrac2{\\sin\\theta}$이다.\n따라서 $\\frac2{\\sin\\theta}=4$에서 $\\sin\\theta=\\frac12$이다.\n$\\cos^2\\theta=1-\\sin^2\\theta=\\frac34$이고 $\\cos\\theta>0$이므로\n$\\cos\\theta=\\boxed{\\frac{\\sqrt3}{2}}$이다. 정답은 ④이다.",
     "category": "삼각함수의 뜻과 값",
     "originalCategory": "삼각함수의 뜻과 값",
     "standardCourse": "수학I",

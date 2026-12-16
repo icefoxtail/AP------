@@ -937,7 +937,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_수학/q17-solution-v2.svg",
-    "solution": "원본 그래프에서 ㉠은 아래로 열리는 폭이 더 좁은 포물선이고 ㉡은 위로 열리는 폭이 더 넓은 포물선이다.\n$y=ax^2$가 ㉠이므로 $a<0$이다. ㉡은 위로 열려 계수가 양수여야 하므로 $a$의 부호를 반대로 바꾼 꼴이다.\n또 ㉡이 ㉠보다 넓으므로 계수의 절댓값은 더 작아야 한다.\n따라서 계수는 $-\\frac13a$이고, ㉡의 식은 $y=-\\frac13ax^2$이다.\n정답은 ③이다.\n<br>",
+    "solution": "그래프에서 ㉠은 아래로 열리는 폭이 더 좁은 포물선이고 ㉡은 위로 열리는 폭이 더 넓은 포물선이다.\n$y=ax^2$가 ㉠이므로 $a<0$이다. ㉡은 위로 열려 계수가 양수여야 하므로 $a$의 부호를 반대로 바꾼 꼴이다.\n또 ㉡이 ㉠보다 넓으므로 계수의 절댓값은 더 작아야 한다.\n따라서 계수는 $-\\frac13a$이고, ㉡의 식은 $y=-\\frac13ax^2$이다.\n정답은 ③이다.\n<br>",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",

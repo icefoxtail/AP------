@@ -508,7 +508,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "④",
-    "solution": "$0 < a < b < 1$이므로 $1 < a + 1 < b + 1 < 2$이다.\n\n\n* ㄱ. 밑이 $1$보다 크므로 $\\log_{a+1}(b + 1) > \\log_{a+1}(a + 1) = 1$이고, $\\log_{b+1}(a + 1) < 1$이다. 따라서 $\\log_{a+1}(b + 1) > \\log_{b+1}(a + 1)$이므로 거짓이다.\n* ㄴ. 밑 $a$가 $0 < a < 1$이고 $b > a$이므로 $\\log_a b < \\log_a a = 1$이다. (참)\n* ㄷ. $0 < a < b < 1$에서 $\\log_a(a + 1) < 0$, $\\log_b(b + 1) < 0$이고, $a + 1 < b + 1$이며 $0 < a < b < 1$이므로 $y = \\log_a x$와 $y = \\log_b x$의 그래프를 비교하면 $x > 1$에서 $\\log_a x > \\log_b x$이다. 따라서 $\\log_a(a + 1) > \\log_a(b + 1) > \\log_b(b + 1)$... (잠깐: $a+1 < b+1$이고 밑 $a < 1$이면 $\\log_a(a+1) > \\log_a(b+1)$이고, $x=b+1>1$에서 $0 < a < b < 1$이면 $|\\log a| > |\\log b|$이므로 $\\log_a(b+1) = \\frac{\\ln(b+1)}{\\ln a} > \\frac{\\ln(b+1)}{\\ln b} = \\log_b(b+1)$이다!) 따라서 $\\log_a(a + 1) > \\log_b(b + 1)$이므로 참이다.\n\n\n그러므로 옳은 것은 ㄴ, ㄷ이고 정답은 ④이다.",
+    "solution": "ㄱ. $1<a+1<b+1$이므로 $\\log_{a+1}(b+1)>1$이고 $\\log_{b+1}(a+1)<1$이다. 주어진 부등호는 반대이다.<br>ㄴ. 밑 $a$가 $0$과 $1$ 사이이므로 $a<b$에서 $\\log_a b<\\log_a a=1$이다.<br>ㄷ. 로그함수의 감소 성질로 $\\log_a(a+1)>\\log_a(b+1)$이다. 또 $0<\\log_a b<1$이고 $\\log_b(b+1)<0$이므로 $\\log_a(b+1)=\\log_a b\\cdot\\log_b(b+1)>\\log_b(b+1)$이다. 따라서 ㄷ도 옳다.<br>옳은 것은 ㄴ, ㄷ이다.",
     "difficultyBucket": 4,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",

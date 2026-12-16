@@ -15,7 +15,7 @@ window.questionBank = [
       "$\\dfrac{6}{5}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 직각삼각형에서 삼각비를 변의 비로 나타낸 뒤 곱한다.\n$\\cos A=\\dfrac{AB}{AC}=\\dfrac23$이므로 $AB=2k$, $AC=3k$로 둘 수 있다.\n피타고라스 정리에서 $BC=\\sqrt{(3k)^2-(2k)^2}=\\sqrt5k$이다.\n따라서 $\\sin A=\\dfrac{BC}{AC}=\\dfrac{\\sqrt5}{3}$, $\\tan A=\\dfrac{BC}{AB}=\\dfrac{\\sqrt5}{2}$이다.\n$\\sin A\\times\\tan A=\\dfrac{\\sqrt5}{3}\\times\\dfrac{\\sqrt5}{2}=\\dfrac56$이므로 정답은 ④이다.",
+    "solution": "직각삼각형에서 삼각비를 변의 비로 나타낸 뒤 곱한다.\n$\\cos A=\\dfrac{AB}{AC}=\\dfrac23$이므로 $AB=2k$, $AC=3k$로 둘 수 있다.\n피타고라스 정리에서 $BC=\\sqrt{(3k)^2-(2k)^2}=\\sqrt5k$이다.\n따라서 $\\sin A=\\dfrac{BC}{AC}=\\dfrac{\\sqrt5}{3}$, $\\tan A=\\dfrac{BC}{AB}=\\dfrac{\\sqrt5}{2}$이다.\n$\\sin A\\times\\tan A=\\dfrac{\\sqrt5}{3}\\times\\dfrac{\\sqrt5}{2}=\\dfrac56$이므로 정답은 ④이다.",
     "tags": [
       "삼각비"
     ],
@@ -198,7 +198,7 @@ window.questionBank = [
       "$\\dfrac{15}{17}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 직각삼각형의 빗변과 두 직각변을 구한 뒤 수선으로 나뉜 작은 삼각형에서 sin을 계산한다.\n$BC=\\sqrt{12^2+5^2}=13$이다.\n$BH=\\dfrac{AB^2}{BC}=\\dfrac{144}{13}$, $HC=\\dfrac{AC^2}{BC}=\\dfrac{25}{13}$이다.\n그림의 각에 따라 $\\sin x=\\dfrac{BH}{AB}=\\dfrac{12}{13}$, $\\sin y=\\dfrac{HC}{AC}=\\dfrac{5}{13}$이다.\n$\\sin x+\\sin y=\\dfrac{12}{13}+\\dfrac{5}{13}=\\dfrac{17}{13}$이므로 정답은 ③이다.",
+    "solution": "직각삼각형의 빗변과 두 직각변을 구한 뒤 수선으로 나뉜 작은 삼각형에서 sin을 계산한다.\n$BC=\\sqrt{12^2+5^2}=13$이다.\n$BH=\\dfrac{AB^2}{BC}=\\dfrac{144}{13}$, $HC=\\dfrac{AC^2}{BC}=\\dfrac{25}{13}$이다.\n그림의 각에 따라 $\\sin x=\\dfrac{BH}{AB}=\\dfrac{12}{13}$, $\\sin y=\\dfrac{HC}{AC}=\\dfrac{5}{13}$이다.\n$\\sin x+\\sin y=\\dfrac{12}{13}+\\dfrac{5}{13}=\\dfrac{17}{13}$이므로 정답은 ③이다.",
     "tags": [
       "도형",
       "삼각비"
@@ -263,7 +263,7 @@ window.questionBank = [
       "$\\dfrac{3\\sqrt7}{25}$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 직각삼각형의 길이를 구한 뒤, $D$에서 $AC$에 내린 수선으로 두 직각삼각형을 만든다.\n$\\sin x=\\dfrac{BD}{AD}=\\dfrac{12}{AD}=\\dfrac34$이므로 $AD=16$이다.\n피타고라스 정리로 $AB=\\sqrt{16^2-12^2}=4\\sqrt7$이고, $BC=24$이다.\n직각삼각형 $ABC$에서 $AC=\\sqrt{(4\\sqrt7)^2+24^2}=4\\sqrt{43}$이다.\n$D$에서 $AC$에 내린 수선의 발을 $K$라 하면\n$AK^2+DK^2=16^2=256$, $CK^2+DK^2=12^2=144$이다.\n따라서 $(AK-CK)(AK+CK)=112$이고, $AK+CK=AC=4\\sqrt{43}$이므로 $AK-CK=\\dfrac{28}{\\sqrt{43}}$이다.\n$AK=\\dfrac{AC+(AK-CK)}2=\\dfrac{100}{\\sqrt{43}}$이고, $DK=\\sqrt{256-\\left(\\dfrac{100}{\\sqrt{43}}\\right)^2}=\\dfrac{12\\sqrt7}{\\sqrt{43}}$이다.\n직각삼각형 $ADK$에서 $\\tan y=\\dfrac{DK}{AK}=\\dfrac{3\\sqrt7}{25}$이므로 정답은 ⑤이다.",
+    "solution": "직각삼각형의 길이를 구한 뒤, $D$에서 $AC$에 내린 수선으로 두 직각삼각형을 만든다.\n$\\sin x=\\dfrac{BD}{AD}=\\dfrac{12}{AD}=\\dfrac34$이므로 $AD=16$이다.\n피타고라스 정리로 $AB=\\sqrt{16^2-12^2}=4\\sqrt7$이고, $BC=24$이다.\n직각삼각형 $ABC$에서 $AC=\\sqrt{(4\\sqrt7)^2+24^2}=4\\sqrt{43}$이다.\n$D$에서 $AC$에 내린 수선의 발을 $K$라 하면\n$AK^2+DK^2=16^2=256$, $CK^2+DK^2=12^2=144$이다.\n따라서 $(AK-CK)(AK+CK)=112$이고, $AK+CK=AC=4\\sqrt{43}$이므로 $AK-CK=\\dfrac{28}{\\sqrt{43}}$이다.\n$AK=\\dfrac{AC+(AK-CK)}2=\\dfrac{100}{\\sqrt{43}}$이고, $DK=\\sqrt{256-\\left(\\dfrac{100}{\\sqrt{43}}\\right)^2}=\\dfrac{12\\sqrt7}{\\sqrt{43}}$이다.\n직각삼각형 $ADK$에서 $\\tan y=\\dfrac{DK}{AK}=\\dfrac{3\\sqrt7}{25}$이므로 정답은 ⑤이다.",
     "tags": [
       "도형",
       "삼각비"
@@ -330,7 +330,7 @@ window.questionBank = [
       "$200\\rm\\,m$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 가까운 지점에서 수평거리와 높이가 같고, 두 관측 지점의 수평거리 차는 50 m이다.\n등대의 높이를 $h\\rm\\,m$라 하면 $45^\\circ$에서 가까운 지점과 등대 밑 사이 거리도 $h\\rm\\,m$이다.\n먼 지점에서는 수평거리가 $h+50$이므로 $\\tan30^\\circ=\\dfrac{h}{h+50}=\\dfrac1{\\sqrt3}$이다.\n$\\sqrt3h=h+50$, $(\\sqrt3-1)h=50$\n$h=\\dfrac{50}{\\sqrt3-1}=25(\\sqrt3+1)$이다.\n따라서 정답은 ②이다.",
+    "solution": "가까운 지점에서 수평거리와 높이가 같고, 두 관측 지점의 수평거리 차는 50 m이다.\n등대의 높이를 $h\\rm\\,m$라 하면 $45^\\circ$에서 가까운 지점과 등대 밑 사이 거리도 $h\\rm\\,m$이다.\n먼 지점에서는 수평거리가 $h+50$이므로 $\\tan30^\\circ=\\dfrac{h}{h+50}=\\dfrac1{\\sqrt3}$이다.\n$\\sqrt3h=h+50$, $(\\sqrt3-1)h=50$\n$h=\\dfrac{50}{\\sqrt3-1}=25(\\sqrt3+1)$이다.\n따라서 정답은 ②이다.",
     "tags": [
       "도형",
       "삼각비"
@@ -395,7 +395,7 @@ window.questionBank = [
       "$\\sqrt2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 정사면체의 높이는 밑면 정삼각형의 중심과 꼭짓점을 이은 직각삼각형에서 구한다.\n밑면의 한 변이 $a$이고 $H$가 중심이므로 $DH=\\dfrac{a}{\\sqrt3}$이다.\n$\\triangle ADH$에서 $AH=\\sqrt{AD^2-DH^2}=\\sqrt{a^2-\\dfrac{a^2}{3}}=\\dfrac{a\\sqrt6}{3}$이다.\n따라서 $\\sin x=\\dfrac{AH}{AD}=\\dfrac{\\sqrt6}{3}$이므로 정답은 ③이다.",
+    "solution": "정사면체의 높이는 밑면 정삼각형의 중심과 꼭짓점을 이은 직각삼각형에서 구한다.\n밑면의 한 변이 $a$이고 $H$가 중심이므로 $DH=\\dfrac{a}{\\sqrt3}$이다.\n$\\triangle ADH$에서 $AH=\\sqrt{AD^2-DH^2}=\\sqrt{a^2-\\dfrac{a^2}{3}}=\\dfrac{a\\sqrt6}{3}$이다.\n따라서 $\\sin x=\\dfrac{AH}{AD}=\\dfrac{\\sqrt6}{3}$이므로 정답은 ③이다.",
     "tags": [
       "도형",
       "삼각비"
@@ -527,7 +527,7 @@ window.questionBank = [
       "$\\dfrac{3}{4}$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 정사각형의 넓이에서 세 바깥 부분을 빼 $\\triangle BMN$의 넓이를 구한 뒤, 삼각형 넓이와 sin의 관계를 사용한다.\n한 변의 길이를 $s$라 하면 $BM^2=BN^2=\\left(\\dfrac{s}{2}\\right)^2+s^2=\\dfrac{5s^2}{4}$이다.\n또 $MN^2=\\left(\\dfrac{s}{2}\\right)^2+\\left(\\dfrac{s}{2}\\right)^2=\\dfrac{s^2}{2}$이다.\n정사각형에서 $\\triangle ABM$, $\\triangle BCN$, $\\triangle MND$의 넓이는 각각 $\\dfrac{s^2}{4}$, $\\dfrac{s^2}{4}$, $\\dfrac{s^2}{8}$이다.\n따라서 $[\\triangle BMN]=s^2-\\dfrac{s^2}{4}-\\dfrac{s^2}{4}-\\dfrac{s^2}{8}=\\dfrac{3s^2}{8}$이다.\n삼각형 넓이 공식에서 $\\dfrac{3s^2}{8}=\\dfrac12 BM\\cdot BN\\sin x=\\dfrac{5s^2}{8}\\sin x$이다.\n따라서 $\\sin x=\\dfrac35$이므로 정답은 ①이다.",
+    "solution": "정사각형의 넓이에서 세 바깥 부분을 빼 $\\triangle BMN$의 넓이를 구한 뒤, 삼각형 넓이와 sin의 관계를 사용한다.\n한 변의 길이를 $s$라 하면 $BM^2=BN^2=\\left(\\dfrac{s}{2}\\right)^2+s^2=\\dfrac{5s^2}{4}$이다.\n또 $MN^2=\\left(\\dfrac{s}{2}\\right)^2+\\left(\\dfrac{s}{2}\\right)^2=\\dfrac{s^2}{2}$이다.\n정사각형에서 $\\triangle ABM$, $\\triangle BCN$, $\\triangle MND$의 넓이는 각각 $\\dfrac{s^2}{4}$, $\\dfrac{s^2}{4}$, $\\dfrac{s^2}{8}$이다.\n따라서 $[\\triangle BMN]=s^2-\\dfrac{s^2}{4}-\\dfrac{s^2}{4}-\\dfrac{s^2}{8}=\\dfrac{3s^2}{8}$이다.\n삼각형 넓이 공식에서 $\\dfrac{3s^2}{8}=\\dfrac12 BM\\cdot BN\\sin x=\\dfrac{5s^2}{8}\\sin x$이다.\n따라서 $\\sin x=\\dfrac35$이므로 정답은 ①이다.",
     "tags": [
       "도형",
       "사각형"
@@ -597,7 +597,7 @@ window.questionBank = [
       "$24\\rm\\,cm^2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 포함각과 두 변으로 $\\triangle ABC$의 넓이를 구한 뒤, 중점과 선분비를 넓이비로 차례로 적용한다.\n$S_{ABC}=\\dfrac12\\times AB\\times AC\\times\\sin\\angle BAC$\n$=\\dfrac12\\times12\\times12\\times\\sin30^\\circ=36\\rm\\,cm^2$이다.\n$M$은 $BC$의 중점이므로 $BM=MC$이다. 두 삼각형 $ABM$, $ACM$은 밑변이 같고 높이가 같아 넓이가 같다.\n따라서 $S_{ABM}=\\dfrac12S_{ABC}=18\\rm\\,cm^2$이다.\n$AD:DB=2:1$이므로 $\\dfrac{AD}{AB}=\\dfrac23$이다.\n$\\triangle ADM$과 $\\triangle ABM$은 밑변이 각각 $AD$, $AB$이고, 꼭짓점 $M$에서 직선 $AB$까지의 높이가 같다.\n따라서 $S_{ADM}=\\dfrac{AD}{AB}S_{ABM}=\\dfrac23\\times18=12\\rm\\,cm^2$이다.\n정답은 ③이다.",
+    "solution": "포함각과 두 변으로 $\\triangle ABC$의 넓이를 구한 뒤, 중점과 선분비를 넓이비로 차례로 적용한다.\n$S_{ABC}=\\dfrac12\\times AB\\times AC\\times\\sin\\angle BAC$\n$=\\dfrac12\\times12\\times12\\times\\sin30^\\circ=36\\rm\\,cm^2$이다.\n$M$은 $BC$의 중점이므로 $BM=MC$이다. 두 삼각형 $ABM$, $ACM$은 밑변이 같고 높이가 같아 넓이가 같다.\n따라서 $S_{ABM}=\\dfrac12S_{ABC}=18\\rm\\,cm^2$이다.\n$AD:DB=2:1$이므로 $\\dfrac{AD}{AB}=\\dfrac23$이다.\n$\\triangle ADM$과 $\\triangle ABM$은 밑변이 각각 $AD$, $AB$이고, 꼭짓점 $M$에서 직선 $AB$까지의 높이가 같다.\n따라서 $S_{ADM}=\\dfrac{AD}{AB}S_{ABM}=\\dfrac23\\times18=12\\rm\\,cm^2$이다.\n정답은 ③이다.",
     "tags": [
       "도형",
       "삼각비",
@@ -658,7 +658,7 @@ window.questionBank = [
       "$100\\rm\\,m$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 두 관측 지점과 기구의 수직 높이를 직각삼각형으로 나타낸다.\n기구의 높이를 $h\\rm\\,m$라 하면 $45^\\circ$인 지점에서 기구 아래까지의 수평거리는 $h$이다.\n다른 지점까지는 $200-h$이므로 $\\tan30^\\circ=\\dfrac{h}{200-h}=\\dfrac1{\\sqrt3}$이다.\n$\\sqrt3h=200-h$, $(\\sqrt3+1)h=200$\n$h=\\dfrac{200}{\\sqrt3+1}=100(\\sqrt3-1)$이다.\n따라서 정답은 ①이다.",
+    "solution": "두 관측 지점과 기구의 수직 높이를 직각삼각형으로 나타낸다.\n기구의 높이를 $h\\rm\\,m$라 하면 $45^\\circ$인 지점에서 기구 아래까지의 수평거리는 $h$이다.\n다른 지점까지는 $200-h$이므로 $\\tan30^\\circ=\\dfrac{h}{200-h}=\\dfrac1{\\sqrt3}$이다.\n$\\sqrt3h=200-h$, $(\\sqrt3+1)h=200$\n$h=\\dfrac{200}{\\sqrt3+1}=100(\\sqrt3-1)$이다.\n따라서 정답은 ①이다.",
     "tags": [
       "도형",
       "삼각비"
@@ -723,7 +723,7 @@ window.questionBank = [
       "$\\triangle OAB\\cong\\triangle ODE$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 중심각이 같은 호의 길이는 같고, 같은 원에서 같은 호에 대한 현의 길이도 같다.\n$\\angle AOB=\\angle BOC=\\angle DOE$이므로 $\\overset{\\frown}{AB}=\\overset{\\frown}{BC}=\\overset{\\frown}{DE}$이다.\n따라서 $\\overset{\\frown}{BC}=\\overset{\\frown}{DE}$이고 $\\overline{BC}=\\overline{DE}$이다.\n또 $\\overset{\\frown}{AC}=\\overset{\\frown}{AB}+\\overset{\\frown}{BC}$이므로 $\\overset{\\frown}{DE}=\\dfrac12\\overset{\\frown}{AC}$이다.\n$\\triangle OAB$와 $\\triangle ODE$는 두 반지름과 그 사이의 중심각이 각각 같아 합동이다. 하지만 현 $AC$는 중심각 두 배에 대응하는 현이므로 일반적으로 $AC\\ne2DE$이다.\n따라서 옳지 않은 것은 ④이다.",
+    "solution": "중심각이 같은 호의 길이는 같고, 같은 원에서 같은 호에 대한 현의 길이도 같다.\n$\\angle AOB=\\angle BOC=\\angle DOE$이므로 $\\overset{\\frown}{AB}=\\overset{\\frown}{BC}=\\overset{\\frown}{DE}$이다.\n따라서 $\\overset{\\frown}{BC}=\\overset{\\frown}{DE}$이고 $\\overline{BC}=\\overline{DE}$이다.\n또 $\\overset{\\frown}{AC}=\\overset{\\frown}{AB}+\\overset{\\frown}{BC}$이므로 $\\overset{\\frown}{DE}=\\dfrac12\\overset{\\frown}{AC}$이다.\n$\\triangle OAB$와 $\\triangle ODE$는 두 반지름과 그 사이의 중심각이 각각 같아 합동이다. 하지만 현 $AC$는 중심각 두 배에 대응하는 현이므로 일반적으로 $AC\\ne2DE$이다.\n따라서 옳지 않은 것은 ④이다.",
     "tags": [
       "도형",
       "원"
@@ -790,7 +790,7 @@ window.questionBank = [
       "$65^\\circ$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 지름이 만드는 반원과 같은 길이의 호를 차례로 이용한다.\n$\\angle ABC=25^\\circ$가 보는 호 $AC$의 크기는 $2\\times25^\\circ=50^\\circ$이다.\n$\\overset{\\frown}{AC}=\\overset{\\frown}{CD}$이므로 호 $CD$도 $50^\\circ$이다.\n$AB$가 지름이므로 아래쪽 반원의 호 합은 $180^\\circ$이고, $\\overset{\\frown}{DB}=180^\\circ-50^\\circ-50^\\circ=80^\\circ$이다.\n$x=\\angle BCD=\\dfrac{80^\\circ}{2}=40^\\circ$이므로 정답은 ①이다.",
+    "solution": "지름이 만드는 반원과 같은 길이의 호를 차례로 이용한다.\n$\\angle ABC=25^\\circ$가 보는 호 $AC$의 크기는 $2\\times25^\\circ=50^\\circ$이다.\n$\\overset{\\frown}{AC}=\\overset{\\frown}{CD}$이므로 호 $CD$도 $50^\\circ$이다.\n$AB$가 지름이므로 아래쪽 반원의 호 합은 $180^\\circ$이고, $\\overset{\\frown}{DB}=180^\\circ-50^\\circ-50^\\circ=80^\\circ$이다.\n$x=\\angle BCD=\\dfrac{80^\\circ}{2}=40^\\circ$이므로 정답은 ①이다.",
     "tags": [
       "도형",
       "원"
@@ -855,7 +855,7 @@ window.questionBank = [
       "$36\\pi$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 현의 중점에 내린 수선에서 반지름·반현·활꼴의 높이 관계를 피타고라스 정리로 나타낸다.\n원의 중심을 $O$, 반지름을 $r$라 하자. $OM\\perp AB$이므로 $AM=3$이고 $OC=r$, $CM=1$이다.\n그림에서 $O,M,C$는 한 직선 위에 있고 $OM=r-1$이다.\n직각삼각형 $OMA$에서 $r^2=3^2+(r-1)^2$\n$r^2=9+r^2-2r+1$, $2r=10$, $r=5$이다.\n따라서 원래 접시의 넓이는 $\\pi r^2=25\\pi$이므로 정답은 ④이다.",
+    "solution": "현의 중점에 내린 수선에서 반지름·반현·활꼴의 높이 관계를 피타고라스 정리로 나타낸다.\n원의 중심을 $O$, 반지름을 $r$라 하자. $OM\\perp AB$이므로 $AM=3$이고 $OC=r$, $CM=1$이다.\n그림에서 $O,M,C$는 한 직선 위에 있고 $OM=r-1$이다.\n직각삼각형 $OMA$에서 $r^2=3^2+(r-1)^2$\n$r^2=9+r^2-2r+1$, $2r=10$, $r=5$이다.\n따라서 원래 접시의 넓이는 $\\pi r^2=25\\pi$이므로 정답은 ④이다.",
     "tags": [
       "도형",
       "원"
@@ -923,7 +923,7 @@ window.questionBank = [
       "$12\\pi\\rm\\,cm$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 원주각으로 호의 중심각을 구하고 같은 원의 호 길이를 비례시킨다.\n$\\angle BPC=50^\\circ$이므로 이에 대응하는 호 $BC$의 중심각은 $100^\\circ$이다.\n호 $BC$의 길이가 $10\\pi\\rm\\,cm$이므로 원둘레는 $10\\pi\\times\\dfrac{360}{100}=36\\pi\\rm\\,cm$이다.\n$AB$가 지름이므로 호 $AB$의 길이는 $36\\pi\\div2=18\\pi\\rm\\,cm$이다.\n따라서 $x=\\overset{\\frown}{AC}=18\\pi-10\\pi=8\\pi\\rm\\,cm$이므로 정답은 ①이다.",
+    "solution": "원주각으로 호의 중심각을 구하고 같은 원의 호 길이를 비례시킨다.\n$\\angle BPC=50^\\circ$이므로 이에 대응하는 호 $BC$의 중심각은 $100^\\circ$이다.\n호 $BC$의 길이가 $10\\pi\\rm\\,cm$이므로 원둘레는 $10\\pi\\times\\dfrac{360}{100}=36\\pi\\rm\\,cm$이다.\n$AB$가 지름이므로 호 $AB$의 길이는 $36\\pi\\div2=18\\pi\\rm\\,cm$이다.\n따라서 $x=\\overset{\\frown}{AC}=18\\pi-10\\pi=8\\pi\\rm\\,cm$이므로 정답은 ①이다.",
     "tags": [
       "도형",
       "원"
@@ -988,7 +988,7 @@ window.questionBank = [
       "$10\\rm\\,cm$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 한 점에서 원에 그은 두 접선의 길이가 같음을 각 접점에서 적용한다.\n점 $C$에서 $CA=CE$, 점 $D$에서 $DB=DE$이다.\n$CD=CE+DE=5$이고 $PA=PB$이므로 $7+CE=8+DE$이다.\n$CE-DE=1$, $CE+DE=5$를 풀면 $CE=3$, $DE=2$이다.\n$PB=PD+DB=8+2=10\\rm\\,cm$이므로 정답은 ⑤이다.",
+    "solution": "한 점에서 원에 그은 두 접선의 길이가 같음을 각 접점에서 적용한다.\n점 $C$에서 $CA=CE$, 점 $D$에서 $DB=DE$이다.\n$CD=CE+DE=5$이고 $PA=PB$이므로 $7+CE=8+DE$이다.\n$CE-DE=1$, $CE+DE=5$를 풀면 $CE=3$, $DE=2$이다.\n$PB=PD+DB=8+2=10\\rm\\,cm$이므로 정답은 ⑤이다.",
     "tags": [
       "도형",
       "원"
@@ -1053,7 +1053,7 @@ window.questionBank = [
       "$65^\\circ$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 외부 할선의 각에서 서로 마주 보는 두 호의 차를 구한 뒤 네 호의 합을 사용한다.\n원 위의 호 $AB,BC,CD,DA$를 각각 $u,v,w,z$라 하자.\n점 $P$에서 $w-u=2\\times30^\\circ=60^\\circ$, 점 $Q$에서 $z-v=2\\times40^\\circ=80^\\circ$이다.\n$u+v+w+z=360^\\circ$에 대입하면 $u+v+(u+60^\\circ)+(v+80^\\circ)=360^\\circ$이다.\n따라서 $u+v=110^\\circ$이고, $x=\\angle CDA=\\dfrac{u+v}{2}=55^\\circ$이다.\n정답은 ④이다.",
+    "solution": "두 외부 할선의 각에서 서로 마주 보는 두 호의 차를 구한 뒤 네 호의 합을 사용한다.\n원 위의 호 $AB,BC,CD,DA$를 각각 $u,v,w,z$라 하자.\n점 $P$에서 $w-u=2\\times30^\\circ=60^\\circ$, 점 $Q$에서 $z-v=2\\times40^\\circ=80^\\circ$이다.\n$u+v+w+z=360^\\circ$에 대입하면 $u+v+(u+60^\\circ)+(v+80^\\circ)=360^\\circ$이다.\n따라서 $u+v=110^\\circ$이고, $x=\\angle CDA=\\dfrac{u+v}{2}=55^\\circ$이다.\n정답은 ④이다.",
     "tags": [
       "도형",
       "원"
@@ -1118,7 +1118,7 @@ window.questionBank = [
       "$40-8\\pi\\rm\\,cm^2$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 접선의 길이로 사다리꼴의 빗변과 높이를 구한 뒤 반원의 넓이를 뺀다.\n점 $D$에서 그은 두 접선은 같으므로 $DT=DA=8\\rm\\,cm$이고, 점 $C$에서 그은 두 접선은 같으므로 $CT=CB=2\\rm\\,cm$이다.\n따라서 $DC=DT+TC=10\\rm\\,cm$이다. 높이 차는 $8-2=6\\rm\\,cm$이므로 직각삼각형에서 $AB=\\sqrt{10^2-6^2}=8\\rm\\,cm$이다.\n사다리꼴 $DABC$의 넓이는 $\\dfrac{8+2}{2}\\times8=40\\rm\\,cm^2$이다.\n반원의 반지름은 $4\\rm\\,cm$이므로 넓이는 $\\dfrac12\\pi\\times4^2=8\\pi\\rm\\,cm^2$이다.\n색칠한 부분의 넓이는 $40-8\\pi\\rm\\,cm^2$이므로 정답은 ⑤이다.",
+    "solution": "접선의 길이로 사다리꼴의 빗변과 높이를 구한 뒤 반원의 넓이를 뺀다.\n점 $D$에서 그은 두 접선은 같으므로 $DT=DA=8\\rm\\,cm$이고, 점 $C$에서 그은 두 접선은 같으므로 $CT=CB=2\\rm\\,cm$이다.\n따라서 $DC=DT+TC=10\\rm\\,cm$이다. 높이 차는 $8-2=6\\rm\\,cm$이므로 직각삼각형에서 $AB=\\sqrt{10^2-6^2}=8\\rm\\,cm$이다.\n사다리꼴 $DABC$의 넓이는 $\\dfrac{8+2}{2}\\times8=40\\rm\\,cm^2$이다.\n반원의 반지름은 $4\\rm\\,cm$이므로 넓이는 $\\dfrac12\\pi\\times4^2=8\\pi\\rm\\,cm^2$이다.\n색칠한 부분의 넓이는 $40-8\\pi\\rm\\,cm^2$이므로 정답은 ⑤이다.",
     "tags": [
       "도형",
       "원"
@@ -1252,7 +1252,7 @@ window.questionBank = [
       "$20\\rm\\,cm$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 원 안에서 만나는 두 현의 두 부분의 곱은 같다.\n$AP\\times PB=CP\\times DP$이므로 $5\\times8=CP\\times DP=40$이다.\n$CP:DP=2:5$이므로 $CP=2k$, $DP=5k$로 두면 $10k^2=40$이다.\n$k^2=4$이고 길이는 양수이므로 $k=2$, $DP=10\\rm\\,cm$이다.\n정답은 ③이다.",
+    "solution": "원 안에서 만나는 두 현의 두 부분의 곱은 같다.\n$AP\\times PB=CP\\times DP$이므로 $5\\times8=CP\\times DP=40$이다.\n$CP:DP=2:5$이므로 $CP=2k$, $DP=5k$로 두면 $10k^2=40$이다.\n$k^2=4$이고 길이는 양수이므로 $k=2$, $DP=10\\rm\\,cm$이다.\n정답은 ③이다.",
     "tags": [
       "도형",
       "원"
@@ -1313,7 +1313,7 @@ window.questionBank = [
     "content": "[서술형 1] 오른쪽 그림과 같이 모서리의 길이가 모두 $a$인 정사각뿔 $V$-$ABCD$에서 점 $M,N$은 각각 모서리 $AB,CD$의 중점일 때, $(\\sin x+\\cos x)\\times\\tan x$의 값을 구하시오. [7점]",
     "choices": [],
     "answer": "$\\dfrac{2+\\sqrt2}{\\sqrt3}$",
-    "solution": "[키포인트] $\\triangle VMN$은 이등변삼각형이므로 밑변의 중점에 수선을 내려 직각삼각형으로 나눈다.\n옆면 $\\triangle VAB$와 $\\triangle VCD$는 모두 정삼각형이다. 따라서 $VM=VN=\\dfrac{\\sqrt3}{2}a$이다.\n밑면에서 마주 보는 두 변의 중점을 이은 선분은 한 변과 같으므로 $MN=a$이다.\n$V$에서 $MN$에 내린 수선의 발을 $H$라 하면 $MH=\\dfrac a2$이다.\n직각삼각형 $VMH$에서 $VH=\\sqrt{VM^2-MH^2}=\\sqrt{\\dfrac{3a^2}{4}-\\dfrac{a^2}{4}}=\\dfrac a{\\sqrt2}$이다.\n따라서 $\\sin x=\\dfrac{VH}{VM}=\\sqrt{\\dfrac23}$, $\\cos x=\\dfrac{MH}{VM}=\\dfrac1{\\sqrt3}$, $\\tan x=\\dfrac{VH}{MH}=\\sqrt2$이다.\n$(\\sin x+\\cos x)\\tan x=\\left(\\sqrt{\\dfrac23}+\\dfrac1{\\sqrt3}\\right)\\sqrt2=\\dfrac{2+\\sqrt2}{\\sqrt3}$.",
+    "solution": "$\\triangle VMN$은 이등변삼각형이므로 밑변의 중점에 수선을 내려 직각삼각형으로 나눈다.\n옆면 $\\triangle VAB$와 $\\triangle VCD$는 모두 정삼각형이다. 따라서 $VM=VN=\\dfrac{\\sqrt3}{2}a$이다.\n밑면에서 마주 보는 두 변의 중점을 이은 선분은 한 변과 같으므로 $MN=a$이다.\n$V$에서 $MN$에 내린 수선의 발을 $H$라 하면 $MH=\\dfrac a2$이다.\n직각삼각형 $VMH$에서 $VH=\\sqrt{VM^2-MH^2}=\\sqrt{\\dfrac{3a^2}{4}-\\dfrac{a^2}{4}}=\\dfrac a{\\sqrt2}$이다.\n따라서 $\\sin x=\\dfrac{VH}{VM}=\\sqrt{\\dfrac23}$, $\\cos x=\\dfrac{MH}{VM}=\\dfrac1{\\sqrt3}$, $\\tan x=\\dfrac{VH}{MH}=\\sqrt2$이다.\n$(\\sin x+\\cos x)\\tan x=\\left(\\sqrt{\\dfrac23}+\\dfrac1{\\sqrt3}\\right)\\sqrt2=\\dfrac{2+\\sqrt2}{\\sqrt3}$.",
     "tags": [
       "도형",
       "삼각비"
@@ -1371,7 +1371,7 @@ window.questionBank = [
     "content": "[서술형 2] 오른쪽 그림의 원 $O$는 $\\overline{AB}=\\overline{AC}=5$, $\\overline{BC}=8$인 이등변삼각형 $ABC$의 외접원이고, 점 $Q$는 $\\overline{AP}$의 연장선과 $\\overline{BC}$의 연장선의 교점이다. $\\overline{AP}:\\overline{PQ}=1:3$일 때, $\\overline{BQ}$의 길이를 구하시오. [6점]",
     "choices": [],
     "answer": "$4+\\sqrt{91}$",
-    "solution": "[키포인트] $Q$에서 나간 두 할선의 길이 곱을 같게 하여 $q$를 구한다.\n$AB=AC=5$, $BC=8$이므로 $A$에서 $BC$에 내린 높이는 $\\sqrt{5^2-4^2}=3$이다.\n$B=(0,0)$, $C=(8,0)$, $A=(4,3)$, $Q=(q,0)$로 두면 $q>8$이다.\n$QA^2=(q-4)^2+3^2=q^2-8q+25$, $QB=q$, $QC=q-8$이다.\n$AP:PQ=1:3$이고 $A,P,Q$의 순서가 이와 같으므로 $QA=AP+PQ=4PQ/3$이다.\n$QP=\\dfrac34QA$\n할선 정리에 따라\n$QA\\cdot QP=QB\\cdot QC$\n$\\dfrac34(q^2-8q+25)=q(q-8)$\n$3(q^2-8q+25)=4q(q-8)$\n$q^2-8q-75=0$\n$q=4\\pm\\sqrt{91}$\n$q>8$이므로 $q=4+\\sqrt{91}$이다.\n따라서 $\\overline{BQ}=4+\\sqrt{91}$이다.",
+    "solution": "$Q$에서 나간 두 할선의 길이 곱을 같게 하여 $q$를 구한다.\n$AB=AC=5$, $BC=8$이므로 $A$에서 $BC$에 내린 높이는 $\\sqrt{5^2-4^2}=3$이다.\n$B=(0,0)$, $C=(8,0)$, $A=(4,3)$, $Q=(q,0)$로 두면 $q>8$이다.\n$QA^2=(q-4)^2+3^2=q^2-8q+25$, $QB=q$, $QC=q-8$이다.\n$AP:PQ=1:3$이고 $A,P,Q$의 순서가 이와 같으므로 $QA=AP+PQ=4PQ/3$이다.\n$QP=\\dfrac34QA$\n할선 정리에 따라\n$QA\\cdot QP=QB\\cdot QC$\n$\\dfrac34(q^2-8q+25)=q(q-8)$\n$3(q^2-8q+25)=4q(q-8)$\n$q^2-8q-75=0$\n$q=4\\pm\\sqrt{91}$\n$q>8$이므로 $q=4+\\sqrt{91}$이다.\n따라서 $\\overline{BQ}=4+\\sqrt{91}$이다.",
     "tags": [
       "도형",
       "원"

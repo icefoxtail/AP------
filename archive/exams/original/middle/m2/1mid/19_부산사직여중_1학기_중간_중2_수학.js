@@ -11,8 +11,8 @@ window.examData = {
         "$100x-x$",
         "$10x-x$"
       ],
-      answer: "",
-      solution: ""
+      answer: "④",
+      solution: "순환마디가 $85$로 두 자리이다. $100x=185.8585\\cdots$에서 $x$를 빼면 소수 부분이 없어져 $100x-x=184$가 된다."
     },
     {
       id: 2,
@@ -24,8 +24,8 @@ window.examData = {
         "28",
         "35"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "분자를 약분한 뒤 분모에 $2,5$ 이외의 소인수가 남아야 한다. $21=3\\times7$을 넣으면 $7$을 약분해도 분모에 $3$이 남는다."
     },
     {
       id: 3,
@@ -38,7 +38,7 @@ window.examData = {
         "253"
       ],
       answer: "①",
-      solution: "$x=0.1\\dot{9}\\dot{3}$이라 하자.\n$10x=1.939393\\cdots$\n$1000x=193.939393\\cdots$\n두 식을 빼면\n$990x=192$\n$x=\\dfrac{192}{990}$\n$=\\dfrac{32}{165}$이다.\n$32$와 $165$는 서로소이므로\n$a=165$, $b=32$이다.\n$a-b=165-32=133$\n따라서 정답은 ①이다."
+      solution: "$x=0.193939\\cdots$라 하면 $1000x-10x=193-1=192$이다. $x=\\dfrac{192}{990}=\\dfrac{32}{165}$이므로 $a-b=165-32=133$이다."
     },
     {
       id: 4,
@@ -50,8 +50,8 @@ window.examData = {
         "$0.2\\dot{6}$",
         "$0.2\\dot{7}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "②",
+      solution: "$0.\\dot1=\\dfrac19$이므로 $A=\\dfrac{16}{45}-\\dfrac19=\\dfrac{11}{45}=0.2444\\cdots=0.2\\dot4$이다."
     },
     {
       id: 5,
@@ -63,8 +63,8 @@ window.examData = {
         "순환소수 중에는 유리수가 아닌 수도 있다.",
         "유한소수로 나타낼 수 없는 분수는 모두 순환소수로 나타낼 수 있다."
       ],
-      answer: "",
-      solution: "",
+      answer: "②, ⑤",
+      solution: "순환소수는 분수로 나타낼 수 있으므로 유리수이다. 분수를 소수로 나타내면 유한소수가 되거나 나머지가 반복되어 순환소수가 된다. 반면 순환하지 않는 무한소수는 유리수가 아니다. 따라서 ②, ⑤이다.",
       "solutionImage": "assets/images/19_부산사직여중_1학기_중간_중2_수학/q5-solution.svg",
       "solutionImageAlt": "해설 그림: 가로선 위에 순환소수 0.333..., 유한소수 0.5, 무리수 π가 왼쪽부터 놓여 있고, 앞의 두 수 아래에 유리수라는 묶음 표시가 있다.",
       "solutionImageCaption": "순환소수는 모두 분수로 나타낼 수 있으므로 유리수이다. 유한소수로 나타낼 수 없는 분수도 모두 순환소수로 나타낼 수 있다. 모든 유리수가 유한소수인 것은 아니고, 무한소수 중에는 순환소수가 아닌 무리수도 있다. 따라서 답은 ②, ⑤이다.",
@@ -81,8 +81,8 @@ window.examData = {
         "30",
         "39"
       ],
-      answer: "",
-      solution: ""
+      answer: "⑤",
+      solution: "$250=2\\cdot5^3$이므로 분모가 $10$의 거듭제곱이 되려면 최소 $4$를 곱해야 한다. $\\dfrac9{250}=\\dfrac{36}{10^3}$이므로 최솟값은 $36+3=39$이다."
     },
     {
       id: 7,
@@ -94,8 +94,8 @@ window.examData = {
         "$\\frac{a^4+a^4}{a^2+a^2+a^2+a^2} = \\frac{a^2}{2}$",
         "$(-x^2)^3 \\times (-x^4)^2 = x^{14}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "④",
+      solution: "④의 좌변은 $\\dfrac{2a^4}{4a^2}=\\dfrac{a^2}2$이다. 나머지 좌변은 차례로 ① $\\dfrac{b^{12}}{a^8}$, ② $1$, ③ $\\dfrac1{a^9}$, ⑤ $-x^{14}$이다."
     },
     {
       id: 8,
@@ -107,8 +107,8 @@ window.examData = {
         "$12ab^3\\text{cm}$",
         "$12a^2b^3\\text{cm}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "밑넓이는 $6a^2\\cdot2ab^2=12a^3b^2$이다. 부피를 밑넓이로 나누면 높이는 $\\dfrac{72a^5b^5}{12a^3b^2}=6a^2b^3\\,\\mathrm{cm}$이다."
     },
     {
       id: 9,
@@ -120,8 +120,8 @@ window.examData = {
         "$2x+y$",
         "$6x-y$"
       ],
-      answer: "",
-      solution: ""
+      answer: "①",
+      solution: "각 항을 분모로 나누어 정리하면 $(-4x+3y)-(4y-2x)=-2x-y$이다."
     },
     {
       id: 10,
@@ -133,8 +133,8 @@ window.examData = {
         "7",
         "12"
       ],
-      answer: "",
-      solution: ""
+      answer: "④",
+      solution: "첫 식에서 $x^2$항은 $-3x^2$, 둘째 식에서 $xy$항은 $10xy$이다. 계수의 합은 $-3+10=7$이다."
     },
     {
       id: 11,
@@ -146,8 +146,8 @@ window.examData = {
         "$\\frac{3}{2xy^3}$",
         "$\\frac{3}{2}x^3y$"
       ],
-      answer: "",
-      solution: ""
+      answer: "⑤",
+      solution: "거꾸로 계산하면 (나)는 $(-\\dfrac13xy^2)(-2x^4y)=\\dfrac23x^5y^3$이다. 이를 $\\dfrac49x^2y^2$으로 나누면 (가)는 $\\dfrac32x^3y$이다."
     },
     {
       id: 12,
@@ -159,8 +159,8 @@ window.examData = {
         "$2a^3b^4$",
         "$3a^2b^4$"
       ],
-      answer: "",
-      solution: ""
+      answer: "④",
+      solution: "빈칸을 $X$라 하면 $-24a^4b^7=-12ab^3X$이다. 따라서 $X=2a^3b^4$이다."
     },
     {
       id: 13,
@@ -172,8 +172,8 @@ window.examData = {
         "$3A$",
         "$\\frac{20}{3}A$"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "$3^{2020}=3A$, $3^{2018}=\\dfrac A3$이므로 합은 $3A+\\dfrac A3=\\dfrac{10}3A$이다."
     },
     {
       id: 14,
@@ -185,8 +185,8 @@ window.examData = {
         "$-2x-10y$",
         "$5x-9y$"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "$A=-7x-6y-x+5y=-8x-y$이다. $6B=3(3x-5y)-2(2x-3y)=5x-9y$이므로 합은 $-3x-10y$이다."
     },
     {
       id: 15,
@@ -198,8 +198,8 @@ window.examData = {
         "$a-2b$",
         "$2a+b$"
       ],
-      answer: "",
-      solution: ""
+      answer: "②",
+      solution: "빈칸을 $X$라 하면 좌변은 $5a-(2b-a-3a+X+4b)=9a-6b-X$이다. 따라서 $X=9a-6b-(10a-7b)=-a+b$이다."
     },
     {
       id: 16,
@@ -211,8 +211,8 @@ window.examData = {
         "$\\frac{2}{3}$",
         "$\\frac{4}{3}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "①",
+      solution: "계수의 합은 $\\dfrac16-a-\\dfrac23-\\dfrac56=-\\dfrac43-a$이다. 이 값이 $0$이므로 $a=-\\dfrac43$이다."
     },
     {
       id: 17,
@@ -224,8 +224,8 @@ window.examData = {
         "9",
         "10"
       ],
-      answer: "",
-      solution: ""
+      answer: "①",
+      solution: "두 나눗셈의 결과는 각각 $2a-3b$, $-5b+5a$이다. 차는 $-3a+2b=1+5=6$이다."
     },
     {
       id: 18,
@@ -237,8 +237,8 @@ window.examData = {
         "$a-10b$",
         "$2a+b$"
       ],
-      answer: "",
-      solution: "",
+      answer: "②",
+      solution: "윗줄 가운데 식은 $-4b-(2a-b)=-2a-3b$이다. 가운데 줄 왼쪽은 $(a+b)+(-2a-3b)=-a-2b$이므로 $A=-a-6b$이다.",
       "solutionImage": "assets/images/19_부산사직여중_1학기_중간_중2_수학/q18-solution.svg",
       "solutionImageAlt": "해설 그림: 세 칸인 맨 윗줄, 두 칸인 가운데 줄, 한 칸인 맨 아래 칸이 대각선으로 이어진 피라미드 모양 그림이다. 칸마다 a+b, −2a−3b, 2a−b, −a−2b, −4b, A=−a−6b가 적혀 있다.",
       "solutionImageCaption": "맨 윗줄 가운데 칸을 x라 하면 이웃한 두 칸을 더한 값이 −4b이므로 x+(2a−b)=−4b에서 x=−2a−3b이다. 왼쪽 가운데 칸은 (a+b)+(−2a−3b)=−a−2b이다. 따라서 A=(−a−2b)+(−4b)=−a−6b이다. 따라서 답은 ②이다.",
@@ -254,8 +254,8 @@ window.examData = {
         "5",
         "7"
       ],
-      answer: "",
-      solution: ""
+      answer: "⑤",
+      solution: "$2$의 거듭제곱의 일의 자리는 $2,4,8,6$이 반복된다. $31=4\\cdot7+3$이므로 $a=8$이다. $3^{12}\\cdot81^{24}=3^{108}$이고 $108$은 $4$의 배수이므로 $b=1$이다. 차는 $7$이다."
     }
   ]
 };

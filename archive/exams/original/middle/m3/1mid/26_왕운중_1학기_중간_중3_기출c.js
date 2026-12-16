@@ -23,7 +23,7 @@ window.questionBank = [
       "3과 -3"
     ],
     "answer": "②",
-    "solution": "[키포인트] ‘9의 제곱근’과 기호 $\\sqrt{9}$를 구분한다.\n① 9의 제곱근은 제곱해서 9가 되는 수이므로 $3,-3$, 즉 $\\pm3$이다.\n② ‘제곱근 9’는 $\\sqrt{9}$를 뜻하므로 값은 $3$이다.\n③ 제곱해서 9가 되는 수는 $\\pm3$이다.\n④ $x^2=9$의 해는 $x=\\pm3$이다.\n⑤ 3과 -3은 $\\pm3$이다.\n따라서 나머지 넷과 값이 다른 것은 ②이다.",
+    "solution": "‘9의 제곱근’과 기호 $\\sqrt{9}$를 구분한다.\n① 9의 제곱근은 제곱해서 9가 되는 수이므로 $3,-3$, 즉 $\\pm3$이다.\n② ‘제곱근 9’는 $\\sqrt{9}$를 뜻하므로 값은 $3$이다.\n③ 제곱해서 9가 되는 수는 $\\pm3$이다.\n④ $x^2=9$의 해는 $x=\\pm3$이다.\n⑤ 3과 -3은 $\\pm3$이다.\n따라서 나머지 넷과 값이 다른 것은 ②이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -51,7 +51,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\sqrt{a^2}=|a|$와 제곱의 성질을 이용해 각 보기를 확인한다.\nㄱ. $\\left(\\sqrt{\\frac35}\\right)^2=\\frac35$이므로 거짓이다.\nㄴ. $\\sqrt{\\left(-\\frac15\\right)^2}=\\left|-\\frac15\\right|=\\frac15$이므로 참이다.\nㄷ. $-\\sqrt{(-0.3)^2}=-|-0.3|=-0.3$이므로 참이다.\nㄹ. $(-\\sqrt{19})^2=19$이므로 거짓이다.\n따라서 옳은 것은 ㄴ, ㄷ이고 정답은 ③이다.",
+    "solution": "$\\sqrt{a^2}=|a|$와 제곱의 성질을 이용해 각 보기를 확인한다.\nㄱ. $\\left(\\sqrt{\\frac35}\\right)^2=\\frac35$이므로 거짓이다.\nㄴ. $\\sqrt{\\left(-\\frac15\\right)^2}=\\left|-\\frac15\\right|=\\frac15$이므로 참이다.\nㄷ. $-\\sqrt{(-0.3)^2}=-|-0.3|=-0.3$이므로 참이다.\nㄹ. $(-\\sqrt{19})^2=19$이므로 거짓이다.\n따라서 옳은 것은 ㄴ, ㄷ이고 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -79,7 +79,7 @@ window.questionBank = [
       "근호를 사용하여 나타낸 수는 모두 무리수이다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 실수는 유리수와 무리수로 나뉜다는 사실을 이용한다.\n① 순환소수는 무한소수이지만 유리수이므로 거짓이다.\n② $0=\\frac01$이므로 유리수이다. 거짓이다.\n③ $\\frac13=0.333\\cdots$처럼 유리수 중에는 무한소수로 나타나는 수도 있다. 거짓이다.\n④ 실수 중 무리수가 아닌 수는 모두 유리수이다. 참이다.\n⑤ $\\sqrt4=2$처럼 근호가 있어도 유리수인 경우가 있다. 거짓이다.\n따라서 정답은 ④이다.",
+    "solution": "실수는 유리수와 무리수로 나뉜다는 사실을 이용한다.\n① 순환소수는 무한소수이지만 유리수이므로 거짓이다.\n② $0=\\frac01$이므로 유리수이다. 거짓이다.\n③ $\\frac13=0.333\\cdots$처럼 유리수 중에는 무한소수로 나타나는 수도 있다. 거짓이다.\n④ 실수 중 무리수가 아닌 수는 모두 유리수이다. 참이다.\n⑤ $\\sqrt4=2$처럼 근호가 있어도 유리수인 경우가 있다. 거짓이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -116,7 +116,7 @@ window.questionBank = [
       "$(-\\sqrt{2})^2\\times(\\sqrt{3})^2=6$"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\sqrt{a^2}=|a|$를 이용해 다섯 식을 직접 계산한다.\n① $\\sqrt4+\\sqrt{36}=2+6=8$\n② $\\sqrt3\\times\\sqrt{12}=\\sqrt{36}=6$\n③ $\\sqrt{8^2}\\div\\sqrt{(-2)^2}=8\\div2=4$이므로 제시된 $-4$와 다르다.\n④ $\\sqrt{(-3)^2}-\\sqrt{4^2}=3-4=-1$\n⑤ $(-\\sqrt2)^2(\\sqrt3)^2=2\\times3=6$\n따라서 옳지 않은 것은 ③이다.",
+    "solution": "$\\sqrt{a^2}=|a|$를 이용해 다섯 식을 직접 계산한다.\n① $\\sqrt4+\\sqrt{36}=2+6=8$\n② $\\sqrt3\\times\\sqrt{12}=\\sqrt{36}=6$\n③ $\\sqrt{8^2}\\div\\sqrt{(-2)^2}=8\\div2=4$이므로 제시된 $-4$와 다르다.\n④ $\\sqrt{(-3)^2}-\\sqrt{4^2}=3-4=-1$\n⑤ $(-\\sqrt2)^2(\\sqrt3)^2=2\\times3=6$\n따라서 옳지 않은 것은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -152,7 +152,7 @@ window.questionBank = [
       "$\\sqrt{3}+5\\lt6$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 같은 항을 양변에서 없앤 뒤 제곱근의 크기를 비교한다.\n① $\\sqrt6<\\sqrt5$가 되어 거짓이다.\n② $\\sqrt2<1$이 되어 거짓이다.\n③ $\\sqrt3<\\sqrt5$이므로 $-\\sqrt3>-\\sqrt5$, 따라서 $2-\\sqrt3>2-\\sqrt5$이다.\n④ $\\sqrt5<\\sqrt3$가 되어 거짓이다.\n⑤ $\\sqrt3<1$이 되어 거짓이다.\n따라서 정답은 ③이다.",
+    "solution": "같은 항을 양변에서 없앤 뒤 제곱근의 크기를 비교한다.\n① $\\sqrt6<\\sqrt5$가 되어 거짓이다.\n② $\\sqrt2<1$이 되어 거짓이다.\n③ $\\sqrt3<\\sqrt5$이므로 $-\\sqrt3>-\\sqrt5$, 따라서 $2-\\sqrt3>2-\\sqrt5$이다.\n④ $\\sqrt5<\\sqrt3$가 되어 거짓이다.\n⑤ $\\sqrt3<1$이 되어 거짓이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -187,7 +187,7 @@ window.questionBank = [
       "11"
     ],
     "answer": "②",
-    "solution": "[키포인트] 양수 $a$이므로 여러 제곱근의 곱을 한 근호로 묶을 수 있다.\n$\\sqrt2\\sqrt a\\sqrt5\\sqrt{20}\\sqrt{2a}=\\sqrt{400a^2}$이고, $a>0$이므로 $\\sqrt{400a^2}=20a$이다.\n따라서 $20a=60$에서 $a=3$이고 정답은 ②이다.",
+    "solution": "양수 $a$이므로 여러 제곱근의 곱을 한 근호로 묶을 수 있다.\n$\\sqrt2\\sqrt a\\sqrt5\\sqrt{20}\\sqrt{2a}=\\sqrt{400a^2}$이고, $a>0$이므로 $\\sqrt{400a^2}=20a$이다.\n따라서 $20a=60$에서 $a=3$이고 정답은 ②이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -218,7 +218,7 @@ window.questionBank = [
       "E"
     ],
     "answer": "④",
-    "solution": "[키포인트] 한 변이 1인 정사각형의 대각선 길이는 $\\sqrt2$이다.\n그림에서 기준점 $-1$에서 오른쪽으로 $\\sqrt2$만큼 이동한 점이 $-1+\\sqrt2$에 해당한다.\n해당 원호가 수직선과 만나는 점은 D이므로 정답은 ④이다.",
+    "solution": "한 변이 1인 정사각형의 대각선 길이는 $\\sqrt2$이다.\n그림에서 기준점 $-1$에서 오른쪽으로 $\\sqrt2$만큼 이동한 점이 $-1+\\sqrt2$에 해당한다.\n해당 원호가 수직선과 만나는 점은 D이므로 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -250,7 +250,7 @@ window.questionBank = [
       "2"
     ],
     "answer": "①",
-    "solution": "[키포인트] 근호를 간단히 한 뒤 $\\sqrt3$, $\\sqrt5$의 계수를 비교한다.\n$(\\sqrt{40}-2\\sqrt6)\\div\\sqrt2=2\\sqrt5-2\\sqrt3$이고,\n$\\sqrt5(\\sqrt{15}-\\sqrt9)=5\\sqrt3-3\\sqrt5$이다.\n따라서 전체 식은 $-7\\sqrt3+5\\sqrt5$이므로 $a=-7$, $b=5$이다.\n따라서 $a+b=-2$이고 정답은 ①이다.",
+    "solution": "근호를 간단히 한 뒤 $\\sqrt3$, $\\sqrt5$의 계수를 비교한다.\n$(\\sqrt{40}-2\\sqrt6)\\div\\sqrt2=2\\sqrt5-2\\sqrt3$이고,\n$\\sqrt5(\\sqrt{15}-\\sqrt9)=5\\sqrt3-3\\sqrt5$이다.\n따라서 전체 식은 $-7\\sqrt3+5\\sqrt5$이므로 $a=-7$, $b=5$이다.\n따라서 $a+b=-2$이고 정답은 ①이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -287,7 +287,7 @@ window.questionBank = [
       "805"
     ],
     "answer": "③",
-    "solution": "[키포인트] 양수의 범위에서는 부등식의 세 항을 제곱해도 대소관계가 유지된다.\n$200<\\sqrt x<202$이므로 $40000<x<40804$이다.\n자연수 $x$는 $40001,40002,\\ldots,40803$이고 개수는 $40803-40001+1=803$개이다.\n따라서 정답은 ③이다.",
+    "solution": "양수의 범위에서는 부등식의 세 항을 제곱해도 대소관계가 유지된다.\n$200<\\sqrt x<202$이므로 $40000<x<40804$이다.\n자연수 $x$는 $40001,40002,\\ldots,40803$이고 개수는 $40803-40001+1=803$개이다.\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -319,7 +319,7 @@ window.questionBank = [
       "6"
     ],
     "answer": "④",
-    "solution": "[키포인트] $N(x)=5$는 $\\sqrt x$의 정수부분이 5라는 뜻이다.\n$5\\le\\sqrt x<6$이므로 $25\\le x<36$이다.\n또 소수부분이 $0.5$보다 크므로 $\\sqrt x-5>0.5$, 즉 $x>30.25$이다.\n따라서 $x=31,32,33,34,35$의 5개이고 정답은 ④이다.",
+    "solution": "$N(x)=5$는 $\\sqrt x$의 정수부분이 5라는 뜻이다.\n$5\\le\\sqrt x<6$이므로 $25\\le x<36$이다.\n또 소수부분이 $0.5$보다 크므로 $\\sqrt x-5>0.5$, 즉 $x>30.25$이다.\n따라서 $x=31,32,33,34,35$의 5개이고 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -353,7 +353,7 @@ window.questionBank = [
       "$a=8$, $b=6$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 표의 제곱값을 소수점 위치만 바꾸어 비교한다.\n$1.78^2=3.1684<3.2<3.2041=1.79^2$이므로 $a=8$이다.\n또 $5.65^2=31.9225<32<32.0356=5.66^2$이므로 $b=5$이다.\n따라서 $a=8$, $b=5$이고 정답은 ④이다.",
+    "solution": "표의 제곱값을 소수점 위치만 바꾸어 비교한다.\n$1.78^2=3.1684<3.2<3.2041=1.79^2$이므로 $a=8$이다.\n또 $5.65^2=31.9225<32<32.0356=5.66^2$이므로 $b=5$이다.\n따라서 $a=8$, $b=5$이고 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -383,7 +383,7 @@ window.questionBank = [
       "43.3%"
     ],
     "answer": "②",
-    "solution": "[키포인트] 닮은 도형의 길이비의 제곱이 넓이비이다.\nA4의 넓이를 $S$라 하면 A3는 $2S$, B4는 $1.5S$이다.\n따라서 A3:B4의 넓이비는 $4:3$, 길이비는 $2:\\sqrt3$이다.\nA3를 B4로 줄일 때의 비율은 $\\frac{\\sqrt3}{2}=0.866$이다.\n따라서 축소 비율은 $86.6\\%$이고 정답은 ②이다.",
+    "solution": "닮은 도형의 길이비의 제곱이 넓이비이다.\nA4의 넓이를 $S$라 하면 A3는 $2S$, B4는 $1.5S$이다.\n따라서 A3:B4의 넓이비는 $4:3$, 길이비는 $2:\\sqrt3$이다.\nA3를 B4로 줄일 때의 비율은 $\\frac{\\sqrt3}{2}=0.866$이다.\n따라서 축소 비율은 $86.6\\%$이고 정답은 ②이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -415,7 +415,7 @@ window.questionBank = [
       "30"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 삼각형 내부에서 정수 $x$를 하나씩 정해 가능한 정수 $y$를 센다.\n두 사선의 교점의 $x$좌표는 $\\frac8{\\sqrt3}$이고 $4<\\frac8{\\sqrt3}<5$이므로 정수 $x$는 $1,2,3,4$이다.\n내부 조건은 $\\sqrt3x-8<y<-\\sqrt3x+8$이다.\n$x=1$이면 $y=-6,-5,\\ldots,6$으로 13개,\n$x=2$이면 $3<2\\sqrt3<4$이므로 $y=-4,-3,\\ldots,4$로 9개,\n$x=3$이면 $5<3\\sqrt3<6$이므로 $y=-2,-1,0,1,2$로 5개,\n$x=4$이면 $6<4\\sqrt3<7$이므로 $y=-1,0,1$로 3개이다.\n따라서 $13+9+5+3=30$개이고 정답은 ⑤이다.",
+    "solution": "삼각형 내부에서 정수 $x$를 하나씩 정해 가능한 정수 $y$를 센다.\n두 사선의 교점의 $x$좌표는 $\\frac8{\\sqrt3}$이고 $4<\\frac8{\\sqrt3}<5$이므로 정수 $x$는 $1,2,3,4$이다.\n내부 조건은 $\\sqrt3x-8<y<-\\sqrt3x+8$이다.\n$x=1$이면 $y=-6,-5,\\ldots,6$으로 13개,\n$x=2$이면 $3<2\\sqrt3<4$이므로 $y=-4,-3,\\ldots,4$로 9개,\n$x=3$이면 $5<3\\sqrt3<6$이므로 $y=-2,-1,0,1,2$로 5개,\n$x=4$이면 $6<4\\sqrt3<7$이므로 $y=-1,0,1$로 3개이다.\n따라서 $13+9+5+3=30$개이고 정답은 ⑤이다.",
     "solutionImage": "assets/images/26_왕운중_1학기_중간_중3_기출c/q13-solution-v2.svg",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
@@ -447,7 +447,7 @@ window.questionBank = [
       "$(\\sqrt{2}+1)(\\sqrt{2}-1)=-1$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 각 식의 좌변을 직접 전개해 우변과 비교한다.\n① $(3x-2)^2=9x^2-12x+4$이므로 참이다.\n② $(x-2)(x+3)=x^2+x-6$이다.\n③ $(3x-1)(2x-5)=6x^2-17x+5$이다.\n④ $(-\\sqrt2+1)^2=3-2\\sqrt2$이다.\n⑤ $(\\sqrt2+1)(\\sqrt2-1)=1$이다.\n따라서 정답은 ①이다.",
+    "solution": "각 식의 좌변을 직접 전개해 우변과 비교한다.\n① $(3x-2)^2=9x^2-12x+4$이므로 참이다.\n② $(x-2)(x+3)=x^2+x-6$이다.\n③ $(3x-1)(2x-5)=6x^2-17x+5$이다.\n④ $(-\\sqrt2+1)^2=3-2\\sqrt2$이다.\n⑤ $(\\sqrt2+1)(\\sqrt2-1)=1$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -483,7 +483,7 @@ window.questionBank = [
       "$b^2-ab$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 원래 식을 각 보기로 나눈 몫이 다항식인지 확인한다.\n$4a^2b-8ab^2=4ab(a-2b)$이다.\n① $a$, ② $2(a-2b)$, ③ $b(a-2b)$, ④ $-(a-2b)$는 모두 인수이다.\n⑤ $b^2-ab=b(b-a)$는 원래 식의 인수가 아니다.\n따라서 정답은 ⑤이다.",
+    "solution": "원래 식을 각 보기로 나눈 몫이 다항식인지 확인한다.\n$4a^2b-8ab^2=4ab(a-2b)$이다.\n① $a$, ② $2(a-2b)$, ③ $b(a-2b)$, ④ $-(a-2b)$는 모두 인수이다.\n⑤ $b^2-ab=b(b-a)$는 원래 식의 인수가 아니다.\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -520,7 +520,7 @@ window.questionBank = [
       "\\pm26"
     ],
     "answer": "①",
-    "solution": "[키포인트] 양 끝 항이 $(3x)^2$, $(4y)^2$이므로 가운데 항은 $\\pm2(3x)(4y)$이어야 한다.\n따라서 $m+2=24$ 또는 $m+2=-24$이다.\n각각 풀면 $m=22$, $m=-26$이다.\n따라서 가능한 $m$은 $22,-26$이고 정답은 ①이다.",
+    "solution": "양 끝 항이 $(3x)^2$, $(4y)^2$이므로 가운데 항은 $\\pm2(3x)(4y)$이어야 한다.\n따라서 $m+2=24$ 또는 $m+2=-24$이다.\n각각 풀면 $m=22$, $m=-26$이다.\n따라서 가능한 $m$은 $22,-26$이고 정답은 ①이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -555,7 +555,7 @@ window.questionBank = [
       "$51\\times49$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 각 보기를 곱셈공식이나 공통인수로 계산한다.\n① $75\\times25=1875$\n② $49^2=2401$\n③ $2026=A$라 두면 $\\frac{(A+1)(A-1)+1}{A}=2026$\n④ $24(26+74)=2400$\n⑤ $(50+1)(50-1)=2499$\n가장 큰 값은 2499이므로 정답은 ⑤이다.",
+    "solution": "각 보기를 곱셈공식이나 공통인수로 계산한다.\n① $75\\times25=1875$\n② $49^2=2401$\n③ $2026=A$라 두면 $\\frac{(A+1)(A-1)+1}{A}=2026$\n④ $24(26+74)=2400$\n⑤ $(50+1)(50-1)=2499$\n가장 큰 값은 2499이므로 정답은 ⑤이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -583,7 +583,7 @@ window.questionBank = [
       "4명"
     ],
     "answer": "③",
-    "solution": "[키포인트] 완전제곱식, 전개, 인수분해를 각각 정확히 확인한다.\n통민: $a=\\pm14$이므로 틀렸다.\n강인: $(y+2)^2=y^2+4y+4$이므로 틀렸다.\n희찬: $x(x+3)+4$는 곱의 꼴이 아니므로 인수분해한 식이 아니다.\n인범: $6ab^2-3a^2=3a(2b^2-a)$로 맞다.\n현규: $(-2x-\\frac12y)^2=4x^2+2xy+\\frac14y^2$로 맞다.\n따라서 올바르게 푼 학생은 2명이고 정답은 ③이다.",
+    "solution": "완전제곱식, 전개, 인수분해를 각각 정확히 확인한다.\n통민: $a=\\pm14$이므로 틀렸다.\n강인: $(y+2)^2=y^2+4y+4$이므로 틀렸다.\n희찬: $x(x+3)+4$는 곱의 꼴이 아니므로 인수분해한 식이 아니다.\n인범: $6ab^2-3a^2=3a(2b^2-a)$로 맞다.\n현규: $(-2x-\\frac12y)^2=4x^2+2xy+\\frac14y^2$로 맞다.\n따라서 올바르게 푼 학생은 2명이고 정답은 ③이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -611,7 +611,7 @@ window.questionBank = [
       "36"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 분모를 합차공식으로 유리화한다.\n$x=\\frac1{\\sqrt{10}+3}=\\sqrt{10}-3$, $y=\\frac1{\\sqrt{10}-3}=\\sqrt{10}+3$이다.\n따라서 $x-y=-6$이고 $(x-y)^2=36$이다.\n정답은 ⑤이다.",
+    "solution": "두 분모를 합차공식으로 유리화한다.\n$x=\\frac1{\\sqrt{10}+3}=\\sqrt{10}-3$, $y=\\frac1{\\sqrt{10}-3}=\\sqrt{10}+3$이다.\n따라서 $x-y=-6$이고 $(x-y)^2=36$이다.\n정답은 ⑤이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "existing_preserved",
@@ -642,7 +642,7 @@ window.questionBank = [
       "$2x(x+5)$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 남은 넓이는 큰 정사각형에서 작은 정사각형의 넓이를 뺀 값이다.\n$(x+5)^2-(x-5)^2=\\{(x+5)+(x-5)\\}\\{(x+5)-(x-5)\\}=(2x)(10)=20x$이다.\n따라서 정답은 ①이다.",
+    "solution": "남은 넓이는 큰 정사각형에서 작은 정사각형의 넓이를 뺀 값이다.\n$(x+5)^2-(x-5)^2=\\{(x+5)+(x-5)\\}\\{(x+5)-(x-5)\\}=(2x)(10)=20x$이다.\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -670,7 +670,7 @@ window.questionBank = [
     "content": "$\\sqrt{90\\times x}$가 자연수가 되도록 하는 자연수 $x$의 값 중 두 자리 자연수 $x$의 개수를 구하시오. (7점)\\n($\\sqrt{90\\times x}$가 자연수가 되기 위한 조건 2점, 두 자리 자연수 $x$의 개수를 구하는 과정 5점)",
     "choices": [],
     "answer": "3",
-    "solution": "[키포인트] $90x$가 완전제곱수가 되도록 소인수의 지수를 모두 짝수로 만든다.\n$90=2\\times3^2\\times5$이므로 $x=10k^2$ ($k$는 자연수) 꼴이어야 한다.\n두 자리 자연수 조건을 적용하면 $k=1,2,3$에서 $x=10,40,90$이다.\n$k=4$이면 160이므로 제외한다.\n따라서 구하는 개수는 3이다.",
+    "solution": "$90x$가 완전제곱수가 되도록 소인수의 지수를 모두 짝수로 만든다.\n$90=2\\times3^2\\times5$이므로 $x=10k^2$ ($k$는 자연수) 꼴이어야 한다.\n두 자리 자연수 조건을 적용하면 $k=1,2,3$에서 $x=10,40,90$이다.\n$k=4$이면 160이므로 제외한다.\n따라서 구하는 개수는 3이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -698,7 +698,7 @@ window.questionBank = [
     "imageScale": 70,
     "choices": [],
     "answer": "사각형 ACDE의 넓이: $\\sqrt{6}+1$, 사각형 ABDE의 넓이: $\\dfrac{3\\sqrt{6}+2}{2}$, 배수: $\\dfrac{16+\\sqrt{6}}{25}$배",
-    "solution": "[키포인트] 직사각형 ACDF에서 높이를 먼저 구한 뒤 두 사다리꼴의 넓이를 계산한다.\n$AF=CD=\\sqrt3$이고 직사각형 ACDF의 넓이가 $\\sqrt6$이므로 $AC=\\sqrt2$이다.\n또 $AE=\\sqrt3+\\sqrt2$, $BD=2\\sqrt3$이다.\n$[ACDE]=\\frac12(AE+CD)AC=\\sqrt6+1$,\n$[ABDE]=\\frac12(AE+BD)AC=\\frac{3\\sqrt6+2}{2}$이다.\n따라서 $\\frac{[ACDE]}{[ABDE]}=\\frac{2(\\sqrt6+1)}{3\\sqrt6+2}=\\frac{16+\\sqrt6}{25}$이다.\n따라서 넓이는 각각 $\\sqrt6+1$, $\\frac{3\\sqrt6+2}{2}$이고 배수는 $\\frac{16+\\sqrt6}{25}$배이다.",
+    "solution": "직사각형 ACDF에서 높이를 먼저 구한 뒤 두 사다리꼴의 넓이를 계산한다.\n$AF=CD=\\sqrt3$이고 직사각형 ACDF의 넓이가 $\\sqrt6$이므로 $AC=\\sqrt2$이다.\n또 $AE=\\sqrt3+\\sqrt2$, $BD=2\\sqrt3$이다.\n$[ACDE]=\\frac12(AE+CD)AC=\\sqrt6+1$,\n$[ABDE]=\\frac12(AE+BD)AC=\\frac{3\\sqrt6+2}{2}$이다.\n따라서 $\\frac{[ACDE]}{[ABDE]}=\\frac{2(\\sqrt6+1)}{3\\sqrt6+2}=\\frac{16+\\sqrt6}{25}$이다.\n따라서 넓이는 각각 $\\sqrt6+1$, $\\frac{3\\sqrt6+2}{2}$이고 배수는 $\\frac{16+\\sqrt6}{25}$배이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -726,7 +726,7 @@ window.questionBank = [
     "content": "다음은 이안, 로은, 도율이가 $a=3+\\sqrt{2}$일 때, $a^2-6a+8$의 값을 구하는 과정이다. 로은이의 풀이 방법과 도율이의 풀이 방법으로 각각 $a^2-6a+8$을 구하시오. (7점)\\n(로은이의 풀이 방법으로 구하는 과정 3점, 도율이의 풀이 방법으로 구하는 과정 3점, $a^2-6a+8$의 값 1점)\\n이안: $a$의 값을 먼저 대입하여 풀어볼까?\\n$a^2-6a+8=(3+\\sqrt{2})^2-6(3+\\sqrt{2})+8=\\cdots$\\n로은: 인수분해를 먼저 한 후 $a$의 값을 대입해 볼까?\\n$a^2-6a+8=$\\n도율: 완전제곱식을 이용하여 식을 변형 한 후 대입해 볼까?\\n$a^2-6a+8=$",
     "choices": [],
     "answer": "로은: (a-2)(a-4)에 대입하여 1, 도율: (a-3)^2-1에 대입하여 1, 식의 값: 1",
-    "solution": "[키포인트] 같은 식을 인수분해와 완전제곱식 두 방법으로 각각 변형한다.\n로은의 방법: $a^2-6a+8=(a-2)(a-4)$이므로 $a=3+\\sqrt2$를 대입하면 $(1+\\sqrt2)(\\sqrt2-1)=1$이다.\n도율의 방법: $a^2-6a+8=(a-3)^2-1$이므로 $a=3+\\sqrt2$를 대입하면 $(\\sqrt2)^2-1=1$이다.\n따라서 두 방법 모두 식의 값은 1이다.",
+    "solution": "같은 식을 인수분해와 완전제곱식 두 방법으로 각각 변형한다.\n로은의 방법: $a^2-6a+8=(a-2)(a-4)$이므로 $a=3+\\sqrt2$를 대입하면 $(1+\\sqrt2)(\\sqrt2-1)=1$이다.\n도율의 방법: $a^2-6a+8=(a-3)^2-1$이므로 $a=3+\\sqrt2$를 대입하면 $(\\sqrt2)^2-1=1$이다.\n따라서 두 방법 모두 식의 값은 1이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",

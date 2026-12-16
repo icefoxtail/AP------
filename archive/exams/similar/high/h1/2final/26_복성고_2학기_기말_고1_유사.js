@@ -35,7 +35,7 @@ window.questionBank = [
       "$2$에 대응하는 원소는 $c$이다."
     ],
     "answer": "③",
-    "solution": "[키포인트] 함수인지 판단할 때는 정의역의 각 원소에 대응하는 원소가 정확히 하나 있는지 확인한다.\n$1,2,3$에는 각각 $b,b,d$가 하나씩 대응한다.\n따라서 이 대응은 $X$에서 $Y$로의 함수이다.\n서로 다른 원소 $1,2$의 함숫값이 모두 $b$이므로 일대일함수는 아니다.\n실제로 대응되는 원소를 중복 없이 모으면 $\\{b,d\\}$이다.\n따라서 치역은 $\\{b,d\\}$이고, 공역 $Y$와 다르므로 일대일대응도 아니다.\n따라서 정답은 ③이다.",
+    "solution": "함수인지 판단할 때는 정의역의 각 원소에 대응하는 원소가 정확히 하나 있는지 확인한다.\n$1,2,3$에는 각각 $b,b,d$가 하나씩 대응한다.\n따라서 이 대응은 $X$에서 $Y$로의 함수이다.\n서로 다른 원소 $1,2$의 함숫값이 모두 $b$이므로 일대일함수는 아니다.\n실제로 대응되는 원소를 중복 없이 모으면 $\\{b,d\\}$이다.\n따라서 치역은 $\\{b,d\\}$이고, 공역 $Y$와 다르므로 일대일대응도 아니다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -73,7 +73,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "①",
-    "solution": "[키포인트] $f^{-1}(a)=2$이면 $f(2)=a$이다.\n$f(2)=3\\times2-4$\n$=6-4=2$\n그러므로 $a=2$이다.\n따라서 정답은 ①이다.",
+    "solution": "$f^{-1}(a)=2$이면 $f(2)=a$이다.\n$f(2)=3\\times2-4$\n$=6-4=2$\n그러므로 $a=2$이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -112,7 +112,7 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 합차 공식으로 분모를 묶고 앞에서부터 차례로 통분한다.\n$\\dfrac1{\\sqrt{x}-1}+\\dfrac1{\\sqrt{x}+1}=\\dfrac{2\\sqrt{x}}{x-1}$\n이 결과에서 세 번째 항을 빼면\n$\\dfrac{2\\sqrt{x}}{x-1}-\\dfrac{2\\sqrt{x}}{x+1}=\\dfrac{4\\sqrt{x}}{x^2-1}$\n다시 마지막 항을 빼면\n$\\dfrac{4\\sqrt{x}}{x^2-1}-\\dfrac{4\\sqrt{x}}{x^2+1}$\n$=\\dfrac{4\\sqrt{x}((x^2+1)-(x^2-1))}{(x^2-1)(x^2+1)}$\n$=\\dfrac{8\\sqrt{x}}{x^4-1}$\n따라서 $A=8$이다.\n따라서 정답은 ③이다.",
+    "solution": "합차 공식으로 분모를 묶고 앞에서부터 차례로 통분한다.\n$\\dfrac1{\\sqrt{x}-1}+\\dfrac1{\\sqrt{x}+1}=\\dfrac{2\\sqrt{x}}{x-1}$\n이 결과에서 세 번째 항을 빼면\n$\\dfrac{2\\sqrt{x}}{x-1}-\\dfrac{2\\sqrt{x}}{x+1}=\\dfrac{4\\sqrt{x}}{x^2-1}$\n다시 마지막 항을 빼면\n$\\dfrac{4\\sqrt{x}}{x^2-1}-\\dfrac{4\\sqrt{x}}{x^2+1}$\n$=\\dfrac{4\\sqrt{x}((x^2+1)-(x^2-1))}{(x^2-1)(x^2+1)}$\n$=\\dfrac{8\\sqrt{x}}{x^4-1}$\n따라서 $A=8$이다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -151,7 +151,7 @@ window.questionBank = [
       "$x>y$이면 $x^2>y^2$이다."
     ],
     "answer": "①",
-    "solution": "[키포인트] 가정이 참인데 결론이 거짓인 반례가 있으면 거짓인 명제이다.\n$x+y>0$인데 $x\\le0$, $y\\le0$이라고 가정하면 $x+y\\le0$이 되어 모순이다.\n따라서 $x+y>0$이면 $x>0$ 또는 $y>0$이다.\n$x^2=y^2\\Rightarrow x=y$는 $x=1,y=-1$이 반례이다.\n$xy>0\\Rightarrow x>0,y>0$는 $x=y=-1$이 반례이다.\n$x+y$가 유리수이면 각각 유리수라는 주장은 $x=\\sqrt2,y=-\\sqrt2$가 반례이다.\n$x>y\\Rightarrow x^2>y^2$는 $x=-1,y=-2$가 반례이다.\n따라서 정답은 ①이다.",
+    "solution": "가정이 참인데 결론이 거짓인 반례가 있으면 거짓인 명제이다.\n$x+y>0$인데 $x\\le0$, $y\\le0$이라고 가정하면 $x+y\\le0$이 되어 모순이다.\n따라서 $x+y>0$이면 $x>0$ 또는 $y>0$이다.\n$x^2=y^2\\Rightarrow x=y$는 $x=1,y=-1$이 반례이다.\n$xy>0\\Rightarrow x>0,y>0$는 $x=y=-1$이 반례이다.\n$x+y$가 유리수이면 각각 유리수라는 주장은 $x=\\sqrt2,y=-\\sqrt2$가 반례이다.\n$x>y\\Rightarrow x^2>y^2$는 $x=-1,y=-2$가 반례이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -193,7 +193,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 정의역의 각 원소에서 함숫값을 같게 놓는다.\n$x=-1$에서 $-a+b=|-3|+1=4$이다.\n$x=1$에서 $a+b=|-1|+1=2$이다.\n두 식을 더하면 $2b=6$이다.\n따라서 $b=3$이고, $a=-1$이다.\n이 값을 대입하면 두 입력에서 모두 함숫값이 일치한다.\n따라서 정답은 ②이다.",
+    "solution": "정의역의 각 원소에서 함숫값을 같게 놓는다.\n$x=-1$에서 $-a+b=|-3|+1=4$이다.\n$x=1$에서 $a+b=|-1|+1=2$이다.\n두 식을 더하면 $2b=6$이다.\n따라서 $b=3$이고, $a=-1$이다.\n이 값을 대입하면 두 입력에서 모두 함숫값이 일치한다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -236,7 +236,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 유리함수를 표준형으로 바꾸면 점근선의 이동을 바로 읽을 수 있다.\n$\\dfrac{3x-5}{x+1}=3-\\dfrac8{x+1}$\n원래 점근선은 $x=-1$, $y=3$이다.\n$x=-1$이 $x=2$로 이동하므로 $a=2-(-1)=3$이다.\n$y=3$이 $y=-1$로 이동하므로 $b=-1-3=-4$이다.\n따라서 $a-b=3-(-4)=7$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "유리함수를 표준형으로 바꾸면 점근선의 이동을 바로 읽을 수 있다.\n$\\dfrac{3x-5}{x+1}=3-\\dfrac8{x+1}$\n원래 점근선은 $x=-1$, $y=3$이다.\n$x=-1$이 $x=2$로 이동하므로 $a=2-(-1)=3$이다.\n$y=3$이 $y=-1$로 이동하므로 $b=-1-3=-4$이다.\n따라서 $a-b=3-(-4)=7$이다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -282,7 +282,7 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 분자 근호 안은 $0$ 이상, 분모 근호 안은 $0$보다 커야 한다.\n$12-3x\\ge0$에서 $x\\le4$이다.\n$x+2>0$에서 $x>-2$이다.\n따라서 공통 범위는 $-2<x\\le4$이다.\n이 범위의 정수는 $-1,0,1,2,3,4$이다.\n최댓값은 $4$, 최솟값은 $-1$이므로 차는 $4-(-1)=5$이다.\n따라서 정답은 ③이다.",
+    "solution": "분자 근호 안은 $0$ 이상, 분모 근호 안은 $0$보다 커야 한다.\n$12-3x\\ge0$에서 $x\\le4$이다.\n$x+2>0$에서 $x>-2$이다.\n따라서 공통 범위는 $-2<x\\le4$이다.\n이 범위의 정수는 $-1,0,1,2,3,4$이다.\n최댓값은 $4$, 최솟값은 $-1$이므로 차는 $4-(-1)=5$이다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -329,7 +329,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "②",
-    "solution": "[키포인트] \"모든\"의 부정은 \"어떤\"이고 $>0$의 부정은 $\\le0$이다.\n부정은 \"어떤 실수 $x$에 대하여 $x^2+2ax+9\\le0$이다\"이다.\n$x^2+2ax+9=(x+a)^2+9-a^2$이다.\n이 식의 최솟값은 $9-a^2$이다.\n따라서 조건은 $9-a^2\\le0$, 즉 $a\\le-3$ 또는 $a\\ge3$이다.\n$-5\\le a\\le5$인 정수 중에서는 $-5,-4,-3,3,4,5$이다.\n따라서 $6$개이다.\n따라서 정답은 ②이다.",
+    "solution": "\"모든\"의 부정은 \"어떤\"이고 $>0$의 부정은 $\\le0$이다.\n부정은 \"어떤 실수 $x$에 대하여 $x^2+2ax+9\\le0$이다\"이다.\n$x^2+2ax+9=(x+a)^2+9-a^2$이다.\n이 식의 최솟값은 $9-a^2$이다.\n따라서 조건은 $9-a^2\\le0$, 즉 $a\\le-3$ 또는 $a\\ge3$이다.\n$-5\\le a\\le5$인 정수 중에서는 $-5,-4,-3,3,4,5$이다.\n따라서 $6$개이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -371,7 +371,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 완전제곱식과 산술평균과 기하평균의 관계를 쓰고 두 등호 조건을 동시에 맞춘다.\n$x^2-8x=(x-4)^2-16\\ge-16$이고 등호는 $x=4$일 때 성립한다.\n산술평균과 기하평균의 관계에 의하여\n$\\dfrac{2x}{y}+\\dfrac{8y}{x}\\ge2\\sqrt{\\dfrac{2x}{y}\\cdot\\dfrac{8y}{x}}=8$이다.\n등호 조건은 $2x/y=8y/x$, 즉 $x^2=4y^2$이다.\n$x,y>0$이므로 $x=2y$이다.\n따라서 $x=4$, $y=2$에서 두 등호가 동시에 성립한다.\n$a=4$, $b=2$, $k=-16+8=-8$이다.\n$a-b-k=4-2-(-8)=10$이다.\n따라서 정답은 ④이다.",
+    "solution": "완전제곱식과 산술평균과 기하평균의 관계를 쓰고 두 등호 조건을 동시에 맞춘다.\n$x^2-8x=(x-4)^2-16\\ge-16$이고 등호는 $x=4$일 때 성립한다.\n산술평균과 기하평균의 관계에 의하여\n$\\dfrac{2x}{y}+\\dfrac{8y}{x}\\ge2\\sqrt{\\dfrac{2x}{y}\\cdot\\dfrac{8y}{x}}=8$이다.\n등호 조건은 $2x/y=8y/x$, 즉 $x^2=4y^2$이다.\n$x,y>0$이므로 $x=2y$이다.\n따라서 $x=4$, $y=2$에서 두 등호가 동시에 성립한다.\n$a=4$, $b=2$, $k=-16+8=-8$이다.\n$a-b-k=4-2-(-8)=10$이다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -413,7 +413,7 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 안쪽 함수를 먼저 계산한 뒤 그 값이 어느 구간에 속하는지 판단한다.\n$g(1)=2\\times1+1=3$이다.\n$3\\ge2$이므로 $f(g(1))=f(3)=3\\times3-5=4$이다.\n$0<2$이므로 $f(0)=0^2-4=-4$이다.\n$g(f(0))=g(-4)=2\\times(-4)+1=-7$이다.\n따라서 합은 $4+(-7)=-3$이다.\n따라서 정답은 ①이다.",
+    "solution": "안쪽 함수를 먼저 계산한 뒤 그 값이 어느 구간에 속하는지 판단한다.\n$g(1)=2\\times1+1=3$이다.\n$3\\ge2$이므로 $f(g(1))=f(3)=3\\times3-5=4$이다.\n$0<2$이므로 $f(0)=0^2-4=-4$이다.\n$g(f(0))=g(-4)=2\\times(-4)+1=-7$이다.\n따라서 합은 $4+(-7)=-3$이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -456,7 +456,7 @@ window.questionBank = [
       "$4$, $7$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 명제를 어기는 경우는 가정이 참이고 결론이 거짓인 경우이다.\n원래 명제는 \"자음이면 홀수\"이다.\n대우는 \"짝수이면 모음\"이다.\nK는 자음이므로 뒷면이 홀수인지 확인해야 한다.\n$4$는 짝수이므로 뒷면이 모음인지 확인해야 한다.\nA는 모음이어서 원래 명제의 가정에 해당하지 않는다.\n$7$은 홀수이므로 뒷면의 알파벳이 무엇이든 명제를 위반하지 않는다.\n따라서 K와 $4$만 뒤집는다.\n따라서 정답은 ②이다.",
+    "solution": "명제를 어기는 경우는 가정이 참이고 결론이 거짓인 경우이다.\n원래 명제는 \"자음이면 홀수\"이다.\n대우는 \"짝수이면 모음\"이다.\nK는 자음이므로 뒷면이 홀수인지 확인해야 한다.\n$4$는 짝수이므로 뒷면이 모음인지 확인해야 한다.\nA는 모음이어서 원래 명제의 가정에 해당하지 않는다.\n$7$은 홀수이므로 뒷면의 알파벳이 무엇이든 명제를 위반하지 않는다.\n따라서 K와 $4$만 뒤집는다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -502,7 +502,7 @@ window.questionBank = [
       "$48$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 방향의 명제가 모두 참이면 두 조건의 진리집합이 같다.\n$3x+2=0$의 해는 $x=-\\dfrac23$이다.\n따라서 $9x^2+ax+b\\le0$의 해도 $-\\dfrac23$ 하나뿐이다.\n최고차항의 계수가 양수인 이차식이므로 이 점에서 중근을 가져야 한다.\n$9x^2+ax+b=9\\left(x+\\dfrac23\\right)^2$\n$=9x^2+12x+4$이다.\n계수를 비교하면 $a=12$, $b=4$이다.\n따라서 $ab=48$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "두 방향의 명제가 모두 참이면 두 조건의 진리집합이 같다.\n$3x+2=0$의 해는 $x=-\\dfrac23$이다.\n따라서 $9x^2+ax+b\\le0$의 해도 $-\\dfrac23$ 하나뿐이다.\n최고차항의 계수가 양수인 이차식이므로 이 점에서 중근을 가져야 한다.\n$9x^2+ax+b=9\\left(x+\\dfrac23\\right)^2$\n$=9x^2+12x+4$이다.\n계수를 비교하면 $a=12$, $b=4$이다.\n따라서 $ab=48$이다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -542,7 +542,7 @@ window.questionBank = [
       "$-\\dfrac{1}{2}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $x,y$를 바꾼 뒤 바깥 연산부터 거꾸로 풀고 마지막에 $g$를 적용한다.\n$y=3f(2x-1)+4$에서 $x,y$를 바꾼다.\n$x=3f(2y-1)+4$\n$\\dfrac{x-4}{3}=f(2y-1)$\n양변에 역함수 $g$를 적용하면 $g\\left(\\dfrac{x-4}{3}\\right)=2y-1$이다.\n따라서 $y=\\dfrac12g\\left(\\dfrac13x-\\dfrac43\\right)+\\dfrac12$이다.\n즉 $a=\\dfrac12$, $b=\\dfrac13$, $c=-\\dfrac43$, $d=\\dfrac12$이다.\n$\\dfrac{b+c}{a}+d=\\dfrac{-1}{1/2}+\\dfrac12=-2+\\dfrac12=-\\dfrac32$이다.\n따라서 정답은 ④이다.",
+    "solution": "$x,y$를 바꾼 뒤 바깥 연산부터 거꾸로 풀고 마지막에 $g$를 적용한다.\n$y=3f(2x-1)+4$에서 $x,y$를 바꾼다.\n$x=3f(2y-1)+4$\n$\\dfrac{x-4}{3}=f(2y-1)$\n양변에 역함수 $g$를 적용하면 $g\\left(\\dfrac{x-4}{3}\\right)=2y-1$이다.\n따라서 $y=\\dfrac12g\\left(\\dfrac13x-\\dfrac43\\right)+\\dfrac12$이다.\n즉 $a=\\dfrac12$, $b=\\dfrac13$, $c=-\\dfrac43$, $d=\\dfrac12$이다.\n$\\dfrac{b+c}{a}+d=\\dfrac{-1}{1/2}+\\dfrac12=-2+\\dfrac12=-\\dfrac32$이다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -582,7 +582,7 @@ window.questionBank = [
       "$1$, $(n+1)^2$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 기약분수의 제곱이 정수이면 분모가 $1$이고, 연속한 두 정수 사이에는 정수가 없다.\n$p^2$이 $q^2$의 약수인데 $p,q$는 서로소이다.\n$p>1$이면 $p$의 소인수가 $q$도 나누어 모순이므로 $p=1$이다.\n따라서 (가)는 $1$이다.\n$n^2+n+1-n^2=n+1>0$이다.\n또 $(n+1)^2-(n^2+n+1)=n>0$이다.\n그러므로 $n^2<q^2<(n+1)^2$이다.\n양수에서 제곱근을 취하면 $n<q<n+1$이고 이는 자연수 $q$에 모순이다.\n따라서 (나)는 $(n+1)^2$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "기약분수의 제곱이 정수이면 분모가 $1$이고, 연속한 두 정수 사이에는 정수가 없다.\n$p^2$이 $q^2$의 약수인데 $p,q$는 서로소이다.\n$p>1$이면 $p$의 소인수가 $q$도 나누어 모순이므로 $p=1$이다.\n따라서 (가)는 $1$이다.\n$n^2+n+1-n^2=n+1>0$이다.\n또 $(n+1)^2-(n^2+n+1)=n>0$이다.\n그러므로 $n^2<q^2<(n+1)^2$이다.\n양수에서 제곱근을 취하면 $n<q<n+1$이고 이는 자연수 $q$에 모순이다.\n따라서 (나)는 $(n+1)^2$이다.\n따라서 정답은 ⑤이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -624,7 +624,7 @@ window.questionBank = [
       "일대일대응 $f:X\\to Y$에 대하여 $f^{-1}\\circ f$의 정의역은 항상 $Y$이다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 함수가 같다는 말에는 정의역이 같은 조건도 포함되며, 역함수와 같다고 반드시 항등함수는 아니다.\n$y=-\\sqrt{-x}$의 정의역은 $x\\le0$이고 함숫값도 $y\\le0$이다.\n모든 $y\\le0$에 대하여 $x=-y^2$를 넣으면 그 값을 얻으므로 치역도 $(-\\infty,0]$이다.\n따라서 이 함수의 정의역과 치역은 같다.\n$y=\\sqrt{x-2}+1$의 정의역은 $[2,\\infty)$, 치역은 $[1,\\infty)$로 다르다.\n$f:X\\to Y$에서 $f^{-1}\\circ f$의 정의역은 $X$, $f\\circ f^{-1}$의 정의역은 $Y$이다.\n또 실수 전체에서 $f(x)=-x$는 $f=f^{-1}$이지만 항등함수는 아니다.\n따라서 정답은 ④이다.",
+    "solution": "함수가 같다는 말에는 정의역이 같은 조건도 포함되며, 역함수와 같다고 반드시 항등함수는 아니다.\n$y=-\\sqrt{-x}$의 정의역은 $x\\le0$이고 함숫값도 $y\\le0$이다.\n모든 $y\\le0$에 대하여 $x=-y^2$를 넣으면 그 값을 얻으므로 치역도 $(-\\infty,0]$이다.\n따라서 이 함수의 정의역과 치역은 같다.\n$y=\\sqrt{x-2}+1$의 정의역은 $[2,\\infty)$, 치역은 $[1,\\infty)$로 다르다.\n$f:X\\to Y$에서 $f^{-1}\\circ f$의 정의역은 $X$, $f\\circ f^{-1}$의 정의역은 $Y$이다.\n또 실수 전체에서 $f(x)=-x$는 $f=f^{-1}$이지만 항등함수는 아니다.\n따라서 정답은 ④이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -671,7 +671,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 함수가 모든 실수에서 정의되어야 하며 두 구간의 치역이 함께 실수 전체를 덮어야 한다.\n$\\dfrac{4x-5}{x-2}=4+\\dfrac3{x-2}$이다.\n분모가 $0$인 $x=2$가 첫 구간에 들어가면 안 되므로 $a\\le2$이다.\n만약 $a<2$이면 $x<a$에서 $4+3/(x-2)>4+3/(a-2)$이다.\n이 구간의 함숫값은 아래로 유계이고, 무리함수도 $b$ 이상이므로 실수 전체가 치역이 될 수 없다.\n따라서 $a=2$이어야 한다.\n이때 첫 구간의 치역은 $(-\\infty,4)$이고 둘째 구간의 치역은 $[b,\\infty)$이다.\n두 치역이 실수 전체를 덮는 조건은 $b\\le4$이다.\n따라서 $2a+b=4+b\\le8$이고 $a=2,b=4$일 때 성립한다.\n최댓값은 $8$이다.\n따라서 정답은 ③이다.",
+    "solution": "함수가 모든 실수에서 정의되어야 하며 두 구간의 치역이 함께 실수 전체를 덮어야 한다.\n$\\dfrac{4x-5}{x-2}=4+\\dfrac3{x-2}$이다.\n분모가 $0$인 $x=2$가 첫 구간에 들어가면 안 되므로 $a\\le2$이다.\n만약 $a<2$이면 $x<a$에서 $4+3/(x-2)>4+3/(a-2)$이다.\n이 구간의 함숫값은 아래로 유계이고, 무리함수도 $b$ 이상이므로 실수 전체가 치역이 될 수 없다.\n따라서 $a=2$이어야 한다.\n이때 첫 구간의 치역은 $(-\\infty,4)$이고 둘째 구간의 치역은 $[b,\\infty)$이다.\n두 치역이 실수 전체를 덮는 조건은 $b\\le4$이다.\n따라서 $2a+b=4+b\\le8$이고 $a=2,b=4$일 때 성립한다.\n최댓값은 $8$이다.\n따라서 정답은 ③이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -718,7 +718,7 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 역함수의 존재로 원소 수를 정하고, 합성함수의 정의역 조건으로 원소를 고를 범위를 정한다.\n$f^{-1}$가 존재하므로 $f$는 일대일대응이다.\n따라서 $n(A)=n(X)=3$이다.\n$f^{-1}:X\\to A$의 치역은 $A$이다.\n$g$의 정의역은 $Y-\\{7\\}=\\{1,2,3,4,5,6\\}$이다.\n따라서 합성이 존재하려면 $A\\subseteq Y-\\{7\\}$이어야 한다.\n이 여섯 원소 중 세 원소를 고르면 되므로\n집합 $A$의 개수는 ${}_6C_3=\\dfrac{6\\times5\\times4}{3\\times2\\times1}=20$이다.\n따라서 정답은 ①이다.",
+    "solution": "역함수의 존재로 원소 수를 정하고, 합성함수의 정의역 조건으로 원소를 고를 범위를 정한다.\n$f^{-1}$가 존재하므로 $f$는 일대일대응이다.\n따라서 $n(A)=n(X)=3$이다.\n$f^{-1}:X\\to A$의 치역은 $A$이다.\n$g$의 정의역은 $Y-\\{7\\}=\\{1,2,3,4,5,6\\}$이다.\n따라서 합성이 존재하려면 $A\\subseteq Y-\\{7\\}$이어야 한다.\n이 여섯 원소 중 세 원소를 고르면 되므로\n집합 $A$의 개수는 ${}_6C_3=\\dfrac{6\\times5\\times4}{3\\times2\\times1}=20$이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -765,7 +765,7 @@ window.questionBank = [
       "$19$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 부정으로 가능한 $A$를 정한 뒤 원소 수가 정해진 $B$를 센다.\n명제 1의 부정은 모든 $x\\in A$에서 $(x-1)(x-4)<0$이라는 뜻이다.\n$1<x<4$이므로 $A$는 $\\{2\\},\\{3\\},\\{2,3\\}$ 중 하나이다.\n명제 2의 부정은 $A\\cap B\\ne\\varnothing$이다.\n$A=\\{2\\}$일 때, $B$는 $2$와 나머지 네 원소 중 하나를 포함하므로 $4$개이다.\n$A=\\{3\\}$일 때도 $4$개이다.\n$A=\\{2,3\\}$일 때, 원소가 두 개인 $B$는 전체 ${}_5C_2=10$개이다.\n이 중 $A$와 서로소인 것은 $U-A$의 세 원소 중 두 개를 고르는 ${}_3C_2=3$개이다.\n따라서 이 경우는 $10-3=7$개이다.\n모든 순서쌍은 $4+4+7=15$개이다.\n따라서 정답은 ①이다.",
+    "solution": "부정으로 가능한 $A$를 정한 뒤 원소 수가 정해진 $B$를 센다.\n명제 1의 부정은 모든 $x\\in A$에서 $(x-1)(x-4)<0$이라는 뜻이다.\n$1<x<4$이므로 $A$는 $\\{2\\},\\{3\\},\\{2,3\\}$ 중 하나이다.\n명제 2의 부정은 $A\\cap B\\ne\\varnothing$이다.\n$A=\\{2\\}$일 때, $B$는 $2$와 나머지 네 원소 중 하나를 포함하므로 $4$개이다.\n$A=\\{3\\}$일 때도 $4$개이다.\n$A=\\{2,3\\}$일 때, 원소가 두 개인 $B$는 전체 ${}_5C_2=10$개이다.\n이 중 $A$와 서로소인 것은 $U-A$의 세 원소 중 두 개를 고르는 ${}_3C_2=3$개이다.\n따라서 이 경우는 $10-3=7$개이다.\n모든 순서쌍은 $4+4+7=15$개이다.\n따라서 정답은 ①이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -810,7 +810,7 @@ window.questionBank = [
       "$-1$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 근호를 새로운 문자로 바꾸어 완전제곱식을 만든 뒤 최소가 되는 점을 찾는다.\n$t=\\sqrt{a+2}$라 놓으면 $t\\ge0$이고 $a=t^2-2$, $b=2t-1$이다.\n$2a-b=2(t^2-2)-(2t-1)$\n$=2t^2-2t-3=2\\left(t-\\dfrac12\\right)^2-\\dfrac72$이다.\n$t=\\dfrac12$는 허용 범위에 있으므로 이때 최소가 된다.\n$a=\\dfrac14-2=-\\dfrac74$, $b=1-1=0$이다.\n따라서 $a+b=-\\dfrac74$이다.\n따라서 정답은 ②이다.",
+    "solution": "근호를 새로운 문자로 바꾸어 완전제곱식을 만든 뒤 최소가 되는 점을 찾는다.\n$t=\\sqrt{a+2}$라 놓으면 $t\\ge0$이고 $a=t^2-2$, $b=2t-1$이다.\n$2a-b=2(t^2-2)-(2t-1)$\n$=2t^2-2t-3=2\\left(t-\\dfrac12\\right)^2-\\dfrac72$이다.\n$t=\\dfrac12$는 허용 범위에 있으므로 이때 최소가 된다.\n$a=\\dfrac14-2=-\\dfrac74$, $b=1-1=0$이다.\n따라서 $a+b=-\\dfrac74$이다.\n따라서 정답은 ②이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -853,7 +853,7 @@ window.questionBank = [
     "content": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]",
     "choices": [],
     "answer": "$-1\\le k<-\\dfrac12$",
-    "solution": "[키포인트] 근호 전체를 치환하면 교점 조건을 반직선 위의 이차함수로 바꿀 수 있다.\n$t=\\sqrt{2x+4}$라 놓으면 $t\\ge0$이고 $x=\\dfrac{t^2}{2}-2$이다.\n$t\\ge0$의 서로 다른 값은 서로 다른 $x$에 대응한다.\n교점에서 $t-3=\\dfrac{t^2}{2}-2+k$이다.\n따라서 $k=-\\dfrac12t^2+t-1=-\\dfrac12(t-1)^2-\\dfrac12$이다.\n$t=0$에서의 값은 $-1$이고, 꼭짓점 $t=1$에서 최댓값 $-\\dfrac12$을 갖는다.\n$0\\le t\\le1$에서는 증가하고 $t\\ge1$에서는 감소한다.\n따라서 수평선과 두 점에서 만나려면 $-1\\le k<-\\dfrac12$이다.\n$k=-1$에서는 $t=0,2$로 두 교점이 있어 포함한다.\n$k=-\\dfrac12$에서는 $t=1$ 하나뿐이므로 제외한다.\n구하는 범위는 $-1\\le k<-\\dfrac12$이다.",
+    "solution": "근호 전체를 치환하면 교점 조건을 반직선 위의 이차함수로 바꿀 수 있다.\n$t=\\sqrt{2x+4}$라 놓으면 $t\\ge0$이고 $x=\\dfrac{t^2}{2}-2$이다.\n$t\\ge0$의 서로 다른 값은 서로 다른 $x$에 대응한다.\n교점에서 $t-3=\\dfrac{t^2}{2}-2+k$이다.\n따라서 $k=-\\dfrac12t^2+t-1=-\\dfrac12(t-1)^2-\\dfrac12$이다.\n$t=0$에서의 값은 $-1$이고, 꼭짓점 $t=1$에서 최댓값 $-\\dfrac12$을 갖는다.\n$0\\le t\\le1$에서는 증가하고 $t\\ge1$에서는 감소한다.\n따라서 수평선과 두 점에서 만나려면 $-1\\le k<-\\dfrac12$이다.\n$k=-1$에서는 $t=0,2$로 두 교점이 있어 포함한다.\n$k=-\\dfrac12$에서는 $t=1$ 하나뿐이므로 제외한다.\n구하는 범위는 $-1\\le k<-\\dfrac12$이다.",
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -891,7 +891,7 @@ window.questionBank = [
     "content": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x+1)(x-3)\\le0$, $q:(x-a)(x+2a)>0$이 있다. $q$가 $\\sim p$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오. [7점]",
     "choices": [],
     "answer": "$a\\le-\\dfrac32\\text{ 또는 }a\\ge3$",
-    "solution": "[키포인트] $q\\Rightarrow\\sim p$의 대우는 $p\\Rightarrow\\sim q$이므로 $P\\subseteq Q^C$이다.\n$P=[-1,3]$이다.\n$Q^C$는 $(x-a)(x+2a)\\le0$의 해집합이다.\n(1) $a>0$이면 $-2a<a$이므로 $Q^C=[-2a,a]$이다.\n$[-1,3]\\subseteq[-2a,a]$이려면 $-2a\\le-1$이고 $a\\ge3$이어야 한다.\n따라서 $a\\ge3$이다.\n(2) $a=0$이면 $Q^C=\\{0\\}$이어서 $P$를 포함할 수 없다.\n(3) $a<0$이면 $a<-2a$이므로 $Q^C=[a,-2a]$이다.\n포함 조건은 $a\\le-1$이고 $-2a\\ge3$이다.\n따라서 $a\\le-\\dfrac32$이다.\n두 경우를 합하면 $a\\le-\\dfrac32$ 또는 $a\\ge3$이다.",
+    "solution": "$q\\Rightarrow\\sim p$의 대우는 $p\\Rightarrow\\sim q$이므로 $P\\subseteq Q^C$이다.\n$P=[-1,3]$이다.\n$Q^C$는 $(x-a)(x+2a)\\le0$의 해집합이다.\n(1) $a>0$이면 $-2a<a$이므로 $Q^C=[-2a,a]$이다.\n$[-1,3]\\subseteq[-2a,a]$이려면 $-2a\\le-1$이고 $a\\ge3$이어야 한다.\n따라서 $a\\ge3$이다.\n(2) $a=0$이면 $Q^C=\\{0\\}$이어서 $P$를 포함할 수 없다.\n(3) $a<0$이면 $a<-2a$이므로 $Q^C=[a,-2a]$이다.\n포함 조건은 $a\\le-1$이고 $-2a\\ge3$이다.\n따라서 $a\\le-\\dfrac32$이다.\n두 경우를 합하면 $a\\le-\\dfrac32$ 또는 $a\\ge3$이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
@@ -936,7 +936,7 @@ window.questionBank = [
     "content": "[서·논술형 3] $x>0$에서 함수 $h$를\n$h(x)=\\begin{cases}\\dfrac14(x-6)^2+3&(0<x<6)\\\\5-\\dfrac{14}{x+1}&(x\\ge6)\\end{cases}$\n로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))+h(x)=n$의 서로 다른 실근의 개수를 $A(n)$이라 하자. $A(m+1)<A(m)$을 만족하는 자연수 $m$의 최솟값을 구하고, 그때의 $A(m)+A(m+1)$을 구하는 과정을 서술하시오. [8점]",
     "choices": [],
     "answer": "$m=8,\\quad A(m)+A(m+1)=3$",
-    "solution": "[키포인트] $t=h(x)$로 놓고 $h(t)+t=n$을 푼 뒤, 각 $t$가 몇 개의 $x$에서 나오는지 센다.\n(1) $h$의 치역과 원상 개수\n$0<x<6$에서 $h(x)=\\dfrac14(x-6)^2+3$은 감소하고 치역은 $(3,12)$이다.\n$x\\ge6$에서 $h(x)=5-14/(x+1)$은 증가하고 치역은 $[3,5)$이다.\n따라서 $3\\le t<12$이다.\n$t=3$의 원상은 한 개, $3<t<5$의 원상은 두 개, $5\\le t<12$의 원상은 한 개이다.\n(2) $h(t)+t$의 최소 높이\n$3\\le t<6$이면\n$h(t)+t=\\dfrac14(t-6)^2+3+t=\\dfrac14(t-4)^2+8\\ge8$이다.\n$6\\le t<12$이면 $h(t)\\ge3$이므로 $h(t)+t\\ge9$이다.\n따라서 $A(1)=\\cdots=A(7)=0$이다.\n(3) $n=8$일 때\n$\\dfrac14(t-4)^2+8=8$에서 $t=4$이다.\n$3<4<5$이므로 이 값에 대응하는 $x$는 두 개이다. 따라서 $A(8)=2$이다.\n(4) $n=9$일 때\n첫 구간에서 $(t-4)^2=4$이므로 $t=2$ 또는 $6$인데 둘 다 $3\\le t<6$에 속하지 않는다.\n둘째 구간에서는 $h(t)+t\\ge9$의 등호가 $t=6$일 때만 성립한다.\n$t=6$의 원상은 한 개이므로 $A(9)=1$이다.\n(5) 최초 감소와 요구한 값\n$m\\le6$에서는 차이가 $0$이고 $m=7$에서는 $A(8)-A(7)=2>0$이다.\n$m=8$에서 처음 $A(9)<A(8)$이므로 최솟값은 $m=8$이다.\n그때 $A(m)+A(m+1)=2+1=3$이다.",
+    "solution": "$t=h(x)$로 놓고 $h(t)+t=n$을 푼 뒤, 각 $t$가 몇 개의 $x$에서 나오는지 센다.\n(1) $h$의 치역과 원상 개수\n$0<x<6$에서 $h(x)=\\dfrac14(x-6)^2+3$은 감소하고 치역은 $(3,12)$이다.\n$x\\ge6$에서 $h(x)=5-14/(x+1)$은 증가하고 치역은 $[3,5)$이다.\n따라서 $3\\le t<12$이다.\n$t=3$의 원상은 한 개, $3<t<5$의 원상은 두 개, $5\\le t<12$의 원상은 한 개이다.\n(2) $h(t)+t$의 최소 높이\n$3\\le t<6$이면\n$h(t)+t=\\dfrac14(t-6)^2+3+t=\\dfrac14(t-4)^2+8\\ge8$이다.\n$6\\le t<12$이면 $h(t)\\ge3$이므로 $h(t)+t\\ge9$이다.\n따라서 $A(1)=\\cdots=A(7)=0$이다.\n(3) $n=8$일 때\n$\\dfrac14(t-4)^2+8=8$에서 $t=4$이다.\n$3<4<5$이므로 이 값에 대응하는 $x$는 두 개이다. 따라서 $A(8)=2$이다.\n(4) $n=9$일 때\n첫 구간에서 $(t-4)^2=4$이므로 $t=2$ 또는 $6$인데 둘 다 $3\\le t<6$에 속하지 않는다.\n둘째 구간에서는 $h(t)+t\\ge9$의 등호가 $t=6$일 때만 성립한다.\n$t=6$의 원상은 한 개이므로 $A(9)=1$이다.\n(5) 최초 감소와 요구한 값\n$m\\le6$에서는 차이가 $0$이고 $m=7$에서는 $A(8)-A(7)=2>0$이다.\n$m=8$에서 처음 $A(9)<A(8)$이므로 최솟값은 $m=8$이다.\n그때 $A(m)+A(m+1)=2+1=3$이다.",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",

@@ -385,12 +385,12 @@ window.questionBank = [
     "wide": false,
     "content": "$(a-2b)(3a+2 b)$를 전개하면? (3점)",
     "choices": [
-      "$-3a^2-4ab+4b^2$",
-      "$-3a^2-4ab+4b^2$",
-      "$3a^2+4ab-4b^2$",
-      "$3a^2-4ab-4b^2$",
-      "$3a^2+4ab+4b^2$"
-    ],
+        "$-3a^2-4ab+4b^2$",
+        "$-3a^2+4ab+4b^2$",
+        "$3a^2+4ab-4b^2$",
+        "$3a^2-4ab-4b^2$",
+        "$3a^2+4ab+4b^2$"
+      ],
     "answer": "4",
     "solution": "전개하면\n$(a-2b)(3a+2b)=3a^2+2ab-6ab-4b^2$\n$=3a^2-4ab-4b^2$이다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",

@@ -28,7 +28,7 @@ window.questionBank = [
       "계산"
     ],
     "wide": false,
-    "solution": "<b>[키포인트]</b> 순환마디를 찾기 위해 분자를 분모로 직접 나누어 소수점 아래 숫자의 반복 패턴을 확인함.\\n$5 \\div 54 = 0.0925925925\\dots$\\n소수점 아래에서 $9, 2, 5$가 일정하게 반복됨을 확인함.\\n$\\therefore 925$",
+    "solution": "순환마디를 찾기 위해 분자를 분모로 직접 나누어 소수점 아래 숫자의 반복 패턴을 확인함.\\n$5 \\div 54 = 0.0925925925\\dots$\\n소수점 아래에서 $9, 2, 5$가 일정하게 반복됨을 확인함.\\n$\\therefore 925$",
     "level": "중",
     "subUnitKey": "M2-01-REPEATING_DECIMAL",
     "subUnit": "유리수와 순환소수",

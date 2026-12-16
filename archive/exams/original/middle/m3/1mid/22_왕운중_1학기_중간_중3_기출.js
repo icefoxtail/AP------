@@ -30,7 +30,7 @@ window.questionBank = [
       "원",
       "계산"
     ],
-    "solution": "[키포인트] 다항식의 곱셈 전개 원리를 이용하여 각 항을 분배법칙으로 계산한다.\\n\\n$(-x+3y)(2x-5y) = -2x^2 + 5xy + 6xy - 15y^2 = -2x^2 + 11xy - 15y^2$이다.\\n\\n따라서 정답은 ③이다.",
+    "solution": "다항식의 곱셈 전개 원리를 이용하여 각 항을 분배법칙으로 계산한다.\\n\\n$(-x+3y)(2x-5y) = -2x^2 + 5xy + 6xy - 15y^2 = -2x^2 + 11xy - 15y^2$이다.\\n\\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -67,7 +67,7 @@ window.questionBank = [
       "$x^{2}=9$ 를 만족시키는 $x$의 값"
     ],
     "answer": "③",
-    "solution": "[키포인트] 제곱근의 정의와 표현의 차이를 구분한다.\\n\\n① $\\pm 3$\\n② $\\sqrt{81}=9$이므로 9의 제곱근은 $\\pm 3$이다.\\n③ 제곱근 9는 $\\sqrt{9}=3$이다.\\n④ 제곱하여 9가 되는 수는 9의 제곱근이므로 $\\pm 3$이다.\\n⑤ $x^2=9$의 해는 $\\pm 3$이다.\\n\\n따라서 정답은 ③이다.",
+    "solution": "제곱근의 정의와 표현의 차이를 구분한다.\\n\\n① $\\pm 3$\\n② $\\sqrt{81}=9$이므로 9의 제곱근은 $\\pm 3$이다.\\n③ 제곱근 9는 $\\sqrt{9}=3$이다.\\n④ 제곱하여 9가 되는 수는 9의 제곱근이므로 $\\pm 3$이다.\\n⑤ $x^2=9$의 해는 $\\pm 3$이다.\\n\\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -104,7 +104,7 @@ window.questionBank = [
       "5"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 완전제곱식의 전개 공식을 이용하여 계수를 비교한다.\\n\\n$(ax+3)^2 = a^2x^2 + 6ax + 9$이다.\\n주어진 식 $16x^2 - 24x + b$와 비교하면:\\n$a^2 = 16 \\implies a = -4$ ($x$의 계수가 $-24$이므로 $6a = -24$에서 $a = -4$)\\n상수항 $b = 9$이다.\\n따라서 $a+b = -4+9 = 5$이다.\\n\\n따라서 정답은 ⑤이다.",
+    "solution": "완전제곱식의 전개 공식을 이용하여 계수를 비교한다.\\n\\n$(ax+3)^2 = a^2x^2 + 6ax + 9$이다.\\n주어진 식 $16x^2 - 24x + b$와 비교하면:\\n$a^2 = 16 \\implies a = -4$ ($x$의 계수가 $-24$이므로 $6a = -24$에서 $a = -4$)\\n상수항 $b = 9$이다.\\n따라서 $a+b = -4+9 = 5$이다.\\n\\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -142,7 +142,7 @@ window.questionBank = [
       "$4a$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 도형의 넓이 관계를 이용하여 식을 변형한다.\\n\\n$x^2 + 4ax = (x^2 + 4ax + 4a^2) - 4a^2 = (x+2a)^2 - (2a)^2$이다.\\n따라서 $A = x+2a$, $B = 2a$이므로\\n$A-B = (x+2a) - 2a = x$이다.\\n\\n따라서 정답은 ①이다.",
+    "solution": "도형의 넓이 관계를 이용하여 식을 변형한다.\\n\\n$x^2 + 4ax = (x^2 + 4ax + 4a^2) - 4a^2 = (x+2a)^2 - (2a)^2$이다.\\n따라서 $A = x+2a$, $B = 2a$이므로\\n$A-B = (x+2a) - 2a = x$이다.\\n\\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -180,7 +180,7 @@ window.questionBank = [
       "$\\sqrt{6}$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 제곱근의 곱셈과 나눗셈 성질을 이용하여 계산한다.\\n\\n$\\sqrt{\\frac{5}{2}} \\times \\sqrt{\\frac{3}{10}} \\times \\sqrt{4} = \\sqrt{\\frac{5 \\times 3}{2 \\times 10}} \\times 2 = \\sqrt{\\frac{3}{4}} \\times 2 = \\frac{\\sqrt{3}}{2} \\times 2 = \\sqrt{3}$이다.\\n\\n따라서 정답은 ③이다.",
+    "solution": "제곱근의 곱셈과 나눗셈 성질을 이용하여 계산한다.\\n\\n$\\sqrt{\\frac{5}{2}} \\times \\sqrt{\\frac{3}{10}} \\times \\sqrt{4} = \\sqrt{\\frac{5 \\times 3}{2 \\times 10}} \\times 2 = \\sqrt{\\frac{3}{4}} \\times 2 = \\frac{\\sqrt{3}}{2} \\times 2 = \\sqrt{3}$이다.\\n\\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -216,7 +216,7 @@ window.questionBank = [
       "$x=2+\\sqrt{3}$ 은 조건을 만족시킨다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 양 끝값이 어느 두 정수 사이에 있는지 확인한다.\n\n$2<\\sqrt7<3$이므로 $4<7-\\sqrt7<5$이고, $3<\\sqrt{10}<4$이므로 $7<4+\\sqrt{10}<8$이다.\n따라서 주어진 범위에서 $x$의 정수 부분은 $4,5,6,7$이 될 수 있다.\n\n따라서 정답은 ④이다.",
+    "solution": "양 끝값이 어느 두 정수 사이에 있는지 확인한다.\n$2<\\sqrt7<3$이므로 $4<7-\\sqrt7<5$이고, $3<\\sqrt{10}<4$이므로 $7<4+\\sqrt{10}<8$이다.\n따라서 주어진 범위에서 $x$의 정수 부분은 $4,5,6,7$이 될 수 있다.\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "candidate_evidence",
@@ -257,7 +257,7 @@ window.questionBank = [
       "95"
     ],
     "answer": "④",
-    "solution": "[키포인트] 분모를 유리화한 뒤 곱셈 공식의 변형을 이용한다.\\n\\n$x = 5+2\\sqrt{6}$, $y = 5-2\\sqrt{6}$이다.\\n$x+y = 10$, $xy = 25-24 = 1$이다.\\n$x^2 - xy + y^2 = (x+y)^2 - 3xy = 10^2 - 3(1) = 97$이다.\\n\\n따라서 정답은 ④이다.",
+    "solution": "분모를 유리화한 뒤 곱셈 공식의 변형을 이용한다.\\n\\n$x = 5+2\\sqrt{6}$, $y = 5-2\\sqrt{6}$이다.\\n$x+y = 10$, $xy = 25-24 = 1$이다.\\n$x^2 - xy + y^2 = (x+y)^2 - 3xy = 10^2 - 3(1) = 97$이다.\\n\\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "existing_preserved",
@@ -292,7 +292,7 @@ window.questionBank = [
       "$(x+y)(x-y), 10020$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 수의 계산에 적합한 공통 부분을 $x$로 치환한다.\\n\\n$100=x$로 두면 $(x+2)(x+5) = x^2 + 7x + 10$ 공식을 사용한다.\\n$10000 + 700 + 10 = 10710$이다.\\n\\n따라서 정답은 ①이다.",
+    "solution": "수의 계산에 적합한 공통 부분을 $x$로 치환한다.\\n\\n$100=x$로 두면 $(x+2)(x+5) = x^2 + 7x + 10$ 공식을 사용한다.\\n$10000 + 700 + 10 = 10710$이다.\\n\\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -328,7 +328,7 @@ window.questionBank = [
       "13개"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 부등식의 양변을 정리하여 $x$의 범위를 구한다.\\n\\n$-8 < -\\sqrt{5x}$의 양변에 $-1$을 곱하면 $\\sqrt{5x} < 8$이다.\\n양변을 제곱하면 $5x < 64$이므로 $x < 12.8$이다.\\n또한 근호 안이 $0$ 이상이어야 하므로 $5x \\ge 0$, 즉 $x \\ge 0$이다.\\n따라서 $0 \\le x < 12.8$을 만족하는 정수 $x$는 $0, 1, 2, \\dots, 12$의 $13$개이다.\\n\\n따라서 정답은 ⑤이다.",
+    "solution": "부등식의 양변을 정리하여 $x$의 범위를 구한다.\\n\\n$-8 < -\\sqrt{5x}$의 양변에 $-1$을 곱하면 $\\sqrt{5x} < 8$이다.\\n양변을 제곱하면 $5x < 64$이므로 $x < 12.8$이다.\\n또한 근호 안이 $0$ 이상이어야 하므로 $5x \\ge 0$, 즉 $x \\ge 0$이다.\\n따라서 $0 \\le x < 12.8$을 만족하는 정수 $x$는 $0, 1, 2, \\dots, 12$의 $13$개이다.\\n\\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -404,7 +404,7 @@ window.questionBank = [
       "다, 라, 마"
     ],
     "answer": "③",
-    "solution": "[키포인트] 전개 결과와 원본 다항식을 대조하여 인수분해가 옳은지 확인한다.\\n\\n가. $(x+1)(x-6) = x^2-5x-6$ 이므로 틀림.\\n다. $(2x-3)^2 = 4x^2-12x+9$ 이므로 $y$가 누락되어 틀림.\\n마. $(x+10)(x-10) = x^2-100$ 이므로 틀림.\\n따라서 틀린 것은 가, 다, 마이다.\\n\\n따라서 정답은 ③이다.",
+    "solution": "전개 결과와 다항식을 대조하여 인수분해가 옳은지 확인한다.\\n\\n가. $(x+1)(x-6) = x^2-5x-6$ 이므로 틀림.\\n다. $(2x-3)^2 = 4x^2-12x+9$ 이므로 $y$가 누락되어 틀림.\\n마. $(x+10)(x-10) = x^2-100$ 이므로 틀림.\\n따라서 틀린 것은 가, 다, 마이다.\\n\\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
@@ -438,7 +438,7 @@ window.questionBank = [
       "65"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 근호 밖의 수를 근호 안으로 넣어 식을 정리한다.\\n\\n$a\\sqrt{\\frac{b}{a}} = \\sqrt{a^2 \\times \\frac{b}{a}} = \\sqrt{ab} = 13$\\n$4b\\sqrt{\\frac{a}{b}} = 4\\sqrt{b^2 \\times \\frac{a}{b}} = 4\\sqrt{ab} = 4 \\times 13 = 52$\\n두 값의 합은 $13 + 52 = 65$이다.\\n\\n따라서 정답은 ⑤이다.",
+    "solution": "근호 밖의 수를 근호 안으로 넣어 식을 정리한다.\\n\\n$a\\sqrt{\\frac{b}{a}} = \\sqrt{a^2 \\times \\frac{b}{a}} = \\sqrt{ab} = 13$\\n$4b\\sqrt{\\frac{a}{b}} = 4\\sqrt{b^2 \\times \\frac{a}{b}} = 4\\sqrt{ab} = 4 \\times 13 = 52$\\n두 값의 합은 $13 + 52 = 65$이다.\\n\\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -474,7 +474,7 @@ window.questionBank = [
       "-144"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 완전제곱식의 상수항과 일차항 계수의 관계를 이용한다.\\n\\n일차항 계수의 절반의 제곱이 상수항이어야 하므로 $(\\frac{\\Box}{2})^2 = 36$이다.\\n따라서 $\\frac{\\Box}{2} = \\pm 6$, 즉 $\\Box = \\pm 12$이다.\\n두 수의 곱은 $12 \\times (-12) = -144$이다.\\n\\n따라서 정답은 ⑤이다.",
+    "solution": "완전제곱식의 상수항과 일차항 계수의 관계를 이용한다.\\n\\n일차항 계수의 절반의 제곱이 상수항이어야 하므로 $(\\frac{\\Box}{2})^2 = 36$이다.\\n따라서 $\\frac{\\Box}{2} = \\pm 6$, 즉 $\\Box = \\pm 12$이다.\\n두 수의 곱은 $12 \\times (-12) = -144$이다.\\n\\n따라서 정답은 ⑤이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
@@ -509,7 +509,7 @@ window.questionBank = [
       "$\\sqrt{5540000}=2354$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 제곱근표를 읽는 방법과 소수점 이동 시 제곱근의 변화를 이해한다.\\n\\n② $\\sqrt{570} = \\sqrt{5.7 \\times 100} = 10\\sqrt{5.7} = 10 \\times 2.387 = 23.87$이어야 하므로 틀림.\\n\\n따라서 정답은 ②이다.",
+    "solution": "제곱근표를 읽는 방법과 소수점 이동 시 제곱근의 변화를 이해한다.\\n\\n② $\\sqrt{570} = \\sqrt{5.7 \\times 100} = 10\\sqrt{5.7} = 10 \\times 2.387 = 23.87$이어야 하므로 틀림.\\n\\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -543,7 +543,7 @@ window.questionBank = [
       "16"
     ],
     "answer": "②",
-    "solution": "[키포인트] 두 수의 곱이 $-36$인 정수쌍의 합이 $k$가 됨을 이용한다.\\n\\n곱이 $-36$인 정수쌍 $(m, n)$:\\n$(1, -36) \\to k = -35$\\n$(2, -18) \\to k = -16$\\n$(3, -12) \\to k = -9$\\n$(4, -9) \\to k = -5$\\n$(6, -6) \\to k = 0$\\n등이 가능하지만 합이 $-20$이 되는 정수쌍은 존재하지 않는다.\\n\\n따라서 정답은 ②이다.",
+    "solution": "두 수의 곱이 $-36$인 정수쌍의 합이 $k$가 됨을 이용한다.\\n\\n곱이 $-36$인 정수쌍 $(m, n)$:\\n$(1, -36) \\to k = -35$\\n$(2, -18) \\to k = -16$\\n$(3, -12) \\to k = -9$\\n$(4, -9) \\to k = -5$\\n$(6, -6) \\to k = 0$\\n등이 가능하지만 합이 $-20$이 되는 정수쌍은 존재하지 않는다.\\n\\n따라서 정답은 ②이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
@@ -577,7 +577,7 @@ window.questionBank = [
       "$2ab(a-b)$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 공통인수를 찾아 묶어낸다.\\n\\n$2ab^2 - 4a^2b = 2ab(b - 2a)$이다.\\n\\n따라서 정답은 ④이다.",
+    "solution": "공통인수를 찾아 묶어낸다.\\n\\n$2ab^2 - 4a^2b = 2ab(b - 2a)$이다.\\n\\n따라서 정답은 ④이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
@@ -614,7 +614,7 @@ window.questionBank = [
       "$a \\neq -2$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 식을 전개한 뒤 무리수 부분이 $0$이 되도록 하는 $a$를 찾는다.\\n\\n전개: $2\\sqrt{3} - 12 - (2a - a\\sqrt{3}) = (2+a)\\sqrt{3} - 12 - 2a$이다.\\n이 값이 유리수가 되려면 무리수 부분인 $2+a = 0$이어야 한다.\\n따라서 $a = -2$이다.\\n\\n따라서 정답은 ③이다.",
+    "solution": "식을 전개한 뒤 무리수 부분이 $0$이 되도록 하는 $a$를 찾는다.\\n\\n전개: $2\\sqrt{3} - 12 - (2a - a\\sqrt{3}) = (2+a)\\sqrt{3} - 12 - 2a$이다.\\n이 값이 유리수가 되려면 무리수 부분인 $2+a = 0$이어야 한다.\\n따라서 $a = -2$이다.\\n\\n따라서 정답은 ③이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -649,7 +649,7 @@ window.questionBank = [
       "$C<B<A$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 각 수의 차를 구하거나 근삿값을 대조하여 대소 관계를 판정한다.\\n\\n$A = 3\\sqrt{7}-\\sqrt{2} \\approx 3(2.64) - 1.41 = 7.92 - 1.41 = 6.51$\\n$B = 2\\sqrt{7}+\\sqrt{5} \\approx 2(2.64) + 2.23 = 5.28 + 2.23 = 7.51$\\n$C = 2\\sqrt{7}+\\sqrt{10} \\approx 5.28 + 3.16 = 8.44$\\n따라서 $A < B < C$이다.\\n\\n따라서 정답은 ①이다.",
+    "solution": "각 수의 차를 구하거나 근삿값을 대조하여 대소 관계를 판정한다.\\n\\n$A = 3\\sqrt{7}-\\sqrt{2} \\approx 3(2.64) - 1.41 = 7.92 - 1.41 = 6.51$\\n$B = 2\\sqrt{7}+\\sqrt{5} \\approx 2(2.64) + 2.23 = 5.28 + 2.23 = 7.51$\\n$C = 2\\sqrt{7}+\\sqrt{10} \\approx 5.28 + 3.16 = 8.44$\\n따라서 $A < B < C$이다.\\n\\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -686,7 +686,7 @@ window.questionBank = [
       "62"
     ],
     "answer": "③",
-    "solution": "[키포인트] $\\sqrt{x}$보다 작은 자연수의 개수는 $x$가 완전제곱수를 지날 때 변한다.\n\n$f(1)=0$이다.\n$x=2,3,4$에서는 $f(x)=1$이므로 합은 $3$이다.\n$x=5,6,7,8,9$에서는 $f(x)=2$이므로 합은 $10$이다.\n$x=10,11,\\ldots,16$에서는 $f(x)=3$이므로 합은 $21$이다.\n$x=17,18,19,20$에서는 $f(x)=4$이므로 합은 $16$이다.\n\n따라서 $0+3+10+21+16=50$이고 정답은 ③이다.",
+    "solution": "$\\sqrt{x}$보다 작은 자연수의 개수는 $x$가 완전제곱수를 지날 때 변한다.\n$f(1)=0$이다.\n$x=2,3,4$에서는 $f(x)=1$이므로 합은 $3$이다.\n$x=5,6,7,8,9$에서는 $f(x)=2$이므로 합은 $10$이다.\n$x=10,11,\\ldots,16$에서는 $f(x)=3$이므로 합은 $21$이다.\n$x=17,18,19,20$에서는 $f(x)=4$이므로 합은 $16$이다.\n따라서 $0+3+10+21+16=50$이고 정답은 ③이다.",
     "subUnitKey": "M3-01-SQUARE_ROOT_REAL_NUMBER",
     "subUnit": "제곱근과 실수",
     "subUnitConfidence": "rule_inferred",
@@ -725,7 +725,7 @@ window.questionBank = [
       "$5x+1$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 각 다항식을 인수분해하여 공통으로 포함된 인수를 찾는다.\\n\\n(가) $(x-1)(x+1)$\\n(나) $(x-1)(x+4)$\\n(다) $(x-1)(2x+1)$\\n세 식의 공통인수는 $x-1$이다.\\n\\n따라서 정답은 ①이다.",
+    "solution": "각 다항식을 인수분해하여 공통으로 포함된 인수를 찾는다.\\n\\n(가) $(x-1)(x+1)$\\n(나) $(x-1)(x+4)$\\n(다) $(x-1)(2x+1)$\\n세 식의 공통인수는 $x-1$이다.\\n\\n따라서 정답은 ①이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
@@ -755,7 +755,7 @@ window.questionBank = [
     "content": "[서술형 1] $(x-5y)(3x+2)$를 전개했을 때, $x$의 계수를 $A$, $y$의 계수를 $B$라고 하자. 이 때, $A+B$의 값을 아래의 단계에 따라 서술하시오. [4점]\\n\\n[1단계] 주어진 식을 전개하기\\n[2단계] $A, B$의 값 구하기\\n[3단계] $A+B$의 값 구하기",
     "choices": [],
     "answer": "-8",
-    "solution": "[키포인트] 분배법칙을 이용해 전개한 뒤 해당 변수의 계수를 추출한다.\\n\\n[1단계] $(x-5y)(3x+2) = 3x^2 + 2x - 15xy - 10y$이다.\\n[2단계] $x$의 계수 $A=2$, $y$의 계수 $B=-10$이다.\\n[3단계] $A+B = 2 + (-10) = -8$이다.\\n\\n따라서 구하는 값은 -8이다.",
+    "solution": "분배법칙을 이용해 전개한 뒤 해당 변수의 계수를 추출한다.\\n\\n$(x-5y)(3x+2) = 3x^2 + 2x - 15xy - 10y$이다.\\n$x$의 계수 $A=2$, $y$의 계수 $B=-10$이다.\\n$A+B = 2 + (-10) = -8$이다.\\n\\n따라서 구하는 값은 -8이다.",
     "subUnitKey": "M3-02-POLYNOMIAL_MULTIPLICATION",
     "subUnit": "다항식의 곱셈",
     "subUnitConfidence": "existing_preserved",
@@ -784,7 +784,7 @@ window.questionBank = [
     "content": "[서술형 2] $a, b$가 자연수이고, $a+b=7$일 때, 다음 식을 만족하는 $ab$의 값을 구하는 과정을 서술하시오. [5점]\\n\\n$a^{8}-b^{8}=(a+b)(a^{2}+b^{2})(a^{4}+b^{4})$",
     "choices": [],
     "answer": "12",
-    "solution": "[키포인트] 합차 공식을 이용해 좌변을 인수분해하여 조건을 도출한다.\\n\\n좌변 $a^8-b^8 = (a^4+b^4)(a^4-b^4) = (a^4+b^4)(a^2+b^2)(a^2-b^2) = (a^4+b^4)(a^2+b^2)(a+b)(a-b)$이다.\\n주어진 조건의 우변과 같으려면 $a-b=1$이어야 한다.\\n$a+b=7$, $a-b=1$을 연립하면 $a=4, b=3$이다.\\n따라서 $ab = 4 \\times 3 = 12$이다.\\n\\n따라서 구하는 값은 12이다.",
+    "solution": "합차 공식을 이용해 좌변을 인수분해하여 조건을 도출한다.\\n\\n좌변 $a^8-b^8 = (a^4+b^4)(a^4-b^4) = (a^4+b^4)(a^2+b^2)(a^2-b^2) = (a^4+b^4)(a^2+b^2)(a+b)(a-b)$이다.\\n주어진 조건의 우변과 같으려면 $a-b=1$이어야 한다.\\n$a+b=7$, $a-b=1$을 연립하면 $a=4, b=3$이다.\\n따라서 $ab = 4 \\times 3 = 12$이다.\\n\\n따라서 구하는 값은 12이다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "existing_preserved",
@@ -815,7 +815,7 @@ window.questionBank = [
     "content": "[서술형 3] $3\\sqrt{5}$ 의 정수 부분을 $a$, 소수 부분을 $b$라고 할 때 $\\frac{a}{b+6}$ 의 값을 구하시오. [5점]",
     "choices": [],
     "answer": "$\\frac{2\\sqrt{5}}{5}$",
-    "solution": "[키포인트] 무리수의 크기를 비교하여 정수 부분과 소수 부분을 정의한다.\\n\\n$3\\sqrt{5} = \\sqrt{45}$이고, $6 < \\sqrt{45} < 7$이므로 정수 부분 $a=6$이다.\\n소수 부분 $b = 3\\sqrt{5}-6$이다.\\n구하는 식: $\\frac{6}{(3\\sqrt{5}-6)+6} = \\frac{6}{3\\sqrt{5}} = \\frac{2}{\\sqrt{5}} = \\frac{2\\sqrt{5}}{5}$이다.\\n\\n따라서 구하는 값은 $\\frac{2\\sqrt{5}}{5}$이다.",
+    "solution": "무리수의 크기를 비교하여 정수 부분과 소수 부분을 정의한다.\\n\\n$3\\sqrt{5} = \\sqrt{45}$이고, $6 < \\sqrt{45} < 7$이므로 정수 부분 $a=6$이다.\\n소수 부분 $b = 3\\sqrt{5}-6$이다.\\n구하는 식: $\\frac{6}{(3\\sqrt{5}-6)+6} = \\frac{6}{3\\sqrt{5}} = \\frac{2}{\\sqrt{5}} = \\frac{2\\sqrt{5}}{5}$이다.\\n\\n따라서 구하는 값은 $\\frac{2\\sqrt{5}}{5}$이다.",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",
@@ -846,7 +846,7 @@ window.questionBank = [
       "넓이",
       "부피"
     ],
-    "solution": "[키포인트] 사각뿔의 부피는 $\\frac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이})$이며, 닮음비가 $1:k$인 두 입체도형의 부피비는 $1:k^3$이다.\n\n1단계: 원본 사각뿔의 치수를 정리한다.\n밑면 가로: $\\sqrt{27}=3\\sqrt{3}$, 세로: $\\sqrt{18}=3\\sqrt{2}$, 높이: $\\sqrt{32}=4\\sqrt{2}$\n\n2단계: 잘라낸 작은 사각뿔의 치수를 구한다.\n높이가 원본의 $\\frac{1}{4}$이므로 닮음비는 $1:4$이다.\n따라서 가로: $\\frac{3\\sqrt{3}}{4}$, 세로: $\\frac{3\\sqrt{2}}{4}$, 높이: $\\frac{4\\sqrt{2}}{4}=\\sqrt{2}$이다.\n\n3단계: 작은 사각뿔의 부피를 계산한다.\n$V = \\frac{1}{3} \\times \\left( \\frac{3\\sqrt{3}}{4} \\times \\frac{3\\sqrt{2}}{4} \\right) \\times \\sqrt{2} = \\frac{1}{3} \\times \\frac{9\\sqrt{6}}{16} \\times \\sqrt{2}$\n$V = \\frac{3\\sqrt{12}}{16} = \\frac{6\\sqrt{3}}{16} = \\frac{3\\sqrt{3}}{8}$\n\n∴ 정답: $\\frac{3\\sqrt{3}}{8}$",
+    "solution": "사각뿔의 부피는 $\\frac{1}{3} \\times (\\text{밑넓이}) \\times (\\text{높이})$이며, 닮음비가 $1:k$인 두 입체도형의 부피비는 $1:k^3$이다.\n1단계: 사각뿔의 치수를 정리한다.\n밑면 가로: $\\sqrt{27}=3\\sqrt{3}$, 세로: $\\sqrt{18}=3\\sqrt{2}$, 높이: $\\sqrt{32}=4\\sqrt{2}$\n2단계: 잘라낸 작은 사각뿔의 치수를 구한다.\n높이가 원본의 $\\frac{1}{4}$이므로 닮음비는 $1:4$이다.\n따라서 가로: $\\frac{3\\sqrt{3}}{4}$, 세로: $\\frac{3\\sqrt{2}}{4}$, 높이: $\\frac{4\\sqrt{2}}{4}=\\sqrt{2}$이다.\n3단계: 작은 사각뿔의 부피를 계산한다.\n$V = \\frac{1}{3} \\times \\left( \\frac{3\\sqrt{3}}{4} \\times \\frac{3\\sqrt{2}}{4} \\right) \\times \\sqrt{2} = \\frac{1}{3} \\times \\frac{9\\sqrt{6}}{16} \\times \\sqrt{2}$\n$V = \\frac{3\\sqrt{12}}{16} = \\frac{6\\sqrt{3}}{16} = \\frac{3\\sqrt{3}}{8}$\n∴ 정답: $\\frac{3\\sqrt{3}}{8}$",
     "subUnitKey": "M3-01-REAL_NUMBER_OPERATIONS",
     "subUnit": "근호를 포함한 식의 계산",
     "subUnitConfidence": "rule_inferred",

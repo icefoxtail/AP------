@@ -145,7 +145,7 @@ window.questionBank = [
     "subUnit": "다항식의 나눗셈",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solution": "원본 표에서 $2x+1=2\\left(x+\\dfrac12\\right)$이므로 조립제법에 사용하는 수는 $-\\dfrac12$이다. 따라서 (가)는 맞다.\n계수 $2,-1,5,-1$에 $-\\dfrac12$를 적용한다.\n처음 수 $2$를 내려쓰고, $2\\cdot\\left(-\\dfrac12\\right)=-1$을 더하여 $-1+(-1)=-2$를 얻는다.\n다음에는 $(-2)\\cdot\\left(-\\dfrac12\\right)=1$, $5+1=6$이다.\n마지막에는 $6\\cdot\\left(-\\dfrac12\\right)=-3$, $-1-3=-4$가 된다.\n따라서 (나)는 $-1$, (다)는 $-3$, (마)는 $-4$로 맞다.\n조립제법에서 나온 앞의 세 수 $2,-2,6$은 $(x+\\dfrac12)$로 나눌 때의 몫 $2x^2-2x+6$을 나타낸다.\n하지만 실제 나누는 식은 $2x+1=2(x+\\dfrac12)$이므로 이 몫을 다시 $2$로 나누어야 한다.\n$\\dfrac{2x^2-2x+6}{2}=x^2-x+3$이 올바른 몫이다.\n따라서 몫을 $2x^2-2x+6$이라 한 (라)가 틀렸으므로 정답은 ④이다.",
+    "solution": "표에서 $2x+1=2\\left(x+\\dfrac12\\right)$이므로 조립제법에 사용하는 수는 $-\\dfrac12$이다. 따라서 (가)는 맞다.\n계수 $2,-1,5,-1$에 $-\\dfrac12$를 적용한다.\n처음 수 $2$를 내려쓰고, $2\\cdot\\left(-\\dfrac12\\right)=-1$을 더하여 $-1+(-1)=-2$를 얻는다.\n다음에는 $(-2)\\cdot\\left(-\\dfrac12\\right)=1$, $5+1=6$이다.\n마지막에는 $6\\cdot\\left(-\\dfrac12\\right)=-3$, $-1-3=-4$가 된다.\n따라서 (나)는 $-1$, (다)는 $-3$, (마)는 $-4$로 맞다.\n조립제법에서 나온 앞의 세 수 $2,-2,6$은 $(x+\\dfrac12)$로 나눌 때의 몫 $2x^2-2x+6$을 나타낸다.\n하지만 실제 나누는 식은 $2x+1=2(x+\\dfrac12)$이므로 이 몫을 다시 $2$로 나누어야 한다.\n$\\dfrac{2x^2-2x+6}{2}=x^2-x+3$이 올바른 몫이다.\n따라서 몫을 $2x^2-2x+6$이라 한 (라)가 틀렸으므로 정답은 ④이다.",
     "problemTypeKey": "PT_H1_POLY_DIVISION",
     "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
     "crossConceptKeys": [],

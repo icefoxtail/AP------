@@ -25,7 +25,7 @@ window.questionBank = [
       "8"
     ],
     "answer": "②",
-    "solution": "[키포인트] 좌변을 전개하고 인수분해하여 일차항 계수를 비교합니다.\n정석 풀이:\n$(x+2)(x-4)-7=x^2-2x-8-7=x^2-2x-15=(x+3)(x-5)$입니다.\n따라서 $a,b$는 $3,-5$이므로 $a+b=-2$입니다.",
+    "solution": "좌변을 전개하고 인수분해하여 일차항 계수를 비교합니다.\n$(x+2)(x-4)-7=x^2-2x-8-7=x^2-2x-15=(x+3)(x-5)$입니다.\n따라서 $a,b$는 $3,-5$이므로 $a+b=-2$입니다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -73,7 +73,7 @@ window.questionBank = [
       "3"
     ],
     "answer": "①",
-    "solution": "[키포인트] 두 일차식의 계수가 모두 양수가 되도록 정규화하여 인수분해합니다.\n정석 풀이:\n$2x^2-5x-3=(2x+1)(x-3)$이므로 $(a,b,c,d)=(2,1,1,-3)$ 또는 두 인수의 순서만 바뀐 경우입니다.\n$a+b+c+d=2+1+1-3=1$입니다.\n[원본 보정] 원문에서 $(2x+1)(x-3)$과 $(-2x-1)(-x+3)$은 같은 이차식을 나타내지만 계수의 합은 각각 $1,-1$입니다. $(a,c>0)$ 조건을 명시하여 부호 모호성을 제거했습니다.",
+    "solution": "두 일차식의 계수가 모두 양수가 되도록 정규화하여 인수분해합니다.\n$2x^2-5x-3=(2x+1)(x-3)$이므로 $(a,b,c,d)=(2,1,1,-3)$ 또는 두 인수의 순서만 바뀐 경우입니다.\n$a+b+c+d=2+1+1-3=1$입니다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -124,7 +124,7 @@ window.questionBank = [
       "$3x-6$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 두 일차식의 계수가 정수이고 $x$의 계수가 양수라는 조건으로 인수분해를 정규화합니다.\n$3x^2+7x-6=(3x-2)(x+3)$입니다. 전개하면 $3x^2+9x-2x-6=3x^2+7x-6$이므로 맞습니다. 양의 정수 $x$계수의 곱이 3이고 상수항의 곱이 -6이면서 교차항의 합이 7인 인수는 이 쌍뿐입니다(순서 교환 제외).\n두 식의 합은 $(3x-2)+(x+3)=4x+1$이므로 ①입니다.",
+    "solution": "두 일차식의 계수가 정수이고 $x$의 계수가 양수라는 조건으로 인수분해를 정규화합니다.\n$3x^2+7x-6=(3x-2)(x+3)$입니다. 전개하면 $3x^2+9x-2x-6=3x^2+7x-6$이므로 맞습니다. 양의 정수 $x$계수의 곱이 3이고 상수항의 곱이 -6이면서 교차항의 합이 7인 인수는 이 쌍뿐입니다(순서 교환 제외).\n두 식의 합은 $(3x-2)+(x+3)=4x+1$이므로 ①입니다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -175,7 +175,7 @@ window.questionBank = [
       "8"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] $(x+a)(x+b)$의 상수항은 $ab=-12$이고 $k=a+b$입니다.\n정수 인수쌍 $(a,b)=(1,-12),(2,-6),(3,-4),(-1,12),(-2,6),(-3,4)$ 및 순서교환을 고려합니다.\n합 $k$는 $-11,-4,-1,11,4,1$만 가능합니다. 보기 $8$은 불가능하므로 ⑤입니다.",
+    "solution": "$(x+a)(x+b)$의 상수항은 $ab=-12$이고 $k=a+b$입니다.\n정수 인수쌍 $(a,b)=(1,-12),(2,-6),(3,-4),(-1,12),(-2,6),(-3,4)$ 및 순서교환을 고려합니다.\n합 $k$는 $-11,-4,-1,11,4,1$만 가능합니다. 보기 $8$은 불가능하므로 ⑤입니다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -225,7 +225,7 @@ window.questionBank = [
       "$a-2$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 넓이=가로×세로이므로 넓이식을 인수분해합니다.\n$6a^2+a-2=(3a+2)(2a-1)$입니다. 가로가 $3a+2$이므로, 가로의 길이가 0이 아닌 상황에서 세로는 $2a-1$입니다. 직사각형의 두 길이가 양수인 실제 상황에서는 $3a+2>0$이며 $2a-1>0$도 함께 성립합니다. 따라서 구하는 식은 ②입니다.",
+    "solution": "넓이=가로×세로이므로 넓이식을 인수분해합니다.\n$6a^2+a-2=(3a+2)(2a-1)$입니다. 가로가 $3a+2$이므로, 가로의 길이가 0이 아닌 상황에서 세로는 $2a-1$입니다. 직사각형의 두 길이가 양수인 실제 상황에서는 $3a+2>0$이며 $2a-1>0$도 함께 성립합니다. 따라서 구하는 식은 ②입니다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -279,7 +279,7 @@ window.questionBank = [
       "$a=4$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 양변을 이항한 뒤 $x^2$의 계수가 0이 아니어야 합니다.\n$ax^2-4x+3=2x^2+4x$이므로 $(a-2)x^2-8x+3=0$.\n이차방정식의 조건은 $a-2\\ne0$, 즉 $a\\ne2$입니다.",
+    "solution": "양변을 이항한 뒤 $x^2$의 계수가 0이 아니어야 합니다.\n$ax^2-4x+3=2x^2+4x$이므로 $(a-2)x^2-8x+3=0$.\n이차방정식의 조건은 $a-2\\ne0$, 즉 $a\\ne2$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -329,7 +329,7 @@ window.questionBank = [
       "9"
     ],
     "answer": "①",
-    "solution": "[키포인트] 알려진 근을 식에 대입합니다.\n$x=-3$을 대입하면 $2\\cdot9+(a+2)(-3)+3=0$.\n$18-3a-6+3=0$이므로 $15-3a=0$, $a=5$입니다.",
+    "solution": "알려진 근을 식에 대입합니다.\n$x=-3$을 대입하면 $2\\cdot9+(a+2)(-3)+3=0$.\n$18-3a-6+3=0$이므로 $15-3a=0$, $a=5$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -377,7 +377,7 @@ window.questionBank = [
       "6"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 식의 곱이 0이면 둘 중 적어도 하나가 0입니다.\n$A=x^2-3x-4=(x-4)(x+1)$에서 $x=4,-1$.\n$B=x^2-x-6=(x-3)(x+2)$에서 $x=3,-2$.\n해의 집합은 $\\{-2,-1,3,4\\}$입니다. $6$은 해당하지 않습니다.",
+    "solution": "두 식의 곱이 0이면 둘 중 적어도 하나가 0입니다.\n$A=x^2-3x-4=(x-4)(x+1)$에서 $x=4,-1$.\n$B=x^2-x-6=(x-3)(x+2)$에서 $x=3,-2$.\n해의 집합은 $\\{-2,-1,3,4\\}$입니다. $6$은 해당하지 않습니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -425,7 +425,7 @@ window.questionBank = [
       "-6"
     ],
     "answer": "④",
-    "solution": "[키포인트] 근 조건 $\\alpha^2+3\\alpha-9=0$을 재활용합니다.\n$\\alpha\\ne0$이고 $\\alpha^2=9-3\\alpha$입니다.\n근의 식을 $\\alpha$로 나누면 $\\alpha+3=\\dfrac9\\alpha$입니다.\n$\\alpha^2+4\\alpha-\\dfrac9\\alpha=(9-3\\alpha)+4\\alpha-(\\alpha+3)=6$입니다.",
+    "solution": "근 조건 $\\alpha^2+3\\alpha-9=0$을 재활용합니다.\n$\\alpha\\ne0$이고 $\\alpha^2=9-3\\alpha$입니다.\n근의 식을 $\\alpha$로 나누면 $\\alpha+3=\\dfrac9\\alpha$입니다.\n$\\alpha^2+4\\alpha-\\dfrac9\\alpha=(9-3\\alpha)+4\\alpha-(\\alpha+3)=6$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -475,7 +475,7 @@ window.questionBank = [
       "18"
     ],
     "answer": "③",
-    "solution": "[키포인트] 근으로부터 인수분해된 이차방정식의 식을 복원합니다.\n$3(x-\\frac23)(x+4)=3x^2+10x-8=0$.\n주어진 $3x^2+px+q=0$과 계수를 비교하면 $p=10$, $q=-8$, $p+q=2$입니다.",
+    "solution": "근으로부터 인수분해된 이차방정식의 식을 복원합니다.\n$3(x-\\frac23)(x+4)=3x^2+10x-8=0$.\n주어진 $3x^2+px+q=0$과 계수를 비교하면 $p=10$, $q=-8$, $p+q=2$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -523,7 +523,7 @@ window.questionBank = [
       "-5"
     ],
     "answer": "③",
-    "solution": "[키포인트] 인수분해하여 큰 근과 작은 근을 구별합니다.\n$3x^2-5x+2=(3x-2)(x-1)=0$.\n근은 $\\frac23,1$이므로 $\\alpha=1$, $\\beta=\\frac23$.\n$\\alpha+3\\beta=1+3\\cdot\\frac23=3$입니다.",
+    "solution": "인수분해하여 큰 근과 작은 근을 구별합니다.\n$3x^2-5x+2=(3x-2)(x-1)=0$.\n근은 $\\frac23,1$이므로 $\\alpha=1$, $\\beta=\\frac23$.\n$\\alpha+3\\beta=1+3\\cdot\\frac23=3$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -571,7 +571,7 @@ window.questionBank = [
       "24"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 두 근의 비가 2:3이면 근을 $2t,3t$라고 둡니다.\n근의 합은 계수 관계로 $2t+3t=10$입니다. 따라서 $t=2$, 근은 $4,6$.\n근의 곱은 $k=4\\cdot6=24$입니다.",
+    "solution": "두 근의 비가 2:3이면 근을 $2t,3t$라고 둡니다.\n근의 합은 계수 관계로 $2t+3t=10$입니다. 따라서 $t=2$, 근은 $4,6$.\n근의 곱은 $k=4\\cdot6=24$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -619,7 +619,7 @@ window.questionBank = [
       "12"
     ],
     "answer": "①",
-    "solution": "[키포인트] 이차방정식의 판별식 또는 제곱완성으로 중근 조건을 확인합니다.\n$x^2-4x+4=4x-4k$에서 $x^2-8x+4+4k=0$, 따라서 $(x-4)^2=12-4k$입니다. 실수해가 하나의 중근이 되려면 우변이 0이어야 하므로 $12-4k=0$, $k=3$입니다. 그러므로 ①입니다.",
+    "solution": "이차방정식의 판별식 또는 제곱완성으로 중근 조건을 확인합니다.\n$x^2-4x+4=4x-4k$에서 $x^2-8x+4+4k=0$, 따라서 $(x-4)^2=12-4k$입니다. 실수해가 하나의 중근이 되려면 우변이 0이어야 하므로 $12-4k=0$, $k=3$입니다. 그러므로 ①입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -667,7 +667,7 @@ window.questionBank = [
       "$q = 0$"
     ],
     "answer": "④",
-    "solution": "[키포인트] $(x-p)^2=q$에서 좌변은 음수가 될 수 없습니다.\n$q>0$이면 $x=p+\\sqrt q$와 $x=p-\\sqrt q$ 두 근이 서로 다릅니다.\n$q=0$은 중근 하나, $q<0$은 실근이 없으므로 조건은 $q>0$입니다. $p$의 부호는 관계없습니다.",
+    "solution": "$(x-p)^2=q$에서 좌변은 음수가 될 수 없습니다.\n$q>0$이면 $x=p+\\sqrt q$와 $x=p-\\sqrt q$ 두 근이 서로 다릅니다.\n$q=0$은 중근 하나, $q<0$은 실근이 없으므로 조건은 $q>0$입니다. $p$의 부호는 관계없습니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -715,7 +715,7 @@ window.questionBank = [
       "-7"
     ],
     "answer": "④",
-    "solution": "[키포인트] 완전제곱식으로 바꿉니다.\n$x^2+6x-1=0\\iff(x+3)^2=10$.\n$x=-3\\pm\\sqrt{10}$이므로 $p=-3,q=10$입니다.\n$p+q=-3+10=7$입니다.",
+    "solution": "완전제곱식으로 바꿉니다.\n$x^2+6x-1=0\\iff(x+3)^2=10$.\n$x=-3\\pm\\sqrt{10}$이므로 $p=-3,q=10$입니다.\n$p+q=-3+10=7$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -763,7 +763,7 @@ window.questionBank = [
       "6"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 근의 공식을 써서 두 근의 형태를 비교합니다.\n$2x^2-2x-k=0$의 근은 $x=\\dfrac{2\\pm\\sqrt{4+8k}}4=\\dfrac{1\\pm\\sqrt{1+2k}}2$입니다.\n주어진 $\\dfrac{A\\pm\\sqrt{11}}2$와 비교하여 $A=1$, $1+2k=11$, $k=5$입니다.\n따라서 $k+A=6$입니다.",
+    "solution": "근의 공식을 써서 두 근의 형태를 비교합니다.\n$2x^2-2x-k=0$의 근은 $x=\\dfrac{2\\pm\\sqrt{4+8k}}4=\\dfrac{1\\pm\\sqrt{1+2k}}2$입니다.\n주어진 $\\dfrac{A\\pm\\sqrt{11}}2$와 비교하여 $A=1$, $1+2k=11$, $k=5$입니다.\n따라서 $k+A=6$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -811,7 +811,7 @@ window.questionBank = [
       "$-2 < a < 6$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 첫 방정식의 근과 비교되는 두 경계근을 각각 구합니다.\n$x^2-4x-12=(x-6)(x+2)=0$에서 경계근은 $-2,6$.\n$x^2-2ax+a^2-9=(x-a)^2-9=0$의 근은 $a-3,a+3$.\n두 근이 모두 $-2$와 $6$ 사이이면 $-2<a-3$ 및 $a+3<6$.\n따라서 $1<a<3$입니다.",
+    "solution": "첫 방정식의 근과 비교되는 두 경계근을 각각 구합니다.\n$x^2-4x-12=(x-6)(x+2)=0$에서 경계근은 $-2,6$.\n$x^2-2ax+a^2-9=(x-a)^2-9=0$의 근은 $a-3,a+3$.\n두 근이 모두 $-2$와 $6$ 사이이면 $-2<a-3$ 및 $a+3<6$.\n따라서 $1<a<3$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION",
     "subUnit": "이차방정식",
     "subUnitConfidence": "candidate_evidence",
@@ -863,7 +863,7 @@ window.questionBank = [
       "13명"
     ],
     "answer": "②",
-    "solution": "[키포인트] 학생 수를 자연수 $n$이라 놓고 일인당 사탕 수를 표현합니다.\n학생 수가 $n$이면 한 명이 받는 사탕은 $n+3$개이므로 $n(n+3)=130$.\n$n^2+3n-130=(n+13)(n-10)=0$이므로 $n=10$ 또는 $n=-13$.\n학생 수는 자연수여야 하므로 $10$명입니다.",
+    "solution": "학생 수를 자연수 $n$이라 놓고 일인당 사탕 수를 표현합니다.\n학생 수가 $n$이면 한 명이 받는 사탕은 $n+3$개이므로 $n(n+3)=130$.\n$n^2+3n-130=(n+13)(n-10)=0$이므로 $n=10$ 또는 $n=-13$.\n학생 수는 자연수여야 하므로 $10$명입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -913,7 +913,7 @@ window.questionBank = [
       "5초 후"
     ],
     "answer": "①",
-    "solution": "[키포인트] 처음으로 높이 21 m를 지나는 시점을 선택합니다.\n$-5t^2+25t+1=21$에서 $t^2-5t+4=0$.\n$(t-1)(t-4)=0$이므로 $t=1,4$초입니다.\n처음으로 통과하는 시점은 더 작은 양수 $t=1$초입니다.",
+    "solution": "처음으로 높이 21 m를 지나는 시점을 선택합니다.\n$-5t^2+25t+1=21$에서 $t^2-5t+4=0$.\n$(t-1)(t-4)=0$이므로 $t=1,4$초입니다.\n처음으로 통과하는 시점은 더 작은 양수 $t=1$초입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -965,7 +965,7 @@ window.questionBank = [
       "빗변이 아닌 한 변의 길이가 $x\\text{cm}$인 직각이등변삼각형의 빗변의 길이는 $y\\text{cm}$이다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 이차함수는 정리한 식이 $y=ax^2+bx+c\\ (a\\ne0)$이어야 합니다.\n① $2x^2+3x-2x(x-1)+4=5x+4$로 일차함수입니다.\n② $1/x^2$ 항이 있으므로 이차함수가 아닙니다.\n③ $y=60x$로 일차함수입니다.\n④ $y=(x+4)(3x-1)=3x^2+11x-4$로 이차함수입니다.\n⑤ 직각이등변삼각형의 빗변 길이 $y=\\sqrt2x$로 일차함수입니다.\n따라서 ④입니다.",
+    "solution": "이차함수는 정리한 식이 $y=ax^2+bx+c\\ (a\\ne0)$이어야 합니다.\n① $2x^2+3x-2x(x-1)+4=5x+4$로 일차함수입니다.\n② $1/x^2$ 항이 있으므로 이차함수가 아닙니다.\n③ $y=60x$로 일차함수입니다.\n④ $y=(x+4)(3x-1)=3x^2+11x-4$로 이차함수입니다.\n⑤ 직각이등변삼각형의 빗변 길이 $y=\\sqrt2x$로 일차함수입니다.\n따라서 ④입니다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -1013,7 +1013,7 @@ window.questionBank = [
       "$y=\\frac{1}{3}x^2$의 그래프와 $x$축에 대하여 대칭이다."
     ],
     "answer": "④",
-    "solution": "[키포인트] $y=ax^2$의 폭은 $|a|$가 클수록 좁습니다.\n① $x=2$를 대입하면 $y=-\\frac{4}{3}$이므로 맞습니다.\n② 꼭짓점은 $(0,0)$, ③ 대칭축은 $y$축으로 모두 맞습니다.\n④ $|-\\frac{1}{3}|<|-2|$이므로 $y=-x^2/3$의 그래프가 오히려 더 넓습니다. 따라서 틀렸습니다.\n⑤ 부호만 바뀌므로 $y=x^2/3$과 $x$축에 대하여 대칭입니다.",
+    "solution": "$y=ax^2$의 폭은 $|a|$가 클수록 좁습니다.\n① $x=2$를 대입하면 $y=-\\frac{4}{3}$이므로 맞습니다.\n② 꼭짓점은 $(0,0)$, ③ 대칭축은 $y$축으로 모두 맞습니다.\n④ $|-\\frac{1}{3}|<|-2|$이므로 $y=-x^2/3$의 그래프가 오히려 더 넓습니다. 따라서 틀렸습니다.\n⑤ 부호만 바뀌므로 $y=x^2/3$과 $x$축에 대하여 대칭입니다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -1065,7 +1065,7 @@ window.questionBank = [
       "36"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 한 점의 좌표를 먼저 대입하여 $a$를 결정합니다.\n$(2,6)$을 대입하면 $6=4a$이므로 $a=\\frac{3}{2}$.\n$(4,b)$를 대입하면 $b=(\\frac{3}{2})\\cdot16=24$.\n따라서 $ab=(\\frac{3}{2})\\cdot24=36$입니다.",
+    "solution": "한 점의 좌표를 먼저 대입하여 $a$를 결정합니다.\n$(2,6)$을 대입하면 $6=4a$이므로 $a=\\frac{3}{2}$.\n$(4,b)$를 대입하면 $b=(\\frac{3}{2})\\cdot16=24$.\n따라서 $ab=(\\frac{3}{2})\\cdot24=36$입니다.",
     "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -1111,7 +1111,7 @@ window.questionBank = [
     "content": "[서답형 1] 어떤 이차식을 철수는 $x$의 계수를 잘못 보고 $(x+3)(x-8)$로 인수분해 하였고, 영수는 상수항을 잘못 보고 $(x+4)(x-2)$로 인수분해 하였다. 어떤 이차식을 구하고 바르게 인수분해 하여라. (8점)",
     "choices": [],
     "answer": "$x^2+2x-24=(x+6)(x-4)$",
-    "solution": "[키포인트] 잘못 보지 않은 계수만 남겨 실제 이차식을 복원합니다.\n철수는 $x$의 계수만 잘못 봤으므로 $(x+3)(x-8)=x^2-5x-24$에서 상수항 $-24$는 맞습니다.\n영수는 상수항만 잘못 봤으므로 $(x+4)(x-2)=x^2+2x-8$에서 $x$의 계수 $2$는 맞습니다.\n따라서 본래 이차식은 $x^2+2x-24$이고, 올바른 인수분해는 $(x+6)(x-4)$입니다.",
+    "solution": "잘못 보지 않은 계수만 남겨 실제 이차식을 복원합니다.\n철수는 $x$의 계수만 잘못 봤으므로 $(x+3)(x-8)=x^2-5x-24$에서 상수항 $-24$는 맞습니다.\n영수는 상수항만 잘못 봤으므로 $(x+4)(x-2)=x^2+2x-8$에서 $x$의 계수 $2$는 맞습니다.\n따라서 본래 이차식은 $x^2+2x-24$이고, 올바른 인수분해는 $(x+6)(x-4)$입니다.",
     "subUnitKey": "M3-02-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "candidate_evidence",
@@ -1153,7 +1153,7 @@ window.questionBank = [
     "content": "[서답형 2] 다음은 고대 그리스의 수학자 디오판토스의 “산학(Arithmetica)”이라는 책에 실려 있는 문제이다. 두 자연수를 구하여라. (6점)<br><br><table style=\"border: 1px solid #000; width: 100%; text-align: center; padding: 12px;\"><tr><td>두 자연수의 차는 3이고,<br>두 수의 제곱의 합은 149이다.</td></tr></table>",
     "choices": [],
     "answer": "$7,10$",
-    "solution": "[키포인트] 작은 자연수를 $n$, 큰 자연수를 $n+3$이라 둡니다.\n두 수의 제곱의 합이 149이므로 $n^2+(n+3)^2=149$.\n정리하면 $2n^2+6n-140=0$, 즉 $n^2+3n-70=(n+10)(n-7)=0$.\n$n$은 자연수이므로 $n=7$, 큰 수는 $10$입니다.",
+    "solution": "작은 자연수를 $n$, 큰 자연수를 $n+3$이라 둡니다.\n두 수의 제곱의 합이 149이므로 $n^2+(n+3)^2=149$.\n정리하면 $2n^2+6n-140=0$, 즉 $n^2+3n-70=(n+10)(n-7)=0$.\n$n$은 자연수이므로 $n=7$, 큰 수는 $10$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -1197,7 +1197,7 @@ window.questionBank = [
     "content": "[서답형 3] 그림과 같이 점 $Q$는 점 $A$를 출발하여 점 $B$까지 일차함수 $y=-x+12$의 그래프를 따라 움직이고 있다. 점 $Q$에서 $x$축, $y$축에 내린 수선의 발을 각각 $P, R$라고 할 때, $\\square OPQR$의 넓이가 32가 되게 하는 점 $P(a, 0)$의 좌표를 모두 구하여라. (6점)<br><br><img src=\"assets/images/21_동산중_1학기_기말_중3_수학/q25.png\">",
     "choices": [],
     "answer": "$(4,0),(8,0)$",
-    "solution": "[키포인트] $Q$는 직선 $y=-x+12$ 위에 있고 $P=(a,0)$입니다.\n수선의 발로 만든 직사각형 $OPQR$에서 $OP=a$이고 $OR=12-a$입니다.\n넓이가 32이므로 $a(12-a)=32$.\n$a^2-12a+32=(a-4)(a-8)=0$이므로 $a=4$ 또는 $a=8$입니다.\n두 값 모두 $0<a<12$을 만족합니다. 따라서 점 $P$의 좌표는 $(4,0)$, $(8,0)$입니다.",
+    "solution": "$Q$는 직선 $y=-x+12$ 위에 있고 $P=(a,0)$입니다.\n수선의 발로 만든 직사각형 $OPQR$에서 $OP=a$이고 $OR=12-a$입니다.\n넓이가 32이므로 $a(12-a)=32$.\n$a^2-12a+32=(a-4)(a-8)=0$이므로 $a=4$ 또는 $a=8$입니다.\n두 값 모두 $0<a<12$을 만족합니다. 따라서 점 $P$의 좌표는 $(4,0)$, $(8,0)$입니다.",
     "subUnitKey": "M3-03-QUADRATIC_EQUATION_WORD",
     "subUnit": "이차방정식의 활용",
     "subUnitConfidence": "candidate_evidence",

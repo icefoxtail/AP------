@@ -836,7 +836,7 @@ window.questionBank = [
     "tags": ["서술형", "평면좌표"],
     "image": "assets/images/19_팔마고_1학기_기말_고1_기출/q21.png",
     "answer": "\\dfrac{6\\sqrt3-4}{\\sqrt{13}}\\text{ cm}",
-    "solution": "그림을 보고 $B=(0,0)$, $C=(4,0)$, $D=(4,6)$으로 놓자. 원본 그림의 접힌 점 $C'$은 선분 $BC$를 접는 선 $BE$에 대해 대칭이동한 것이다.\n\n$BE$가 $BC$와 $15^\\circ$를 이루므로 접은 뒤 $\\angle CBC'=2\\cdot15^\\circ=30^\\circ$이다. 접기는 길이를 보존하므로 $BC'=4$이고,\n\\[\nC'=(4\\cos30^\\circ,4\\sin30^\\circ)\n=(2\\sqrt3,2).\n\\]\n\n대각선 $BD$는 $B=(0,0)$과 $D=(4,6)$을 잇는 직선이므로\n\\[\nBD:\\quad 3x-2y=0.\n\\]\n점 $(x_1,y_1)$에서 직선 $ax+by+c=0$까지의 거리 공식을 바로 쓰면\n\\[\nd=\\frac{|3(2\\sqrt3)-2(2)|}{\\sqrt{3^2+(-2)^2}}\n=\\boxed{\\frac{6\\sqrt3-4}{\\sqrt{13}}\\ \\mathrm{cm}}.\n\\]",
+    "solution": "그림을 보고 $B=(0,0)$, $C=(4,0)$, $D=(4,6)$으로 놓자. 그림의 접힌 점 $C'$은 선분 $BC$를 접는 선 $BE$에 대해 대칭이동한 것이다.\n$BE$가 $BC$와 $15^\\circ$를 이루므로 접은 뒤 $\\angle CBC'=2\\cdot15^\\circ=30^\\circ$이다. 접기는 길이를 보존하므로 $BC'=4$이고,\n\\[\nC'=(4\\cos30^\\circ,4\\sin30^\\circ)\n=(2\\sqrt3,2).\n\\]\n대각선 $BD$는 $B=(0,0)$과 $D=(4,6)$을 잇는 직선이므로\n\\[\nBD:\\quad 3x-2y=0.\n\\]\n점 $(x_1,y_1)$에서 직선 $ax+by+c=0$까지의 거리 공식을 바로 쓰면\n\\[\nd=\\frac{|3(2\\sqrt3)-2(2)|}{\\sqrt{3^2+(-2)^2}}\n=\\boxed{\\frac{6\\sqrt3-4}{\\sqrt{13}}\\ \\mathrm{cm}}.\n\\]",
     "questionUid": "qid_v1_280e4dc53d49d55fd0f3fb68741f996136275c69317167f81232bc7424b182c4",
     "sourceIdentity": "original/high/h1/1final/19_팔마고_1학기_기말_고1_기출.js#21",
     "category": "접기와 대칭이동",

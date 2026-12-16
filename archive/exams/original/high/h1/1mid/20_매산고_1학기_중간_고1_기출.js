@@ -165,12 +165,12 @@ window.questionBank = [
     "questionType": "객관식",
     "content": "다항식 $3x^4-5x^2+6$을 $x-2$로 나누었을 때의 몫과 나머지를 각각 $Q(x)$, $R$이라 할 때, 다항식 $3x^4-5x^2+6$을 $2x-4$로 나누었을 때의 몫과 나머지를 순서대로 구하면? [4.2점]",
     "choices": [
-      "$Q(x), R$",
-      "$\\dfrac12Q(x), R$",
-      "$\\dfrac12Q(x), 2R$",
-      "$\\dfrac12Q(x), \\dfrac12R$",
-      "$Q(x), R$"
-    ],
+        "$Q(x), R$",
+        "$\\dfrac12Q(x), R$",
+        "$\\dfrac12Q(x), 2R$",
+        "$\\dfrac12Q(x), \\dfrac12R$",
+        "$2Q(x), R$"
+      ],
     "tags": [
       "객관식",
       "다항식의 나눗셈"

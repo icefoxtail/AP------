@@ -25,7 +25,7 @@ window.questionBank = [
       "$30^\\circ$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 같은 호에 대한 중심각은 원주각의 두 배이다.\n그림에서 $\\angle APB=20^\\circ$이고, 이 각과 중심각 $\\angle AOB$가 같은 호 $\\wideparen{AB}$를 본다.\n따라서 $x=\\angle AOB=40^\\circ$이다. 또 $\\angle AQB$도 같은 호 $\\wideparen{AB}$에 대한 원주각이므로 $y=20^\\circ$이다.\n그러므로 $x-y=20^\\circ$이고 정답은 ③이다.",
+    "solution": "같은 호에 대한 중심각은 원주각의 두 배이다.\n그림에서 $\\angle APB=20^\\circ$이고, 이 각과 중심각 $\\angle AOB$가 같은 호 $\\wideparen{AB}$를 본다.\n따라서 $x=\\angle AOB=40^\\circ$이다. 또 $\\angle AQB$도 같은 호 $\\wideparen{AB}$에 대한 원주각이므로 $y=20^\\circ$이다.\n그러므로 $x-y=20^\\circ$이고 정답은 ③이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q1-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -79,7 +79,7 @@ window.questionBank = [
       "$70^\\circ$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 같은 원에서 길이가 같은 현은 같은 크기의 호에 대응한다.\n그림에서 $BC=CD$이므로 $\\wideparen{BC}=\\wideparen{CD}$이다.\n$\\angle BAC=30^\\circ$이므로 $\\wideparen{BC}=60^\\circ$이고 $\\wideparen{CD}=60^\\circ$이다.\n따라서 $\\angle x$가 보는 호 $\\wideparen{BCD}$는 $120^\\circ$이므로 $x=60^\\circ$이다.\n정답은 ④이다.",
+    "solution": "같은 원에서 길이가 같은 현은 같은 크기의 호에 대응한다.\n그림에서 $BC=CD$이므로 $\\wideparen{BC}=\\wideparen{CD}$이다.\n$\\angle BAC=30^\\circ$이므로 $\\wideparen{BC}=60^\\circ$이고 $\\wideparen{CD}=60^\\circ$이다.\n따라서 $\\angle x$가 보는 호 $\\wideparen{BCD}$는 $120^\\circ$이므로 $x=60^\\circ$이다.\n정답은 ④이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q2-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -133,7 +133,7 @@ window.questionBank = [
       "$65^\\circ$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 접선과 현이 이루는 각은 그 현이 만드는 원주각과 같다.\n그림에서 점 $A$에서 왼쪽으로 뻗은 접선과 현 $AC$가 이루는 각이 $65^\\circ$이므로 $\\angle ABC=65^\\circ$이다.\n또 $\\angle ACB=54^\\circ$이므로 삼각형 $ABC$에서\n$x=180^\\circ-65^\\circ-54^\\circ=61^\\circ$이다.\n정답은 ①이다.",
+    "solution": "접선과 현이 이루는 각은 그 현이 만드는 원주각과 같다.\n그림에서 점 $A$에서 왼쪽으로 뻗은 접선과 현 $AC$가 이루는 각이 $65^\\circ$이므로 $\\angle ABC=65^\\circ$이다.\n또 $\\angle ACB=54^\\circ$이므로 삼각형 $ABC$에서\n$x=180^\\circ-65^\\circ-54^\\circ=61^\\circ$이다.\n정답은 ①이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q3-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -187,7 +187,7 @@ window.questionBank = [
       "$89^\\circ$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 원주각으로 호를 구한 뒤 같은 호의 관계를 연결한다.\n$\\angle ACD=59^\\circ$이므로 $\\wideparen{AD}=118^\\circ$이다.\n$\\angle BAC=34^\\circ$이므로 $\\wideparen{BC}=68^\\circ$이고, $\\wideparen{BC}=\\wideparen{CD}$이므로 $\\wideparen{CD}=68^\\circ$이다.\n따라서 $\\angle ABC$가 보는 호 $\\wideparen{ADC}$는 $186^\\circ$이므로 $\\angle ABC=93^\\circ$이다.\n$B,E,C$가 한 직선 위이므로 $\\angle EBA=87^\\circ$이다.\n정답은 ③이다.",
+    "solution": "원주각으로 호를 구한 뒤 같은 호의 관계를 연결한다.\n$\\angle ACD=59^\\circ$이므로 $\\wideparen{AD}=118^\\circ$이다.\n$\\angle BAC=34^\\circ$이므로 $\\wideparen{BC}=68^\\circ$이고, $\\wideparen{BC}=\\wideparen{CD}$이므로 $\\wideparen{CD}=68^\\circ$이다.\n따라서 $\\angle ABC$가 보는 호 $\\wideparen{ADC}$는 $186^\\circ$이므로 $\\angle ABC=93^\\circ$이다.\n$B,E,C$가 한 직선 위이므로 $\\angle EBA=87^\\circ$이다.\n정답은 ③이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q4-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -241,7 +241,7 @@ window.questionBank = [
       "$75^\\circ$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 접선-현의 각, 이등변삼각형, 내접사각형의 성질을 차례로 이용한다.\n접선 $AT$와 현 $AD$가 이루는 각이 $55^\\circ$이므로 $x=\\angle ABD=55^\\circ$이다.\n그림에서 $AD=BD$이므로 $\\triangle ABD$는 이등변삼각형이고 $\\angle BAD=55^\\circ$이다.\n사각형 $ABCD$가 원에 내접하므로 $y=\\angle BCD=180^\\circ-55^\\circ=125^\\circ$이다.\n따라서 $y-x=70^\\circ$이고 정답은 ④이다.",
+    "solution": "접선-현의 각, 이등변삼각형, 내접사각형의 성질을 차례로 이용한다.\n접선 $AT$와 현 $AD$가 이루는 각이 $55^\\circ$이므로 $x=\\angle ABD=55^\\circ$이다.\n그림에서 $AD=BD$이므로 $\\triangle ABD$는 이등변삼각형이고 $\\angle BAD=55^\\circ$이다.\n사각형 $ABCD$가 원에 내접하므로 $y=\\angle BCD=180^\\circ-55^\\circ=125^\\circ$이다.\n따라서 $y-x=70^\\circ$이고 정답은 ④이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q5-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -295,7 +295,7 @@ window.questionBank = [
       "$35^\\circ$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 내접사각형의 맞은각과 접선-현의 각을 이용한다.\n$\\angle ADC=180^\\circ-83^\\circ=97^\\circ$이다.\n$C,D,P$가 한 직선 위이므로 $\\angle ADP=83^\\circ$이고, 삼각형 $APD$에서 $\\angle PAD=50^\\circ$이다.\n접선과 현 $AD$가 이루는 각과 같은 호 $\\wideparen{AD}$를 보는 원주각이 같으므로 $\\angle ACD=50^\\circ$이다.\n따라서 $\\angle CAD=180^\\circ-97^\\circ-50^\\circ=33^\\circ$이다.\n정답은 ③이다.",
+    "solution": "내접사각형의 맞은각과 접선-현의 각을 이용한다.\n$\\angle ADC=180^\\circ-83^\\circ=97^\\circ$이다.\n$C,D,P$가 한 직선 위이므로 $\\angle ADP=83^\\circ$이고, 삼각형 $APD$에서 $\\angle PAD=50^\\circ$이다.\n접선과 현 $AD$가 이루는 각과 같은 호 $\\wideparen{AD}$를 보는 원주각이 같으므로 $\\angle ACD=50^\\circ$이다.\n따라서 $\\angle CAD=180^\\circ-97^\\circ-50^\\circ=33^\\circ$이다.\n정답은 ③이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q6-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -349,7 +349,7 @@ window.questionBank = [
       "$54^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 원 밖의 두 할선이 이루는 각은 두 호의 크기 차의 절반이다.\n$\\wideparen{AB}=360^\\circ\\times\\dfrac25=144^\\circ$, $\\wideparen{CD}=360^\\circ\\times\\dfrac1{10}=36^\\circ$이다.\n따라서 $x=\\dfrac{144^\\circ-36^\\circ}{2}=54^\\circ$이고 정답은 ⑤이다.",
+    "solution": "원 밖의 두 할선이 이루는 각은 두 호의 크기 차의 절반이다.\n$\\wideparen{AB}=360^\\circ\\times\\dfrac25=144^\\circ$, $\\wideparen{CD}=360^\\circ\\times\\dfrac1{10}=36^\\circ$이다.\n따라서 $x=\\dfrac{144^\\circ-36^\\circ}{2}=54^\\circ$이고 정답은 ⑤이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q7-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -400,7 +400,7 @@ window.questionBank = [
       "$35^\\circ$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 두 접선이 이루는 각으로 작은 호를 구하고 남은 큰 호를 비로 나눈다.\n그림에서 두 접선이 이루는 각이 $44^\\circ$이므로 작은 호 $\\wideparen{AB}$는 $136^\\circ$, 점 $C$를 지나는 큰 호 $\\wideparen{ACB}$는 $224^\\circ$이다.\n$\\wideparen{AC}:\\wideparen{BC}=2:5$이므로 $\\wideparen{AC}=224^\\circ\\times\\dfrac27=64^\\circ$이다.\n따라서 $x=\\angle ABC=32^\\circ$이고 정답은 ②이다.",
+    "solution": "두 접선이 이루는 각으로 작은 호를 구하고 남은 큰 호를 비로 나눈다.\n그림에서 두 접선이 이루는 각이 $44^\\circ$이므로 작은 호 $\\wideparen{AB}$는 $136^\\circ$, 점 $C$를 지나는 큰 호 $\\wideparen{ACB}$는 $224^\\circ$이다.\n$\\wideparen{AC}:\\wideparen{BC}=2:5$이므로 $\\wideparen{AC}=224^\\circ\\times\\dfrac27=64^\\circ$이다.\n따라서 $x=\\angle ABC=32^\\circ$이고 정답은 ②이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q8-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -454,7 +454,7 @@ window.questionBank = [
       "$54^\\circ$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 두 외부 할선각을 호의 차로 나타내고 원 전체의 호와 함께 연립한다.\n호 $AD,DC,CB,BA$를 각각 $a,b,c,d$라 하면 $\\angle E=48^\\circ$에서 $d-b=96^\\circ$, $\\angle F=30^\\circ$에서 $c-a=60^\\circ$이다.\n또 $a+b+c+d=360^\\circ$이므로 $2(a+b)+156^\\circ=360^\\circ$, 따라서 $a+b=102^\\circ$이다.\n$\\angle x=\\angle ABC$는 호 $\\wideparen{ADC}$를 보므로 $x=51^\\circ$이다.\n정답은 ②이다.",
+    "solution": "두 외부 할선각을 호의 차로 나타내고 원 전체의 호와 함께 연립한다.\n호 $AD,DC,CB,BA$를 각각 $a,b,c,d$라 하면 $\\angle E=48^\\circ$에서 $d-b=96^\\circ$, $\\angle F=30^\\circ$에서 $c-a=60^\\circ$이다.\n또 $a+b+c+d=360^\\circ$이므로 $2(a+b)+156^\\circ=360^\\circ$, 따라서 $a+b=102^\\circ$이다.\n$\\angle x=\\angle ABC$는 호 $\\wideparen{ADC}$를 보므로 $x=51^\\circ$이다.\n정답은 ②이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q9-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -508,7 +508,7 @@ window.questionBank = [
       "$62^\\circ$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 두 직각으로 네 점이 한 원 위에 있음을 확인한 뒤 교차하는 두 현의 각을 이용한다.\n$\\angle BAC=\\angle BDC=90^\\circ$이므로 $A,B,C,D$는 $BC$를 지름으로 하는 같은 원 위에 있다.\n$BQ=CQ$이므로 $Q$는 이 원의 중심이고 호 $\\wideparen{BC}=180^\\circ$이다.\n현 $AC$와 $BD$가 원 안의 점 $P$에서 만나므로\n$119^\\circ=\\dfrac12(\\wideparen{AD}+180^\\circ)$이다.\n따라서 $\\wideparen{AD}=58^\\circ$이고 중심각 $\\angle AQD=58^\\circ$이다.\n정답은 ①이다.",
+    "solution": "두 직각으로 네 점이 한 원 위에 있음을 확인한 뒤 교차하는 두 현의 각을 이용한다.\n$\\angle BAC=\\angle BDC=90^\\circ$이므로 $A,B,C,D$는 $BC$를 지름으로 하는 같은 원 위에 있다.\n$BQ=CQ$이므로 $Q$는 이 원의 중심이고 호 $\\wideparen{BC}=180^\\circ$이다.\n현 $AC$와 $BD$가 원 안의 점 $P$에서 만나므로\n$119^\\circ=\\dfrac12(\\wideparen{AD}+180^\\circ)$이다.\n따라서 $\\wideparen{AD}=58^\\circ$이고 중심각 $\\angle AQD=58^\\circ$이다.\n정답은 ①이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q10-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -563,7 +563,7 @@ window.questionBank = [
       "16권"
     ],
     "answer": "④",
-    "solution": "[키포인트] 평균에 자료의 개수를 곱하면 전체 합을 구할 수 있다.\n5명의 평균이 $13$권이므로 전체 합은 $65$권이다.\n표에서 B를 제외한 네 학생의 합은 $13+14+7+16=50$권이다.\n따라서 B 학생은 $65-50=15$권을 읽었고 정답은 ④이다.",
+    "solution": "평균에 자료의 개수를 곱하면 전체 합을 구할 수 있다.\n5명의 평균이 $13$권이므로 전체 합은 $65$권이다.\n표에서 B를 제외한 네 학생의 합은 $13+14+7+16=50$권이다.\n따라서 B 학생은 $65-50=15$권을 읽었고 정답은 ④이다.",
     "imageAlt": "그림의 조건: 학생 A, B, C, D, E가 읽은 책의 수는 각각 13권, 빈칸, 14권, 7권, 16권이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q11.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -606,7 +606,7 @@ window.questionBank = [
       "$17$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 원래 세 변량의 합을 먼저 구해 변형된 자료의 합으로 바꾼다.\n$a+b+c=27$이다.\n따라서 $2a+(2b-1)+(2c-2)=2(a+b+c)-3=51$이고,\n새 평균은 $51\\div3=17$이다.\n정답은 ⑤이다.",
+    "solution": "원래 세 변량의 합을 먼저 구해 변형된 자료의 합으로 바꾼다.\n$a+b+c=27$이다.\n따라서 $2a+(2b-1)+(2c-2)=2(a+b+c)-3=51$이고,\n새 평균은 $51\\div3=17$이다.\n정답은 ⑤이다.",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
     "subUnitConfidence": "rule_inferred",
@@ -647,7 +647,7 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 자료를 정렬하여 중앙값과 최빈값을 따로 구한다.\n자료를 정렬하면 $11,11,12,13,13,15,18,21$이다.\n중앙값은 $a=13$이고, 최빈값은 $11,13$이므로 $b=24$이다.\n따라서 $a-b=-11$이고 정답은 ①이다.",
+    "solution": "자료를 정렬하여 중앙값과 최빈값을 따로 구한다.\n자료를 정렬하면 $11,11,12,13,13,15,18,21$이다.\n중앙값은 $a=13$이고, 최빈값은 $11,13$이므로 $b=24$이다.\n따라서 $a-b=-11$이고 정답은 ①이다.",
     "imageAlt": "그림의 조건: 표의 자료는 15, 18, 13, 11, 21, 13, 12, 11이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q13.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -696,7 +696,7 @@ window.questionBank = [
       "A역의 평균이 B역의 평균보다 작다."
     ],
     "answer": "④",
-    "solution": "[키포인트] 두 역의 평균·중앙값·최빈값을 각각 계산하여 보기를 판정한다.\nA역 자료 $4,5,5,6,7,9$의 중앙값은 $5.5$, 최빈값은 $5$, 평균은 $6$이다.\nB역 자료 $4,5,5,6,9,10$의 중앙값은 $5.5$, 최빈값은 $5$, 평균은 $6.5$이다.\n①,②,③,⑤는 옳고, ④는 $5.5\\ne5$이므로 옳지 않다.\n따라서 정답은 ④이다.",
+    "solution": "두 역의 평균·중앙값·최빈값을 각각 계산하여 보기를 판정한다.\nA역 자료 $4,5,5,6,7,9$의 중앙값은 $5.5$, 최빈값은 $5$, 평균은 $6$이다.\nB역 자료 $4,5,5,6,9,10$의 중앙값은 $5.5$, 최빈값은 $5$, 평균은 $6.5$이다.\n①,②,③,⑤는 옳고, ④는 $5.5\\ne5$이므로 옳지 않다.\n따라서 정답은 ④이다.",
     "imageAlt": "그림의 조건: 전철을 기다린 시간은 A역에서 9, 6, 4, 5, 5, 7이고 B역에서 5, 9, 5, 4, 10, 6이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q14.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -743,7 +743,7 @@ window.questionBank = [
       "$90$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 두 중앙값 조건을 동시에 만족하도록 $a,b$를 좁힌다.\n첫 자료 $5,3,13,a,b$의 중앙값이 $7$이므로 $a,b$ 중 하나는 $7$이다.\n$b=7$이면 두 번째 자료의 중앙값이 $8$이 되어 조건에 맞지 않으므로 $a=7$이다.\n이제 두 번째 자료 $9,17,12,2,7,b$의 중앙값이 $10$이려면 $7<b<12$에서 가운데 두 값 $9,b$의 평균이 $10$이어야 한다.\n따라서 $b=11$이고 $ab=77$이다.\n정답은 ②이다.",
+    "solution": "두 중앙값 조건을 동시에 만족하도록 $a,b$를 좁힌다.\n첫 자료 $5,3,13,a,b$의 중앙값이 $7$이므로 $a,b$ 중 하나는 $7$이다.\n$b=7$이면 두 번째 자료의 중앙값이 $8$이 되어 조건에 맞지 않으므로 $a=7$이다.\n이제 두 번째 자료 $9,17,12,2,7,b$의 중앙값이 $10$이려면 $7<b<12$에서 가운데 두 값 $9,b$의 평균이 $10$이어야 한다.\n따라서 $b=11$이고 $ab=77$이다.\n정답은 ②이다.",
     "imageAlt": "그림의 조건: 자료 5, 3, 13, a, b의 중앙값은 7이다. 자료 9, 17, 12, 2, a, b의 중앙값은 10이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q15.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -790,7 +790,7 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 평균 조건으로 $a+b$를 구한 뒤 $a-b=2$와 연립한다.\n8개 자료의 합은 $6\\times8=48$이고, 이미 주어진 여섯 수의 합은 $32$이므로 $a+b=16$이다.\n$a+b=16$, $a-b=2$에서 $a=9$, $b=7$이다.\n전체 자료에서 $7$이 가장 많이 나타나므로 최빈값은 $7$이다.\n정답은 ③이다.",
+    "solution": "평균 조건으로 $a+b$를 구한 뒤 $a-b=2$와 연립한다.\n8개 자료의 합은 $6\\times8=48$이고, 이미 주어진 여섯 수의 합은 $32$이므로 $a+b=16$이다.\n$a+b=16$, $a-b=2$에서 $a=9$, $b=7$이다.\n전체 자료에서 $7$이 가장 많이 나타나므로 최빈값은 $7$이다.\n정답은 ③이다.",
     "imageAlt": "그림의 조건: 표의 자료는 4, a, b, 8, 0, 10, 3, 7이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q16.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -835,7 +835,7 @@ window.questionBank = [
       "$78$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 편차의 합은 항상 $0$이다.\n$-5+x+(x^2+1)+2+(x^2-1)=0$에서 $2x^2+x-3=0$, 즉 $(2x+3)(x-1)=0$이다.\n$x$는 정수이므로 $x=1$이다.\n지민이의 편차는 $2$이므로 $A=76$, 정국이의 편차는 $B=1$이다.\n따라서 $A+B=77$이고 정답은 ④이다.",
+    "solution": "편차의 합은 항상 $0$이다.\n$-5+x+(x^2+1)+2+(x^2-1)=0$에서 $2x^2+x-3=0$, 즉 $(2x+3)(x-1)=0$이다.\n$x$는 정수이므로 $x=1$이다.\n지민이의 편차는 $2$이므로 $A=76$, 정국이의 편차는 $B=1$이다.\n따라서 $A+B=77$이고 정답은 ④이다.",
     "imageAlt": "그림의 조건: 표의 다섯 편차는 −5, x, x²+1, 2, x²−1이다. 정국의 편차는 x이고 지민의 편차는 x²+1이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q17.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -878,7 +878,7 @@ window.questionBank = [
       "$2m^2$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 평균을 기준으로 편차 제곱의 평균을 구한 뒤 제곱근을 취한다.\n자료 $m,2m,3m,4m,5m$의 평균은 $3m$이다.\n편차는 $-2m,-m,0,m,2m$이므로 분산은 $2m^2$이다.\n$m>0$이므로 표준편차는 $\\sqrt{2m^2}=\\sqrt2m$이다.\n정답은 ②이다.",
+    "solution": "평균을 기준으로 편차 제곱의 평균을 구한 뒤 제곱근을 취한다.\n자료 $m,2m,3m,4m,5m$의 평균은 $3m$이다.\n편차는 $-2m,-m,0,m,2m$이므로 분산은 $2m^2$이다.\n$m>0$이므로 표준편차는 $\\sqrt{2m^2}=\\sqrt2m$이다.\n정답은 ②이다.",
     "imageAlt": "그림의 조건: 표의 자료는 m, 2m, 3m, 4m, 5m이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q18.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -921,7 +921,7 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 평균으로 $a+b$를 구하고 분산으로 $a^2+b^2$를 구한다.\n평균이 $7$이므로 $a+b=35-(5+9+12)=9$이다.\n분산이 $10$이므로 편차 제곱의 합은 $50$이다. 기존 세 자료의 편차 제곱합은 $33$이므로\n$(a-7)^2+(b-7)^2=17$이다.\n$a+b=9$를 이용해 정리하면 $a^2+b^2=45$이다.\n$81=45+2ab$이므로 $ab=18$이다.\n정답은 ⑤이다.",
+    "solution": "평균으로 $a+b$를 구하고 분산으로 $a^2+b^2$를 구한다.\n평균이 $7$이므로 $a+b=35-(5+9+12)=9$이다.\n분산이 $10$이므로 편차 제곱의 합은 $50$이다. 기존 세 자료의 편차 제곱합은 $33$이므로\n$(a-7)^2+(b-7)^2=17$이다.\n$a+b=9$를 이용해 정리하면 $a^2+b^2=45$이다.\n$81=45+2ab$이므로 $ab=18$이다.\n정답은 ⑤이다.",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
     "subUnitConfidence": "rule_inferred",
@@ -964,7 +964,7 @@ window.questionBank = [
       "$\\dfrac{11}8$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 산점도에서 분모 조건과 분자 조건을 나누어 센다.\n1회 횟수가 $5$ 이상인 점은 $14$개이고, 그중 2회 횟수가 $7$ 미만인 점은 $7$개이다.\n따라서 비율은 $\\dfrac7{14}=\\dfrac12$이고 정답은 ①이다.",
+    "solution": "산점도에서 분모 조건과 분자 조건을 나누어 센다.\n1회 횟수가 $5$ 이상인 점은 $14$개이고, 그중 2회 횟수가 $7$ 미만인 점은 $7$개이다.\n따라서 비율은 $\\dfrac7{14}=\\dfrac12$이고 정답은 ①이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q20-problem.svg",
     "imageSize": "full",
     "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
@@ -1013,7 +1013,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㅁ"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 겨울철 기온과 난방비처럼 한쪽이 증가할수록 다른 쪽이 감소하면 음의 상관관계이다.\n\nㄱ. 위도가 높을수록 평균 기온은 낮아지는 경향이 있으므로 음의 상관관계이다.\n\nㄴ. 석유 생산량이 많아지면 가격이 낮아지는 경향이 있으므로 음의 상관관계로 볼 수 있다.\n\nㄷ. 인구와 식량 소비량은 대체로 함께 증가하므로 양의 상관관계이다.\n\nㄹ. 통학 거리와 소요 시간도 대체로 함께 증가하므로 양의 상관관계이다.\n\nㅁ. 지면에서 높아질수록 산소량은 감소하므로 음의 상관관계이다.\n\n따라서 ㄱ, ㄴ, ㅁ이고 정답은 ⑤이다.",
+    "solution": "겨울철 기온과 난방비처럼 한쪽이 증가할수록 다른 쪽이 감소하면 음의 상관관계이다.\nㄱ. 위도가 높을수록 평균 기온은 낮아지는 경향이 있으므로 음의 상관관계이다.\nㄴ. 석유 생산량이 많아지면 가격이 낮아지는 경향이 있으므로 음의 상관관계로 볼 수 있다.\nㄷ. 인구와 식량 소비량은 대체로 함께 증가하므로 양의 상관관계이다.\nㄹ. 통학 거리와 소요 시간도 대체로 함께 증가하므로 양의 상관관계이다.\nㅁ. 지면에서 높아질수록 산소량은 감소하므로 음의 상관관계이다.\n따라서 ㄱ, ㄴ, ㅁ이고 정답은 ⑤이다.",
     "imageAlt": "그림의 조건: 보기의 두 변량은 ㄱ. 위도와 평균 기온, ㄴ. 석유 생산량과 가격, ㄷ. 인구와 식량 소비량, ㄹ. 통학 거리와 소요 시간, ㅁ. 지면으로부터의 높이와 산소량이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q21.png",
     "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
@@ -1057,7 +1057,7 @@ window.questionBank = [
     "content": "[서술형1] 원 $O$ 밖의 한 점 $P$에서 이 원에 그은 두 접선의 접점을 $A$와 $B$라고 하자. 원 $O$ 위의 한 점 $C$에 대하여 $\\angle ACB=126^\\circ$일 때, 두 접선이 이루는 $\\angle P$의 크기를 구하는 과정을 자세히 서술하고 답을 구하시오. [5점]",
     "choices": [],
     "answer": "$72^\\circ$",
-    "solution": "[키포인트] 큰 호와 작은 호를 구분한 뒤 중심각과 두 접선이 이루는 각을 연결한다.\n$\\angle ACB=126^\\circ$이 보는 큰 호 $\\wideparen{AB}$의 크기는 $252^\\circ$이다.\n따라서 작은 호 $\\wideparen{AB}$는 $108^\\circ$이고 중심각 $\\angle AOB=108^\\circ$이다.\n접점에서 반지름과 접선이 수직이므로 $\\angle OAP=\\angle OBP=90^\\circ$이다.\n사각형 $AOBP$의 내각의 합에서\n$\\angle P=360^\\circ-90^\\circ-90^\\circ-108^\\circ=72^\\circ$이다.\n따라서 구하는 각은 $72^\\circ$이다.",
+    "solution": "큰 호와 작은 호를 구분한 뒤 중심각과 두 접선이 이루는 각을 연결한다.\n$\\angle ACB=126^\\circ$이 보는 큰 호 $\\wideparen{AB}$의 크기는 $252^\\circ$이다.\n따라서 작은 호 $\\wideparen{AB}$는 $108^\\circ$이고 중심각 $\\angle AOB=108^\\circ$이다.\n접점에서 반지름과 접선이 수직이므로 $\\angle OAP=\\angle OBP=90^\\circ$이다.\n사각형 $AOBP$의 내각의 합에서\n$\\angle P=360^\\circ-90^\\circ-90^\\circ-108^\\circ=72^\\circ$이다.\n따라서 구하는 각은 $72^\\circ$이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q22-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -1106,7 +1106,7 @@ window.questionBank = [
     "content": "[서술형2] 원에 내접하는 $\\triangle ABC$에서 $\\overline{BC}$를 $C$ 너머로 연장한 부분과 원 위의 점 $A$를 지나는 접선의 교점을 $D$라 하자. $\\angle ADB$의 이등분선과 $\\overline{AB}$의 교점을 $E$라고 할 때, $\\angle x$의 크기를 구하는 과정을 자세히 서술하고 답을 구하시오. [5점]",
     "choices": [],
     "answer": "$58^\\circ$",
-    "solution": "[키포인트] 접선-현의 각, 삼각형의 내각의 합, 각의 이등분선을 순서대로 연결한다.\n그림에서 $\\angle BAC=64^\\circ$이고 $\\angle ABC=\\beta$라 하자.\n그러면 $\\angle ACB=116^\\circ-\\beta$이다.\n접선과 현 $AB$가 이루는 바깥쪽 각은 이 원주각의 보각이므로 $\\angle DAB=64^\\circ+\\beta$이고, $B,C,D$가 한 직선이므로 $\\angle ABD=\\beta$이다.\n따라서 $\\angle ADB=116^\\circ-2\\beta$이다.\n$DE$가 $\\angle ADB$의 이등분선이므로 $\\angle ADE=58^\\circ-\\beta$이다.\n또 $E$는 $AB$ 위에 있으므로 $\\angle DAE=64^\\circ+\\beta$이다.\n삼각형 $ADE$에서\n$x=180^\\circ-(64^\\circ+\\beta)-(58^\\circ-\\beta)=58^\\circ$이다.\n따라서 구하는 각은 $58^\\circ$이다.",
+    "solution": "접선-현의 각, 삼각형의 내각의 합, 각의 이등분선을 순서대로 연결한다.\n그림에서 $\\angle BAC=64^\\circ$이고 $\\angle ABC=\\beta$라 하자.\n그러면 $\\angle ACB=116^\\circ-\\beta$이다.\n접선과 현 $AB$가 이루는 바깥쪽 각은 이 원주각의 보각이므로 $\\angle DAB=64^\\circ+\\beta$이고, $B,C,D$가 한 직선이므로 $\\angle ABD=\\beta$이다.\n따라서 $\\angle ADB=116^\\circ-2\\beta$이다.\n$DE$가 $\\angle ADB$의 이등분선이므로 $\\angle ADE=58^\\circ-\\beta$이다.\n또 $E$는 $AB$ 위에 있으므로 $\\angle DAE=64^\\circ+\\beta$이다.\n삼각형 $ADE$에서\n$x=180^\\circ-(64^\\circ+\\beta)-(58^\\circ-\\beta)=58^\\circ$이다.\n따라서 구하는 각은 $58^\\circ$이다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q23-problem.svg",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -1155,7 +1155,7 @@ window.questionBank = [
     "content": "[서술형3] 다음 자료는 승기의 6회에 걸쳐 실시한 턱걸이 횟수를 나타낸 것이다. 이 자료의 분산을 구하려고 할 때, 다음 물음에 대하여 풀이 과정을 자세히 쓰고 답을 구하시오. [4점]",
     "choices": [],
     "answer": "(1) $4,-5,2,4,-4,-1$ / (2) $13$",
-    "solution": "[키포인트] 평균을 구한 뒤 각 자료에서 평균을 빼 편차를 구하고 편차 제곱의 평균으로 분산을 구한다.\n평균은 $\\dfrac{18+9+16+18+10+13}{6}=14$이다.\n\n(1) 편차는 차례로\n$4,-5,2,4,-4,-1$이다.\n\n(2) 분산은\n$\\dfrac{4^2+(-5)^2+2^2+4^2+(-4)^2+(-1)^2}{6}=\\dfrac{78}{6}=13$이다.\n\n따라서 (1) $4,-5,2,4,-4,-1$, (2) $13$이다.",
+    "solution": "평균을 구한 뒤 각 자료에서 평균을 빼 편차를 구하고 편차 제곱의 평균으로 분산을 구한다.\n평균은 $\\dfrac{18+9+16+18+10+13}{6}=14$이다.\n(1) 편차는 차례로\n$4,-5,2,4,-4,-1$이다.\n(2) 분산은\n$\\dfrac{4^2+(-5)^2+2^2+4^2+(-4)^2+(-1)^2}{6}=\\dfrac{78}{6}=13$이다.\n따라서 (1) $4,-5,2,4,-4,-1$, (2) $13$이다.",
     "imageAlt": "그림의 조건: 턱걸이 횟수는 18, 9, 16, 18, 10, 13이다. (1) 편차를 풀이 과정과 함께 구한다. (2) 편차를 이용하여 분산을 풀이 과정과 함께 구한다.",
     "image": "assets/images/22_팔마중_2학기_기말_중3_기출/q24.png",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
@@ -1198,7 +1198,7 @@ window.questionBank = [
     "content": "[서술형4] 3개의 변량 $a,b,c$의 평균이 $0$, 분산은 $1$이고 변량 $d,e,f$의 평균은 $0$, 분산은 $3$이다. 변량 $a,b,c,d,e,f$의 표준편차를 구하려고 한다. 다음 물음에 대하여 풀이 과정을 자세히 쓰고 답을 구하시오. [6점]\n(1) 위 문제에서 3개의 변량 $a,b,c$의 평균이 $0$, 분산이 $1$일 때 $a^2+b^2+c^2$의 값을 구하시오. [2점]\n(2) 위 문제에서 3개의 변량 $d,e,f$의 평균이 $0$, 분산이 $3$일 때 $d^2+e^2+f^2$의 값을 구하시오. [2점]\n(3) 위의 (1),(2)에서 구한 값을 이용하여 변량 $a,b,c,d,e,f$의 표준편차를 구하시오. [2점]",
     "choices": [],
     "answer": "(1) $3$ / (2) $9$ / (3) $\\sqrt2$",
-    "solution": "[키포인트] 평균이 $0$이면 분산은 각 변량의 제곱의 평균과 같다.\n\n(1) $\\dfrac{a^2+b^2+c^2}{3}=1$이므로 $a^2+b^2+c^2=3$이다.\n\n(2) $\\dfrac{d^2+e^2+f^2}{3}=3$이므로 $d^2+e^2+f^2=9$이다.\n\n(3) 여섯 변량의 평균도 $0$이고 제곱합은 $12$이므로 분산은 $12\\div6=2$이다.\n따라서 표준편차는 $\\sqrt2$이다.\n\n그러므로 (1) $3$, (2) $9$, (3) $\\sqrt2$이다.",
+    "solution": "평균이 $0$이면 분산은 각 변량의 제곱의 평균과 같다.\n(1) $\\dfrac{a^2+b^2+c^2}{3}=1$이므로 $a^2+b^2+c^2=3$이다.\n(2) $\\dfrac{d^2+e^2+f^2}{3}=3$이므로 $d^2+e^2+f^2=9$이다.\n(3) 여섯 변량의 평균도 $0$이고 제곱합은 $12$이므로 분산은 $12\\div6=2$이다.\n따라서 표준편차는 $\\sqrt2$이다.\n그러므로 (1) $3$, (2) $9$, (3) $\\sqrt2$이다.",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
     "subUnitConfidence": "rule_inferred",

@@ -27,14 +27,14 @@ window.questionBank = [
     "wide": false,
     "content": "원 $O$에서 두 현 $\\overline{AB}$와 $\\overline{CD}$에 내린 수선의 발을 각각 $M, N$이라 하자. $\\overline{AM} = \\overline{CN}$일 때, 다음 중 옳지 않은 것은?",
     "choices": [
-      "$\\triangle OBM \\equiv \\triangle ODN$",
-      "$\\triangle OAM \\equiv \\triangle OCN$",
-      "$\\overline{OM} = \\overline{ON}$",
-      "$\\overline{AB} = \\overline{CD}$",
-      "$\\overline{BM} = \\overline{DN}$"
-    ],
+        "$\\triangle OBM\\equiv\\triangle OND$",
+        "$\\triangle OAM \\equiv \\triangle OCN$",
+        "$\\overline{OM} = \\overline{ON}$",
+        "$\\overline{AB} = \\overline{CD}$",
+        "$\\overline{BM} = \\overline{DN}$"
+      ],
     "answer": "①",
-    "solution": "원의 중심에서 현에 내린 수선은 그 현을 수직이등분하므로 $\\overline{AM} = \\overline{BM}$, $\\overline{CN} = \\overline{DN}$이다. $\\overline{AM} = \\overline{CN}$이므로 $\\overline{BM} = \\overline{DN}$이고 $\\overline{AB} = \\overline{CD}$이다. 한 원에서 길이가 같은 두 현은 원의 중심으로부터 같은 거리에 있으므로 $\\overline{OM} = \\overline{ON}$이다. 직각삼각형의 합동에서 $\\triangle OBM$과 대응하는 합동 삼각형은 점의 대응 순서에 따라 $\\triangle ODN$이 아니라 점 $B$에 대응하는 점 $D$ 또는 $C$에 대해 직각 꼭짓점 순서가 일치해야 한다. $\\triangle OBM$은 $O \\leftrightarrow O, B \\leftrightarrow D, M \\leftrightarrow N$으로 볼 때 빗변과 밑변이 같아 합동이나, 원문 시험지 설계에서 대응점 표기 불일치 오류로 ①이 잘못된 것으로 판별된다.",
+    "solution": "원의 중심에서 현에 내린 수선은 현을 이등분한다. 따라서 $AM=BM=CN=DN$이고 $AB=CD$이다. 길이가 같은 두 현까지의 거리는 같으므로 $OM=ON$이다.<br>직각삼각형 $OAM$과 $OCN$은 빗변과 한 변이 각각 같아 합동이다. 마찬가지로 $\\triangle OBM\\equiv\\triangle ODN$이다. 직각인 $M$에 대응하는 꼭짓점은 $N$인데 ①에서는 $D$에 대응시키므로 ①이 옳지 않다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,

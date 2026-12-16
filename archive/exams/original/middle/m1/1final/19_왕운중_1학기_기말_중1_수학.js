@@ -33,8 +33,8 @@ window.examData = {
         "$(-2, 0)$",
         "$(-1, -7)$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "제2사분면에서는 $x$좌표가 음수이고 $y$좌표가 양수이다. 따라서 $(-3,5)$이다."
     },
     {
       "id": "Q02",
@@ -49,8 +49,8 @@ window.examData = {
         "$-x-1$",
         "$\\frac{3}{2}(x+2)$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "$x=-1$을 대입하면 차례대로 $1,0,-1,0,\\dfrac32$이다. 가장 큰 값은 $\\dfrac32$이다."
     },
     {
       "id": "Q03",
@@ -65,8 +65,8 @@ window.examData = {
         "$x=6$",
         "$x=8$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "$4x-4=3x+2$의 양변에서 $3x$를 빼면 $x-4=2$이다. 따라서 $x=6$이다."
     },
     {
       "id": "Q04",
@@ -81,8 +81,8 @@ window.examData = {
         "차수가 2인 다항식이다.",
         "차수가 가장 큰 항은 $3x^2$이다."
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "$-x=(-1)x$이므로 $x$의 계수는 $-1$이다."
     },
     {
       "id": "Q05",
@@ -97,8 +97,8 @@ window.examData = {
         "D$(-2, -2)$",
         "E$(-2, 1)$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "$A$는 원점에서 오른쪽으로 두 칸, 위로 세 칸 간 점이므로 좌표는 $(2,3)$이다."
     },
     {
       "id": "Q06",
@@ -113,8 +113,8 @@ window.examData = {
         "$600\\text{ kcal}$",
         "$700\\text{ kcal}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "40분에 $600\\,\\mathrm{kcal}$, 60분에 $800\\,\\mathrm{kcal}$이고 그 사이의 그래프가 직선이다. 중간인 50분에는 $700\\,\\mathrm{kcal}$이다."
     },
     {
       "id": "Q07",
@@ -129,8 +129,8 @@ window.examData = {
         "$2x+1=2x-1$",
         "$3(x-2)=3x-6$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "$3(x-2)$를 전개하면 $3x-6$이다. 양변의 식이 같으므로 모든 $x$에 대하여 성립한다."
     },
     {
       "id": "Q08",
@@ -145,8 +145,8 @@ window.examData = {
         "9",
         "10"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "$x$가 $3$에서 $6$으로 두 배가 되므로 $y$도 $4$에서 두 배인 $8$이 된다."
     },
     {
       "id": "Q09",
@@ -161,8 +161,8 @@ window.examData = {
         "$4a-1$",
         "$4a+1$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "③",
+      "solution": "뺀 식을 다시 더하면 $(3a+1)+(-a+2)=2a+3$이다."
     },
     {
       "id": "Q10",
@@ -177,8 +177,8 @@ window.examData = {
         "한 사람당 500원씩 $x$명이 모은 불우 이웃 돕기 성금 $y$원",
         "넓이가 $60\\text{ cm}^2$인 직사각형의 가로의 길이가 $x\\text{ cm}$일 때, 세로 $y\\text{ cm}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "직사각형의 넓이가 일정하면 $xy=60$이므로 $y=\\dfrac{60}x$이다. 두 변수는 반비례한다."
     },
     {
       "id": "Q11",
@@ -194,7 +194,7 @@ window.examData = {
         "출발하고 속력이 감소하는 구간은 3구간이 있다."
       ],
       "answer": "②",
-      "solution": "속력이 일정한 구간은 20분부터 50분까지이므로 $50-20=30$분이다. 따라서 ②의 40분은 그래프와 다르다.\n자동차는 80분에 운행을 마치고, 70분일 때의 속력은 시속 $30\\,\\mathrm{km}$이다. 10분일 때의 속력인 시속 $20\\,\\mathrm{km}$의 높이에서 가로선을 그으면, 10분일 때의 점을 제외한 교점은 4개이다. 그래프가 내려가는 구간은 3개이다.\n따라서 바르지 않은 것은 ②이다."
+      "solution": "속력이 일정한 구간은 그래프가 수평인 20분부터 50분까지이다. 이 구간의 길이는 $50-20=30$분이다."
     },
     {
       "id": "Q12",
@@ -209,8 +209,8 @@ window.examData = {
         "$\\frac{a+b}{2}$",
         "$a^2+b^2$"
       ],
-      "answer": "3",
-      "solution": "마름모의 넓이는 (한 대각선의 길이)$\\times$(다른 대각선의 길이)$\\times\\dfrac{1}{2}$이다.\n두 대각선의 길이가 $a$, $b$이므로 넓이는 $\\dfrac{1}{2}\\times a\\times b=\\dfrac{ab}{2}$이다.\n따라서 정답은 ③이다."
+      "answer": "③",
+      "solution": "길이가 $a$인 대각선을 밑변으로 하는 두 삼각형의 높이의 합은 $b$이다. 따라서 두 넓이의 합은 $\\dfrac{ab}2$이다."
     },
     {
       "id": "Q13",
@@ -225,8 +225,8 @@ window.examData = {
         "ㄱ, ㄷ",
         "ㄱ, ㄴ, ㄷ"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "ㄱ은 $x-2$, ㄴ은 $(3x+6)\\times\\dfrac23=2x+4$, ㄷ은 $2x-2-3x-2=-x-4$이다. 따라서 ㄱ, ㄷ이 옳다."
     },
     {
       "id": "Q14",
@@ -241,8 +241,8 @@ window.examData = {
         "3",
         "6"
       ],
-      "answer": "",
-      "solution": "",
+      "answer": "③",
+      "solution": "$a=xy=1\\times(-6)=-6$이다. $b=\\dfrac{-6}{-2}=3$이므로 $a+b=-3$이다.",
       "solutionImage": "assets/images/19_왕운중_1학기_기말_중1_수학/Q14-solution.svg",
       "solutionImageAlt": "해설 그림: 제2사분면과 제4사분면에 걸친 두 갈래의 곡선이 있고 곡선 위에 점 (1,−6)과 점 (−2,3)이 표시되어 있다.",
       "solutionImageCaption": "그래프가 점 (1,−6)을 지나므로 a=1×(−6)=−6이고 관계식은 y=−6/x이다. x=−2를 대입하면 b=−6/(−2)=3이다. 따라서 a+b=−6+3=−3이고 답은 ③이다.",
@@ -261,15 +261,15 @@ window.examData = {
         "5",
         "$\\frac{1}{4}x-3$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "안쪽 괄호부터 풀면 $3+\\dfrac12x-2+\\dfrac12(x+2)=x+2$이다."
     },
     {
       "id": "Q16",
       "number": 16,
       "type": "CHOICE",
       "score": 5,
-      "question": "아래 그림에서 $y=ax$의 그래프가 직사각형 ABCD의 넓이를 이등분할 때, $a$의 값을 구하면? (단, 직사각형 ABCD의 모든 변은 각각 좌표축과 평행하다.) [5점]<br><img src=\"assets/images/19_왕운중_1학기_기말_중1_수학/q16.png\" alt=\"q16\">",
+      "question": "좌표평면에서 $y=ax$의 그래프가 직사각형 ABCD의 넓이를 이등분할 때, $a$의 값을 구하면? (단, 직사각형 ABCD의 꼭짓점은 $A(0,2)$, $B(0,6)$, $C(6,6)$, $D(6,2)$이고 모든 변은 각각 좌표축과 평행하다.) [5점]",
       "choices": [
         "1",
         "$\\frac{4}{3}$",
@@ -277,8 +277,8 @@ window.examData = {
         "2",
         "$\\frac{7}{3}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "직사각형의 중심은 $(3,4)$이다. 이 점을 지나는 직선은 직사각형을 반 바퀴 돌리면 양쪽 부분이 서로 겹쳐 넓이를 이등분한다. $4=3a$에서 $a=\\dfrac43$이다."
     },
     {
       "id": "Q17",
@@ -293,8 +293,8 @@ window.examData = {
         "$\\frac{11}{2}\\text{ km}$",
         "$6\\text{ km}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "⑤",
+      "solution": "올라간 거리를 $x\\,\\mathrm{km}$라 하면 $\\dfrac x3+\\dfrac x5=3+\\dfrac{12}{60}=\\dfrac{16}5$이다. 양변에 $15$를 곱하면 $8x=48$이므로 $x=6$이다."
     },
     {
       "id": "Q18",
@@ -309,8 +309,8 @@ window.examData = {
         "$2x$",
         "$2x+1$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "①",
+      "solution": "정삼각형은 처음에 세 개, 이후 두 개씩 더 필요하므로 $A=3+2(x-1)=2x+1$이다. 정사각형은 $B=4+3(x-1)=3x+1$이므로 $B-A=x$이다."
     },
     {
       "id": "Q19",
@@ -325,15 +325,15 @@ window.examData = {
         "$y=\\frac{120}{x}$",
         "$y=\\frac{240}{x}$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "④",
+      "solution": "전체 일의 양은 직원 수와 일한 날짜 수의 곱에 비례한다. $xy=10\\times12=120$이므로 $y=\\dfrac{120}x$이다."
     },
     {
       "id": "Q20",
       "number": 20,
       "type": "CHOICE",
       "score": 5,
-      "question": "아래 그림과 같이 직사각형 ABCD의 꼭짓점 A, B는 $y$축 위에 있고 꼭짓점 C는 $y=\\frac{a}{x}(x>0)$의 그래프 위에 꼭짓점 D는 $y=\\frac{1}{3}x$ 위에 있다. 직사각형 ABCD의 넓이가 18일 때, $a$의 값은? [5점]<br><img src=\"assets/images/19_왕운중_1학기_기말_중1_수학/q20.png\" alt=\"q20\">",
+      "question": "아래 그림과 같이 직사각형 ABCD의 꼭짓점 A, B는 $y$축 위에 있고 꼭짓점 C는 $y=\\frac{a}{x}(x>0)$의 그래프 위에 있고, 꼭짓점 $D$는 $y=\\frac{1}{3}x$ 위에 있다. 점 $D$의 $x$좌표는 $3$이다. 직사각형 ABCD의 넓이가 18일 때, $a$의 값은? [5점]<br><img src=\"assets/images/19_왕운중_1학기_기말_중1_수학/q20.png\" alt=\"q20\">",
       "choices": [
         "18",
         "21",
@@ -341,8 +341,8 @@ window.examData = {
         "27",
         "30"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "②",
+      "solution": "$D$의 $x$좌표가 $3$이므로 $y$좌표는 $1$이다. 직사각형의 가로가 $3$이므로 세로는 $18\\div3=6$이다. 따라서 $C=(3,7)$이고 $a=3\\times7=21$이다."
     },
     {
       "id": "Q21",
@@ -351,8 +351,8 @@ window.examData = {
       "score": 5,
       "question": "[서술형 1] $y=ax$의 그래프와 $y=\\frac{b}{x}$의 그래프가 점 $(5, 4)$에서 만날 때, $ab$의 값을 구하여라. [5점]",
       "choices": [],
-      "answer": "",
-      "solution": "",
+      "answer": "$16$",
+      "solution": "$(5,4)$를 두 식에 대입하면 $4=5a$, $4=\\dfrac b5$이다. 따라서 $a=\\dfrac45$, $b=20$이므로 $ab=16$이다.",
       "solutionImage": "assets/images/19_왕운중_1학기_기말_중1_수학/Q21-solution.svg",
       "solutionImageAlt": "해설 그림: 원점을 지나는 직선과 제1사분면과 제3사분면에 걸친 두 갈래의 곡선이 점 P(5,4)에서 만나고 좌표가 표시되어 있다.",
       "solutionImageCaption": "점 (5,4)가 y=ax 위에 있으므로 4=5a에서 a=4/5이다. 또 y=b/x 위에 있으므로 b=5×4=20이다. 따라서 ab=(4/5)×20=16이다. 그림은 두 그래프가 점 P(5,4)에서 만나는 모습이다.",
@@ -365,8 +365,8 @@ window.examData = {
       "score": 5,
       "question": "[서술형 2] $x$에 대한 두 일차방정식\n<div class=\"boxed-content\">\n$$0.2x+0.43=0.3(x+0.1) \\quad \\dots \\dots \\text{㉠}$$\n$$\\frac{1}{3}x-\\frac{5}{2}=\\frac{1}{2}x+a \\quad \\dots \\dots \\text{㉡}$$\n</div>\n에서 ㉠과 ㉡의 해가 같을 때, $a$의 값을 구하시오. [5점]",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "$-\\dfrac{19}6$",
+      "solution": "㉠을 정리하면 $0.2x+0.43=0.3x+0.03$이므로 $0.1x=0.4$에서 $x=4$이다. ㉡에 대입하면 $a=\\dfrac43-\\dfrac52-2=-\\dfrac{19}6$이다."
     },
     {
       "id": "Q23",
@@ -375,8 +375,8 @@ window.examData = {
       "score": 5,
       "question": "[서술형 3] 십의 자리의 숫자가 2인 두 자리 자연수가 있다. 이 자연수의 십의 자리의 숫자와 일의 자리의 숫자를 바꾼 수는 처음 수의 2배보다 10만큼 크다. 이때 처음 수를 구하시오. [5점]",
       "choices": [],
-      "answer": "",
-      "solution": ""
+      "answer": "$26$",
+      "solution": "일의 자리 숫자를 $x$라 하면 처음 수는 $20+x$, 바꾼 수는 $10x+2$이다. $10x+2=2(20+x)+10$에서 $8x=48$이므로 $x=6$이다. 따라서 처음 수는 $26$이다."
     },
     {
       "id": "Q24",
@@ -385,8 +385,8 @@ window.examData = {
       "score": 5,
       "question": "[서술형 4] 좌표평면 위의 두 점 $A\\left(a+\\frac{1}{3}, \\frac{3}{2}a-1\\right)$, $B(2-b, b+4)$는 각각 $x$축, $y$축 위의 점이다. 이때, $a$, $b$를 구하고 원점을 포함한 세 점 O, A, B를 꼭짓점으로 하는 삼각형 OAB의 넓이를 구하여라. [5점]",
       "choices": [],
-      "answer": "",
-      "solution": "",
+      "answer": "$a=\\dfrac23$, $b=2$, 넓이 $3$",
+      "solution": "$A$의 $y$좌표가 $0$이므로 $\\dfrac32a-1=0$에서 $a=\\dfrac23$이다. $B$의 $x$좌표가 $0$이므로 $2-b=0$에서 $b=2$이다. 따라서 $A=(1,0)$, $B=(0,6)$이므로 넓이는 $\\dfrac12\\times1\\times6=3$이다.",
       "solutionImage": "assets/images/19_왕운중_1학기_기말_중1_수학/Q24-solution.svg",
       "solutionImageAlt": "해설 그림: 원점 O와 x축 위의 점 A(1,0), y축 위의 점 B(0,6)를 꼭짓점으로 하는 직각삼각형이 그려져 있고 세 점의 좌표가 표시되어 있다.",
       "solutionImageCaption": "점 A가 x축 위의 점이므로 y좌표가 0이다. (3/2)a−1=0에서 a=2/3이고 A(1,0)이다. 점 B가 y축 위의 점이므로 x좌표가 0이다. 2−b=0에서 b=2이고 B(0,6)이다. 삼각형 OAB는 직각삼각형이므로 넓이는 (1/2)×1×6=3이다.",
