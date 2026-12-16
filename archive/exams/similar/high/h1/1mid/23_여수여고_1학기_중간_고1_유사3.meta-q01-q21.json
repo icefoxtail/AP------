@@ -1,0 +1,928 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "23_여수여고_1학기_중간_고1_유사3-candidate-v1",
+  "examUid": "23_여수여고_1학기_중간_고1_유사3",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사3.js",
+  "expectedSourceBlobSha1": "41e9936e881232fea0d9f56b1f67488cd8284fe1",
+  "expectedQuestionCount": 21,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "review_required",
+    "reviewPassCount": 0,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_fbee1f2dda55bc7154ab78150e57c0722b5f3120d24a1df6e9cb38d7d2732d96",
+      "sourceOrdinal": 1,
+      "sourceQid": "1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-01",
+        "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
+        "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-002",
+        "problemTypeKey": "PT_H1_POLY_OPERATION_EXPANSION",
+        "templateKey": "TPL_H1_POLY_OPERATION_DIRECT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "가감법으로 다항식 $A, B$를 각각 구한 뒤 $A+B$의 모든 항의 계수의 합까지 묻는 확인 문항이다.",
+        "crossConceptKeys": [
+          "CC_LINEAR_COMB"
+        ],
+        "conditionKeys": [
+          "COND_POLY_AB"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(2A+B)-2(A-2B)=5B$로 $B$를 먼저 구하고 $A$를 이어서 계산한다.",
+      "decisiveStep": "$A+B=4x^2-xy+y^2$을 얻어 계수의 합 $4-1+1=4$를 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "가감법으로 다항식 $A, B$를 각각 구한 뒤 $A+B$의 모든 항의 계수의 합까지 묻는 확인 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_0d9e916d834e91a3f0c9b4d828507900e9734d856e0744ce528319b5a0e7848d",
+      "sourceOrdinal": 2,
+      "sourceQid": "2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-01",
+        "subUnitKey": "H15-SA-01-POLYNOMIAL_BASIC",
+        "conceptClusterKey": "H15-SA-01-POLYNOMIAL_BASIC",
+        "rpmPrimaryRecordId": "H1-RPM-003",
+        "problemTypeKey": "PT_H1_POLY_FORMULA_SYMMETRIC",
+        "templateKey": "TPL_H1_FORMULA_SYMMETRIC",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$x>y$ 조건으로 $x-y$의 부호를 확정한 뒤 곱셈 공식의 변형으로 $x^3-y^3$을 계산하는 확인 문항이다.",
+        "crossConceptKeys": [
+          "CC_SYMMETRIC_POLY"
+        ],
+        "conditionKeys": [
+          "COND_X_GT_Y"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$(x-y)^2=x^2+y^2-2xy$에서 $x-y>0$임을 이용해 $x-y=2$를 구한다.",
+      "decisiveStep": "$x^3-y^3=(x-y)^3+3xy(x-y)=8+18=26$을 계산한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$x>y$ 조건으로 $x-y$의 부호를 확정한 뒤 곱셈 공식의 변형으로 $x^3-y^3$을 계산하는 확인 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_8db351fad016e4db141557a511c9e00a293e36bb285b615ea01367c885bfa381",
+      "sourceOrdinal": 3,
+      "sourceQid": "3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "conceptClusterKey": "H15-SA-02-IDENTITY",
+        "rpmPrimaryRecordId": "H1-RPM-007",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "양 인수의 미정계수 $a, b$가 좌변에 분산된 전개 항등식에서 상수항부터 순차적으로 계수를 비교하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_COEFF_COMP"
+        ],
+        "conditionKeys": [
+          "COND_IDENTITY"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "좌변을 전개하여 상수항, $x^2$항, $x$항의 계수를 차례로 비교한다.",
+      "decisiveStep": "$b=3, a=3, c=-5$를 차례로 구해 $a+b+c=1$을 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "양 인수의 미정계수 $a, b$가 좌변에 분산된 전개 항등식에서 상수항부터 순차적으로 계수를 비교하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_0f51f74b49ac1eb135ff49c4d225081b296bac6923fe1b246d6476708b7b4d1b",
+      "sourceOrdinal": 4,
+      "sourceQid": "4",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-01",
+        "subUnitKey": "H15-SA-01-POLYNOMIAL_DIVISION",
+        "conceptClusterKey": "H15-SA-01-POLYNOMIAL_DIVISION",
+        "rpmPrimaryRecordId": "H1-RPM-006",
+        "problemTypeKey": "PT_H1_POLY_DIVISION",
+        "templateKey": "TPL_H1_POLY_DIVISION_EXECUTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "사차식을 이차식 $x^2-x+1$로 나눈 몫과 나머지를 모두 구해 $Q(1)+R(2)$를 계산하는 확인 문항이다.",
+        "crossConceptKeys": [
+          "CC_POLY_DIVISION"
+        ],
+        "conditionKeys": [
+          "COND_REM_DEGREE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "4",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "4",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "다항식의 나눗셈으로 몫 $Q(x)$와 일차 이하의 나머지 $R(x)$를 구한다.",
+      "decisiveStep": "$Q(x)=x^2-2x-1, R(x)=2x-4$에서 $Q(1)+R(2)=-2$를 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "사차식을 이차식 $x^2-x+1$로 나눈 몫과 나머지를 모두 구해 $Q(1)+R(2)$를 계산하는 확인 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_7677bcd1bce05501a45274ffbfa907eb8f2a13d478ff3dd7ef5ba1169d4e1d38",
+      "sourceOrdinal": 5,
+      "sourceQid": "5",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-REMAINDER_FACTOR",
+        "conceptClusterKey": "H15-SA-02-REMAINDER_FACTOR",
+        "rpmPrimaryRecordId": "H1-RPM-010",
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": null,
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "다항식 $(x+1)P(x)$에 대해 $x^2+x-2=(x-1)(x+2)$로 나눈 나머지 $R(x)$를 수치대입법으로 결정해 $R(4)$를 구하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_REMAINDER_THM"
+        ],
+        "conditionKeys": [
+          "COND_TWO_LINEAR_REM"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "5",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "5",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "나눗셈 항등식에 $x=1, x=-2$를 대입해 $R(1)=2P(1)=6, R(-2)=-P(-2)=3$을 얻는다.",
+      "decisiveStep": "$R(x)=x+5$를 구해 $R(4)=9$를 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "다항식 $(x+1)P(x)$에 대해 $x^2+x-2=(x-1)(x+2)$로 나눈 나머지 $R(x)$를 수치대입법으로 결정해 $R(4)$를 구하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4f5a09f3c0d4b98db8edd9aecec73005a2bb5248d0b53940fab60d237d89979f",
+      "sourceOrdinal": 6,
+      "sourceQid": "6",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "conceptClusterKey": "H15-SA-02-IDENTITY",
+        "rpmPrimaryRecordId": "H1-RPM-007",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "곱셈 공식과 일차식 전개를 통해 항등식과 거짓 등식을 정확히 판별하는 기본 문항이다.",
+        "crossConceptKeys": [
+          "CC_IDENTITY_CHECK"
+        ],
+        "conditionKeys": [
+          "COND_FOR_ALL_X"
+        ],
+        "integrationPattern": "PARALLEL",
+        "sourceQid": "6",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "6",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "각 보기의 좌변을 전개하여 우변의 모든 항과 같은지 확인한다.",
+      "decisiveStep": "ㄹ의 상수항이 $+1$과 $-1$로 달라 거짓임을 가려내 ㄱ, ㄴ, ㄷ을 고른다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "곱셈 공식과 일차식 전개를 통해 항등식과 거짓 등식을 정확히 판별하는 기본 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_d841384193b4c185693425899b20ca48beaefae8f1a009b8ca0354519d5a6ac4",
+      "sourceOrdinal": 7,
+      "sourceQid": "7",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-IDENTITY",
+        "conceptClusterKey": "H15-SA-02-IDENTITY",
+        "rpmPrimaryRecordId": "H1-RPM-008",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_SPECIAL_VALUE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "연조립제법으로 $a, b, c, d$를 일일이 구할 수도 있으나, $x+1=-1$이 되는 $x=-2$를 대입해 교대합을 즉시 구할 수 있는 문항이다.",
+        "crossConceptKeys": [
+          "CC_VALUE_SUBST"
+        ],
+        "conditionKeys": [
+          "COND_ALL_REAL_X"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "7",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "7",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x+1=-1$이 되도록 $x=-2$를 항등식 양변에 대입한다.",
+      "decisiveStep": "$-a+b-c+d=6$에서 $a-b+c-d=-6$을 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "연조립제법으로 $a, b, c, d$를 일일이 구할 수도 있으나, $x+1=-1$이 되는 $x=-2$를 대입해 교대합을 즉시 구할 수 있는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5be816b638bb3c327b50299a16fd0d23b2ad3e11380f5c9d5abba98916529d6b",
+      "sourceOrdinal": 8,
+      "sourceQid": "8",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-REMAINDER_FACTOR",
+        "conceptClusterKey": "H15-SA-02-REMAINDER_FACTOR",
+        "rpmPrimaryRecordId": "H1-RPM-011",
+        "problemTypeKey": null,
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "이차식으로 나누어떨어지는 식 $P(x)-3x+1$의 나머지 인수를 $(x-c)$로 두고 나머지 조건 $P(-1)=-4$로 확정하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_FACTOR_THM"
+        ],
+        "conditionKeys": [
+          "COND_MONIC_CUBIC"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "8",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "8",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$P(x)-3x+1=(x-1)(x-2)(x-c)$로 설정한 뒤 $x=-1$을 대입한다.",
+      "decisiveStep": "$c=-1$을 얻어 $P(x)=(x-1)(x-2)(x+1)+3x-1$에서 $P(3)=16$을 계산한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "이차식으로 나누어떨어지는 식 $P(x)-3x+1$의 나머지 인수를 $(x-c)$로 두고 나머지 조건 $P(-1)=-4$로 확정하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_e708d59c227673e251e573c44d820244c16ef258614b08cc1d60faaa015042cf",
+      "sourceOrdinal": 9,
+      "sourceQid": "9",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-03",
+        "subUnitKey": "H15-SA-03-FACTORIZATION",
+        "conceptClusterKey": "H15-SA-03-FACTORIZATION",
+        "rpmPrimaryRecordId": "H1-RPM-017",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$x, y$에 대한 이차식을 한 문자에 대해 내림차순 정리하여 두 일차식의 곱으로 인수분해하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_DESC_ORDER_FACTOR"
+        ],
+        "conditionKeys": [
+          "COND_TWO_LIN_FACTORS"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "9",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "9",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$x$에 대해 내림차순으로 정리한 뒤 상수항 $-2(y-1)(y-2)$를 먼저 인수분해한다.",
+      "decisiveStep": "$(x+y-1)(x-2y+4)$에서 $ac=-2, bd=-4$이므로 $ac-bd=2$를 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$x, y$에 대한 이차식을 한 문자에 대해 내림차순 정리하여 두 일차식의 곱으로 인수분해하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_f070061f26e1536919571e4fa1b7111971beaf03e1ebdda0a7c7022721d9e602",
+      "sourceOrdinal": 10,
+      "sourceQid": "10",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-03",
+        "subUnitKey": "H15-SA-03-FACTORIZATION",
+        "conceptClusterKey": "H15-SA-03-FACTORIZATION",
+        "rpmPrimaryRecordId": "H1-RPM-014",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "인수정리로 연립방정식을 풀거나, 최고차항과 상수항을 이용해 나머지 일차인수 $(x+2)$를 즉시 찾아 전개하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_FACTOR_THM"
+        ],
+        "conditionKeys": [
+          "COND_TWO_LINEAR_FACTORS"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "10",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "10",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "나머지 인수를 $x+k$로 두고 상수항 $-2k=-4$에서 $k=2$를 구해 전개한다.",
+      "decisiveStep": "$3x^3+7x^2-4$에서 $a=7, b=0$을 얻어 $a-b=7$을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "인수정리로 연립방정식을 풀거나, 최고차항과 상수항을 이용해 나머지 일차인수 $(x+2)$를 즉시 찾아 전개하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_6e794b1e5e575c8f9b32717e91af17e1537b0bdd72ca67b76360c94a41cd10b5",
+      "sourceOrdinal": 11,
+      "sourceQid": "11",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "conceptClusterKey": "H15-SA-04-COMPLEX_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-023",
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_COMPONENT_OPERATION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$\\sqrt{-a}\\sqrt{-b}=-\\sqrt{ab}$, $\\frac{\\sqrt{a}}{\\sqrt{-b}}=-\\sqrt{\\frac{a}{b}}i$ 등 음수의 제곱근의 부호 규칙을 확인하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_NEG_SQRT"
+        ],
+        "conditionKeys": [
+          "COND_REAL_AB"
+        ],
+        "integrationPattern": "PARALLEL",
+        "sourceQid": "11",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "11",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "각 제곱근을 $i$를 사용하여 고친 뒤 실수부분과 허수부분을 정리한다.",
+      "decisiveStep": "$-10-3i=a+bi$에서 $a=-10, b=-3$을 얻어 $a-b=-7$을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$\\sqrt{-a}\\sqrt{-b}=-\\sqrt{ab}$, $\\frac{\\sqrt{a}}{\\sqrt{-b}}=-\\sqrt{\\frac{a}{b}}i$ 등 음수의 제곱근의 부호 규칙을 확인하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_4db2ab0ffaa72da6a8a7ae1013ab9295a03c68037e0e6778813003f322c4923a",
+      "sourceOrdinal": 12,
+      "sourceQid": "12",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_OPERATION",
+        "conceptClusterKey": "H15-SA-04-COMPLEX_OPERATION",
+        "rpmPrimaryRecordId": "H1-RPM-024",
+        "problemTypeKey": "PT_H1_COMPLEX_OPERATION",
+        "templateKey": "TPL_H1_COMPLEX_CONJUGATE_NORM",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "켤레복소수 성질과 $\\omega^2-\\omega+1=0 \\implies \\omega^3=-1$의 부호를 정확히 구분해 참거짓을 판별하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_COMPLEX_PROP"
+        ],
+        "conditionKeys": [
+          "COND_NONZERO_AB"
+        ],
+        "integrationPattern": "PARALLEL",
+        "sourceQid": "12",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "12",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "ㄱ은 켤레를 취해 같음을 보이고, ㄴ은 $z-\\overline{z}=2bi$를 대입하며, ㄷ은 $\\omega^3=-1$을 구한다.",
+      "decisiveStep": "$\\omega^3=-1, \\omega^6=1$이므로 ㄷ의 좌변 값이 $1\\neq 3$임을 확인해 ㄱ, ㄴ을 고른다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "켤레복소수 성질과 $\\omega^2-\\omega+1=0 \\implies \\omega^3=-1$의 부호를 정확히 구분해 참거짓을 판별하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_c7c07359f652d1ddce2a5aa9aadbc5d916d40445466cd8834369f34c366d8286",
+      "sourceOrdinal": 13,
+      "sourceQid": "13",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-05",
+        "subUnitKey": "H15-SA-05-DISCRIMINANT",
+        "conceptClusterKey": "H15-SA-05-DISCRIMINANT",
+        "rpmPrimaryRecordId": "H1-RPM-028",
+        "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+        "templateKey": "TPL_H1_DISCRIMINANT_ROOT_EXISTENCE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "판별식 $D/4=0$에서 상수 $a$를 구한 뒤 대입해 중근 $\\alpha$까지 찾아 $a\\alpha$를 계산하는 확인 문항이다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT"
+        ],
+        "conditionKeys": [
+          "COND_DOUBLE_ROOT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "13",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "13",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\frac{D}{4}=0$으로 $a$를 먼저 구하고 방정식에 대입해 중근 $\\alpha$를 찾는다.",
+      "decisiveStep": "$a=6, \\alpha=7$에서 $a\\alpha=42$를 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "판별식 $D/4=0$에서 상수 $a$를 구한 뒤 대입해 중근 $\\alpha$까지 찾아 $a\\alpha$를 계산하는 확인 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b9b5b469767b621cdf2c2cc5d5b2b8d6ffcb9084f1bd2acc9b1d2ee1798fe93c",
+      "sourceOrdinal": 14,
+      "sourceQid": "14",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-04",
+        "subUnitKey": "H15-SA-04-COMPLEX_ROOT",
+        "conceptClusterKey": "H15-SA-04-COMPLEX_ROOT",
+        "rpmPrimaryRecordId": "H1-RPM-032",
+        "problemTypeKey": "PT_H1_QUADRATIC_DISCRIMINANT",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "절댓값이 같고 부호가 다른 두 실근 조건(합$=0$, 곱$<0$)과 자연수 $a$ 및 곱의 하한($>-80$)을 결합한 심화 문항이다.",
+        "crossConceptKeys": [
+          "CC_NATURAL_BOUND"
+        ],
+        "conditionKeys": [
+          "COND_OPPOSITE_ROOTS"
+        ],
+        "integrationPattern": "MULTI_STEP",
+        "sourceQid": "14",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "14",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "두 근의 합 $=0$에서 $b=12-3a$를 얻고, 곱 $<0$과 $>-80$에 자연수 $a$를 대입해 추린다.",
+      "decisiveStep": "$a=5$일 때 $-30$, $a=6$일 때 $-72$만 성립하여 합 $-102$를 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "절댓값이 같고 부호가 다른 두 실근 조건(합$=0$, 곱$<0$)과 자연수 $a$ 및 곱의 하한($>-80$)을 결합한 심화 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_6f5f2ec2427b3bf99f1e869d2b13b2ce466cd08f490fa0be847a7285dc610caf",
+      "sourceOrdinal": 15,
+      "sourceQid": "15",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-05",
+        "subUnitKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-034",
+        "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+        "templateKey": "TPL_H1_QUADRATIC_GRAPH_RELATION_GEOMETRY",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "$x$축에 접할 조건($D=0$)과 '실수 $a$의 값에 관계없이'라는 항등식 조건을 순차적으로 결합하는 문항이다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT",
+          "CC_IDENTITY_CHECK"
+        ],
+        "conditionKeys": [
+          "COND_TANGENT",
+          "COND_FOR_ALL_A"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "15",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "15",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$\\frac{D}{4}=0$을 정리해 $a$에 대한 일차항등식으로 만든다.",
+      "decisiveStep": "$(2k-4)a+(k^2-m)=0$에서 $k=2, m=4$를 얻어 $k+m=6$을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "$x$축에 접할 조건($D=0$)과 '실수 $a$의 값에 관계없이'라는 항등식 조건을 순차적으로 결합하는 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_b40bdfc8305ca39c721762a363e5779f50e3014f85bc37033fd79a7ee54bc76a",
+      "sourceOrdinal": 16,
+      "sourceQid": "16",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-05",
+        "subUnitKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-035",
+        "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+        "templateKey": "TPL_H1_QUADRATIC_INTERSECTION_TANGENCY",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "절댓값으로 접어 올린 포물선과 기울기 $2$인 직선이 네 점에서 만날 두 경계(첨점 통과와 접선)를 판별식으로 구하는 심화 문항이다.",
+        "crossConceptKeys": [
+          "CC_GRAPH_INTERSECT",
+          "CC_DISCRIMINANT"
+        ],
+        "conditionKeys": [
+          "COND_4_INTERSECTIONS"
+        ],
+        "integrationPattern": "CASE_SPLIT",
+        "sourceQid": "16",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "16",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "점 $(-1, 0)$을 지날 때의 $k$와 $-2x^2+4x+6=2x+k$의 접선 $D=0$일 때의 $k$를 구해 사이 범위를 잡는다.",
+      "decisiveStep": "$2<k<\\frac{13}{2}$에서 정수 $k$가 $3, 4, 5, 6$의 $4$개임을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "절댓값으로 접어 올린 포물선과 기울기 $2$인 직선이 네 점에서 만날 두 경계(첨점 통과와 접선)를 판별식으로 구하는 심화 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_3da7f1cfc8dfc547eaeaf4097b2dc82cf6250537280c78ebb50c7f4e0326d460",
+      "sourceOrdinal": 17,
+      "sourceQid": "17",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-05",
+        "subUnitKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "conceptClusterKey": "H15-SA-05-EQUATION_FUNCTION_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-036",
+        "problemTypeKey": "PT_H1_QUADRATIC_GRAPH_INTERSECTION",
+        "templateKey": "TPL_H1_QUADRATIC_INTERSECTION_TANGENCY",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "실생활 포물선 아치에 좌표축을 도입해 $y=-\\frac{1}{2}x(x-6)$을 세우고, 외부 점 $C(8,0)$에서의 접선 조건 $D=0$과 접점 범위 $0<x<6$을 함께 판정하는 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_COORD_MODEL",
+          "CC_DISCRIMINANT"
+        ],
+        "conditionKeys": [
+          "COND_TANGENT",
+          "COND_POS_DOMAIN"
+        ],
+        "integrationPattern": "MULTI_STEP",
+        "sourceQid": "17",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "17",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "좌표축을 설정해 포물선 식과 $C(8,0)$을 지나는 직선 $y=m(x-8)$을 연립하고 $D/4=0$을 푼다.",
+      "decisiveStep": "$m=-1, -9$ 중 접점 $x=3-m\\in(0, 6)$을 만족하는 $m=-1$을 골라 $x=4$에서의 높이 $h=4$를 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "실생활 포물선 아치에 좌표축을 도입해 $y=-\\frac{1}{2}x(x-6)$을 세우고, 외부 점 $C(8,0)$에서의 접선 조건 $D=0$과 접점 범위 $0<x<6$을 함께 판정하는 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_5c0da27b2099fd77950ac7913bfa820316e56e4a49a5cf1f0db7bcd2f5bc5e27",
+      "sourceOrdinal": 18,
+      "sourceQid": "18",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-13",
+        "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "conceptClusterKey": "H15-SA-13-QUADRATIC_APPLICATION",
+        "rpmPrimaryRecordId": "H1-RPM-038",
+        "problemTypeKey": "PT_H1_QUADRATIC_EXTREMA",
+        "templateKey": "TPL_H1_QUADRATIC_EXTREMA_MODEL",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "두 실근 조건 $D\\ge 0$으로 정의역 $k\\ge \\frac{5}{2}$를 먼저 찾은 뒤, 대칭식을 $k$의 이차식으로 정리해 꼭짓점 바깥 경계에서 최솟값을 구하는 고난도 문항이다.",
+        "crossConceptKeys": [
+          "CC_DISCRIMINANT",
+          "CC_SYMMETRIC_POLY"
+        ],
+        "conditionKeys": [
+          "COND_REAL_ROOTS"
+        ],
+        "integrationPattern": "MULTI_STEP",
+        "sourceQid": "18",
+        "variationType": "ADVANCED",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "18",
+          "variationType": "ADVANCED"
+        }
+      },
+      "primaryMethod": "$\\frac{D}{4}\\ge 0$에서 $k\\ge \\frac{5}{2}$를 구하고, $\\alpha^3+\\beta^3-2k^3+6k=12(k-1)^2-12$로 정리한다.",
+      "decisiveStep": "축 $k=1$이 범위 $k\\ge \\frac{5}{2}$ 밖에 있으므로 $k=\\frac{5}{2}$일 때 최솟값 $15$를 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "두 실근 조건 $D\\ge 0$으로 정의역 $k\\ge \\frac{5}{2}$를 먼저 찾은 뒤, 대칭식을 $k$의 이차식으로 정리해 꼭짓점 바깥 경계에서 최솟값을 구하는 고난도 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_e88237f00dd3b9b5ae673c9615e1801ef26624a4e9782a27137186d02a3d27d2",
+      "sourceOrdinal": 19,
+      "sourceQid": "서술형1",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-03",
+        "subUnitKey": "H15-SA-03-FACTORIZATION",
+        "conceptClusterKey": "H15-SA-03-FACTORIZATION",
+        "rpmPrimaryRecordId": "H1-RPM-015",
+        "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+        "templateKey": "TPL_H1_FACTORIZATION_STANDARD",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "인수분해 공식 (1)~(5)를 정리하고, 부호가 섞인 제곱식과 계수가 1이 아닌 세제곱식을 공식에 적용하는 서술형 문항이다.",
+        "crossConceptKeys": [
+          "CC_FACTOR_FORMULA"
+        ],
+        "conditionKeys": [
+          "COND_DIRECT_FORMULA"
+        ],
+        "integrationPattern": "PARALLEL",
+        "sourceQid": "서술형1",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "서술형1",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "세 항의 완전제곱식과 세제곱 공식을 계수와 부호에 맞게 치환하여 적용한다.",
+      "decisiveStep": "(6) $(2x-y-3z)^2$, (7) $(2x+3)^3$, (8) $(3x-4)(9x^2+12x+16)$으로 인수분해한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "인수분해 공식 (1)~(5)를 정리하고, 부호가 섞인 제곱식과 계수가 1이 아닌 세제곱식을 공식에 적용하는 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_276986131cbe180ec17ac992cf6e27f8a421442f34ec7ee112046fc31b48098b",
+      "sourceOrdinal": 20,
+      "sourceQid": "서술형2",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-02",
+        "subUnitKey": "H15-SA-02-REMAINDER_FACTOR",
+        "conceptClusterKey": "H15-SA-02-REMAINDER_FACTOR",
+        "rpmPrimaryRecordId": "H1-RPM-010",
+        "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+        "templateKey": null,
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "세 함숫값의 규칙 $P(k)=3k+1$에서 인수정리로 $P(x)$를 세우고, 상수배 된 이차식 $(x-1)(3x-9)$로 나눌 때 몫의 $\\frac{1}{3}$ 보정까지 확인하는 서술형 문항이다.",
+        "crossConceptKeys": [
+          "CC_FACTOR_THM",
+          "CC_POLY_DIVISION"
+        ],
+        "conditionKeys": [
+          "COND_MONIC_CUBIC"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "서술형2",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "서술형2",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "$P(x)-(3x+1)=(x-1)(x-2)(x-3)$을 세운 뒤 $3(x-1)(x-3)$ 꼴로 묶어 몫과 나머지를 읽는다.",
+      "decisiveStep": "몫은 $\\frac{1}{3}x-\\frac{2}{3}$, 나머지는 $3x+1$임을 구한다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "세 함숫값의 규칙 $P(k)=3k+1$에서 인수정리로 $P(x)$를 세우고, 상수배 된 이차식 $(x-1)(3x-9)$로 나눌 때 몫의 $\\frac{1}{3}$ 보정까지 확인하는 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    },
+    {
+      "questionUid": "qid_v1_31be18b759f4d45c474b875d37be8ee3422d244fb7cd65d1af849248bbe19249",
+      "sourceOrdinal": 21,
+      "sourceQid": "서술형3",
+      "before": null,
+      "after": {
+        "standardCourse": "수학(상)",
+        "curriculum": "2015",
+        "courseKey": "수학(상)",
+        "standardUnitKey": "H15-SA-06",
+        "subUnitKey": "H15-SA-06-ROOT_COEFFICIENT_RELATION",
+        "conceptClusterKey": "H15-SA-06-ROOT_COEFFICIENT_RELATION",
+        "rpmPrimaryRecordId": "H1-RPM-029",
+        "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+        "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "difficultyReason": "잘못 본 계수 문제에서 올바르게 본 상수항 $b$와 일차항 계수 $a$를 복소수 근의 곱과 합으로 복원한 뒤 근의 공식을 적용하는 서술형 문항이다.",
+        "crossConceptKeys": [
+          "CC_VIETA_REL"
+        ],
+        "conditionKeys": [
+          "COND_REAL_AB"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "sourceQid": "서술형3",
+        "variationType": "CONFIRMATION",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceArchiveFile": "archive/exams/original/high/h1/1mid/23_여수여고_1학기_중간_고1_기출.js",
+          "sourceQid": "서술형3",
+          "variationType": "CONFIRMATION"
+        }
+      },
+      "primaryMethod": "민지의 두 근의 곱에서 $b=9$, 서준이의 두 근의 합에서 $a=4$를 각각 구한다.",
+      "decisiveStep": "$x^2+4x+9=0$에 짝수 근의 공식을 적용해 $-2\\pm\\sqrt{5}i$를 얻는다.",
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "difficultyReason": "잘못 본 계수 문제에서 올바르게 본 상수항 $b$와 일차항 계수 $a$를 복소수 근의 곱과 합으로 복원한 뒤 근의 공식을 적용하는 서술형 문항이다.",
+      "hold": "",
+      "reason": "문항별 직접 판정. 원천 교과·유형 바인딩 검토 대상."
+    }
+  ]
+}
