@@ -28,10 +28,10 @@ export const normalizeExamFile = (value) => String(value || '').replace(/\\/g, '
 export const examMetaKey = (file) => crypto.createHash('sha256').update(normalizeExamFile(file), 'utf8').digest('hex').slice(0, 32);
 
 // null when the assembled sidecar is not there (a checkout without it): the window then reads the whole copy as before.
-export function examMetaExtras(root, catalog) {
+export function examMetaExtras(root, catalog, browserDoc) {
   const file = path.join(root, SIDECAR_PATH);
   if (!fs.existsSync(file)) return null;
-  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const doc = browserDoc ?? JSON.parse(fs.readFileSync(file, 'utf8'));
   if (!Array.isArray(doc.records)) throw new Error('question metadata has no records');
   const keep = new Set(BROWSER_RECORD_FIELDS);
   const byFile = new Map();

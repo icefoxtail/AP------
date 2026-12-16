@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { staticQuestionBank } from './static-question-bank.mjs';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
@@ -39,6 +40,8 @@ function questionBank(root, archiveFile) {
   const absolute = path.join(root, relative);
   if (!existsFile(root, relative)) throw new Error(`similar-link JS is missing: ${relative}`);
   const source = fs.readFileSync(absolute, 'utf8');
+  const rows = staticQuestionBank(source);
+  if (rows) return rows;
   const sandbox = { window: Object.create(null) };
   try {
     vm.runInNewContext(source, sandbox, { filename: relative, timeout: 1000 });

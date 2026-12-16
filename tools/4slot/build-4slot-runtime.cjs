@@ -305,8 +305,17 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
   }
   const readExplicitSource = explicitSourceReader(root, observed);
   const locationOptions = { readExplicitSource, enrolledSources, joins, identityByUid, uidUses, retiredUids };
+  // Cache replay and continuity checks need the complete rows in source order,
+  // including duplicate UIDs. The explicit-identity map below is filtered.
+  const recordsByPath = new Map(), pendingByPath = new Map();
+  const append = (groups, key, row) => {
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  };
+  for (const row of previous?.pending || []) append(pendingByPath, row.path, row);
   const previousByPath = new Map();
   for (const row of previous?.records || []) {
+    append(recordsByPath, row.compactPath, row);
     if (!explicitByPath.has(row.compactPath) || retiredUids.has(row.questionUid) || !dicts.has(row.dictionaryVersion)) continue;
     if (!previousByPath.has(row.compactPath)) previousByPath.set(row.compactPath, new Map());
     previousByPath.get(row.compactPath).set(row.questionUid, row);
@@ -314,15 +323,17 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
   const inputs=walk(safe(root,INPUT.slice(0,-1)));
   for(const full of inputs){
     const rel=path.relative(root,full).split(path.sep).join('/'), raw=fs.readFileSync(full);
-    observed.push([rel,sha(raw)]);
-    let file={path:rel,compactSha256:sha(raw)}, d;
-    const oldM1Claims=(oldFiles.get(rel)?.m1ProblemContinuityClaims||[]).concat((previous?.records||[]).filter(r=>r.compactPath===rel&&
+    const priorRows = recordsByPath.get(rel) || [];
+    const compactSha256 = sha(raw);
+    observed.push([rel,compactSha256]);
+    let file={path:rel,compactSha256}, d;
+    const oldM1Claims=(oldFiles.get(rel)?.m1ProblemContinuityClaims||[]).concat(priorRows.filter(r=>
       (r.sourceBinding===m1Problem.BINDING||own(r,'m1ProblemContinuityRef'))).map(r=>({questionUid:r.questionUid,sourceOrdinal:r.sourceOrdinal,...r.m1ProblemContinuityRef})));
     if(oldM1Claims.length)file.m1ProblemContinuityClaims=[...new Map(oldM1Claims.map(e=>[e.questionUid+'#'+e.sourceOrdinal,e])).values()];
-    const oldM3LayoutClaims=(oldFiles.get(rel)?.m3LayoutContinuityClaims||[]).concat((previous?.records||[]).filter(r=>r.compactPath===rel&&
+    const oldM3LayoutClaims=(oldFiles.get(rel)?.m3LayoutContinuityClaims||[]).concat(priorRows.filter(r=>
       (r.sourceBinding===m3Layout.BINDING||own(r,'layoutContinuityRef'))).map(r=>({questionUid:r.questionUid,sourceOrdinal:r.sourceOrdinal,...r.layoutContinuityRef})));
     if(oldM3LayoutClaims.length)file.m3LayoutContinuityClaims=oldM3LayoutClaims;
-    const oldQ5Claims=(oldFiles.get(rel)?.q5CompleteGivenContinuityClaims||[]).concat((previous?.records||[]).filter(r=>r.compactPath===rel&&
+    const oldQ5Claims=(oldFiles.get(rel)?.q5CompleteGivenContinuityClaims||[]).concat(priorRows.filter(r=>
       (r.sourceBinding===q5CompleteGiven.BINDING||own(r,'q5CompleteGivenContinuityRef'))).map(r=>({questionUid:r.questionUid,sourceOrdinal:r.sourceOrdinal,...r.q5CompleteGivenContinuityRef})));
     if(oldQ5Claims.length)file.q5CompleteGivenContinuityClaims=oldQ5Claims;
     const fail=(reason,ordinal=null,detail={})=>pending.push({path:rel,...(ordinal==null?{}:{ordinal}),reason,...detail});
@@ -342,7 +353,7 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
         observed.push([dict.path,dict.sha256]);
         const old=oldFiles.get(rel);
         if(reuseCache&&old?.status==='REGISTERED'&&old.inputHash===inputHash&&previous?.schemaVersion===SCHEMA){
-          files.push(old);records.push(...previous.records.filter(r=>r.compactPath===rel));pending.push(...previous.pending.filter(r=>r.path===rel));stats.reusedFiles++;continue;
+          files.push(old);records.push(...priorRows);pending.push(...(pendingByPath.get(rel)||[]));stats.reusedFiles++;continue;
         }
         stats.revalidatedFiles++;
         const previousRows=previousByPath.get(rel)||new Map();
@@ -423,7 +434,7 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       if(q5Entries.length)file.q5CompleteGivenContinuityClaims=q5Entries.map(e=>({questionUid:e.questionUid,sourceOrdinal:e.sourceOrdinal,path:e.path,sha256:e.sha256}));
       if(oldM3LayoutClaims.some(r=>r.questionUid!==m3Layout.UID||r.sourceOrdinal!==m3Layout.ORDINAL||d.sourceArchiveFile!==m3Layout.SOURCE))throw Error('M3S2_LAYOUT_PRIOR_CLAIM_INVALID');
       if(m3LayoutEntries.length)file.m3LayoutContinuityClaims=m3LayoutEntries.map(e=>({questionUid:e.questionUid,sourceOrdinal:e.sourceOrdinal,path:e.path,sha256:e.sha256}));
-      const oldVectorClaims=(old?.existingVectorContinuityClaims||[]).concat((previous?.records||[]).filter(r=>r.compactPath===rel&&
+      const oldVectorClaims=(old?.existingVectorContinuityClaims||[]).concat(priorRows.filter(r=>
         (r.sourceBinding==='EXISTING_REGISTERED_VECTOR_CONTINUITY'||own(r,'existingVectorContinuityRef'))));
       if(vectorEntries.length)file.existingVectorContinuityClaims=vectorEntries.map(e=>({questionUid:e.questionUid,sourceOrdinal:e.sourceOrdinal,path:e.path,sha256:e.sha256}));
       if(oldM1Claims.some(r=>!m1Problem.SUBJECTS.some(x=>x.questionUid===r.questionUid&&x.sourceOrdinal===r.sourceOrdinal&&x.sourceArchiveFile===d.sourceArchiveFile)))throw Error('M1S2_PROBLEM_PRIOR_CLAIM_INVALID');
@@ -432,7 +443,7 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       // The explicit metadata continuation also depends on the issued receipt,
       // metadata and runtime. Always replay that one negative decision live.
       if(reuseCache&&!sourceHoldResolution&&!selectedItemRebinds.size&&!originalSourceHoldScope&&!vectorEntries.length&&!oldVectorClaims.length&&!m1Entries.length&&!oldM1Claims.length&&!m3LayoutEntries.length&&!oldM3LayoutClaims.length&&!q5Entries.length&&!oldQ5Claims.length&&!d.items.some(it=>rendererHold.hasMetadataClaim(d,it))&&old?.inputHash===inputHash&&previous?.schemaVersion===SCHEMA){
-        files.push(old);records.push(...previous.records.filter(r=>r.compactPath===rel));pending.push(...previous.pending.filter(r=>r.path===rel));stats.reusedFiles++;continue;
+        files.push(old);records.push(...priorRows);pending.push(...(pendingByPath.get(rel)||[]));stats.reusedFiles++;continue;
       }
       stats.revalidatedFiles++;
       let historical=null;

@@ -642,3 +642,41 @@ test('versionStamp: the built site and its inventory carry the stamped bytes and
   assert.equal(report.minifiedFileCount, 0, 'stamping is not counted as JSON compaction');
   assert.ok(report.versionStamp.pages >= 1);
 });
+
+test('reviewed evidence and the browser copy share one validated metadata read per plan', t => {
+  const { root, manifest } = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  manifest.questionMetadataBrowser = true;
+  const target = path.resolve(root, 'archive/data/question_metadata.json');
+  const read = fs.readFileSync;
+  let reads = 0;
+  t.mock.method(fs, 'readFileSync', function (file, ...options) {
+    if (file === target) reads++;
+    return read.call(this, file, ...options);
+  });
+  const plan = () => planPagesSite({ sourceRoot: root, manifest }).entries.find(entry => entry.questionMetadataBrowserInputs);
+  assert.deepEqual(JSON.parse(plan().content).records, [{}]);
+  assert.equal(reads, 1);
+  fs.writeFileSync(target, JSON.stringify({ records: [{ questionUid: 'changed' }] }));
+  assert.deepEqual(JSON.parse(plan().content).records, [{ questionUid: 'changed' }]);
+  assert.equal(reads, 2);
+});
+
+test('static exam reading accepts only literal question banks and preserves dynamic JS fallback', async () => {
+  const { staticQuestionBank } = await import('../tools/lib/static-question-bank.mjs');
+  const { examQuestions } = await import('../tools/lib/build-archive2-svg-alt-part.mjs');
+  const questions = [{ id: 1, content: '한글 \\sqrt{2} "quoted"', choices: ['a', 'b'] }];
+  const body = 'window.questionBank = ' + JSON.stringify(questions);
+  const titles = 'window.examTitle = "A \\"quoted\\"";\r\nwindow.examDisplayTitle = "시험";\n';
+  assert.deepEqual(staticQuestionBank('\uFEFF' + titles + body + ';\n'), questions);
+  assert.deepEqual(staticQuestionBank(body), questions);
+  for (const src of [body + '; window.questionBank.push({id:2});',
+    'window.questionBank = [{"__proto__":{}}];',
+    'window.questionBank = [{"\\u005f_proto__":{}}];',
+    'window.questionBank = [{ id: 1 }];', 'window.examTitle = fn();' + body,
+    'window.questionBank = [{"id":1}]; throw Error("after");']) {
+    assert.equal(staticQuestionBank(src), null);
+  }
+  assert.equal(examQuestions(body + '; window.questionBank.push({id:2});').length, 2);
+  assert.throws(() => examQuestions(body + '; throw Error("after")'), /after/);
+});

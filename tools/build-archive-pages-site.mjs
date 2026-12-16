@@ -8,7 +8,7 @@ import { buildStudentSvgRefresh } from './lib/build-student-svg-refresh.mjs';
 import { buildSimilarLinks } from './lib/build-similar-links.mjs';
 import { buildSupplyEntries } from './lib/build-similar-supply.mjs';
 import { buildExamList } from './lib/build-exam-list.mjs';
-import { buildQuestionMetadataBrowser } from './lib/build-question-metadata-browser.mjs';
+import { buildQuestionMetadataBrowser, QUESTION_METADATA_BROWSER_INPUTS, QUESTION_METADATA_BROWSER_PATH } from './lib/build-question-metadata-browser.mjs';
 import { buildCatalogShards, buildStudentTypeShards, STUDENT_TYPE_SHARDS_PREFIX } from './lib/build-archive2-catalog-shards.mjs';
 import { STUDENT_TYPE_SCHEMA } from './lib/build-archive2-student-type-part.mjs';
 import { loadSourceQualityHolds } from '../archive/tools/source-quality-holds.mjs';
@@ -78,14 +78,12 @@ function readJson(root, relative, label) {
   return value;
 }
 
-function normalizedTextSha256(absolute) {
-  return crypto.createHash('sha256')
-    .update(fs.readFileSync(absolute, 'utf8').replace(/\r\n/g, '\n'))
-    .digest('hex');
+function normalizedText(absolute) {
+  return fs.readFileSync(absolute, 'utf8').replace(/\r\n/g, '\n');
 }
 
-function normalizedTextByteLength(absolute) {
-  return Buffer.byteLength(fs.readFileSync(absolute, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
+function normalizedTextSha256(absolute) {
+  return sha256Text(normalizedText(absolute));
 }
 
 function sha256Text(value) {
@@ -271,11 +269,14 @@ function addSourceVerificationIndexBuckets(selection, root, config, flatIndex) {
     const relative = normalizeRelative(`archive/${config.bucketPrefix}${row.prefix}.json`, 'source verification index bucket path');
     const absolute = resolveInside(root, relative, 'source verification index bucket path');
     assertNoSymlinkComponents(root, absolute, 'source verification index bucket path');
-    if (normalizedTextSha256(absolute) !== row.sha256.toLowerCase())
+    const text = normalizedText(absolute);
+    if (sha256Text(text) !== row.sha256.toLowerCase())
       fail(`source verification index bucket digest mismatch: ${relative}`);
-    if (normalizedTextByteLength(absolute) !== Number(row.byteLength))
+    if (Buffer.byteLength(text, 'utf8') !== Number(row.byteLength))
       fail(`source verification index bucket byteLength mismatch: ${relative}`);
-    const bucket = readJson(root, relative, 'source verification index bucket');
+    let bucket;
+    try { bucket = JSON.parse(text); }
+    catch (error) { fail('source verification index bucket is not valid JSON (' + error.message + ')'); }
     if (bucket.schemaVersion !== canonicalResolver.SOURCE_VERIFICATION_INDEX_BUCKET_SCHEMA || bucket.prefix !== row.prefix ||
         !Array.isArray(bucket.files) || bucket.files.length !== Number(row.fileCount))
       fail(`source verification index bucket does not match the top index: ${relative}`);
@@ -300,12 +301,13 @@ function readMixedReference(root, pathValue, expectedPrefix, reference, label) {
   assertNoSymlinkComponents(root, absolute, `${label} path`);
   const stat = fs.statSync(absolute);
   if (!stat.isFile()) fail(`${label} is not a regular file: ${relative}`);
-  const byteLength = normalizedTextByteLength(absolute);
+  const text = normalizedText(absolute);
+  const byteLength = Buffer.byteLength(text, 'utf8');
   if (byteLength !== Number(reference?.byteLength)) fail(`${label} byteLength mismatch: ${relative}`);
-  if (normalizedTextSha256(absolute) !== String(reference?.sha256 || '').toLowerCase())
+  if (sha256Text(text) !== String(reference?.sha256 || '').toLowerCase())
     fail(`${label} digest mismatch: ${relative}`);
   let value;
-  try { value = JSON.parse(fs.readFileSync(absolute, 'utf8').replace(/\r\n/g, '\n')); }
+  try { value = JSON.parse(text); }
   catch { fail(`${label} is not valid JSON: ${relative}`); }
   return { relative, absolute, byteLength, value };
 }
@@ -487,11 +489,12 @@ function addReviewOverrides(selection, root, config) {
 // verifyOnly: the metadata only names this evidence by path and digest (problem-bank-meta.js checks the strings; no page
 // fetches the file), so the file must exist and have an approved path but is not copied. A file the canonical loader
 // fetches (registration proofs) is still shipped through addCanonicalInputs.
-function addReviewedExamMeta(selection, root, config, buildOnlyOut) {
+function addReviewedExamMeta(selection, root, config, buildOnlyOut, projections) {
   if (!config) return;
   const index = readJson(root, config.index, 'question metadata');
   if (!Array.isArray(index.records)) fail('question metadata has no records array');
   const paths = new Set();
+  const existing = new Set(buildOnlyOut.map(item => item.path));
   for (const row of index.records) {
     const reference = String(row?.reviewedOriginalMetaEvidence?.manifestPath || '').replace(/\\/g, '/');
     if (!reference) continue;
@@ -505,15 +508,18 @@ function addReviewedExamMeta(selection, root, config, buildOnlyOut) {
       const absolute = resolveInside(root, relative, 'reviewed exam metadata path');
       assertNoSymlinkComponents(root, absolute, 'reviewed exam metadata path');
       if (!fs.statSync(absolute).isFile()) fail(`reviewed exam metadata is not a regular file: ${relative}`);
-      if (!selection.has(relative) && !buildOnlyOut.some((item) => item.path === relative))
+      if (!selection.has(relative) && !existing.has(relative))
         buildOnlyOut.push({ path: relative, bytes: fs.statSync(absolute).size });
       continue;
     }
     addFile(selection, root, relative, `reviewed exam metadata referenced by ${config.index}`);
   }
+  if (projections && config.index === QUESTION_METADATA_BROWSER_INPUTS[0]) {
+    projections.browser = buildQuestionMetadataBrowser(root, index);
+  }
 }
 
-function collectSelection(root, manifest, buildOnlyOut = []) {
+function collectSelection(root, manifest, buildOnlyOut = [], projections) {
   if (manifest.schemaVersion !== 'ARCHIVE_PAGES_SITE_MANIFEST_V1')
     fail('site manifest has an unsupported schema');
   const selection = new Map();
@@ -527,7 +533,7 @@ function collectSelection(root, manifest, buildOnlyOut = []) {
   addCanonicalInputs(selection, root, closure.canonicalInputs, buildOnlyOut);
   addSourceVerificationShards(selection, root, closure.sourceVerification);
   addReviewOverrides(selection, root, closure.reviewOverrides);
-  addReviewedExamMeta(selection, root, closure.reviewedExamMeta, buildOnlyOut);
+  addReviewedExamMeta(selection, root, closure.reviewedExamMeta, buildOnlyOut, projections);
   for (const relative of closure.extraFiles || []) addFile(selection, root, relative, 'explicit runtime data dependency');
   for (const item of buildOnlyOut)
     if (item.reason === 'source-quality-hold-evidence' && selection.has(item.path))
@@ -673,7 +679,8 @@ export function planPagesSite({
   const root = fs.realpathSync(path.resolve(sourceRoot));
   const manifest = suppliedManifest || JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const buildOnly = [];
-  const selected = collectSelection(root, manifest, buildOnly);
+  const projections = manifest.questionMetadataBrowser === true ? {} : null;
+  const selected = collectSelection(root, manifest, buildOnly, projections);
   const selectedPaths = new Set(selected.map((item) => item.path));
   const targets = minifyTargets(manifest);
   const entries = selected.map(({ path: relative, absolute, reasons }) => {
@@ -710,7 +717,7 @@ export function planPagesSite({
     entries.push(projection);
   }
   if (manifest.questionMetadataBrowser === true) {
-    const projection = buildQuestionMetadataBrowser(root);
+    const projection = projections.browser ?? buildQuestionMetadataBrowser(root);
     if (selectedPaths.has(projection.path)) fail('question-metadata browser projection conflicts with a packaged file');
     for (const input of projection.questionMetadataBrowserInputs) {
       assertNoSymlinkComponents(root, resolveInside(root, input), 'question-metadata browser projection input');
@@ -807,7 +814,13 @@ export async function addCatalogShards(plan, {
 
 export async function planPagesSiteWithShards({ manifest: suppliedManifest = null, manifestPath = DEFAULT_MANIFEST, ...options } = {}) {
   const manifest = suppliedManifest || JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  const plan = await addCatalogShards(planPagesSite({ ...options, manifestPath, manifest }), { manifest });
+  const base = planPagesSite({ ...options, manifestPath, manifest });
+  // Only reuse the projection produced by this invocation, never a file left
+  // by another build. The release identity still checks the Git source.
+  const browser = base.entries.find(entry => entry.path === QUESTION_METADATA_BROWSER_PATH && entry.questionMetadataBrowserInputs);
+  const plan = await addCatalogShards(base, {
+    manifest, buildAll: root => buildCatalogShards(root, { browserMetadata: browser?.content }),
+  });
   if (manifest.runtimeData === undefined) return plan;
   if (manifest.runtimeData !== 'r2') fail('runtimeData must be r2 when present');
   if (manifest.questionMetadataBrowser !== true) fail('R2 delivery requires the compact browser metadata projection');
@@ -827,6 +840,7 @@ export async function buildPagesSite({
   manifest: suppliedManifest = null,
   registeredMainSHA = null,
   registeredRoot = sourceRoot,
+  onStage,
 } = {}) {
   const root = fs.realpathSync(path.resolve(sourceRoot));
   const output = path.resolve(outputDir);
@@ -842,6 +856,7 @@ export async function buildPagesSite({
     if (error.code !== 'ENOENT') throw error;
   }
   if (reportPath && isInside(output, path.resolve(reportPath))) fail('package report must be outside _site');
+  onStage?.('plan');
   const plan = await planPagesSiteWithShards({ sourceRoot: root, manifestPath, manifest: suppliedManifest });
   const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards, publicData } = plan;
   if (totalBytes >= maxBytes) {
@@ -850,6 +865,7 @@ export async function buildPagesSite({
     throw error;
   }
 
+  onStage?.('stage-files');
   const dataDir = publicData ? assertPublicDataOutput(publicDataOutput, output) : null;
   fs.rmSync(output, { recursive: true, force: true });
   fs.mkdirSync(output, { recursive: true });
@@ -874,6 +890,7 @@ export async function buildPagesSite({
         : entry.content ? { transform: 'minify-json', sourceBytes: entry.sourceBytes } : {}),
     });
   }
+  onStage?.('public-data');
   const report = {
     schemaVersion: 'ARCHIVE_PAGES_SITE_PACKAGE_REPORT_V1',
     sourceRoot: root,
@@ -894,6 +911,7 @@ export async function buildPagesSite({
     ...(publicData ? { publicData: writePublicData(publicData, dataDir) } : {}),
   };
   if (registeredMainSHA) {
+    onStage?.('verify-identity');
     const { computeReleaseIdentity } = await import('./ci/archive-pages-release-identity.mjs');
     report.releaseIdentity = await computeReleaseIdentity({
       sourceRoot: fs.realpathSync(path.resolve(registeredRoot)), registeredMainSHA,
@@ -925,7 +943,14 @@ function parseArgs(args) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const result = await buildPagesSite(parseArgs(process.argv.slice(2)));
+    const started = performance.now();
+    const onStage = stage => {
+      const { rss, heapUsed, external } = process.memoryUsage();
+      console.log(JSON.stringify({ stage, elapsedMs: Math.round(performance.now() - started),
+        rss, heapUsed, external, maxRssKiB: process.resourceUsage().maxRSS }));
+    };
+    const result = await buildPagesSite({ ...parseArgs(process.argv.slice(2)), onStage });
+    onStage('complete');
     console.log(`Archive Pages site staged: ${result.fileCount} files, ${result.totalBytes} bytes (${result.totalMiB} MiB).`);
     console.log(formatPackageSummary(result));
     if (result.publicData) {

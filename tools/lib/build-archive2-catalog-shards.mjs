@@ -270,9 +270,9 @@ export function bucketOfExam(exam, buckets, highCommonBucket) {
 }
 
 // ---- partition and split ---------------------------------------------------------------------------------------------
-const byteLength = (text) => Buffer.byteLength(text, 'utf8');
+const lineSeparator = Buffer.from(',\n');
 
-// groups: Map<exam file, { exam, lines: string[], bytes }>. Returns [{ suffix, split, files }]; one entry when it fits.
+// groups: Map<exam file, { exam, lines: Buffer[], bytes }>. Returns [{ suffix, split, files }]; one entry when it fits.
 export function splitBucketFiles(groups, limit = SHARD_RAW_LIMIT_BYTES) {
   const files = [...groups.keys()];
   const total = files.reduce((sum, file) => sum + groups.get(file).bytes, 0);
@@ -306,8 +306,17 @@ export function splitBucketFiles(groups, limit = SHARD_RAW_LIMIT_BYTES) {
   return out;
 }
 
-const shardFileText = (key, indexVersion, lines, authority, unit) =>
-  `{"schemaVersion":${JSON.stringify(CATALOG_SHARD_FILE_SCHEMA)},"key":${JSON.stringify(key)},"indexVersion":${JSON.stringify(indexVersion)},"records":[\n${lines.join(',\n')}\n]${authority ? `,"authority":${JSON.stringify(authority)}` : ''}${unit ? `,"unit":${JSON.stringify(unit)}` : ''}}\n`;
+// Store UTF-8 records off the V8 string heap and concatenate once per shard.
+// Splitting the header and suffix preserves the exact wire format and hashes.
+function shardFileBytes(key, indexVersion, lines, authority, unit) {
+  const parts = [Buffer.from(`{"schemaVersion":${JSON.stringify(CATALOG_SHARD_FILE_SCHEMA)},"key":${JSON.stringify(key)},"indexVersion":${JSON.stringify(indexVersion)},"records":[\n`)];
+  for (const line of lines) {
+    if (parts.length > 1) parts.push(lineSeparator);
+    parts.push(line);
+  }
+  parts.push(Buffer.from(`\n]${authority ? `,"authority":${JSON.stringify(authority)}` : ''}${unit ? `,"unit":${JSON.stringify(unit)}` : ''}}\n`));
+  return Buffer.concat(parts);
+}
 const sha256Hex = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
 
 // catalog: the object resolveCatalog returns (or any object with .records, .exams, .indexVersion, .identityDigest).
@@ -331,10 +340,10 @@ export function projectCatalogShards(catalog, aliasDoc, { limit = SHARD_RAW_LIMI
     if (!entry) { entry = { bucket, groups: new Map(), firstRank: rank }; bucketGroups.set(bucket.key, entry); }
     let group = entry.groups.get(file);
     if (!group) { group = { exam, lines: [], records: [], bytes: 0 }; entry.groups.set(file, group); }
-    const line = JSON.stringify(slimRecord(record));
+    const line = Buffer.from(JSON.stringify(slimRecord(record)));
     group.lines.push(line);
     group.records.push(record);
-    group.bytes += byteLength(line) + 2;
+    group.bytes += line.length + lineSeparator.length;
   });
   const entries = [...bucketGroups.values()].sort((a, b) => a.firstRank - b.firstRank);
   const files = new Map(); // relative path inside the shard dir -> Buffer
@@ -357,6 +366,7 @@ export function projectCatalogShards(catalog, aliasDoc, { limit = SHARD_RAW_LIMI
       course.shards.push(key);
     }
     courses.push(course);
+    groups.clear();
   }
   // exams with no question rows (none today) still name their shard, so a screen never has to guess
   const firstShardOf = new Map(courses.map((course) => [course.key, course.shards[0]]));
@@ -388,7 +398,7 @@ export function projectCatalogShards(catalog, aliasDoc, { limit = SHARD_RAW_LIMI
       const rows = records.map((record) => extras.unitPast.rowOf(record));
       unit = { schemaVersion: UNIT_PAST_SCHEMA, index: rows.map((row) => row[0]), meta: rows.map((row) => row[1]) };
     }
-    const content = Buffer.from(shardFileText(key, indexVersion, lines, authority, unit), 'utf8');
+    const content = shardFileBytes(key, indexVersion, lines, authority, unit);
     const rel = `shard-${key}.json`;
     files.set(rel, content);
     shards.push({
@@ -399,6 +409,8 @@ export function projectCatalogShards(catalog, aliasDoc, { limit = SHARD_RAW_LIMI
       ...(extras.browseGradesOf ? { browseGrades: [...new Set(records.flatMap((record) => extras.browseGradesOf(record)))].sort() } : {}),
     });
     recordTotal += lines.length;
+    lines.length = 0;
+    records.length = 0;
   }
   let commonInfo = null;
   if (withAuthority) {
@@ -494,16 +506,19 @@ export async function buildStudentTypeShards(root) {
   return { entries, indexVersion };
 }
 
-export async function buildCatalogShards(root, { limit = SHARD_RAW_LIMIT_BYTES } = {}) {
+export async function buildCatalogShards(root, { limit = SHARD_RAW_LIMIT_BYTES, browserMetadata } = {}) {
   for (const input of CATALOG_SHARDS_INPUTS) {
     if (!fs.statSync(path.join(root, input), { throwIfNoEntry: false })?.isFile()) throw new Error(`catalog shards input is missing: ${input}`);
   }
   const { catalog, bundle, canonical } = await loadResolvedCatalog(root);
   const extras = catalogExtras(root, catalog, bundle);
   // STAGE 2-3: what 단원별 기출 needs next to the records (null when the assembled metadata sidecar is not there: that screen then keeps the whole bundle)
-  const unitPast = await unitPastExtras(root, { catalog, bundle, canonical, core: createRequire(import.meta.url)(path.join(root, 'archive/archive2-core.js')) });
+  // Use the same compact data as the shipped browser. The separate CLI path
+  // still works in a checkout that only has the complete sidecar.
+  const browserDoc = browserMetadata ? JSON.parse(browserMetadata) : undefined;
+  const unitPast = await unitPastExtras(root, { catalog, bundle, canonical, browserDoc, core: createRequire(import.meta.url)(path.join(root, 'archive/archive2-core.js')) });
   if (unitPast) extras.unitPast = unitPast;
-  const examMeta = examMetaExtras(root, catalog);
+  const examMeta = examMetaExtras(root, catalog, browserDoc);
   if (examMeta) extras.examMeta = examMeta;
   extras.svgAlt = svgAltExtras(root, catalog);
   // a failure here must not take the teacher shards down: the student portal then simply has no same-type entry
