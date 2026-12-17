@@ -146,9 +146,41 @@ jobs:
           fi
           node tools/ci/archive-registration-writer.mjs --check --work-dir "$WRITER_WORK_DIR/persisted"
           printf 'registered_main_sha=%s\n' "$REGISTERED_MAIN_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - name: Publish changed student inputs after registration
-        if: steps.registered.outcome == 'success' && steps.persist.outputs.result == 'PUSHED'
+      # The continuation is a wake-up. The receiver rechecks the target under the lock.
+      - name: Continue unattempted metadata after verified persistence
+        id: continued
+        if: steps.registered.outcome == 'success' && steps.registered.outputs.publishable == 'true' && env.ARCHIVE_M1_BATCH == '' && steps.persist.outputs.overlaid == 'false'
+        timeout-minutes: 5
         env:
+          GH_TOKEN: ${{ github.token }}
+          REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
+          OBSERVED_MAIN_SHA: ${{ steps.persist.outputs.main_sha }}
+          ARCHIVE_PERSIST_RESULT: ${{ steps.persist.outputs.result }}
+        run: |
+          set -euo pipefail
+          # A workflow_run can still refer to a snapshot from before this helper landed.
+          if [[ ! -f tools/ci/archive-registration-continuation.mjs ]]; then exit 0; fi
+          decision="$(node tools/ci/archive-registration-continuation.mjs next)"
+          echo "Registration continuation: $decision"
+          echo "Registration continuation: $decision" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$decision" == CONTINUE ]] || exit 0
+          tip="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$tip" != "$REGISTERED_MAIN_SHA" ]]; then
+            # A numbered batch can finish while a normal merge waits. Only a
+            # write already observed by the push helper can inherit its wake-up.
+            if [[ "$tip" != "${OBSERVED_MAIN_SHA:-}" ]] ||
+               [[ "$(node tools/ci/archive-registration-continuation.mjs forward "$tip")" != CONTINUE ]]; then
+              echo 'A newer main owns the next registration.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo 'A newer registration-only snapshot will be verified again under the writer lock.'
+          fi
+          gh workflow run archive-main-auto-meta.yml --ref main -f "continue_from=$REGISTERED_MAIN_SHA"
+          echo 'queued=true' >> "$GITHUB_OUTPUT"
+      - name: Publish changed student inputs after registration
+        if: steps.registered.outcome == 'success' && steps.persist.outputs.result == 'PUSHED' && !cancelled()
+        env:
+          QUEUED_DIGEST: ${{ env.ARCHIVE_CONTINUE_FROM != '' && steps.continued.outcome == 'success' && steps.continued.outputs.queued == 'true' }}
           GH_TOKEN: ${{ github.token }}
           REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
         run: |
@@ -159,6 +191,13 @@ jobs:
             echo 'A newer main push owns the next Pages publication; skipping this older registration snapshot.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          # Only a successfully chained automatic digest may coalesce its
+          # intermediate output. The last batch still takes the normal proof
+          # and Pages path. Scheduled Pages recovery also sees the saved SHA.
+          if [[ "${QUEUED_DIGEST:-false}" == true ]]; then
+            echo 'Registration is saved. Combining this intermediate digest with its successor for Pages.' | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           proof="$RUNNER_TEMP/archive-registration-pages-inputs.json"
           node tools/ci/archive-pages-live-inputs.mjs "$REGISTERED_MAIN_SHA" > "$proof"
           cat "$proof"
@@ -167,28 +206,6 @@ jobs:
             exit 0
           fi
           gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"
-      # One successor at most. Recheck the same commit again after acquiring
-      # the existing writer lock. Never widen a numbered M1 batch to a digest.
-      - name: Continue unattempted metadata after verified persistence
-        if: steps.registered.outcome == 'success' && steps.registered.outputs.publishable == 'true' && env.ARCHIVE_M1_BATCH == '' && steps.persist.outputs.overlaid == 'false'
-        timeout-minutes: 5
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
-          ARCHIVE_PERSIST_RESULT: ${{ steps.persist.outputs.result }}
-        run: |
-          set -euo pipefail
-          # workflow_run can still be processing a release from before this helper landed.
-          if [[ ! -f tools/ci/archive-registration-continuation.mjs ]]; then exit 0; fi
-          decision="$(node tools/ci/archive-registration-continuation.mjs next)"
-          echo "Registration continuation: $decision" >> "$GITHUB_STEP_SUMMARY"
-          [[ "$decision" == CONTINUE ]] || exit 0
-          tip="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
-          if [[ "$tip" != "$REGISTERED_MAIN_SHA" ]]; then
-            echo 'A newer main owns the next registration.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          gh workflow run archive-main-auto-meta.yml --ref main -f "continue_from=$REGISTERED_MAIN_SHA"
       - name: Report incomplete metadata registration
         if: steps.persist.outcome == 'success' && steps.registered.outputs.publishable != 'true'
         run: |

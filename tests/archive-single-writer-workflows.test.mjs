@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { classifyRegistrationFailure, issueBody, shouldTriage } from '../tools/ci/archive-registration-assistant.mjs';
-import { admitDigest, nextDigest } from '../tools/ci/archive-registration-continuation.mjs';
+import { admitDigest, nextDigest, registrationAdvance } from '../tools/ci/archive-registration-continuation.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const workflow = name => fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8');
@@ -169,6 +169,9 @@ test('background publication uses the persisted SHA only when student package in
   assert.match(dispatch, /if: steps\.registered\.outcome == 'success' && steps\.persist\.outputs\.result == 'PUSHED'/);
   assert.match(dispatch, /archive-pages-live-inputs\.mjs/);
   assert.match(dispatch, /unchanged === true/);
+  assert.ok(register.indexOf('id: continued') < register.indexOf('name: Publish changed student inputs'));
+  assert.match(dispatch, /env\.ARCHIVE_CONTINUE_FROM != '' && steps\.continued\.outcome == 'success' && steps\.continued\.outputs\.queued == 'true'/);
+  assert.match(dispatch, /!cancelled\(\)/, 'a failed dispatch must not suppress publication of saved student inputs');
   assert.match(dispatch, /git fetch --no-tags origin/);
   assert.match(dispatch, /refs\/remotes\/origin\/main.*REGISTERED_MAIN_SHA/);
   assert.equal((register.match(/gh workflow run archive-pages-release\.yml/g) || []).length, 1);
@@ -223,6 +226,10 @@ test('actual publication shell skips unchanged inputs and refuses an older main 
   const firstDispatch = run();
   assert.equal(firstDispatch.status, 0, firstDispatch.stdout + firstDispatch.stderr);
   assert.match(f.read('command-trace'), /registered_main_sha=/);
+  assert.equal(run({ QUEUED_DIGEST: 'true' }).status, 0);
+  assert.equal(f.read('command-trace'), '', 'no intermediate Pages job or R2 sweep for a queued digest');
+  assert.equal(run({ QUEUED_DIGEST: 'false' }).status, 0);
+  assert.match(f.read('command-trace'), /registered_main_sha=/, 'last digest or failed continuation publishes normally');
   assert.equal(run({ INPUTS_UNCHANGED: 'true' }).status, 0);
   assert.equal(f.read('command-trace'), '', 'a matching live receipt avoids a duplicate Pages release');
   assert.equal(run({ REMOTE_SHA: '3'.repeat(40) }).status, 0);
@@ -294,6 +301,45 @@ test('a queued digest checks the exact main snapshot, its live exam tree and the
   assert.equal(reads, 3, 'no R2 calls or redundant receipt reads');
 });
 
+test('a newer metadata batch can carry the wake-up but cannot borrow the old release or accept source or tool changes', async t => {
+  const f = fixture(t);
+  git(f.dir, 'init', '-q', '-b', 'main');
+  git(f.dir, 'config', 'user.name', 'Registration fixture');
+  git(f.dir, 'config', 'user.email', 'test@example.org');
+  git(f.dir, 'config', 'commit.gpgsign', 'false');
+  const state = '.archive-meta-register/auto/state.json', writerFile = '.archive-meta-register/auto/writer-state.json';
+  const outputs = [state, writerFile, '.archive-meta-register/auto/receipts/*.json'];
+  const batch = n => {
+    f.put(writerFile, JSON.stringify({ lanes: { semantic: { enabled: true, needsContinuation: true, inputDigest: 'i' + n } } }));
+    f.put(state, JSON.stringify({ pending: { ['a.js#'+n]: { sourceOrdinal: n } } }));
+    f.put('.archive-meta-register/auto/receipts/'+n+'.json', '{}');
+    git(f.dir, 'add', '.'); git(f.dir, 'commit', '-qm', 'batch');
+    git(f.dir, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
+    return git(f.dir, 'rev-parse', 'HEAD');
+  };
+  f.put('archive/exams/a.js', 'published');
+  const previous = batch(1);
+  batch(2);
+  const fresh = batch(3);
+  assert.equal(registrationAdvance(f.dir, previous, fresh, outputs), true);
+  assert.equal(registrationAdvance(f.dir, fresh, previous, outputs), false);
+  assert.equal(registrationAdvance(f.dir, previous, fresh, [state, writerFile]), false);
+  const live = { schemaVersion:'ARCHIVE_PAGES_RELEASE_V1', registeredMainSHA: previous, releaseGate:'RELEASE_GATE_PASS',
+    packageDigest:'1'.repeat(64), externalDependencyDigest:'2'.repeat(64), validatorDigest:'3'.repeat(64),
+    archiveValidationDigest:'4'.repeat(64), totalBytes: 50, fileCount: 1 };
+  const admit = verifyAdvance => admitDigest({ root:f.dir, expected:previous, readReceipt:()=>live, verifyAdvance });
+  assert.equal(await admit(() => false), 'SUPERSEDED', 'latest check failed');
+  assert.equal(await admit((root, from, to, saved) =>
+    registrationAdvance(root, from, to, outputs) && saved.inputDigest === 'i3'), 'CONTINUE');
+  f.put('tools/ci/config.mjs', '// new code');
+  const changed = batch(4);
+  assert.equal(registrationAdvance(f.dir, fresh, changed, outputs), false);
+  f.put('archive/exams/a.js', 'not published');
+  const unpublished = batch(5);
+  assert.equal(registrationAdvance(f.dir, changed, unpublished, [...outputs, 'archive/exams/']), false);
+  assert.equal(await admit(() => true), 'WAIT_FOR_PUBLICATION', 'fresh publication proof remains mandatory');
+});
+
 test('the actual continuation shell queues one ordinary successor for the current saved SHA only', t => {
   const f = fixture(t);
   const register = job(writer, 'register');
@@ -304,7 +350,7 @@ test('the actual continuation shell queues one ordinary successor for the curren
   assert.ok(prepare.includes('archive-registration-continuation.mjs admit') &&
     prepare.indexOf('archive-registration-continuation.mjs admit') < prepare.indexOf('archive-registration-writer.mjs'));
   const script = [
-    'node() { [[ "$2" == next ]] && echo "$RESULT"; }',
+    'node() { if [[ "$2" == next ]]; then echo "$RESULT"; elif [[ "$2" == forward && "$3" == "$REMOTE" ]]; then echo "$FORWARD"; else return 2; fi; }',
     'git() { [[ "$1" == ls-remote ]] && echo "$REMOTE"; }',
     'gh() { echo "$*" >> "$COMMAND_TRACE"; }', shell(cont),
   ].join('\n');
@@ -315,6 +361,21 @@ test('the actual continuation shell queues one ordinary successor for the curren
     assert.equal(r.status, 0, r.stderr);
   }
   assert.equal(f.read('command-trace').trim(), 'workflow run archive-main-auto-meta.yml --ref main -f continue_from=' + sha);
+  for (const forward of ['SUPERSEDED', 'CONTINUE']) {
+    f.put('command-trace', '');
+    f.put('output', '');
+    const r = f.run(script, { RESULT: 'CONTINUE', REMOTE: 'b'.repeat(40), REGISTERED_MAIN_SHA: sha,
+      OBSERVED_MAIN_SHA: 'b'.repeat(40), FORWARD: forward });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(f.read('output').trim(), forward === 'CONTINUE' ? 'queued=true' : '');
+    assert.equal(f.read('command-trace').trim(), forward === 'CONTINUE'
+      ? 'workflow run archive-main-auto-meta.yml --ref main -f continue_from=' + sha : '');
+  }
+  f.put('output', '');
+  const denied = f.run(script.replace('echo "$*" >> "$COMMAND_TRACE"', 'return 1'), {
+    RESULT: 'CONTINUE', REMOTE: sha, REGISTERED_MAIN_SHA: sha });
+  assert.notEqual(denied.status, 0);
+  assert.equal(f.read('output'), '', 'a failed dispatch cannot coalesce the saved release');
   for (const status of ['SUPERSEDED', 'STOP', 'WAIT_FOR_PUBLICATION', 'CONTINUE']) {
     f.put('command-trace', '');
     const r = f.run('node() { if [[ "$2" == admit ]]; then echo "$RESULT"; else echo prepared >> "$COMMAND_TRACE"; fi; }\n' + prepare,

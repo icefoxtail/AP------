@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { readLiveReceipt, receiptUrl, validateReleaseIdentity } from './archive-pages-live-inputs.mjs';
+import { compilePatterns } from './archive-registration-path-patterns.mjs';
 
 const stateFile = '.archive-meta-register/auto/state.json';
 const writerFile = '.archive-meta-register/auto/writer-state.json';
@@ -50,18 +51,47 @@ export function nextDigest({ prepared, checked, writer, state, previous, result,
   return consumed || overflow ? 'CONTINUE' : 'NO_PROGRESS';
 }
 
-export async function admitDigest({ root, expected, readReceipt }) {
+// A merge may wait behind a numbered batch in the same writer group.
+// Forward the wake-up only across a fast-forward of registrar outputs.
+// Never infer this from a commit message or carry a verification across SHAs.
+export function registrationAdvance(root, previous, current, outputs) {
+  if (!sha.test(previous) || !sha.test(current) || previous === current) return false;
+  try {
+    git(root, 'merge-base', '--is-ancestor', previous, current);
+    const paths = git(root, 'diff', '--no-renames', '--name-only', '-z', previous, current, '--')
+      .split('\0').filter(Boolean);
+    const allowed = compilePatterns(outputs);
+    return paths.includes(writerFile) && paths.includes(stateFile) &&
+      paths.every(file => !file.startsWith('archive/exams/') && allowed(file));
+  } catch { return false; }
+}
+
+async function checkLatest(root, previous, current, saved) {
+  try { git(root, 'cat-file', '-e', previous + ':' + writerFile); }
+  catch { return false; }
+  const { nativeLanes, checkRegistration } = await import('./archive-registration-writer.mjs');
+  const lanes = nativeLanes(root);
+  if (!registrationAdvance(root, previous, current, [...lanes.flatMap(l => l.outputs), writerFile])) return false;
+  const check = checkRegistration({ root, lanes });
+  const semantic = check.lanes.find(l => l.id === 'semantic');
+  return check.inputSha === current && check.publishable && semantic?.enabled &&
+    semantic.inputDigest === saved.inputDigest && semantic.outputDigest === saved.outputDigest;
+}
+
+export async function admitDigest({ root, expected, readReceipt, verifyAdvance = checkLatest }) {
   if (!sha.test(expected)) throw Error('INVALID_CONTINUATION_SHA');
-  if (git(root, 'rev-parse', 'HEAD') !== expected || git(root, 'rev-parse', 'refs/remotes/origin/main') !== expected)
-    return 'SUPERSEDED';
-  if (!remaining(read(path.join(root, writerFile)), read(path.join(root, stateFile)))) return 'STOP';
+  const current = git(root, 'rev-parse', 'HEAD');
+  if (git(root, 'rev-parse', 'refs/remotes/origin/main') !== current) return 'SUPERSEDED';
+  const writer = read(path.join(root, writerFile));
+  if (!remaining(writer, read(path.join(root, stateFile)))) return 'STOP';
+  if (current !== expected && !await verifyAdvance(root, expected, current, writer.lanes.semantic)) return 'SUPERSEDED';
   const live = await readReceipt();
   if (!validateReleaseIdentity(live, { requireGate: true })) throw Error('UNVERIFIED_PUBLICATION');
   // Registration outputs may have advanced since Pages served the exams.
   // A newer source tree must go through Pages first, even after a lost race.
-  git(root, 'merge-base', '--is-ancestor', live.registeredMainSHA, expected);
+  git(root, 'merge-base', '--is-ancestor', live.registeredMainSHA, current);
   const exams = ref => git(root, 'rev-parse', ref + ':archive/exams');
-  if (exams(live.registeredMainSHA) !== exams(expected)) return 'WAIT_FOR_PUBLICATION';
+  if (exams(live.registeredMainSHA) !== exams(current)) return 'WAIT_FOR_PUBLICATION';
   return 'CONTINUE';
 }
 
@@ -70,9 +100,13 @@ async function main(action) {
   if (env.ARCHIVE_M1_BATCH) throw Error('SCOPED_BATCH_CANNOT_CONTINUE');
   if (action === 'admit') return admitDigest({ root, expected: env.ARCHIVE_CONTINUE_FROM,
     readReceipt: () => readLiveReceipt(receiptUrl({ repo: env.GITHUB_REPOSITORY })) });
-  if (action !== 'next') throw Error('UNKNOWN_CONTINUATION_ACTION');
+  if (!['next', 'forward'].includes(action)) throw Error('UNKNOWN_CONTINUATION_ACTION');
   const registered = env.REGISTERED_MAIN_SHA;
   if (!sha.test(registered) || git(root, 'rev-parse', 'HEAD') !== registered) throw Error('REGISTRATION_HEAD_MISMATCH');
+  if (action === 'forward') {
+    const paths = fs.readFileSync(path.join(env.WRITER_WORK_DIR, 'commit.paths'), 'utf8').split(/\r?\n/).filter(Boolean);
+    return registrationAdvance(root, registered, process.argv[3], paths) ? 'CONTINUE' : 'SUPERSEDED';
+  }
   const prepared = read(path.join(env.WRITER_WORK_DIR, 'report.json'));
   const checked = read(path.join(env.WRITER_WORK_DIR, 'persisted', 'report.json'));
   if (!sha.test(prepared.inputSha)) throw Error('INVALID_PREPARED_SHA');
