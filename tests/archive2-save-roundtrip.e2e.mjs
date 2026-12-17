@@ -539,6 +539,21 @@ for (const grade of ["중1", "고1"]) {
 // The connection fails, or the shard files are wrong while the whole bundle is not there either: whatever the combination, nothing is left
 // half done (the catalog, the loader and the screen's busy flag), no query throws, and the same action works when things are back.
 const NETWORK_MESSAGE = "문항 목록을 받지 못했습니다. 연결을 확인하고 다시 시도해 주세요.";
+// The catalog builder splits a course by semester or year as its size grows.
+function middleOneShards(files) {
+  const index = JSON.parse(files.get("index.json").toString("utf8"));
+  const shards = index.shards.filter((shard) => shard.course === "m1");
+  assert.ok(shards.length > 0, "the index must include the middle school first grade");
+  for (const { path } of shards) assert.ok(files.has(path), `missing fixture: ${path}`);
+  return shards;
+}
+
+function assertMiddleOneLoaded(ws, files) {
+  for (const { key } of middleOneShards(files)) {
+    assert.ok(ws.state.catalog.shardKeys.includes(key), `expected loaded shard: ${key}`);
+  }
+}
+
 test("offline: a grade change and a draft restore fail with the connection message, leave the screen as it was, and work again when the connection is back", async () => {
   const files = await shardFiles();
   const net = { offline: false };
@@ -579,7 +594,7 @@ test("offline: a grade change and a draft restore fail with the connection messa
   ws.state.filters = { grade: "중1" };
   await ws.shardGlue.ensureShards(ws.shardGlue.shardNeed());
   assert.equal(ws.shardGlue.shardNeedsLoading(), false);
-  assert.ok(ws.state.catalog.shardKeys.includes("m1"));
+  assertMiddleOneLoaded(ws, files);
   ws.state.filters = { grade: "고1" };
   await ws.shardGlue.ensureShardFiles(made.selected, made.sources, { grades: [made.filters.grade] });
   ws.applyDraft(made);
@@ -593,7 +608,7 @@ test("the shard files are wrong and the whole bundle is not there either: the sc
   const { ws } = createWorkspace(server, { shardFiles: files, net });
   ws.state.filters = { grade: "고1" };
   const held = await ws.bootFromShards();
-  net.corrupt.add("shard-m1.json");
+  net.corrupt.add(middleOneShards(files)[0].path);
   ws.state.filters = { grade: "중1" };
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     await assert.rejects(ws.shardGlue.ensureShards(ws.shardGlue.shardNeed()), (error) => {
@@ -608,7 +623,7 @@ test("the shard files are wrong and the whole bundle is not there either: the sc
   }
   net.corrupt.clear();
   await ws.shardGlue.ensureShards(ws.shardGlue.shardNeed());
-  assert.ok(ws.state.catalog.shardKeys.includes("m1"), "recovered by asking again");
+  assertMiddleOneLoaded(ws, files);
   assert.equal(ws.shardGlue.shardNeedsLoading(), false);
 });
 
