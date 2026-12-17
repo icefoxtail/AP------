@@ -14,12 +14,12 @@
 //     [--paths-file tools/ci/apms-worker-bundle-paths.txt] [--timeout-minutes 14] [--interval-seconds 20] \
 //     [--evidence-file <path>] [--summary-file <md>]
 //
-// "Contains" = the run SHA equals the newest Worker-touching commit or descends from it (GitHub compare API), so
+// "Contains" = the run SHA equals the newest Worker-touching commit or descends from it (Git or GitHub compare), so
 // a newer successful run also satisfies an older commit that GitHub replaced in the pending-run queue.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { latestSuccessfulDeploymentSha, makeGet } from "./archive-pages-deploy-needed.mjs";
 
 export const WORKER_DEPLOY_WORKFLOW = "apms-worker-deploy.yml";
@@ -107,18 +107,39 @@ export async function waitForWorkerDeploy({ lastTouch, listRuns, isAncestor, sle
   }
 }
 
-export function makeApi(token, repo) {
+// Pages checks out the full graph. A large merge can time out with HTTP 422
+// while GitHub builds the file diff, even though ancestry alone is cheap.
+function localAncestry(base, head, cwd) {
+  const git = (...args) => spawnSync("git", ["--no-replace-objects", ...args], {
+    cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GIT_NO_LAZY_FETCH: "1" }
+  });
+  const result = git("merge-base", "--is-ancestor", base, head);
+  if (result.status === 0) return true;
+  if (result.status === 1) {
+    const shallow = git("rev-parse", "--is-shallow-repository");
+    if (shallow.status === 0 && shallow.stdout.trim() === "false") return false;
+  }
+  // A shallow boundary or a run newer than checkout needs a remote comparison.
+  return null;
+}
+
+export function makeApi(token, repo, { cwd = process.cwd() } = {}) {
   const get = makeGet(token);
   const cache = new Map();
   return {
     get,
     listRuns: () => get(`/repos/${repo}/actions/workflows/${WORKER_DEPLOY_WORKFLOW}/runs?branch=main&per_page=50`).then(r => r?.workflow_runs || []),
     isAncestor: async (a, b) => {
+      if (![a, b].every(sha => /^[a-f0-9]{40}$/.test(sha))) throw new Error("Worker comparison requires full commit SHAs");
       if (a === b) return true;
       const key = `${a}...${b}`;
       if (!cache.has(key)) {
-        const r = await get(`/repos/${repo}/compare/${a}...${b}?per_page=1`);
-        cache.set(key, r?.status === "ahead" || r?.status === "identical");
+        let contains = localAncestry(a, b, cwd);
+        if (contains === null) {
+          const r = await get(`/repos/${repo}/compare/${key}?per_page=1`);
+          contains = r?.status === "ahead" || r?.status === "identical";
+        }
+        cache.set(key, contains);
       }
       return cache.get(key);
     }
