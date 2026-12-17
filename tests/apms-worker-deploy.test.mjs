@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import {
-  evaluateRuns, gitLastTouch, loadPathspecs, planWorkerWait, waitForWorkerDeploy, WORKER_DEPLOY_WORKFLOW
+  evaluateRuns, gitLastTouch, loadPathspecs, makeApi, planWorkerWait, waitForWorkerDeploy, WORKER_DEPLOY_WORKFLOW
 } from "../tools/ci/apms-worker-deploy-gate.mjs";
 import { parseDeployInfo } from "../tools/ci/apms-worker-deploy-summary.mjs";
 
@@ -266,6 +266,46 @@ test("waitForWorkerDeploy: failure stops at once; never-started and stuck runs t
 });
 
 // ---- real git: the release range decides whether to wait ---------------------------------------------------------
+test("a deployed merge contains its Worker parent even when GitHub cannot generate the diff", async t => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "worker-ancestry-"));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", ["-c", "user.name=test", "-c", "user.email=test@example.org", ...args],
+    { cwd, encoding: "utf8" }).trim();
+  git("init", "-q", "-b", "main");
+  git("commit", "-qm", "base", "--allow-empty");
+  git("switch", "-qc", "worker");
+  git("commit", "-qm", "Worker change", "--allow-empty");
+  const touch = git("rev-parse", "HEAD");
+  git("switch", "-q", "main");
+  git("commit", "-qm", "unrelated main change", "--allow-empty");
+  const oldMain = git("rev-parse", "HEAD");
+  git("merge", "-q", "--no-ff", "-m", "merge Worker", "worker");
+  const deployed = git("rev-parse", "HEAD");
+
+  const compare = t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 422 }));
+  const api = makeApi("test", "o/r", { cwd });
+  const check = (sha, conclusion = "success") => evaluateRuns({
+    runs: [run(1, sha, "completed", conclusion)], lastTouch: touch, isAncestor: api.isAncestor
+  });
+  assert.equal((await check(deployed)).verdict, "pass");
+  assert.equal((await check(deployed, "failure")).verdict, "fail");
+  assert.equal((await check(oldMain)).verdict, "wait", "the first parent alone has no Worker change");
+  assert.equal(compare.mock.callCount(), 0);
+
+  // A newer deploy can postdate checkout. Only a proven API result may cover the missing object.
+  await assert.rejects(check(AFTER), /HTTP 422/);
+  compare.mock.mockImplementation(async () => Response.json({ status: "ahead" }));
+  assert.equal((await check(AFTER)).verdict, "pass");
+  assert.equal(compare.mock.callCount(), 2, "inconclusive comparisons must be retried");
+
+  // Both commits are present, but a shallow boundary hides the second parent.
+  fs.writeFileSync(path.join(cwd, ".git", "shallow"), deployed + "\n");
+  const shallow = makeApi("test", "o/r", { cwd });
+  assert.equal(await shallow.isAncestor(touch, deployed), true);
+  assert.equal(compare.mock.callCount(), 3);
+  await assert.rejects(shallow.isAncestor(touch, "HEAD"), /full commit SHAs/);
+});
+
 test("gitLastTouch: finds the newest Worker-touching commit in the release range, only", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "worker-order-"));
   try {

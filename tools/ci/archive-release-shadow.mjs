@@ -91,7 +91,7 @@ async function main([operation,...args]) {
     return {mode:'SHADOW_ONLY',head:sha,...queueSummary(state,selectTargets(root,state,config,sha,null,'digest'))};
   }
   if (operation==='preflight' && args.length===1) {
-    const api=process.env.GITHUB_TOKEN && makeApi(process.env.GITHUB_TOKEN,'icefoxtail/AP------');
+    const api=process.env.GITHUB_TOKEN && makeApi(process.env.GITHUB_TOKEN,'icefoxtail/AP------',{cwd:root});
     const result=await workerPreflight({cwd:root,base:args[0],head:head(),api});
     if (!result.ready) process.exitCode=2;
     return result;
