@@ -222,3 +222,12 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 - SVG는 `archive/assets/images/26_팔마고_2학기_기말_고2_미적분I_기출/qNN.svg`이다. 수동 보완 ID는 `palma26-calc-final-qNN`이다.
 - 05·22·23 P는 AP_GRAPH_PRINT_V1_1_DRAFT의 그래프에 식을 노출하지 않는 함수 이름을 보완했다. 23에는 무리수 좌표 ±√3을 추가했다. 12 P는 아래로 놓인 반구 안의 수면과 높이 방향을 보완했다.
 - Chromium에서 극점·접점·분기점·반지름과 라벨 간격을 대조했다. 05의 곡선과 함수 라벨을 분리하고 23의 우측 가지를 연장했다. manualSvgStatus=RENDERED_AND_LINKED, engineCapabilityStatus=PENDING. 08은 엔진 출력이다.
+
+## 2026-12-17 매산고 고2 미적분I 2학기 기말
+
+기출과 유사 1~3은 아래 문제 그림을 공유한다. JS는 `archive/exams/{original,similar}/high/h2/2final/26_매산고_2학기_기말_고2_미적분I_{기출,유사,유사2,유사3}.js`에 있다. 아래 NN은 05, 08, 21이다.
+
+- plan은 `archive/exams/original/high/h2/2final/26_매산고_2학기_기말_고2_미적분I_기출_plans/qNN-problem.plan.json`이다.
+- SVG는 `archive/assets/images/26_매산고_2학기_기말_고2_미적분I_기출/qNN.svg`이다. 수동 보완 ID는 `maesan26-calc-final-qNN`이다.
+- 05 P는 AP_GRAPH_PRINT_V1_1_DRAFT가 그린 다항함수 곡선에 도함수 이름 y=f′(x)와 원점 O를 보완했다. 08 P는 엔진 한도인 네 구간을 넘는 여덟 구간의 속도 그래프를 그렸다. 21 P는 포물선과 직사각형, 평행선, 치수선, 이동 화살표를 한 그림에 배치했다.
+- Chromium에서 원본과 가로 280px 축소본의 극점, 속도 그래프의 꼭짓점과 점선, 치수 및 라벨 간격을 대조했다. manualSvgStatus=RENDERED_AND_LINKED, engineCapabilityStatus=PENDING.
