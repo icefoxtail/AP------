@@ -217,10 +217,10 @@
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1695,
+    "defaultSelectable": 1702,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1603,
+    "automaticEligibleExpected": 1610,
     "catalogUidDirectJoin": 2168,
     "catalogSourceIdentityRepairJoin": 0,
     "taxonomyRows": 219
@@ -2383,7 +2383,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 6
+      "supportingItemCount": 7
     },
     {
       "curriculumKey": "2015",
@@ -2526,7 +2526,7 @@
       "templateKey": null,
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": false,
-      "supportingItemCount": 7
+      "supportingItemCount": 6
     },
     {
       "curriculumKey": "2015",
@@ -2539,7 +2539,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 40
+      "supportingItemCount": 38
     },
     {
       "curriculumKey": "2015",
@@ -2552,7 +2552,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 71
+      "supportingItemCount": 69
     },
     {
       "curriculumKey": "2015",
@@ -2591,7 +2591,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 7
+      "supportingItemCount": 9
     },
     {
       "curriculumKey": "2015",
@@ -2604,7 +2604,7 @@
       "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_POSITION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2015",
@@ -2643,7 +2643,7 @@
       "templateKey": "TPL_CIRCLE_INSCRIBED_QUADRILATERAL_OPPOSITE_ANGLES",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 12
+      "supportingItemCount": 13
     },
     {
       "curriculumKey": "2015",
@@ -13165,45 +13165,174 @@
       "sourceOrdinal": 9,
       "sourceQuestionNo": "9",
       "sourceFingerprint": "47f120c289ec5c4131e55bcfa09264ac645b40b24bbb6a3188b60370403eefa4",
-      "rawQuestionHash": "854f6b2616e88ca87b944a4e5f141c14774f8fe562b15e3e9e3330bf9e10d036",
-      "approvedSourceFingerprint": "47f120c289ec5c4131e55bcfa09264ac645b40b24bbb6a3188b60370403eefa4",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "71152d2957e23c8bb204d2ee42502888eb68edb8b597b15803a676641a968bb3",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
+      "difficultyBucket": 3,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-1011cf7e8758501d-a1b0c98147bf67d7e4f6ba86",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
-      "L4": "원주각과 중심각",
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
-      "crossConceptKeys": [],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "25af1926848a11b0162308e958a0775fe76db58d4bb662b77c0771fdd4023cb7",
-      "solutionHash": "3888cbddb559c100656c0ff1bdc4452037c884b0d3c4cd77aa8aae4ce633e41d",
-      "inputBundleSha": "2898e089fa32537a33338872bc164e925680381c00d22806559518d88f6e89b0",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "상",
-      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
+      "L4": "공원점 판별",
+      "secondaryConceptKeys": [],
       "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevel": "상",
+      "legacyLevelCompatibility": "STRONG_CONFLICT",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "∠DAC=65°와 ∠DBC=65°가 같은 선분 DC를 보므로 네 점이 한 원 위임을 확인한다.",
+        "primaryConcept": "네 점이 한 원 위에 있을 조건",
+        "primaryConceptReason": "같은 선분을 보는 두 각의 크기가 같다는 converse 조건으로 네 점의 원주성을 판단한다.",
+        "rejectedAlternativeConcepts": [
+          "내접사각형의 각: 각 계산보다 원주성의 조건 판정이 목적이다."
+        ],
+        "difficultyReason": "삼각형 내각을 계산하고 같은 선분에 대한 각을 비교한다.",
+        "finalMotherAdjudication": "Existing Mother semantic decision retained; provenance wrapper schema-normalized without semantic reclassification.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_1011cf7e8758501ddb962a191efff932dba614d6b22343d53c6614340b2b8fad",
+        "sourceArchiveFile": "original/middle/m3/2final/22_향림중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 9,
+        "sourceFingerprint": "47f120c289ec5c4131e55bcfa09264ac645b40b24bbb6a3188b60370403eefa4",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.2",
+          "L3": "L3-2.2.2",
+          "L4": "L4-2.2.2.2"
+        },
+        "status": "B_DIRECT_FROZEN",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "보기 ②에서 삼각형의 미지각을 계산해 같은 선분 DC를 보는 두 각이 같음을 확인한다.",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2. 원의 성질",
+            "L2": "L2-2.2. 원주각",
+            "L3": "L3-2.2.2. 원주각의 활용",
+            "L4": "L4-2.2.2.2 네 점이 한 원 위에 있을 조건"
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_007.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_007.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_007_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_향림중_2학기_기말_중3_기출.js#9",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_007_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_007_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.2",
+      "L4Key": "L4-2.2.2.2",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-6bf79ebf7e4c-b1feda6a",
+        "judge": "dots",
+        "rationale": "②에서 삼각형 ADC의 각합으로 DAC=65도를 얻으면 DBC=65도와 같은 선분 DC를 보므로 네 점이 공원이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "47f120c289ec5c4131e55bcfa09264ac645b40b24bbb6a3188b60370403eefa4",
+        "judgedContentFingerprint": "f42154705bb3a2bbddf8d972d159534d728b9a463b2718d8755f4dccd07191aa",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "334694ecfc6c10a24aa575f17c2069293cb41666e2377d2e7a1809c59cf27d0b",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-6bf79ebf7e4c-b1feda6a.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [
+        "CC_TRIANGLE_ANGLE_SUM"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "level": "상",
+      "primaryMethod": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다.",
+      "decisiveStep": "삼각형 내각합으로65°를 복원하고 같은 선분DC를 보는 두 각이65°로 같음을 확인해 네 점의 공원성을 판정한다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-1011cf7e8758501d-a1b0c98147bf67d7e4f6ba86.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_향림중_2학기_기말_중3_기출.js#9",
+      "approvedSourceFingerprint": "47f120c289ec5c4131e55bcfa09264ac645b40b24bbb6a3188b60370403eefa4",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_1023a3f547cd537a29cb63b79e30722eaf9f09c8cbb0e5f5011f30bd46ad34e3",
@@ -32746,45 +32875,185 @@
       "sourceOrdinal": 7,
       "sourceQuestionNo": "7",
       "sourceFingerprint": "0e1092bf8edbed784428d4f565247bce257b480806ae59299dedc837885dbaa2",
-      "rawQuestionHash": "26626e3321ab04774e5fd408b08f3e728c4425d5576274d1b13e2ddc438cc408",
-      "approvedSourceFingerprint": "0e1092bf8edbed784428d4f565247bce257b480806ae59299dedc837885dbaa2",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "e25d1bd4d44776317bee181eb1c8bea994560b80e573aeeae90c7fa94649b0a4",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
+      "difficultyBucket": 4,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-314a8cfbc2af2bb9-c143a2b219746e69d718a900",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
       "L4": "복합 원의 각 관계",
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
+      "secondaryConceptKeys": [],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "legacyLevel": "중",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "호 AB=144°, CD=36°에서 x=(144−36)/2=54°를 구한다.",
+        "primaryConcept": "외부 할선의 복합 각 추론",
+        "primaryConceptReason": "두 호의 길이를 원주 비율로 바꾸고 외부 할선각의 호 차 절반 관계를 적용한다.",
+        "rejectedAlternativeConcepts": [
+          "L4-2.2.1.2"
+        ],
+        "difficultyReason": "원주 비율을 각도로 변환한 뒤 외부 각 관계로 결합한다.",
+        "finalMotherAdjudication": "A/B evidence was adjudicated by decisive solution strategy and canonical exact-path contract.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_314a8cfbc2af2bb915ea297000052dfa05669dc2eb27ec597156626c820397b2",
+        "sourceArchiveFile": "original/middle/m3/2final/22_팔마중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 7,
+        "sourceFingerprint": "0e1092bf8edbed784428d4f565247bce257b480806ae59299dedc837885dbaa2",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.2",
+          "L3": "L3-2.2.2",
+          "L4": "L4-2.2.2.4"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.2",
+            "L3": "L3-2.2.2",
+            "L4": "L4-2.2.2.4",
+            "primary": "L4-2.2.2.4",
+            "secondary": "L4-2.2.1.2",
+            "decisiveStep": "Arc AB=144° and arc CD=36°; the external two-secant angle is half their difference, 54°.",
+            "reason": "The item applies the external secant-angle theorem to arc fractions.",
+            "difficulty": "MEDIUM",
+            "status": "TAGGED",
+            "HOLD": false,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": false,
+              "type": null,
+              "note": null
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_004.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_004.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_004_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_팔마중_2학기_기말_중3_기출.js#7",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_004_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_004_MOTHER_DECISIONS.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.2",
+      "L4Key": "L4-2.2.2.4",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-c8d3c2dca156-fb3021a2",
+        "judge": "dots",
+        "rationale": "두 할선각은 먼 호144도와 가까운 호36도의 차의 절반이므로 x=54도이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "3a939df7230d47e7bdff36ce51ff8bfdc38fb040cc80fc35a6b33db4558dac7f",
+        "judgedContentFingerprint": "ed40257f66e9ea41c0bd1880215786e42c353e128606f11a6e476104a4acbda9",
+        "rowBinding": "content",
+        "textBindingFingerprint": "545050662d93776c7a6a101188257c10e1e8ec315fd5dcadd14ab033ba8b04aa",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-c8d3c2dca156-fb3021a2.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
       "crossConceptKeys": [],
       "conditionKeys": [],
       "integrationPattern": "NONE",
-      "contentHash": "76bc3e596f3c83369f72cc7f9e5509f0ba26845d458cfe70121ab5be6d912485",
-      "solutionHash": "e0ec200ad1a22628c67279f9c2bfe13aeffc0b1cb7306ad9b983f50d4ceb1618",
-      "inputBundleSha": "fbf4c35090fd96cf4aed70f91bacd9022317c16e1b9f8b39ba29e1734f19dc26",
-      "difficultyBucket": 2,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "중",
-      "legacyLevelCompatibility": "NORMAL",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "level": "중",
+      "primaryMethod": "원주에 대한 두 호의 비율을 각각 각도로 바꾸고 원 밖 두 할선의 각은 호의 차의 절반이라는 정리를 직접 적용한다.",
+      "decisiveStep": "원주에 대한 두 호의 비율을 각각 각도로 바꾸고 원 밖 두 할선의 각은 호의 차의 절반이라는 정리를 직접 적용한다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-314a8cfbc2af2bb9-c143a2b219746e69d718a900.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_팔마중_2학기_기말_중3_기출.js#7",
+      "approvedSourceFingerprint": "0e1092bf8edbed784428d4f565247bce257b480806ae59299dedc837885dbaa2",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_319b08515f122a06f7d3d2e0055bf4330aa83473128aab717be4fa12242bddbc",
@@ -43777,45 +44046,189 @@
       "sourceOrdinal": 22,
       "sourceQuestionNo": "22",
       "sourceFingerprint": "f3c3d1bc40a4fcf879d2194655ab3fee39ef26e09bc4876d7174a1e2aa94c46f",
-      "rawQuestionHash": "1b2d45f9fbfd36d7ff7c09085145c13881f04b52c42e3fc5dab63e934ffdecb1",
-      "approvedSourceFingerprint": "f3c3d1bc40a4fcf879d2194655ab3fee39ef26e09bc4876d7174a1e2aa94c46f",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "c588622adc348b59d77e23b782a718ed33187169e36ea7378168d8e64e191a62",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
-      "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
-      "subUnit": "원주각",
-      "L1": "원의 성질",
-      "L2": "원주각",
-      "L3": "원주각·중심각과 원의 각 관계",
-      "L4": "복합 원의 각 관계",
+      "subUnitKey": "M3-06-CIRCLE_LINE",
+      "subUnit": "원과 직선",
+      "conceptClusterKey": "CIRCLE_LINE",
       "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
-      "crossConceptKeys": [],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "17bc98a2cf20e9ce8c8abcfd2c0dea0e20d492c8e652b1a69224bc6c519d392b",
-      "solutionHash": "148dae15b9dd0595e43aa56c600643933c1c459b98c839cf38d5b7b0229ce493",
-      "inputBundleSha": "eb3898621df930c51364a76f1ac48a6d2f11241e954bdb19b77ebba2dfdb1d08",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
+      "difficultyBucket": 4,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-40aa1327b3aeda60-b49647dd217490dffbd11427",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
+      "L1": "원의 성질",
+      "L2": "원과 직선",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "복합 원의 각 관계",
+      "secondaryConceptKeys": [
+        "L4-2.2.1.2"
+      ],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevel": "중",
-      "legacyLevelCompatibility": "NORMAL",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_LINE",
+      "legacySubUnit": "원과 직선",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "큰 호 252°에서 작은 호 108°를 얻고 사각형 AOBP에서 ∠P=72°를 계산한다.",
+        "primaryConcept": "접선 조건으로 각 구하기",
+        "primaryConceptReason": "원주각으로 대응 호와 중심각을 구한 뒤 접점 반지름의 수직으로 두 접선각을 결정한다.",
+        "rejectedAlternativeConcepts": [
+          "한 점에서 그은 두 접선: 두 접선의 존재보다 원주각-중심각과 접선각 계산이 핵심이다."
+        ],
+        "difficultyReason": "원주각·호·중심각·접선의 수직을 순차 결합한다.",
+        "finalMotherAdjudication": "Existing Mother semantic decision retained; provenance wrapper schema-normalized without semantic reclassification.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_40aa1327b3aeda600f2226057de38a1988b8382da15cd58d43abc7bfbdd79310",
+        "sourceArchiveFile": "original/middle/m3/2final/22_팔마중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 22,
+        "sourceFingerprint": "f3c3d1bc40a4fcf879d2194655ab3fee39ef26e09bc4876d7174a1e2aa94c46f",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.1",
+          "L3": "L3-2.1.2",
+          "L4": "L4-2.1.2.2"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.1",
+            "L3": "L3-2.1.2",
+            "L4": "L4-2.1.2.2",
+            "primary": "L4-2.1.2.2",
+            "secondary": "L4-2.2.1.2",
+            "decisiveStep": "∠ACB=126° intercepts major arc AB=252°, so minor arc/central angle AOB=108° and tangent angle P=180°−108°=72°.",
+            "reason": "Two tangents, the central angle, and a major/minor arc distinction determine the exterior angle.",
+            "difficulty": "HARD",
+            "status": "TAGGED",
+            "HOLD": false,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": false,
+              "type": null,
+              "note": null
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_005.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_005.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_005_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_팔마중_2학기_기말_중3_기출.js#22",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_005_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_005_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.1",
+      "L3Key": "L3-2.1.2",
+      "L4Key": "L4-2.1.2.4",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-c8d3c2dca156-fb3021a2",
+        "judge": "dots",
+        "rationale": "원주각126도가 보는 큰 호252도를 전체에서 빼 작은 중심각108도를 얻고 접점 두 직각의 사각형에서 P=72도를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "14e8dbacd202ef58fb3bb9696b2c13ff21272959d2dcf6774cffa7ac6dc3c513",
+        "judgedContentFingerprint": "bd0d0d98fce6a4abfab92870b5009f8af0514b3ed63d027be2f0a92a49c2b9d5",
+        "rowBinding": "content",
+        "textBindingFingerprint": "21b486bdb226d6a5b6f1751fe5d21f8a85f50af7e88ed197cfb273496777afa8",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-c8d3c2dca156-fb3021a2.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "curriculum": "2015",
+      "crossConceptKeys": [
+        "CC_POLYGON_INTERIOR_ANGLE_SUM"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "level": "중",
+      "primaryMethod": "원주각126도가 보는 큰 호를 먼저 정하고 반대 작은 호의 중심각108도를 두 접점의 직각과 사각형 내각 합에 연결한다.",
+      "decisiveStep": "원주각126도가 보는 큰 호를 먼저 정하고 반대 작은 호의 중심각108도를 두 접점의 직각과 사각형 내각 합에 연결한다.",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-40aa1327b3aeda60-b49647dd217490dffbd11427.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_팔마중_2학기_기말_중3_기출.js#22",
+      "approvedSourceFingerprint": "f3c3d1bc40a4fcf879d2194655ab3fee39ef26e09bc4876d7174a1e2aa94c46f",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_40ab56f5f5e00e5cae9652c7b1173eba524b4d1909ccdc687ddc335d37ca6469",
@@ -61436,45 +61849,187 @@
       "sourceOrdinal": 4,
       "sourceQuestionNo": "4",
       "sourceFingerprint": "5d384dc83d8544f223a03a567c00fc4fa5159edfc5070449360d04ea7ffc3534",
-      "rawQuestionHash": "eb4b075761b20e659b7b684326e554f3a20030e768df6c19d6a8b3e2714d9f03",
-      "approvedSourceFingerprint": "5d384dc83d8544f223a03a567c00fc4fa5159edfc5070449360d04ea7ffc3534",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "4b1a0563ce3beb397346dc65ba3763eaeaed3bb5b58dcbd9f26b56a3dcc01153",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_INSCRIBED_QUADRILATERAL_OPPOSITE_ANGLES",
+      "difficultyBucket": 3,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-58a457cbc042ae54-d5a2db74d803e0272439c635",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
-      "L4": "복합 원의 각 관계",
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
-      "crossConceptKeys": [],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "26bd440d22173e6cee0ecef6d833c2bf0df06017fd1ee5ca3870d708fe584ecb",
-      "solutionHash": "322d788cd298148d438fc6d31335be3f7568e449937522755919239b2156e487",
-      "inputBundleSha": "ad48ace276914adc0d16d53907ffefec8fdd9d69dcaadbf7cf6375c86895ea42",
-      "difficultyBucket": 2,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "중",
-      "legacyLevelCompatibility": "NORMAL",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
+      "L4": "원에 내접하는 사각형의 대각 관계",
+      "secondaryConceptKeys": [],
       "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevel": "중",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "∠BAD=180°−105°=75° 후 삼각형 ABP에서 ∠APB=25°를 계산한다.",
+        "primaryConcept": "내접사각형의 각",
+        "primaryConceptReason": "내접사각형의 마주 보는 각의 합 180°를 이용해 외부 교점 삼각형의 각을 정한다.",
+        "rejectedAlternativeConcepts": [
+          "복합 각 추론: 내접사각형의 각 관계가 직접적인 결정 조건이다."
+        ],
+        "difficultyReason": "내접사각형 각과 외부 교점 삼각형의 내각 합을 결합한다.",
+        "finalMotherAdjudication": "A/B path는 일치했다.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_58a457cbc042ae541d3a685fd5e5f61e7ebd41f43027a2b00a53aea7554e521c",
+        "sourceArchiveFile": "original/middle/m3/2final/22_연향중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 4,
+        "sourceFingerprint": "5d384dc83d8544f223a03a567c00fc4fa5159edfc5070449360d04ea7ffc3534",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.2",
+          "L3": "L3-2.2.2",
+          "L4": "L4-2.2.2.1"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.2",
+            "L3": "L3-2.2.2",
+            "L4": "L4-2.2.2.1",
+            "primary": "L4-2.2.2.1",
+            "secondary": "L4-2.2.2.4",
+            "decisiveStep": "∠BAD=180°−105°=75°; triangle ABP then gives ∠APB=180°−75°−80°=25°.",
+            "reason": "Opposite angles of a cyclic quadrilateral are supplementary, followed by a triangle angle sum.",
+            "difficulty": "MEDIUM",
+            "status": "TAGGED",
+            "HOLD": false,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": false,
+              "type": null,
+              "note": null
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_003.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_003.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_003_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_연향중_2학기_기말_중3_기출.js#4",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_003_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_003_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.2",
+      "L4Key": "L4-2.2.2.1",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-84c9cee05f7a-a9f25e13",
+        "judge": "dots",
+        "rationale": "내접사각형 대각의 합으로 BAD=75도를 얻고 삼각형 ABP에서 180-75-80=25도를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "100637c5cbff94c908d02db9201a5b360935e639bf7cff5cef7b282f22376610",
+        "judgedContentFingerprint": "4b1a0563ce3beb397346dc65ba3763eaeaed3bb5b58dcbd9f26b56a3dcc01153",
+        "rowBinding": "content",
+        "textBindingFingerprint": "0ea35a844186a5425c8595b504d7a467d50d31ce4990583e8e216cd9712c1081",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-84c9cee05f7a-a9f25e13.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [
+        "CC_TRIANGLE_ANGLE_SUM"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "level": "중",
+      "primaryMethod": "원에 내접한 사각형의 대각 합180°에서 한 각을 구하고 연장선 삼각형의 내각합으로 목표각을 구한다.",
+      "decisiveStep": "원에 내접한 사각형의 대각 합180°에서 한 각을 구하고 연장선 삼각형의 내각합으로 목표각을 구한다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-58a457cbc042ae54-d5a2db74d803e0272439c635.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_연향중_2학기_기말_중3_기출.js#4",
+      "approvedSourceFingerprint": "5d384dc83d8544f223a03a567c00fc4fa5159edfc5070449360d04ea7ffc3534",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_58df5d8973b6c64eb1b04024d91832048a406f9776f73a85d7066cf1fc10b99d",
@@ -94830,47 +95385,187 @@
       "sourceOrdinal": 11,
       "sourceQuestionNo": "11",
       "sourceFingerprint": "b61042384f3f43368d05dfcbccaa31371a995f7ba3be3b3dd170ce85748eacae",
-      "rawQuestionHash": "12fe342daef4db0d5631ffd99f959106f08d4ef38bd7caf250e5b667c508b26e",
-      "approvedSourceFingerprint": "b61042384f3f43368d05dfcbccaa31371a995f7ba3be3b3dd170ce85748eacae",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "10f10167918092180e9e36dd0370eb651c513526e28a582af4eabbb855cf4374",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
+      "difficultyBucket": 3,
+      "tagConfidence": "medium",
+      "tagStatus": "manual_review",
+      "metadataStatus": "approved_direct_tagging_with_hold",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-88df42bfe42ca3ea-6f10bf718ded5715c658ab33",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
       "L4": "원주각과 중심각",
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
-      "crossConceptKeys": [
-        "CC_INSCRIBED_ANGLE"
+      "secondaryConceptKeys": [
+        "L4-2.2.2.4"
       ],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "8dcedfc8dd96e8103eb534cef127488feaca1fbb929ef209407d4df8988757d7",
-      "solutionHash": "3c5082c3fc02c36f8becee1574c72f13082b384a90665fa12f63dfb4d8b2437e",
-      "inputBundleSha": "64ceaf13508739cd9ae6df7eed175f7a9df6c92bfeb5cb2a3f5b95b57442a3e0",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
       "legacyLevel": "중",
       "legacyLevelCompatibility": "NORMAL",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "HOLD",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "해설의 67°를 사용하면 호 AD=106°이고 ∠ABD=53°가 된다.",
+        "primaryConcept": "같은 호에 대한 원주각",
+        "primaryConceptReason": "같은 호의 원주각과 호의 동일 조건으로 마지막 호를 구해 ∠ABD를 결정한다.",
+        "rejectedAlternativeConcepts": [
+          "복합 각 추론: 의도된 수학 유형은 같은 호 원주각이지만 source evidence가 충돌한다."
+        ],
+        "difficultyReason": "여러 호를 관리해 원주각을 계산하는 중간 난도이나 source contradiction으로 production hold다.",
+        "finalMotherAdjudication": "B의 실제 시각 확인과 source defect를 채택했다. semantic intent는 기록하되 production status는 CONFLICT_HOLD다.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_88df42bfe42ca3ea7e4f82e7fe256ccb0d4c29c35fe44b81614db1798903f203",
+        "sourceArchiveFile": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 11,
+        "sourceFingerprint": "b61042384f3f43368d05dfcbccaa31371a995f7ba3be3b3dd170ce85748eacae",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.2",
+          "L3": "L3-2.2.1",
+          "L4": "L4-2.2.1.1"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.2",
+            "L3": "L3-2.2.1",
+            "L4": "L4-2.2.1.1",
+            "primary": "L4-2.2.1.1",
+            "secondary": "L4-2.2.2.4",
+            "decisiveStep": "Using the supplied solution's 67° value gives arcs AB=BC=60°, arc DC=134°, arc AD=106°, hence ∠ABD=53°; the visible image instead reads 57°.",
+            "reason": "The intended classification is equal-arc/inscribed-angle computation, but the student-facing visual conflicts with the solution and answer: 57° would produce 63°, not choice ④=53°.",
+            "difficulty": "MEDIUM",
+            "status": "HOLD_SOURCE_DEFECT",
+            "HOLD": true,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": true,
+              "type": "CONTENT_VISUAL_NUMERIC_CONTRADICTION",
+              "note": "Image q11 shows 57° at angle DAC while the supplied solution uses 67°; answer 53° depends on 67° and is not supported by the visible 57° evidence."
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_002.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_002.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#11",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "SOURCE_VISUAL_SOLUTION_NUMERIC_CONTRADICTION",
+      "sourceDefectCandidate": true,
+      "sourceDefectReason": "visible image 57° versus solution 67°; source를 수정하지 않고 defect로 보고한다.",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": true,
+      "holdReason": "이미지 q11은 57°로 보이지만 solution/answer는 67°에 의존한다. 57°이면 결과가 63°가 되어 answer와 일치하지 않는다.",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.1",
+      "L4Key": "L4-2.2.1.1",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-ac341dab171e-bbb2c5fd",
+        "judge": "dots",
+        "rationale": "원주각에서 호 AB=BC=60도와 DC=134도를 얻고 나머지 AD=106도의 절반으로 ABD=53도를 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "14d0f6577ba0738f861305b3214fb12ecff44ca7149edfdefa12f2c99eb4db76",
+        "judgedContentFingerprint": "a87c02ea342066a5b5d89e9a1700f0b3664b9683fb9d9a22bdc464286055d29f",
+        "rowBinding": "content",
+        "textBindingFingerprint": "80cdb2f1053ae292d119b1369ae0fac66afac802493d71e40e17201dbc81fb5f",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-ac341dab171e-bbb2c5fd.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "level": "중",
+      "primaryMethod": "동일한 두 호AB·BC를 각각60으로 정하고 주어진 다른 원주각에서 호DC를134로 얻어 전체360에서 뺀 나머지 호AD를 반으로 나눈다.",
+      "decisiveStep": "동일한 두 호AB·BC를 각각60으로 정하고 주어진 다른 원주각에서 호DC를134로 얻어 전체360에서 뺀 나머지 호AD를 반으로 나눈다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-88df42bfe42ca3ea-6f10bf718ded5715c658ab33.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#11",
+      "approvedSourceFingerprint": "b61042384f3f43368d05dfcbccaa31371a995f7ba3be3b3dd170ce85748eacae",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_8919c0419af50df93da6596e442ea3272003fc45e10353ff36ff9040420040ff",
@@ -103090,47 +103785,185 @@
       "sourceOrdinal": 9,
       "sourceQuestionNo": "9",
       "sourceFingerprint": "cec972e3ad57eacba888c5cddea720a4bdbe541fdb9bd00ae11b8b127d90a310",
-      "rawQuestionHash": "fb38ea47407a0c3afc05dd1b06d921c0c4668ec1c364deb59b1bc8e216679d45",
-      "approvedSourceFingerprint": "cec972e3ad57eacba888c5cddea720a4bdbe541fdb9bd00ae11b8b127d90a310",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "b9551029a449dc0e900e840f42c6200f457b7937c0c9a6a5f9e73afb4d23adb0",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_POSITION",
+      "difficultyBucket": 4,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-936677bd380ed2ca-684ea0d80eb7d1d8d7744dcd",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
-      "L4": "원주각과 중심각",
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
-      "crossConceptKeys": [
-        "CC_INSCRIBED_ANGLE"
-      ],
-      "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "3597747fde9d8472cd67f28d4b48b25f2f671db519ac0789b384e164d9805ce9",
-      "solutionHash": "ef6e5a200669bb5d2e7b376c85ae95bc17c2248cef51197978961e9250bac04d",
-      "inputBundleSha": "02c1fbdf8333c4eb317753d9394303ab4d52907f114c772e5f00ce629ca45ead",
-      "difficultyBucket": 4,
+      "L4": "원 안팎",
+      "secondaryConceptKeys": [],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
       "difficultyConfidence": "medium",
-      "difficultyBoundaryFlag": "NONE",
+      "difficultyBoundaryFlag": "B45",
       "legacyLevel": "상",
       "legacyLevelCompatibility": "NORMAL",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "BS를 보는 원주각 40°와 각 학생의 40°·42°·38°를 비교한다.",
+        "primaryConcept": "네 점이 한 원 위에 있을 조건",
+        "primaryConceptReason": "같은 현을 보는 기준각과 각 학생의 각을 비교해 원 위·안·밖의 위치를 판단한다.",
+        "rejectedAlternativeConcepts": [
+          "중심거리와 현의 길이: 거리 계산이 아니라 같은 원 위 여부와 안팎 판정이다."
+        ],
+        "difficultyReason": "기준 원을 설정하고 각도 비교로 원 위·내부·외부를 구분해야 한다.",
+        "finalMotherAdjudication": "A/B 모두 circle reasoning을 확인했지만 L4가 달랐다. 동일 원 위 여부를 직접 묻는 조건 path를 채택했다.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_936677bd380ed2ca24ecd556a5e559142af276bc12d4c0f3341037d20763276f",
+        "sourceArchiveFile": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 9,
+        "sourceFingerprint": "cec972e3ad57eacba888c5cddea720a4bdbe541fdb9bd00ae11b8b127d90a310",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.1",
+          "L3": "L3-2.1.1",
+          "L4": "L4-2.1.1.3"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.1",
+            "L3": "L3-2.1.1",
+            "L4": "L4-2.1.1.3",
+            "primary": "L4-2.1.1.3",
+            "secondary": "L4-2.2.1.1",
+            "decisiveStep": "Using the circle centered at the chair through Bogeom and Seojun, equal chord/central-angle geometry gives the 40° boundary; larger angle is closer and smaller angle farther.",
+            "reason": "The item uses center-distance classification of points relative to a circle and the inscribed-angle relation shown in the diagram.",
+            "difficulty": "MEDIUM",
+            "status": "TAGGED",
+            "HOLD": false,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": false,
+              "type": null,
+              "note": null
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_002.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_002.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#9",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_002_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.2",
+      "L4Key": "L4-2.2.2.2",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-ac341dab171e-bbb2c5fd",
+        "judge": "dots",
+        "rationale": "중심각 80도의 현을 보는 기준 원주각 40도와 42도·38도를 비교하여 원 위·안·밖을 판정하면 ①④이다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "10fabe0291525f7985010b45717dcb7955c21ee0cbe6c4116910affac2025f84",
+        "judgedContentFingerprint": "b9551029a449dc0e900e840f42c6200f457b7937c0c9a6a5f9e73afb4d23adb0",
+        "rowBinding": "content",
+        "textBindingFingerprint": "2e4f89653165af01a597a6a82de0ef2ddcd4ab676cdbbd1eda5b543237e6ee04",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-ac341dab171e-bbb2c5fd.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "level": "상",
+      "primaryMethod": "의자를 중심으로 두 학생을 지나는 원의 기준 원주각40을 정하고, 같은 현을 보는40·42·38의 비교로 원 위·안·밖을 판단하여 의자까지 거리를 비교한다.",
+      "decisiveStep": "의자를 중심으로 두 학생을 지나는 원의 기준 원주각40을 정하고, 같은 현을 보는40·42·38의 비교로 원 위·안·밖을 판단하여 의자까지 거리를 비교한다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-936677bd380ed2ca-684ea0d80eb7d1d8d7744dcd.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#9",
+      "approvedSourceFingerprint": "cec972e3ad57eacba888c5cddea720a4bdbe541fdb9bd00ae11b8b127d90a310",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_9393d2663b3122a4b0015a8c7f4b1341f15eee90d3c5b3e31ce114c15393e5f2",
@@ -156991,45 +157824,185 @@
       "sourceOrdinal": 19,
       "sourceQuestionNo": "19",
       "sourceFingerprint": "9939e824c29232cedc4ff16ab3e21c4e0ba1531671932bf7a912f0332962996b",
-      "rawQuestionHash": "1bcd6009e058db00f0edb11672d7e02d0078edfff1f260719eac4f9674931cfb",
-      "approvedSourceFingerprint": "9939e824c29232cedc4ff16ab3e21c4e0ba1531671932bf7a912f0332962996b",
-      "curriculumKey": "2015",
-      "courseKey": "중3 수학",
+      "contentFingerprint": "d71cab8ef014efd46d2f0fecb3b749e19df60597d80229f66d276cb0aa062610",
       "standardCourse": "중3 수학",
       "standardUnitKey": "M3-06",
       "standardUnit": "원의 성질",
       "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
       "subUnit": "원주각",
+      "conceptClusterKey": "CIRCLE_INSCRIBED_ANGLE",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
+      "difficultyBucket": 2,
+      "tagConfidence": "medium",
+      "tagStatus": "approved_semantic_review",
+      "metadataStatus": "approved_direct_canonical_tagging_2H",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-e02ac097d7b53d94-4078bfcabbe646949ea670fd",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1Key": "2015-M3-06-CIRCLE_PROPERTIES",
       "L1": "원의 성질",
       "L2": "원주각",
       "L3": "원주각·중심각과 원의 각 관계",
-      "L4": null,
-      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-      "templateKey": null,
+      "L4": "공원점 판별",
+      "secondaryConceptKeys": [],
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
+      "legacyLevel": "하",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "legacyStandardUnitKey": "M3-06",
+      "legacyStandardUnit": "원의 성질",
+      "legacySubUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
+      "legacySubUnit": "원주각",
+      "reviewStatus": "reviewed_pass",
+      "firstPassEvidence": {
+        "method": "DIRECT_CANONICAL_TAGGING_V1.2",
+        "decisiveSolutionStep": "외각 120°를 내각 60°로 바꾸고 60°+110°가 180°가 아님을 확인한다.",
+        "primaryConcept": "네 점이 한 원 위에 있을 조건",
+        "primaryConceptReason": "맞은각의 합이 180°인지 계산해 사각형의 원주성을 판정한다.",
+        "rejectedAlternativeConcepts": [
+          "내접사각형의 각: 개별 각을 구하는 문제가 아니라 내접 여부 조건을 판정한다."
+        ],
+        "difficultyReason": "외각 변환과 맞은각 합 비교를 직접 적용한다.",
+        "finalMotherAdjudication": "A/B path는 일치했다.",
+        "evidenceSource": "Frozen A/B packets plus AB_DIFF plus Mother source content/choices/answer/solution adjudication"
+      },
+      "independentRecheck": {
+        "questionUid": "qid_v1_e02ac097d7b53d941b75261ebcfc2059c66b87ae008d70887d543c07c0bfb794",
+        "sourceArchiveFile": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js",
+        "sourceOrdinal": 19,
+        "sourceFingerprint": "9939e824c29232cedc4ff16ab3e21c4e0ba1531671932bf7a912f0332962996b",
+        "independentMethod": "B_DIRECT_CANONICAL_TAGGING_V1.1",
+        "finalPath": {
+          "L1": "L1-2",
+          "L2": "L2-2.2",
+          "L3": "L3-2.2.2",
+          "L4": "L4-2.2.2.2"
+        },
+        "status": "",
+        "hold": false,
+        "holdReason": "",
+        "foundationDefectCandidate": false,
+        "foundationDefectReason": "",
+        "sourceDefectCandidate": false,
+        "sourceDefectReason": "",
+        "reason": "",
+        "evidence": {
+          "independentDecision": {
+            "L1": "L1-2",
+            "L2": "L2-2.2",
+            "L3": "L3-2.2.2",
+            "L4": "L4-2.2.2.2",
+            "primary": "L4-2.2.2.2",
+            "secondary": "L4-2.2.2.1",
+            "decisiveStep": "The 120° exterior angle gives a 60° interior angle; its opposite angle 110° makes 170°, not 180°.",
+            "reason": "This is the converse condition for four points to lie on one circle, tested by opposite-angle sum.",
+            "difficulty": "EASY",
+            "status": "TAGGED",
+            "HOLD": false,
+            "foundation": "FOUNDATION",
+            "sourceDefect": {
+              "present": false,
+              "type": null,
+              "note": null
+            }
+          }
+        },
+        "reviewedBy": "B_INDEPENDENT_REVIEWER"
+      },
+      "reviewEvidence": {
+        "directTaggingA": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/A_DIRECT_2H_BATCH_003.json",
+        "independentReviewB": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/B_DIRECT_2H_BATCH_003.json",
+        "fullDiff": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_003_AB_DIFF.json",
+        "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#19",
+        "motherFinal": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_003_MOTHER_FINAL.json",
+        "motherDecision": "archive/_generated/intelligence/phase1/middle3-foundation/direct-canonical-tagging/2H/M3_DIRECT_2H_BATCH_003_MOTHER_FINAL.json",
+        "representationRole": "visual/graph/table/solid was inspected as evidence/context; primary follows decisive strategy"
+      },
+      "conflictStatus": "NONE",
+      "sourceDefectCandidate": false,
+      "sourceDefectReason": "",
+      "foundationDefectCandidate": false,
+      "foundationDefectReason": "",
+      "hold": false,
+      "holdReason": "",
+      "L2Key": "L2-2.2",
+      "L3Key": "L3-2.2.2",
+      "L4Key": "L4-2.2.2.2",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-ac341dab171e-bbb2c5fd",
+        "judge": "dots",
+        "rationale": "120도 외각에 인접한 내각은 60도이고 맞은각 110도와의 합이 170도이므로 원에 내접하지 않는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "row"
+        },
+        "judgedSourceFingerprint": "a901814fbed18773588f638d51c7636aa1d38e3b93854fda9301a2077fe97240",
+        "judgedContentFingerprint": "bb7fd6f93a88f5f8c4936ec5fc055cc48af07e816160b62915a1fcb67c2da47b",
+        "rowBinding": "content",
+        "textBindingFingerprint": "b02792fcabbb88930a7e00c0f2bf7a4863dd68af8570a0056dace37391f1503a",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-ac341dab171e-bbb2c5fd.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+          "templateKey": null,
+          "matchesRegistered": true
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
       "crossConceptKeys": [],
       "conditionKeys": [],
       "integrationPattern": "NONE",
-      "contentHash": "f14ed73a550e470dfc238b2a361b939a40fa9531864beffef2b3a45a5bcef68d",
-      "solutionHash": "b5e577a5f123e072f646b9eb30380d186b507cd5c5a17ccca354affe8c03ddec",
-      "inputBundleSha": "13804fcd7777b6f5cdbe19212cfda7a3dc9f8943a8faf2c591da6b2cee67d683",
-      "difficultyBucket": 2,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "하",
-      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "EXPLICIT_HOLD",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "EXPLICIT_L4_HOLD",
-      "metaFoundationStatus": "EXPLICIT_L4_HOLD",
+      "level": "하",
+      "primaryMethod": "외각120을 내각60으로 먼저 바꾸고 맞은편110과의 합170을 내접사각형의 필요충분조건180과 비교해 부정한다.",
+      "decisiveStep": "외각120을 내각60으로 먼저 바꾸고 맞은편110과의 합170을 내접사각형의 필요충분조건180과 비교해 부정한다.",
+      "curriculum": "2015",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.22",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-e02ac097d7b53d94-4078bfcabbe646949ea670fd.json"
+      ],
+      "sourceIdentity": "original/middle/m3/2final/22_신흥중_2학기_기말_중3_기출.js#19",
+      "approvedSourceFingerprint": "9939e824c29232cedc4ff16ab3e21c4e0ba1531671932bf7a912f0332962996b",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_e03211990134a6a606e7ccc8672a7ec22492f83d57302ecf2fbd7a8417c935b1",
@@ -181577,7 +182550,7 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_CENTER_ARC",
-        "count": 139,
+        "count": 137,
         "questionUids": [
           "qid_v1_006d3d7fb3c9f11a0355c15b8df9cc7ec43e9de53da5b4e7d3171318ff7e23d3",
           "qid_v1_02a8034a6446d344cb807f0356c50649882fb9072f172edfef356f204051afe9",
@@ -181585,7 +182558,6 @@
           "qid_v1_07815895182638dfa3e329c3ebe2333b2511095ee575a57713c1bd8707233e5b",
           "qid_v1_090af926ad3f0e702e9566676254215eabb5399cfd92e836297ce843e6358125",
           "qid_v1_0cb0d4f62192cfffeb6424fb88d334787efd59e09cf240c355eef578bd56608c",
-          "qid_v1_1011cf7e8758501ddb962a191efff932dba614d6b22343d53c6614340b2b8fad",
           "qid_v1_1205ec2ac451563ef436e2d4592ecff22c8a6f06e414c9f6a0a5cc6b0ae368b5",
           "qid_v1_1759b05445718f5745132a58d24caf224d97f8993022d3d2e8e5dd3d11fc195c",
           "qid_v1_18451bd8d0c298bf6ca793381325a28775949ebe4ff8b13c2bbdda285f11c9df",
@@ -181659,7 +182631,6 @@
           "qid_v1_8b3ba081229a4f8e3b262e613c43eee510617889dcc95a1750e27ee5dbd3e776",
           "qid_v1_8f27d47d8305971c3d1596a9015fa4d05ba5f748b10fd551287edf27abfae16a",
           "qid_v1_915bf6c2a9a517989ed8ed6f65475f21832ace7b5f3cd67fbddaa51fdd6f26f4",
-          "qid_v1_936677bd380ed2ca24ecd556a5e559142af276bc12d4c0f3341037d20763276f",
           "qid_v1_93a506ad0764c3484fa97625d5a9527e3b1331b28d101231f45b3b52e87884a7",
           "qid_v1_95b89815943e0cfb15a48cc39619b33d9cc401d385356aa66c3913e1be3960d7",
           "qid_v1_96c47f417fecaa6c8dd2165f96c32c5208c1319237839848bac447a49c5c1404",
@@ -181722,7 +182693,7 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_COMPOSITE",
-        "count": 202,
+        "count": 201,
         "questionUids": [
           "qid_v1_01e3f21b12c6dfa74eee7b24f636c685530494daf70a329374d8642d76a3f4b2",
           "qid_v1_0583e4498c7b8f091dd890bccedb102d44c29b2acb3041dcd9c1a585fad27410",
@@ -181785,7 +182756,6 @@
           "qid_v1_5515758ff6b36c89650b639970d81feb944368de7b818f08ff685ae53a412e6e",
           "qid_v1_55930b3d0fc2a8cce684c54cc2471649b40dbba7fff48e8cc721e86f82290d41",
           "qid_v1_57101b2335ebda70b1b79a8669c2314bc9e81c658ee530504fff27709293616f",
-          "qid_v1_58a457cbc042ae541d3a685fd5e5f61e7ebd41f43027a2b00a53aea7554e521c",
           "qid_v1_5b1444cc0b785da127ad7a36425fcb92423bae6d4c3022cca0378d56ef52d4b6",
           "qid_v1_5c0d95950aafb5d1bacdbb9dff3885189858bb8080b4445d08c77634f4dab33a",
           "qid_v1_5c17c3b717e10f6e5782d619b477e3eaeefbb7ef3c33274bd7a2fab9c70b70f8",
@@ -181971,22 +182941,25 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_RELATIONS_CONCYCLIC",
-        "count": 7,
+        "count": 9,
         "questionUids": [
+          "qid_v1_1011cf7e8758501ddb962a191efff932dba614d6b22343d53c6614340b2b8fad",
           "qid_v1_387ffe604b7ef71f88f4edb5c177f7f5e30a163b91ec8bead9cb236a58d55100",
           "qid_v1_4fcc3e6c6d4cfc76de09b72cc95b796b368de563a6cc82aac81f56c5147b421b",
           "qid_v1_522aad4369ca7f25ac37dbc4cc3784efadda3b57f3b3aac880f3e20f7c36ceba",
           "qid_v1_994aa6d9fb8836b3eed9e80fc40d60a958edd1e69bf1ddeb466afce19eafe5ab",
           "qid_v1_b1be8d6f7368365dc3c28bb8adcee35f9da0417245a20f6aed01295e4971616e",
           "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd",
-          "qid_v1_df5b7b296527adb4e3bd517d03989557172eb09d7f3769e228799f7cce76b6f4"
+          "qid_v1_df5b7b296527adb4e3bd517d03989557172eb09d7f3769e228799f7cce76b6f4",
+          "qid_v1_e02ac097d7b53d941b75261ebcfc2059c66b87ae008d70887d543c07c0bfb794"
         ]
       },
       {
         "key": "TPL_CIRCLE_ANGLE_RELATIONS_POSITION",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_195e1ea3b2f697df53d577a8a8228b73dce5d4ccc8d3b20a59f1b7132059ee9e"
+          "qid_v1_195e1ea3b2f697df53d577a8a8228b73dce5d4ccc8d3b20a59f1b7132059ee9e",
+          "qid_v1_936677bd380ed2ca24ecd556a5e559142af276bc12d4c0f3341037d20763276f"
         ]
       },
       {
@@ -182222,7 +183195,7 @@
       },
       {
         "key": "TPL_CIRCLE_INSCRIBED_QUADRILATERAL_OPPOSITE_ANGLES",
-        "count": 16,
+        "count": 17,
         "questionUids": [
           "qid_v1_030995e4e5c34247c15d823791a8556e11b78383747b9f931339df59da8e3a2e",
           "qid_v1_0430988209c4f7a787578ebd9df16720668fe9ef3184793dcf4c5dc8ada070b6",
@@ -182232,6 +183205,7 @@
           "qid_v1_1c1c8ab990d5b4c5935d17b0acd0426564b75cd37bd1039b6a74ff81fae8d5d3",
           "qid_v1_26ba5f84c88b65529515252ee9a59dea9045f235aa88303f93ef47b8c8808074",
           "qid_v1_48121a479b8ac25de218169140e30a5093896e25bc23864452900ce68b627928",
+          "qid_v1_58a457cbc042ae541d3a685fd5e5f61e7ebd41f43027a2b00a53aea7554e521c",
           "qid_v1_6e535d36b41f0c3b2d486cc07d974d23d224c5c5fabcf62a4924ca1d3f07a6b4",
           "qid_v1_7d058d46a920a523d6488dd232f2444392bacee3732564947f92d84e3e2e0731",
           "qid_v1_7fc1a6b28a0fb5e76a1354aeb2d48b574c98ae8aa0369ea6106f35550b347187",
@@ -184308,7 +185282,7 @@
       },
       {
         "key": "CC_INSCRIBED_ANGLE",
-        "count": 21,
+        "count": 19,
         "questionUids": [
           "qid_v1_0704335d6e4bedb837a893f8f28eac2587963888307021abc83e61407b889051",
           "qid_v1_0aef5c619ecaca39ef3db1c007a6fcc085d4b7dfa4a6bedd7a8750bb3233a00a",
@@ -184322,8 +185296,6 @@
           "qid_v1_60bbe428780c7a29cbb9d7eadaca8c51c14947e59328186e74c10641f7bf8ea5",
           "qid_v1_6b509eb334676e6b51cf3b30c6ec7f8c4aab0580fb43d0e8849dd38ba3b57d84",
           "qid_v1_73bb5ce851767f1e8a79140ef29e341c9c4927f0077ddc41c340ab50eaf0cb3e",
-          "qid_v1_88df42bfe42ca3ea7e4f82e7fe256ccb0d4c29c35fe44b81614db1798903f203",
-          "qid_v1_936677bd380ed2ca24ecd556a5e559142af276bc12d4c0f3341037d20763276f",
           "qid_v1_9eeb5a417b5cdd693660a54075fec02f0fb81af070b2fe2220a10ba2086cedad",
           "qid_v1_aee304e0166d9a224cdc5ef0dc11e2316d54980a37c266926ece2dff25828c32",
           "qid_v1_c9e1e19597544e112520ced20fc4dad420d66cc6dfa4c7e11fd97d75b33fc485",
@@ -184699,8 +185671,9 @@
       },
       {
         "key": "CC_POLYGON_INTERIOR_ANGLE_SUM",
-        "count": 1,
+        "count": 2,
         "questionUids": [
+          "qid_v1_40aa1327b3aeda600f2226057de38a1988b8382da15cd58d43abc7bfbdd79310",
           "qid_v1_c3d8ee3d1d81990cc34f0f52591b34a90ac32a2e7525010ad2a5a8ab818e53e8"
         ]
       },
@@ -185542,12 +186515,13 @@
       },
       {
         "key": "CC_TRIANGLE_ANGLE_SUM",
-        "count": 99,
+        "count": 101,
         "questionUids": [
           "qid_v1_0477f77be60aa4825018e5cb1315b0e5b0d282dceb154cfd1f0f3e95a72d1530",
           "qid_v1_05cdc371949f1210d05a6bacc81251ff1c0f6f72a271bb046c86b2a899acd0c9",
           "qid_v1_05e6edfa6a0170fbcc06329f25bb82927039a99a1902afa71d8cd792aea1c3ef",
           "qid_v1_0c96d768aacaee8c4b1b0d4053909d4267fd30875f566520e7e0dfcf6c638a60",
+          "qid_v1_1011cf7e8758501ddb962a191efff932dba614d6b22343d53c6614340b2b8fad",
           "qid_v1_13afd5159714239a98a9f6bdc5bce1e4b63a25f48e550a120ff1181c4ba440e6",
           "qid_v1_1aaa56aedf38eb0e78a60aed8bf950e1bd29fdc0abb0f74b67133ebbd851c2d0",
           "qid_v1_1ab115f9959ad3ef912912757e7dcecc9577859286f1138f4780dd042adbd915",
@@ -185571,6 +186545,7 @@
           "qid_v1_5515758ff6b36c89650b639970d81feb944368de7b818f08ff685ae53a412e6e",
           "qid_v1_57101b2335ebda70b1b79a8669c2314bc9e81c658ee530504fff27709293616f",
           "qid_v1_5892cc4641db153fac680e4c2c44ff66e1c4e80e97c7a543a05df6011234f751",
+          "qid_v1_58a457cbc042ae541d3a685fd5e5f61e7ebd41f43027a2b00a53aea7554e521c",
           "qid_v1_5b5b90743fb6bec35ef5986475b04e9a14a689b472da9757ccfa92732b4678c0",
           "qid_v1_5bdc4d0129e02a8890b2a46c19b224912e1646ae36cdd9d19df4fbe8ad2a6f76",
           "qid_v1_5cca5a262e77d249758f266c7108cbeedd908035c9aa6e7cbd066ab14cdda7b3",
