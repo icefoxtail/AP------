@@ -146,6 +146,26 @@ jobs:
           fi
           node tools/ci/archive-registration-writer.mjs --check --work-dir "$WRITER_WORK_DIR/persisted"
           printf 'registered_main_sha=%s\n' "$REGISTERED_MAIN_SHA" >> "$GITHUB_STEP_SUMMARY"
+      # Keep the approved M1 chain separate from the ordinary digest.
+      # The previous step read the persisted UID receipts, including their source hashes.
+      - name: Continue the verified M1 selection only
+        if: steps.registered.outcome == 'success' && steps.registered.outputs.publishable == 'true' && steps.persist.outputs.result == 'PUSHED' && env.ARCHIVE_M1_BATCH != '' && env.ARCHIVE_CONTINUE_FROM == ''
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$ARCHIVE_M1_BATCH" =~ ^[1-8]$ && "$REGISTERED_MAIN_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$ARCHIVE_M1_BATCH" != 8 ]] || exit 0
+          tip="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          [[ "$tip" == "$REGISTERED_MAIN_SHA" ]] || exit 0
+          next=$((ARCHIVE_M1_BATCH + 1))
+          result="$(ARCHIVE_M1_BATCH="$next" node tools/ci/archive-release/m1-published.mjs inspect)"
+          [[ "$result" != M1_ALREADY_REGISTERED ]] || exit 0
+          [[ "$result" == M1_PENDING ]]
+          gh workflow run archive-main-auto-meta.yml --ref main -f "m1_batch=$next"
+          echo "Queued verified M1 successor $next of 8" >> "$GITHUB_STEP_SUMMARY"
       # The continuation is a wake-up. The receiver rechecks the target under the lock.
       - name: Continue unattempted metadata after verified persistence
         id: continued
