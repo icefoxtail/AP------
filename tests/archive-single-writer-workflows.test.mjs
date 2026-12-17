@@ -614,3 +614,26 @@ test('PR validation and main diagnostics have disjoint triggers before queue adm
   assert.match(assistant, /diagnose:\n.*\n    concurrency:\n      group: archive-registration-assistant-main\n      queue: max/);
   assert.match(assistant, /conclusion != 'skipped'.*event != 'pull_request'/);
 });
+
+test('only a saved and verified M1 batch schedules the next fixed slice and stops at eight', t => {
+  const f = fixture(t);
+  const block = step(job(writer,'register'), /name: Continue the verified M1 selection only/);
+  assert.match(block,/steps\.registered\.outcome == 'success'.*publishable == 'true'.*result == 'PUSHED'.*ARCHIVE_M1_BATCH != ''.*ARCHIVE_CONTINUE_FROM == ''/);
+  const script = [
+    'git() { echo "$REMOTE"; }',
+    'node() { [[ "$2" == inspect && "$ARCHIVE_M1_BATCH" == "$EXPECTED" ]] && echo "$RESULT"; }',
+    'gh() { echo "$*" >> "$COMMAND_TRACE"; }', shell(block)
+  ].join('\n');
+  const sha = 'a'.repeat(40);
+  for (const [n,remote,result,ok,queue] of [
+    ['1',sha,'M1_PENDING',true,true], ['7',sha,'M1_PENDING',true,true],
+    ['7',sha,'M1_ALREADY_REGISTERED',true,false], ['7','b'.repeat(40),'M1_PENDING',true,false],
+    ['8',sha,'M1_PENDING',true,false], ['7',sha,'UNKNOWN',false,false],
+    ['9',sha,'M1_PENDING',false,false], ['',sha,'M1_PENDING',false,false],
+  ]) {
+    f.put('command-trace','');
+    const run=f.run(script,{REGISTERED_MAIN_SHA:sha,REMOTE:remote,ARCHIVE_M1_BATCH:n,EXPECTED:String(Number(n)+1),RESULT:result});
+    assert.equal(run.status===0,ok,run.stderr);
+    assert.equal(f.read('command-trace').trim(),queue?'workflow run archive-main-auto-meta.yml --ref main -f m1_batch='+(Number(n)+1):'');
+  }
+});
