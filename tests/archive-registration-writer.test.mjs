@@ -1441,3 +1441,16 @@ test('shared DB input tracks only the normalized enrollment selection in auto co
   settings.explicitQuestionUidEnrollments = [a, b];
   assert.deepEqual(shared().parameters.explicitQuestionUidEnrollments, [a, b]);
 });
+
+test('a scoped M1 pass runs even on warm inputs and refuses to persist a failed semantic lane',async t=>{
+  const f=fixture(t);
+  await f.seedRegistered();
+  const env={ARCHIVE_M1_BATCH:'1',ARCHIVE_REGISTRATION_MODE:'digest'};
+  await assert.rejects(prepareRegistration({...f.options,env,execute:async args=>{
+    if(args.lane.id==='semantic') {
+      assert.equal(args.env.ARCHIVE_M1_BATCH,'1');
+      throw Error('SCOPED_FIXTURE_FAILURE');
+    }
+    return f.execute(args);
+  }}),/M1_BATCH_NOT_VERIFIED:SCOPED_FIXTURE_FAILURE/);
+});

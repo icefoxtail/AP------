@@ -62,7 +62,10 @@ node archive/tools/meta-foundation/materialize-meta-v2-payloads.mjs --write > "$
 # A bounded parent request is tied to the registry edition it reviewed. If main has since advanced,
 # record that exact request as OPEN and let ordinary semantic registration continue from current inputs.
 # A changed source or evidence opens the authenticated request that depends on it.
-if [[ "$retry_requested" == true ]]; then
+if [[ -n "${ARCHIVE_M1_BATCH:-}" ]]; then
+  [[ "$ARCHIVE_M1_BATCH" =~ ^[1-8]$ && "${ARCHIVE_REGISTRATION_MODE:-}" == digest && ${#retry_args[@]} == 0 ]] || exit 1
+  # Leave unrelated automatic parent retry candidates for their ordinary pass.
+elif [[ "$retry_requested" == true ]]; then
   if node --input-type=module - "$retry_candidates" "${ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:-}" "${ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:-}" "$work/canonical-parent-open.json" "$work/canonical-parent-selection.json" <<'JS'
 import fs from 'node:fs';
 import { inspectCanonicalParentRetry, loadCanonicalParentRetry } from './archive/tools/meta-foundation/canonical-parent-retry.mjs';
@@ -150,7 +153,9 @@ else
 fi
 stage auto-register-write
 rm -f "$report"
-if node archive/tools/meta-foundation/auto-register-merged-source.mjs --write --report "$report" "${retry_args[@]}"; then
+if [[ -n "${ARCHIVE_M1_BATCH:-}" ]]; then
+  node tools/ci/archive-release/m1-published.mjs stage "$report"
+elif node archive/tools/meta-foundation/auto-register-merged-source.mjs --write --report "$report" "${retry_args[@]}"; then
   :
 else
   write_rc=$?

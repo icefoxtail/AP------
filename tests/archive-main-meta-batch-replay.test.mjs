@@ -383,3 +383,17 @@ test('a pending entry with unexpected values never stops registration or the oth
   assert.equal(broken.schemaVersion,'archive-main-merge-meta-instrumentation-v1');assert.ok(broken.error.startsWith('boom'));assert.ok(broken.error.length<=160);
   assert.deepEqual(safeInstrumentation(()=>({ok:1})),{ok:1});
 });
+
+test('published M1 selection never accepts out-of-range batches, missing or unrelated UIDs', async () => {
+  const {m1Batch,checkM1Report}=await import('../tools/ci/archive-release/m1-published.mjs');
+  for(const bad of ['0','9','01','',1,'1\n','../','1;echo']) assert.throws(()=>m1Batch('.',bad),/M1_BATCH_NUMBER/);
+  const target={questionUid:'uid1',sourceArchiveFile:'file.js',sourceOrdinal:1,sourceSha256:'abc'};
+  const job={targets:[target],scope:'bound'};
+  const report={publicationScope:'bound',targetCount:1,applied:1,studentFilesChanged:0,unrelatedMetadataChanged:0,
+    sourceHashes:{'archive/exams/file.js':'abc'},results:[{...target,status:'APPLY'}]};
+  checkM1Report(job,report);
+  for(const changes of [{publicationScope:'other'},{applied:0},{studentFilesChanged:1},{unrelatedMetadataChanged:1},
+    {results:[]},{results:[...report.results,...report.results]},{sourceHashes:{}},
+    {results:[{...target,status:'SUPPLEMENT_PENDING'}]},{results:[{...target,status:'APPLY',questionUid:'other'}]}])
+    assert.throws(()=>checkM1Report(job,{...report,...changes}),/M1_/);
+});
