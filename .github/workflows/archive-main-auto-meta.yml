@@ -41,6 +41,9 @@ jobs:
       # Retain the former reviewed/AutoMeta lock while retiring their other entrypoints.
       group: archive-reviewed-exam-meta-register-main
       cancel-in-progress: false
+      # Admit pending requests in order without replacing a waiting numbered
+      # batch with an automatic continuation. Only one writer may run at once.
+      queue: max
     steps:
       - name: Initialize runner evidence paths
         run: |
@@ -116,7 +119,7 @@ jobs:
             --remote origin --branch main --max-attempts 4 \
             --summary-file "$GITHUB_STEP_SUMMARY" --label 'single Archive registration writer'
       # HANDED_OVER and RETRY_EXHAUSTED mean nothing was pushed. Queue one digest recovery run;
-      # the workflow concurrency group keeps only the latest waiter and it re-reads main when started.
+      # the same writer lock serializes it and it re-reads main when started.
       - name: Queue another registration run when nothing could be pushed
         if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && env.ARCHIVE_CONTINUE_FROM == '' && contains(fromJSON('["HANDED_OVER","RETRY_EXHAUSTED"]'), steps.persist.outputs.result)
         timeout-minutes: 5

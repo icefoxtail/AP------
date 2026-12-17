@@ -106,6 +106,10 @@ test('only the serialized post-publication writer persists shared outputs, using
   assert.doesNotMatch(writer, /^  push:\n/m, 'main source pushes publish through Pages before starting this writer');
   assert.match(register, /permissions:\n      contents: write\n      actions: write/);
   assert.match(register, /group: archive-reviewed-exam-meta-register-main\n      cancel-in-progress: false/);
+  const lock = register.split('    concurrency:\n')[1].split('    steps:')[0];
+  assert.match(lock, /^      queue: max$/m, 'automatic continuations must not replace a waiting scoped registration');
+  assert.equal((lock.match(/^      group:/gm) || []).length, 1, 'all registration modes share one lock');
+  assert.doesNotMatch(pages, /queue: max/, 'do not accumulate costly Pages transfers');
   assert.equal((register.match(/node tools\/ci\/git-push-derived-with-retry\.mjs/g) || []).length, 1, 'one registration transaction is persisted');
   assert.doesNotMatch(register, /prepare_required|persist_required|publish_required|--required-only/);
   assert.match(register, /--paths-file "\$WRITER_WORK_DIR\/commit\.paths"/);
