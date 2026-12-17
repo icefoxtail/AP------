@@ -5,7 +5,7 @@
   "packVersion": "1.0.13",
   "runtimeVersion": "MIDDLE3@1.0.13/reviewed-exam-v2",
   "counts": {
-    "records": 479
+    "records": 485
   },
   "records": [
     {
@@ -3904,7 +3904,7 @@
         "template": "approved_direct_judgment",
         "difficulty": "source_unreviewed"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-13e73273089448f0-3649433f7a7344bad450c01a",
+      "metadataRevision": "archive-main-merge-meta-v1:main-13e73273089448f0-d06d705f206537ae5a9c496c",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
@@ -3965,7 +3965,8 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-13e73273089448f0-3649433f7a7344bad450c01a.json"
+        ".archive-meta-register/auto/receipts/main-13e73273089448f0-3649433f7a7344bad450c01a.json",
+        ".archive-meta-register/auto/receipts/main-13e73273089448f0-d06d705f206537ae5a9c496c.json"
       ],
       "sourceIdentity": "original/middle/m3/1final/21_연향중_1학기_기말_중3_기출c.js#21",
       "approvedSourceFingerprint": "bf0bb4e653ed43151368c010d6f9c3aeeefbd5eaab9a8ec708a01013212d2b3e",
@@ -13835,6 +13836,108 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_4c3ac0d21867346b38571ee508a0dab40f55b66e2ff0fdde2b21a4b893e7acf9",
+      "sourceArchiveFile": "original/middle/m3/1final/21_신흥중_1학기_기말_중3_기출.js",
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "sourceFingerprint": "dd2b1d1624a77c0f93097c5320b2695af5cf1d51c8c939f3e755b3d4ff69e5c4",
+      "contentFingerprint": "ee5715178a67ddc9ed334330505408a79a1af29eaca8d479dbca4468799972b9",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-04",
+      "standardUnit": "이차함수",
+      "subUnitKey": "M3-04-QUADRATIC_FUNCTION_GRAPH",
+      "subUnit": "이차함수의 그래프",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M3_QUADRATIC_FUNCTION_VERTEX_FORM",
+      "templateKey": "TPL_M3_VERTEX_FORM_VERTEX_LOCUS",
+      "crossConceptKeys": [
+        "CC_LINE_EQUATION"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-4c3ac0d21867346b-dd2ad51182943729a2a160a7",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-e97f4f8678a0-9d445b89",
+        "judge": "dots",
+        "rationale": "꼭짓점 (2,2a)를 직선에 대입한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "dd2b1d1624a77c0f93097c5320b2695af5cf1d51c8c939f3e755b3d4ff69e5c4",
+        "judgedContentFingerprint": "ee5715178a67ddc9ed334330505408a79a1af29eaca8d479dbca4468799972b9",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "1503f8c10b66de1b3fea7176121372332efdb156edc2fedee78234e30aaf92db",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-e97f4f8678a0-9d445b89.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "rpmPrimaryId": "M3-RPM-050",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "이차함수",
+      "L2": "이차함수 y=ax²+bx+c의 그래프",
+      "L3": "꼭짓점·일반형 상호 변환으로 식 결정",
+      "L4": "꼭짓점 조건",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE3",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4c3ac0d21867346b-dd2ad51182943729a2a160a7.json"
+      ],
+      "sourceIdentity": "original/middle/m3/1final/21_신흥중_1학기_기말_중3_기출.js#15",
+      "approvedSourceFingerprint": "dd2b1d1624a77c0f93097c5320b2695af5cf1d51c8c939f3e755b3d4ff69e5c4",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_4cf2fcf3e899b2f2ae0ce55a338be92d5a436ee52a6c0c016411275fe1f62509",
       "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
       "sourceOrdinal": 23,
@@ -14696,7 +14799,7 @@
         "template": "approved_direct_judgment",
         "difficulty": "source_unreviewed"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-4f63c0ae02328c8b-67dfe0b119ab4f07ee0ab24f",
+      "metadataRevision": "archive-main-merge-meta-v1:main-4f63c0ae02328c8b-82f0fdb47cd718a0853d5186",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
@@ -14757,7 +14860,8 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-4f63c0ae02328c8b-67dfe0b119ab4f07ee0ab24f.json"
+        ".archive-meta-register/auto/receipts/main-4f63c0ae02328c8b-67dfe0b119ab4f07ee0ab24f.json",
+        ".archive-meta-register/auto/receipts/main-4f63c0ae02328c8b-82f0fdb47cd718a0853d5186.json"
       ],
       "sourceIdentity": "original/middle/m3/1final/21_금당중_1학기_기말_중3_기출c.js#13",
       "approvedSourceFingerprint": "489ba6bdd1b64180c3022d2c1abfc58d77edc431a09ae78aef639b285da3ba92",
@@ -23274,7 +23378,7 @@
         "template": "approved_direct_judgment",
         "difficulty": "source_unreviewed"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-8125ebfec3a0e4c3-d11f55bfd6e1380583e4d1dd",
+      "metadataRevision": "archive-main-merge-meta-v1:main-8125ebfec3a0e4c3-28183a71a360eb5d1977d039",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
@@ -23335,7 +23439,8 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-8125ebfec3a0e4c3-d11f55bfd6e1380583e4d1dd.json"
+        ".archive-meta-register/auto/receipts/main-8125ebfec3a0e4c3-d11f55bfd6e1380583e4d1dd.json",
+        ".archive-meta-register/auto/receipts/main-8125ebfec3a0e4c3-28183a71a360eb5d1977d039.json"
       ],
       "sourceIdentity": "original/middle/m3/1final/21_금당중_1학기_기말_중3_기출c.js#16",
       "approvedSourceFingerprint": "53b71cfb6c524da4a2d202da08fa982f6bc5f77788d4a91532cb85741768fc7b",
@@ -23740,6 +23845,107 @@
       ],
       "sourceIdentity": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.js#9",
       "approvedSourceFingerprint": "d92266592c6f9f61f7be5472bd1c3176a623c4f93916fb80b81ffd0d955b542a",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_83a71031da447218255417d0d0b9f498c1207e98da084ca1018d8eb797c85598",
+      "sourceArchiveFile": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "dd4674887f985e2bcf1cf4d74bfd3b77dd59e4815b7a7ceec68c1df10fa5885f",
+      "contentFingerprint": "bce265a4739172d71c56359db621c57e84f738d6172c0bada9ab512554d81bdd",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-02",
+      "standardUnit": "다항식의 곱셈과 인수분해",
+      "subUnitKey": "M3-02-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
+      "templateKey": "TPL_M3_FACTORIZATION_INTEGER_CONSTRAINT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-83a71031da447218-8a08004413c86b60b9a4c7c4",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5990157fd2e5-1fa750b4",
+        "judge": "dots",
+        "rationale": "ab=-12인 정수 인수쌍을 나열해 가능한 a+b를 확인한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "dd4674887f985e2bcf1cf4d74bfd3b77dd59e4815b7a7ceec68c1df10fa5885f",
+        "judgedContentFingerprint": "bce265a4739172d71c56359db621c57e84f738d6172c0bada9ab512554d81bdd",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "94c9295a9cbb7e35062dbb2013934d043d0a8ebe74825f18212443598d27a54e",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5990157fd2e5-1fa750b4.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B23",
+      "level": "중",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "다항식의 곱셈과 인수분해",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해와 활용",
+      "L4": "정수 인수쌍",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE3",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-83a71031da447218-8a08004413c86b60b9a4c7c4.json"
+      ],
+      "sourceIdentity": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js#4",
+      "approvedSourceFingerprint": "dd4674887f985e2bcf1cf4d74bfd3b77dd59e4815b7a7ceec68c1df10fa5885f",
+      "legacyLevel": "중",
       "runtimeSelectable": true
     },
     {
@@ -28443,7 +28649,7 @@
         "template": "approved_direct_judgment",
         "difficulty": "source_unreviewed"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-a091e2221b72f1a8-4285d4d113251c65b3b9843f",
+      "metadataRevision": "archive-main-merge-meta-v1:main-a091e2221b72f1a8-c5efbf4c09799ca9b7cc1dd5",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
@@ -28504,7 +28710,8 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-a091e2221b72f1a8-4285d4d113251c65b3b9843f.json"
+        ".archive-meta-register/auto/receipts/main-a091e2221b72f1a8-4285d4d113251c65b3b9843f.json",
+        ".archive-meta-register/auto/receipts/main-a091e2221b72f1a8-c5efbf4c09799ca9b7cc1dd5.json"
       ],
       "sourceIdentity": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js#5",
       "approvedSourceFingerprint": "d04c22e9dea08d896d84a2214e28c969701f02d1dad38bd47a2da3cfdaecd4f9",
@@ -32177,6 +32384,105 @@
       ],
       "sourceIdentity": "similar/middle/m3/1mid/26_삼산중_1학기_중간_중3_유사3.js#8",
       "approvedSourceFingerprint": "be8e1bbfb887ce8079ab199e4b224ce0e0289cbc2da2e6688ae84552565e380d",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_bf0d4a4c2b35ff4c5d4ad3e9004d3274557afd37196382c460872615f47075ff",
+      "sourceArchiveFile": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js",
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "sourceFingerprint": "720bb96260f36fc9029c4a5c1d3d87f224521e74762f8e18190b8c763b668b59",
+      "contentFingerprint": "f716e3d23e43fbc6a9232661ea568186a368b513deb7c22763ae88eb87885f23",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-02",
+      "standardUnit": "다항식의 곱셈과 인수분해",
+      "subUnitKey": "M3-02-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
+      "templateKey": "TPL_M3_FACTORIZATION_COEFFICIENT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-bf0d4a4c2b35ff4c-5736d0d83af3e2053601711e",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5990157fd2e5-1fa750b4",
+        "judge": "dots",
+        "rationale": "일차식 곱을 전개한 일차항 계수에서 a+b를 읽는다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "720bb96260f36fc9029c4a5c1d3d87f224521e74762f8e18190b8c763b668b59",
+        "judgedContentFingerprint": "f716e3d23e43fbc6a9232661ea568186a368b513deb7c22763ae88eb87885f23",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "640c9fd1aa5c87446a4cc2c38da43326fdbd6e7cafcd01b526cff0b7fe95a3ce",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5990157fd2e5-1fa750b4.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "하",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "다항식의 곱셈과 인수분해",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해와 활용",
+      "L4": "계수 결정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE3",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-bf0d4a4c2b35ff4c-5736d0d83af3e2053601711e.json"
+      ],
+      "sourceIdentity": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js#1",
+      "approvedSourceFingerprint": "720bb96260f36fc9029c4a5c1d3d87f224521e74762f8e18190b8c763b668b59",
+      "legacyLevel": "하",
       "runtimeSelectable": true
     },
     {
@@ -37485,6 +37791,108 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_e8667d79d44bffa4d11527b97459fcd945c8d375a82e1d3fdc7c4c3a2e60eb50",
+      "sourceArchiveFile": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js",
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "sourceFingerprint": "fa4123db1a5a477f4210c64a687f4cd418b926513f922ae5e4def8a1f7fefaf3",
+      "contentFingerprint": "ca1e0ff2ea487c7928da0a108e9b30caf9992cac0de36009b59c214bc3c9ccc2",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-02",
+      "standardUnit": "다항식의 곱셈과 인수분해",
+      "subUnitKey": "M3-02-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
+      "templateKey": "TPL_M3_FACTORIZATION_COEFFICIENT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-e8667d79d44bffa4-d2003f60bc3d8ceec2b9e038",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5990157fd2e5-1fa750b4",
+        "judge": "dots",
+        "rationale": "정수 양의 선도계수로 인수분해하여 계수의 합을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "fa4123db1a5a477f4210c64a687f4cd418b926513f922ae5e4def8a1f7fefaf3",
+        "judgedContentFingerprint": "ca1e0ff2ea487c7928da0a108e9b30caf9992cac0de36009b59c214bc3c9ccc2",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "68d37fece6802025fd41f6ca3bf731616ddbdb3a3dd1064b63cb03a40603bd80",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5990157fd2e5-1fa750b4.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "다항식의 곱셈과 인수분해",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해와 활용",
+      "L4": "계수 결정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE3",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-e8667d79d44bffa4-d2003f60bc3d8ceec2b9e038.json"
+      ],
+      "sourceIdentity": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js#2",
+      "approvedSourceFingerprint": "fa4123db1a5a477f4210c64a687f4cd418b926513f922ae5e4def8a1f7fefaf3",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_e95fed304b89a55f89102c3dfe331296d3f87c8be0c0d0e563e586faaf6b05d3",
       "sourceArchiveFile": "original/middle/m3/1mid/24_이수중_1학기_중간_중3_기출c.js",
       "sourceOrdinal": 9,
@@ -38399,6 +38807,108 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_ecc7b2513a712b6e792e7cf54c4843b209414e4326e90dfe0c2eaea272e04d8c",
+      "sourceArchiveFile": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js",
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "sourceFingerprint": "389788ae60eb5dc131ed0af4a4d9f8c366fff024564d09655d42ea70695aa404",
+      "contentFingerprint": "83cf434561a8c1dd98c48ec1dbd2490051a78393279f9d7888bb75867f056e17",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-02",
+      "standardUnit": "다항식의 곱셈과 인수분해",
+      "subUnitKey": "M3-02-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
+      "templateKey": "TPL_M3_QUADRATIC_FACTORIZATION_SUM",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_INTEGER",
+        "COND_POSITIVE"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-ecc7b2513a712b6e-8b18d20858df9ce1bf0d432d",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5990157fd2e5-1fa750b4",
+        "judge": "dots",
+        "rationale": "(3x-2)(x+3)으로 인수분해해 두 일차식을 더한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "389788ae60eb5dc131ed0af4a4d9f8c366fff024564d09655d42ea70695aa404",
+        "judgedContentFingerprint": "83cf434561a8c1dd98c48ec1dbd2490051a78393279f9d7888bb75867f056e17",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "218cd06f6afae6c4b7aea0769a2df865f1b8a1d77113dfb50d8d56ae807aceab",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5990157fd2e5-1fa750b4.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "중",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "다항식의 곱셈과 인수분해",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해와 활용",
+      "L4": "이차식 인수분해 후 일차식 합 계산",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE3",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-ecc7b2513a712b6e-8b18d20858df9ce1bf0d432d.json"
+      ],
+      "sourceIdentity": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js#3",
+      "approvedSourceFingerprint": "389788ae60eb5dc131ed0af4a4d9f8c366fff024564d09655d42ea70695aa404",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_ed4abb35df783c879ff73debdd03dbea80a3d052bc7e509b2b1705921ebc8676",
       "sourceArchiveFile": "similar/middle/m3/1mid/26_삼산중_1학기_중간_중3_유사2.js",
       "sourceOrdinal": 24,
@@ -39171,6 +39681,105 @@
       "l4Disposition": "ASSIGNED",
       "sourceIdentity": "original/middle/m3/1mid/25_신흥중_1학기_중간_중3_기출.js#19",
       "approvedSourceFingerprint": "e9a09b6e22f9980e2f32482b1c8ac502a27ac1ad15b766fcd0ae5b065a02513b",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_f223797fc900671e96c43a324540da175eb09648202bd5613f34ef34e5a5ac08",
+      "sourceArchiveFile": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "sourceFingerprint": "aa3dfb44fd56c54fda9ba4fcfb7a960930b5506a3c3273a024ef3e24bd40d5b6",
+      "contentFingerprint": "ab4d77adcb304e22517ffd9dc5d6bc21bff96c8e91db7190d42b74c530da08ad",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-02",
+      "standardUnit": "다항식의 곱셈과 인수분해",
+      "subUnitKey": "M3-02-FACTORIZATION",
+      "subUnit": "인수분해",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
+      "templateKey": "TPL_M3_FACTORIZATION_COEFFICIENT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-f223797fc900671e-33f3eb4f78830439d5f1e0a4",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5990157fd2e5-1fa750b4",
+        "judge": "dots",
+        "rationale": "각 오독에서 바르게 읽은 계수를 보존해 원래 이차식을 복원한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중3 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "aa3dfb44fd56c54fda9ba4fcfb7a960930b5506a3c3273a024ef3e24bd40d5b6",
+        "judgedContentFingerprint": "ab4d77adcb304e22517ffd9dc5d6bc21bff96c8e91db7190d42b74c530da08ad",
+        "rowBinding": "exact",
+        "textBindingFingerprint": "03d78f64c14c2ca1696f14c9c3e9eac42e48b28378ce5c294389319b3397c781",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m3-1final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5990157fd2e5-1fa750b4.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "level": "상",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "다항식의 곱셈과 인수분해",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해와 활용",
+      "L4": "계수 결정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE3",
+      "metaFoundationPackVersion": "1.0.13",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-f223797fc900671e-33f3eb4f78830439d5f1e0a4.json"
+      ],
+      "sourceIdentity": "original/middle/m3/1final/21_동산중_1학기_기말_중3_기출c.js#23",
+      "approvedSourceFingerprint": "aa3dfb44fd56c54fda9ba4fcfb7a960930b5506a3c3273a024ef3e24bd40d5b6",
+      "legacyLevel": "상",
       "runtimeSelectable": true
     },
     {
@@ -43281,6 +43890,19 @@
       "L1": "다항식의 곱셈과 인수분해",
       "L2": "인수분해",
       "L3": "다항식의 인수분해와 활용",
+      "L4": "계수 결정",
+      "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
+      "templateKey": "TPL_M3_FACTORIZATION_COEFFICIENT",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 3
+    },
+    {
+      "curriculumKey": "2015",
+      "courseKey": "중3 수학",
+      "L1": "다항식의 곱셈과 인수분해",
+      "L2": "인수분해",
+      "L3": "다항식의 인수분해와 활용",
       "L4": "인수 판별",
       "problemTypeKey": "PT_M3_POLY_FACTORIZATION",
       "templateKey": "TPL_M3_FACTORIZATION_FACTOR_IDENTIFY",
@@ -43338,7 +43960,7 @@
       "templateKey": "TPL_M3_FACTORIZATION_INTEGER_CONSTRAINT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 2
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2015",
@@ -43429,7 +44051,7 @@
       "templateKey": "TPL_M3_QUADRATIC_FACTORIZATION_SUM",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 2
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2015",
@@ -43793,7 +44415,7 @@
       "templateKey": "TPL_M3_VERTEX_FORM_VERTEX_LOCUS",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 4
+      "supportingItemCount": 5
     },
     {
       "curriculumKey": "2015",
@@ -44698,7 +45320,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 479,
+    "records": 485,
     "problemTypes": [
       {
         "key": "PT_M3_CENTRAL_TENDENCY_MEDIAN_MODE",
@@ -44846,7 +45468,7 @@
       },
       {
         "key": "PT_M3_POLY_FACTORIZATION",
-        "count": 57,
+        "count": 62,
         "questionUids": [
           "qid_v1_01060d47bb3eace5181944f8d79555a8848dc33e76402356d7c56206446b3203",
           "qid_v1_024f1fea5c9f72499f3466a2645cc5357dc5a8ccda235b9124bb7de96df1535d",
@@ -44880,6 +45502,7 @@
           "qid_v1_764f53c3e94c1f92361d7b8dc0d77f0042b174c6ed8e9281542a6fe3cc177ebd",
           "qid_v1_7d195f2ecb4e8e9f44bb5fb427d23c5fdf5e8d739619ba0d633ee589015e5de4",
           "qid_v1_817d137283947290f8d352ddc039832e3981020fd426500ec208dc3b0d834d26",
+          "qid_v1_83a71031da447218255417d0d0b9f498c1207e98da084ca1018d8eb797c85598",
           "qid_v1_86994329ad0311ba8b3f7cf35cb9b8025c86784245805a4ec938c5c6a9250d40",
           "qid_v1_8a64e8372b5d427c7baa478120d6a9e245ddcbde3f91ec0c1255556fb64f6e2d",
           "qid_v1_8e8fe246ce18b0949f97a4265d9f613b6d7fa0d143a4b23be06e3a55f51b6b77",
@@ -44890,6 +45513,7 @@
           "qid_v1_b91e7cc9d640d7fae5f5dd258e09423872f145e0da92335b64e1ee70dc3bc2dc",
           "qid_v1_bb40aee649389c1fb33457d6d229e288226fb53c3ed1bc549569a8bff979aff6",
           "qid_v1_bc8e88087bdbf8f640c66cbf7a587374c2084e0938fdd55b94b0a1bcd2a9ec89",
+          "qid_v1_bf0d4a4c2b35ff4c5d4ad3e9004d3274557afd37196382c460872615f47075ff",
           "qid_v1_bf54656a7c2b77e1d121fce3e06fa69f67ce3b459d02583d98f681778e7c8af1",
           "qid_v1_c61966a76e84c3406c6b3d0c97b24cf9edecb888bffffc7f227255380fea947b",
           "qid_v1_d53c7763ea2daa4f53aa8e31f31baef2631f3a3f4d4d88abd56bd55d6b8d8954",
@@ -44899,8 +45523,11 @@
           "qid_v1_e1bec361b12ef580f3c69805e9fc1350fd662490b01cccddb9e1094d12d35852",
           "qid_v1_e566bdb54b3e466d4d2023db0667e8f1f6e34323c04728904c9ce54b9405fb1f",
           "qid_v1_e74580e538e5d4752101c8ed1b8ad490335b756bf6c962091ef7abee81d01e2f",
+          "qid_v1_e8667d79d44bffa4d11527b97459fcd945c8d375a82e1d3fdc7c4c3a2e60eb50",
+          "qid_v1_ecc7b2513a712b6e792e7cf54c4843b209414e4326e90dfe0c2eaea272e04d8c",
           "qid_v1_ef8bafdbcf20001377e05d612d183179c807d554b886ed742ba0b5b57dc048e4",
           "qid_v1_f2041f497441c0d4ae18a43909c6f1d4ed218afedca0b2cee1dfff8e3a0293c5",
+          "qid_v1_f223797fc900671e96c43a324540da175eb09648202bd5613f34ef34e5a5ac08",
           "qid_v1_f2d9c0ada68fb1aa9f523fee1f31134503e97f04bd4f80fa59d8ae122146d3eb",
           "qid_v1_fdd5f8a06a8665c17137ae089d5052271a6d666a3ce8bc52438bf5be6b26bd7a",
           "qid_v1_ffccf977b0d2a377487537982c5cf96b2108314513911cfe10bf1c4b8e4e2a1c",
@@ -45147,7 +45774,7 @@
       },
       {
         "key": "PT_M3_QUADRATIC_FUNCTION_VERTEX_FORM",
-        "count": 26,
+        "count": 27,
         "questionUids": [
           "qid_v1_10f83f802e59ad8d2712878d2d65a7927db0ae9e65da5b3f50d5777970bdc27f",
           "qid_v1_13e73273089448f01174219ac6ad03534467d607e091448f6360f2b73593d354",
@@ -45157,6 +45784,7 @@
           "qid_v1_420f418f6d1f8f3544cfd9d06ffcc68ec4f0820caebcbe22d1126e6b93a107ca",
           "qid_v1_424af2aa0f28beb65e58fbdcbdf8f5377fd5fa4f4d0eaa9995edcad63955b653",
           "qid_v1_46e5b047eacab91915c0d9b45be592d4ba477089ece163f8c8ac77a8aa40aa03",
+          "qid_v1_4c3ac0d21867346b38571ee508a0dab40f55b66e2ff0fdde2b21a4b893e7acf9",
           "qid_v1_4df6dc3687824d10818e1a1ab544b8625dbcd13743a443b49bdc199a0f7fba74",
           "qid_v1_4f63c0ae02328c8b31f1b732f8b735733dd19f03fa2dad5d560900d3ad1c39a8",
           "qid_v1_5a555d1cb6d2c052b43aa93ccd08bc78183a770e3562ae0f9126ab3278823509",
@@ -45821,10 +46449,13 @@
       },
       {
         "key": "TPL_M3_FACTORIZATION_COEFFICIENT",
-        "count": 2,
+        "count": 5,
         "questionUids": [
           "qid_v1_7d195f2ecb4e8e9f44bb5fb427d23c5fdf5e8d739619ba0d633ee589015e5de4",
-          "qid_v1_bc8e88087bdbf8f640c66cbf7a587374c2084e0938fdd55b94b0a1bcd2a9ec89"
+          "qid_v1_bc8e88087bdbf8f640c66cbf7a587374c2084e0938fdd55b94b0a1bcd2a9ec89",
+          "qid_v1_bf0d4a4c2b35ff4c5d4ad3e9004d3274557afd37196382c460872615f47075ff",
+          "qid_v1_e8667d79d44bffa4d11527b97459fcd945c8d375a82e1d3fdc7c4c3a2e60eb50",
+          "qid_v1_f223797fc900671e96c43a324540da175eb09648202bd5613f34ef34e5a5ac08"
         ]
       },
       {
@@ -45860,9 +46491,10 @@
       },
       {
         "key": "TPL_M3_FACTORIZATION_INTEGER_CONSTRAINT",
-        "count": 3,
+        "count": 4,
         "questionUids": [
           "qid_v1_4d9296c049aec9669a4b95b082a0a040b138b9f7e8518bafacb7952132e72ad9",
+          "qid_v1_83a71031da447218255417d0d0b9f498c1207e98da084ca1018d8eb797c85598",
           "qid_v1_86994329ad0311ba8b3f7cf35cb9b8025c86784245805a4ec938c5c6a9250d40",
           "qid_v1_bf54656a7c2b77e1d121fce3e06fa69f67ce3b459d02583d98f681778e7c8af1"
         ]
@@ -46288,11 +46920,12 @@
       },
       {
         "key": "TPL_M3_QUADRATIC_FACTORIZATION_SUM",
-        "count": 4,
+        "count": 5,
         "questionUids": [
           "qid_v1_01060d47bb3eace5181944f8d79555a8848dc33e76402356d7c56206446b3203",
           "qid_v1_0ea06486fbd6aaa0595f7becaa4fe628390c64db5a42b3cc867985c30b8e9b42",
           "qid_v1_323c03f3a99370be184e2f41593a98eea70f80dc7745d48ac5b776ffff4f4746",
+          "qid_v1_ecc7b2513a712b6e792e7cf54c4843b209414e4326e90dfe0c2eaea272e04d8c",
           "qid_v1_ffccf977b0d2a377487537982c5cf96b2108314513911cfe10bf1c4b8e4e2a1c"
         ]
       },
@@ -46780,9 +47413,10 @@
       },
       {
         "key": "TPL_M3_VERTEX_FORM_VERTEX_LOCUS",
-        "count": 4,
+        "count": 5,
         "questionUids": [
           "qid_v1_26d268148703c2cae1cf2fc04c14dc482c67e12ea09beb37e98307bd135f5bf1",
+          "qid_v1_4c3ac0d21867346b38571ee508a0dab40f55b66e2ff0fdde2b21a4b893e7acf9",
           "qid_v1_9f84ac4e38cc35fa2cd440f0a7179ab0b60b4ee91a36cd58e5db4c15371c4f26",
           "qid_v1_e4a411c840d318b143fbb5f87683d998a0020646b87ade8943b41acf11bcc970",
           "qid_v1_f286abd795449daf74361ac44667f45ea481396ad681be94e0a48e11c97350b7"
@@ -47264,6 +47898,13 @@
         "questionUids": [
           "qid_v1_23d858bc0857ef0521d1fd6e5179aad47c076309c86222ecbbe7370f8e70f37e",
           "qid_v1_fb28952f9637270e2baaae3aac6518e0ec40251d5eb4fc5d4cea19c84f729541"
+        ]
+      },
+      {
+        "key": "CC_LINE_EQUATION",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_4c3ac0d21867346b38571ee508a0dab40f55b66e2ff0fdde2b21a4b893e7acf9"
         ]
       },
       {
@@ -48327,13 +48968,16 @@
       },
       {
         "key": "COND_INTEGER",
-        "count": 6,
+        "count": 9,
         "questionUids": [
           "qid_v1_0ea06486fbd6aaa0595f7becaa4fe628390c64db5a42b3cc867985c30b8e9b42",
           "qid_v1_323c03f3a99370be184e2f41593a98eea70f80dc7745d48ac5b776ffff4f4746",
           "qid_v1_4d9296c049aec9669a4b95b082a0a040b138b9f7e8518bafacb7952132e72ad9",
+          "qid_v1_83a71031da447218255417d0d0b9f498c1207e98da084ca1018d8eb797c85598",
           "qid_v1_c12a1d6c66a667e9defaa4f02aca4f8dabbe7be386c7788b24ae52e3737d1336",
           "qid_v1_dbceee2de7211fb5c1bafe2a2acfb0caf484cfd57e70c1c06ca1d9950e2b1e2d",
+          "qid_v1_e8667d79d44bffa4d11527b97459fcd945c8d375a82e1d3fdc7c4c3a2e60eb50",
+          "qid_v1_ecc7b2513a712b6e792e7cf54c4843b209414e4326e90dfe0c2eaea272e04d8c",
           "qid_v1_ffccf977b0d2a377487537982c5cf96b2108314513911cfe10bf1c4b8e4e2a1c"
         ]
       },
@@ -48401,7 +49045,7 @@
       },
       {
         "key": "COND_POSITIVE",
-        "count": 21,
+        "count": 23,
         "questionUids": [
           "qid_v1_0ea06486fbd6aaa0595f7becaa4fe628390c64db5a42b3cc867985c30b8e9b42",
           "qid_v1_15e091c191bc0c389f873842dc72713a2c7783934ff20688672159353c689279",
@@ -48420,7 +49064,9 @@
           "qid_v1_e1ad2bb15d9ac4bcdf856d1f7327e6c526a8e5a4c1b515b57b80a7b1d726a55f",
           "qid_v1_e1bec361b12ef580f3c69805e9fc1350fd662490b01cccddb9e1094d12d35852",
           "qid_v1_e71840ae714bbb947015d13e14589421bc055145364c24e868737358b7bd4ff8",
+          "qid_v1_e8667d79d44bffa4d11527b97459fcd945c8d375a82e1d3fdc7c4c3a2e60eb50",
           "qid_v1_ec70636bdba57b263b43befcc39ac9b850b4b082a63144ab90fe4dda2afc143c",
+          "qid_v1_ecc7b2513a712b6e792e7cf54c4843b209414e4326e90dfe0c2eaea272e04d8c",
           "qid_v1_ed4abb35df783c879ff73debdd03dbea80a3d052bc7e509b2b1705921ebc8676",
           "qid_v1_f79366829e91b8f90e07da49d334066bcd6e4d8b9f71d64725cd4ff4c22401a8",
           "qid_v1_ffccf977b0d2a377487537982c5cf96b2108314513911cfe10bf1c4b8e4e2a1c"
