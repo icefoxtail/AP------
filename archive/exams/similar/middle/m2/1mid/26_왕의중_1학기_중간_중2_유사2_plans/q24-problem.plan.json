@@ -1,5 +1,6 @@
 {
   "capability": "construction-spike-v1",
+  "figureRole": "problem",
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -20,7 +21,7 @@
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "20"
             }
           ]
         },
@@ -35,7 +36,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "20"
+              "value": "0"
             },
             {
               "kind": "integer",
@@ -58,7 +59,7 @@
             },
             {
               "kind": "integer",
-              "value": "20"
+              "value": "0"
             }
           ]
         },
@@ -73,7 +74,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "0"
+              "value": "20"
             },
             {
               "kind": "integer",
@@ -92,11 +93,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "20"
+              "value": "14"
             },
             {
               "kind": "integer",
-              "value": "14"
+              "value": "0"
             }
           ]
         },
@@ -111,11 +112,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "10"
+              "value": "20"
             },
             {
               "kind": "integer",
-              "value": "20"
+              "value": "11"
             }
           ]
         },
@@ -193,26 +194,55 @@
   "displayCircles": [],
   "displayLines": [],
   "planeMarks": {
-    "expressionLabels": [
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "E",
+      "C",
+      "F",
+      "D"
+    ],
+    "dimensions": [
       {
-        "id": "lAB",
-        "ownerSegment": "sAB",
-        "text": "20"
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "20",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "ARROW"
       },
       {
-        "id": "lBE",
-        "ownerSegment": "sBE",
-        "text": "14"
+        "id": "dDA",
+        "from": "D",
+        "to": "A",
+        "label": "20",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "ARROW"
       },
       {
-        "id": "lFD",
-        "ownerSegment": "sFD",
-        "text": "x"
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "14",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "ARROW"
+      },
+      {
+        "id": "dDF",
+        "from": "D",
+        "to": "F",
+        "label": "x",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "ARROW"
       }
     ],
     "regions": [
       {
-        "id": "region",
+        "id": "rAECF",
         "shapes": [
           {
             "polygon": [
@@ -232,29 +262,29 @@
     "height": 520
   },
   "caption": "정사각형에서 점 E와 변 CD 위의 움직이는 점 F를 연결한 사각형이다.",
-  "accessibilityDescription": "정사각형에서 점 E와 변 CD 위의 움직이는 점 F를 연결한 사각형이다.",
+  "accessibilityDescription": "한 변의 길이가 20cm인 정사각형 ABCD에서 변 BC 위의 BE=14cm인 점 E와 변 CD 위의 DF=x cm인 점 F를 연결하여 사각형 AECF를 색칠한 그림이다.",
   "sourceQuote": "[서답형 4] 한 변의 길이가 $20\\text{ cm}$인 ",
   "sourceConditions": [
     {
       "id": "c0",
-      "condition": "정사각형의 한 변 20과 길이 BE=14",
+      "condition": "정사각형의 한 변 20cm와 BE=14cm",
       "mappedTo": [
-        "planeMarks.expressionLabels.0",
-        "planeMarks.expressionLabels.1",
-        "displaySegments"
+        "planeMarks.dimensions.0",
+        "planeMarks.dimensions.1",
+        "planeMarks.dimensions.2"
       ]
     },
     {
       "id": "c1",
-      "condition": "F는 고정 숫자가 아닌 DF=x인 동점",
+      "condition": "변 CD 위 동점 F와 DF=x cm",
       "mappedTo": [
-        "planeMarks.expressionLabels.2",
+        "planeMarks.dimensions.3",
         "mathPlan.nodes.5"
       ]
     },
     {
       "id": "c2",
-      "condition": "넓이를 비교하는 사각형 AECF",
+      "condition": "넓이 비교 대상 사각형 AECF",
       "mappedTo": [
         "planeMarks.regions.0"
       ]
@@ -263,5 +293,10 @@
   "newVisualInformation": [
     "정사각형에서 점 E와 변 CD 위의 움직이는 점 F를 연결한 사각형이다."
   ],
-  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q24-problem.svg"
+  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q24-problem.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q24-problem-result.json",
+    "statePath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q24-problem-state.json",
+    "svgPath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q24-problem-solution.svg"
+  }
 }

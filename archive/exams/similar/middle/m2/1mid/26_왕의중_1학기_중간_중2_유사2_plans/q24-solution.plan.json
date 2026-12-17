@@ -20,7 +20,7 @@
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "20"
             }
           ]
         },
@@ -35,7 +35,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "20"
+              "value": "0"
             },
             {
               "kind": "integer",
@@ -58,7 +58,7 @@
             },
             {
               "kind": "integer",
-              "value": "20"
+              "value": "0"
             }
           ]
         },
@@ -73,7 +73,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "0"
+              "value": "20"
             },
             {
               "kind": "integer",
@@ -92,11 +92,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "20"
+              "value": "14"
             },
             {
               "kind": "integer",
-              "value": "14"
+              "value": "0"
             }
           ]
         },
@@ -111,11 +111,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "10"
+              "value": "20"
             },
             {
               "kind": "integer",
-              "value": "20"
+              "value": "11"
             }
           ]
         },
@@ -193,26 +193,55 @@
   "displayCircles": [],
   "displayLines": [],
   "planeMarks": {
-    "expressionLabels": [
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "E",
+      "C",
+      "F",
+      "D"
+    ],
+    "dimensions": [
       {
-        "id": "lAB",
-        "ownerSegment": "sAB",
-        "text": "20"
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "20",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "ARROW"
       },
       {
-        "id": "lBE",
-        "ownerSegment": "sBE",
-        "text": "14"
+        "id": "dDA",
+        "from": "D",
+        "to": "A",
+        "label": "20",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "ARROW"
       },
       {
-        "id": "lFD",
-        "ownerSegment": "sFD",
-        "text": "x"
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "14",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "ARROW"
+      },
+      {
+        "id": "dDF",
+        "from": "D",
+        "to": "F",
+        "label": "x",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "ARROW"
       }
     ],
     "regions": [
       {
-        "id": "region",
+        "id": "rAECF",
         "shapes": [
           {
             "polygon": [
@@ -223,7 +252,39 @@
             ]
           }
         ],
-        "fill": "LIGHT"
+        "fill": "BLUE",
+        "label": "260-10x",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rABE",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "E"
+            ]
+          }
+        ],
+        "fill": "WARM",
+        "label": "140",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rADF",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "D",
+              "F"
+            ]
+          }
+        ],
+        "fill": "WARM",
+        "label": "10x",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -251,46 +312,51 @@
     "width": 640,
     "height": 520
   },
-  "caption": "정사각형 넓이에서 두 바깥 직각삼각형의 넓이를 빼면 사각형 AECF의 넓이가 된다.",
-  "accessibilityDescription": "정사각형 넓이에서 두 바깥 직각삼각형의 넓이를 빼면 사각형 AECF의 넓이가 된다.",
-  "sourceQuote": "한 변의 길이가 $20\\text{ cm}$인 정사각형 $\\t",
+  "caption": "정사각형 넓이에서 주황색 두 직각삼각형 ABE, ADF의 넓이를 빼면 파란색 사각형 AECF의 넓이가 된다.",
+  "accessibilityDescription": "정사각형 ABCD의 넓이 400에서 주황색 직각삼각형 ABE의 넓이 140과 ADF의 넓이 10x를 빼서 파란색 사각형 AECF의 넓이 260-10x를 구하는 그림이다.",
+  "sourceQuote": "정사각형 $\\text{ABCD}$의 넓이에서 두 직각삼각형의",
   "sourceConditions": [
     {
       "id": "c0",
-      "condition": "정사각형의 한 변 20과 길이 BE=14",
+      "condition": "정사각형의 한 변 20cm와 BE=14cm",
       "mappedTo": [
-        "planeMarks.expressionLabels.0",
-        "planeMarks.expressionLabels.1",
-        "displaySegments"
+        "planeMarks.dimensions.0",
+        "planeMarks.dimensions.1",
+        "planeMarks.dimensions.2"
       ]
     },
     {
       "id": "c1",
-      "condition": "F는 고정 숫자가 아닌 DF=x인 동점",
+      "condition": "변 CD 위 DF=x cm",
       "mappedTo": [
-        "planeMarks.expressionLabels.2",
+        "planeMarks.dimensions.3",
         "mathPlan.nodes.5"
       ]
     },
     {
       "id": "c2",
-      "condition": "넓이를 비교하는 사각형 AECF",
+      "condition": "파란색 사각형 AECF의 넓이 260-10x",
       "mappedTo": [
         "planeMarks.regions.0"
       ]
     },
     {
       "id": "c3",
-      "condition": "빼는 두 직각삼각형",
+      "condition": "빼는 주황색 두 직각삼각형 ABE와 ADF",
       "mappedTo": [
         "rightAngles",
-        "displaySegments.6",
-        "displaySegments.7"
+        "planeMarks.regions.1",
+        "planeMarks.regions.2"
       ]
     }
   ],
   "newVisualInformation": [
-    "정사각형 넓이에서 두 바깥 직각삼각형의 넓이를 빼면 사각형 AECF의 넓이가 된다."
+    "정사각형 넓이에서 주황색 두 직각삼각형 ABE, ADF의 넓이를 빼면 파란색 사각형 AECF의 넓이가 된다."
   ],
-  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q24-solution.svg"
+  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q24-solution.svg",
+  "engineEvidence": {
+    "resultPath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q24-solution-result.json",
+    "statePath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q24-solution-state.json",
+    "svgPath": "archive/assets/images/26_왕의중_1학기_중간_중2_유사2/q24-solution-solution.svg"
+  }
 }

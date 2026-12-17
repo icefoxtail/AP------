@@ -299,6 +299,7 @@ export function splitBucketFiles(groups, limit = SHARD_RAW_LIMIT_BYTES) {
     flush();
     for (const members of bands) {
       const ys = members.map(years).filter(Boolean);
+      if (!ys.length) ys.push(0); // Keep the unknown-year sentinel only for entirely undated bands.
       const from = Math.min(...ys); const to = Math.max(...ys);
       out.push({ suffix: `${base.suffix}-y${from}${to === from ? '' : `-${to}`}`, split: { by: 'semester+year', semester, yearFrom: from, yearTo: to }, files: members });
     }

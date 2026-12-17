@@ -458,3 +458,15 @@ test('the release manifest turns the shards on, and the output folder is git-ign
   assert.match(read('.gitignore'), /^\/archive\/data\/archive2-catalog-shards-v1\/$/m);
   assert.doesNotMatch('archive/data/archive2-catalog-shards-v1', /snapshot|capture|backup|patchpack/i);
 });
+
+test('an undated year band has a stable key and retains every exam', async () => {
+  const { projectCatalogShards } = await lib();
+  const exams = [2025, null, ''].map((year, i) =>
+    exam(`original/high/h1/${i}.js`, '고1', '공통수학1', { year, semester: '2' }));
+  const catalog = syntheticCatalog(exams);
+  const { index } = projectCatalogShards(catalog, aliasDoc, { limit: 1 });
+  assert.deepEqual(index.shards.map(s => s.key), ['high1-common-s2-y2025', 'high1-common-s2-y0']);
+  assert.deepEqual(index.shards[1].split, { by: 'semester+year', semester: '2', yearFrom: 0, yearTo: 0 });
+  assert.equal(index.recordCount, catalog.records.length);
+  assert.deepEqual(exams.map(e => index.examShard[e.file]), ['high1-common-s2-y2025', 'high1-common-s2-y0', 'high1-common-s2-y0']);
+});

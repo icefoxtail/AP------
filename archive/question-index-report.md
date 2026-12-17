@@ -9,8 +9,8 @@
 - 최종 인덱스 중복 qKey: 0
 - undefined/비객체 문항 skip: 0
 - db.js 크기: 4057101 bytes
-- 시험지 JS 총 크기: 201380572 bytes
-- 인덱스 크기: 36332996 bytes
+- 시험지 JS 총 크기: 201367346 bytes
+- 인덱스 크기: 36332892 bytes
 - 로드 실패 파일: 0
 
 > 누락/시각요소/키분류 집계는 모두 "최종 인덱스 레코드(85767)" 기준이다.
@@ -29,7 +29,7 @@
 - 누락 id: 0
 - 누락 content: 1496
 - 누락 choices: 36
-- 누락 level: 50789
+- 누락 level: 50813
 - 누락 standardUnit: 24350
 - 누락 standardUnitKey: 2815
 - 누락 standardCourse: 4523
@@ -40,8 +40,8 @@
 - q.image 보유: 12549
 - content 내부 <img>: 1671
 - content 내부 <svg>: 223
-- content 내부 <table>: 631
-- 시각요소 보유(hasImage=true, OR 합산): 14388
+- content 내부 <table>: 630
+- 시각요소 보유(hasImage=true, OR 합산): 14387
 
 ## 누락 예시
 
