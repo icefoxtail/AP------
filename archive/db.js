@@ -218,6 +218,37 @@ window.mainDB = {
       "primaryStandardCourse": "대수"
     },
     {
+      "file": "original/high/h2/2final/26_금당고_2학기_기말_고2_미적분I_기출.js",
+      "school": "금당고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
       "file": "original/high/h2/2mid/26_금당고_2학기_중간_고2_기하.js",
       "school": "금당고",
       "topic": "",
@@ -306,6 +337,37 @@ window.mainDB = {
           "rangeEndUnitKey": "H22-M1-04",
           "rangeEndUnit": "도함수",
           "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "original/high/h2/2final/26_매산고_2학기_기말_고2_미적분I_기출.js",
+      "school": "매산고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "기출",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
         }
       ],
       "primaryStandardCourse": "미적분I"
@@ -1601,6 +1663,99 @@ window.mainDB = {
       "primaryStandardCourse": ""
     },
     {
+      "file": "similar/high/h2/2final/26_금당고_2학기_기말_고2_미적분I_유사.js",
+      "school": "금당고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_금당고_2학기_기말_고2_미적분I_유사2.js",
+      "school": "금당고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_금당고_2학기_기말_고2_미적분I_유사3.js",
+      "school": "금당고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-02",
+      "rangeStartUnit": "함수의 연속",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-02",
+          "rangeStartUnit": "함수의 연속",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
       "file": "similar/high/h2/2mid/26_금당고_2학기_중간_고2_기하_유사4.js",
       "school": "금당고",
       "topic": "기하",
@@ -1873,6 +2028,99 @@ window.mainDB = {
           "rangeEndUnitKey": "H22-M1-04",
           "rangeEndUnit": "도함수",
           "rangeEndUnitOrder": 4
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_매산고_2학기_기말_고2_미적분I_유사.js",
+      "school": "매산고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_매산고_2학기_기말_고2_미적분I_유사2.js",
+      "school": "매산고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_매산고_2학기_기말_고2_미적분I_유사3.js",
+      "school": "매산고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 21,
+      "rangeStartUnitKey": "H22-M1-03",
+      "rangeStartUnit": "미분계수",
+      "rangeStartUnitOrder": 3,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-03",
+          "rangeStartUnit": "미분계수",
+          "rangeStartUnitOrder": 3,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
         }
       ],
       "primaryStandardCourse": "미적분I"
