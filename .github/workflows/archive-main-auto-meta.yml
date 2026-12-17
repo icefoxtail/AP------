@@ -8,6 +8,11 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      continue_from:
+        description: 'Continue the ordinary queue only at this verified main commit'
+        required: false
+        type: string
+        default: ''
       m1_batch:
         description: 'Published M1 expansion batch 1–8 (leave empty for ordinary digest)'
         required: false
@@ -25,6 +30,7 @@ jobs:
     runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
     env:
       ARCHIVE_M1_BATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.m1_batch || '' }}
+      ARCHIVE_CONTINUE_FROM: ${{ github.event_name == 'workflow_dispatch' && inputs.continue_from || '' }}
       ARCHIVE_REGISTRATION_MODE: ${{ github.event_name == 'workflow_run' && 'merge' || 'digest' }}
     # reviewed inbox lane 120 + other lanes; persist may redo one full prepare.
     timeout-minutes: 345
@@ -75,6 +81,16 @@ jobs:
         timeout-minutes: 150
         run: |
           set -euo pipefail
+          if [[ -n "$ARCHIVE_CONTINUE_FROM" ]]; then
+            [[ -z "$ARCHIVE_M1_BATCH" && "$ARCHIVE_CONTINUE_FROM" =~ ^[a-f0-9]{40}$ ]]
+            decision="$(node tools/ci/archive-registration-continuation.mjs admit)"
+            echo "Queued registration admission: $decision" >> "$GITHUB_STEP_SUMMARY"
+            case "$decision" in
+              CONTINUE) ;;
+              SUPERSEDED|WAIT_FOR_PUBLICATION|STOP) exit 0 ;;
+              *) exit 1 ;;
+            esac
+          fi
           if [[ -n "$ARCHIVE_M1_BATCH" ]]; then
             [[ "$ARCHIVE_M1_BATCH" =~ ^[1-8]$ ]]
             result="$(node tools/ci/archive-release/m1-published.mjs inspect)"
@@ -102,7 +118,7 @@ jobs:
       # HANDED_OVER and RETRY_EXHAUSTED mean nothing was pushed. Queue one digest recovery run;
       # the workflow concurrency group keeps only the latest waiter and it re-reads main when started.
       - name: Queue another registration run when nothing could be pushed
-        if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && contains(fromJSON('["HANDED_OVER","RETRY_EXHAUSTED"]'), steps.persist.outputs.result)
+        if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && env.ARCHIVE_CONTINUE_FROM == '' && contains(fromJSON('["HANDED_OVER","RETRY_EXHAUSTED"]'), steps.persist.outputs.result)
         timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
@@ -151,6 +167,28 @@ jobs:
             exit 0
           fi
           gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"
+      # One successor at most. Recheck the same commit again after acquiring
+      # the existing writer lock. Never widen a numbered M1 batch to a digest.
+      - name: Continue unattempted metadata after verified persistence
+        if: steps.registered.outcome == 'success' && steps.registered.outputs.publishable == 'true' && env.ARCHIVE_M1_BATCH == '' && steps.persist.outputs.overlaid == 'false'
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
+          ARCHIVE_PERSIST_RESULT: ${{ steps.persist.outputs.result }}
+        run: |
+          set -euo pipefail
+          # workflow_run can still be processing a release from before this helper landed.
+          if [[ ! -f tools/ci/archive-registration-continuation.mjs ]]; then exit 0; fi
+          decision="$(node tools/ci/archive-registration-continuation.mjs next)"
+          echo "Registration continuation: $decision" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$decision" == CONTINUE ]] || exit 0
+          tip="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$tip" != "$REGISTERED_MAIN_SHA" ]]; then
+            echo 'A newer main owns the next registration.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run archive-main-auto-meta.yml --ref main -f "continue_from=$REGISTERED_MAIN_SHA"
       - name: Report incomplete metadata registration
         if: steps.persist.outcome == 'success' && steps.registered.outputs.publishable != 'true'
         run: |

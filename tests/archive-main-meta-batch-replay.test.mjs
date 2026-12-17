@@ -140,6 +140,33 @@ test('a legacy difficulty refusal is retried once with identical inputs',async t
   assert.equal((await f.first()).results[0].status,'SUPPLEMENT_PENDING_UNCHANGED');
 });
 
+test('a real pending digest advances one verified Git batch at a time past a refusal and stops after the last eligible UID', async t => {
+  const { nextDigest } = await import('../tools/ci/archive-registration-continuation.mjs');
+  const f = fixture(t);
+  const decisions = [], applied = [];
+  for (let round = 0; round < 4; round++) {
+    const previous = f.read(statePath);
+    const result = await f.first();
+    assert.equal((await f.replay()).replayVerified, true);
+    applied.push(result.applied);
+    f.git('add', '.archive-meta-register', 'archive');
+    f.git('commit', '-qm', 'verified batch');
+    const registered = f.git('rev-parse','HEAD');
+    const state = JSON.parse(f.git('show', registered + ':' + statePath));
+    const action = nextDigest({ state, previous, registered, result: 'PUSHED',
+      writer: {lanes:{semantic:{enabled:true,needsContinuation:true}}},
+      checked: {mode:'check',registrationMode:'digest',publishable:true,inputSha:registered},
+      prepared: {mode:'prepare',registrationMode:'digest',safeToPersist:true,publishable:true,
+        lanes:[{id:'semantic',status:'VERIFIED',instrumentation:{autoMeta:result.instrumentation}}]} });
+    decisions.push(action);
+    if (action !== 'CONTINUE') break;
+  }
+  assert.deepEqual(applied, [0, 1, 1]);
+  assert.deepEqual(decisions, ['CONTINUE', 'CONTINUE', 'STOP']);
+  assert.deepEqual(Object.keys(f.read(statePath).pending), [source+'#1']);
+  assert.deepEqual(Object.keys(f.read(statePath).latestReceipts).sort(), [f.uid(2), f.uid(3)]);
+});
+
 test('a pending bounded batch replays itself while the next ready batch stays queued',async t=>{
   const f=fixture(t),first=await f.first();
   assert.equal(first.applied,0);assert.equal(first.replayBatch.targets.length,1);assert.equal(first.pending,3);

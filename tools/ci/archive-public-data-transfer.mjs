@@ -14,19 +14,21 @@ function read(path) {
 
 async function obtain(key) {
   const response = await fetch(data.R2_BASE + key, { redirect: 'error', signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error('Archive object HTTP ' + response.status + ': ' + key);
+  if (!response.ok) throw Object.assign(new Error('Archive object HTTP ' + response.status + ': ' + key), { status: response.status });
   return Buffer.from(await response.arrayBuffer());
 }
 
 async function inParallel(items, work, count = 24) {
-  let cursor = 0;
+  let cursor = 0, failure;
   const workers = Array.from({ length: Math.min(items.length, count) }, async () => {
-    while (cursor < items.length) {
+    while (!failure && cursor < items.length) {
       const index = cursor++;
-      await work(items[index]);
+      try { await work(items[index]); }
+      catch (error) { failure ??= error; }
     }
   });
   await Promise.all(workers);
+  if (failure) throw failure;
 }
 
 export function expectedObjects(report) {
@@ -45,13 +47,53 @@ export function expectedObjects(report) {
   return { manifest: publication.manifest, objects };
 }
 
-async function prepare(report, transferFile, fileList) {
+const transient = error => error?.name === 'TimeoutError' || error?.name === 'AbortError' ||
+  error instanceof TypeError || error?.status === 408 || error?.status === 429 || error?.status >= 500;
+
+// Retry only a failed read. A throttled origin must not get a second wave of requests.
+async function readWithRetry(readOnce, onRetry, delay) {
+  try { return await readOnce(); }
+  catch (error) {
+    if (!transient(error) || error.status === 429) throw error;
+    onRetry();
+    await delay(1000);
+    return readOnce();
+  }
+}
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+export async function prepare(report, transferFile, fileList, { delay = sleep } = {}) {
   const publication = expectedObjects(report);
   if (!publication) return;
   const url = receiptUrl({ repo: process.env.GITHUB_REPOSITORY });
-  // Keep the all-or-nothing production policy until the shadow experiment is promoted.
-  const { proof, failures } = await collectProof({ readReceipt: () => readLiveReceipt(url), getBytes: obtain });
+  const reads = { manifest: 0, lookup: 0, retries: 0, receiptRetries: 0 };
+  let throttled = false, unavailable = false;
+  const { proof, failures } = await collectProof({
+    partial: true,
+    readReceipt: () => readWithRetry(() => readLiveReceipt(url), () => reads.receiptRetries++, delay)
+      .catch(error => { unavailable = transient(error); throw error; }),
+    getBytes: async key => {
+      const stage = key.startsWith('lookups/') ? 'lookup' : 'manifest';
+      try {
+        return await readWithRetry(() => {
+          if (throttled) throw Error('R2_THROTTLED');
+          reads[stage]++;
+          return obtain(key);
+        }, () => reads.retries++, delay);
+      } catch (error) {
+        if (error.status === 429) throttled = true;
+        if (transient(error)) unavailable = true;
+        throw error;
+      }
+    },
+  });
+  console.log('Archive R2 proof GETs: ' + JSON.stringify(reads));
   for (const failure of failures) console.warn('Archive reuse fallback: ' + JSON.stringify(failure));
+  // No success evidence on an outage. A later normal Pages run will retry,
+  // without sending the entire inventory to rclone during the incident.
+  if (throttled || (unavailable && (!proof || !Object.keys(proof.buckets).length)))
+    throw Error('R2_REUSE_UNAVAILABLE: retry the release when the service recovers');
   const keys = planKeys(publication, proof);
   // Kept separately from the transport file passed to the uploader.
   fs.writeFileSync(transferFile + '.proof', JSON.stringify({ manifest: publication.manifest, proof }));
@@ -65,7 +107,7 @@ export async function verifyPublicObject(entry, origin, fetcher = fetch) {
   const response = await fetcher(data.R2_BASE + entry.key, {
     redirect: 'error', signal: AbortSignal.timeout(30000), headers: { Origin: origin },
   });
-  if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + entry.key);
+  if (!response.ok) throw Object.assign(new Error('HTTP ' + response.status + ': ' + entry.key), { status: response.status });
   const cors = response.headers.get('access-control-allow-origin');
   if (cors !== origin && cors !== '*') throw new Error('The Pages origin cannot read ' + entry.key);
   const type = String(response.headers.get('content-type') || '').split(';')[0].toLowerCase();
@@ -76,26 +118,31 @@ export async function verifyPublicObject(entry, origin, fetcher = fetch) {
   if (bytes.length !== entry.bytes || digest(bytes) !== entry.sha256) throw new Error('Content mismatch: ' + entry.key);
 }
 
-async function verify(report, transferFile, evidence) {
+export async function verify(report, transferFile, evidence, { delay = sleep } = {}) {
   const publication = expectedObjects(report);
   if (!publication) return;
   const plan = read(transferFile);
   const evidenceFile = read(transferFile + '.proof');
   if (evidenceFile.manifest !== publication.manifest) throw Error('R2_WRONG_EVIDENCE');
   const url = receiptUrl({ repo: process.env.GITHUB_REPOSITORY });
-  const keys = await confirmCoverage(publication, plan, evidenceFile.proof, () => readLiveReceipt(url));
+  const keys = await confirmCoverage(publication, plan, evidenceFile.proof, () =>
+    readWithRetry(() => readLiveReceipt(url), () => console.warn('Retrying the Pages receipt only'), delay));
   const origin = new URL(url).origin;
+  let requests = 0, retries = 0;
   await inParallel(keys, async key => {
     for (let attempt = 1; ; attempt++) {
       try {
+        requests++;
         await verifyPublicObject(publication.objects.get(key), origin);
         return;
       } catch (error) {
-        if (attempt === 3) throw error;
-        await new Promise(resolve => setTimeout(resolve, attempt * 1000));
+        if (attempt === 3 || error.status === 429) throw error;
+        retries++;
+        await delay(attempt * 1000);
       }
     }
-  });
+  }).finally(() => console.log('Archive R2 verification GETs: ' + JSON.stringify({ requests, retries,
+    plannedDirect: keys.length, reused: publication.objects.size - keys.length })));
   fs.appendFileSync(evidence, 'public_data_manifest=' + publication.manifest + '\n');
   console.log('Verified ' + keys.length + ' public archive R2 objects with the Pages origin. The manifest matches the package.');
 }
@@ -108,7 +155,10 @@ export async function confirmCoverage(publication, plan, proof, readCurrent) {
   try {
     const receipt = await readCurrent();
     if (validateReleaseIdentity(receipt, { requireGate: true }) && receipt.publicDataManifest === proof.manifest) return keys;
-  } catch (error) { console.warn('Archive receipt recheck failed:', error.message); }
+  } catch (error) {
+    if (transient(error)) throw Error('R2_REUSE_UNAVAILABLE: live receipt recheck failed', { cause: error });
+    console.warn('Archive receipt recheck failed:', error.message);
+  }
   console.warn('Archive reuse anchor unavailable, verifying every candidate object');
   return [...publication.objects.keys()];
 }
