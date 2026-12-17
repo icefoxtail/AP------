@@ -1,3 +1,4 @@
+import { isRestrictedAnswerAssignment } from '../helpers/assignment-answer-policy.js';
 import { gradingPaper } from '../helpers/exam-grading-store.js';
 import { loadGradingOutput } from '../helpers/exam-grading-rubric.js';
 import puppeteer from '@cloudflare/puppeteer';
@@ -78,6 +79,7 @@ async function createVerifiedEnvelope(assignment, mixedPayload, qpp, questions) 
 
 // options.env(또는 options.fetchImpl)가 있을 때만 "필요한 시험지 파일의 현재 지문"을 받아 캐시 키에 넣는다(없으면 지문 없이 사본만으로 만든다).
 export async function buildPdfIdentity(assignment, options = {}) {
+  if (isRestrictedAnswerAssignment(assignment)) throw new Error('STUDENT_VIEW_ONLY');
   const paper = options.paper ?? (options.env?.DB ? await gradingPaper(options.env, assignment) : null);
   const gradingOutput = options.gradingOutput ?? (paper?.active_v
     ? await loadGradingOutput(options.env.DB, assignment.id, paper.active_v) : null);
@@ -324,6 +326,7 @@ async function withClassInfo(env, assignment) {
 // 내려받을 때: 저장된 PDF를 만든 뒤 시험지 문항이 고쳐졌으면(현재 지문 != 저장된 지문) 고쳐진 내용으로 새로 만들어 돌려준다.
 // 지문을 못 만들거나(시험지 파일을 못 받음) 새로 그리지 못하면 저장된 PDF를 그대로 준다: 다운로드는 어떤 경우에도 막히지 않는다.
 export async function refreshAssignmentPdfIfStale(env, assignment, options = {}) {
+  if (isRestrictedAnswerAssignment(assignment)) return assignment;
   try {
     if (!assignment?.id || assignment.pdf_status !== PDF_STATUS_READY || !assignment.pdf_object_key) return assignment;
     if (!String(assignment.archive_file || '').trim() || !env?.EXAM_PDF_BUCKET || !env?.BROWSER) return assignment;
@@ -364,6 +367,7 @@ export async function refreshAssignmentPdfIfStale(env, assignment, options = {})
 }
 
 export async function ensureAssignmentPdf(env, assignment, options = {}) {
+  if (isRestrictedAnswerAssignment(assignment)) return assignment;
   if (!assignment?.id || !String(assignment.archive_file || '').trim()) return assignment;
   assignment = await withClassInfo(env, assignment);
   const identity = await buildPdfIdentity(assignment, { env });
@@ -439,6 +443,9 @@ function safeDownloadName(assignment) {
 }
 
 export async function createAssignmentPdfDownloadResponse(env, assignment, { refreshManaged = false } = {}) {
+  if (isRestrictedAnswerAssignment(assignment))
+    return Response.json({ success: false, code: 'STUDENT_VIEW_ONLY', error: '이 시험지는 학생 포털에서 열어 주세요.' },
+      { status: 403, headers: { 'Cache-Control': 'private, no-store' } });
   const paper = env?.DB ? await gradingPaper(env, assignment) : null;
   const objectKey = String(assignment?.pdf_object_key || '');
   const currentCalculationKeyPrefix = `exam-pdfs/${PDF_RENDER_REVISION_CALCULATION}/`;

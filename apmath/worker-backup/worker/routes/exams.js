@@ -3,11 +3,12 @@ import { sha256hex } from '../helpers/admin-db.js';
 import { gradeSourceFile } from '../helpers/exam-grading-rubric.js';
 import { archiveDataFetcher } from '../helpers/archive-data-fetch.js';
 import { canAccessClass, canAccessStudent, canAccessStudentsBatch, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
+import { isRestrictedAnswerAssignment, RESTRICTED_ANSWER_SOURCE, releaseScope } from '../helpers/assignment-answer-policy.js';
 import { jsonResponse, readJsonBody } from '../helpers/response.js';
 import { loadSelfStudyForAssignment, loadSelfStudyStudentCountsForClass } from '../helpers/student-self-study.js';
 import { extractArchiveQuestionsFromText, resolveArchiveQuestionNo } from '../helpers/archive-question-bank.js';
 import { createAssignmentPdfDownloadResponse, ensureAssignmentPdf, refreshAssignmentPdfIfStale } from './exam-pdf.js';
-import { handleArchive2 } from './archive2.js';
+import { handleArchive2, rejectUnsupportedAnswerVisibility } from './archive2.js';
 import {
   targetClassGradeSql,
   buildBlueprintMetadataSnapshot,
@@ -1948,6 +1949,9 @@ export async function handleExams(request, env, teacher, path, url) {
       const mode = String(url.searchParams.get('mode') || 'exam');
       if (!['exam', 'sol', 'ans'].includes(mode))
         return jsonResponse({ error: 'invalid output mode' }, 400);
+      if (isRestrictedAnswerAssignment(assignment))
+        return jsonResponse({ success: false, code: 'RESTRICTED_OUTPUT_UNAVAILABLE',
+          error: '숨김 출제의 학생용 자료는 전용 학생 화면에서 볼 수 있습니다.' }, 409);
       let snapshot;
       try {
         snapshot = JSON.parse(String(assignment.mixed_payload_json || 'null'));
@@ -1996,6 +2000,10 @@ export async function handleExams(request, env, teacher, path, url) {
       const assignment=await loadClassExamAssignmentById(env,id);
       if(!assignment)return jsonResponse({error:'출제 내역을 찾을 수 없습니다.'},404);
       if(!(await canAccessClass(currentTeacher,assignment.class_id,env)))return jsonResponse({error:'Forbidden'},403);
+      if (isRestrictedAnswerAssignment(assignment)) {
+        const release = await releaseScope(env, assignment.id).catch(() => null);
+        assignment.answer_visibility = release?.released_at ? 'released' : 'withheld';
+      }
       const paper = await gradingPaper(env, assignment);
       const examTables = await examReadTables(env.DB);
       const students=(await env.DB.prepare(`SELECT r.student_id,s.name,x.reason AS exclusion_reason,CASE WHEN x.student_id IS NULL THEN 0 ELSE 1 END excluded,
@@ -2024,7 +2032,10 @@ export async function handleExams(request, env, teacher, path, url) {
           }),
         });
       }
-      return jsonResponse({success:true,assignment,students});
+
+      const response = jsonResponse({success:true,assignment,students});
+      if (isRestrictedAnswerAssignment(assignment)) response.headers.set('Cache-Control','no-store');
+      return response;
     }
     if ((method === 'GET' || method === 'POST') && id && path[3] === 'pdf') {
       const currentTeacher = await requireTeacher(request, env, teacher);
@@ -2034,6 +2045,9 @@ export async function handleExams(request, env, teacher, path, url) {
       if (!(await canAccessClass(currentTeacher, assignment.class_id, env))) {
         return jsonResponse({ error: 'Forbidden' }, 403);
       }
+      if (isRestrictedAnswerAssignment(assignment))
+        return jsonResponse({ success: false, code: 'RESTRICTED_PDF_UNAVAILABLE',
+          error: '숨김 출제는 학생 화면에서 문제지를 열 수 있습니다. 기존 PDF는 사용하지 않습니다.' }, 409);
       if (method === 'POST') {
         const refreshed = await ensureAssignmentPdf(env, assignment, { force: true });
         return jsonResponse({ success: true, assignment: refreshed });
@@ -2378,8 +2392,13 @@ export async function handleExams(request, env, teacher, path, url) {
         return jsonResponse({ success: false, error: 'Forbidden' }, 403);
       }
 
+      const visibilityError = rejectUnsupportedAnswerVisibility(d);
+      if (visibilityError) return visibilityError;
       const archive_file = normalizeAssignmentArchiveFile(d.archive_file || '');
       const source_type = d.source_type || 'archive';
+      if (source_type === RESTRICTED_ANSWER_SOURCE)
+        return jsonResponse({ success: false, code: 'ANSWER_VISIBILITY_UNAVAILABLE',
+          error: '정답·해설 숨김 출제 전용 경로가 필요합니다.' }, 409);
       const aid = crypto.randomUUID();
       const assignmentColumns = await getTableColumnSet(env, 'class_exam_assignments');
       if (targeted && (!assignmentColumns.has('student_hidden') || !assignmentColumns.has('cancelled_at') ||
@@ -2462,6 +2481,9 @@ export async function handleExams(request, env, teacher, path, url) {
       }
 
       async function finishTargeted(assignment) {
+        if (isRestrictedAnswerAssignment(assignment))
+          return jsonResponse({ success: false, code: 'ASSIGNMENT_IDENTITY_CONFLICT',
+            error: '이미 정답·해설 숨김 상태로 출제되어 있습니다.' }, 409);
         if (!assignment) return jsonResponse({ success: false, error: '대상 학생의 반 소속 또는 재원 상태가 변경되었습니다.' }, 409);
         if (assignment.cancelled_at)
           return jsonResponse({ success: false, assignment, error: '이미 취소된 출제입니다.' }, 409);
@@ -2495,6 +2517,9 @@ export async function handleExams(request, env, teacher, path, url) {
       }
 
       if (existing?.id) {
+        if (isRestrictedAnswerAssignment(existing))
+          return jsonResponse({ success: false, code: 'ASSIGNMENT_IDENTITY_CONFLICT',
+            error: '이미 정답·해설 숨김 상태로 출제되어 있습니다.' }, 409);
         if (targeted) return finishTargeted(existing);
         if (existing.archive2_write_key) {
           return jsonResponse({ success: false, error: 'Archive 2.0의 확정 배부는 원본을 변경할 수 없습니다. 새 문제지로 출제하세요.', assignment_id: existing.id }, 409);

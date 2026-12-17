@@ -3,6 +3,50 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const os=require('node:os'),{spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+// Waiting for the next polling iteration is no help if Chrome never answers the
+// current request. Terminate the session on loss so the failure report and
+// best-effort cleanup do not each wait on the same dead target.
+async function connectCdp(socket, timeoutMs = 32_000) {
+  let nextId = 0, stopped;
+  const pending = new Map();
+  function stop(reason) {
+    if (stopped) return;
+    stopped = reason;
+    for (const { method, timer, reject } of pending.values()) {
+      clearTimeout(timer);
+      reject(new Error(`CDP ${method}: ${reason}`));
+    }
+    pending.clear();
+  }
+  function settle(id, result, error) {
+    const request = pending.get(id);
+    if (!request) return;
+    clearTimeout(request.timer);
+    pending.delete(id);
+    if (error) request.reject(new Error(`CDP ${request.method} (${error.code}): ${error.message}`));
+    else request.resolve(result);
+  }
+  socket.addEventListener('close', ev => stop(`socket closed (${ev.code})`));
+  socket.addEventListener('error', () => stop('socket error'));
+  socket.addEventListener('message', ev => {
+    let message;
+    try { message = JSON.parse(ev.data); } catch { return stop('invalid message'); }
+    if (message.method === 'Inspector.targetCrashed' || message.method === 'Inspector.detached')
+      return stop(message.method);
+    settle(message.id, message.result, message.error);
+  });
+  const request = (method, dispatch) => new Promise((resolve, reject) => {
+    if (stopped) return reject(new Error(`CDP ${method}: ${stopped}`));
+    const id = nextId++;
+    const timer = setTimeout(() => stop(`no response to ${method} after ${timeoutMs}ms`), timeoutMs);
+    pending.set(id, { method, timer, resolve, reject });
+    try { dispatch(id); } catch { stop('send failed'); }
+  });
+  await request('connect', id => socket.addEventListener('open', () => settle(id), { once: true }));
+  return (method, params = {}) => request(method, id => socket.send(JSON.stringify({ id, method, params })));
+}
+
 async function main(){
  const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(fs.existsSync);
  if(!chrome)throw Error('Real Chrome is required');
@@ -11,23 +55,25 @@ async function main(){
   try{const filename=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));
    if(!filename.startsWith(root+path.sep)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){res.writeHead(404);res.end();return;}
    res.setHeader('Content-Type',(types[path.extname(filename)]||'application/octet-stream')+'; charset=utf-8');
-   fs.createReadStream(filename).pipe(res);
+   const file=fs.createReadStream(filename);
+   res.once('close',()=>file.destroy());
+   file.on('error',err=>res.destroy(err)).pipe(res);
   }catch(e){res.writeHead(500);res.end(String(e));}
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'archive-finder-'));
- const proc=spawn(chrome,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-background-networking','--remote-allow-origins=*','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+ // These are real fresh navigations (no back/forward traversal). Do not retain
+ // previous full-catalog documents while the next one loads; storage is unchanged.
+ const proc=spawn(chrome,['--headless=new','--disable-back-forward-cache','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-background-networking','--remote-allow-origins=*','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
  let ws;
  try{
   let port=0;for(let i=0;i<150;i++){if(proc.exitCode!==null)throw Error('Chrome exited');const f=path.join(profile,'DevToolsActivePort');if(fs.existsSync(f)){port=Number(fs.readFileSync(f,'utf8').split('\n')[0]);break;}await sleep(100);}
   if(!port)throw Error('Chrome DevTools unavailable');
-  const target=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+  const target=(await(await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(15000)})).json()).find(x=>x.type==='page');
   if(!target)throw Error('Chrome page target unavailable');
   ws=new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
-  let id=0;const pending=new Map();
-  ws.addEventListener('message',ev=>{const m=JSON.parse(ev.data),p=pending.get(m.id);if(!p)return;pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);});
-  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+  const send=await connectCdp(ws);
+  await send('Inspector.enable');
   const run=async expression=>{const data=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(data.exceptionDetails)throw Error(JSON.stringify(data.exceptionDetails));return data.result.value;};
   const wait=async(expression,label)=>{for(let n=0;n<160;n++){if(await run(expression))return;await sleep(200);}throw Error('Timed out: '+label);};
   await send('Runtime.enable');await send('Page.enable');
@@ -67,8 +113,9 @@ async function main(){
    reportDir:process.env.RPM_MIDDLE_BROWSER_REPORT_DIR||path.join(root,'.tmp','rpm-middle-browser-ci'),
   });
  }finally{
-  ws?.close();proc.kill('SIGTERM');await new Promise(resolve=>server.close(resolve));
+  ws?.close();proc.kill('SIGTERM');await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});
   try{fs.rmSync(profile,{recursive:true,force:true});}catch(e){}
  }
 }
-main().catch(e=>{console.error('ARCHIVE2_FINDER_FILTER_CHROME_FAIL',e);process.exitCode=1;});
+module.exports={connectCdp};
+if(require.main===module)main().catch(e=>{console.error('ARCHIVE2_FINDER_FILTER_CHROME_FAIL',e);process.exitCode=1;});

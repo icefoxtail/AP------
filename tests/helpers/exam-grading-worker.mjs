@@ -38,7 +38,7 @@ export function marksFor(file, points) {
     : { order_no: line.order_no, points: line.order_no === 21 && points !== undefined ? points : grading.formatPoints(line.cap_x100) });
 }
 
-export async function gradingFixture(t, { size = 4, ready = true } = {}) {
+export async function gradingFixture(t, { size = 4, ready = true, bindings = {}, archiveAssets = [] } = {}) {
   const bundled = await build({
     stdin: { contents: `import app from './index.js';
       export default {fetch(request, env) {
@@ -61,11 +61,11 @@ export async function gradingFixture(t, { size = 4, ready = true } = {}) {
       }}`, resolveDir: fileURLToPath(worker) },
     bundle: true, write: false, format: 'esm', external: ['cloudflare:*', 'node:*'],
   });
-  const assets = new Map();
+  const assets = new Map(archiveAssets);
   const mf = new Miniflare({ modules: true, script: bundled.outputFiles[0].text,
     compatibilityDate: '2026-07-11', compatibilityFlags: ['nodejs_compat'], d1Databases: ['DB'],
     r2Buckets: ['EXAM_PDF_BUCKET'], outboundService: () => new Response(null, { status: 404 }),
-    bindings: { ARCHIVE2_ENABLED: 'true' }, serviceBindings: { ARCHIVE2_ASSETS: request => {
+    bindings: { ARCHIVE2_ENABLED: 'true', ...bindings }, serviceBindings: { ARCHIVE2_ASSETS: request => {
       const pathname = decodeURIComponent(new URL(request.url).pathname);
       const relative = pathname.split('/archive/')[1];
       if (!relative || relative.split('/').includes('..')) return new Response(null, { status: 404 });

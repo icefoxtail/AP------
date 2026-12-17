@@ -49,3 +49,23 @@ body[data-archive-view="recent"] .history-surface { max-width: 1160px; margin-in
   .history-surface .history-drafts { padding-inline: 6px; }
   .history-surface .history-draft { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
 }
+
+/* A separate control from hiding an entire assignment from students. */
+.answer-release {
+  border: 1px solid #d9e0dc;
+  border-radius: 12px;
+  background: #f5f8f7;
+  color: #19191d;
+  padding: 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+  font-size: 14px;
+  word-break: keep-all;
+}
+.answer-release strong:not(:empty) { display: block; margin-bottom: 4px; font-size: 15px; }
+.answer-release [role="status"] { margin: 0; }
+.answer-release[data-answer-state="released"] [role="status"] { color: #12614a; }
+.answer-release-actions:not(:empty) { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.answer-release[data-answer-state="confirm"] .answer-release-actions { justify-content: flex-end; }
+.answer-release .answer-release-actions button { min-height: 44px; min-width: 74px; }
+#modal .answer-release .answer-release-actions .primary { background: #19191d; color: white; border-color: #19191d; }

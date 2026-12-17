@@ -7,6 +7,7 @@ import { gradingPaper, loadGradingCurrent } from './exam-grading-store.js';
 import { getAllowedClassIds } from './foundation-db.js';
 import { sha256hex } from './admin-db.js';
 import { normalizeSourceFileForUid } from './assessment-result-items.js';
+import { guardedReviewKey, openReviewIdentity, reviewAlias, reviewIdentityKey, reviewReceipt } from './student-review-identity.js';
 
 const TABLE = 'student_wrong_review_events';
 const PAGE_SIZE = 500;
@@ -35,6 +36,10 @@ function cleanEvent(e) {
       [e.pt, e.tpl].some(value => value != null && value !== '' && !key(value, 100)) ||
       !key(e.attempted_at, 40) || !/^\d{4}-\d\d-\d\dT/.test(e.attempted_at) ||
       !Number.isFinite(Date.parse(e.attempted_at))) return null;
+  const protectedKey = e.question_uid.startsWith('guarded:');
+  if (protectedKey ? !(guardedReviewKey(e.question_uid) && e.kind !== 'original' &&
+      reviewAlias(e.review_alias) && reviewReceipt(e.review_receipt)) :
+    (e.review_alias != null || e.review_receipt != null)) return null;
   // Only allow learning metadata. In particular never store a student token,
   // raw question, solution, or an arbitrary payload copied from a request.
   return {
@@ -44,6 +49,7 @@ function cleanEvent(e) {
     mode: e.mode ?? 'single', round_id: e.round_id ?? null, picked: e.picked ?? null,
     reason: e.reason ?? null, explanation_viewed: Boolean(e.explanation_viewed),
     pt: e.pt || null, tpl: e.tpl || null,
+    ...(protectedKey ? { review_alias:e.review_alias, review_receipt:e.review_receipt } : {}),
   };
 }
 
@@ -231,6 +237,25 @@ export async function appendReview(env, scope, assignment, studentId, body, even
   const bound = await bindSources(db, assignment, studentId, sid, events);
   if (!bound) return failure('INVALID_REVIEW_SOURCE', 422);
 
+  // Decrypt only when a guarded event needs to be written. The authenticated
+  // UID goes into the existing private practice index, not the public body.
+  // Replays after expiry/rotation require an exact existing, still-owned row;
+  // neither such a replay nor an opaque alias alone can create an event.
+  const guarded = bound.some(e => guardedReviewKey(e.question_uid));
+  let refused = null;
+  const identityKey = guarded ? await reviewIdentityKey(env) : null;
+  const canonical = await Promise.all(bound.map(async e => {
+    if (!guardedReviewKey(e.question_uid)) return e;
+    const { review_receipt, ...event } = e;
+    const scope = { studentId,assignmentId:assignment.id,sessionId:sid,roundNo:grade?.round_no,inputHash:grade?.input_hash,
+      originalNo:e.original_no,kind:e.kind };
+    const identity = await openReviewIdentity(identityKey,scope,e.question_uid,e.review_alias,review_receipt);
+    const verified = identity && !identity.expired && identity.uid !== e.source_uid;
+    if (!verified) refused = identity?.expired ? 'REVIEW_PROOF_EXPIRED' : refused || 'REVIEW_PROOF_INVALID';
+    return { ...event, private_review_uid:verified ? identity.uid : null,
+      private_review_expiry:verified ? identity.expiry : null };
+  }));
+
   // A single atomic INSERT makes the authorization and wrong-number check at
   // write time. Any conflicting retry rejects the *whole* batch. A byte-equal
   // retry returns the same receipt without modifying any attempt or timestamp.
@@ -240,13 +265,27 @@ export async function appendReview(env, scope, assignment, studentId, body, even
       SELECT ? AS student_id, ? AS assignment_id, ? AS session_id, ? AS class_id, ? AS round_no, ? AS input_hash,
         json_extract(value,'$.original_no') AS original_no, json_extract(value,'$.source_uid') AS source_uid,
         CASE WHEN json_extract(value,'$.kind')='original' THEN json_extract(value,'$.source_uid')
-          ELSE json_extract(value,'$.question_uid') END AS question_uid, json_extract(value,'$.event_id') AS event_id,
+          ELSE COALESCE(CASE WHEN julianday('now') < julianday(json_extract(value,'$.private_review_expiry') / 1000.0,'unixepoch')
+            THEN json_extract(value,'$.private_review_uid') END,json_extract(value,'$.question_uid')) END AS question_uid,
+        json_extract(value,'$.event_id') AS event_id,
         CASE WHEN julianday(json_extract(value,'$.attempted_at')) > julianday('now','+5 minutes')
           THEN strftime('%Y-%m-%dT%H:%M:%fZ','now') ELSE json_extract(value,'$.attempted_at') END AS attempted_at,
         json_extract(value,'$.outcome') AS outcome,
-        json_extract(value,'$.kind') AS kind, value AS body FROM json_each(?)
+        json_extract(value,'$.kind') AS kind,
+        CASE WHEN json_type(value,'$.private_review_uid') IS NULL THEN value
+          ELSE json_remove(value,'$.private_review_uid','$.private_review_expiry') END AS body FROM json_each(?)
     ), allowed AS MATERIALIZED (
       SELECT e.* FROM incoming e ${scope.joins} WHERE ${scope.active}
+        ${guarded ? `AND (json_type(e.body,'$.review_alias') IS NULL OR (
+          a.source_type IN ('archive','mixed') AND s.assignment_id=e.assignment_id
+          AND EXISTS(SELECT 1 FROM class_students c JOIN students st ON st.id=c.student_id
+            WHERE st.status IN ('재원','active') AND c.class_id=e.class_id AND c.student_id=e.student_id)
+          AND (e.question_uid NOT GLOB 'guarded:*' OR EXISTS (
+            SELECT 1 FROM ${TABLE} same WHERE same.student_id=e.student_id AND same.assignment_id=e.assignment_id
+              AND same.session_id=e.session_id AND same.class_id=e.class_id AND same.event_id=e.event_id
+              AND same.round_no IS e.round_no AND same.input_hash IS e.input_hash AND same.body=e.body
+              AND same.question_uid GLOB 'qid_v1_*'
+          ))))` : ''}
         AND NOT EXISTS (SELECT 1 FROM ${TABLE} old WHERE old.student_id=e.student_id AND old.assignment_id=e.assignment_id
           AND old.event_id=e.event_id AND (old.body<>e.body OR old.session_id<>e.session_id
             OR old.round_no IS NOT e.round_no OR old.input_hash IS NOT e.input_hash))
@@ -256,8 +295,8 @@ export async function appendReview(env, scope, assignment, studentId, body, even
     SELECT * FROM allowed WHERE (SELECT COUNT(*) FROM allowed)=?
     ON CONFLICT(student_id,assignment_id,event_id) DO UPDATE SET event_id=excluded.event_id
     RETURNING event_id`).bind(studentId, assignment.id, sid, assignment.class_id, grade?.round_no ?? null,
-      grade?.input_hash ?? null, JSON.stringify(bound), bound.length).all();
-  if (result.results.length !== bound.length) return failure('REVIEW_CONFLICT', 409);
+      grade?.input_hash ?? null, JSON.stringify(canonical), bound.length).all();
+  if (result.results.length !== bound.length) return failure(refused || 'REVIEW_CONFLICT', 409);
   return { ok: true, success: true, event_ids: bound.map(e => e.event_id) };
 }
 

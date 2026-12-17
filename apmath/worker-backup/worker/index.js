@@ -24,6 +24,7 @@ import { handleStudentRecordTrash } from './routes/student-record-trash.js';
 import { readStaffPublicHolidays, refreshPublicHolidayCalendars } from './helpers/public-holidays.js';
 import { handleCounselReports } from './routes/counsel-reports.js';
 import { handleExams } from './routes/exams.js';
+import { handleAssignmentAnswerPolicy } from './routes/assignment-answer-policy.js';
 import { handleExamGrading } from './routes/exam-grading.js';
 import { autoCompleteExpiredOperationMemos, handleOperations } from './routes/operations.js';
 import { getClassProgressInitialData, handleClassDaily } from './routes/class-daily.js';
@@ -1477,6 +1478,11 @@ async function handleApiRequest(request, env) {
         if (resource === 'counsel-reports') {
           const teacher = await verifyApmathAuth(request, env);
           return await handleCounselReports(request, env, teacher, path, url);
+        }
+
+        if (resource === 'assignment-answer-policy-v1') {
+          const teacher = await verifyApmathAuth(request, env);
+          return await handleAssignmentAnswerPolicy(request, env, teacher, path);
         }
 
         if (

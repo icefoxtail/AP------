@@ -679,3 +679,92 @@ dialog.assign-panel .assign-link:hover { color: var(--brand-hover); }
   .assign-result.is-exclude-failed { margin-inline: -16px; padding-inline: 16px; }
   .assign-panel input[type="date"] { font-size: 16px; }
 }
+
+/* D09: 전용 발행기가 연결된 출제 패널의 선택 단계에서만 사용한다. */
+.assign-panel .assign-foot:has(.d09-compact) {
+  position: relative;
+  padding-block: 8px max(12px, env(safe-area-inset-bottom, 0px));
+}
+.assign-panel .assign-foot:has(.d09-compact) .assign-summary {
+  row-gap: 1px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.assign-panel .d09-count { font-weight: 800; font-size: 22px; letter-spacing: -.04em; }
+.assign-panel .d09-detail { width: 100%; color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.assign-panel .d09-material-key {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  letter-spacing: -.02em;
+}
+.assign-panel .d09-material-label { flex: none; color: var(--ink-2); font-size: 13px; font-weight: 500; padding-right: 6px; }
+.assign-panel .d09-material-first { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-weight: 720; }
+.assign-panel .d09-round, .assign-panel .d09-other { flex: none; white-space: nowrap; font-weight: 700; }
+.assign-panel .d09-other { color: var(--ink-2); }
+.assign-panel .d09-chevron { flex: none; font-size: 17px; line-height: 1; }
+.assign-panel .d09-material-empty { min-height: 26px; margin: 0; color: var(--ink-2); font-size: 13px; }
+.assign-panel .d09-materials { position: relative; }
+.assign-panel .d09-pop {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  z-index: 5;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--control-line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: min(240px, 36dvh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.assign-panel .d09-pop p { font-weight: 700; margin: 0 0 8px; }
+.assign-panel .d09-pop ol { margin: 0; padding-inline-start: 21px; display: grid; gap: 7px; }
+.assign-panel .d09-pop ol strong { display: block; }
+.assign-panel .d09-pop li span { display: block; color: var(--ink-2); font-size: 13px; }
+.assign-panel .d09-visibility {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(100px, 43%);
+  align-items: center;
+  gap: 12px;
+  margin-top: 1px;
+}
+.assign-panel .d09-visibility label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.38;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.assign-panel .d09-visibility label:has(input:disabled) { cursor: default; color: var(--ink-2); }
+.assign-panel .d09-visibility input { margin: 0; width: 21px; height: 21px; accent-color: var(--ink); flex: 0 0 21px; }
+.assign-panel .d09-visibility input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.assign-panel .d09-copy { display: grid; gap: 3px; }
+.assign-panel .d09-copy strong { font-weight: 700; }
+.assign-panel #d09-preview { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.assign-panel input:checked + .d09-copy #d09-preview { color: var(--brand-ink); font-weight: 700; }
+.assign-panel .d09-compact .d09-cta { font-size: 17px; min-height: 50px; }
+@media (max-width: 350px) {
+  .assign-panel .d09-visibility { grid-template-columns: minmax(max-content, 1fr) minmax(80px, 38%); gap: 5px; }
+}

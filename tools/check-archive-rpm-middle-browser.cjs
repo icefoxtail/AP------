@@ -20,26 +20,41 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
     preview: { status: 'NOT_EXERCISED_HERE', reason: 'The existing output browser CI separately verifies preview rendering.' },
   };
   const evaluate = (fn, argument) => run(`(${fn.toString()})(${JSON.stringify(argument)})`);
+  // Write the current phase *before* waiting: a job-level timeout cannot run
+  // finally. Keep command bodies, URLs, query strings and catalog data out.
+  let scenario = 'setup';
+  const checkpoint = phase => {
+    report.lastStage = { scenario, phase, at: new Date().toISOString(), captures: report.screenshots.length };
+    fs.writeFileSync(path.join(directory, 'rpm-middle-browser-stage.json'), JSON.stringify(report.lastStage) + '\n');
+  };
   let initScriptId;
   const snapshot = async name => {
+    if (name !== 'failure') checkpoint(`capture ${name}`);
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     const file = `${name}.png`;
     fs.writeFileSync(path.join(directory, file), Buffer.from(shot.data, 'base64'));
     report.screenshots.push(file);
   };
-  const navigate = async (relative, ready) => {
+  const navigate = async (relative, ready, label) => {
+    scenario = label;
+    checkpoint('previous page diagnostics');
     const previousDiagnostics = await evaluate(() => window.__rpmMiddleBrowserQA ? {
       url: location.href, runtimeErrors: window.__rpmMiddleBrowserQA.errors, blockedWrites: window.__rpmMiddleBrowserQA.blockedWrites,
     } : null);
     if (previousDiagnostics) report.pageDiagnostics.push(previousDiagnostics);
     const previous = await run('window.__rpmMiddleBrowserQA?.documentToken || ""');
+    checkpoint('navigate');
     await send('Page.navigate', { url: new URL(relative, origin).href });
+    checkpoint('wait for new document and ready UI');
     await wait(`window.__rpmMiddleBrowserQA?.documentToken && window.__rpmMiddleBrowserQA.documentToken !== ${JSON.stringify(previous)} && (${ready})`, relative);
   };
   const layout = async name => {
     for (const width of [1440, 390]) {
+      checkpoint(`viewport ${name} ${width}`);
       await send('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 960, deviceScaleFactor: 1, mobile: width === 390 });
+      checkpoint(`animation frames ${name} ${width}`);
       await run('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+      checkpoint(`measure ${name} ${width}`);
       const value = await evaluate(() => ({
         viewport: innerWidth, clientWidth: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2,
@@ -53,18 +68,22 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
       assert.ok(value.clientWidth <= value.viewport && value.viewport - value.clientWidth <= 32, `${name} scrollbar-aware layout width at ${width}`);
       assert.equal(value.overflow, false, `${name} horizontal overflow at ${width}: ${JSON.stringify(value)}`);
     }
+    checkpoint(`restore viewport ${name}`);
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 960, deviceScaleFactor: 1, mobile: false });
   };
   // 단원별 기출은 단원 x 단계 표 한 화면이다: 학년 버튼, 과목 버튼, 단원 행. 표를 그리기 전의 뼈대(.ug-loading)가 아니라 자료가 준비된 표를 기다린다.
   const TABLE_READY = '!!window.UnitPastExams && !!document.querySelector(".ug-grades") && !document.querySelector(".ug-loading")';
-  const openGrade = async grade => {
-    await navigate('/archive/unit-past-exams.html', TABLE_READY);
+  const openGrade = async (grade, label) => {
+    await navigate('/archive/unit-past-exams.html', TABLE_READY, label ? `${grade}: ${label}` : grade);
+    checkpoint('select grade');
     await evaluate(id => {
       const button = [...document.querySelectorAll('.ug-grade')].find(el => el.dataset.profile === id);
       if (!button) throw Error(`Grade button absent: ${id}`);
       button.click();
     }, grade);
+    checkpoint('wait for real unit rows');
     await wait(`window.__rpmMiddleBrowserQA.catalogs[${JSON.stringify(grade)}] && document.querySelector('.ug-grade[aria-pressed="true"]')?.dataset.profile === ${JSON.stringify(grade)} && !!document.querySelector('.ug-row')`, `${grade} real unit rows`);
+    checkpoint('read course rows');
     const view = await evaluate(id => {
       const T = window.ArchiveRpmMiddleToc;
       const catalog = window.__rpmMiddleBrowserQA.catalogs[id];
@@ -95,6 +114,7 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
   };
   // 단원 행을 체크한다(예전 단원 카드 누르기). 자료가 없는 단원이면 null.
   const openUnit = async (grade, unitKey) => {
+    checkpoint(`select ${unitKey}`);
     const opened = await evaluate(key => {
       const buttons = () => [...document.querySelectorAll('.ug-courses .ug-seg')];
       const find = () => [...document.querySelectorAll('.ug-row')].find(row => row.querySelector('input[data-focus^="k:"]')?.dataset.focus === `k:${key}`);
@@ -113,6 +133,7 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
       return null;
     }
     // 소단원(챕터) 선택 칸은 옛 3단계 화면과 함께 사라졌다. 다음 묶음(표 안 소단원 행)이 돌아오기 전까지는 같은 자료를 코어 계산으로 확인한다.
+    checkpoint(`read chapters ${unitKey}`);
     const view = await evaluate(({ grade, unitKey }) => {
       const U = window.UnitPastExamsCore, T = window.ArchiveRpmMiddleToc;
       const unit = window.__rpmMiddleBrowserQA.catalogs[grade].units.find(row => row.key === unitKey);
@@ -137,6 +158,7 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
   };
 
   try {
+    checkpoint('install local read-only fixture');
     const init = await send('Page.addScriptToEvaluateOnNewDocument', { source: `(${function () {
       const qa = window.__rpmMiddleBrowserQA = { documentToken: `${Date.now()}-${Math.random()}`, catalogs: {}, errors: [], blockedWrites: [] };
       try { localStorage.setItem('APMATH_SESSION', JSON.stringify({ id: 'local-read-only', role: 'teacher' })); } catch (_) {}
@@ -166,10 +188,13 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
       } });
     }.toString()})();` });
     initScriptId = init.identifier;
-    await send('Network.enable');
+    // Only URL blocking is needed. Limit DevTools' extra payload buffer, not
+    // the bytes delivered to the page or the catalog the checks inspect.
+    await send('Network.enable', { maxTotalBufferSize: 64 * 1024, maxResourceBufferSize: 8 * 1024 });
     await send('Network.setBlockedURLs', { urls: ['*workers.dev/*', '*supabase.co/*'] });
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 960, deviceScaleFactor: 1, mobile: false });
-    await navigate('/archive/workspace.html?view=compose', 'window.ARCHIVE2_FINAL_CATALOG?.records?.length && document.querySelector("[data-action=compose-grade]")');
+    await navigate('/archive/workspace.html?view=compose', 'window.ARCHIVE2_FINAL_CATALOG?.records?.length && document.querySelector("[data-action=compose-grade]")', 'workspace authority');
+    checkpoint('read authority');
     report.authority = await evaluate(() => {
       const T = window.ArchiveRpmMiddleToc, U = window.UnitPastExamsCore;
       return { unitCount: T.units().length, parentCount: T.parents().length, leafCount: T.authority.leafMappings.length,
@@ -182,7 +207,8 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
     assert.deepEqual(report.authority.countsByBook, { 'M1-1': 9, 'M1-2': 9, 'M2-1': 10, 'M2-2': 10, 'M3-1': 9, 'M3-2': 7 });
     // Exercise the real finder with current parent names plus an existing UID.
     // The UID isolates the exam; it does not replace or inject any catalog row.
-    await navigate('/archive/workspace.html?view=find', 'window.ARCHIVE2_FINAL_CATALOG?.records?.length && document.getElementById("finder-query")');
+    await navigate('/archive/workspace.html?view=find', 'window.ARCHIVE2_FINAL_CATALOG?.records?.length && document.getElementById("finder-query")', 'workspace finder');
+    checkpoint('find current parents');
     const searchTargets = await evaluate(() => {
       const C = window.Archive2Core, U = window.UnitPastExamsCore;
       const catalog = window.ARCHIVE2_FINAL_CATALOG;
@@ -217,7 +243,8 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
     for (const grade of ['중1', '중2', '중3']) if (!searchTargets.some(row => row.grade === grade))
       report.dataGaps.push({ grade, status: 'NO_CURRENT_PARENT_FINDER_RECORDS' });
     await snapshot('finder-current-parent-search');
-    await navigate('/archive/workspace.html?view=compose', 'window.ARCHIVE2_FINAL_CATALOG?.records?.length && document.querySelector("[data-action=compose-grade]")');
+    await navigate('/archive/workspace.html?view=compose', 'window.ARCHIVE2_FINAL_CATALOG?.records?.length && document.querySelector("[data-action=compose-grade]")', 'workspace selection');
+    checkpoint('read runtime catalog');
     report.runtimeCatalogM1 = await evaluate(() => {
       const C = window.Archive2Core, U = window.UnitPastExamsCore, T = window.ArchiveRpmMiddleToc;
       const parents = T.parents('중1').filter(row => row.L1 === '기본 도형' && ['기본 도형', '작도와 합동'].includes(row.L2));
@@ -232,6 +259,7 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
         count: new Set(row.questionUids).size }));
     });
     for (const grade of ['중1', '중2', '중3']) {
+      checkpoint(`workspace selection ${grade}`);
       await evaluate(grade => document.querySelector(`[data-action="compose-grade"][data-grade="${grade}"]`).click(), grade);
       await wait(`document.querySelector('[data-action="compose-grade"][data-grade="${grade}"]')?.getAttribute('aria-pressed') === 'true'`, `${grade} workspace selection`);
       const value = await evaluate(grade => ({ grade,
@@ -267,7 +295,7 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
       legacy.searchParams.set('grade', 'm1'); legacy.searchParams.set('unit', basicUnit); legacy.searchParams.set('step', 'confirm');
       legacy.searchParams.set('mode', 'advanced'); legacy.searchParams.set('collection', '1');
       if (keys.length) legacy.searchParams.set('subUnit', JSON.stringify(keys));
-      await navigate(legacy.pathname + legacy.search, TABLE_READY + ' && !!document.querySelector(".ug-row.is-checked")');
+      await navigate(legacy.pathname + legacy.search, TABLE_READY + ' && !!document.querySelector(".ug-row.is-checked")', 'm1 legacy link');
       const reopened = await evaluate(() => ({ search: location.search, menu: !!document.querySelector('.archive-sidebar'),
         checked: [...document.querySelectorAll('.ug-row.is-checked input')].map(el => el.dataset.focus.slice(2)),
         oldScreen: !!document.querySelector('#unit-stepper, .unit-back, .unit-grade-card, #unit-subunits'),
@@ -284,17 +312,19 @@ module.exports = async function checkArchiveRpmMiddleBrowser({ send, run, wait, 
     }
     for (const [grade, unitLabels] of [['m2', ['일차함수', '삼각형의 성질', '사각형의 성질']], ['m3', ['실수와 그 연산', '다항식의 곱셈과 인수분해', '원의 성질']]]) {
       for (const label of unitLabels) {
-        const view = await openGrade(grade);
+        const view = await openGrade(grade, label);
         const unit = view.expected.find(row => row.label === label);
         assert.ok(unit, `${grade} ${label} current unit exists`);
         const chapters = await openUnit(grade, unit.key);
         if (chapters) await layout(`${grade}-${unit.key.toLowerCase()}-chapters`);
       }
     }
+    checkpoint('complete');
     report.status = report.dataGaps.length ? 'PASS_WITH_REAL_DATA_GAPS' : 'PASS';
     console.log('RPM_MIDDLE_REAL_CHROME_PASS ' + JSON.stringify({ status: report.status, units: 24, parents: 54, dataGaps: report.dataGaps, reportDir: directory }));
     return report;
   } catch (error) {
+    console.error('RPM_MIDDLE_CHROME_FAILURE_STAGE ' + JSON.stringify(report.lastStage));
     report.status = 'FAIL'; report.error = { message: error.message, stack: error.stack };
     try { await snapshot('failure'); } catch (captureError) { report.screenshotError = captureError.message; }
     throw error;

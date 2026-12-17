@@ -10,11 +10,18 @@
 (function (root) {
   "use strict";
   var KEYS = { "login": 1, "home": 1, "wrong-notebook": 1, "omr-list": 1, "omr-input": 1, "omr-result": 1, "omr-self-study": 1 };
+  // 이 학생의 현재 화면에 실제로 대기 중인 시험지가 있을 때만 전용 안내를 쓴다.
+  var recentHeld = '#student-portal-omr-home-section .portal-recent-item[data-answer-visibility="held"]';
+  var listHeld = '.omr-card[data-answer-visibility="held"]';
   var def = {
     host: "student",
     resolveKey: function () {
       try {
         var view = (root.document.body && root.document.body.dataset.studentView) || "";
+        if (view === "home" && root.document.querySelector(recentHeld)) return "home-held";
+        if (view === "omr-list" && root.document.querySelector(listHeld)) return "omr-list-held";
+        if (view === "omr-self-study" && root.document.querySelector("[data-ss-guarded]")) return "omr-self-study-guarded";
+        if (view === "wrong-notebook" && root.document.querySelector("[data-review-guarded]")) return "wrong-notebook-guarded";
         return KEYS[view] ? view : "";
       } catch (e) { return ""; }
     },
@@ -282,6 +289,86 @@
         tour: []
       }
     }
+  };
+  // 새 걸음은 학생이 ?를 눌렀을 때만. 기존 화면의 첫 안내와 이미 본 기록은 바꾸지 않는다.
+  var waitingText = "선생님이 정답과 해설을 공개하면 직접 채점할 수 있어요.";
+  function waitingCard(selector) {
+    return {
+      title: "‘시험지 보기’만 보일 때",
+      lines: [
+        "**시험지 보기**를 눌러 문제부터 풀어요.",
+        waitingText,
+        "지금은 틀린 번호를 제출할 수 없어요."
+      ],
+      action: { label: "시험지 위치 보기", targets: [
+        { sel: selector + " .exam-open", hint: "먼저 문제를 풀어요. " + waitingText },
+        { sel: selector, hint: waitingText }
+      ] }
+    };
+  }
+  var home = def.screens.home;
+  def.screens["home-held"] = {
+    title: home.title,
+    autoTour: false,
+    cards: [waitingCard(recentHeld), home.cards[0]].concat(home.cards.slice(2)),
+    tour: [
+      { sel: recentHeld + " .exam-open", text: "**시험지 보기**를 눌러 문제부터 풀어요." },
+      { sel: recentHeld, text: waitingText },
+      { sel: '[data-portal-feature="exams"]', text: "다른 시험지는 **내 시험지**에서 열어요." }
+    ].concat(home.tour.slice(2))
+  };
+  var list = def.screens["omr-list"];
+  def.screens["omr-list-held"] = {
+    title: list.title,
+    autoTour: false,
+    cards: [waitingCard(listHeld), {
+      title: "정답이 공개되면",
+      lines: [
+        "**정답 보기**로 채점하고, 풀이가 궁금하면 **해설 보기**를 눌러요.",
+        "채점한 뒤 **틀린 번호 체크**를 눌러 틀린 번호를 제출해요."
+      ]
+    }].concat(list.cards.slice(2)),
+    tour: [
+      { sel: listHeld + " .exam-open", text: "**시험지 보기**를 눌러 문제부터 풀어요." },
+      { sel: listHeld, text: waitingText + " 채점을 마친 뒤 **틀린 번호 체크**를 눌러요." },
+      list.tour[0]
+    ]
+  };
+  // Only on the practice screens that actually received the limited batch.
+  // Do not promise a new round or a printable paper in this mode.
+  def.screens["omr-self-study-guarded"] = {
+    title: "유사 문항 연습",
+    autoTour: false,
+    cards: [{
+      title: "틀린 번호별로 연습하기",
+      lines: [
+        "지금 풀 수 있는 유사 문항을 틀린 번호마다 최대 두 개씩 보여 줘요.",
+        "**오답 다시 풀기**가 보이면 눌러서 원래 문제로 돌아갈 수 있어요.",
+        "새 문항이 없으면 나중에 **다시 불러오기**를 눌러 보세요."
+      ],
+      action: { label: "복습 단추 보기", targets: [
+        { sel: "[data-ss-original]", hint: "원래 문제로 돌아가요." },
+        { sel: ".ss-next", hint: "원래 문제로 돌아가요." },
+        { sel: "[data-ss-retry-load]", hint: "다시 확인해요." }
+      ] }
+    }, def.screens["omr-self-study"].cards[0]],
+    tour: []
+  };
+  def.screens["wrong-notebook-guarded"] = {
+    title: "오답에서 이어 풀기",
+    autoTour: false,
+    cards: [{
+      title: "비슷한 문제를 한 문제씩 풀어요",
+      lines: [
+        "원래 문제를 맞히면 지금 풀 수 있는 유사 문항으로 연습해요.",
+        "새 문항이 없을 때는 **원본 다시 풀기**로 복습하거나 **오답 목록으로** 돌아가세요.",
+        "복습해도 제출한 시험 점수는 바뀌지 않아요."
+      ],
+      action: { label: "오답 목록 단추 보기", targets: [
+        { sel: "[data-review-guarded] > .review-actions > button:first-child", hint: "목록으로 돌아가서 다른 오답을 골라요." }
+      ] }
+    }, def.screens["wrong-notebook"].cards[2]],
+    tour: []
   };
   if (typeof module === "object" && module.exports) module.exports = def;
   else if (root.APHelp) root.APHelp.mount(def);

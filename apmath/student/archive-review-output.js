@@ -20,6 +20,7 @@
     }
   }
   async function prepare(exam, mode, output, baseUrl) {
+    if (exam?.answer_visibility || exam?.source_type === 'd09_restricted_v1') throw new Error('STUDENT_VIEW_ONLY');
     if (!['exam', 'sol', 'ans'].includes(mode)) throw new Error('지원하지 않는 보기 방식입니다.');
     const raw = String(exam?.mixed_payload_json || '').trim();
     // Originals issued before snapshots existed retain their existing source route.
@@ -29,6 +30,7 @@
       return null;
     }
     const payload = JSON.parse(raw);
+    if (['assignment-exam-only-v1','assignment-answers-released-v1'].includes(payload?.meta?.sourceKind)) throw new Error('STUDENT_VIEW_ONLY');
     const assignmentId = String(exam?.assignment_id || '').trim();
     if (!assignmentId || !Array.isArray(payload?.questions) || !payload.questions.length ||
         !payload.meta || typeof payload.meta !== 'object' || Array.isArray(payload.meta))

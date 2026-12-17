@@ -2,7 +2,8 @@
    보관함·문제지 만들기에서 저장본을 옛 화면(index.html)의 모달 없이 바로 반과 학생을 골라 낸다.
    세 부분으로 나뉜다: (1) 상태 기계 createModel — DOM 없이 돌고 테스트에서 가짜 request를 꽂는다,
    (2) 글자 렌더 render* — 상태에서 HTML 문자열만 만든다, (3) 화면 제어 open — dialog·포커스·닫기 잠금.
-   서버(Worker)는 바꾸지 않고 기존 API만 쓴다. 요청 본문·헤더는 옛 모달(index.html registerIndexClassExamAssignment)의
+   저장본 D09는 교사 권한·서버 지원을 확인하고 체크한 경우에만 정답·해설을 숨기는 전용 발행 API를 쓴다.
+   그 외 기본 출제 요청 본문·헤더는 옛 모달(index.html registerIndexClassExamAssignment)의
    저장본 출제와 정확히 같다: POST /class-exam-assignments, 헤더 X-Archive2-Contract: archive2-v1,
    본문 {contract_version, saved_paper_id, assignment_batch_id, class_id, student_ids, exam_date}.
 
@@ -30,6 +31,7 @@
   "use strict";
 
   const CONTRACT = "archive2-v1";
+  const ANSWER_POLICY = "/assignment-answer-policy-v1";
   const STORAGE_KEY = "archive2.assign.batch.v1";
   const BATCH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
   // 읽기(반 목록·명단)는 api()와 같은 30초. 출제 POST는 서버가 그 안에서 PDF를 동기로 만든다:
@@ -155,10 +157,10 @@
         if (!merged()[key]) put(key, { id: "-", at: now(), st: "new" });
       },
       // 요청을 보내기 직전 'sent', 확정 실패(서버가 거절) 'failed'. 'sent'로 남은 것은 결과를 모르는 건이다.
-      mark(paperId, classId, date, st) {
+      mark(paperId, classId, date, st, answerHold = false) {
         const key = keyOf(paperId, classId, date);
         const current = merged()[key];
-        if (current) put(key, { ...current, st });
+        if (current) put(key, { ...current, st, ...(answerHold ? { answerHold: true } : {}) });
       },
       clear(paperId, classId, date) {
         const key = keyOf(paperId, classId, date);
@@ -189,10 +191,13 @@
       } catch { return []; }
     };
     return {
-      add(paperId, classId, date) {
+      add(paperId, classId, date, withheld = false) {
         const key = `${paperId}|${classId}|${date}`;
-        memory.set(key, true);
+        memory.set(key, withheld);
         try { storage?.setItem(DONE_KEY, JSON.stringify([...new Set([...read(), key])].slice(-200))); } catch { /* 메모리로 계속한다 */ }
+      },
+      withheld(paperId, classId, date) {
+        return memory.get(`${paperId}|${classId}|${date}`) === true;
       },
       // 같은 문제지·같은 반에서 이번 접속에 성공한 날짜들(새 것부터).
       datesFor(paperId, classId) {
@@ -459,10 +464,20 @@
   function createModel(options = {}) {
     const request = options.request;
     if (typeof request !== "function") throw new Error("request function required");
+    const papers = normalizePapers(options.items || options.papers);
+    // 저장본에서만 서버가 새 출제와 수동 공개 모두 지원하는지 확인한다. 패널이 열린 후에는 바꾸지 않는다.
+    async function supportsAnswerHold() {
+      if (options.answerVisibilityV1 !== true || !papers.length || papers.some((paper) => paper.kind)) return false;
+      try {
+        const data = await request(ANSWER_POLICY + "/capabilities", { method: "GET", timeoutMs: 4000 });
+        return data?.success === true && data.enabled === true && data.release === true
+          && Array.isArray(data.issue_kinds) && data.issue_kinds.includes("saved_paper");
+      } catch { return false; }
+    }
+    const manualExclusions = new Set();
     const now = options.now || (() => Date.now());
     const store = options.store || createBatchStore({ storage: options.storage || null, uuid: options.uuid, now });
     const classGrade = options.classGrade || defaultClassGrade;
-    const papers = normalizePapers(options.items || options.papers);
     const history = options.history || null;
     const onDone = options.onDone || (() => {});
     const issuedHere = options.doneStore || createDoneStore({ storage: options.sessionStorage || null });
@@ -500,6 +515,8 @@
       qpp: 4, // 원본 패널은 항상 4문항으로 시작한다(`바꾸기`로만 2·6·8)
       qppOpen: false,
       excluded: new Set(),
+      answerVisibilityV1: false,
+      hideAnswersSolutions: false,
       jobs: [],
       starting: false,
       working: false,
@@ -510,7 +527,45 @@
       openGroups: new Set(),
     };
     let loadSeq = 0;
-    const emit = () => { for (const listener of listeners) { try { listener(state); } catch { /* 화면 오류가 출제를 막지 않는다 */ } } };
+    // 지원 여부는 교사·문제지별 서버 판정이다. 같은 창에서는 같은 ID를 반·학생 수만큼 다시 검사하지 않는다.
+    const eligibility = new Map();
+    const issuePapers = (current) => [...new Map(current.combos.map(({ paper }) => [paper.id, paper])).values()];
+    const unknownSupport = "정답·해설 숨기기 지원 여부를 확인하지 못해 출제하지 않았습니다.";
+    function requestEligibility(paper) {
+      if (eligibility.has(paper.id)) return eligibility.get(paper.id).pending;
+      const check = { message: "", retry: false };
+      eligibility.set(paper.id, check);
+      check.pending = (async () => {
+        let result;
+        try {
+          result = await request(ANSWER_POLICY + "/eligibility?saved_paper_id=" + encodeURIComponent(paper.id),
+            { method: "GET", timeoutMs: 6000 });
+        } catch { /* 확인하지 못한 요청은 공개 출제로 바꾸지 않는다. */ }
+        if (result?.success !== true || result.saved_paper_id !== paper.id || typeof result.eligible !== "boolean") {
+          check.message = unknownSupport;
+          check.retry = true;
+        } else if (!result.eligible) {
+          const number = Number.isInteger(result.question_no) && result.question_no > 0 ? result.question_no : null;
+          const reason = result.code === "UNSUPPORTED_RESTRICTED_QUESTION"
+            ? (number ? number + "번 문항의 " : "문항의 ") + "그림이나 출력 형식은 정답·해설 숨기기를 지원하지 않습니다."
+            : "정답·해설 숨기기를 지원하지 않는 문제지입니다.";
+          check.message = `「${paper.title}」 ${reason}`;
+        }
+        if (check.message && state.phase === "select" && state.hideAnswersSolutions && !state.starting &&
+          eligibility.get(paper.id) === check && plan().combos.some((combo) => combo.paper.id === paper.id)) emit();
+      })();
+      return check.pending;
+    }
+    function retryEligibility() {
+      if (state.phase !== "select" || state.starting || !state.hideAnswersSolutions) return;
+      for (const [id, check] of eligibility) if (check.retry) eligibility.delete(id);
+      emit();
+    }
+    function emit() {
+      if (state.phase === "select" && state.hideAnswersSolutions && !state.starting)
+        for (const paper of issuePapers(plan())) requestEligibility(paper);
+      for (const listener of listeners) { try { listener(state); } catch { /* 화면 오류가 출제를 막지 않는다 */ } }
+    }
     const comboKey = (paperId, classId) => `${paperId}|${classId}`;
     const classById = (id) => state.classes.find((cls) => cls.id === id);
     const selectedIds = (cls) => {
@@ -601,7 +656,9 @@
       return paper.loading;
     }
     async function load() {
+      if (state.starting || state.working) return false;
       const seq = ++loadSeq;
+      const capability = supportsAnswerHold();
       state.phase = "loading";
       state.error = "";
       emit();
@@ -625,7 +682,9 @@
         emit();
         return false;
       }
+      const enabled = await capability;
       if (seq !== loadSeq) return false;
+      state.answerVisibilityV1 = enabled;
       const rows = Array.isArray(data?.classes) ? data.classes : Array.isArray(data?.data) ? data.data : [];
       state.classes = rows.filter((row) => text(row?.id)).map((row) => ({
         id: text(row.id),
@@ -652,8 +711,11 @@
     }
 
     async function loadRoster(classId) {
+      if (state.starting && state.hideAnswersSolutions) return false;
       const cls = classById(classId);
       if (!cls) return false;
+      // 날짜 변경·명단 갱신은 새 수신자 추가 동의가 아니다. 선택한 ID와 새 명단의 교집합만 유지한다.
+      if (state.answerVisibilityV1 && cls.rosterState === "ready") cls.studentIds = new Set(selectedIds(cls));
       const token = ++cls.token;
       cls.rosterState = "loading";
       emit();
@@ -676,14 +738,18 @@
         .filter((s) => text(s?.id)).map((s) => ({ id: text(s.id), name: text(s.name) || "이름 없음", submitted: Boolean(s.already_submitted) }));
       cls.roster = roster;
       cls.rosterState = "ready";
-      cls.studentIds = null;
+      cls.studentIds = state.answerVisibilityV1 && cls.studentIds
+        ? new Set(roster.filter((student) => cls.studentIds.has(student.id)).map((student) => student.id)) : null;
       if (!roster.length) cls.checked = false; // 학생 0명 반은 고를 수 없다
       emit();
       return true;
     }
 
     function applyAutoExclusion(cls) {
-      for (const paper of papers) state.excluded.delete(comboKey(paper.id, cls.id));
+      for (const paper of papers) {
+        const key = comboKey(paper.id, cls.id);
+        if (manualExclusions.has(key)) state.excluded.add(key); else state.excluded.delete(key);
+      }
       // 문제지가 여러 권이면 같은 날 이미 낸 (문제지, 반)은 기본으로 뺀다. 한 권이면 반 줄 자체가 그 확인이다.
       if (papers.length > 1 && cls.checked)
         for (const paper of papers) if (dupInfo(paper.id, cls).sameDate) state.excluded.add(comboKey(paper.id, cls.id));
@@ -737,8 +803,19 @@
       cls.expanded = !cls.expanded;
       emit();
     }
+    function setHideAnswersSolutions(checked) {
+      if (!state.answerVisibilityV1 || typeof checked !== "boolean" || state.phase !== "select" || state.starting || state.working) return false;
+      if (checked !== state.hideAnswersSolutions) {
+        state.hideAnswersSolutions = checked;
+        emit();
+      }
+      return true;
+    }
     function toggleCombo(key, included) {
       if (state.phase !== "select" || state.starting) return;
+      if (state.answerVisibilityV1) {
+        if (included) manualExclusions.delete(key); else manualExclusions.add(key);
+      }
       if (included) state.excluded.delete(key); else state.excluded.add(key);
       emit();
     }
@@ -752,7 +829,13 @@
         // 내역 재출제의 명단은 날짜와 무관하므로 개별 선택을 유지한다.
         if (fromHistory) continue;
         // 출제일이 바뀌면 명단의 '이미 제출' 표시가 달라지므로 켜진 반의 명단을 다시 받는다.
-        if (cls.rosterState !== "idle") { cls.token += 1; cls.rosterState = "idle"; cls.roster = null; cls.studentIds = null; }
+        if (cls.rosterState !== "idle") {
+          if (!state.answerVisibilityV1) cls.studentIds = null;
+          else if (cls.rosterState === "ready") cls.studentIds = new Set(selectedIds(cls));
+          cls.token += 1;
+          cls.rosterState = "idle";
+          cls.roster = null;
+        }
         if (cls.checked) pending.push(loadRoster(cls.id));
       }
       emit();
@@ -786,23 +869,36 @@
         const entry = { cls, studentIds: ids, combos: [] };
         for (const paper of papers) {
           const key = comboKey(paper.id, cls.id);
-          const combo = { key, paper, cls, studentIds: ids, included: !state.excluded.has(key), dup: dupInfo(paper.id, cls) };
+          const dup = dupInfo(paper.id, cls);
+          const prior = dup.sameDate;
+          const locked = Boolean(prior && (state.hideAnswersSolutions || prior.hide_answers_solutions ||
+            prior.answer_visibility === "withheld" || (prior.fromSession && issuedHere.withheld?.(paper.id, cls.id, state.date)) ||
+            (state.answerVisibilityV1 && prior.student_hidden)));
+          const combo = { key, paper, cls, studentIds: ids, included: !locked && !state.excluded.has(key), dup, locked };
           entry.combos.push(combo);
           if (combo.included) combos.push(combo);
         }
         classes.push(entry);
       }
       const used = classes.filter((entry) => entry.combos.some((combo) => combo.included));
+      // 응답을 잃은 발행은 결과 창의 같은 본문으로만 확인한다. 다시 연 창의 기본값(공개)으로 재전송하지 않는다.
+      const waiting = combos.some(({ paper, cls, studentIds }) => {
+        const prior = store.peek(batchPaperKey(paper, studentIds), cls.id, state.date);
+        return prior?.st === "sent" && (Boolean(state.answerVisibilityV1) || prior.answerHold === true);
+      });
+      const holdError = state.hideAnswersSolutions && combos.map(({ paper }) => eligibility.get(paper.id)).find((check) => check?.message);
+      const blocked = waiting || Boolean(holdError) || Boolean(state.answerVisibilityV1 && (skipped.length || state.authLost));
       return {
-        classes, skipped, combos, loading,
+        classes, skipped, combos, loading, waiting, blocked, holdError,
         classCount: used.length,
         paperCount: new Set(combos.map((combo) => combo.paper.id)).size,
-        studentCount: used.reduce((sum, entry) => sum + entry.studentIds.length, 0),
+        studentCount: state.answerVisibilityV1 ? new Set(used.flatMap((entry) => entry.studentIds)).size
+          : used.reduce((sum, entry) => sum + entry.studentIds.length, 0),
       };
     }
     const canSubmit = () => state.phase === "select" && !state.starting && !state.working && (() => {
       const current = plan();
-      return !current.loading && current.combos.length > 0;
+      return !current.loading && !current.blocked && current.combos.length > 0;
     })();
 
     // ---- 보내기 ----
@@ -815,6 +911,7 @@
         class_id: job.classId,
         student_ids: job.studentIds.slice(),
         student_hidden: job.initiallyHidden,
+        ...(job.hideAnswersSolutions ? { hide_answers_solutions: true } : {}),
         exam_date: job.date,
       });
     }
@@ -893,6 +990,7 @@
           assignmentId: "", message: "", pdfError: "", pdfBusy: false, already: false, auth: false, rebuild: false,
         };
         job.initiallyHidden = initiallyHidden;
+        job.hideAnswersSolutions = state.hideAnswersSolutions;
         job.body = original ? originalBodyFor(job, combo.paper, combo.cls, combo.paper.questions, scope, stamp)
           : unit ? unitBodyFor(job, combo.paper, combo.cls, scope, stamp) : bodyFor(job);
         return job;
@@ -904,6 +1002,21 @@
       return Date.parse(/[zZ]|[+-]\d{2}:?\d{2}$/.test(raw) ? raw : `${raw.replace(" ", "T")}Z`);
     };
     const isCancelledAssignment = (assignment) => Boolean(text(assignment?.cancelled_at)) || Number(assignment?.is_cancelled) === 1;
+    // 확인 불가한 응답·다른 반/학생/문제지·이미 공개된 기존 건은 정답 숨김 성공으로 세지 않는다.
+    function verifiedVisibility(job, response) {
+      if (!job.hideAnswersSolutions) return true;
+      const row = response?.assignment;
+      const ids = row?.student_ids;
+      if (response?.success === true && response.saved === true && typeof row?.id === "string" && text(row.id)
+        && [false, 0].includes(row.student_hidden) && [true, 1].includes(row.hide_answers_solutions)
+        && row.answer_visibility === "withheld" && !isCancelledAssignment(row)
+        && row.class_id === job.classId && row.exam_date === job.date && row.saved_paper_id === job.paperId
+        && Array.isArray(ids) && ids.length === job.studentIds.length && new Set(ids).size === ids.length
+        && ids.every((id) => job.studentIds.includes(id))) return true;
+      job.status = "unknown";
+      job.message = "정답·해설이 숨겨졌는지 확인할 수 없습니다. 출제 내역을 확인하세요.";
+      return false;
+    }
     function applySuccess(job, response, startedAt) {
       const assignment = response?.assignment;
       if (!assignment?.id) {
@@ -911,6 +1024,7 @@
         job.message = "서버에서 응답을 받았지만 출제 번호가 없습니다. 출제가 되었는지 확인이 필요합니다.";
         return;
       }
+      if (!verifiedVisibility(job, response)) return;
       // 단원별 출제는 헤더 없는 옛 경로라 서버가 같은 (반, 출제일, 문제지)의 기존 건을 그대로 갱신해 돌려준다.
       // 그 건이 취소된 상태면 학생에게 보이지 않으므로 성공으로 세지 않는다.
       if (job.kind === "unit" && isCancelledAssignment(assignment)) {
@@ -928,19 +1042,43 @@
       // 서버는 같은 키·같은 학생이면 기존 건을 그대로 돌려준다. 만든 시각이 이번 요청보다 한참 앞이면 '이미 있던 건'이다.
       const created = createdMs(assignment.created_at);
       job.already = Number.isFinite(created) && created < startedAt - 120000;
-      const pdfStatus = text(assignment.pdf_status);
+      const pdfStatus = job.hideAnswersSolutions ? "" : text(assignment.pdf_status);
       if (pdfStatus && pdfStatus !== "ready") {
         job.status = "ok-pdf";
         warnRaw(text(assignment.pdf_error || response?.error));
         job.pdfError = PDF_DELAY_MESSAGE;
       } else job.status = "ok";
       store.clear(job.batchKey, job.classId, job.date);
-      issuedHere.add(job.paperId, job.classId, job.date);
+      issuedHere.add(job.paperId, job.classId, job.date, job.hideAnswersSolutions);
       if (job.kind !== "saved") recentCache.reset(); // 다음에 열 때 방금 낸 건이 이력에 보이게 한다
       state.dirty = true;
     }
     function applyFailure(job, error) {
       const info = classifyError(error, { original: job.kind === "original", unit: job.kind === "unit", history: job.kind === "history" });
+      if (job.hideAnswersSolutions && info.kind === "ok-pdf") {
+        // 전용 경로에는 PDF 저장 후 502 예외 계약이 없다.
+        job.status = "unknown";
+        job.message = "정답·해설 공개 상태를 출제 내역에서 확인하세요.";
+        return;
+      }
+      if (job.hideAnswersSolutions) {
+        const number = text(error?.data?.error).match(/^(\d{1,5})번 문항/)?.[1];
+        const messages = {
+          ANSWER_VISIBILITY_UNAVAILABLE: "정답·해설을 숨길 수 없어 출제하지 않았습니다.",
+          INVALID_ANSWER_VISIBILITY: "정답·해설 공개 설정을 확인하지 못해 출제하지 않았습니다.",
+          UNSUPPORTED_RESTRICTED_SOURCE: "이 문제지는 정답·해설 숨기기를 지원하지 않아 출제하지 않았습니다.",
+          UNSUPPORTED_RESTRICTED_QUESTION: `${number ? number + "번 문항의" : "문항의"} 그림이나 출력 형식이 정답·해설 숨기기를 지원하지 않아 출제하지 않았습니다.`,
+          ASSIGNMENT_SCOPE_CHANGED: "반·학생 또는 저장본이 변경되어 출제하지 않았습니다.",
+        };
+        const code = error?.data?.code;
+        if (Object.hasOwn(messages, code)) {
+          job.status = error.data.saved === false ? "failed" : "unknown";
+          job.noRetry = job.status === "failed";
+          job.message = job.noRetry ? messages[code] : "출제 여부를 내역에서 확인하세요.";
+          if (job.noRetry) store.mark(job.batchKey, job.classId, job.date, "failed");
+          return;
+        }
+      }
       job.auth = Boolean(info.auth);
       // 원본·단원별 출제는 batch id가 없어 취소된 건과 같은 키를 피할 길이 날짜뿐이다: '새로 출제'를 주지 않는다.
       job.noReissue = job.kind === "original" || job.kind === "unit";
@@ -1011,12 +1149,20 @@
       job.noRetry = false;
       job.stale = false;
       const startedAt = now();
-      store.mark(job.batchKey, job.classId, job.date, "sent");
+      store.mark(job.batchKey, job.classId, job.date, "sent", job.hideAnswersSolutions);
       emit();
       // 단원별 출제는 계약 헤더 없이 보낸다(서버의 헤더 경로는 단원별 문제지를 받지 못한다).
-      const post = () => request("/class-exam-assignments", job.kind === "unit"
-        ? { method: "POST", body: job.body, timeoutMs: WRITE_TIMEOUT_MS }
-        : { method: "POST", headers: { "X-Archive2-Contract": CONTRACT }, body: job.body, timeoutMs: WRITE_TIMEOUT_MS });
+      const post = () => {
+        const options = { method: "POST", body: job.body, timeoutMs: WRITE_TIMEOUT_MS };
+        if (job.kind !== "unit") options.headers = { "X-Archive2-Contract": CONTRACT };
+        // 구형 POST는 모르는 옵션을 무시할 수 있다. 숨김 요청과 재시도는 전용 경로 외에 보내지 않는다.
+        if (job.body.hide_answers_solutions || job.hideAnswersSolutions) {
+          if (!state.answerVisibilityV1 || job.kind !== "saved" || job.body.hide_answers_solutions !== true || job.body.student_hidden !== false)
+            throw new Error("정답·해설 숨기기 요청을 확인할 수 없습니다.");
+          return request(ANSWER_POLICY + "/issue", options);
+        }
+        return request("/class-exam-assignments", options);
+      };
       let response;
       try {
         try {
@@ -1064,14 +1210,21 @@
       try { onDone({ jobs: state.jobs.slice(), succeeded: state.jobs.filter((job) => job.status === "ok" || job.status === "ok-pdf").length }); } catch { /* 보관함 새로고침 실패가 결과를 가리지 않는다 */ }
     }
     function start(initiallyHidden = false) {
+      if ((state.answerVisibilityV1 && initiallyHidden) || (!state.answerVisibilityV1 && state.hideAnswersSolutions)) return Promise.resolve(false);
       // 이중 클릭 방지: 첫 호출이 동기적으로 잠근다.
       if (state.starting || state.working || state.phase !== "select") return Promise.resolve(false);
       const current = plan();
-      if (current.loading || !current.combos.length) return Promise.resolve(false);
+      if (current.loading || current.blocked || !current.combos.length) return Promise.resolve(false);
       state.starting = true;
       state.working = true;
       state.startError = "";
       state.startErrorDetail = null;
+      if (state.hideAnswersSolutions) {
+        // 한 건이라도 부적합·미확인이면 첫 POST도 시작하지 않는다. 실발행 시 서버가 다시 검증한다.
+        const checks = issuePapers(current).map(requestEligibility);
+        emit();
+        return Promise.all(checks).then(() => run(false));
+      }
       const wantsUnit = current.combos.some((combo) => combo.paper.kind === "unit");
       const wantsOriginal = current.combos.some((combo) => combo.paper.kind === "original");
       if (!wantsUnit && !wantsOriginal) return Promise.resolve(run(initiallyHidden));
@@ -1145,7 +1298,7 @@
     function run(initiallyHidden) {
       // 준비가 끝난 뒤 계획을 다시 읽는다(준비 중 바뀌지 않게 토글을 잠가 두었지만 명단 응답은 그 사이 올 수 있다).
       const current = plan();
-      if (current.loading || !current.combos.length) {
+      if (current.loading || current.blocked || !current.combos.length) {
         state.starting = false;
         state.working = false;
         emit();
@@ -1192,7 +1345,7 @@
 
     async function retryPdf(key) {
       const job = state.jobs.find((row) => row.key === key);
-      if (!job || job.status !== "ok-pdf" || !job.assignmentId || job.pdfBusy || isBusy()) return false;
+      if (!job || job.hideAnswersSolutions || job.status !== "ok-pdf" || !job.assignmentId || job.pdfBusy || isBusy()) return false;
       job.pdfBusy = true;
       emit();
       try {
@@ -1241,7 +1394,7 @@
 
     return {
       state, load, loadRoster, toggleClass, toggleStudent, selectAllStudents, toggleStudentList, toggleCombo, setDate,
-      plan, canSubmit, start, retryFailed, confirmUnknown, retryPdf, isBusy, requestClose, results,
+      plan, canSubmit, setHideAnswersSolutions, retryEligibility, start, retryFailed, confirmUnknown, retryPdf, isBusy, requestClose, results,
       dupInfo, pendingNotes, store, canCompareSubmitted, selectUnsubmitted, unsubmittedCount, reissue,
       setQpp, toggleQpp, loadOriginalHistory,
       retryRoster: loadRoster,
@@ -1395,11 +1548,13 @@
       const note = combo.dup.sameDate
         ? `<span class="assign-warn">${esc(dayLabel(combo.dup.sameDate.date, model.state.date))}에 이미 냈습니다</span>`
         : combo.dup.cancelledSameDate ? '<span class="assign-warn">낸 출제가 취소된 상태라 같은 날짜로는 다시 낼 수 없습니다</span>' : "";
-      return `<li><label><input type="checkbox" data-assign-action="combo" data-key="${esc(combo.key)}" data-focus="combo-${esc(combo.key)}"${combo.included ? " checked" : ""}><span>${esc(combo.paper.title)}</span></label>${note}</li>`;
+      return `<li><label><input type="checkbox" data-assign-action="combo"${combo.locked ? " disabled" : ""} data-key="${esc(combo.key)}" data-focus="combo-${esc(combo.key)}"${combo.included ? " checked" : ""}><span>${esc(combo.paper.title)}</span></label>${note}</li>`;
     }).join("")}</ul></li>`).join("");
     return `<section class="assign-combos"><h3>출제 건 확인</h3><ul>${rows}</ul></section>`;
   }
   function summaryMarkup(model, plan) {
+    if (model.state.answerVisibilityV1) return issueSummary(model.state, plan);
+    if (plan.waiting) return '<p class="assign-summary" role="status">이전 출제 내역을 먼저 확인하세요.</p>';
     const total = plan.combos.length;
     if (plan.loading) return '<p class="assign-summary" role="status">명단을 확인하는 중…</p>';
     if (!total && plan.skipped.some((cls) => cls.rosterState === "ready"))
@@ -1436,9 +1591,11 @@
       try { extra = model.state.jobActions(job) || []; } catch { extra = []; }
       for (const item of extra) if (item && item.action && item.label) actions.push(`<button type="button" class="small" data-host-action="${esc(item.action)}" data-key="${esc(job.key)}">${esc(item.label)}</button>`);
     }
-    const outputs = (job.status === "ok" || job.status === "ok-pdf") && job.assignmentId && model.state.outputLinks !== false
+    const outputs = !job.hideAnswersSolutions && (job.status === "ok" || job.status === "ok-pdf") && job.assignmentId && model.state.outputLinks !== false
       ? `<span class="assign-result-outputs" role="group" aria-label="출력">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, name]) => `<button type="button" class="small" data-action="assignment-output-direct" data-assignment="${id}" data-mode="${mode}">${name}</button>`).join("")}</span>` : "";
-    const visibility = job.status === "ok" || job.status === "ok-pdf"
+    const visibility = job.hideAnswersSolutions && job.status === "ok"
+      ? '<span class="assign-muted">정답·해설 숨김</span>'
+      : job.status === "ok" || job.status === "ok-pdf"
       ? globalThis.AssignmentStudentVisibility?.markup({ id: job.assignmentId, student_hidden: job.studentHidden }, {
           buttonClass: "small", name: `${job.className} · ${job.paperTitle}`, focus: `visibility-${job.key}`,
         }) || ""
@@ -1468,6 +1625,57 @@
     return resultsMarkup(model);
   }
 
+  function issueSummary(state, plan) {
+    const count = plan.combos.length;
+    const issue = plan.loading ? "학생 명단 확인 중…" : state.authLost ? "다시 로그인해 명단을 확인하세요."
+      : plan.skipped.length ? "선택한 반의 학생 명단을 확인하세요."
+      : plan.waiting ? "이전 배정의 공개 상태를 내역에서 먼저 확인하세요. 다시 보내지 않습니다."
+      : !count && plan.classes.length ? "보낼 자료가 없습니다. 반별 선택을 확인하세요."
+      : !count ? "배정할 반을 선택하세요." : "";
+    const labels = new Map();
+    const names = new Map();
+    for (const { cls, studentIds } of plan.combos) {
+      if (labels.has(cls.id)) continue;
+      labels.set(cls.id, cls.name);
+      if (plan.studentCount <= 2)
+        for (const student of cls.roster) if (studentIds.includes(student.id)) names.set(student.id, student.name);
+    }
+    const classes = [...labels.values()];
+    const classLine = classes.length < 3 ? classes.join(" · ") : classes[0] + " 외 " + (classes.length - 1) + "개 반";
+    const title = count ? `<span class="d09-count">학생 ${plan.studentCount}명</span><span>${plan.classCount}개 반 · 배정 ${count}건</span>` : "";
+    const detail = issue ? `<span class="${plan.blocked ? "assign-warn" : "d09-detail"}">${issue}</span>`
+      : `<span class="d09-detail">${esc(classLine)}${names.size ? " / " + esc([...names.values()].join(", ")) : ""} · ${+state.date.slice(5, 7)}월 ${+state.date.slice(8)}일</span>`;
+    return `<p class="assign-summary" role="status">${title}${detail}</p>`;
+  }
+
+  function assignmentMaterials(plan) {
+    const materials = new Map();
+    for (const { paper, cls } of plan.combos) {
+      if (!materials.has(paper.id)) materials.set(paper.id, { paper, classes: [] });
+      materials.get(paper.id).classes.push(cls.name);
+    }
+    const list = [...materials.values()];
+    if (!list.length) return '<p class="d09-material-empty">출제할 문제지 없음</p>';
+    const roundFor = (paper) => {
+      const match = paper.title.match(/(?:^|\s)(\d+\s*회)$/);
+      if (match) return { base: paper.title.slice(0, match.index).trim(), round: match[1].replace(/\s/g, ""), embedded: true };
+      const numbered = paper.partCount > 1 && paper.partIndex >= 0 && paper.partIndex < paper.partCount;
+      return { base: paper.title, round: numbered ? (paper.partIndex + 1) + "회" : "", embedded: false };
+    };
+    const first = roundFor(list[0].paper);
+    const rows = list.map(({ paper, classes }) => {
+      const { round, embedded } = roundFor(paper);
+      return `<li><strong>${esc(paper.title)}${round && !embedded ? " · " + esc(round) : ""}</strong><span>${esc(classes.join(" · "))} · ${paper.count}문항</span></li>`;
+    }).join("");
+    return `<div class="d09-materials" data-d09-group>
+      <button type="button" class="d09-material-key" data-d09-key data-focus="d09-material" aria-controls="d09-material-list" aria-expanded="false">
+        <span class="d09-material-label">출제할 문제지</span><strong class="d09-material-first">${esc(first.base)}</strong>${first.round ? `<span class="d09-round">${esc(first.round)}</span>` : ""}
+        ${list.length > 1 ? `<span class="d09-other">외 ${list.length - 1}개</span>` : ""}<span class="d09-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id="d09-material-list" class="d09-pop" data-d09-pop hidden tabindex="0" role="region" aria-label="출제할 문제지 전체"><p>출제할 문제지 ${list.length}개</p><ol>${rows}</ol></div>
+    </div>`;
+  }
+
   function renderFoot(model) {
     const { phase, busyNote } = model.state;
     if (phase === "select") {
@@ -1475,8 +1683,25 @@
       const ready = model.canSubmit();
       const startError = model.state.startError
         ? `<p class="assign-auth" role="alert">${esc(model.state.startError)}</p>${errorDetail && model.state.startErrorDetail ? errorDetail.markup(model.state.startErrorDetail) : ""}` : "";
-      const waiting = model.state.papers.some((paper) => paper.kind === "unit") ? "문제지를 준비하는 중…" : "시험지 원본을 확인하는 중…";
+      const waiting = model.state.hideAnswersSolutions ? "정답·해설 숨기기 지원 여부를 확인하는 중…"
+        : model.state.papers.some((paper) => paper.kind === "unit") ? "문제지를 준비하는 중…" : "시험지 원본을 확인하는 중…";
       const summary = model.state.starting ? `<p class="assign-summary" role="status">${waiting}</p>` : summaryMarkup(model, plan);
+      if (model.state.answerVisibilityV1) {
+        const hidden = model.state.hideAnswersSolutions;
+        const pending = plan.waiting;
+        const lock = model.state.starting || pending || (!plan.combos.length && !hidden);
+        const preview = pending ? "이전 배정 확인 필요" : !plan.combos.length ? "출제 대상 없음" : hidden ? "학생 화면: 문제만" : "학생 화면: 문제·정답·해설";
+        const retry = plan.holdError?.retry ? '<button type="button" class="assign-link" data-assign-action="eligibility-retry">다시 확인</button>' : "";
+        const error = plan.holdError ? `<p class="assign-auth" role="alert">${esc(plan.holdError.message)} ${retry}</p>` : "";
+        return `${startError}${error}${summary}<div class="d09-compact">${assignmentMaterials(plan)}
+          <div class="d09-visibility">
+            <label for="d09-hide">
+              <input type="checkbox" id="d09-hide" data-assign-action="mode" data-focus="d09-mode" aria-labelledby="d09-mode-label" aria-describedby="d09-preview"${hidden ? " checked" : ""}${lock ? " disabled" : ""}>
+              <span class="d09-copy"><strong id="d09-mode-label">정답·해설 숨기기</strong><span id="d09-preview" aria-live="polite">${preview}</span></span>
+            </label>
+            <button type="button" class="primary assign-submit d09-cta" data-assign-action="submit" data-focus="d09-submit" aria-describedby="d09-preview"${ready ? "" : " disabled"}>출제</button>
+          </div></div>`;
+      }
       return `${startError}${summary}<div class="assign-foot-actions assign-issue-actions">
         <button type="button" class="primary assign-submit" data-assign-action="submit" data-focus="submit"${ready ? "" : " disabled"}>공개하며 출제</button>
         <button type="button" class="assign-submit" data-assign-action="submit-hidden" data-focus="submit-hidden"${ready ? "" : " disabled"}>숨긴 채 출제</button>
@@ -1534,7 +1759,7 @@
     if (!storage) { try { storage = win?.localStorage || null; } catch { storage = null; } }
     const model = createModel({
       request: options.request, papers: options.papers, items: options.items, original: options.original, unit: options.unit, recentCache: options.recentCache,
-      history: options.history, storage,
+      history: options.history, storage, answerVisibilityV1: true,
       uuid: options.uuid, now: options.now, doneStore: sharedDoneStore((() => { try { return win?.sessionStorage || null; } catch { return null; } })()), classGrade: options.classGrade || win?.Archive2History?.classGrade,
       onDone: options.onDone,
     });
@@ -1564,6 +1789,7 @@
       region("head").innerHTML = parts.head;
       body.innerHTML = parts.body;
       region("foot").innerHTML = parts.foot;
+      if (model.state.answerVisibilityV1) wireMaterials();
       if (titleFocused) region("head").querySelector("#assign-title")?.focus?.();
       if (model.state.phase === lastPhase) body.scrollTop = scroll;
       else {
@@ -1576,6 +1802,36 @@
         if (target && !target.disabled) target.focus();
         else if (model.state.phase !== "loading") region("head").querySelector("#assign-title")?.focus?.();
       }
+    }
+    function wireMaterials() {
+      const group = region("foot").querySelector("[data-d09-group]");
+      if (!group) return;
+      const key = group.querySelector("[data-d09-key]");
+      const pop = group.querySelector("[data-d09-pop]");
+      let pinned = false;
+      const show = (open) => {
+        pop.hidden = !open;
+        key.setAttribute("aria-expanded", String(open));
+      };
+      group.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse" && win.matchMedia("(hover: hover) and (pointer: fine)").matches) show(true);
+      });
+      group.addEventListener("pointerleave", () => {
+        if (!pinned && !group.matches(":focus-within")) show(false);
+      });
+      key.addEventListener("focus", () => { if (key.matches(":focus-visible")) show(true); });
+      group.addEventListener("focusout", (event) => {
+        if (!group.contains(event.relatedTarget)) { pinned = false; show(false); }
+      });
+      key.addEventListener("click", () => { pinned = !pinned; show(pinned); });
+      group.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || pop.hidden) return;
+        event.preventDefault();
+        event.stopPropagation();
+        key.focus();
+        pinned = false;
+        show(false);
+      });
     }
     model.subscribe(render_);
 
@@ -1649,9 +1905,14 @@
       const classId = el.dataset.classId;
       if (action === "close") attemptClose();
       else if (action === "submit" || action === "submit-hidden") {
+        if (model.state.answerVisibilityV1 && dialog.querySelector("#d09-hide")?.checked !== model.state.hideAnswersSolutions) {
+          render_();
+          return;
+        }
         el.disabled = true;
         model.start(action === "submit-hidden").catch(() => {});
       }
+      else if (action === "eligibility-retry") model.retryEligibility();
       else if (action === "reload") model.load().catch(() => {});
       else if (action === "refresh-page") { try { win.location.reload(); } catch { /* 새로고침이 막히면 안내 문구대로 직접 누른다 */ } }
       else if (action === "roster-retry") model.retryRoster(classId);
@@ -1670,6 +1931,7 @@
       const el = event.target;
       const action = el?.dataset?.assignAction;
       if (action === "class") model.toggleClass(el.dataset.classId, el.checked);
+      else if (action === "mode") model.setHideAnswersSolutions(el.checked);
       else if (action === "student") model.toggleStudent(el.dataset.classId, el.dataset.studentId, el.checked);
       else if (action === "combo") model.toggleCombo(el.dataset.key, el.checked);
       else if (action === "date") {

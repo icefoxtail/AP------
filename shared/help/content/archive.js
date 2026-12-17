@@ -15,15 +15,77 @@
     resolveKey: function () {
       try {
         var view = new URLSearchParams(root.location.search).get("view") || "home";
+        // 빈 보관함·휴지통·로그인 안내에는 출제 단추가 없다. 열린 창 위에 안내를 덧씌우지 않는다.
+        if (view === "saved") {
+          return root.document.querySelector('[data-library-action="distribute"]') &&
+            !root.document.querySelector("dialog[open]") ? "saved" : "";
+        }
         if (view === "clinic") {
           // 반을 고른 뒤 &issue=1 이면 출제 단계(archive2-clinic.js readUrl 과 같은 조건).
           var p = new URLSearchParams(root.location.search);
           return p.get("clinic_class") && p.get("issue") === "1" ? "clinicIssue" : "clinic";
         }
-        return view === "home" || view === "find" || view === "compose" ? view : "";
+        return view === "home" || view === "find" || view === "compose" || view === "recent" ? view : "";
       } catch (e) { return ""; }
     },
     screens: {
+      saved: {
+        title: "보관함에서 출제하기",
+        autoTour: false,
+        cards: [
+          {
+            title: "먼저 문제만 보여 주려면",
+            lines: [
+              "문제지 옆 **출제**를 눌러 반과 학생을 고르세요.",
+              "**정답·해설 숨기기**를 체크하고 **출제**하면 학생에게 문제만 보여요. 체크하지 않으면 정답과 해설도 함께 보여요.",
+              "체크 칸이 없거나 지원하지 않는다는 안내가 나오면 이 방식으로 출제할 수 없어요."
+            ],
+            action: { label: "출제 위치 보기", targets: [
+              { sel: '[data-library-action="distribute"]', hint: "반과 학생을 고르는 창이 열려요. 여기서는 아직 출제되지 않아요." }
+            ] }
+          },
+          {
+            title: "채점할 때 정답과 해설 공개하기",
+            lines: [
+              "**출제 내역**에서 해당 문제지의 **학생별 확인**을 누르세요.",
+              "**정답·해설 공개**를 누르고 대상을 확인한 뒤 **공개하기**를 누르세요."
+            ],
+            action: { label: "출제 내역 위치 보기", targets: [
+              { sel: '.view-switch [data-view="recent"]', hint: "여기에서 이미 출제한 문제지를 찾아요." }
+            ] }
+          }
+        ],
+        tour: [
+          { sel: ".saved-row-title", text: "출제할 문제지의 제목과 회차를 먼저 확인하세요." },
+          { sel: '[data-library-action="distribute"]', text: "**출제**를 눌러 반과 학생을 고르세요. 문제만 먼저 보여 주려면 **정답·해설 숨기기**가 있을 때 체크하세요." },
+          { sel: '.view-switch [data-view="recent"]', text: "정답과 해설은 **출제 내역 → 학생별 확인**에서 직접 공개하세요." }
+        ]
+      },
+      recent: {
+        title: "출제 내역 사용법",
+        autoTour: false,
+        cards: [
+          {
+            title: "정답·해설을 나중에 공개하기",
+            lines: [
+              "정답·해설을 숨겨 출제한 시험지는 학생에게 문제만 보여요.",
+              "해당 문제지의 **학생별 확인**을 누르세요.",
+              "**정답·해설 공개**를 누르세요.",
+              "대상을 확인한 뒤 **공개하기**를 누르세요."
+            ],
+            action: { label: "학생별 확인 위치 보기", targets: [{ sel: '[data-action="assignment-status"]', hint: "실제 공개할 문제지와 반이 맞는지 먼저 확인하세요." }] }
+          },
+          {
+            title: "문제지 전체를 숨길 때",
+            lines: ["**학생에게 숨김**은 문제지 자체를 감춥니다. 정답·해설만 숨기는 설정과는 달라요."]
+          }
+        ],
+        tour: [
+          { sel: '.history-title-filter', text: "여기에서 출제한 문제지 제목으로 찾아보세요." },
+          { sel: ".history-card .history-title", text: "공개하려는 문제지 이름과 반인지 확인하세요." },
+          { sel: '[data-action="assignment-status"]', text: "**학생별 확인**에서 정답·해설의 공개 상태와 대상을 확인할 수 있어요." }
+        ]
+      },
       home: {
         title: "홈에서 시작하기",
         cards: [

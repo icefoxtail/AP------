@@ -421,6 +421,99 @@
       }
     }
   }
+  function hasAnswerReleasePolicy(a) {
+    return (a.answer_visibility === "withheld" || a.answer_visibility === "released") &&
+      !a.cancelled_at && ![true, 1, "1"].includes(a.student_hidden);
+  }
+  function bindAnswerRelease(data, assignmentId) {
+    const a = data.assignment;
+    const panel = $("modal-body")?.querySelector("[data-answer-release]");
+    if (!panel) return;
+    const version = state.assignmentStatusLoadVersion;
+    const view = state.view;
+    const selection = String(state.recentSelectedAssignmentId || "");
+    const route = "/assignment-answer-policy-v1/" + encodeURIComponent(assignmentId) + "/release";
+    const current = () => panel.isConnected && $("modal")?.open && state.openAssignment === data &&
+      state.assignmentStatusLoadVersion === version && state.view === view &&
+      String(state.recentSelectedAssignmentId || "") === selection && hasAnswerReleasePolicy(a);
+    const line = panel.querySelector("[role=status]");
+    const audience = panel.querySelector("strong");
+    const actions = panel.querySelector(".answer-release-actions");
+    let receipt = null, phase = "loading";
+    const action = (name, label, primary = true) =>
+      `<button type="button" data-answer-action="${name}"${primary ? ' class="primary"' : ""}>${label}</button>`;
+    function paint(next, message, controls = "", focus = false) {
+      phase = next;
+      panel.dataset.answerState = phase;
+      line.textContent = message;
+      actions.innerHTML = controls;
+      if (focus) (actions.querySelector("button") || line).focus({ preventScroll: true });
+    }
+    const ask = () => paint("withheld", "학생에게는 문제만 보입니다.", action("confirm", "정답·해설 공개"), phase !== "loading");
+    const uncertain = (message, focus = true) => {
+      receipt = null;
+      paint("unknown", message, action("check", "공개 상태 확인"), focus);
+    };
+    function accept(result, focus) {
+      if (result?.success !== true || result.assignment_id !== assignmentId || result.class_id !== a.class_id ||
+          !["withheld", "released"].includes(result.answer_visibility) ||
+          !Number.isInteger(result.recipient_count) || result.recipient_count < 0 ||
+          (result.can_release === true && (!result.recipient_count || typeof result.recipient_fingerprint !== "string" ||
+            !result.recipient_fingerprint))) throw new Error("Invalid answer release receipt");
+      receipt = result;
+      audience.textContent = [a.class_name, `학생 ${result.recipient_count}명`].filter(Boolean).join(" · ");
+      if (result.answer_visibility === "released") {
+        a.answer_visibility = "released";
+        paint("released", "정답·해설 공개 완료", "", focus);
+      } else if (result.can_release === true && a.answer_visibility !== "released") {
+        paint("withheld", "학생에게는 문제만 보입니다.", action("confirm", "정답·해설 공개"), focus);
+      } else if (a.answer_visibility === "released") {
+        uncertain("공개 상태를 다시 확인해 주세요.", focus);
+      } else {
+        paint("readonly", "아직 정답·해설이 공개되지 않았습니다.", "", focus);
+      }
+    }
+    async function check(focus = false) {
+      if (!current()) return;
+      receipt = null;
+      audience.textContent = "";
+      paint("loading", "공개 상태를 확인하고 있어요.", "", focus);
+      try {
+        const result = await api(route, undefined, "GET", { timeoutMs: 12000 });
+        if (current()) accept(result, focus);
+      } catch {
+        if (current()) uncertain("공개 상태를 확인하지 못했습니다.", focus);
+      }
+    }
+    panel.addEventListener("click", async event => {
+      const name = event.target.closest("[data-answer-action]")?.dataset.answerAction;
+      if (!name || !current()) return;
+      if (name === "check" && phase === "unknown") return void check(true);
+      if (name === "confirm" && phase === "withheld" && receipt?.can_release === true) {
+        paint("confirm", "이 시험지를 받은 학생에게 정답·해설을 지금 공개할까요?",
+          action("cancel", "취소", false) + action("publish", "공개하기"), true);
+        return;
+      }
+      if (name === "cancel" && phase === "confirm") return ask();
+      if (name !== "publish" || phase !== "confirm" || receipt?.can_release !== true) return;
+      const fingerprint = receipt.recipient_fingerprint;
+      paint("sending", "공개 상태를 확인하고 있어요.", "", true);
+      try {
+        const result = await api(route, { recipient_fingerprint: fingerprint }, "POST", { timeoutMs: 12000 });
+        if (!current()) return;
+        if (result?.answer_visibility !== "released") throw new Error("Answer release unconfirmed");
+        accept(result, true);
+      } catch (error) {
+        if (!current()) return;
+        uncertain(error?.status === 409
+          ? "출제 대상이나 상태가 바뀌었습니다. 다시 확인해 주세요."
+          : error?.status === 403 || error?.status === 401
+            ? "정답·해설을 공개할 권한을 확인해 주세요."
+            : "공개 결과를 확인하지 못했습니다. 상태를 다시 확인해 주세요.");
+      }
+    });
+    void check();
+  }
   function renderAssignmentStatus(data, assignmentId) {
     const a = data.assignment,
       active = data.students.filter((s) => !s.excluded),
@@ -471,11 +564,19 @@
         ${student.grading ? ` · <a href="${esc(gradingUrl(student.student_id))}" target="_blank" rel="noopener">변경 이력</a>` : ""}
       </span></div>`;
     const pdfRetryPending = V.recentPdfRetryIds.has(assignmentId);
+    const hasAnswerPolicy = hasAnswerReleasePolicy(a);
+    const releasePanel = hasAnswerPolicy
+      ? '<section class="answer-release" data-answer-release aria-label="정답·해설 공개"><strong></strong><div role="status" tabindex="-1"></div><div class="answer-release-actions"></div></section>'
+      : "";
+    const pdfNotice = a.pdf_status === "ready" ? "PDF 준비 완료" : a.pdf_status === "generating"
+      ? "PDF 준비 중" : a.pdf_status === "failed" ? "PDF 준비 실패 · 다시 준비할 수 있습니다."
+      : hasAnswerPolicy ? "PDF 준비 필요" : "PDF 준비 필요 · 온라인 문제·정답·해설은 사용할 수 있습니다.";
     showDialog(
       shownTitle(a.exam_title),
       gradeLink +
-      `<p>${esc(a.exam_date)} · ${a.question_count}문항 · 출제 대상 ${active.length}명 · 제외 ${excluded.length}명</p>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}<div class="callout">학생 포털의 ‘내 시험지’에 표시됩니다. ${a.pdf_status === "ready" ? "PDF 준비 완료" : a.pdf_status === "generating" ? "PDF 준비 중" : a.pdf_status === "failed" ? "PDF 준비 실패 · 다시 준비할 수 있습니다." : "PDF 준비 필요 · 온라인 문제·정답·해설은 사용할 수 있습니다."}</div><div class="actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output", label, `data-mode="${mode}"`)).join("")}${a.pdf_status !== "ready" && a.pdf_status !== "generating" ? button("assignment-pdf", "PDF 다시 준비", `data-assignment="${esc(a.id)}"${pdfRetryPending ? " disabled aria-busy=\"true\"" : ""}`) : ""}</div><h3>학생별 확인 · ${esc(a.id)}</h3><div class="assignment-students">${active.map(studentRow).join("")}</div>${excluded.length ? `<details><summary>제외한 학생 ${excluded.length}명</summary><div class="assignment-students">${excluded.map(studentRow).join("")}</div></details>` : ""}`,
+      `<p>${esc(a.exam_date)} · ${a.question_count}문항${hasAnswerPolicy && !excluded.length ? "" : ` · 출제 대상 ${active.length}명 · 제외 ${excluded.length}명`}</p>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}${releasePanel}${!hasAnswerPolicy || a.pdf_status !== "ready" ? `<div class="callout">학생 포털의 ‘내 시험지’에 표시됩니다. ${pdfNotice}</div>` : ""}<div class="actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output", label, `data-mode="${mode}"`)).join("")}${a.pdf_status !== "ready" && a.pdf_status !== "generating" ? button("assignment-pdf", "PDF 다시 준비", `data-assignment="${esc(a.id)}"${pdfRetryPending ? " disabled aria-busy=\"true\"" : ""}`) : ""}</div><h3>학생별 확인${hasAnswerPolicy ? "" : " · " + esc(a.id)}</h3><div class="assignment-students">${active.map(studentRow).join("")}</div>${excluded.length ? `<details><summary>제외한 학생 ${excluded.length}명</summary><div class="assignment-students">${excluded.map(studentRow).join("")}</div></details>` : ""}`,
     );
+    if (hasAnswerPolicy) bindAnswerRelease(data, assignmentId);
   }
   function pdfRetryAuthority(assignmentId) {
     return {
