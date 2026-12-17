@@ -154,6 +154,16 @@ test("Pages release: worker_order is a required, bounded, gate-listed step and t
   for (const value of [...skipArguments, ...skipAssignments])
     assert.ok(!value.split(",").includes("worker_order"), "Worker readiness may not be skipped by the actual dynamic list");
   const index = id => steps.findIndex(s => new RegExp(`id: ${id}\\b`).test(s));
+  const early = steps[index("worker_preflight")];
+  assert.ok(index("published_inputs") < index("worker_preflight") && index("worker_preflight") < index("package_shards"));
+  assert.ok(index("worker_preflight") < index("pages_build") && index("worker_preflight") < index("public_data"));
+  assert.match(early, /if: steps\.published_inputs\.outputs\.unchanged != 'true'\n/);
+  assert.match(early, /GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
+  assert.match(early, /set -euo pipefail[\s\S]*node tools\/ci\/apms-worker-deploy-gate\.mjs/);
+  assert.match(early, /timeout-minutes: 15[\s\S]+--timeout-minutes 14 --interval-seconds 20/);
+  assert.match(early, /--evidence-file "\$RELEASE_EVIDENCE_DIR\/worker-preflight.txt"/);
+  assert.doesNotMatch(early, /continue-on-error|\|\| true|context\.txt|gh workflow run/);
+  assert.doesNotMatch(step, /worker_preflight|worker-preflight/);
   assert.ok(index("worker_order") > index("staged_site_chrome") && index("worker_order") < index("release_gate"));
   assert.ok(index("release_gate") < index("release_receipt") && index("release_receipt") < steps.findIndex(s => /upload-pages-artifact@/.test(s)),
     "the exact registered receipt and Pages artifact are emitted only after Worker readiness passes the gate");

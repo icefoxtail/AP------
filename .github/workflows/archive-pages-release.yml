@@ -104,6 +104,21 @@ jobs:
           printf 'unchanged=%s\n' "$(node -p 'require(process.argv[1]).unchanged === true' "$proof")" >> "$GITHUB_OUTPUT"
           printf 'r2_pending=%s\n' "$(node -p 'require(process.argv[1]).r2Pending === true' "$proof")" >> "$GITHUB_OUTPUT"
 
+      # Reject an unserved Worker dependency before creating the projection.
+      # The later worker_order check still takes a fresh reading for the release gate.
+      - name: Check the APMS Worker before building student data
+        id: worker_preflight
+        if: steps.published_inputs.outputs.unchanged != 'true'
+        timeout-minutes: 15
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node tools/ci/apms-worker-deploy-gate.mjs \
+            --timeout-minutes 14 --interval-seconds 20 \
+            --evidence-file "$RELEASE_EVIDENCE_DIR/worker-preflight.txt" \
+            2>&1 | tee "$RELEASE_EVIDENCE_DIR/worker-preflight.log"
+
       - name: Prepare the student package directly from this main source snapshot
         id: package_shards
         if: steps.published_inputs.outputs.unchanged != 'true'
