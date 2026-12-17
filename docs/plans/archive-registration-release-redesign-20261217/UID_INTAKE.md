@@ -35,6 +35,8 @@
 
 ## 정상 건은 반복 클릭 없이, 예외는 이유와 해결 방법까지
 
+**Pages 운영 경로.** [등록 워크플로](../../../.github/workflows/archive-main-auto-meta.yml)는 병합 실행이 남긴 미시도 목록을 단일 등록기의 소화 실행에 넘긴다. [후속 실행 판정](../../../tools/ci/archive-registration-continuation.mjs)은 검증하고 저장한 뒤의 대기열을 읽는다. 처리 전후에 미시도 항목이 줄었거나 새 변경분이 처리 상한을 넘겼을 때 다음 실행 하나만 요청한다. 원격 main이 달라졌거나 공개판과 시험지가 다르면 이전 요청으로 등록하지 않는다. 입력이 같은 거절 건은 연속 실행의 근거가 되지 않는다. 전용 발행 장부의 묶음 배분과 독립적으로 동작한다.
+
 현행 [자동 등록 워크플로](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/.github/workflows/archive-main-auto-meta.yml#L1-L30)는 main push에 따른 Pages 성공 뒤 변경분을 처리하며, 수동·일일 실행(UTC 18:43, 한국 03:43)은 밀린 항목까지 읽는다. [변경분과 누적분 선택](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/archive/tools/meta-foundation/auto-register-merged-source.mjs#L628-L676), [재실행·영수증 검증](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/tools/ci/archive-main-auto-meta-pass.sh#L232-L256), [요청 유실 방지](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/tools/ci/archive-registration-writer.mjs#L373-L383)는 유지한다. [현재 재실행과 재발행 조건](https://github.com/icefoxtail/AP------/blob/e6ad0b0172d54dc8d4c8db1ed417184b64fcfddd/.github/workflows/archive-main-auto-meta.yml#L84-L135)은 모든 잔량을 연속 소진한다는 보장이 아니다.
 
 **제안하는 처리 순서**
