@@ -1,0 +1,100 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "구간별 다항 그래프의 식을 노출하지 않고 곡선 옆에 도함수 이름 y=f′(x) 조판",
+  "manualException": "maesan26-calc-final-q05",
+  "spec": {
+    "base": {
+      "caption": "도함수의 그래프는 a, b에서 가로축과 교차하고 d에서 가로축에 접한다.",
+      "accessibilityDescription": "도함수의 그래프는 a, b에서 가로축과 교차하고 d에서 가로축에 접한다.",
+      "capability": "piecewise-polynomial-spike-v1",
+      "graphPlan": {
+        "family": "piecewise-polynomial",
+        "pieces": [
+          {
+            "coefficients": [
+              "3249/1120",
+              "-247/35",
+              "75/28",
+              "-12/35",
+              "1/70"
+            ]
+          }
+        ],
+        "breakpoints": [],
+        "requiredPoints": [
+          {
+            "x": "2",
+            "y": "-675/224",
+            "id": "A",
+            "marker": "NONE"
+          },
+          {
+            "x": "13/2",
+            "y": "54/35",
+            "id": "B",
+            "marker": "NONE"
+          },
+          {
+            "x": "19/2",
+            "y": "0",
+            "id": "C",
+            "marker": "NONE"
+          }
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        },
+        "domain": [
+          -0.2,
+          11.4
+        ],
+        "viewport": [
+          -1,
+          12,
+          -4,
+          5
+        ],
+        "axisTickLabels": {
+          "x": {
+            "11": "e",
+            "1/2": "a",
+            "9/2": "b",
+            "13/2": "c",
+            "19/2": "d"
+          }
+        },
+        "overlays": {
+          "points": [
+            {
+              "id": "P",
+              "x": "13/2",
+              "y": "54/35",
+              "unnamed": true
+            },
+            {
+              "id": "Q",
+              "x": "11",
+              "y": "351/160",
+              "unnamed": true
+            }
+          ],
+          "guides": [
+            {
+              "id": "guideC",
+              "from": "P",
+              "axis": "x"
+            },
+            {
+              "id": "guideE",
+              "from": "Q",
+              "axis": "x"
+            }
+          ]
+        }
+      },
+      "figureRole": "problem"
+    },
+    "curveLabel": "y=f'(x)",
+    "origin": "O"
+  }
+}
