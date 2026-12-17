@@ -254,7 +254,8 @@ export function nativeLanes(root) {
     // digestContinuation: queued backlog (needsContinuation) is drained by digest runs only; a merge run reruns this lane
     // only when its inputs changed, and never reports the backlog as finished.
     {id:'semantic',digestContinuation:true,inputs:[...code,...registration,...canonicalParentRetryDependencies(root),'.archive-meta-register/auto/config.json','.archive-meta-register/auto/state.json',
-      'tools/ci/archive-main-auto-meta-pass.sh','tests/archive-question-identity-contract.test.mjs',
+      'tools/ci/archive-main-auto-meta-pass.sh','tools/ci/archive-release/m1-published.mjs',
+      'tools/ci/archive-release/registration.mjs','tests/archive-question-identity-contract.test.mjs',
       'tests/archive-question-identity-runtime.test.mjs'],outputs:auto,enabled:config.enabled===true,
       // The semantic pass builds the DB before and after registration. On production
       // data the first build alone can take ~20 minutes, so the generic 25-minute
@@ -774,7 +775,7 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     // 4slot consumes the final verified identity map, or the preserved baseline after shared rollback.
     if(lane.id==='studentIndexes'||lane.id==='fourSlot')await finishShared();
     const current=indexRows(root),assessment=assess(current,old,[lane],registration).lanes[0];
-    const needed=assessment.needed||lane.id==='studentIndexes'&&registration==='digest'
+    const needed=assessment.needed||lane.id==='semantic'&&Boolean(env.ARCHIVE_M1_BATCH)||lane.id==='studentIndexes'&&registration==='digest'
       &&old.lanes[lane.id]?.rosterAuditPending===true;
     // A lane that does not run keeps the queued-work flag it had: skipping it never erases remaining backlog.
     const record={...assessment,status:needed?'RUNNING':'NO_OP',needed,verifiedInputDigest:assessment.inputDigest,
@@ -838,6 +839,8 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     }
   }
   await finishShared();
+  if(env.ARCHIVE_M1_BATCH && !requiredOnly && laneState.get('semantic')?.status!=='VERIFIED')
+    throw Error('M1_BATCH_NOT_VERIFIED:'+String(laneState.get('semantic')?.error||''));
   const rows=indexRows(root);
   for(const lane of lanes) {
     const result=laneState.get(lane.id);

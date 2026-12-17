@@ -7,6 +7,12 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      m1_batch:
+        description: 'Published M1 expansion batch 1–8 (leave empty for ordinary digest)'
+        required: false
+        type: string
+        default: ''
   # Daily recovery drains older registration work and resolves pushes whose student release did not complete.
   schedule:
     - cron: '43 18 * * *'
@@ -18,6 +24,7 @@ jobs:
     # Main-only job: repository variable MAIN_RUNNER selects the runner (unset = GitHub-hosted).
     runs-on: ${{ vars.MAIN_RUNNER || 'ubuntu-latest' }}
     env:
+      ARCHIVE_M1_BATCH: ${{ github.event_name == 'workflow_dispatch' && inputs.m1_batch || '' }}
       ARCHIVE_REGISTRATION_MODE: ${{ github.event_name == 'workflow_run' && 'merge' || 'digest' }}
     # reviewed inbox lane 120 + other lanes; persist may redo one full prepare.
     timeout-minutes: 345
@@ -66,7 +73,18 @@ jobs:
           ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/continuation.json
           ARCHIVE_METADATA_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/metadata.json
         timeout-minutes: 150
-        run: node tools/ci/archive-registration-writer.mjs --work-dir "$WRITER_WORK_DIR"
+        run: |
+          set -euo pipefail
+          if [[ -n "$ARCHIVE_M1_BATCH" ]]; then
+            [[ "$ARCHIVE_M1_BATCH" =~ ^[1-8]$ ]]
+            result="$(node tools/ci/archive-release/m1-published.mjs inspect)"
+            if [[ "$result" == M1_ALREADY_REGISTERED ]]; then
+              echo 'Existing registration verified. No writes requested.'
+              exit 0
+            fi
+            [[ "$result" == M1_PENDING ]]
+          fi
+          node tools/ci/archive-registration-writer.mjs --work-dir "$WRITER_WORK_DIR"
       - name: Persist verified lanes, native cursors and receipts once, written onto the newest main when it moved
         id: persist
         if: steps.prepare.outputs.safe_to_persist == 'true'
@@ -88,7 +106,14 @@ jobs:
         timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run archive-main-auto-meta.yml --ref main
+        run: |
+          set -euo pipefail
+          if [[ -n "$ARCHIVE_M1_BATCH" ]]; then
+            [[ "$ARCHIVE_M1_BATCH" =~ ^[1-8]$ ]]
+            gh workflow run archive-main-auto-meta.yml --ref main -f "m1_batch=$ARCHIVE_M1_BATCH"
+          else
+            gh workflow run archive-main-auto-meta.yml --ref main
+          fi
       - name: Bind the persisted snapshot before any publication handoff
         id: registered
         if: steps.persist.outcome == 'success'
@@ -100,6 +125,9 @@ jobs:
           [[ "$REGISTERED_MAIN_SHA" =~ ^[a-f0-9]{40}$ ]]
           git checkout --detach "$REGISTERED_MAIN_SHA"
           [[ "$(git rev-parse HEAD)" == "$REGISTERED_MAIN_SHA" ]]
+          if [[ -n "${ARCHIVE_M1_BATCH:-}" ]]; then
+            node tools/ci/archive-release/m1-published.mjs verify
+          fi
           node tools/ci/archive-registration-writer.mjs --check --work-dir "$WRITER_WORK_DIR/persisted"
           printf 'registered_main_sha=%s\n' "$REGISTERED_MAIN_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Publish changed student inputs after registration
