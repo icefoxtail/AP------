@@ -12,7 +12,7 @@
 
 ## 1. 정본 재사용 — SVG 규칙·엔진 새로 만들지 말 것
 
-1. **시각 제작 단일 진입:** `.codex/skills/apmath-visual-upgrade/SKILL.md`, 특히 `PROBLEM_VISUAL` / `SOLUTION_VISUAL`, `VISUAL TRIAGE`, `MARGINAL BENEFIT`, `BACKEND ROUTER`, Golden/Negative calibration, actual SVG parity, browser render.
+1. **시각 제작 단일 진입:** `.agents/skills/apmath-svg/SKILL.md`, 특히 `PROBLEM_VISUAL` / `SOLUTION_VISUAL`, `VISUAL TRIAGE`, `MARGINAL BENEFIT`, `BACKEND ROUTER`, Golden/Negative calibration, actual SVG parity, browser render.
 2. **표준 수학·조판·품질:** `docs/rules/04_VISUAL/도형추출.md`, `docs/rules/04_VISUAL/도형의방정식_해설_SVG_독립검수_운영규정_v1.1.md`, `docs/rules/02_PIPELINES/Archive_작업전_Golden_Sample_Calibration_v1.md`.
 3. **생성문항:** `alive/04_VISUAL/ALIVE_VISUAL_SPEC_v0.1.md`, `alive/04_VISUAL/ALIVE_SIMILAR_ADVANCED_VISUAL_REGEN_SPEC_v1.0.md`; `alive/05_DESIGN/ALIVE_GPT_LITE_GRAPH_SVG_TWO_PASS_OPERATION_v0.1.md`의 분류 참고. 이 2-Pass 문서의 `graphSpec` 필드는 **제안/파일럿**일 수 있으므로 현행 런타임 스키마로 거짓 간주하지 않는다.
 4. **현존 구현:** `alive/engine/visual_renderer.py`의 `render_visual_spec` / `render_visual_file`; 지원 `coordinate_plane`, `simple_function_graph`, `segment_geometry`, `polygon`, `circle`, `circle_geometry`, `table`. `alive/engine/visual_lane.py`에는 staging SVG validation·materialization 경로가 있다. **원호·태극형 겹침·해설 Consumer 삽입 등 세부 capability는 각 입력에 대해 테스트하기 전에는 지원한다고 주장하지 않는다.** 미지원이면 기존 SVG backend의 확장 또는 독립 deterministic SVG 경로를 검토하되 새 엔진 중복 제작을 금지한다.

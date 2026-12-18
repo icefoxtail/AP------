@@ -2,9 +2,9 @@
 
 - status: **CURRENT / GPT EXECUTION CANONICAL**
 - scope: GPT 수동 작업 + ChatGPT 예약 CREATE/R1/R2/R3/THANOS의 problem image / SVG / graph / geometry / solutionImage 생성·수정·검수
-- upstream design source: `.codex/skills/apmath-visual-upgrade/SKILL.md`
+- upstream design source: `.agents/skills/apmath-svg/SKILL.md`
 - core rule: **GPT는 Codex skill을 실행한다고 주장하지 않는다. 대신 그 skill의 시각자료 철학·판단축·검수축을 GPT 환경에서 실행 가능한 계약으로 번역하여 적용한다.**
-- authority order: 형님의 현재 명시 지시 → 최신 Notion CURRENT/router → 이 문서 → 최신 `apmath-visual-upgrade/SKILL.md`의 비충돌 설계 철학 → 관련 visual canonical → source + verified/frozen solution facts → actual artifact bytes
+- authority order: 형님의 현재 명시 지시 → `docs/agents/visual-svg.md`와 해당 작업의 현행 정본 → 이 문서 → SVG 실행 카드의 비충돌 지침 → 관련 visual canonical → source + verified/frozen solution facts → actual artifact bytes
 
 ## 0. 왜 별도 GPT Contract가 필요한가
 

@@ -1,6 +1,6 @@
 ---
 name: apmath-source-intake-batch
-description: Execute 7-exam batch Source-Only intake from D: drive past exam PDFs (D:\기출). Strictly follows student order (Grade 3 1mid->1final->2mid->2final, then Grade 2 1mid->1final->2mid->2final). Enforces 100% KaTeX typesetting, choices, white-normalized diagram assets, total score 100.0, answer and solution empty strings.
+description: 옛 7개교 단위 원본 전사 배치를 명시적으로 재개할 때만 사용한다. 정답과 해설을 비워 두는 전용 절차다.
 ---
 
 # APMath Source-Only Batch Intake Pipeline (7-Exam Unit)

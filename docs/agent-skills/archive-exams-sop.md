@@ -6,7 +6,7 @@ Use for exam source data and image asset work.
 
 For a normal existing Archive exam with an already-assigned stage, **do not use `apmath-archive-exams` as a mandatory startup skill**.
 
-Start from the user's/current lane instruction, Notion CURRENT, latest Git main, the target source/current JS, and only the canonical rules directly needed by the edit.
+Use [common.md](../agents/common.md) for scope and the [project router](../../AGENTS.md) for the assigned stage. Check latest Git main and actual JS/assets. Consult Notion only when the relevant authority or a conflict requires it.
 
 The `apmath-archive-exams` skill is reserved for true route selection: first-time original-exam import, shared system/pipeline work, explicit legacy R2E recovery, genuine route ambiguity, or explicit user invocation.
 

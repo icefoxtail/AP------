@@ -5,50 +5,9 @@ description: Special JS Archive route selector. Use only when explicitly invoked
 
 # APMath Archive Exams — SPECIAL ROUTER
 
-## 2026-10-12 Codex fast-lane precedence
+## Select only an unassigned route
 
-2026-10-13: New Codex exam work must not issue item, exam, roster, or run HOLD. Defects route to an assigned owner for direct repair, scoped source lookup, mandatory approved ALIVE item replacement when source repair cannot close, then affected-scope review and publication. A failed replacement candidate is repaired or replaced, not handed off as HOLD. Preserve historical HOLD/freeze/provenance and truthful execution errors; do not create new status tooling or restart unchanged reviews.
-
-Codex original-exam production follows `docs/rules/02_PIPELINES/JS_Archive_2.0_Codex_Fast_Lane_CURRENT_v1.md`. Resume at the first incomplete stage and reuse valid proofs. Read JS/assets directly; mandatory preflight/bind/seal/verify/intake and registration-candidate chains are removed from the lane. Skip broken convenience helpers while preserving actual quality checks and truthful machine status. An exam-run tool failure never selects SYSTEM_PIPELINE: shared tool edits, new wrappers, automatic MASTER repair, and repeated registration rebuilds are forbidden during production. Only an explicit separate infrastructure task authorizes those edits. Default production completion is JS/required assets on main with remote byte parity; do not add registration or deployment as an unrequested merge prerequisite.
-
-This skill is **not a normal Archive exam startup prerequisite**.
-
-The user's current instruction and the already-assigned CURRENT stage are the authority.
-
-For CODEX, once stem/choices/formulas/problem assets have been extracted, follow `docs/rules/02_PIPELINES/Archive_Extracted_Source_First_v1.md`: CREATE and downstream stages use the extracted JS/assets directly. Available PDF files are conditional reference inputs for concrete source-dependent defects, not a routine full-paper re-transcription or comparison prerequisite. A genuinely unextracted PDF still needs source intake. Never escalate an already-extracted input to NEW_IMPORT just to re-open its PDF.
-
-## 0. NORMAL EXISTING-EXAM WORK — EXIT THIS SKILL
-
-If the target already has an Archive JS and the task already names or clearly implies a bounded stage such as:
-
-- `CREATE`
-- `REVIEW1`
-- `REVIEW2`
-- `BATCH`
-- `FINAL`
-- repair
-- solution upgrade
-- question layout
-- image crop/repair
-- SVG/solutionImage
-- Meta/difficulty work inside the assigned exam stage
-
-then **do not route the task through this skill**.
-
-If this skill was auto-selected for such a task, stop using it immediately. Do not load this skill's references and do not open a larger pipeline merely to reinterpret an already-assigned job.
-
-Use the direct path:
-
-```text
-USER / CURRENT LANE INSTRUCTION
-→ NOTION CURRENT ROUTER / LIFECYCLE
-→ LATEST GIT MAIN
-→ TARGET SOURCE + CURRENT TARGET JS
-→ ONLY THE CANONICAL RULES DIRECTLY NEEDED
-→ EXECUTE THE ASSIGNED STAGE
-```
-
-A routine existing-exam task does not need a second route-selection step.
+Follow the [project router](../../../AGENTS.md), [scope and repair contract](../../../docs/agents/common.md) and the current user assignment. For existing JS with a known stage, exit immediately. Do not load this skill’s references, Notion lifecycle or a second pipeline to reinterpret a bounded task. Use [exam production](../../../docs/agents/exam-pipeline.md) for the current Fast Lane, repair responsibilities, first incomplete stage and actual quality checks.
 
 ## 1. USE THIS SKILL ONLY FOR TRUE ROUTE SELECTION
 
@@ -80,7 +39,7 @@ Do not read unrelated pipeline documents.
 
 ### NEW_IMPORT_V3
 
-Use only for a true first-time original-exam import, or when the user explicitly requests the full V3 import route.
+Check the [extracted source contract](../../../docs/rules/02_PIPELINES/Archive_Extracted_Source_First_v1.md) first. Use extracted JS/assets directly. Consult a PDF only for a concrete source defect or actual missing intake. Use V3 only for a true first import or explicit V3 request.
 
 Authority:
 - `docs/rules/02_PIPELINES/Past_Exam_V3_COMPLETE.md`
@@ -105,7 +64,7 @@ Use `docs/rules/02_PIPELINES/JS_ARCHIVE_R2E_INTAKE_TO_MAIN_v3.md` only for an ex
 
 ### SIMILAR QUESTIONS
 
-Variant/similar-question generation belongs to the similar-question skill, not this skill.
+Use the [current GPT instructions](../../../docs/agents/gpt-similar-exam-execution-prompt.md) for GPT similar sets, [AI Studio guidance](../../../docs/agents/aistudio-similar.md) for AI Studio and [ALIVE production](../../../docs/agents/alive-generated.md) for Generated work. Only an explicit request for the old local workflow selects its skill.
 
 ## 3. NO ESCALATION FROM SUBTASKS
 
@@ -125,12 +84,3 @@ For repeated defects, repair the currently assigned exam first. Move to a shared
 `references/rules-routing.md` is a **legacy pointer only**. Do not preload it for routine work.
 
 This skill intentionally does not restate CREATE/REVIEW contracts, Meta rules, V3 lifecycle, render matrices, or pipeline-core details. Those belong to their own current authorities and should be opened only when the selected task actually requires them.
-
-## 5. FAIL-SAFE
-
-When in doubt between "existing exam, bounded task" and "large pipeline":
-
-```text
-PREFER THE BOUNDED EXISTING-EXAM TASK.
-DO NOT TURN ONE EXAM INTO A PIPELINE PROJECT.
-```

@@ -207,7 +207,7 @@ Candidate qualification 시작 전:
 
 - `00_RULES_INDEX.md`
 - `MANIFEST.md`
-- `.codex/skills/apmath-visual-upgrade/SKILL.md`
+- `.agents/skills/apmath-svg/SKILL.md`
 - 필요한 runtime rule-pack
 
 에 현재 **동일 SHA**를 등록하되 반드시:

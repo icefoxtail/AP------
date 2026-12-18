@@ -22,7 +22,7 @@
 
 ## 2. 이미 있는 규칙·엔진을 재사용한다
 
-1. **단일 입구:** `.codex/skills/apmath-visual-upgrade/SKILL.md` — problem / solution 시각자료, 기존 Golden·Negative calibration, 결정적 geometry 우선, backend routing, final SVG physical evidence 및 실렌더.
+1. **단일 입구:** `.agents/skills/apmath-svg/SKILL.md` — problem / solution 시각자료, 기존 Golden·Negative calibration, 결정적 geometry 우선, backend routing, final SVG physical evidence 및 실렌더.
 2. **최종 스타일·정합성:** `docs/rules/04_VISUAL/도형추출.md` v3.0 + `docs/rules/04_VISUAL/도형의방정식_해설_SVG_독립검수_운영규정_v1.1.md`(v1.2 좌표 parity 부록). 원·직선·도형의 이동 등 실수 도형이 있고 교육 효과가 있는 해설용 시각화를 기본으로 하며, source+독립 수학 fact+해설과 actual SVG 좌표/위상을 대조. label 크기·충돌·잘림/인쇄 질도 판정.
 3. **ALIVE:** `alive/04_VISUAL/ALIVE_VISUAL_SPEC_v0.1.md` (NONE/OPTIONAL/ESSENTIAL), `alive/04_VISUAL/ALIVE_SIMILAR_ADVANCED_VISUAL_REGEN_SPEC_v1.0.md`, `alive/05_DESIGN/ALIVE_GPT_LITE_GRAPH_SVG_TWO_PASS_OPERATION_v0.1.md`. 마지막 문서의 TEXT_ONLY/VISUAL_REQUIRED는 기본적으로 **문제용 그래프 공급**의 two-pass이고 해설용 시각화 판정을 대체하지 않는다. 미구현이라고 적힌 기능은 ACTIVE로 간주 금지.
 4. **기존 SVG 제작기:** `archive/tools/geometry-equation/visual_engine/`의 `visual_spec.schema.json`, `geometry_model.py`, `engine.py`, `svg_composer.py`에 POINT/LINE/CIRCLE/**CIRCULAR_ARC** 등 객체가 존재; `alive/engine/visual_renderer.py`의 `circle_geometry`·circles·lines·curves와 `visual_lane.py`도 존재. **코드와 schema의 존재가 모든 반원/복잡한 해설의 생산·검수·학생 노출 ACTIVE 증거는 아니다**. 전자 중 `archive/tools/geometry-equation/production/README.md`는 별도의 construction flow를 experimental이라고 명시하므로 본 작업에서 자동 출시 자격을 주장하지 않는다.
@@ -79,7 +79,7 @@
 
 1. source/최종 후보·해설·기존 problem figure/Consumer·학생 display를 확인해 **문제용/해설용 필요성을 각각 freeze**.
 2. SVG 필요 UID의 `sourceFacts`·`derivedFacts`·`conclusion`(좌표, 중심, 반지름, 기울기, 접점, 반원 상하 방향, 중복 교점, 경계값)을 독립 수학 계산으로 확정. 먼저 그림을 그려 답을 역맞추지 않음.
-3. `apmath-visual-upgrade` 단일 entry에 따라 지원 backend를 실제 probe 후 선택. 지원 불가한 CIRCULAR_ARC/반원 spec을 임의 ACTIVE로 선언하지 않음. 복합 panel이 필요하면 결정적 비교 전/경계/후를 보여 주되 9개 똑같은 장식은 금지.
+3. `docs/agents/visual-svg.md`와 현행 AUTHOR_GUIDE에 따라 지원 backend를 실제 probe 후 선택. 지원 불가한 CIRCULAR_ARC/반원 spec을 임의 ACTIVE로 선언하지 않음. 복합 panel이 필요하면 결정적 비교 전/경계/후를 보여 주되 9개 똑같은 장식은 금지.
 4. UID별 SVG bytes + SHA256/Git blob·`expectedFacts`·실제 SVG primitive에서 역산한 `observedFacts`·parity/delta/tolerance·label ownership·실제 스타일/가독성·XML 안전성·실렌더 증거를 기록. 자기 source 숫자를 SVG expected/observed 양쪽에 복사한 가짜 검수 금지.
 5. **학생용 Generated Consumer에서 실제 해설 asset 필드가 지원되는지 먼저 증명**하고 (예: `solutionImage`가 유효하다면 그 계약으로) `source candidate → actual asset → Consumer/index projection → 해설 모드` UID·SHA·경로를 1:1 결속. 현재 패키지에 새 키만 넣어 학생에게 보인다고 주장 금지.
 6. 실제 Generated 학생 해설에서 데스크톱 render 기준 중심/호/점/라벨/글자·겹침/잘림과 수식·정답과의 정합 확인. 해당 신규·변경 UID만 검사하되, 기존 이미 승인된 문제 본문·보기·정답/Meta는 보존. main 출판 지시가 있으면 최신 main readback과 Browser QA까지 연속 마감.

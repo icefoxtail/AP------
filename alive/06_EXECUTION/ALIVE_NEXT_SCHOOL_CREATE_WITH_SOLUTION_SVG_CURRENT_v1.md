@@ -4,10 +4,10 @@
 - 상태: **DOCUMENTED_WORKFLOW_REQUIRED**. 문서 저장 자체가 엔진 작업·실제 SVG 생성·학생 화면 렌더의 완료 증거는 아니다.
 - 적용 시점: **2025 팔마고 고1 2학기 중간 QID9를 제외하고, 이후 새롭게 착수하는 모든 학교 시험지의 ALIVE/Generated 신규 문항 생산**. QID9 9슬롯 또는 LITE 의미확장 등 출력 수량과 무관하게 적용한다.
 - 제외/인계: **기존 팔마고 신규 생성분의 누락 SVG는 별도 SVG 엔진 보강 작업에서 처리한다.** 이 문서는 팔마고 q01~q20을 재작성·재제작하거나 기 승인 UID를 무효화하는 소급 지시가 아니다. 이후 팔마고 누락분을 별도 보강할 때도 기존 도형/SVG 정본 규칙은 따른다.
-- 기본 authority: 사용자 최신 명시 지시 → `AGENTS.md`/QID9 CURRENT 및 문제은행 Visual CURRENT → `.codex/skills/apmath-visual-upgrade/SKILL.md` + GPT 전용 Visual Contract → `도형추출.md` + 도형의방정식 해설 SVG 규정 → 지원 확인된 기존 엔진·실제 자산.
+- 기본 authority: 사용자 최신 명시 지시 → `AGENTS.md`/QID9 CURRENT 및 문제은행 Visual CURRENT → `.agents/skills/apmath-svg/SKILL.md` + GPT 전용 Visual Contract → `도형추출.md` + 도형의방정식 해설 SVG 규정 → 지원 확인된 기존 엔진·실제 자산.
 
 ## 1. 학교 작업 시작 전 필수 선독 (한 시험지 최초 진입 때 1회, 다음 qid에서는 version 변화분만)
-1. `.codex/skills/apmath-visual-upgrade/SKILL.md` — 문제용/해설용 surface 구별, visual triage, backend 선택, Golden/Negative 및 출판 스타일.
+1. `.agents/skills/apmath-svg/SKILL.md` — 문제용/해설용 surface 구별, visual triage, backend 선택, Golden/Negative 및 출판 스타일.
 2. `docs/rules/04_VISUAL/JS_Archive_GPT_Visual_Production_Contract_v1.md` — **GPT 담당자의 실제 제작·검수 권한/능력**을 기준으로 실행. GPT가 Codex skill·로컬 renderer를 실제 수행했다고 허위 표기 금지.
 3. `docs/rules/04_VISUAL/도형추출.md` — Python 수학/좌표 검산, SVG 시각·인쇄 규칙, 원호·그래프·라벨·스타일/결정적 도형 사실 검증.
 4. `docs/rules/04_VISUAL/도형의방정식_해설_SVG_독립검수_운영규정_v1.1.md` — **H22-C2-01~H22-C2-04** 도형의 방정식 해설 SVG 기본 필수, 단원별 반드시 표현할 점·선·원·수선·대칭·교점·접점, 좁은 수학적 예외.
@@ -26,7 +26,7 @@
 3. **도형의 방정식 HARD 우선**: 2022 공통수학2 `H22-C2-01`~`04`의 실제 도형 개념이 핵심이면 해설 시각화를 **기본 필수**로 생성한다. “유용하면 선택”으로 규칙을 약화하지 않는다. 실수 도형이 성립하지 않거나 퇴화해 통상의 그림이 거짓이 되는 등 **수학적으로 좁은 예외만 UID별 증빙**하며 필요하면 최소 사실도 표현한다.
 4. 기타 단원에서도 해설이 학생에게 **의미 있는 추가 관계**를 제공하면 필요한 SVG를 생성. 장식·복제만 되는 경우에는 근거 있는 EXEMPT. 기존 적합한 해설 SVG는 UID별 geometry·asset 적합성을 확인해 REUSE 가능.
 5. **FACT FIRST**: 식·좌표·점 순서·반지름·기울기·교점 개수·각·거리·정답·경계·필수 보조선 정보를 해설 확정 사실로 동결한 후 visualSpec에 제공. 수학 내용을 SVG로 거꾸로 추측하거나 원본 그림에 없는 조건을 발명하지 않는다.
-6. **ENGINE FIRST**: `apmath-visual-upgrade`의 기존 backend router를 따라 실제 지원되는 `STANDARD_SVG / COMPOSITE_PANEL / FUNCTION_GRAPH / ...` 등 적절한 경로 선택. 가능하면 현행 deterministic Python/semantic renderer + 등록된 spec/template 사용. 무작정 직접 SVG 문자열을 제작하거나 미지원 템플릿/스키마·출판 상태를 만들어내지 않는다. 어떤 backend도 못 쓰면 기존 SPECIAL/독립 SVG 제작기 등 **이미 정본에서 허용되는 경로**를 확인하고 동일 수학·렌더 gate 적용.
+6. **ENGINE FIRST**: `docs/agents/visual-svg.md`와 현행 `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md`에 따라 실제 지원되는 `STANDARD_SVG / COMPOSITE_PANEL / FUNCTION_GRAPH / ...` 등 적절한 경로 선택. 가능하면 현행 deterministic Python/semantic renderer + 등록된 spec/template 사용. 무작정 직접 SVG 문자열을 제작하거나 미지원 템플릿/스키마·출판 상태를 만들어내지 않는다. 어떤 backend도 못 쓰면 기존 SPECIAL/독립 SVG 제작기 등 **이미 정본에서 허용되는 경로**를 확인하고 동일 수학·렌더 gate 적용.
 7. **제작 중 closure**: SVG bytes를 실제 만들고 `UID↔asset path↔sha256/Git blob↔설명할 핵심 사실`을 함께 저장. 자가 QA에서 SVG 실제 primitive로 observedFacts를 재계산하여 expectedFacts와 비교하고 XML 안전·좌표 비율·라벨 겹침/가독성/잘림 점검. 실제 브라우저 렌더는 해당 실행 환경에서 가능한 현행 release stage에 따라 시행하고 증거 결속. **필드명은 실제 Consumer/Archive schema에서 확인**; 임의 `solutionImage`를 패키지에 써 두는 것만으로 화면 연결 완료라 선언 금지.
 8. 생성 자가점검은 다른 GPT의 독립 검수 PASS가 아니다. 후속 사용자 직접 품질승인/공개답 검수와 기술 출시 인증을 현재 계약대로 따르고 실제 하지 않은 Chrome·Student lookup을 PASS라 하지 않는다.
 
