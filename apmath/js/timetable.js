@@ -41,6 +41,8 @@ var TIMETABLE_MIDDLE_PERIOD_TIMES = {
     '2교시': { start: '18:30', end: '20:00', legacy: '2교시 6:30~8:00' },
     '3교시': { start: '20:00', end: '21:30', legacy: '3교시 8:00~9:30' }
 };
+var TIMETABLE_ELEMENTARY_DAYS = ['mon', 'wed', 'fri'];
+var TIMETABLE_ELEMENTARY_TIME = { start: '15:10', end: '16:40', legacy: '15:10~16:40' };
 var TIMETABLE_HIGH_GRADES = ['고1', '고2', '고3'];
 var TIMETABLE_FIT_BOUND = false;
 var TIMETABLE_FIT_TIMER = null;
@@ -282,6 +284,22 @@ function installTimetableStyle() {
         '.tt-high-time-error { color:var(--error); font-size:12px; }',
         '#timetable-root[data-section="high"] .tt-draft-conflict-check { display:none; }',
         '.tt-high-class-wrap { display:flex; flex-direction:column; gap:2px; margin-bottom:4px; }',
+        '.tt-card-grade-el { border-top:3px solid #057c71; }',
+        '.tt-card-grade-el .tt-card-hdr { background:#e5f5ef; color:#12554b; }',
+        '#timetable-root[data-section="elementary"] .tt-high-class-meta { color:#10695d; font-size:13px; line-height:1.5; padding:6px 4px; font-weight:700; }',
+        '#timetable-root[data-section="elementary"] .tt-high-class-meta-line { white-space:normal; overflow-wrap:anywhere; }',
+        '#timetable-root[data-section="elementary"] .tt-high-class-table { min-height:180px; }',
+        '#timetable-root[data-section="elementary"] .tt-high-class-table .tt-card { padding:10px; }',
+        '.tt-card-grade-el .tt-card-hdr { padding:6px; border-radius:6px; }',
+        '.tt-card-grade-el .tt-std-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr)); gap:5px; }',
+        '.tt-card-grade-el .tt-std-name, .tt-card-grade-el .tt-std-empty { line-height:1.6; min-height:29px; white-space:normal; overflow-wrap:anywhere; }',
+        '.tt-card-grade-el .tt-std-empty:after { content:" 학생 추가"; }',
+        '.tt-card-grade-el .tt-elementary-note { grid-column:1/-1; word-break:keep-all; }',
+        '.tt-high-draft-workspace .tt-table-wrap { min-width:0; }',
+        '@media(max-width:900px) { #timetable-root .tt-title-line { flex-wrap:wrap; } #timetable-root .tt-tab-scroll { flex-wrap:wrap; gap:5px; } #timetable-root .tt-tab-scroll .tab-btn { padding:9px 11px; } }',
+        '@media(max-width:1199px) { #timetable-root[data-section="elementary"] .tt-high-draft-workspace { grid-template-columns:minmax(0,1fr); } }',
+        '#timetable-root[data-section="elementary"] .tt-high-class-wrap { min-height:0; }',
+        '.tt-elementary-note { color:var(--secondary); font-size:12px; padding:6px; line-height:1.5; }',
         '.tt-high-class-wrap:last-child { margin-bottom:0; }',
         '.tt-high-class-meta { font-size:10px; font-weight:700; color:var(--secondary); line-height:1.2; padding:0 2px 2px; white-space:normal; word-break:keep-all; letter-spacing:-0.2px; }',
         '.tt-high-class-meta-line { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }'
@@ -323,6 +341,10 @@ function applyTimetableFit() {
 
     applyTimetableResponsiveWidth();
     if (!rows.length) return;
+    if (root.dataset.section === 'elementary') {
+        wrap.style.overflowY = 'auto';
+        return;
+    }
 
     var viewportHeight = (window.visualViewport && window.visualViewport.height)
         ? window.visualViewport.height
@@ -489,6 +511,18 @@ function _ttGetCurrentTeacherName() {
 }
 
 function getTimetableVisibleTeachers() {
+    if (state.ui?.timetableSection === 'elementary') {
+        const rows = isTimetableMonthArchiveMode() ? (_getAllDb().classes || []) : getTimetableClassList();
+        const names = rows.filter(c => getTimetableSectionForClass(c) === 'elementary' && Number(c.is_active) !== 0)
+            .map(getTimetableClassTeacherName).filter(Boolean);
+        const teachers = [...new Set(TIMETABLE_FIXED_TEACHERS.concat(names))];
+        if (showAllTimetableClasses() || !state.ui.timetableMyOnly) return teachers;
+        const myTeachers = rows.filter(c => getTimetableSectionForClass(c) === 'elementary' &&
+            Number(c.is_active) !== 0 && isTimetableMyClass(c)).map(getTimetableClassTeacherName).filter(Boolean);
+        if (myTeachers.length) return [...new Set(myTeachers)];
+        const me = _ttNormalizeTeacherName(state.auth?.name) || _ttGetCurrentTeacherName();
+        return me ? [me] : [];
+    }
     if (isTimetableDraftMode()) {
         const classTeachers = getTimetableClassList().map(getTimetableClassTeacherName).filter(Boolean);
         return [...new Set(TIMETABLE_FIXED_TEACHERS.concat(classTeachers))];
@@ -540,6 +574,9 @@ function getTimetableColumnPlan(section, visibleTeachers) {
         teacherWidth = 148;
     }
 
+    if (section === 'elementary' && teacherSlots) {
+        teacherWidth = isMobile ? 176 : Math.max(210,Math.floor((getTimetableViewportWidth()-labelWidth-2)/teacherSlots));
+    }
     var tableWidth = labelWidth + teacherWidth * teacherSlots;
 
     return {
@@ -564,7 +601,8 @@ function applyTimetableResponsiveWidth() {
     var table = document.querySelector('#timetable-grid-wrapper .tt-table');
     if (!table || table.closest('.tt-high-draft-workspace')) return;
 
-    var section = table.classList.contains('tt-table-high') ? 'high' : 'middle';
+    var section = document.getElementById('timetable-root')?.dataset.section ||
+        (table.classList.contains('tt-table-high') ? 'high' : 'middle');
     var visibleTeachers = getTimetableVisibleTeachers();
     if (!visibleTeachers.length) return;
 
@@ -752,7 +790,13 @@ function getTimetableClassOptionLabel(cls) {
 
 function isTimetableMyClass(cls) {
     if (!cls) return false;
-    var current = _ttGetCurrentTeacherName();
+    // initial-data.classes is scoped by teacher_classes. timetable_classes is the shared overview.
+    if (getTimetableSectionForClass(cls) === 'elementary' && state.auth?.role === 'teacher' &&
+        !isTimetableDraftMode() && !isTimetableMonthArchiveMode()) {
+        return (state.db.classes || []).some(c => String(c.id) === String(cls.id));
+    }
+    var current = getTimetableSectionForClass(cls) === 'elementary'
+        ? _ttNormalizeTeacherName(state.auth?.name) || _ttGetCurrentTeacherName() : _ttGetCurrentTeacherName();
     var classTeacher = getTimetableClassTeacherName(cls);
     if (!current) return false;
     if (!classTeacher) return false;
@@ -761,6 +805,11 @@ function isTimetableMyClass(cls) {
 
 function openTimetableClass(classId) {
     if (isTimetableDraftMode()) return;
+    const selected = findTimetableClassById(classId);
+    if (selected && getTimetableSectionForClass(selected) === 'elementary' && !isTimetableDirectorView() && !isTimetableMyClass(selected)) {
+        toast('담당 반만 운영할 수 있습니다.', 'warn');
+        return;
+    }
     if (typeof canCurrentUserAccessClass === 'function' && !canCurrentUserAccessClass(classId)) {
         if (typeof toast === 'function') toast('담당 반만 운영할 수 있습니다.', 'warn');
         return;
@@ -928,7 +977,7 @@ function isTimetableDraftMode() {
 }
 
 function isTimetableDraftSection(section) {
-    return isTimetableDraftMode() && (section === 'middle' || section === 'high');
+    return isTimetableDraftMode() && (section === 'middle' || section === 'high' || section === 'elementary');
 }
 
 function getTimetableVersionList() {
@@ -1418,7 +1467,19 @@ function getTimetableAssignmentDisplayGrade(row, student, memoInfo) {
     return normalizeTimetableGradeLabel(raw);
 }
 
+function timetableElementaryGrade(value) {
+    const match = String(value || '').trim().match(/^(?:예비\s*)?초(?:등(?:학교)?)?\s*([1-6])(?!\d)/);
+    return match ? '초' + match[1] : '';
+}
+
+function timetableSectionGrades(section, classes) {
+    if (section !== 'elementary') return TIMETABLE_HIGH_GRADES;
+    const present = (classes || []).map(getTimetableHighGrade).filter(g => /^초[1-6]$/.test(g));
+    return [...new Set(['초6', ...present])].sort();
+}
+
 function normalizeTimetableGradeLabel(value) {
+    if (timetableElementaryGrade(value)) return timetableElementaryGrade(value);
     var text = String(value || '').trim();
     if (/중\s*1|중1|예비\s*중\s*1/.test(text)) return '중1';
     if (/중\s*2|중2|예비\s*중\s*2/.test(text)) return '중2';
@@ -1469,7 +1530,7 @@ async function saveTimetableDraftEffectiveDate() {
         renderTimetable();
     } catch (e) {
         console.error('[saveTimetableDraftEffectiveDate] failed:', e);
-        if (typeof toast === 'function') toast('적용일 저장에 실패했습니다.', 'warn');
+        if (typeof toast === 'function') toast(e.message || '적용일 저장에 실패했습니다.', 'warn');
     }
 }
 
@@ -1552,7 +1613,7 @@ async function openTimetableDraftActivateConfirm() {
             '<div style="font-size:13px; font-weight:700; color:var(--secondary); line-height:1.5;">적용일: ' + apEscapeHtml(effective) + '</div>' +
             futureWarn +
             buildTimetableDraftApplySummaryHtml() +
-            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">시간이 미정이어도 반과 학생 배정은 적용됩니다. 적용 전 개편안에서 담당 반의 시간을 확인하세요.</div>' +
+            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">초등부는 월·수·금 수업과 담당·강의실을 확인하세요. 초등 신입은 적용 후 등록합니다.</div>' +
             '<div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">' +
                 '<button class="btn" onclick="closeModal()">취소</button>' +
                 '<button class="btn btn-primary" onclick="window.ttActivateDraftVersion()">개편 시간표 적용</button>' +
@@ -1599,7 +1660,7 @@ async function openTimetableDraftScheduleConfirm() {
             '<div style="font-size:13px; font-weight:700; color:var(--secondary); line-height:1.5;">적용일: ' + apEscapeHtml(validDate ? effective : '미지정') + '</div>' +
             (message ? '<div style="' + warnStyle + '">' + apEscapeHtml(message) + '</div>' : '') +
             buildTimetableDraftApplySummaryHtml() +
-            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">예약해 두면 적용일 한국 시간 0시 5분에 그때의 현재 명단으로 맞춰 운영 시간표에 자동 반영됩니다. 예약한 뒤에도 배치와 적용일은 바꿀 수 있고, [예약 취소]로 되돌릴 수 있습니다. 반이나 시간이 미정이어도 자동 적용은 진행됩니다. 담당 반의 시간은 적용일까지 개편안에서 입력할 수 있습니다.</div>' +
+            '<div style="padding:10px 12px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; font-size:12px; font-weight:700; color:var(--secondary); line-height:1.5;">예약해 두면 적용일 한국 시간 0시 5분에 그때의 현재 명단으로 맞춰 운영 시간표에 자동 반영됩니다. 예약한 뒤에도 배치와 적용일은 바꿀 수 있고, [예약 취소]로 되돌릴 수 있습니다. 초등부 시간 누락과 충돌은 예약 및 적용 전에 해소하세요.</div>' +
             '<div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">' +
                 '<button class="btn" onclick="closeModal()">취소</button>' +
                 (tooLate ? '' : '<button class="btn btn-primary" onclick="window.ttScheduleDraftConfirmed()">적용 예약</button>') +
@@ -1626,7 +1687,7 @@ async function setTimetableDraftScheduledState(scheduled) {
         renderTimetable();
     } catch (e) {
         console.error('[setTimetableDraftScheduledState] failed:', e);
-        if (typeof toast === 'function') toast(scheduled ? '적용 예약에 실패했습니다. 적용일이 오늘보다 뒤인지 확인해 주세요.' : '예약 취소에 실패했습니다.', 'warn');
+        if (typeof toast === 'function') toast(e.message || (scheduled ? '적용 예약에 실패했습니다. 적용일을 확인하세요.' : '예약 취소에 실패했습니다.'), 'warn');
         if (actionBtn) actionBtn.disabled = false;
     }
 }
@@ -1726,16 +1787,20 @@ async function confirmTimetableDraftActivate() {
         if (typeof toast === 'function') toast(unassignedCount ? '운영 시간표에 적용되었습니다. 미배정 ' + unassignedCount + '명은 반 없이 적용되었습니다.' : '운영 시간표에 적용되었습니다.', unassignedCount ? 'warn' : 'info');
         if (typeof closeModal === 'function') closeModal(true);
         await loadTimetableVersionsForView({ force: true });
+        if (typeof refreshDataOnly === 'function') {
+            const refreshed = await refreshDataOnly().catch(() => false);
+            if (!refreshed) toast('적용되었습니다. 새 명단을 확인하려면 새로고침하세요.', 'warn');
+        }
         returnToActiveTimetableView();
-        if (typeof loadInitialData === 'function') loadInitialData();
     } catch (e) {
         console.error('[confirmTimetableDraftActivate] failed:', e);
-        if (typeof toast === 'function') toast('개편 시간표 적용에 실패했습니다.', 'warn');
+        if (typeof toast === 'function') toast(e.message || '개편 시간표 적용에 실패했습니다.', 'warn');
         if (actionBtn) actionBtn.disabled = false;
     }
 }
 
 function openTimetableDraftAddStudentModal(classId) {
+    if (timetableElementaryGrade(findTimetableClassById(classId)?.grade)) return;
     if (!isTimetableAdminMode() || !isTimetableDraftMode()) return;
     var cls = findTimetableClassById(classId);
     if (!cls) return;
@@ -1829,8 +1894,9 @@ async function runTimetableDraftScanPreview() {
     var counts = ui.timetableDraftPreviewResult.counts || {};
     if (typeof toast === 'function') {
         toast(
-            '충돌 확인 결과: 학생 ' + Number(counts.student || 0) + '건 · 선생님 ' + Number(counts.teacher || 0) + '건 · 교실 ' + Number(counts.room || 0) + '건',
-            Number(counts.student || 0) > 0 ? 'warn' : 'info'
+            '충돌 확인 결과: 학생 ' + Number(counts.student || 0) + '건 · 선생님 ' + Number(counts.teacher || 0) + '건 · 교실 ' + Number(counts.room || 0) + '건' +
+            (res.adjacent ? ' · 초등부 이동 시간 없음 ' + res.adjacent + '건' : ''),
+            counts.total || res.adjacent ? 'warn' : 'info'
         );
     }
     renderTimetable();
@@ -2027,7 +2093,7 @@ function openTimetableDraftClassEditModal(classId) {
     var currentTeacher = String(cls.teacher_name || '').trim();
     if (currentTeacher && teachers.indexOf(currentTeacher) === -1) teachers.unshift(currentTeacher);
     var currentGrade = normalizeTimetableGradeLabel(cls.grade);
-    var grades = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    var grades = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     if (currentGrade && grades.indexOf(currentGrade) === -1) grades.unshift(currentGrade);
     var teacherOptions = '<option value=""' + (currentTeacher ? '' : ' selected') + '>미지정</option>' + teachers.map(function(name) {
         return '<option value="' + apEscapeHtml(name) + '"' + (name === currentTeacher ? ' selected' : '') + '>' + apEscapeHtml(name) + '</option>';
@@ -2428,7 +2494,7 @@ async function openRolloverPreview() {
     try {
         const data = await api.get(base + '/rollover-preview');
         const showFees = data.fees_included === true;
-        const grades = ['중1', '중2', '중3', '고1', '고2', '고3'];
+        const grades = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
         const rows = data.students
             .map(
                 (s, i) =>
@@ -2539,6 +2605,7 @@ window.ttActivateDraftVersion = function() {
 
 
 function getTimetableClassList() {
+    if (isTimetableMonthArchiveMode()) return (_getAllDb().classes || []).slice();
     if (isTimetableDraftMode()) {
         return getTimetableDraftVersionClassRows(true)
             .map(buildTimetableClassFromVersionClass)
@@ -2615,6 +2682,7 @@ function findTimetableStudentById(studentId) {
 
 
 function getTimetableClassStudentRows() {
+    if (isTimetableMonthArchiveMode()) return _getAllDb().class_students || [];
     if (isTimetableDraftMode()) {
         return getTimetableDraftAssignmentRows();
     }
@@ -3085,7 +3153,7 @@ function handleTimetableCellDrop(event) {
     const target = getTimetableCellContext(event.currentTarget);
     if (!target || !canEditTimetableClassTime(cls) || target.section !== getTimetableSectionForClass(cls)) return false;
 
-    if (target.section === 'high' && isTimetableDraftMode()) {
+    if ((target.section === 'high' || target.section === 'elementary') && isTimetableDraftMode()) {
         openTimetableHighTimeEditor(cls, target, payload.slot_id);
     } else if (target.section === 'middle') {
         if (isTimetableDraftMode() && !canManageTimetableDrafts() &&
@@ -3232,7 +3300,7 @@ async function confirmTimetableClassMove() {
             await updateTimetableClassCompat(pending.classId, pending.target);
             syncTimetableClassSlotsInState(pending.classId, result.class_time_slots || slots);
             syncTimetableClassCompatInState(pending.classId, pending.target);
-            try {
+            if (!elementary) try {
                 var scan = await api.post('timetable-conflicts/scan', {});
                 if (scan && Number(scan.count || 0) > 0 && typeof toast === 'function') toast('시간 충돌이 감지되었습니다.', 'warn');
             } catch (scanError) {
@@ -3267,10 +3335,42 @@ function buildTimetableCellAttrs(section, data) {
 }
 
 
+// The same editor is used by a new cell and by 운영 > 반 관리.
+function elementarySlotFields(prefix, classId = '') {
+    const rows = (state.db?.class_time_slots || []).filter(s => String(s.class_id) === String(classId));
+    const field = (day, key, type, value, title) =>
+        `<input type="${type}" aria-label="${title}" id="${prefix}-el-${day}-${key}" class="btn apms-unified-control"
+            style="min-width:0;width:100%;padding:6px" placeholder="${title}" value="${apEscapeHtml(value)}">`;
+    return '<div class="apms-unified-label">월·수·금 수업 시간 / 강의실</div>' +
+        TIMETABLE_ELEMENTARY_DAYS.map((day,i) => {
+            const slot = rows.find(s => normalizeTimetableSlotDay(s.day_of_week) === day);
+            const label = ['월','수','금'][i];
+            return `<div style="display:grid;align-items:center;grid-template-columns:20px minmax(0,1fr) minmax(0,1fr);gap:5px;margin:6px 0">
+                <b>${label}</b>
+                ${field(day,'start','time',slot?.start_time || TIMETABLE_ELEMENTARY_TIME.start,label+' 시작')}
+                ${field(day,'end','time',slot?.end_time || TIMETABLE_ELEMENTARY_TIME.end,label+' 종료')}
+                <div style="grid-column:2/-1">${field(day,'room','text',slot?.room_name || '',label+' 강의실')}</div>
+            </div>`;
+        }).join('') + '<div class="tt-elementary-note">같은 강의실이면 월요일에만 입력하세요. 수·금의 빈칸은 월요일 강의실을 사용합니다.</div>';
+}
+
+function collectElementarySlots(prefix) {
+    const read = (day,key) => document.getElementById(prefix+'-el-'+day+'-'+key)?.value.trim() || '';
+    const rows = TIMETABLE_ELEMENTARY_DAYS.map(day => ({
+        day_of_week:day, start_time:read(day,'start'), end_time:read(day,'end'),
+        room_name:read(day,'room') || read('mon','room')
+    }));
+    if (rows.some(s => !s.room_name || !s.start_time || !s.end_time || s.start_time >= s.end_time)) {
+        toast('월·수·금 시작·종료 시간과 강의실을 확인하세요.', 'warn');
+        return null;
+    }
+    return rows;
+}
+
 function buildTimetableAddClassButton(cell) {
     if (isTimetableMonthArchiveMode()) return '';
-    if (!isTimetableAdminMode() || cell.section !== 'middle') return '';
-    var encoded = encodeURIComponent(JSON.stringify(cell));
+    if (!isTimetableAdminMode() || !['middle','elementary'].includes(cell.section)) return '';
+    var encoded = encodeURIComponent(JSON.stringify(cell)).replace(/'/g, '%27');
     return '<button class="tt-add-class-cell" onclick="event.stopPropagation();openTimetableAddClassModal(\'' + encoded + '\')">+ 반 추가</button>';
 }
 
@@ -3287,6 +3387,19 @@ function openTimetableAddClassModal(encodedCell) {
     if (typeof state !== 'undefined') {
         if (!state.ui) state.ui = {};
         state.ui.pendingTimetableAddClass = cell;
+    }
+    if (cell.section === 'elementary') {
+        const grade = cell.grade || '초6';
+        showModal('초등반 추가', `<div class="apms-unified-form">
+            <label for="tt-add-class-name" class="apms-unified-label">반 이름</label>
+            <input id="tt-add-class-name" class="btn apms-unified-control" maxlength="30" value="${apEscapeHtml(suggestTimetableClassName(grade))}">
+            <input id="tt-add-class-grade" type="hidden" value="${apEscapeHtml(grade)}">
+            <label class="apms-unified-label" for="tt-add-class-teacher">${apEscapeHtml(grade)} 수학 · 담당 선생님</label>
+            <input id="tt-add-class-teacher" class="btn apms-unified-control" value="${apEscapeHtml(cell.teacher_name)}">
+            <span class="tt-elementary-note">${isTimetableDraftMode() ? '개편안에 빈 반을 추가합니다.' : '현재 운영 반에 바로 추가합니다. 개강 전에는 개편시간표에서 준비하세요.'}</span>
+            ${elementarySlotFields('tt')}
+        </div>`, '추가', confirmTimetableAddClass);
+        return;
     }
     var suggested = suggestTimetableClassName('중1');
     var dgLabel = cell.day_group === 'mwf' ? '월수금' : '화목금';
@@ -3309,8 +3422,7 @@ function openTimetableAddClassModal(encodedCell) {
 }
 
 function suggestTimetableClassName(grade) {
-    var db = _getAllDb();
-    var existing = (db.classes || []).map(function(c) { return String(c.name || ''); });
+    var existing = getTimetableClassList().map(function(c) { return String(c.name || ''); });
     var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
     for (var i = 0; i < letters.length; i++) {
         var name = String(grade || '중1') + letters[i];
@@ -3333,7 +3445,10 @@ async function confirmTimetableAddClass() {
         if (typeof toast === 'function') toast('반 이름을 입력하세요.', 'warn');
         return;
     }
-    var time = TIMETABLE_MIDDLE_PERIOD_TIMES[cell.period_key] || {};
+    const elementary = cell.section === 'elementary';
+    const elementarySlots = elementary ? collectElementarySlots('tt') : null;
+    if (elementary && !elementarySlots) return;
+    var time = elementary ? TIMETABLE_ELEMENTARY_TIME : TIMETABLE_MIDDLE_PERIOD_TIMES[cell.period_key] || {};
     var payload = {
         name: name,
         grade: grade,
@@ -3343,10 +3458,12 @@ async function confirmTimetableAddClass() {
         day_group: cell.day_group,
         time_label: time.legacy || '',
         is_active: isTimetableDraftMode() ? 0 : 1,
+        ...(elementary ? { slots:elementarySlots, day_group:'' } : {}),
         timetable_cell_create: true
     };
-    var actionBtn = document.querySelector('#modal-body .btn-primary');
-    if (actionBtn && actionBtn.disabled) return;
+    var actionBtn = document.getElementById('modal-action-btn') || document.querySelector('#modal-body .btn-primary');
+    if (cell.saving) return;
+    cell.saving = true;
     if (actionBtn) actionBtn.disabled = true;
     try {
         var slots;
@@ -3356,7 +3473,7 @@ async function confirmTimetableAddClass() {
             var ui = ensureTimetableVersionUiState();
             if (!ui.selectedTimetableVersionId) throw new Error('selected version missing');
             classId = 'preview_' + Date.now();
-            slots = buildTimetableSlotsForCell(classId, cell);
+            slots = elementarySlots || buildTimetableSlotsForCell(classId, cell);
             created = await api.post('timetable-versions/' + encodeURIComponent(ui.selectedTimetableVersionId) + '/classes/draft-create', Object.assign({}, payload, { slots: slots }));
             classId = created && (created.id || (created.class && created.class.id));
             if (!created || !created.success || !classId) throw new Error((created && created.error) || 'draft class create failed');
@@ -3367,8 +3484,8 @@ async function confirmTimetableAddClass() {
             created = await api.post('classes', payload);
             classId = created && (created.id || (created.class && created.class.id));
             if (!created || !created.success || !classId) throw new Error((created && created.error) || 'class create failed');
-            slots = buildTimetableSlotsForCell(classId, cell);
-            var slotResult = await api.post('class-time-slots/replace-class-slots', { class_id: classId, slots: slots });
+            slots = elementarySlots || buildTimetableSlotsForCell(classId, cell);
+            var slotResult = elementary ? created : await api.post('class-time-slots/replace-class-slots', { class_id: classId, slots: slots });
             if (!slotResult || !slotResult.success) throw new Error((slotResult && slotResult.error) || 'slot create failed');
             if (!state.db.classes) state.db.classes = [];
             state.db.classes.push(created.class || Object.assign({ id: classId }, payload));
@@ -3382,11 +3499,12 @@ async function confirmTimetableAddClass() {
         }
         if (state && state.ui) state.ui.pendingTimetableAddClass = null;
         if (typeof closeModal === 'function') closeModal(true);
-        if (typeof toast === 'function') toast(isTimetableDraftMode() ? '개편안 반이 추가되었습니다.' : '이동이 완료되었습니다.', 'info');
+        if (typeof toast === 'function') toast(isTimetableDraftMode() ? '개편안 반이 추가되었습니다.' : '반이 추가되었습니다.', 'info');
         renderTimetable();
     } catch (e) {
+        cell.saving = false;
         console.error('[confirmTimetableAddClass] failed:', e);
-        if (typeof toast === 'function') toast('이동에 실패했습니다. 다시 시도해주세요.', 'warn');
+        if (typeof toast === 'function') toast(elementary ? (e.message || '초등반을 저장하지 못했습니다.') : '이동에 실패했습니다. 다시 시도해주세요.', 'warn');
         if (actionBtn) actionBtn.disabled = false;
     }
 }
@@ -3534,12 +3652,15 @@ function getTimetableDateTitle() {
 }
 
 function getTimetableSectionForClass(cls) {
+    if (timetableElementaryGrade(cls?.grade || cls?.name)) return 'elementary';
     var text = String(cls.grade || '') + ' ' + String(cls.name || '');
     if (/고1|고2|고3|고등/.test(text)) return 'high';
     return 'middle';
 }
 
 function getTimetableHighGrade(cls) {
+    const elementary = timetableElementaryGrade(cls?.grade || cls?.name);
+    if (elementary) return elementary;
     var text = String(cls.grade || '') + ' ' + String(cls.name || '');
     if (/고3/.test(text)) return '고3';
     if (/고2/.test(text)) return '고2';
@@ -3548,6 +3669,7 @@ function getTimetableHighGrade(cls) {
 }
 
 function getTimetableGradeToneClass(cls) {
+    if (timetableElementaryGrade(cls?.grade || cls?.name)) return 'tt-card-grade-el';
     var text = String(cls && cls.grade || '') + ' ' + String(cls && cls.name || '');
     if (/중1/.test(text)) return 'tt-card-grade-m1';
     if (/중2/.test(text)) return 'tt-card-grade-m2';
@@ -3931,7 +4053,7 @@ function getTimetableClassStudentsWithInfo(classId) {
 
     var studentMap = ctx && ctx.studentsById ? ctx.studentsById : {};
     if (!ctx || !ctx.studentsById) {
-        var stSources = [
+        var stSources = isTimetableMonthArchiveMode() ? [db.students] : [
             mainDb.timetable_students,
             db.timetable_students,
             allDb.timetable_students,
@@ -4068,6 +4190,11 @@ function renderTimetableStudentStatusChip(student, classId) {
 function buildTimetableStudentSlot(student, classId) {
     if (!student) {
         if (isTimetableMonthArchiveMode()) return '';
+        const cls = findTimetableClassById(classId);
+        if (cls && getTimetableSectionForClass(cls) === 'elementary') {
+            if (isTimetableDraftMode()) return '<div class="tt-elementary-note">학생 등록은 개편 적용 후</div>';
+            if (!isTimetableAdminMode() && !(state.db.classes || []).some(c => c.id === classId)) return '';
+        }
         var addHandler = isTimetableDraftMode()
             ? 'openTimetableDraftAddStudentModal(\'' + apEscapeHtml(String(classId)) + '\')'
             : 'openAddStudentToClass(\'' + apEscapeHtml(String(classId)) + '\')';
@@ -4113,6 +4240,8 @@ function buildTimetableCard(cls, options) {
     var hdrHtml = '<div class="tt-card-hdr">' +
         '<span class="tt-cls-name" onclick="' + headerClick + '"' + (draftEditable ? ' title="눌러서 반 정보 수정"' : '') + '>' +
             apEscapeHtml(cls.name) +
+            (getTimetableSectionForClass(cls) === 'elementary'
+                ? ' · ' + students.filter(s => !s.isWithdrawn && !s.isLeave).length + '명' : '') +
         '</span>' +
         (draftEditable ? '<button type="button" class="tt-card-del" onclick="event.stopPropagation();window.ttDraftClassRemoveConfirm(\'' + apEscapeHtml(String(classId)) + '\')" title="개편안에서 반 삭제" aria-label="반 삭제">삭제</button>' : '') +
     '</div>';
@@ -4141,8 +4270,10 @@ function getTimetableHighScheduleLines(cls) {
     if (slotRows.length) {
         var dayLabel = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토', sun: '일' };
         var groupedSlots = {};
+        const elementary = getTimetableSectionForClass(cls) === 'elementary';
+        if (elementary) slotRows.sort((a,b) => TIMETABLE_ELEMENTARY_DAYS.indexOf(a.day_of_week)-TIMETABLE_ELEMENTARY_DAYS.indexOf(b.day_of_week));
         slotRows.forEach(function(slot) {
-            var key = slot.start_time + '~' + slot.end_time;
+            var key = slot.start_time + '~' + slot.end_time + (elementary && slot.room_name ? ' · ' + slot.room_name : '');
             if (!groupedSlots[key]) groupedSlots[key] = [];
             groupedSlots[key].push(dayLabel[slot.day_of_week] || slot.day_of_week);
         });
@@ -4188,7 +4319,10 @@ function getTimetableHighScheduleLines(cls) {
     if (lines.length > 0) return lines;
 
     var fallbackTime = String(cls.time_label || '').trim();
-    if (fallbackTime && fallbackTime !== '시간 미지정') return [fallbackTime];
+    if (fallbackTime && fallbackTime !== '시간 미지정') {
+        const showDays = getTimetableSectionForClass(cls) === 'elementary' && !/[월화수목금토일]/.test(fallbackTime);
+        return [showDays ? '월·수·금 ' + fallbackTime : fallbackTime];
+    }
 
     return [''];
 }
@@ -4219,12 +4353,11 @@ function updateTimetableTabActiveState() {
     if (!root) return;
     var section = (typeof state !== 'undefined' && state.ui && state.ui.timetableSection) || 'middle';
     root.dataset.section = section;
-    var isMid = section === 'middle';
     var myOnly = showAllTimetableClasses() ? false : !!(typeof state !== 'undefined' && state.ui && state.ui.timetableMyOnly);
 
     Array.prototype.slice.call(root.querySelectorAll('[data-tt-section-btn]')).forEach(function(btn) {
         var target = String(btn.getAttribute('data-tt-section-btn') || '');
-        var active = (target === 'middle' && isMid) || (target === 'high' && !isMid);
+        var active = target === section;
         btn.classList.toggle('active', active);
     });
 
@@ -4267,6 +4400,10 @@ window.ttSetSection = function(sec) {
         if (!state.ui) state.ui = {};
         var next = String(sec || 'middle');
         var prev = state.ui.timetableSection || 'middle';
+        if (prev !== next) {
+            state.ui.pendingTimetableHighTime = null;
+            state.ui.selectedTimetableHighClassId = '';
+        }
         state.ui.timetableSection = next;
         if (prev === next && document.getElementById('timetable-grid-wrapper')) return;
     }
@@ -4439,7 +4576,7 @@ function buildTimetablePrintTable(section, printData) {
         var highHead = '<tr><th class="pt-label-col">학년</th>' + teachers.map(function(teacher) {
             return '<th>' + apEscapeHtml(teacher) + '</th>';
         }).join('') + '</tr>';
-        var highBody = TIMETABLE_HIGH_GRADES.map(function(grade) {
+        var highBody = timetableSectionGrades(section, printData.sectionClasses).map(function(grade) {
             var row = '<tr><th class="pt-period"><b>' + apEscapeHtml(grade) + '</b></th>';
             teachers.forEach(function(teacher) {
                 var matched = getTimetableClassesForHighCell(teacher, grade, printData.sectionClasses);
@@ -4459,7 +4596,7 @@ function buildTimetablePrintTable(section, printData) {
 function buildTimetablePrintDocument() {
     var section = (typeof state !== 'undefined' && state.ui && state.ui.timetableSection) || 'middle';
     var printData = getTimetablePrintableClasses(section);
-    var sectionLabel = section === 'middle' ? '중등부' : '고등부';
+    var sectionLabel = section === 'elementary' ? '초등부' : section === 'middle' ? '중등부' : '고등부';
     var viewLabel = printData.isMyOnly ? '내 반 보기' : '전체 보기';
     var title = getTimetableDateTitle();
     var modeLabel = isTimetableDraftMode() ? '초안 시간표' : '운영 시간표';
@@ -4839,7 +4976,7 @@ function renderTimetable() {
 
     root.innerHTML =
         '<div id="timetable-root" data-section="' + apEscapeHtml(section) + '" style="width:100%; padding:0; box-sizing:border-box;">' +
-            '<div style="display:flex; align-items:center; gap:10px; padding:8px 0 12px;">' +
+            '<div class="tt-title-line" style="display:flex; align-items:center; gap:10px; padding:8px 0 12px;">' +
                 (state.ui?.classroomTimetableReturnClassId
                     ? '<button type="button" class="tt-classroom-return" onclick="returnToClassroomFromTimetable()">← 반 관리로</button>'
                     : '') +
@@ -4850,8 +4987,9 @@ function renderTimetable() {
             buildTimetableVersionBannerHtml() +
             '<div class="tt-tab-row' + (isTimetableDraftMode() ? ' tt-tab-row-draft' : '') + '">' +
                 '<div class="tt-tab-scroll">' +
+                    '<button class="tab-btn' + (section === 'elementary' ? ' active' : '') + '" data-tt-section-btn="elementary" onclick="window.ttSetSection(\'elementary\')">초등부</button>' +
                     '<button class="tab-btn' + (isMid ? ' active' : '') + '" data-tt-section-btn="middle" onclick="window.ttSetSection(\'middle\')">중등부</button>' +
-                    '<button class="tab-btn' + (!isMid ? ' active' : '') + '" data-tt-section-btn="high" onclick="window.ttSetSection(\'high\')">고등부</button>' +
+                    '<button class="tab-btn' + (section === 'high' ? ' active' : '') + '" data-tt-section-btn="high" onclick="window.ttSetSection(\'high\')">고등부</button>' +
                     '<button class="tab-btn' + (!myOnly ? ' active' : '') + '" data-tt-myonly-btn="false" onclick="window.ttSetMyOnly(false)">전체 보기</button>' +
                     (showAllTimetableClasses() ? '' : '<button class="tab-btn' + (myOnly ? ' active' : '') + '" data-tt-myonly-btn="true" onclick="window.ttSetMyOnly(true)">내 반 보기</button>') +
                 '</div>' +
@@ -4917,7 +5055,7 @@ function renderTimetableGrid(section) {
     TIMETABLE_RENDER_CONTEXT = buildTimetableRenderContext(allClasses, sClasses, section, visibleTeachers);
 
     if (section === 'middle') _renderMiddleGrid(sClasses, wrapper, visibleTeachers);
-    else _renderHighGrid(sClasses, wrapper, visibleTeachers);
+    else _renderHighGrid(sClasses, wrapper, visibleTeachers, section);
 
     scheduleTimetableFit();
 }
@@ -5020,8 +5158,13 @@ function openTimetableHighTimeEditor(cls, target, slotId) {
     if (ui.timetableHighTimeSaving || !canEditTimetableClassTime(cls) ||
         getTimetableClassTeacherName(cls) !== target.teacher_name || !TIMETABLE_HIGH_DAYS.includes(target.day_of_week)) return;
     const slots = getTimetableDraftSlotRows(cls.id);
+    const elementary = getTimetableSectionForClass(cls) === 'elementary';
+    if (elementary && !TIMETABLE_ELEMENTARY_DAYS.includes(target.day_of_week)) {
+        toast('초등부 수업은 월·수·금에 배치하세요.', 'warn');
+        return;
+    }
     const slot = slots.find(row => row.id === slotId) ||
-        slots.find(row => row.day_of_week === target.day_of_week) || slots[0];
+        slots.find(row => row.day_of_week === target.day_of_week) || (!elementary && slots[0]);
     ui.selectedTimetableHighClassId = cls.id;
     ui.pendingTimetableHighTime = {
         versionId: ui.selectedTimetableVersionId,
@@ -5030,8 +5173,8 @@ function openTimetableHighTimeEditor(cls, target, slotId) {
         teacher: target.teacher_name,
         day: target.day_of_week,
         slotId: slot?.id || '',
-        start: slot?.start_time || '',
-        end: slot?.end_time || '',
+        start: slot?.start_time || (elementary ? TIMETABLE_ELEMENTARY_TIME.start : ''),
+        end: slot?.end_time || (elementary ? TIMETABLE_ELEMENTARY_TIME.end : ''),
         room: slot?.room_name || '',
         requestId: crypto.randomUUID()
     };
@@ -5048,7 +5191,9 @@ function syncTimetableHighSelection(grid) {
         button.setAttribute('aria-pressed', String(button.dataset.ttHighSelect === cls?.id));
     });
     grid.querySelectorAll('[data-tt-high-day-choice]').forEach(button => {
-        button.hidden = !!ui.pendingTimetableHighTime || !canEditTimetableClassTime(cls) ||
+        const day = button.closest('[data-day-of-week]').dataset.dayOfWeek;
+        button.hidden = (cls && getTimetableSectionForClass(cls) === 'elementary' && !TIMETABLE_ELEMENTARY_DAYS.includes(day)) ||
+            !!ui.pendingTimetableHighTime || !canEditTimetableClassTime(cls) ||
             button.closest('[data-day-of-week]').dataset.teacherName !== getTimetableClassTeacherName(cls);
     });
 }
@@ -5086,6 +5231,7 @@ function renderTimetableHighTimeEditor(grid, focus = false) {
             '<button class="btn" type="button" data-remove>시간 비우기</button>' +
         '</div>';
     const fields = form.elements;
+    if (getTimetableSectionForClass(cls) === 'elementary') fields.room.required = true;
     const remove = form.querySelector('[data-remove]');
     if (fields.lesson) fields.lesson.value = pending.slotId;
     const applyFields = () => {
@@ -5162,7 +5308,7 @@ async function saveTimetableHighTime(form, pending, remove) {
     }
 }
 
-function buildTimetableHighDayRows(classes, teachers) {
+function buildTimetableHighDayRows(classes, teachers, section = 'high') {
     const entries = classes.flatMap(cls => getTimetableDraftSlotRows(cls.id).map(slot => ({
         cls, slot, teacher: getTimetableClassTeacherName(cls)
     })));
@@ -5181,7 +5327,7 @@ function buildTimetableHighDayRows(classes, teachers) {
                     '" ondragstart="return handleTimetableClassCardDragStart(event)">' + body + '</button>';
             }).join('');
             return '<td class="tt-high-day-cell" data-tt-high-day-cell' +
-                buildTimetableCellAttrs('high', { teacher_name: teacher, day_of_week: day }) + '>' + chips +
+                buildTimetableCellAttrs(section, { teacher_name: teacher, day_of_week: day }) + '>' + chips +
                 '<button type="button" class="btn tt-high-place-btn tt-high-drop-button" data-tt-high-day-choice hidden>여기에 배치</button></td>';
         }).join('');
         return '<tr><th scope="row">' + getTimetableConflictDayLabel(day) + '</th>' + cells + '</tr>';
@@ -5208,15 +5354,18 @@ function bindTimetableHighDraftGrid(grid) {
     renderTimetableHighTimeEditor(grid);
 }
 
-function _renderHighGrid(sClasses, wrapper, visibleTeachers) {
+function _renderHighGrid(sClasses, wrapper, visibleTeachers, section = 'high') {
+    const elementary = section === 'elementary';
     const draft = isTimetableDraftMode();
     const teachers = (visibleTeachers && visibleTeachers.length ? visibleTeachers : TIMETABLE_FIXED_TEACHERS).slice();
     if (draft && sClasses.some(cls => !getTimetableClassTeacherName(cls))) teachers.push('');
     var highBg = 'rgba(0,0,0,0.01)';
     var highHdr = 'rgba(0,0,0,0.02)';
-    const plan = getTimetableColumnPlan('high', teachers);
+    const plan = getTimetableColumnPlan(section, teachers);
     if (draft) {
-        plan.teacherWidth = Math.min(plan.teacherWidth, 165);
+        plan.teacherWidth = elementary
+            ? Math.max(151, Math.floor(((getTimetableViewportWidth()-12) / (window.innerWidth >= 1200 ? 2 : 1) - plan.labelWidth - 2) / Math.max(1, teachers.length)))
+            : Math.min(plan.teacherWidth, 165);
         plan.tableWidth = plan.labelWidth + plan.teacherWidth * teachers.length;
     }
     var totalCols = 1 + teachers.length;
@@ -5229,18 +5378,19 @@ function _renderHighGrid(sClasses, wrapper, visibleTeachers) {
     var colgroup = buildTimetableColgroup('high', teachers, plan);
 
     var bodyHtml = '';
-    TIMETABLE_HIGH_GRADES.forEach(function(grade) {
+    timetableSectionGrades(section, sClasses).forEach(function(grade) {
         var cells = '<td style="width:' + plan.labelWidth + 'px; position:sticky; left:0; z-index:10; background:var(--surface); padding:6px 2px; border:1px solid rgba(0,0,0,0.05); text-align:center; vertical-align:middle;">' +
             '<div class="tt-row-label" style="font-size:14px;">' + apEscapeHtml(grade) + '</div>' +
         '</td>';
 
         teachers.forEach(function(t) {
             var matched = getTimetableClassesForHighCell(t, grade, sClasses);
+            const add = elementary && t ? buildTimetableAddClassButton({ section, grade, teacher_name:t, day_group:'mwf' }) : '';
 
             if (matched.length === 0) {
-                cells += '<td style="width:' + plan.teacherWidth + 'px; background:' + highBg + '; padding:4px 6px; border:1px solid rgba(0,0,0,0.05); vertical-align:top;"></td>';
+                cells += '<td style="width:' + plan.teacherWidth + 'px; background:' + highBg + '; padding:4px 6px; border:1px solid rgba(0,0,0,0.05); vertical-align:top;">' + add + '</td>';
             } else {
-                var cards = matched.map(function(cls) { return buildTimetableHighCardBlock(cls); }).join('');
+                var cards = matched.map(function(cls) { return buildTimetableHighCardBlock(cls); }).join('') + add;
                 cells += '<td style="width:' + plan.teacherWidth + 'px; background:' + highBg + '; padding:4px 6px; border:1px solid rgba(0,0,0,0.05); vertical-align:top;">' + cards + '</td>';
             }
         });
@@ -5261,9 +5411,9 @@ function _renderHighGrid(sClasses, wrapper, visibleTeachers) {
         wrapper.innerHTML = cards;
         return;
     }
-    const week = renderTable(hr.replace('>학년</th>', '>요일</th>'), buildTimetableHighDayRows(sClasses, teachers), 'tt-high-week-table');
+    const week = renderTable(hr.replace('>학년</th>', '>요일</th>'), buildTimetableHighDayRows(sClasses, teachers, section), 'tt-high-week-table');
     wrapper.innerHTML =
-        '<div class="tt-high-draft-control">반 카드를 담당 선생님의 요일 칸에 놓거나 시간 배치 버튼을 누르세요.</div>' +
+        '<div class="tt-high-draft-control">' + (elementary ? '월·수·금 15:10~16:40 · 반을 추가한 뒤 시간 배치에서 요일별로 수정하세요.' : '반 카드를 담당 선생님의 요일 칸에 놓거나 시간 배치 버튼을 누르세요.') + '</div>' +
         '<div class="tt-high-draft-workspace">' + cards + week + '</div>';
     bindTimetableHighDraftGrid(wrapper.querySelector('.tt-high-draft-workspace'));
 }

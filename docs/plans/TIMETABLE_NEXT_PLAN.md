@@ -4,7 +4,7 @@
 
 `apmath/js/timetable.js`, `timetable-versions`, `timetable-conflicts`, `class-time-slots`가 존재한다. schema와 migrations에 운영 time slots와 version/staging tables가 있다.
 
-시간표 수정에서 중등부와 고등부가 같은 개편안을 쓴다. 원장과 교사는 전체 반의 시간 조정, 명단 갱신, 적용 예약과 즉시 적용을 수행한다. 고등부 수업은 요일 표에서 한 건씩 저장하고, 현재 보기 조건을 A4 가로 인쇄에 반영한다.
+시간표 수정에서 초등부·중등부·고등부가 같은 개편안을 쓴다. 초등부는 [개강 운영 안내](../guides/timetable/APMS_ELEMENTARY.md)에 따라 빈 반을 적용한 뒤 학생을 등록한다. 원장과 교사는 전체 반의 시간 조정, 명단 갱신, 적용 예약과 즉시 적용을 수행한다. 고등부 수업은 요일 표에서 한 건씩 저장하고, 현재 보기 조건을 A4 가로 인쇄에 반영한다.
 
 ## 2. 최종 목표
 

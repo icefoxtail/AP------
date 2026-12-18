@@ -103,3 +103,5 @@
 2. 선택 반마다 `class-exam-assignments`를 순차 등록하며, 반 내 부분 선택일 때만 `class-exam-assignments/exclude-students`를 호출한다.
 3. `student-portal.js`의 `student-portal/exams` 조회는 `class_exam_assignment_exclusions`에 대한 `AND NOT EXISTS` 필터를 적용하므로 제외 학생에게 해당 시험이 노출되지 않는다.
 4. 다중 반 등록은 공유 `assignment_batch_id`를 사용하며, `class-exam-assignments/board`에서 반 목록을 확인할 수 있다.
+
+초등반은 `classes` 생성·수정 시 `slots`로 월·수·금의 요일, 시각, 강의실을 전달한다. 응답의 `class`와 `class_time_slots`를 함께 반영한다. 개편 적용 후 `students`에서 실제 등원일을 등록한다. 미기록 일괄 확인은 `class_id`, `date`, `entries`와 `only_unrecorded: true`를 보내고 일별 기록을 다시 읽는다.

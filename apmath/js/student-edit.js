@@ -229,6 +229,7 @@ handleRestore.confirm = async function(sid) {
 function sortClassesForStudentModal(classes = []) {
     const gradeRank = (cls) => {
         const text = `${cls?.grade || ''} ${cls?.name || ''}`;
+        if (/초[1-6]/.test(text)) return 0;
         if (/중1/.test(text)) return 1;
         if (/중2/.test(text)) return 2;
         if (/중3/.test(text)) return 3;
@@ -247,7 +248,7 @@ function sortClassesForStudentModal(classes = []) {
 
 function inferGradeFromClass(cls) {
     const text = `${cls?.grade || ''} ${cls?.name || ''}`;
-    const m = text.match(/(중1|중2|중3|고1|고2|고3)/);
+    const m = text.match(/(초[1-6]|중1|중2|중3|고1|고2|고3)/);
     return m ? m[1] : '';
 }
 
@@ -522,6 +523,8 @@ function renderStudentEditBody(sid) {
                     ${apStudentEditRow('이름', `<input id="edit-name" value="${studentAttr(s.name)}" placeholder="이름">`)}
                     ${apStudentEditRow('학교', `<input id="edit-school" value="${studentAttr(s.school_name)}" placeholder="학교">`)}
                     ${apStudentEditRow('학년', `<select id="edit-grade" data-original-grade="${studentAttr(s.grade || '')}" onchange="syncEditStudentHighSubjects()">
+                        ${!effectiveGrade ? '<option value="" selected>학년 선택</option>' : ''}
+                        ${['초6',...(/^초[1-5]$/.test(effectiveGrade)?[effectiveGrade]:[])].map(g => `<option value="${g}" ${effectiveGrade===g?'selected':''}>${g}</option>`).join('')}
                         <option value="중1" ${effectiveGrade==='중1'?'selected':''}>중1</option><option value="중2" ${effectiveGrade==='중2'?'selected':''}>중2</option><option value="중3" ${effectiveGrade==='중3'?'selected':''}>중3</option>
                         <option value="고1" ${effectiveGrade==='고1'?'selected':''}>고1</option><option value="고2" ${effectiveGrade==='고2'?'selected':''}>고2</option><option value="고3" ${effectiveGrade==='고3'?'selected':''}>고3</option>
                     </select>`)}
@@ -783,11 +786,15 @@ async function handleAddStudent() {
     const cls = state.db.classes.find(c => String(c.id) === String(classId));
     if (!cls) { toast('반 정보를 찾을 수 없습니다.', 'warn'); return; }
     const grade = inferGradeFromClass(cls);
+    if (!grade) { toast('반의 학년을 먼저 확인하세요.', 'warn'); return; }
+    if (/^초/.test(grade) && addOnboardingStartedAt > getTodayKstDateText()) {
+        toast('초등 신입은 첫 등원일부터 등록하세요.', 'warn'); return;
+    }
     const highSubjectExclusions = collectHighSubjectExclusions('add', grade);
     const highSubjects = isHighSubjectGrade(grade) ? AP_HIGH_SUBJECTS : [];
     const payload = {
         name: n, school_name: sc, schoolName: sc, grade: grade || '',
-        middle_entry_year: document.getElementById('add-middle-entry-year')?.value,
+        ...(grade === '중1' ? { middle_entry_year: document.getElementById('add-middle-entry-year')?.value } : {}),
         class_id: classId, classId: classId,
         student_phone: studentPhone, studentPhone: studentPhone,
         parent_phone: parentPhone, parentPhone: parentPhone,
@@ -819,7 +826,7 @@ async function handleAddStudent() {
             }).catch(e => console.warn('[handleAddStudent] onboarding bootstrap failed:', e));
             toast(r?.duplicate_ignored ? '이미 등록 처리된 학생입니다.' : '학생이 추가되었습니다.', r?.duplicate_ignored ? 'info' : 'success');
             mergeStudentCreateResponseIntoState(r);
-            if (r?.id && addOnboardingStartedAt) setStudentOnboardingStartedAtInState(r.id, addOnboardingStartedAt);
+            if (!r.duplicate_ignored && r?.id && addOnboardingStartedAt) setStudentOnboardingStartedAtInState(r.id, addOnboardingStartedAt);
             closeModal();
             refreshCurrentStudentListViewAfterMutation(returnCtx);
             return;

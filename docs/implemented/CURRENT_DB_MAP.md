@@ -51,7 +51,7 @@
 | table | 역할 | UI 노출 상태 |
 |---|---|---|
 | `student_enrollments` | 수강/enrollment foundation | 일부/보류 |
-| `class_time_slots` | 운영 반 시간 슬롯 | 시간표 연결 |
+| `class_time_slots` | 운영 반 시간 슬롯 | 초등부는 월·수·금 한 건씩, 반과 교사 매핑을 함께 저장 |
 | `timetable_versions` | 시간표 draft/version | 일부 노출 |
 | `rollover_class_rosters`, `rollover_class_roster_teachers` | 새학기 적용 전 명단과 공동 담당 교사 | 이력 접근에 사용 |
 | `timetable_version_slots` | 중등부와 고등부 개편안의 요일·시간 | 적용 전 편집 |
@@ -212,3 +212,5 @@
 - 24_향림중_2학기_기말_중1_기출.js의 24문항 해설을 D드라이브 원본 시험지·해설 PDF와 대조해 채웠다. DB qCount 24, question-index 24, 이미지 로딩 및 3모드 렌더가 일치한다.
 - 전체 운영 재생성 결과 question-index 10,690문항, identity map/runtime 10,690 UID·충돌 0, metadata inventory load/identity join 실패 0, DB qCount/index mismatch 0이다.
 - 생성 후보본은 운영 JS와 SHA-256을 맞춰 candidate mismatch 0건으로 정리했다. 전체 audit에서 남은 28건은 types/similar source-dependent school 공란이며, 룰북의 영구 보류 예외로 유지한다.
+
+초등 PIN은 `student_pin_counters`의 진학연도 번호대를 사용한다. 기존 `staff_permissions`의 운영 대시보드 권한을 사용한다. 초등부 도입에 별도 스키마 변경이나 권한 부여는 필요 없다.

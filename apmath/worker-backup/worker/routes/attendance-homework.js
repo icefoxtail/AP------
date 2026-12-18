@@ -216,11 +216,9 @@ async function attendanceWriteError(env, teacher, entries) {
     if (!byDate.has(date)) byDate.set(date, new Set());
     byDate.get(date).add(studentId);
   }
-  if (isAdminUser(teacher)) return null;
-
   if (!byDate.size) return null;
-  const current = new Set((await getTeacherStudentIds(env, teacher)).studentIds);
-  for (const [date, ids] of byDate) {
+  const current = isAdminUser(teacher) ? null : new Set((await getTeacherStudentIds(env, teacher)).studentIds);
+  if (current) for (const [date, ids] of byDate) {
     const unconfirmed = [...ids].filter(id => !current.has(id));
     if (!unconfirmed.length) continue;
     const scope = await rolloverRosterScope(env, teacher, date);
@@ -235,10 +233,48 @@ async function attendanceWriteError(env, teacher, entries) {
     }
     return jsonResponse({ error: 'Forbidden' }, 403);
   }
+  for (const [date, ids] of byDate) {
+    const early = await env.DB.prepare(`SELECT 1 FROM students s
+      WHERE s.id IN (SELECT value FROM json_each(?)) AND s.grade LIKE '초%'
+      AND COALESCE((SELECT MIN(CASE WHEN e.branch='apmath' AND e.status='active'
+        THEN e.start_date END) FROM student_enrollments e WHERE e.student_id=s.id),NULLIF(s.onboarding_started_at,'')) > ?
+      AND NOT EXISTS (SELECT 1 FROM student_enrollments past WHERE past.student_id=s.id AND past.branch='apmath'
+        AND past.start_date<=? AND past.end_date>=?) LIMIT 1`).bind(JSON.stringify([...ids]),date,date,date).first();
+    if (early) return jsonResponse({ success:false, message:'등원 시작일 이전에는 기록할 수 없습니다.' },409);
+  }
   return null;
 }
 
+// An explicit confirmation may race another teacher's correction. Only fill
+// missing states in SQL, never overwrite an absence, a late tag or a memo.
+async function confirmElementaryBatch(env, teacher, body, resource) {
+  const { class_id: classId, date } = body;
+  const entries = Array.isArray(body.entries) ? body.entries : [];
+  const status = resource === 'attendance' ? '등원' : '완료';
+  if (!classId || !entries.length || entries.some(e => e.date !== date || e.status !== status) ||
+      date > todayKstDateString()) return jsonResponse({success:false,message:'수업일과 명단을 확인하세요.'},400);
+  const error = await attendanceWriteError(env,teacher,entries);
+  if (error) return error;
+  const ids = [...new Set(entries.map(e => e.studentId))];
+  const row = await env.DB.prepare(`SELECT c.schedule_days, COUNT(DISTINCT cs.student_id) AS matched
+    FROM classes c JOIN class_students cs ON c.id=cs.class_id JOIN students s ON cs.student_id=s.id
+    WHERE c.id=? AND c.grade LIKE '초%' AND c.is_active=1 AND s.status IN ('재원','active')
+      AND cs.student_id IN (SELECT value FROM json_each(?))
+      AND (? OR EXISTS (SELECT 1 FROM teacher_classes tc WHERE tc.class_id=c.id AND tc.teacher_id=?))
+    GROUP BY c.id`).bind(classId, JSON.stringify(ids), Number(isAdminUser(teacher)),teacher.id).first();
+  if (!row || row.matched !== ids.length || !String(row.schedule_days).split(',').includes(String(new Date(date).getUTCDay()))) {
+    return jsonResponse({success:false,message:'초등부 수업일과 재원 명단을 다시 확인하세요.'},409);
+  }
+  const attendance = resource === 'attendance';
+  const results = await env.DB.batch(ids.map(id => env.DB.prepare(`INSERT INTO ${resource}(id,student_id,status,date)
+    VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status${attendance ? ',updated_at=CURRENT_TIMESTAMP' : ''}
+    WHERE COALESCE(status,'') IN ('','미기록') ${attendance ? "AND COALESCE(tags,'') NOT LIKE '%지각%'" : ''}`)
+    .bind(id+'_'+date,id,status,date)));
+  return jsonResponse({success:true, confirmed:results.filter(r=>r.meta?.changes).length});
+}
+
 async function handleAttendanceBatch(env, teacher, body) {
+  if (body.only_unrecorded === true) return confirmElementaryBatch(env,teacher,body,'attendance');
   const entries = Array.isArray(body.entries) ? body.entries : [];
   const error = await attendanceWriteError(env, teacher, entries);
   if (error) return error;
@@ -256,6 +292,7 @@ async function handleAttendanceBatch(env, teacher, body) {
 }
 
 async function handleHomeworkBatch(env, teacher, body) {
+  if (body.only_unrecorded === true) return confirmElementaryBatch(env,teacher,body,'homework');
   const entries = Array.isArray(body.entries) ? body.entries : [];
   const error = await attendanceWriteError(env, teacher, entries);
   if (error) return error;

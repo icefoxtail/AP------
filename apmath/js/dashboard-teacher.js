@@ -55,21 +55,23 @@ function renderTeacherDashboardView() {
 
     // E. 학급관리 탭 — 학교급이 단일이면 탭 숨김, 사라진 자리에 구분선
     const hasMiddle = visibleClasses.some(c => isMiddleSchoolClass(c));
-    const hasHigh = visibleClasses.some(c => !isMiddleSchoolClass(c));
-    const isMultiGrade = hasMiddle && hasHigh;
+    const hasElementary = visibleClasses.some(c => isElementarySchoolClass(c));
+    const hasHigh = visibleClasses.some(c => !isElementarySchoolClass(c) && !isMiddleSchoolClass(c));
+    const isMultiGrade = [hasElementary, hasMiddle, hasHigh].filter(Boolean).length > 1;
     const tab = isMultiGrade ? state.ui.dashboardClassTab : 'all';
 
     const tabBtn = (key, label) => `<button class="btn" style="flex:1; height:44px; min-height:44px; max-height:44px; padding:0 12px; border-radius:10px; font-size:13px; font-weight:500; background:${tab === key ? 'var(--surface)' : 'transparent'}; color:${tab === key ? 'var(--text)' : 'var(--secondary)'}; box-shadow:${tab === key ? '0 1px 2px rgba(0,0,0,0.05)' : 'none'}; border:none;" onclick="state.ui.dashboardClassTab='${key}'; renderDashboard()">${label}</button>`;
 
     const tabHtml = isMultiGrade ? `
         <div class="ap-dashboard-tabbar" style="display:flex; gap:8px; background:var(--surface-2); padding:4px; border-radius:12px; margin-bottom:12px;">
-            ${tabBtn('all', '전체')}${tabBtn('middle', '중등')}${tabBtn('high', '고등')}
+            ${tabBtn('all', '전체')}${hasElementary ? tabBtn('elementary', '초등') : ''}${tabBtn('middle', '중등')}${tabBtn('high', '고등')}
         </div>
     ` : `<div style="border-bottom:1px solid var(--border); margin-bottom:16px;"></div>`;
 
     const filteredClasses = visibleClasses.filter(c => {
         if (tab === 'middle') return isMiddleSchoolClass(c);
-        if (tab === 'high') return !isMiddleSchoolClass(c);
+        if (tab === 'elementary') return isElementarySchoolClass(c);
+        if (tab === 'high') return !isElementarySchoolClass(c) && !isMiddleSchoolClass(c);
         return true;
     });
 

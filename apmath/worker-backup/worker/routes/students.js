@@ -1,3 +1,5 @@
+import { elementaryGrade } from '../helpers/time.js';
+import { elementaryError, studentSlotConflict } from '../helpers/elementary.js';
 import { teacherReview } from '../helpers/student-wrong-review.js';
 import { examReadTables } from '../helpers/exam-grading-schema.js';
 import { jsonResponse } from '../helpers/response.js';
@@ -113,6 +115,12 @@ async function getStudentMutationBundle(env, studentId) {
     env.DB.prepare('SELECT * FROM students WHERE id = ? LIMIT 1').bind(sid).first(),
     env.DB.prepare('SELECT * FROM class_students WHERE student_id = ? ORDER BY class_id ASC LIMIT 1').bind(sid).first()
   ]);
+  if (elementaryGrade(student?.grade) && classStudent) {
+    const current = await env.DB.prepare(`SELECT start_date FROM student_enrollments
+      WHERE student_id=? AND class_id=? AND branch='apmath' AND status='active' ORDER BY start_date DESC LIMIT 1`)
+      .bind(sid,classStudent.class_id).first();
+    if (current) classStudent.start_date = current.start_date;
+  }
   return { student: normalizeStudentRowForResponse(student) || null, class_student: classStudent || null };
 }
 
@@ -237,10 +245,11 @@ async function insertStudentWithAutoPin(env, d, sid, identityKey, targetScore) {
 }
 
 async function assignUniqueStudentPin(env, studentId, grade, reservedPins = new Set(), maxAttempts = 5) {
+  const schoolYear = elementaryGrade(grade) ? await elementarySchoolYear(env, studentId) : null;
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     const cohort = /^중\s*1$/.test(String(grade || '').trim())
       ? await env.DB.prepare('SELECT middle_entry_year FROM student_entry_cohorts WHERE student_id=?').bind(studentId).first() : null;
-    const pin = await generateUniqueStudentPin(grade, env, { reservedPins, maxAttempts, schoolYear:cohort?.middle_entry_year });
+    const pin = await generateUniqueStudentPin(grade, env, { reservedPins, maxAttempts, schoolYear:schoolYear || cohort?.middle_entry_year });
     try {
       await env.DB.prepare('UPDATE students SET student_pin = ?, updated_at = DATETIME(\'now\') WHERE id = ?').bind(pin, studentId).run();
       reservedPins.add(pin);
@@ -256,6 +265,30 @@ async function assignUniqueStudentPin(env, studentId, grade, reservedPins = new 
   throw new Error('AUTO_PIN_RETRY_EXHAUSTED');
 }
 
+// The academic year can differ from the calendar year before the January changeover.
+async function elementarySchoolYear(env, studentId) {
+  const row = await env.DB.prepare(`SELECT COALESCE(
+    (SELECT school_year FROM timetable_versions WHERE status='active' ORDER BY school_year DESC LIMIT 1),
+    CAST(substr(s.onboarding_started_at,1,4) AS INTEGER)) AS school_year FROM students s WHERE s.id=?`)
+    .bind(studentId).first();
+  return row?.school_year;
+}
+
+async function validateElementaryRegistration(env, d, cls) {
+  const grade = elementaryGrade(cls?.grade);
+  if (!grade || d.grade !== grade) return elementaryError('초등반과 학생의 학년을 확인하세요.', 400);
+  if (!d.schoolName) return elementaryError('학교를 입력하세요.', 400);
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const term = await env.DB.prepare(`SELECT school_year FROM timetable_versions
+    WHERE status='active' ORDER BY school_year DESC LIMIT 1`).first();
+  if (!isValidIsoDate(d.onboardingStartedAt) || d.onboardingStartedAt > today) {
+    return elementaryError('실제 첫 등원일을 오늘 또는 이전 날짜로 입력하세요.', 400);
+  }
+  d.middleEntryYear = Number(term?.school_year || d.onboardingStartedAt.slice(0,4));
+  if (d.studentPin) return elementaryError('초등 신입 PIN은 중학교 진학연도 기준으로 자동 발급됩니다.',400);
+  return null;
+}
+
 async function handleCreateStudent(env, teacher, body) {
   const d = normalizeStudentPayload(body);
   if (!isAdminUser(teacher)) {
@@ -263,6 +296,12 @@ async function handleCreateStudent(env, teacher, body) {
     if (!(await canAccessClass(teacher, d.classId, env))) return jsonResponse({ error: 'Forbidden' }, 403);
   }
   if (!d.name) return jsonResponse({ error: 'name required' }, 400);
+  const cls = d.classId ? await env.DB.prepare('SELECT * FROM classes WHERE id=?').bind(d.classId).first() : null;
+  if (d.classId && (!cls || Number(cls.is_active) === 0)) return elementaryError('활성 반을 확인하세요.');
+  if (elementaryGrade(d.grade) || elementaryGrade(cls?.grade)) {
+    const invalid = await validateElementaryRegistration(env, d, cls);
+    if (invalid) return invalid;
+  }
   if (d.studentPin && !/^\d{4}$/.test(d.studentPin)) return jsonResponse({message:'PIN은 숫자 네 자리입니다.'},400);
   if (!Number.isInteger(d.middleEntryYear) || d.middleEntryYear<2000 || d.middleEntryYear>2100)
     return jsonResponse({message:'입학 학년도를 확인하세요.'},400);
@@ -271,6 +310,13 @@ async function handleCreateStudent(env, teacher, body) {
   const keyedDuplicate = await findDuplicateStudentByIdentity(env, studentIdentityKey);
   if (keyedDuplicate?.id) return returnDuplicateStudent(env, keyedDuplicate.id, studentIdentityKey);
 
+  if (elementaryGrade(d.grade) && (d.studentPhone || d.parentPhone)) {
+    const other = await env.DB.prepare(`SELECT 1 FROM students s WHERE s.name=? AND s.school_name=? AND s.grade=?
+      AND ((?<>'' AND s.student_phone=?) OR (?<>'' AND s.parent_phone=?))
+      AND NOT EXISTS (SELECT 1 FROM class_students cs WHERE cs.student_id=s.id AND cs.class_id=?) LIMIT 1`)
+      .bind(d.name,d.schoolName,d.grade,d.studentPhone,d.studentPhone,d.parentPhone,d.parentPhone,d.classId).first();
+    if (other) return elementaryError('기존 학생의 반 배정 또는 재등원 여부를 확인하세요.');
+  }
   const fallbackDuplicate = await findFallbackDuplicateStudent(env, d);
   if (fallbackDuplicate?.id) return returnDuplicateStudent(env, fallbackDuplicate.id, studentIdentityKey);
 
@@ -296,6 +342,9 @@ async function handleCreateStudent(env, teacher, body) {
       const existing = await findDuplicateStudentByIdentity(env, studentIdentityKey);
       if (existing?.id) return returnDuplicateStudent(env, existing.id, studentIdentityKey);
     }
+    if (elementaryGrade(d.grade) && /PIN 번호대|AUTO_PIN_RETRY_EXHAUSTED/.test(err.message)) {
+      return elementaryError('진학연도 PIN 발급 가능 수량을 확인하세요. 등록은 저장되지 않았습니다.');
+    }
     if (isStudentPinUniqueError(err)) return jsonResponse({ message: PIN_CONFLICT_MESSAGE }, 409);
     throw err;
   }
@@ -317,9 +366,16 @@ async function handleUpdateStudent(env, teacher, id, body) {
   }
   const d = normalizeStudentPayload(body, current);
   const canManageRecords = await canAccessStudent(teacher, id, env);
+  if (elementaryGrade(current.grade) && !canManageRecords && d.studentPin !== (current.student_pin || '')) {
+    return jsonResponse({error:'Forbidden'},403);
+  }
   if (d.classId !== undefined && d.classId) {
-    const targetClass = await env.DB.prepare('SELECT id, is_active FROM classes WHERE id = ? LIMIT 1').bind(d.classId).first();
+    const targetClass = await env.DB.prepare('SELECT id, is_active, grade FROM classes WHERE id = ? LIMIT 1').bind(d.classId).first();
     if (!targetClass) return jsonResponse({ error: 'class not found', message: '선택한 반을 찾을 수 없습니다.' }, 404);
+    if (elementaryGrade(targetClass.grade) || elementaryGrade(d.grade) || elementaryGrade(current.grade)) {
+      if (!canManageRecords || !await canAccessClass(teacher,d.classId,env)) return jsonResponse({error:'Forbidden'},403);
+      if (!elementaryGrade(targetClass.grade) || d.grade !== elementaryGrade(targetClass.grade)) return elementaryError('초등반과 학생 학년이 일치하지 않습니다.',400);
+    }
     if (Number(targetClass.is_active) === 0) return jsonResponse({ error: 'class inactive', message: '활성 반을 선택해 주세요.' }, 409);
   }
   if (d.studentPin) {
@@ -332,6 +388,12 @@ async function handleUpdateStudent(env, teacher, id, body) {
   const currentClassId = String(currentBundle.class_student?.class_id || '').trim();
   const nextClassId = d.classId !== undefined ? d.classId : currentBundle.class_student?.class_id || '';
   const classChanged = d.classId !== undefined && String(nextClassId || '') !== currentClassId;
+  if (elementaryGrade(current.grade) && !d.classId && d.grade !== current.grade) {
+    return elementaryError('초등 학년 변경 시 반을 함께 확인하세요.',400);
+  }
+  if (classChanged && elementaryGrade(d.grade) && nextClassId && await studentSlotConflict(env,id,nextClassId,currentClassId)) {
+    return elementaryError('기존 수업과 시간이 겹칩니다.');
+  }
   const activeEnrollmentsRes = classChanged
     ? await env.DB.prepare("SELECT * FROM student_enrollments WHERE student_id = ? AND status = 'active' ORDER BY created_at DESC").bind(id).all()
     : { results: [] };
@@ -384,6 +446,18 @@ async function handleUpdateStudent(env, teacher, id, body) {
         (id, student_id, old_status, new_status, reason, changed_by, changed_at)
       VALUES (?, ?, ?, ?, ?, ?, DATETIME('now', '+9 hours'))
     `).bind(makeId('ssh'), id, current.status || '', nextStatus, 'student detail edit', teacher?.id || teacher?.name || ''));
+  }
+  if (!classChanged && elementaryGrade(d.grade) && d.onboardingStartedAt !== current.onboarding_started_at && currentClassId) {
+    const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+    if (!canManageRecords) return jsonResponse({error:'Forbidden'},403);
+    if (!isValidIsoDate(d.onboardingStartedAt) || d.onboardingStartedAt > today) return elementaryError('등원일을 확인하세요.',400);
+    const existing = await env.DB.prepare(`SELECT 1 FROM attendance WHERE student_id=? AND date<? UNION ALL
+      SELECT 1 FROM homework WHERE student_id=? AND date<? LIMIT 1`)
+      .bind(id,d.onboardingStartedAt,id,d.onboardingStartedAt).first();
+    if (existing) return elementaryError('변경할 등원일보다 이른 출결·숙제 기록을 먼저 확인하세요.');
+    stmts.push(env.DB.prepare(`UPDATE student_enrollments SET start_date=?, updated_at=CURRENT_TIMESTAMP
+      WHERE id=? AND student_id=? AND class_id=? AND branch='apmath' AND status='active' AND start_date=?`)
+      .bind(d.onboardingStartedAt, 'enr_'+id,id,currentClassId,current.onboarding_started_at));
   }
   if (classChanged) {
     stmts.push(env.DB.prepare('DELETE FROM class_students WHERE student_id = ? AND class_id = ?').bind(id,currentClassId));
@@ -630,14 +704,18 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
     if (!isStaffUser(teacher)) return jsonResponse({ error: 'Forbidden' }, 403);
     const student = await env.DB.prepare('SELECT grade, student_pin FROM students WHERE id = ?').bind(id).first();
     if (!student) return jsonResponse({ error: 'Not found' }, 404);
+    if (elementaryGrade(student.grade) && !await canAccessStudent(teacher,id,env)) return jsonResponse({error:'Forbidden'},403);
     const reset = body.reset === true || body.reset === 1 || body.reset === '1' || body.reset === 'true';
-    if (student.student_pin && reset) {
+    if (student.student_pin && !reset) return jsonResponse({ message: '이미 PIN이 설정된 학생입니다.' }, 400);
+    try {
       const pin = await assignUniqueStudentPin(env, id, student.grade);
-      return jsonResponse({ success: true, pin, student_pin: pin, reset: true });
+      return jsonResponse({ success:true, pin, student_pin:pin, reset:Boolean(student.student_pin && reset) });
+    } catch (err) {
+      if (elementaryGrade(student.grade) && /PIN 번호대|AUTO_PIN_RETRY_EXHAUSTED/.test(err.message)) {
+        return elementaryError('진학연도 PIN 발급 가능 수량을 확인하세요. 기존 PIN을 유지합니다.');
+      }
+      throw err;
     }
-    if (student.student_pin) return jsonResponse({ message: '이미 PIN이 설정된 학생입니다.' }, 400);
-    const pin = await assignUniqueStudentPin(env, id, student.grade);
-    return jsonResponse({ success: true, pin, student_pin: pin, reset: false });
   }
 
   if (method === 'POST' && !id) return handleCreateStudent(env, teacher, body);
@@ -659,7 +737,7 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
 
       const requestedClassId = String(body.class_id ?? body.classId ?? currentClassMap?.class_id ?? '').trim();
       if (!requestedClassId) return jsonResponse({ success: false, error: 'class_id required', message: '재등원할 반을 선택해 주세요.' }, 400);
-      const targetClass = await env.DB.prepare('SELECT id, is_active FROM classes WHERE id = ? LIMIT 1').bind(requestedClassId).first();
+      const targetClass = await env.DB.prepare('SELECT id, is_active, grade FROM classes WHERE id = ? LIMIT 1').bind(requestedClassId).first();
       if (!targetClass) return jsonResponse({ success: false, error: 'class not found', message: '선택한 반을 찾을 수 없습니다.' }, 404);
       if (Number(targetClass.is_active) === 0) return jsonResponse({ success: false, error: 'class inactive', message: '활성 반을 선택해 주세요.' }, 409);
 
@@ -682,7 +760,9 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
       if (isValidIsoDate(withdrawalDate) && reenrollmentDate < withdrawalDate) {
         return jsonResponse({ success: false, error: 'reenrollment_date_before_withdrawal', message: '재등원일은 마지막 퇴원일보다 빠를 수 없습니다.' }, 400);
       }
-      const studentIdentityKey = await buildStudentIdentityKey(identityFromStudentRow(current, requestedClassId));
+      const restoredGrade = elementaryGrade(targetClass.grade) || current.grade;
+      if (elementaryGrade(current.grade) && !elementaryGrade(targetClass.grade)) return elementaryError('재등원 학생의 학년을 먼저 확인하세요.');
+      const studentIdentityKey = await buildStudentIdentityKey(identityFromStudentRow({...current,grade: restoredGrade}, requestedClassId));
       const restoreTransitionToken = String(lastWithdrawal?.id || `${id}_${current.updated_at || current.created_at || 'legacy'}`)
         .replace(/[^a-zA-Z0-9_-]/g, '_');
       const reenrollmentId = `enr_re_${restoreTransitionToken}`;
@@ -700,9 +780,9 @@ export async function handleStudents(request, env, teacher, path, url, body = {}
         `).bind(withdrawalDate, withdrawalDate, id, id),
         env.DB.prepare(`
           UPDATE students
-          SET status = '재원', student_identity_key = ?, updated_at = DATETIME('now')
+          SET status = '재원', grade = ?, student_identity_key = ?, updated_at = DATETIME('now')
           WHERE id = ? AND status IN ('퇴원', '제적', 'withdrawn', 'withdraw', '숨김', 'hidden')
-        `).bind(studentIdentityKey, id),
+        `).bind(restoredGrade, studentIdentityKey, id),
         env.DB.prepare('DELETE FROM class_students WHERE student_id = ?').bind(id),
         env.DB.prepare('INSERT INTO class_students (class_id, student_id) VALUES (?, ?)').bind(requestedClassId, id),
         env.DB.prepare(`

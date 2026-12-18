@@ -62,7 +62,13 @@ export function parseFoundationDays(scheduleDays, dayGroup) {
   return days;
 }
 
+export function elementaryGrade(value) {
+  const match = String(value || '').trim().match(/^(?:예비\s*)?초(?:등(?:학교)?)?\s*([1-6])(?!\d)/);
+  return match ? '초' + match[1] : '';
+}
+
 export function getMathLessonDurationMinutes(cls) {
+  if (elementaryGrade(cls?.grade)) return 90;
   const grade = String(cls?.grade || '').trim();
   if (/중[123]?/.test(grade) || grade === '중') return 90;
   if (/고[123]?/.test(grade) || grade === '고') return 120;
@@ -190,7 +196,7 @@ export function buildClassTimeSlotPreviewRows(cls, existingSlots) {
   if (!isFoundationMathClass(cls)) {
     return {
       rows: [],
-      skipped: [{ reason: 'not middle/high math class', class_id: cls.id, class_name: cls.name || '', grade: cls.grade || '', subject: cls.subject || '' }]
+      skipped: [{ reason: 'unsupported math class', class_id: cls.id, class_name: cls.name || '', grade: cls.grade || '', subject: cls.subject || '' }]
     };
   }
 
@@ -262,6 +268,7 @@ export function isHighGrade(grade) {
 }
 
 export function getClassGradeType(cls) {
+  if (elementaryGrade(cls?.grade)) return 'elementary';
   if (isMiddleGrade(cls?.grade)) return 'middle';
   if (isHighGrade(cls?.grade)) return 'high';
   return 'unknown';

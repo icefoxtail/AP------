@@ -32,3 +32,4 @@
 - `foundation-logs` route가 존재한다.
 - UI 노출은 원장/admin 승인 전 숨김으로 취급한다.
 
+초등부 전체 운영은 박준성 교사의 운영 대시보드에서도 가능하다. 인증된 `t01` 계정의 `apmath` 지점 `apms.all_master` 권한을 사용하며, 교사 탭과 비인가 계정의 담당 범위는 유지한다. [운영 반영 확인](../guides/timetable/APMS_ELEMENTARY.md)

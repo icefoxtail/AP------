@@ -63,3 +63,7 @@ index.js에 API 본문을 직접 추가하는 방식은 금지한다. 새 API는
 
 2026-08-24 실제 import/dispatch 대조에서 위 네 route가 `index.js`에 실제 import·위임되고 있음을 확인했다. route map의 누락을 보정했으며, route 파일·Worker·DB 동작 자체는 변경하지 않았다.
 
+## 초등부
+
+- `timetable-versions`의 반 생성·한 건 저장과 `classes`의 초등반 저장에서 시간·강의실과 담당자를 검증한다. 개편안 임시 신입은 초등부에서 사용하지 않는다.
+- `attendance-batch`와 `homework-batch`에 `only_unrecorded`가 참이면 반·날짜·대상과 저장할 상태를 확인하고 미기록만 갱신한다.

@@ -3,7 +3,8 @@ import { jsonResponse } from '../helpers/response.js';
 import { getBillingCapabilities } from '../helpers/billing-permissions.js';
 import { isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
 import { findTeacherByAlias, generateUniqueStudentPin, normalizeHighSubjects, normalizeTargetScore, normalizeTeacherAlias } from '../helpers/admin-db.js';
-import { isTimeOverlap, overlapRange, parseFoundationDays, uniqSortedPair } from '../helpers/time.js';
+import { commitClassSchedule, elementaryConflict, elementaryError, elementarySchedule, elementarySlotIssue, elementaryTeacher, sameRoom } from '../helpers/elementary.js';
+import { elementaryGrade, isTimeOverlap, overlapRange, parseFoundationDays, uniqSortedPair } from '../helpers/time.js';
 
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -165,6 +166,7 @@ function serializeDraftStudentAssignments(rows, teacher) {
 }
 
 function normalizeGradeLabel(value) {
+  if (elementaryGrade(value)) return elementaryGrade(value);
   const text = String(value || '').trim();
   if (/중\s*1|중1|예비\s*중\s*1/.test(text)) return '중1';
   if (/중\s*2|중2|예비\s*중\s*2/.test(text)) return '중2';
@@ -178,6 +180,7 @@ function normalizeGradeLabel(value) {
 function getNextSemesterGrade(sourceGrade) {
   const grade = normalizeGradeLabel(sourceGrade);
   const map = {
+    '초1': '초2', '초2': '초3', '초3': '초4', '초4': '초5', '초5': '초6', '초6': '중1',
     '중1': '중2',
     '중2': '중3',
     '중3': '고1',
@@ -382,6 +385,7 @@ function buildSeedVersionClassRows(versionId, sourceClasses, academyId = 'apmath
         ...row,
         id: sourceClassId ? makeSourceVersionClassId(versionId, sourceClassId) : row.id,
         name_snapshot: promotedName || row.name_snapshot,
+        ...(row.source_grade === '초6' && row.next_grade === '중1' ? { schedule_days_snapshot: null, time_label_snapshot: null } : {}),
         sort_order: sortBase + index
       };
     });
@@ -624,6 +628,13 @@ async function createDraftClass(env, versionId, teacher, body) {
   if (!row.name) return jsonResponse({ success: false, error: 'name required' }, 400);
 
 
+  if (elementaryGrade(row.grade)) {
+    if (!(await elementaryTeacher(env, row.teacher_name))) return elementaryError('초등반 담당 교사 계정을 확인하세요.');
+    const normalized = normalizeSlotRows(versionId, '', slots);
+    const error = elementarySlotIssue(normalized);
+    if (error) return elementaryError(error, 400);
+    Object.assign(row, elementarySchedule(normalized));
+  }
   const versionClass = buildVersionClassSnapshotFromClass({
     id: null,
     name: row.name,
@@ -650,8 +661,11 @@ async function createDraftClass(env, versionId, teacher, body) {
 
   const normalizedSlots = normalizeSlotRows(versionId, versionClass.id, slots);
   if (!normalizedSlots.every(isValidDraftSlot)) return invalidDraftSlot();
+  const conflict = await elementaryConflict(env, { versionId, classId: versionClass.id,
+    grade: versionClass.next_grade, teacher: row.teacher_name, slots: normalizedSlots });
+  if (conflict) return elementaryError(conflict);
 
-  await env.DB.batch([
+  const committed = await commitClassSchedule(env,[
     env.DB.prepare(`
       INSERT INTO timetable_version_classes
         (id, academy_id, version_id, source_class_id, name_snapshot, source_name, grade_snapshot, source_grade, next_grade,
@@ -676,7 +690,8 @@ async function createDraftClass(env, versionId, teacher, body) {
         (id, version_id, class_id, version_class_id, source_class_id, day_of_week, start_time, end_time, room_name, memo)
       VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)
     `).bind(slot.id, slot.version_id, versionClass.id, versionClass.id, slot.day_of_week, slot.start_time, slot.end_time, slot.room_name, slot.memo || 'draft class placement'))
-  ]);
+  ],versionClass.id,versionId);
+  if (!committed) return draftSlotChanged();
 
   const savedVersionClass = await env.DB.prepare('SELECT * FROM timetable_version_classes WHERE id = ?').bind(versionClass.id).first();
   return jsonResponse({
@@ -718,6 +733,10 @@ async function assignDraftStudent(env, versionId, teacher, body) {
   const isTempStudent = !!(existingAssignment?.temp_student_id || (!student && studentName));
   const sourceGrade = normalizeGradeLabel(existingAssignment?.source_grade || versionClass.source_grade || student?.grade || snapshot.grade || '');
   const nextGrade = normalizeGradeLabel(existingAssignment?.next_grade || versionClass.next_grade || getNextSemesterGrade(sourceGrade));
+  if (elementaryGrade(getAppliedClassGrade(versionClass)) &&
+      (isTempStudent || getAppliedClassGrade(versionClass) !== getNextSemesterGrade(student?.grade))) {
+    return elementaryError('초등반의 적용 학년과 학생 학년을 확인하세요.');
+  }
   const memoInfo = safeParseMemoJson(existingAssignment?.memo, 'assignDraftStudent memo');
   const memo = buildDraftStudentAssignmentMemo(
     memoInfo.source_grade || sourceGrade,
@@ -770,6 +789,9 @@ async function createDraftStudent(env, versionId, teacher, body) {
   const versionClass = await getVersionClassByAnyId(env, versionId, classId);
   if (!versionClass || !isRenderableVersionClass(versionClass)) return jsonResponse({ success: false, error: 'draft class not found' }, 404);
 
+  if (elementaryGrade(getAppliedClassGrade(versionClass)) || elementaryGrade(body.grade)) {
+    return elementaryError('초등 신입은 개편 적용 후 운영 반에서 등록하세요.');
+  }
   const d = normalizeDraftStudentPayload(body);
   if (!d.name) return jsonResponse({ success: false, error: 'name required' }, 400);
 
@@ -885,7 +907,7 @@ async function previewRollover(env, version, includeFees = false) {
     return { ...row, next_grade: target, graduate: grade === '고3' && !/^예비/.test(row.grade) && !row.target_grade };
   });
   const issues = students
-    .filter((row) => !/^[중고][123]$/.test(row.next_grade))
+    .filter((row) => !/^(?:초[1-6]|[중고][123])$/.test(row.next_grade))
     .map((row) => row.name + ' 적용 학년 확인 필요');
   if (
     await env.DB.prepare('SELECT 1 FROM timetable_year_applications WHERE school_year=?')
@@ -912,12 +934,28 @@ async function previewRollover(env, version, includeFees = false) {
   const pendingClasses = classes.filter(
     (c) => !slots.some((s) => s.version_class_id === c.id) && !String(c.time_label_snapshot || '').trim()
   );
+  const elementaryIds = new Set();
+  for (const cls of classes) {
+    const grade = getAppliedClassGrade(cls);
+    const rows = slots.filter(s => s.version_class_id === cls.id);
+    if (elementaryGrade(grade)) {
+      elementaryIds.add(cls.id);
+      const issue = elementarySlotIssue(rows);
+      if (issue) issues.push(cls.name_snapshot + ' · ' + issue);
+      if (!(await elementaryTeacher(env, cls.teacher_name_snapshot))) issues.push(cls.name_snapshot + ' · 초등 담당 계정 확인 필요');
+    } else if (cls.source_grade === '초6' && grade === '중1' && !rows.length) {
+      issues.push(cls.name_snapshot + ' · 중1 수업 시간을 배치하세요.');
+    }
+  }
   const scheduleNotes = pendingClasses.map((c) => c.name_snapshot + ' · 시간 입력 예정');
   const remaining =
     (version.school_year % 10) * 1000 + 999 - (counter?.last_pin ?? (version.school_year % 10) * 1000);
   const manualPins = new Set();
   let autoFirstYear = 0;
   for (const row of assignments.filter((a) => a.temp_student_id)) {
+    if (elementaryIds.has(row.version_class_id) || elementaryGrade(row.next_grade)) {
+      issues.push('초등 임시 신입은 개편 적용 후 등록하세요.');
+    }
     const snapshot = safeParseMemoJson(row.student_snapshot);
     const pin = String(snapshot.student_pin || '').trim();
     if (!pin) {
@@ -967,6 +1005,8 @@ async function previewRollover(env, version, includeFees = false) {
   }
   for (const row of students) {
     const targets = assignedByStudent.get(row.id) || [];
+    if (targets.some(cls => (elementaryGrade(row.next_grade) || elementaryIds.has(cls.id))
+        && getAppliedClassGrade(cls) !== row.next_grade)) issues.push(row.name + ' · 초등 배정 학년 불일치');
     row.classes = targets.map((c) => c.name_snapshot);
     if (billing) {
       row.fee_before = before.get(row.id) || 0;
@@ -982,6 +1022,10 @@ async function previewRollover(env, version, includeFees = false) {
       scheduleNotes.push(row.name + ' · 계속 수강할 반 배정 필요');
   }
   const conflict = await scanPreview(env, version.id, { readOnly: true });
+  if (conflict.conflicts.some(c => elementaryIds.has(c.class_a_id) || elementaryIds.has(c.class_b_id))) {
+    issues.push('초등부의 담당·강의실·학생 시간 충돌을 해소하세요.');
+  }
+  if (conflict.adjacent) scheduleNotes.push('초등부 수업 사이 이동 시간 없음 ' + conflict.adjacent + '건');
   if (conflict.counts.total) scheduleNotes.push('시간 충돌 ' + conflict.counts.total + '건');
   const summary =
     '배정 ' +
@@ -1265,6 +1309,9 @@ async function activateVersionClassBased(env, versionId, teacher, version, reser
           VALUES(?,?,?,'퇴원','고3 졸업',?)`).bind(makeId('ssh'),row.id,row.status,teacher?.id || 'system'));
         statements.push(env.DB.prepare("UPDATE students SET status='퇴원', updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(row.id));
       } else {
+        if (normalizeGradeLabel(row.grade) === '초6' && row.next_grade === '중1') {
+          statements.push(env.DB.prepare('INSERT OR REPLACE INTO student_entry_cohorts(student_id, middle_entry_year) VALUES(?,?)').bind(row.id,version.school_year));
+        }
         statements.push(env.DB.prepare('UPDATE students SET grade=?, student_identity_key=NULL, updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(row.next_grade,row.id));
       }
       statements.push(env.DB.prepare('INSERT INTO student_rollover_history(student_id,school_year,old_grade,new_grade,graduated) VALUES(?,?,?,?,?)')
@@ -1571,6 +1618,7 @@ async function scanPreview(env, versionId, options = {}) {
   const slotsByClass = new Map();
   const assignmentsByStudent = new Map();
   const conflicts = [];
+  let adjacent = 0;
 
   const getSlotClassKey = (slot) => String(slot.version_class_id || slot.class_id || '');
   const getAssignmentClassKey = (assignment) => String(assignment.version_class_id || assignment.class_id || '');
@@ -1579,7 +1627,9 @@ async function scanPreview(env, versionId, options = {}) {
   const comparablyScheduled = (a, b) => {
     const day = normalizeSlotDay(a.day_of_week);
     return day && day === normalizeSlotDay(b.day_of_week) &&
-      isHighClass(getSlotClassKey(a)) === isHighClass(getSlotClassKey(b)) &&
+      (elementaryGrade(getAppliedClassGrade(classMap.get(getSlotClassKey(a)))) ||
+       elementaryGrade(getAppliedClassGrade(classMap.get(getSlotClassKey(b)))) ||
+       isHighClass(getSlotClassKey(a)) === isHighClass(getSlotClassKey(b))) &&
       isTimeOverlap(a.start_time, a.end_time, b.start_time, b.end_time);
   };
 
@@ -1619,14 +1669,25 @@ async function scanPreview(env, versionId, options = {}) {
       const b = slots[j];
       const classAKey = getSlotClassKey(a);
       const classBKey = getSlotClassKey(b);
-      if (!classAKey || !classBKey || classAKey === classBKey || !comparablyScheduled(a, b)) continue;
+      if (!classAKey || !classBKey || classAKey === classBKey) continue;
+      if (!comparablyScheduled(a,b)) {
+        if ((a.end_time === b.start_time || b.end_time === a.start_time) &&
+            normalizeSlotDay(a.day_of_week) === normalizeSlotDay(b.day_of_week) &&
+            (elementaryGrade(getAppliedClassGrade(classMap.get(classAKey))) ||
+             elementaryGrade(getAppliedClassGrade(classMap.get(classBKey))))) {
+          const teacher = normalizeTeacherAlias(classMap.get(classAKey)?.teacher_name_snapshot);
+          if (sameRoom(a.room_name,b.room_name) ||
+              (teacher && teacher === normalizeTeacherAlias(classMap.get(classBKey)?.teacher_name_snapshot))) adjacent++;
+        }
+        continue;
+      }
       const range = overlapRange(a, b);
       const teacherA = String(classMap.get(classAKey)?.teacher_name_snapshot || '').trim();
       const teacherB = String(classMap.get(classBKey)?.teacher_name_snapshot || '').trim();
-      if (teacherA && teacherA === teacherB) {
+      if (teacherA && normalizeTeacherAlias(teacherA) === normalizeTeacherAlias(teacherB)) {
         pushPreviewConflict(conflicts, 'teacher', teacherA, classAKey, classBKey, a.day_of_week, range.start, range.end);
       }
-      if (a.room_name && a.room_name === b.room_name) {
+      if (sameRoom(a.room_name, b.room_name)) {
         pushPreviewConflict(conflicts, 'room', a.room_name, classAKey, classBKey, a.day_of_week, range.start, range.end);
       }
     }
@@ -1636,7 +1697,7 @@ async function scanPreview(env, versionId, options = {}) {
   for (const conflict of conflicts) {
     if (Object.prototype.hasOwnProperty.call(counts, conflict.conflict_type)) counts[conflict.conflict_type] += 1;
   }
-  return { conflicts, counts };
+  return { conflicts, counts, adjacent };
 }
 
 // ───────────────────────── 현재 명단과 맞추기 (roster) ─────────────────────────
@@ -2119,6 +2180,12 @@ async function updateDraftClass(env, versionId, body) {
     params.push(Object.keys(memo).length ? JSON.stringify(memo) : null);
   }
   if (!sets.length) return jsonResponse({ success: false, error: 'nothing to update' }, 400);
+  const grade = has('grade') ? normalizeGradeLabel(body.grade) : getAppliedClassGrade(versionClass);
+  const teacherName = String(body.teacher_name ?? body.teacherName ?? versionClass.teacher_name_snapshot ?? '').trim();
+  if (elementaryGrade(grade) && !(await elementaryTeacher(env, teacherName))) return elementaryError('초등반 담당 교사를 확인하세요.');
+  const slots = await listSlots(env,versionId,versionClass.id);
+  const conflict = await elementaryConflict(env, { versionId, classId: versionClass.id, grade, teacher: teacherName, slots });
+  if (conflict) return elementaryError(conflict);
   sets.push('updated_at = CURRENT_TIMESTAMP');
   await env.DB.prepare(`UPDATE timetable_version_classes SET ${sets.join(', ')} WHERE id = ?`).bind(...params, versionClass.id).run();
   const saved = await env.DB.prepare('SELECT * FROM timetable_version_classes WHERE id = ?').bind(versionClass.id).first();
@@ -2140,6 +2207,7 @@ async function buildOperationalSlotStatements(env, versionId, versionClasses, on
   for (const slot of (res.results || [])) {
     const sourceClassId = String(slot.class_id || '').trim();
     if (onlySourceClassIds && !onlySourceClassIds.has(sourceClassId)) continue;
+    if (map.get(sourceClassId)?.source_grade === '초6' && map.get(sourceClassId)?.next_grade === '중1') continue;
     const versionClass = map.get(sourceClassId);
     if (!versionClass || !isRenderableVersionClass(versionClass)) continue;
     statements.push(env.DB.prepare(`
@@ -2498,7 +2566,12 @@ async function replaceDraftSlots(env, versionClass, slots) {
   const classId = getVersionClassCompatClassId(versionClass);
   const rows = normalizeSlotRows(versionClass.version_id, classId, slots);
   if (!rows.every(isValidDraftSlot)) return invalidDraftSlot();
-  const results = await env.DB.batch([
+  const grade = getAppliedClassGrade(versionClass);
+  const issue = (elementaryGrade(grade) && elementarySlotIssue(rows)) ||
+    await elementaryConflict(env, { versionId: versionClass.version_id, classId: versionClass.id,
+      grade, teacher: versionClass.teacher_name_snapshot, slots: rows });
+  if (issue) return elementaryError(issue);
+  const results = await commitClassSchedule(env,[
     env.DB.prepare(`
       DELETE FROM timetable_version_slots
       WHERE version_id = ? AND (class_id = ? OR version_class_id = ? OR source_class_id = ?)
@@ -2506,8 +2579,8 @@ async function replaceDraftSlots(env, versionClass, slots) {
     `).bind(versionClass.version_id, classId, versionClass.id, classId, versionClass.id, versionClass.version_id, versionClass.teacher_name_snapshot || ''),
     ...rows.map(row => insertDraftSlot(env, versionClass, row)),
     updateDraftSlotSummary(env, versionClass)
-  ]);
-  return results.at(-1)?.meta?.changes ? draftSlotSaveResponse(env, versionClass) : draftSlotChanged();
+  ],versionClass.id,versionClass.version_id);
+  return results?.at(-1)?.meta?.changes ? draftSlotSaveResponse(env, versionClass) : draftSlotChanged();
 }
 
 async function saveSingleDraftSlot(env, versionClass, body) {
@@ -2518,6 +2591,17 @@ async function saveSingleDraftSlot(env, versionClass, body) {
   const row = remove ? null : normalizeSlotRows(versionId, getVersionClassCompatClassId(versionClass), [body])[0];
   if (row && !isValidDraftSlot(row)) return invalidDraftSlot();
 
+  const grade = getAppliedClassGrade(versionClass);
+  const primary = elementaryGrade(grade);
+  if (row) {
+    const current = primary ? await listSlots(env, versionId, versionClass.id) : [];
+    const replayId = !slotId && /^[a-zA-Z0-9-]{16,80}$/.test(body.slot_request_id || '') ? 'tvs_' + body.slot_request_id : '';
+    if (replayId && current.some(s => s.id === replayId)) return draftSlotSaveResponse(env, versionClass);
+    const issue = (primary && elementarySlotIssue([...current.filter(s => s.id !== slotId), row], false)) ||
+      await elementaryConflict(env, { versionId, classId: versionClass.id, grade,
+        teacher: versionClass.teacher_name_snapshot, slots: [row] });
+    if (issue) return elementaryError(issue);
+  }
   const where = `id = ? AND version_id = ? AND version_class_id = ? AND ${EDITABLE_VERSION_CLASS}`;
   const keys = [slotId, versionId, versionClass.id, versionClass.id, versionId, versionClass.teacher_name_snapshot || ''];
   let statement;
@@ -2534,7 +2618,9 @@ async function saveSingleDraftSlot(env, versionClass, body) {
     if (/^[a-zA-Z0-9-]{16,80}$/.test(requestId)) row.id = 'tvs_' + requestId;
     statement = insertDraftSlot(env, versionClass, row);
   }
-  const [write, summary] = await env.DB.batch([statement, updateDraftSlotSummary(env, versionClass)]);
+  const result = await commitClassSchedule(env, [statement, updateDraftSlotSummary(env, versionClass)], versionClass.id, versionId);
+  if (!result) return draftSlotChanged();
+  const [write, summary] = result;
   if (!summary?.meta?.changes) return draftSlotChanged();
   if (!write?.meta?.changes) {
     const replay = !slotId && await env.DB.prepare(
@@ -2565,7 +2651,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
       await env.DB.prepare('DELETE FROM timetable_grade_decisions WHERE version_id=? AND student_id=?').bind(id,body.student_id).run();
       return jsonResponse({success:true});
     }
-    if (!/^[중고][123]$/.test(body.grade)) return jsonResponse({error:'학년 확인 필요'},400);
+    if (!/^(?:초[1-6]|[중고][123])$/.test(body.grade)) return jsonResponse({error:'학년 확인 필요'},400);
     await env.DB.prepare('INSERT OR REPLACE INTO timetable_grade_decisions VALUES (?,?,?)').bind(id,body.student_id,body.grade).run();
     return jsonResponse({success:true});
   }
@@ -2780,7 +2866,7 @@ export async function handleTimetableVersions(request, env, teacher, path, url, 
     const version = await getVersion(env, id);
     if (!version) return jsonResponse({ success: false, error: 'Not found' }, 404);
     const result = await scanPreview(env, id);
-    return jsonResponse({ success: true, version_id: id, conflicts: result.conflicts, counts: result.counts });
+    return jsonResponse({ success: true, version_id: id, conflicts: result.conflicts, counts: result.counts, adjacent: result.adjacent });
   }
 
   return null;

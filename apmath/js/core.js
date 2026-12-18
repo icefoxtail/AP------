@@ -905,6 +905,7 @@ async function loadData(isInitial = false) {
 
     state.db = {
         classes: Array.isArray(data.classes) ? data.classes : [],
+        class_time_slots: Array.isArray(data.class_time_slots) ? data.class_time_slots : [],
         timetable_classes: Array.isArray(data.timetable_classes) ? data.timetable_classes : [],
         timetable_class_students: Array.isArray(data.timetable_class_students) ? data.timetable_class_students : [],
         timetable_students: Array.isArray(data.timetable_students) ? data.timetable_students : [],
@@ -991,6 +992,7 @@ async function refreshDataOnly() {
         question_reports_enabled: data.question_reports_enabled === true,
         students: Array.isArray(data.students) ? normalizeStudentRows(data.students) : (state.db.students || []),
         classes: Array.isArray(data.classes) ? data.classes : (state.db.classes || []),
+        class_time_slots: Array.isArray(data.class_time_slots) ? data.class_time_slots : (state.db.class_time_slots || []),
         class_students: Array.isArray(data.class_students) ? data.class_students : (state.db.class_students || []),
         timetable_classes: Array.isArray(data.timetable_classes) ? data.timetable_classes : (state.db.timetable_classes || []),
         timetable_class_students: Array.isArray(data.timetable_class_students) ? data.timetable_class_students : (state.db.timetable_class_students || []),

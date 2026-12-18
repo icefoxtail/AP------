@@ -102,7 +102,12 @@ function isClassScheduledTodayForDashboard(cid) {
     return isClassScheduledOnDateForDashboard(cid, new Date().toLocaleDateString('sv-SE'));
 }
 
+function isElementarySchoolClass(c) {
+    return /^초[1-6]/.test(String(c?.grade || c?.name || '').trim());
+}
+
 function isMiddleSchoolClass(c) {
+    if (/^초[1-6]/.test(String(c?.grade || c?.name || '').trim())) return false;
     const gradeText = String(c?.grade || '');
     const nameText = String(c?.name || '');
 
@@ -123,6 +128,9 @@ function isClassVisibleForCurrentTeacher(c) {
 
     if (state?.auth?.role === 'admin') return true;
     if (state?.ui?.viewScope === 'all') return true;
+    if (/^초[1-6]/.test(c.grade || '') && state?.auth?.role === 'teacher') {
+        return (state.db.classes || []).some(row => String(row.id) === String(c.id));
+    }
 
     const currentTeacher = typeof getTeacherNameForUI === 'function'
         ? getTeacherNameForUI()
@@ -1012,7 +1020,7 @@ async function syncQueueFromStatus() {
 }
 
 function getClassGradeRank(grade) {
-    const order = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const order = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     const idx = order.indexOf(grade);
     return idx >= 0 ? idx : 99;
 }
@@ -1033,17 +1041,22 @@ function computeDashboardData() {
     const today = new Date().toLocaleDateString('sv-SE');
     const activeStudents = state.db.students.filter(s => isActiveStudentStatus(s.status));
     
+    const explicitPresence = new Set(state.db.attendance.filter(a => a.date === today && a.status !== '결석' &&
+        (['등원','지각','보강','상담'].includes(a.status) || String(a.tags || '').includes('지각'))).map(a => a.student_id));
     const scheduledActiveStudents = activeStudents.filter(s => {
         const cid = state.db.class_students.find(m => m.student_id === s.id)?.class_id;
         const cls = state.db.classes.find(c => c.id === cid);
         if (cls && Number(cls.is_active) === 0) return false;
+        if (isElementarySchoolClass(cls) && !elementaryHasStarted(s,cid,today)) return false;
         return isClassScheduledTodayForDashboard(cid);
     });
     
     const scheduledIds = new Set(scheduledActiveStudents.map(s => s.id));
     
     const absentCount = state.db.attendance.filter(a => a.date === today && a.status === '결석' && scheduledIds.has(a.student_id)).length;
-    const presentCount = scheduledActiveStudents.length - absentCount;
+    const presentCount = scheduledActiveStudents.filter(s => /^초[1-6]/.test(s.grade)
+        ? explicitPresence.has(s.id)
+        : !state.db.attendance.some(a => a.student_id === s.id && a.date === today && a.status === '결석')).length;
     
     const hwNotDoneCount = state.db.homework.filter(h => h.date === today && h.status === '미완료' && scheduledIds.has(h.student_id)).length;
 
@@ -1067,7 +1080,8 @@ function computeDashboardData() {
             if (hw?.status === '미완료') cMiss++;
         });
         
-        let cPre = cActiveIds.length - cAbs;
+        let cPre = isElementarySchoolClass(c)
+            ? cActiveIds.filter(id => explicitPresence.has(id)).length : cActiveIds.length - cAbs;
         classSummaries[c.id] = { activeCount: cActiveIds.length, present: cPre, absent: cAbs, hwNotDone: cMiss, isScheduled: isClassScheduledTodayForDashboard(c.id) };
     });
 
@@ -1889,6 +1903,7 @@ function renderDashboard() {
     const tabHtml = `
         <div class="ap-dashboard-tabbar" style="display:flex; gap:8px; background:var(--surface-2); padding:4px; border-radius:12px; margin-bottom:12px;">
             <button class="btn" style="flex:1; height:44px; min-height:44px; max-height:44px; padding:0 12px; border-radius:10px; font-size:13px; font-weight:500; background:${tab==='all'?'var(--surface)':'transparent'}; color:${tab==='all'?'var(--text)':'var(--secondary)'}; box-shadow:${tab==='all'?'0 1px 2px rgba(0,0,0,0.05)':'none'}; border:none;" onclick="state.ui.dashboardClassTab='all'; renderDashboard()">전체</button>
+            <button class="btn" style="flex:1; height:44px; min-height:44px; max-height:44px; padding:0 12px; border-radius:10px; font-size:13px; font-weight:500; background:${tab==='elementary'?'var(--surface)':'transparent'}; color:${tab==='elementary'?'var(--text)':'var(--secondary)'}; box-shadow:${tab==='elementary'?'0 1px 2px rgba(0,0,0,0.05)':'none'}; border:none;" onclick="state.ui.dashboardClassTab='elementary'; renderDashboard()">초등</button>
             <button class="btn" style="flex:1; height:44px; min-height:44px; max-height:44px; padding:0 12px; border-radius:10px; font-size:13px; font-weight:500; background:${tab==='middle'?'var(--surface)':'transparent'}; color:${tab==='middle'?'var(--text)':'var(--secondary)'}; box-shadow:${tab==='middle'?'0 1px 2px rgba(0,0,0,0.05)':'none'}; border:none;" onclick="state.ui.dashboardClassTab='middle'; renderDashboard()">중등</button>
             <button class="btn" style="flex:1; height:44px; min-height:44px; max-height:44px; padding:0 12px; border-radius:10px; font-size:13px; font-weight:500; background:${tab==='high'?'var(--surface)':'transparent'}; color:${tab==='high'?'var(--text)':'var(--secondary)'}; box-shadow:${tab==='high'?'0 1px 2px rgba(0,0,0,0.05)':'none'}; border:none;" onclick="state.ui.dashboardClassTab='high'; renderDashboard()">고등</button>
         </div>
@@ -1896,8 +1911,9 @@ function renderDashboard() {
 
     let filteredClasses = sortClassesForDashboard(state.db.classes.filter(c => Number(c.is_active) !== 0));
     filteredClasses = filteredClasses.filter(c => {
+        if (tab === 'elementary') return isElementarySchoolClass(c);
         if (tab === 'middle') return isMiddleSchoolClass(c);
-        if (tab === 'high') return !isMiddleSchoolClass(c);
+        if (tab === 'high') return !isElementarySchoolClass(c) && !isMiddleSchoolClass(c);
         return true;
     });
 
@@ -2452,7 +2468,7 @@ function dashboardFormatConsultationFullText(row) {
 function dashboardGetJournalClassRows(targetDate) {
     return (state.db.classes || []).filter(c => {
         if (Number(c.is_active) === 0) return false;
-        if (!isMiddleSchoolClass(c)) return false;
+        if (!isElementarySchoolClass(c) && !isMiddleSchoolClass(c)) return false;
         if (!isClassVisibleForCurrentTeacher(c)) return false;
 
         return isClassScheduledOnDateForDashboard(c.id, targetDate);

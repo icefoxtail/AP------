@@ -26,7 +26,7 @@
 | P2 | source-dependent DB 메타데이터 evidence intake | archive/data | **영구 종결** — 직접 출처 0건인 28/60 queue를 활성 작업에서 제거했다. 빈 DB 필드와 감사 기록은 보존하고 재개·추정·물리 삭제는 하지 않는다 | `docs/rules/01_CANONICAL/JS아카이브룰북_v2.5.md` 4-4, `archive/_generated/intelligence/phase3/archive-db-source-permanent-closure-v1.json`, `docs/review-packs/archive-db-metadata-source-unavailable-20260824/CODEX_RESULT.md` |
 | P1 | report cohort / 평가리포트 검증 | Report AI / archive | archive_file + examYear + 학년 cohort 확인 | REPORT_AI, ARCHIVE_OMR, implemented maps |
 | P2 | hidden foundation 노출 감사 | foundation | hidden/approved 목록 정리 | hidden foundation map |
-| P2 | 시간표 staging/apply 보강 | timetable | staging/live 분리 확인 | TIMETABLE docs |
+| P2 | 시간표 staging/apply 보강 | timetable | staging/live 분리 확인, 초등부 담당자·강의실·개편 적용일 확정 | [초등부 운영](guides/timetable/APMS_ELEMENTARY.md) |
 | P3 | CMath/EIE branch 정의 | 상위 OS | branch 분리 문서화 | roadmap/domain docs |
 
 ## 2-1. 2026-08-22 진행 결과

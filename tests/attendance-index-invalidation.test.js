@@ -63,7 +63,7 @@ for (const hadRecord of [true, false]) {
       toast:message=>notices.push(message),
       api:{patch:async()=>{ canceledStatus=cells[0].innerHTML; return {success:false,error:'Forbidden'}; }}
     });
-    for (const name of ['getMonthlyAttendanceData','attendanceLedgerIndexKey','attendanceLedgerMetaIndexKey',
+    for (const name of ['getCumulativeStudent','attendanceRolloverRoster','isElementaryLedgerStudent','getMonthlyAttendanceData','attendanceLedgerIndexKey','attendanceLedgerMetaIndexKey',
       'buildMonthlyAttendanceRenderIndex','getMonthlyAttendanceRenderIndex','getMonthlyAttendanceRecord','syncMonthlyAttendanceMetaToState','toggleAttendanceCellStatus']) {
       const match = cumulativeSource.match(new RegExp('^(?:async )?function '+name+'[(]', 'm'));
       assert.ok(match, name);
@@ -90,7 +90,7 @@ test('the daily ledger honors an academy holiday before using historical class d
     ledgerState: {classId: 'past', roster:[{id:'s',class_id:'past',schedule_days:'1'}]},
     isApmsAcademyDayOff: date => date === holiday,
   });
-  for (const name of ['isClassroomHoliday', 'isClassScheduledOnDate', 'getAttendanceDisplayStatus',
+  for (const name of ['classroomIsElementary','isClassroomHoliday', 'isClassScheduledOnDate', 'getAttendanceDisplayStatus',
     'getAttendanceStatusLabel', 'getNextAttendanceStatus', 'getHomeworkDisplayStatus', 'getHomeworkStatusLabel', 'getNextHomeworkStatus']) {
     vm.runInContext(extractFunction(classroomSource, name), context);
   }
@@ -104,4 +104,11 @@ test('the daily ledger honors an academy holiday before using historical class d
     assert.equal(context.getNextAttendanceStatus(undefined, scheduled), '등원');
     assert.equal(context.getNextHomeworkStatus(undefined, scheduled), '완료');
   }
+  context.state.db.classes[0].grade = '초6';
+  const elementary = context.isLedgerStudentScheduled('s',regularMonday,false);
+  assert.equal(context.getAttendanceStatusLabel(undefined,elementary),'미기록');
+  assert.equal(context.getHomeworkStatusLabel(undefined,elementary),'미기록');
+  assert.equal(context.getNextAttendanceStatus(undefined,elementary),'등원');
+  assert.equal(context.getNextHomeworkStatus(undefined,elementary),'완료');
+  assert.equal(context.isLedgerStudentScheduled('s',holiday,false),false);
 });
