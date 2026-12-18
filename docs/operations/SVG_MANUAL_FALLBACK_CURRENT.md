@@ -231,3 +231,13 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 - SVG는 `archive/assets/images/26_매산고_2학기_기말_고2_미적분I_기출/qNN.svg`이다. 수동 보완 ID는 `maesan26-calc-final-qNN`이다.
 - 05 P는 AP_GRAPH_PRINT_V1_1_DRAFT가 그린 다항함수 곡선에 도함수 이름 y=f′(x)와 원점 O를 보완했다. 08 P는 엔진 한도인 네 구간을 넘는 여덟 구간의 속도 그래프를 그렸다. 21 P는 포물선과 직사각형, 평행선, 치수선, 이동 화살표를 한 그림에 배치했다.
 - Chromium에서 원본과 가로 280px 축소본의 극점, 속도 그래프의 꼭짓점과 점선, 치수 및 라벨 간격을 대조했다. manualSvgStatus=RENDERED_AND_LINKED, engineCapabilityStatus=PENDING.
+
+## 2026-12-18 순천여고·강남여고 2학기 기말
+
+발문 그림은 기출과 유사 1~3에서 공유한다. 해설의 삼차곡선은 판본마다 다르다. 각 시험 JS와 같은 이름의 폴더를 기준으로 플랜은 시험 경로의 `_plans/qNN-problem.plan.json`, 발문은 `archive/assets/images/시험명/qNN.svg`에 있다.
+
+- 순천여고 미적분Ⅰ tri26-s-q09, q13은 도함수의 세 근과 속도 그래프의 시각별 안내선을 표시한다.
+- 순천여고 공통수학2 tri26-c-q01, q06은 네 좌표평면을 한 보기에 놓고 무리함수의 시작점 및 축의 눈금을 표시한다.
+- 강남여고 미적분Ⅰ tri26-k-q01, q09, q16은 닫힌구간 끝점과 극점, 다섯 구간의 속도, 직육면체의 대각 단면과 숨은 모서리를 표시한다.
+- 강남여고 해설 tri26-k-{0,1,2,3}-q22-sol은 `q22-solution.plan.json`과 `q22-sol.svg`에 수평접선의 위치와 증감 방향을 그렸다.
+- Chromium 280px 축소본에서 점선, 숫자, 좌표와 그래프의 교차를 확인했다. manualSvgStatus=RENDERED_AND_LINKED, engineCapabilityStatus=PENDING.
