@@ -94,6 +94,37 @@ window.mainDB = {
       "primaryStandardCourse": "대수"
     },
     {
+      "file": "original/high/h2/2final/26_강남여고_2학기_기말_고2_미적분I_기출.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "기출",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
       "file": "original/high/h2/1mid/26_강남여고_1학기_중간_고2_대수.js",
       "school": "강남여고",
       "topic": "",
@@ -619,6 +650,37 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "확률과 통계"
+    },
+    {
+      "file": "original/high/h2/2final/26_순천여고_2학기_기말_고2_미적분I_기출.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
     },
     {
       "file": "original/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I.js",
@@ -1249,6 +1311,99 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "대수"
+    },
+    {
+      "file": "similar/high/h2/2final/26_강남여고_2학기_기말_고2_미적분I_유사.js",
+      "school": "강남여고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_강남여고_2학기_기말_고2_미적분I_유사2.js",
+      "school": "강남여고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_강남여고_2학기_기말_고2_미적분I_유사3.js",
+      "school": "강남여고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
     },
     {
       "file": "similar/high/h2/2mid/26_강남여고_2학기_중간_고2_미적분I_유사2.js",
@@ -2937,6 +3092,99 @@ window.mainDB = {
       "rangeEndUnitOrder": 999,
       "courseRanges": [],
       "primaryStandardCourse": ""
+    },
+    {
+      "file": "similar/high/h2/2final/26_순천여고_2학기_기말_고2_미적분I_유사.js",
+      "school": "순천여고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_순천여고_2학기_기말_고2_미적분I_유사2.js",
+      "school": "순천여고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
+    },
+    {
+      "file": "similar/high/h2/2final/26_순천여고_2학기_기말_고2_미적분I_유사3.js",
+      "school": "순천여고",
+      "topic": "미적분I",
+      "grade": "고2",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "미적분I",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-M1-05",
+      "rangeStartUnit": "도함수의 활용",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-M1-08",
+      "rangeEndUnit": "정적분의 활용",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "미적분I",
+          "courseCode": "H22-M1",
+          "rangeStartUnitKey": "H22-M1-05",
+          "rangeStartUnit": "도함수의 활용",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-M1-08",
+          "rangeEndUnit": "정적분의 활용",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "미적분I"
     },
     {
       "file": "similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사3.js",
@@ -5028,6 +5276,37 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "original/high/h1/2final/26_순천여고_2학기_기말_고1_기출.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "기출",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
     },
     {
       "file": "original/high/h1/1final/26_팔마고_1학기_기말_고1_기출.js",
@@ -7806,6 +8085,99 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/2final/26_순천여고_2학기_기말_고1_유사.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_순천여고_2학기_기말_고1_유사2.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_순천여고_2학기_기말_고1_유사3.js",
+      "school": "순천여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 23,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
     },
     {
       "file": "similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사.js",
