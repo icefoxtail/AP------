@@ -34,3 +34,7 @@
 ## F. 작업 후 업데이트 규칙
 
 classroom 변경 시 `CURRENT_FRONTEND_MAP.md`, `CURRENT_API_FLOW_MAP.md`, `CURRENT_REGRESSION_RISK_MAP.md`, `CLASSROOM_NEXT_PLAN.md`, `CODEX_RESULT.md`를 업데이트한다.
+
+## 초등부 확인 방식
+
+초등 정규 수업일에는 등원과 숙제 완료를 추정하지 않는다. 개별 입력과 미기록 일괄 확인을 지원한다. 출결 일괄 확인은 결석·지각을, 숙제 일괄 확인은 미완료를 보존한다. 일별·월간·인쇄에서 시작 전 기록은 제외한다.

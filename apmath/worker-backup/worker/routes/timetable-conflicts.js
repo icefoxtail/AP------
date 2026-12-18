@@ -37,7 +37,7 @@ function pushConflict(conflicts, type, targetId, classA, classB, branchPair, day
 
 async function scanTimetableConflicts(env) {
   const [slotsRes, enrollmentsRes, classesRes] = await Promise.all([
-    env.DB.prepare('SELECT * FROM class_time_slots ORDER BY day_of_week, start_time').all(),
+    env.DB.prepare('SELECT s.* FROM class_time_slots s JOIN classes c ON c.id=s.class_id WHERE COALESCE(c.is_active,1)=1 ORDER BY s.day_of_week, s.start_time').all(),
     env.DB.prepare("SELECT * FROM student_enrollments WHERE status = 'active'").all(),
     env.DB.prepare('SELECT id, name, grade, subject, teacher_name, day_group, schedule_days, time_label FROM classes').all()
   ]);

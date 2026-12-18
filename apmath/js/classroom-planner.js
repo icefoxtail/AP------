@@ -64,7 +64,7 @@ function renderLedgerTable() {
     const records = ledgerState[resource];
     const recordMap = new Map(records.filter(row => !row.date || row.date === ledgerState.date).map(row => [String(row.student_id), row]));
 
-    const rows = stds.map(s => {
+    const rows = stds.filter(s => elementaryHasStarted(s,cid,ledgerState.date)).map(s => {
         const isScheduled = isLedgerStudentScheduled(s.id, ledgerState.date, true);
         const record = recordMap.get(String(s.id));
         const recStatus = record?.status;
@@ -111,7 +111,9 @@ function isLedgerStudentScheduled(studentId, date, isLedger) {
         String(row.id) === String(studentId) && (!requestedClass || row.class_id === requestedClass));
     const classId = member?.class_id || requestedClass ||
         state.db.class_students.find(row => String(row.student_id) === String(studentId))?.class_id;
-    return isClassScheduledOnDate(classId, date, member?.schedule_days);
+    const scheduled = isClassScheduledOnDate(classId, date, member?.schedule_days);
+    const elementary = member ? /^초[1-6]/.test(member.class_grade || member.grade || '') : classroomIsElementary(classId);
+    return scheduled && elementary ? EXPLICIT_CLASS_DAY : scheduled;
 }
 
 const dailyRecordWrites = new Set();
@@ -185,6 +187,7 @@ async function toggleAtt(sid, date) {
 
     try {
         const r = await api.patch('attendance', { studentId: sid, status: next, date: today });
+        if (r?.queued) throw new Error('동기화 대기 중입니다. 연결 후 저장 결과를 확인하세요.');
         if (!r?.success) throw new Error('fail');
         // 낙관적 업데이트(syncClassroomAttendanceStatusToState)가 state.db/월간캐시/출석부 셀을
         // 이미 row 단위로 갱신했으므로 전체 initial-data 재조회는 하지 않는다.
@@ -201,7 +204,7 @@ async function toggleAtt(sid, date) {
             if (!updated) rerenderClassPreserveScroll(state.ui.currentClassId);
         }
         else renderDashboard();
-        toast('저장 실패', 'warn');
+        toast(e.message?.startsWith('동기화') ? e.message : '저장 실패', 'warn');
     } finally {
         release();
     }
@@ -233,6 +236,7 @@ async function toggleHw(sid, date) {
 
     try {
         const r = await api.patch('homework', { studentId: sid, status: next, date: today });
+        if (r?.queued) throw new Error('동기화 대기 중입니다. 연결 후 저장 결과를 확인하세요.');
         if (!r?.success) throw new Error('fail');
         // 낙관적 업데이트(syncClassroomHomeworkStatusToState)가 state.db/월간캐시/출석부 셀을
         // 이미 row 단위로 갱신했으므로 전체 initial-data 재조회는 하지 않는다.
@@ -247,7 +251,7 @@ async function toggleHw(sid, date) {
             if (!updated) rerenderClassPreserveScroll(state.ui.currentClassId);
         }
         else renderDashboard();
-        toast('저장 실패', 'warn');
+        toast(e.message?.startsWith('동기화') ? e.message : '저장 실패', 'warn');
     } finally {
         release();
     }

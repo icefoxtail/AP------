@@ -360,7 +360,7 @@ function openAdminPinBatchModal() {
     const activeStudents = (state.db.students || []).filter(s => isActiveStudentStatus(s.status));
     const missingPins = activeStudents.filter(s => !String(s.student_pin || '').trim());
 
-    const gradeOrder = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const gradeOrder = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     const gradeCounts = gradeOrder
         .map(grade => {
             const total = activeStudents.filter(s => String(s.grade || '').includes(grade)).length;
@@ -435,7 +435,7 @@ async function handleAdminBatchGeneratePins() {
 
 function getAdminClassGradeRank(cls) {
     const text = `${cls?.grade || ''} ${cls?.name || ''}`;
-    const order = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const order = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     const idx = order.findIndex(g => text.includes(g));
     return idx === -1 ? order.length : idx;
 }
@@ -732,7 +732,7 @@ function adminOpenDashboardStudentEdit(studentId) {
 }
 
 function adminBuildGradeHoverRows(students = []) {
-    const order = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const order = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     const counts = {};
     (students || []).forEach(student => {
         const grade = String(student?.grade || student?.grade_raw || '미지정').trim() || '미지정';
@@ -986,6 +986,7 @@ function renderAdminNewStudentPanel(data) {
 
 function adminGetGradeLabel(student) {
     const text = String((student && (student.grade || student.school_grade || student.memo)) || '').trim();
+    if (/초\s*6/.test(text)) return '초6';
     if (/중\s*1|중1/.test(text)) return '중1';
     if (/중\s*2|중2/.test(text)) return '중2';
     if (/중\s*3|중3/.test(text)) return '중3';
@@ -996,7 +997,7 @@ function adminGetGradeLabel(student) {
 }
 
 function adminGetGradeOrder(label) {
-    const order = ['중1', '중2', '중3', '고1', '고2', '고3', '기타'];
+    const order = ['초6', '중1', '중2', '중3', '고1', '고2', '고3', '기타'];
     const idx = order.indexOf(String(label || ''));
     return idx >= 0 ? idx : 98;
 }
@@ -1018,7 +1019,7 @@ function adminGetStudentListByType(type) {
 
 function adminRenderStudentGradeSummary(list) {
     const students = Array.isArray(list) ? list : [];
-    const grades = ['중1', '중2', '중3', '고1', '고2', '고3', '기타'];
+    const grades = ['초6', '중1', '중2', '중3', '고1', '고2', '고3', '기타'];
     const gradeCounts = {};
     students.forEach(s => {
         const grade = adminGetGradeLabel(s);
@@ -1065,7 +1066,7 @@ function renderAdminStudentGradeModalBody() {
     const modal = adminEnsureStudentGradeModalState(state.ui?.adminStudentGradeModal?.type || 'active');
     const list = adminGetStudentListByType(modal.type);
     const keyword = adminNormalizeSearchValue(modal.keyword || '');
-    const grades = ['전체', '중1', '중2', '중3', '고1', '고2', '고3', '기타'];
+    const grades = ['전체', '초6', '중1', '중2', '중3', '고1', '고2', '고3', '기타'];
     const gradeCounts = {};
     list.forEach(s => {
         const grade = adminGetGradeLabel(s);
@@ -2320,7 +2321,7 @@ function renderAdminTeacherAllStudents(teacherName) {
     const myStudentIds = [...new Set((state?.db?.class_students || [])
         .filter(m => myClassIds.includes(String(m.class_id)))
         .map(m => String(m.student_id)))];
-    const gradeOrder = ['중1', '중2', '중3', '고1', '고2', '고3', '기타'];
+    const gradeOrder = ['초6', '중1', '중2', '중3', '고1', '고2', '고3', '기타'];
     const gradeCounts = {};
     gradeOrder.forEach(label => { gradeCounts[label] = 0; });
     let totalCount = 0;

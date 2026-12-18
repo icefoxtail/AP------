@@ -8,7 +8,7 @@
 | 학생 상세/상담 | 예 | `student.js` | students, consultations, ai | 아니오 | 기존 보존 |
 | 학부모 연락처/동의 | 일부 | `student.js` | parent-foundation | 일부 foundation | 확대 노출 승인 필요 |
 | 수납/출납 | 제한/확인 필요 | `management.js` foundation modal | billing-accounting-foundation | 예 | 승인 필요 |
-| 시간표 | 예 | `timetable.js` | timetable-versions, class-time-slots | 일부 | 기존 문구 보존 |
+| 시간표 | 예 | `timetable.js` | timetable-versions, class-time-slots | 일부 | 초등부 전용 탭·반 카드·요일 편집 |
 | 학생 포털 | 예 | `apmath/student/index.html` | student-portal, material-omr | 아니오 | 시험지 직접 열기 금지 |
 | 플래너 | 예 | `apmath/planner/index.html`, classroom | planner | 아니오 | SSO 보존 |
 | OMR/check | 예 | `check/check.js`, student portal, qr-omr | check-omr, exam-sessions | 아니오 | 제출 완료 수정 금지 |

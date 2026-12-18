@@ -13,7 +13,7 @@
 
 var wsClass = { selectedId: '', mode: 'idle', returnTo: null, snapshot: '', openSeq: 0, hiddenOnly: false };
 
-var WS_CLASS_GRADES = ['중1', '중2', '중3', '고1', '고2', '고3'];
+var WS_CLASS_GRADES = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
 var WS_CLASS_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 function wsClassEsc(value) {
@@ -90,6 +90,12 @@ function wsClassListHtml() {
 
 // ---------------------------------------------------------------- 폼 (입력 ID는 테스트가 지킨다)
 
+function wsSyncClassGrade(prefix) {
+    const elementary = /^초[1-6]$/.test(document.getElementById(prefix+'-cls-grade').value);
+    document.getElementById(prefix+'-regular-times').hidden = elementary;
+    document.getElementById(prefix+'-elementary-times').hidden = !elementary;
+}
+
 function wsClassFormHtml(mode, c) {
     const p = mode === 'edit' ? 'edit' : 'add';
     const cls = c || {};
@@ -98,6 +104,7 @@ function wsClassFormHtml(mode, c) {
     const periodTimes = ['4:50~6:20', '6:30~8:00', '8:00~9:30'];
     const selectedPeriod = periodTimes.includes(currentTime) ? currentTime : '';
     const grade = String(cls.grade || (p === 'add' ? '중1' : ''));
+    const primary = /^초[1-6]$/.test(grade);
     const gradeList = grade && !WS_CLASS_GRADES.includes(grade) ? [grade, ...WS_CLASS_GRADES] : WS_CLASS_GRADES;
     const teacherDefault = p === 'add' ? (state.ui.userName || '') : (cls.teacher_name || '');
     return `
@@ -107,7 +114,7 @@ function wsClassFormHtml(mode, c) {
             <div class="ws-class__grid">
                 <div>
                     <label class="apms-unified-label" for="${p}-cls-grade">학년</label>
-                    <select id="${p}-cls-grade" class="btn apms-unified-control">
+                    <select id="${p}-cls-grade" onchange="wsSyncClassGrade('${p}')" class="btn apms-unified-control">
                         ${gradeList.map(g => `<option value="${wsClassEsc(g)}"${g === grade ? ' selected' : ''}>${wsClassEsc(g)}</option>`).join('')}
                     </select>
                 </div>
@@ -120,6 +127,8 @@ function wsClassFormHtml(mode, c) {
                     <input id="${p}-cls-teacher" class="btn apms-unified-control" value="${wsClassEsc(teacherDefault)}" placeholder="담당 선생님" autocomplete="off">
                 </div>
             </div>
+            <div id="${p}-elementary-times" ${primary ? '' : 'hidden'}>${typeof elementarySlotFields === 'function' ? elementarySlotFields(p,cls.id) : ''}</div>
+            <div id="${p}-regular-times" ${primary ? 'hidden' : ''}>
             <div class="apms-unified-label" id="${p}-cls-days-label">수업 요일 (미선택 시 매일)</div>
             <div class="ws-class__days" role="group" aria-labelledby="${p}-cls-days-label">
                 ${WS_CLASS_DAYS.map((d, i) => `<label class="apms-unified-day"><input type="checkbox" value="${i}" class="${p}-cls-days"${selectedDays.includes(String(i)) ? ' checked' : ''}> ${d}</label>`).join('')}
@@ -135,6 +144,7 @@ function wsClassFormHtml(mode, c) {
                     <label class="apms-unified-label" for="${p}-cls-timelabel">시간 직접 입력</label>
                     <input id="${p}-cls-timelabel" class="btn apms-unified-control" value="${wsClassEsc(p === 'add' ? '' : currentTime)}" placeholder="예: 화.목 9:30~11:30" autocomplete="off">
                 </div>
+            </div>
             </div>
         </div>`;
 }

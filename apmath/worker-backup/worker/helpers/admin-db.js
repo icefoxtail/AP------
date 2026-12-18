@@ -3,23 +3,31 @@ export async function sha256hex(str) {
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+const teacherAliases = {
+  teacher1: '박준성',
+  t1: '박준성',
+  '선생님1': '박준성',
+  teacher2: '정겨운',
+  t2: '정겨운',
+  '선생님2': '정겨운',
+  teacher3: '정의한',
+  t3: '정의한',
+  '선생님3': '정의한'
+};
+
 export function normalizeTeacherAlias(name) {
   const raw = String(name || '').trim();
   if (!raw) return '';
   const compact = raw.replace(/\s+/g, '').replace(/선생님$/g, '');
   const lower = compact.toLowerCase();
-  const alias = {
-    teacher1: '박준성',
-    t1: '박준성',
-    '선생님1': '박준성',
-    teacher2: '정겨운',
-    t2: '정겨운',
-    '선생님2': '정겨운',
-    teacher3: '정의한',
-    t3: '정의한',
-    '선생님3': '정의한'
-  };
-  return alias[lower] || alias[compact] || compact;
+  return teacherAliases[lower] || teacherAliases[compact] || compact;
+}
+
+export function teacherAliasCandidates(name) {
+  const target = normalizeTeacherAlias(name);
+  if (!target) return [];
+  const aliases = Object.keys(teacherAliases).filter(key => teacherAliases[key] === target);
+  return [target, ...aliases].flatMap(value => [value, value + '선생님']);
 }
 
 export async function findTeacherByAlias(env, teacherName) {
@@ -107,8 +115,11 @@ export function isStudentPinUniqueError(err) {
 }
 
 export async function generateUniqueStudentPin(grade, env, options = {}) {
-  if (/^(예비\s*)?중\s*1$/.test(String(grade || '').trim())) {
-    const schoolYear = Number(options.schoolYear || Number(new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 4)));
+  // 초등의 PIN 기준 연도는 중학교 진학 예정 연도다. 승급 보류용 중1 cohort에는 넣지 않는다.
+  const primary = /^초([1-6])$/.exec(String(grade || '').trim());
+  if (primary || /^(예비\s*)?중\s*1$/.test(String(grade || '').trim())) {
+    const schoolYear = Number(options.schoolYear || new Date(Date.now() + 9 * 3600000).getUTCFullYear())
+      + (primary ? 7 - Number(primary[1]) : 0);
     if (!Number.isInteger(schoolYear) || schoolYear < 2000 || schoolYear > 2100) throw new Error('INVALID_ENTRY_YEAR');
     const prefix = String(schoolYear % 10);
     const start = Number(prefix) * 1000;

@@ -7,6 +7,7 @@ import { examReadTables } from './helpers/exam-grading-schema.js';
  */
 
 import { handleEnrollments } from './routes/enrollments.js';
+import { classMembershipSql } from './helpers/elementary.js';
 import { handleClassTimeSlots } from './routes/class-time-slots.js';
 import { handleTimetableConflicts } from './routes/timetable-conflicts.js';
 import { handleTimetableVersions, runScheduledTimetableActivation } from './routes/timetable-versions.js';
@@ -1213,7 +1214,7 @@ async function handleApiRequest(request, env) {
             [stds, clss, map, att, hw, exs, wrs, cea, attHis, hwHis, cns, opm, exS, acs, ser, jou, txt, cdr, cdp, timetableClasses] = await Promise.all([
               env.DB.prepare('SELECT * FROM students').all(),
               env.DB.prepare('SELECT * FROM classes').all(),
-              env.DB.prepare('SELECT * FROM class_students').all(),
+              env.DB.prepare(classMembershipSql).all(),
               env.DB.prepare("SELECT * FROM attendance WHERE date = DATE('now', '+9 hours')").all(),
               env.DB.prepare("SELECT * FROM homework WHERE date = DATE('now', '+9 hours')").all(),
               env.DB.prepare(`SELECT * FROM ${examTables.sessions} ORDER BY exam_date DESC, id DESC LIMIT 500`).all(),
@@ -1312,7 +1313,7 @@ async function handleApiRequest(request, env) {
             const classIdsJson = JSON.stringify(classIds);
             [clss, map, cea, txt, cdr, cdp] = await Promise.all([
               env.DB.prepare(`SELECT * FROM classes WHERE id IN (SELECT value FROM json_each(?))`).bind(classIdsJson).all(),
-              env.DB.prepare(`SELECT * FROM class_students WHERE class_id IN (SELECT value FROM json_each(?))`).bind(classIdsJson).all(),
+              env.DB.prepare(classMembershipSql + ' WHERE cs.class_id IN (SELECT value FROM json_each(?))').bind(classIdsJson).all(),
               env.DB.prepare(`SELECT * FROM class_exam_assignments WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY exam_date DESC, updated_at DESC LIMIT 500`).bind(classIdsJson).all(),
               env.DB.prepare(`SELECT * FROM class_textbooks WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY class_id ASC, status ASC, sort_order ASC`).bind(classIdsJson).all(),
               env.DB.prepare(`SELECT * FROM class_daily_records WHERE class_id IN (SELECT value FROM json_each(?)) ORDER BY date DESC LIMIT 1000`).bind(classIdsJson).all(),

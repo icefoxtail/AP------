@@ -134,7 +134,7 @@ function formatClassScheduleDaysForUI(daysStr) {
 
 function getClassManageGradeRank(cls) {
     const text = `${cls?.grade || ''} ${cls?.name || ''}`;
-    const order = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const order = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     const idx = order.findIndex(g => text.includes(g));
     return idx === -1 ? order.length : idx;
 }
@@ -205,12 +205,19 @@ async function handleAddClass() {
     const time_label = periodTime || manualTime;
 
     const payload = { name, grade, subject, teacher_name, schedule_days, is_active: 1, time_label };
+    if (/^초[1-6]$/.test(grade)) {
+        payload.slots = collectElementarySlots('add');
+        if (!payload.slots) return;
+        payload.schedule_days = '1,3,5';
+        payload.day_group = '';
+    }
 
     classMutationInFlight = true;
     if (typeof wsClassSetBusy === 'function') wsClassSetBusy(true);
     try {
         const r = await api.post('classes', payload);
         if (r?.success) {
+            if (r.class_time_slots) syncTimetableClassSlotsInState(r.id, r.class_time_slots);
             toast('새 반이 추가되었습니다.', 'success');
             // 서버가 새 반 행을 돌려주므로 전체 재조회(loadData) 없이 목록에 넣고 작업 화면만 갱신한다.
             const row = r.class || (r.id ? Object.assign({ id: r.id, textbook: '' }, payload) : null);
@@ -243,6 +250,12 @@ async function handleEditClass(cid, returnTo = { type: 'classManage' }) {
     const manualTime = document.getElementById('edit-cls-timelabel')?.value.trim() || '';
     const time_label = periodTime || manualTime;
     const payload = { name, grade, subject, teacher_name, schedule_days, time_label };
+    if (/^초[1-6]$/.test(grade)) {
+        payload.slots = collectElementarySlots('edit');
+        if (!payload.slots) return;
+        payload.schedule_days = '1,3,5';
+        payload.day_group = '';
+    }
 
     classMutationInFlight = true;
     if (typeof wsClassSetBusy === 'function') wsClassSetBusy(true);
@@ -251,7 +264,8 @@ async function handleEditClass(cid, returnTo = { type: 'classManage' }) {
         if (r?.success) {
             toast('반 정보가 수정되었습니다.', 'success');
             // 수정 응답에는 행이 없지만 보낸 payload가 곧 바뀐 값이므로 로컬 상태에 그대로 반영한다(loadData 없음).
-            const row = Object.assign({ id: String(cid) }, payload);
+            if (r.class_time_slots) syncTimetableClassSlotsInState(cid, r.class_time_slots);
+            const row = r.class || Object.assign({ id: String(cid) }, payload);
             const stillListed = wsClassApplyRow(row);
             if (returnTo?.type === 'classDetail' && String(returnTo.classId) === String(cid) && stillListed &&
                 (typeof canCurrentUserAccessClass !== 'function' || canCurrentUserAccessClass(cid))) {

@@ -15,6 +15,7 @@
 
 | 영역 | 현재 상태 | 근거 문서 | 비고 |
 |---|---|---|---|
+| APMS 초등부 | 일부 완료 | [시간표 운영 안내](guides/timetable/APMS_ELEMENTARY.md) | 초6 반·진학연도 PIN·출결 구현 및 운영 권한 확인. 실제 반과 적용일은 운영자가 지정 |
 | docs 루트 구조 정리 | 일부 완료 | `docs/_index/DOCS_STRUCTURE.md`, `docs/_index/ARCHIVE_INDEX.md` | 2026-08-22 감사에서 루트 잔여 19개 문서를 `plans`·`reports`로 이동하고 design 자료를 `guides/design`으로, superpowers를 `archive/old-plans/superpowers`로 이동했다. 빈 호환 디렉터리 정리와 historical review-pack zip 복구는 별도 보류 |
 | 3대 기준 문서 | 진행 중 | `MASTER_RULEBOOK.md`, `MASTER_CURRENT_PROGRESS.md`, `MASTER_NEXT_WORK.md` | 문서 구조 변경 반영 |
 | domain 문서 | 진행 중 | `docs/domains/*.md` | 경로 유지 |

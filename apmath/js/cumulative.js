@@ -30,7 +30,7 @@ function getCumulativeExamTypeLabel(type) {
 
 function getCumulativeGradeRankText(value) {
     const text = String(value || '');
-    const order = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const order = ['초6', '중1', '중2', '중3', '고1', '고2', '고3'];
     const idx = order.findIndex(g => text.includes(g));
     return idx === -1 ? order.length : idx;
 }
@@ -93,7 +93,9 @@ function getCumulativeAttendanceFilteredClasses(section = '', teacherName = '') 
     if (section) {
         classes = classes.filter(c => {
             const isHigh = isCumulativeHighClass(c);
-            return section === 'high' ? isHigh : !isHigh;
+            const elementary = /^초[1-6]/.test(c.grade || c.name || '');
+            if (section === 'elementary') return elementary;
+            return !elementary && (section === 'high' ? isHigh : !isHigh);
         });
     }
 
@@ -525,6 +527,12 @@ function isCumulativeAttendancePresentMeta(meta, options = {}) {
     return isCumulativeAttendancePresentStatus(status) || !!meta?.hasLate || (countMakeupAsPresent && !!meta?.hasMakeup);
 }
 
+function isElementaryLedgerStudent(studentId, date) {
+    const historical = attendanceRolloverRoster(date);
+    const student = historical?.find(r => String(r.id) === String(studentId)) || getCumulativeStudent(studentId);
+    return /^초[1-6]/.test(student?.grade || student?.class_grade || '');
+}
+
 function getMonthlyAttendanceStatus(studentId, date) {
     const data = getMonthlyAttendanceData();
     const sid = String(studentId);
@@ -534,7 +542,7 @@ function getMonthlyAttendanceStatus(studentId, date) {
     const homework = index.homeworkByStudentDate[key] || null;
     const beforeStart = isAttendanceBeforeStudentStart(studentId, date);
     const schedule = getMonthlyScheduleBadges(studentId, date);
-    const defaultPresent = !schedule.globalClosed && !schedule.studentClosed && isAttendanceClassDay(studentId, date);
+    const defaultPresent = !isElementaryLedgerStudent(sid,date) && !schedule.globalClosed && !schedule.studentClosed && isAttendanceClassDay(studentId, date);
 
     return {
         attendance: beforeStart ? '' : (attendance?.status || (defaultPresent ? '등원' : '')),
@@ -808,6 +816,8 @@ function renderAttendanceCellContent(studentId, date) {
         statusHtml = '';
     } else if (isCumulativeAttendanceNoClassStatus(status)) {
         statusHtml = '<span class="att-sign" style="font-size:12px;font-weight:700;color:var(--border);">-</span>';
+    } else if (!status && isClassDay && isElementaryLedgerStudent(studentId,date)) {
+        statusHtml = '<span class="att-sign" title="미기록" aria-label="미기록">·</span>';
     } else if (!status && isClassDay) {
         statusHtml = '<span class="att-sign" style="font-size:14px;font-weight:800;color:var(--success);">○</span>';
     } else {
@@ -834,7 +844,7 @@ function getAttendanceLedgerPrintFilters() {
     const classId = state.ui.attendanceLedgerClassId || document.getElementById('att-cls')?.value || '';
     const section = state.ui.attendanceLedgerSection || document.getElementById('att-sec')?.value || '';
     const teacherFilter = getCumulativeAttendanceTeacherFilter();
-    const sectionLabel = section === 'middle' ? '중등부' : (section === 'high' ? '고등부' : '전체 (중/고)');
+    const sectionLabel = section === 'elementary' ? '초등부' : section === 'middle' ? '중등부' : (section === 'high' ? '고등부' : '전체 (초/중/고)');
 
     let activeClasses = getCumulativeAttendanceFilteredClasses(section, teacherFilter);
     const classAllowed = !classId || activeClasses.some(c => String(c.id) === String(classId));
@@ -895,6 +905,8 @@ function getAttendanceLedgerPrintCell(studentId, date) {
         symbol = '';
     } else if (isCumulativeAttendanceNoClassStatus(status)) {
         symbol = '-';
+    } else if (!status && isClassDay && isElementaryLedgerStudent(studentId,date)) {
+        symbol = '·';
     } else if (!status && isClassDay) {
         symbol = 'O';
         counted = 'present';
@@ -993,7 +1005,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
   <div><div class="pa-title">AP Math 출석부</div><div class="pa-subtitle">${apEscapeHtml(filters.month)} 월간/누적 출석부</div></div>
   <div class="pa-meta"><span>${apEscapeHtml(filters.sectionLabel)}</span>${teacherMeta}<span>${apEscapeHtml(filters.className)}</span><span>출력일 ${apEscapeHtml(getAttendanceLedgerPrintTimestamp())}</span></div>
 </div>
-<div class="pa-legend"><span>O 등원</span><span>X 결석</span><span>- 수업 없음/등록 전</span><span>지 지각</span><span>보 보강</span><span>상 상담</span></div>
+<div class="pa-legend"><span>O 등원</span><span>· 미기록</span><span>X 결석</span><span>- 수업 없음/등록 전</span><span>지 지각</span><span>보 보강</span><span>상 상담</span></div>
 <table class="pa-table">
   <thead><tr><th class="pa-no">번호</th><th class="pa-name">학생명</th><th class="pa-grade">학교/학년</th>${headerCells}<th class="pa-sum">출석</th><th class="pa-sum">결석</th><th class="pa-sum">지각</th><th class="pa-sum">보강</th><th class="pa-sum">상담</th><th class="pa-note">비고</th></tr></thead>
   <tbody>${bodyRows || emptyRow}</tbody>
@@ -1103,7 +1115,8 @@ function openAttendanceLedger() {
       <button type="button" class="att-ctrl att-today-btn" onclick="changeAttendanceLedgerDate('${apEscapeHtml(todayStr)}')">오늘</button>
       ${teacherHtml}
       <select class="att-ctrl" id="att-sec" onchange="state.ui.attendanceLedgerSection=this.value;state.ui.attendanceLedgerClassId='';openAttendanceLedger()">
-        <option value=""${sectionFilter === '' ? ' selected' : ''}>전체 (중/고)</option>
+        <option value=""${sectionFilter === '' ? ' selected' : ''}>전체 (초/중/고)</option>
+        <option value="elementary"${sectionFilter === 'elementary' ? ' selected' : ''}>초등부</option>
         <option value="middle"${sectionFilter === 'middle' ? ' selected' : ''}>중등부</option>
         <option value="high"${sectionFilter === 'high' ? ' selected' : ''}>고등부</option>
       </select>
@@ -1116,6 +1129,7 @@ function openAttendanceLedger() {
   <div id="att-legend">
     <span class="att-legend-item"><b>○</b> 등원</span>
     <span class="att-legend-item"><b>×</b> 결석</span>
+    <span class="att-legend-item"><b>·</b> 미기록</span>
     <span class="att-legend-item"><b>-</b> 수업 없음</span>
     <span class="att-legend-item"><i class="att-legend-dot late"></i> 지각</span>
     <span class="att-legend-item"><i class="att-legend-dot makeup"></i> 보강</span>
@@ -1216,12 +1230,15 @@ async function toggleAttendanceCellStatus(studentId, date) {
     const existing = monthlyHadRecord ? data.attendance[monthlyIndex] : null;
     const dbExisting = dbHadRecord ? state.db.attendance[dbIndex] : null;
 
-    const current = existing?.status || dbExisting?.status || (isHol ? '미기록' : '등원');
+    const elementary = isElementaryLedgerStudent(sid,date);
+    const current = existing?.status || dbExisting?.status || (isHol || elementary ? '미기록' : '등원');
     const prevMonthlyRecord = existing ? { ...existing } : null;
     const prevDbRecord = dbExisting ? { ...dbExisting } : null;
 
     let next;
-    if (current === '등원' || current === '지각' || current === '보강' || current === '상담' || current === '미기록' || !current) {
+    if (elementary && current === '미기록') {
+        next = '등원';
+    } else if (current === '등원' || current === '지각' || current === '보강' || current === '상담' || current === '미기록' || !current) {
         next = '결석';
     } else if (current === '결석') {
         next = '수업 없음';

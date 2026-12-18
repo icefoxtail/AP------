@@ -48,3 +48,7 @@ admin/teacher가 students/classes를 관리하고, initial-data는 role에 따�
 ## F. 작업 후 업데이트 규칙
 
 학생/반 변경 시 `CURRENT_DB_MAP.md`, `CURRENT_AUTH_PERMISSION_MAP.md`, `CURRENT_API_FLOW_MAP.md`, 관련 plan, `CODEX_RESULT.md`를 업데이트한다.
+
+## 초6 신입
+
+반 학년을 기준으로 초6을 등록한다. 중1 진학 예정 연도의 PIN 카운터를 공유하며 중1 입학 정보는 실제 승급 때 기록한다. 기존 PIN과 학생 ID는 승급 시 유지한다. 신입 등원일을 정정하면 처음 만든 해당 수강의 시작일도 맞춘다. 전반·재등원의 별도 수강 이력은 유지한다.

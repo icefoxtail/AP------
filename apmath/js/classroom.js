@@ -132,9 +132,24 @@ function isClassScheduledOnDate(clsId, dateStr, rosterDays) {
 }
 
 // ── 출석 상태 헬퍼 ──────────────────────────────────────────────
+// 정규 수업 여부와 확인 전 상태를 분리해 초등부만 명시적 입력을 받는다.
+const EXPLICIT_CLASS_DAY = 'explicit';
+function classroomIsElementary(cid) {
+    return /^초[1-6]/.test(state.db.classes?.find(c => String(c.id) === String(cid))?.grade || '');
+}
+
+function elementaryHasStarted(student, cid, date) {
+    if (!date || !/^초[1-6]/.test(student?.grade || '')) return true;
+    const link = (state.db.class_students || []).find(m => String(m.student_id) === String(student.id) &&
+        (!cid || String(m.class_id) === String(cid)));
+    const start = link?.start_date || student.onboarding_started_at;
+    return !start || String(start).slice(0,10) <= date;
+}
+
 function getAttendanceDisplayStatus(status, isClassDay = true) {
     const safe = String(status || '').trim();
     if (safe && safe !== '미기록') return safe;
+    if (isClassDay === EXPLICIT_CLASS_DAY) return '미기록';
     return isClassDay ? '등원' : '수업 없음';
 }
 
@@ -147,6 +162,7 @@ function getNextAttendanceStatus(status, isClassDay = true) {
 
 function getAttendanceStatusLabel(status, isClassDay = true) {
     const cur = getAttendanceDisplayStatus(status, isClassDay);
+    if (cur === '미기록') return '미기록';
     if (cur === '등원') return '○ 등원';
     if (cur === '결석') return '× 결석';
     if (cur === '지각') return '△ 지각';
@@ -183,6 +199,7 @@ function getAttendanceStatusStyle(status, isClassDay = true) {
 function getHomeworkDisplayStatus(status, isClassDay = true) {
     const safe = String(status || '').trim();
     if (safe && safe !== '미기록') return safe;
+    if (isClassDay === EXPLICIT_CLASS_DAY) return '미기록';
     return isClassDay ? '완료' : '공란';
 }
 
@@ -195,6 +212,7 @@ function getNextHomeworkStatus(status, isClassDay = true) {
 
 function getHomeworkStatusLabel(status, isClassDay = true) {
     const cur = getHomeworkDisplayStatus(status, isClassDay);
+    if (cur === '미기록') return '미기록';
     if (cur === '완료') return '완료';
     if (cur === '미완료') return '미완료';
     if (cur === '공란') return '-'; 
@@ -218,6 +236,7 @@ function getHomeworkStatusStyle(status, isClassDay = true) {
 
 function getV4CompactAttendanceLabel(status, isClassDay = true) {
     const cur = getAttendanceDisplayStatus(status, isClassDay);
+    if (cur === '미기록') return '미기록';
     if (cur === '등원' || cur === '지각' || cur === '보강' || cur === '상담') return '○';
     if (cur === '결석') return '×';
     return '';
@@ -225,6 +244,7 @@ function getV4CompactAttendanceLabel(status, isClassDay = true) {
 
 function getV4CompactHomeworkLabel(status, isClassDay = true) {
     const cur = getHomeworkDisplayStatus(status, isClassDay);
+    if (cur === '미기록') return '미기록';
     if (cur === '완료') return '○';
     if (cur === '미완료') return '×';
     return '';
@@ -694,14 +714,16 @@ async function changeClassOperationDate(cid, dateStr) {
 function computeClassTodaySummary(classId, dateStr = '') {
     const today = normalizeClassroomDate(dateStr) || getClassroomOperationDate();
     const todayExam = typeof getTodayExamConfig === 'function' ? getTodayExamConfig() : null;
-    const active = getClassroomActiveStudents(classId);
+    const active = getClassroomActiveStudents(classId, today);
     const total = active.length;
 
     const { todayAttMap, todayHwMap } = buildClassroomTodayMaps(active, today);
     const hasActiveAttendance = active.some(s => todayAttMap[String(s.id)] === '등원');
     const isRegularClassDay = isClassScheduledOnDate(classId, today);
     const isScheduled = hasActiveAttendance || isRegularClassDay;
-    const useScheduledDefaults = isScheduled && (isRegularClassDay || !isClassroomHoliday(today));
+    const useScheduledDefaults = classroomIsElementary(classId)
+        ? (isRegularClassDay ? EXPLICIT_CLASS_DAY : false)
+        : isScheduled && (isRegularClassDay || !isClassroomHoliday(today));
 
     if (!total) return { att: 0, hw: 0, test: 0, total: 0, isScheduled, useScheduledDefaults };
 
@@ -709,7 +731,9 @@ function computeClassTodaySummary(classId, dateStr = '') {
     active.forEach(s => {
         const sid = String(s.id);
         const attStatus = getAttendanceDisplayStatus(todayAttMap[sid], useScheduledDefaults);
-        if (attStatus === '등원') attCount++;
+        if (attStatus === '등원' || (useScheduledDefaults === EXPLICIT_CLASS_DAY && (
+            ['지각','보강','상담'].includes(attStatus) || (attStatus !== '결석' && String(state.db.attendance.find(a => String(a.student_id) === sid && a.date === today)?.tags || '').includes('지각'))
+        ))) attCount++;
         const hwStatus = getHomeworkDisplayStatus(todayHwMap[sid], useScheduledDefaults);
         if (hwStatus === '완료') hwCount++;
     });
@@ -1097,14 +1121,14 @@ async function deleteHomeworkPhotoAssignment(assignmentId, classId = '') {
 }
 
 // [UI Standard Applied]: 학급 메인 화면
-function getClassroomActiveStudents(cid) {
+function getClassroomActiveStudents(cid, date = '') {
     const classId = String(cid || '');
     if (typeof apmsGetDataIndexes === 'function') {
         const idx = apmsGetDataIndexes();
         const maps = idx.classStudentRowsByClassId.get(classId) || [];
         return maps
             .map(row => idx.studentsById.get(String(row.student_id || '')))
-            .filter(student => student && isActiveStudentStatus(student.status));
+            .filter(student => student && isActiveStudentStatus(student.status) && elementaryHasStarted(student,classId,date));
     }
 
     const mIds = state.db.class_students
@@ -1113,7 +1137,7 @@ function getClassroomActiveStudents(cid) {
     const idSet = new Set(mIds);
     const orderMap = new Map(mIds.map((id, idx) => [String(id), idx]));
     return state.db.students
-        .filter(s => idSet.has(String(s.id)) && isActiveStudentStatus(s.status))
+        .filter(s => idSet.has(String(s.id)) && isActiveStudentStatus(s.status) && elementaryHasStarted(s,classId,date))
         .sort((a, b) => (orderMap.get(String(a.id)) ?? 9999) - (orderMap.get(String(b.id)) ?? 9999));
 }
 
@@ -1840,12 +1864,48 @@ function renderClassToolBarV4B(cid, plannerEnabled, today) {
     `;
 }
 
+async function confirmElementaryRecords(resource, button) {
+    const cid = state.ui.currentClassId;
+    const date = getClassroomOperationDate();
+    if (button.disabled || !classroomIsElementary(cid) || !isClassScheduledOnDate(cid,date) ||
+        !['attendance','homework'].includes(resource)) return;
+    const attendance = resource === 'attendance';
+    const label = attendance ? '등원' : '숙제 완료';
+    const entries = getClassroomActiveStudents(cid,date).filter(student => {
+        const record = (state.db[resource] || []).find(r => r.student_id === student.id && r.date === date);
+        return (!record?.status || record.status === '미기록') && !(attendance && String(record?.tags || '').includes('지각'));
+    }).map(s => ({studentId:s.id,date,status:attendance ? '등원' : '완료'}));
+    if (!entries.length) return toast('미기록 학생이 없습니다.', 'info');
+    if (!window.confirm(date + ' 미기록 ' + entries.length + '명을 ' + label + ' 처리할까요?')) return;
+    const account = state.auth?.id;
+    button.disabled = true;
+    try {
+        const result = await api.post(resource+'-batch',{class_id:cid,date,entries,only_unrecorded:true},{onlineOnly:true});
+        if (!result?.success) throw new Error(result?.message || '저장되지 않았습니다.');
+        if (account !== state.auth?.id) return;
+        const latest = await api.get('attendance-history?date='+encodeURIComponent(date));
+        if (account !== state.auth?.id) return;
+        if (!Array.isArray(latest?.attendance) || !Array.isArray(latest?.homework)) throw new Error('기록을 다시 열어 저장 결과를 확인하세요.');
+        mergeClassroomDateRecords(date,latest.attendance,latest.homework);
+        if (typeof mergeAttendanceLedgerDateRecords === 'function') mergeAttendanceLedgerDateRecords(date,latest.attendance,latest.homework);
+        if (state.ui.currentClassId === cid && getClassroomOperationDate() === date) rerenderClassPreserveScroll(cid);
+        toast(label+' '+result.confirmed+'명 저장', 'success');
+    } catch (e) {
+        toast(e.message || '저장 결과를 확인하세요.', 'warn');
+    } finally { button.disabled = false; }
+}
+
 function renderClassStudentBoardV4B(cid, students, todayAttMap, todayHwMap, isScheduled, plannerEnabled, today) {
     if (!students.length) {
         return `<div class="cls-v4-board apms-card ap-classroom-card ap-classroom-roster"><div class="cls-v4-empty apms-empty ap-classroom-empty">재원생이 없습니다.</div></div>`;
     }
 
     return `
+        ${isScheduled === EXPLICIT_CLASS_DAY && today <= getClassroomTodayDate() ? `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px">
+            <button class="btn" onclick="confirmElementaryRecords('attendance',this)">미기록 일괄 등원</button>
+            <button class="btn" onclick="confirmElementaryRecords('homework',this)">미기록 숙제 완료</button>
+          </div>` : ''}
         <div class="cls-v4-board apms-card ap-classroom-card ap-classroom-roster">
             <div class="cls-v4-board-head apms-line-row ap-classroom-row">
                 <div class="name-spacer"></div>
@@ -1863,7 +1923,9 @@ function renderClassStudentBoardV4B(cid, students, todayAttMap, todayHwMap, isSc
 function renderClassStudentRowV4B(cid, s, attStatus, hwStatus, isScheduled, plannerEnabled, today) {
     const rowDate = normalizeClassroomDate(today) || getClassroomOperationDate();
     const attStyle = getV4BadgeStyle('att', attStatus, isScheduled);
-    const attLabel = getV4CompactAttendanceLabel(attStatus, isScheduled);
+    const late = isScheduled === EXPLICIT_CLASS_DAY && (!attStatus || attStatus === '미기록') &&
+        String(state.db.attendance.find(a=>a.student_id===s.id && a.date===today)?.tags || '').includes('지각');
+    const attLabel = late ? '지각' : getV4CompactAttendanceLabel(attStatus, isScheduled);
     const hwStyle = getV4BadgeStyle('hw', hwStatus, isScheduled);
     const hwLabel = getV4CompactHomeworkLabel(hwStatus, isScheduled);
 
@@ -2078,7 +2140,7 @@ function renderClass(cid, options = {}) {
 
     const today = getClassroomOperationDate();
     const summary = computeClassTodaySummary(cid, today);
-    const students = getClassroomActiveStudents(cid);
+    const students = getClassroomActiveStudents(cid, today);
     const { todayAttMap, todayHwMap } = buildClassroomTodayMaps(students, today);
     const plannerEnabled = isPlannerTargetClass(cls);
 

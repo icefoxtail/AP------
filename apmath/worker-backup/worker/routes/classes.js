@@ -1,5 +1,7 @@
 import { jsonResponse } from '../helpers/response.js';
-import { canAccessClass, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
+import { canAccessClass, getAllowedClassIds, isAdminUser, isStaffUser, makeId } from '../helpers/foundation-db.js';
+import { elementaryGrade, parseFoundationDays } from '../helpers/time.js';
+import { commitClassSchedule, elementaryConflict, elementaryError, elementarySchedule, elementarySlotIssue, elementaryTeacher } from '../helpers/elementary.js';
 import { findTeacherByAlias } from '../helpers/admin-db.js';
 
 const CLASS_DELETE_BLOCKERS = [
@@ -103,6 +105,51 @@ async function syncTeacherClassMapping(env, classId, teacherName) {
   return true;
 }
 
+// Keep the roster's teacher, the three meetings and the legacy summary atomic.
+async function saveElementaryClass(env, teacher, d, current, requestedSlots) {
+  if (!isAdminUser(teacher)) return jsonResponse({ error: 'Forbidden' },403);
+  const grade = elementaryGrade(d.grade);
+  if (!grade || !d.name) return elementaryError('초등 학년과 반 이름을 확인하세요.',400);
+  const cid = current?.id || makeId('cls');
+  if (current && !d.isActive) {
+    await env.DB.prepare('UPDATE classes SET is_active=0 WHERE id=?').bind(cid).run();
+    return jsonResponse({success:true,id:cid,class:{...current,is_active:0}});
+  }
+  if (current && current.grade !== grade) return elementaryError('기존 반의 학년 전환은 새학기 개편안에서 진행하세요.');
+  const mapped = await elementaryTeacher(env,d.teacherName);
+  if (!mapped) return elementaryError('초등반의 담당 교사 계정을 확인하세요.');
+  const previous = current && requestedSlots === undefined
+    ? (await env.DB.prepare('SELECT * FROM class_time_slots WHERE class_id=?').bind(cid).all()).results : [];
+  const slots = (Array.isArray(requestedSlots) ? requestedSlots : previous).map(row => ({
+    id:makeId('cts'), class_id:cid, day_of_week:parseFoundationDays(row.day_of_week).join(','),
+    start_time:String(row.start_time || '').trim(), end_time:String(row.end_time || '').trim(),
+    room_name:String(row.room_name || '').trim(), memo:row.memo || null
+  }));
+  const issue = elementarySlotIssue(slots) || await elementaryConflict(env, {
+    classId:cid, grade, teacher:d.teacherName, slots
+  });
+  if (issue) return elementaryError(issue);
+  const summary = elementarySchedule(slots);
+  const values = [d.name, grade, d.subject || '수학', d.teacherName, summary.schedule_days, d.textbook, summary.time_label, cid];
+  const write = current
+    ? env.DB.prepare(`UPDATE classes SET name=?, grade=?, subject=?, teacher_name=?, schedule_days=?, textbook=?,
+        time_label=?, day_group=NULL,is_active=1,updated_at=CURRENT_TIMESTAMP WHERE id=?`)
+    : env.DB.prepare(`INSERT INTO classes(name,grade,subject,teacher_name,schedule_days,textbook,time_label,id,is_active)
+        VALUES(?,?,?,?,?,?,?,?,1)`);
+  const committed = await commitClassSchedule(env,[
+    write.bind(...values),
+    env.DB.prepare('DELETE FROM teacher_classes WHERE class_id=?').bind(cid),
+    env.DB.prepare('INSERT INTO teacher_classes(teacher_id,class_id) VALUES(?,?)').bind(mapped.id,cid),
+    env.DB.prepare('DELETE FROM class_time_slots WHERE class_id=?').bind(cid),
+    ...slots.map(s => env.DB.prepare(`INSERT INTO class_time_slots
+      (id,class_id,day_of_week,start_time,end_time,room_name,memo) VALUES(?,?,?,?,?,?,?)`)
+      .bind(s.id,cid,s.day_of_week,s.start_time,s.end_time,s.room_name,s.memo))
+  ],cid);
+  if (!committed) return elementaryError('수업 시간이 겹칩니다. 새로 불러와 확인하세요.');
+  return jsonResponse({ success:true, id:cid, class:{...current,id:cid,name:d.name,grade,subject:d.subject || '수학',
+    teacher_name:d.teacherName,is_active:1,textbook:d.textbook,day_group:null,...summary},mappingUpdated:true,class_time_slots:slots });
+}
+
 export async function handleClasses(request, env, teacher, path, url, body = {}) {
   const method = request.method;
   const resource = path[1];
@@ -147,6 +194,7 @@ export async function handleClasses(request, env, teacher, path, url, body = {})
     if (body.timetable_cell_create && !isAdminUser(teacher)) return jsonResponse({ error: 'Forbidden' }, 403);
     const d = normalizeClassPayload(body, {}, teacher);
     if (!d.name) return jsonResponse({ error: 'name required' }, 400);
+    if (elementaryGrade(d.grade)) return saveElementaryClass(env, teacher, d, null, body.slots);
     const cid = `cls_${Date.now()}`;
     await env.DB.prepare('INSERT INTO classes (id, name, grade, subject, teacher_name, schedule_days, textbook, is_active, day_group, time_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(cid, d.name, d.grade, d.subject, d.teacherName, d.scheduleDays, d.textbook, d.isActive, d.dayGroup, d.timeLabel).run();
     const mappingUpdated = await syncTeacherClassMapping(env, cid, d.teacherName);
@@ -175,6 +223,7 @@ export async function handleClasses(request, env, teacher, path, url, body = {})
     if (!(await canAccessClass(teacher, id, env))) return jsonResponse({ error: 'Forbidden' }, 403);
     const d = normalizeClassPayload(body, current, teacher);
     if (!d.name) return jsonResponse({ error: 'name required' }, 400);
+    if (elementaryGrade(d.grade) || elementaryGrade(current.grade)) return saveElementaryClass(env,teacher,d,current,body.slots);
     await env.DB.prepare('UPDATE classes SET name = ?, grade = ?, subject = ?, teacher_name = ?, schedule_days = ?, textbook = ?, is_active = ?, day_group = ?, time_label = ? WHERE id = ?').bind(d.name, d.grade, d.subject, d.teacherName, d.scheduleDays, d.textbook, d.isActive, d.dayGroup, d.timeLabel, id).run();
     const mappingUpdated = await syncTeacherClassMapping(env, id, d.teacherName);
     return jsonResponse({ success: true, mappingUpdated });

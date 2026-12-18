@@ -1,3 +1,5 @@
+import { elementaryGrade } from '../helpers/time.js';
+import { elementaryError, studentSlotConflict } from '../helpers/elementary.js';
 import { jsonResponse } from '../helpers/response.js';
 import { normalizeBranch } from '../helpers/branch.js';
 import { canAccessClass, canAccessStudent, foundationInsert, foundationPatch, foundationSelect, getAllowedClassIds, isAdminUser, makeId } from '../helpers/foundation-db.js';
@@ -21,9 +23,9 @@ export async function handleEnrollments(request, env, teacher, path, url, body =
     }
 
     const [student, sourceClass, targetClass, sourceMap, targetMap, sourceEnrollment, targetEnrollment] = await Promise.all([
-      env.DB.prepare('SELECT id FROM students WHERE id = ?').bind(studentId).first(),
-      env.DB.prepare('SELECT id, name FROM classes WHERE id = ?').bind(sourceClassId).first(),
-      env.DB.prepare('SELECT id, name FROM classes WHERE id = ?').bind(targetClassId).first(),
+      env.DB.prepare('SELECT id,grade FROM students WHERE id = ?').bind(studentId).first(),
+      env.DB.prepare('SELECT id, name, grade, is_active FROM classes WHERE id = ?').bind(sourceClassId).first(),
+      env.DB.prepare('SELECT id, name, grade, is_active FROM classes WHERE id = ?').bind(targetClassId).first(),
       env.DB.prepare('SELECT class_id, student_id FROM class_students WHERE class_id = ? AND student_id = ?').bind(sourceClassId, studentId).first(),
       env.DB.prepare('SELECT class_id, student_id FROM class_students WHERE class_id = ? AND student_id = ?').bind(targetClassId, studentId).first(),
       env.DB.prepare("SELECT * FROM student_enrollments WHERE student_id = ? AND class_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 1").bind(studentId, sourceClassId).first(),
@@ -35,6 +37,10 @@ export async function handleEnrollments(request, env, teacher, path, url, body =
     if (!targetClass) return jsonResponse({ success: false, error: 'target class not found' }, 404);
     if (!sourceMap) return jsonResponse({ success: false, error: 'student is not assigned to source class' }, 400);
 
+    if (elementaryGrade(student.grade) || elementaryGrade(targetClass.grade) || elementaryGrade(sourceClass.grade)) {
+      if (Number(targetClass.is_active) === 0 || !elementaryGrade(student.grade) || student.grade !== targetClass.grade) return elementaryError('같은 학년의 운영 반을 선택하세요.');
+      if (await studentSlotConflict(env,studentId,targetClassId,sourceClassId)) return elementaryError('기존 수업과 시간이 겹칩니다.');
+    }
     const transferHistoryId = makeId('ctr');
     const activeEnrollmentId = targetEnrollment?.id || makeId('enr');
     const branch = normalizeBranch(sourceEnrollment?.branch || targetEnrollment?.branch || 'apmath');
