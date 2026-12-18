@@ -13,7 +13,7 @@
 
 ## 1. Authority/실행 엔트리 — 엔진 재개발 금지
 
-- 진입점 **`.codex/skills/apmath-visual-upgrade/SKILL.md`**: 모든 문제용/해설용 visual, visual 필요성/학생 이득 판단·backend 라우팅, Visual Production Orchestrator.
+- 진입점 **`.agents/skills/apmath-svg/SKILL.md`**: 모든 문제용/해설용 visual, visual 필요성/학생 이득 판단·backend 라우팅, Visual Production Orchestrator.
 - GPT 작업 **`docs/rules/04_VISUAL/JS_Archive_GPT_Visual_Production_Contract_v1.md`**: `PROBLEM_VISUAL`/`SOLUTION_VISUAL` 분리·`KEEP/POLISH/REBUILD/ADD/REMOVE/EXEMPT`·실제 수행 증거. GPT가 로컬 Codex 스킬 또는 렌더를 실행했다고 가장하지 않는다.
 - 수학·도형 증거 **`docs/rules/04_VISUAL/도형의방정식_해설_SVG_독립검수_운영규정_v1.1.md`**, **`docs/rules/04_VISUAL/도형추출.md`**. 실제 좌표·위상과 동결된 수학 facts를 대조하며 라벨 문자열만 보고 PASS 금지.
 - 기존 renderer: `alive/engine/visual_renderer.py`, `alive/engine/visual_lane.py`, `alive/engine/coordinate_geometry.py`, `archive/tools/geometry-equation/visual_engine/`, `archive/tools/geometry-equation/generate-svg-from-independent-facts.py`. **지원하지 않는 semicircle arc/case panel/함수 family를 지원된다고 주장하지 않는다.** 정확한 visualSpec/template 지원을 확인 후 실행하고, 미지원이면 기존 스킬의 전문 backend/검증된 SVG 제작 경로를 선택한다. 기하/렌더 검증 없는 raw SVG로 PASS 불가.

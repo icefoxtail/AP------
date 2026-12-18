@@ -6,7 +6,7 @@ description: AP Math 문제·해설 SVG 그림을 저장소 엔진으로 만들�
 # AP Math SVG 실행 카드 (Claude·GPT 공통)
 
 이 파일이 SVG 스킬의 유일한 본문이다. Claude Code 진입점 `.claude/skills/svg-engine/SKILL.md`는 이 파일만 가리킨다. 고칠 때는 이 파일만 고친다.
-세부 규칙은 정본을 따른다. 이 카드와 정본이 다르면 정본이 우선한다.
+정본과 최신 사용자 범위를 우선한다. 아래 단계는 작업별로 적용한다. plan만 요청받으면 작성·형식 확인에서 끝내고, 게시와 엔진 개발은 각각 승인 범위에서만 수행한다.
 
 - 운영 정본: [docs/agents/visual-svg.md](../../../docs/agents/visual-svg.md) (맨 위 "정본" 절, "현행 흐름" 절)
 - 작성 정본: [AUTHOR_GUIDE.md](../../../archive/tools/geometry-equation/production/AUTHOR_GUIDE.md) (그림 필요 판정 §2, plan 종류 §3, 오류 코드별 조치 §6, 맨 아래 "plan 계약 전문")

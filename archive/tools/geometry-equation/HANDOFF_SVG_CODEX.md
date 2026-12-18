@@ -13,7 +13,7 @@ Claude용 `HANDOFF_SVG_ENGINE.md`는 유지한다. Codex의 모델·역할·동�
 - `production/AUTHOR_GUIDE.md`는 plan 계약 정본이다. 경로 기준은 `archive/tools/geometry-equation/`.
 - `ops/svg-m1/briefs/plan.md`, `briefs/plan-current.md`, `briefs/review1.md`와 교체용 `briefs/review.md`. 여기서 `briefs/`와 `guide/` 축약 경로는 모두 `ops/svg-m1/` 기준이다.
 - `ops/svg-m1/guide/guide-tips.md`, `guide-core.md`, 해당 형태별 guide 및 유사 골든 plan.
-- `.codex/skills/apmath-visual-upgrade/SKILL.md`는 시각 작업 단일 진입점이다. 이 문서는 공통 그림 기준, 관련 골든 회귀 및 실제 SVG 수학 검증을 대체하지 않는다.
+- `.agents/skills/apmath-svg/SKILL.md`는 시각 작업 단일 진입점이다. 이 문서는 공통 그림 기준, 관련 골든 회귀 및 실제 SVG 수학 검증을 대체하지 않는다.
 - 지침 충돌은 최신 사용자 지시와 적용 범위가 좁은 최신 기준을 우선해 해결하고 근거를 남긴다.
 
 ## 2. 역할과 권한

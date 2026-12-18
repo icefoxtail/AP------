@@ -49,7 +49,7 @@
         "SKILL.md",
         "agents/openai.yaml"
       ],
-      "scope": "similar-question-production",
+      "scope": "similar-question-production-explicit",
       "status": "active"
     },
     {
@@ -60,7 +60,7 @@
         "SKILL.md",
         "agents/openai.yaml"
       ],
-      "scope": "source-only-exam-intake",
+      "scope": "source-only-exam-intake-explicit",
       "status": "active"
     },
     {
@@ -69,12 +69,13 @@
       "entrypoint": "SKILL.md",
       "requiredFiles": [
         "SKILL.md",
+        "agents/openai.yaml",
         "roster.json",
         "scripts/clean_asset.py",
         "scripts/render_pdf.py",
         "scripts/validate_batch.cjs"
       ],
-      "scope": "source-only-exam-intake-batch",
+      "scope": "source-only-exam-intake-batch-explicit",
       "status": "active"
     },
     {
@@ -85,7 +86,7 @@
         "SKILL.md",
         "agents/openai.yaml"
       ],
-      "scope": "gemini-multimodal-source-intake",
+      "scope": "gemini-multimodal-source-intake-explicit",
       "status": "active"
     },
     {
@@ -146,6 +147,46 @@
         "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
         "license": "MIT"
       }
+    },
+    {
+      "name": "astra-tune-instructions",
+      "path": ".agents/skills/astra-tune-instructions",
+      "entrypoint": "SKILL.md",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "scope": "instruction-maintenance",
+      "status": "active"
+    },
+    {
+      "name": "astra-persistent-mode",
+      "path": ".agents/skills/astra-persistent-mode",
+      "entrypoint": "SKILL.md",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "scope": "long-task-resumption",
+      "status": "active"
+    },
+    {
+      "name": "astra-retro",
+      "path": ".agents/skills/astra-retro",
+      "entrypoint": "SKILL.md",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "scope": "recurring-error-review",
+      "status": "active"
+    },
+    {
+      "name": "astra-evals",
+      "path": ".agents/skills/astra-evals",
+      "entrypoint": "SKILL.md",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "scope": "instruction-evaluation",
+      "status": "active"
     }
   ]
 }
